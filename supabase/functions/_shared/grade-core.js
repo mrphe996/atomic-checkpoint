@@ -72,12 +72,12 @@
   const LEN = { 'µm': 0.001, 'mm': 1, 'cm': 10 };
   // other unit families a value may be given in (converted to the question's unit unless the question asks for a conversion)
   const CONV = [{ 'µm': 0.001, mm: 1, cm: 10, m: 1000, km: 1e6 }, { mg: 0.001, g: 1, kg: 1000 }, { ml: 1, 'cm³': 1, l: 1000, 'm³': 1e6 }, { s: 1, min: 60, h: 3600 }];
-  const UNITW = { hectare: 'ha', hectares: 'ha', mi: 'miles', mile: 'miles', 'n m': 'nm', 'newton metres': 'nm', 'newton metre': 'nm', 'newton meters': 'nm', 'n·m': 'nm', tonne: 't', tonnes: 't', ton: 't', tons: 't', 'km per hour': 'km/h', 'kilometres per hour': 'km/h', kmh: 'km/h', kph: 'km/h', 'km/hr': 'km/h', 'm per s': 'm/s', 'metres per second': 'm/s', deg: '°', degree: '°', degrees: '°', litre: 'l', litres: 'l', liter: 'l', liters: 'l', mins: 'min', minute: 'min', minutes: 'min', hr: 'h', hrs: 'h', hour: 'h', hours: 'h', sec: 's', secs: 's', second: 's', seconds: 's', metres: 'm', metre: 'm', meters: 'm', meter: 'm', grams: 'g', gram: 'g', kilograms: 'kg', kilogram: 'kg', milligrams: 'mg', milligram: 'mg',
+  const UNITW = { hectare: 'ha', hectares: 'ha', mi: 'mile', 'n m': 'nm', 'newton metres': 'nm', 'newton metre': 'nm', 'newton meters': 'nm', 'n·m': 'nm', tonne: 't', tonnes: 't', ton: 't', tons: 't', 'km per hour': 'km/h', 'kilometres per hour': 'km/h', kmh: 'km/h', kph: 'km/h', 'km/hr': 'km/h', 'm per s': 'm/s', 'metres per second': 'm/s', deg: '°', degree: '°', degrees: '°', litre: 'l', litres: 'l', liter: 'l', liters: 'l', mins: 'min', minute: 'min', minutes: 'min', hr: 'h', hrs: 'h', hour: 'h', hours: 'h', sec: 's', secs: 's', second: 's', seconds: 's', metres: 'm', metre: 'm', meters: 'm', meter: 'm', grams: 'g', gram: 'g', kilograms: 'kg', kilogram: 'kg', milligrams: 'mg', milligram: 'mg',
     centimetres: 'cm', centimetre: 'cm', centimeters: 'cm', centimeter: 'cm', millimetres: 'mm', millimetre: 'mm', millimeters: 'mm', millimeter: 'mm', kilometres: 'km', kilometre: 'km', kilometers: 'km', kilometer: 'km',
     millilitres: 'ml', millilitre: 'ml', milliliters: 'ml', milliliter: 'ml', degrees: '°', degree: '°', 'degrees c': '°c', 'degree c': '°c', 'degrees celsius': '°c', '° c': '°c', 'degrees per minute': '°c/min', 'degrees each minute': '°c/min',
     newton: 'n', newtons: 'n', joule: 'j', joules: 'j', kilojoules: 'kj', watt: 'w', watts: 'w', kilowatts: 'kw', amp: 'a', amps: 'a', ampere: 'a', amperes: 'a', milliamps: 'ma', volt: 'v', volts: 'v', ohm: 'ω', ohms: 'ω', hertz: 'hz', decibels: 'db', pascals: 'pa', percent: '%', 'per cent': '%', days: 'day', weeks: 'week', months: 'month', years: 'year' };   // spelled-out units (QA-B2-UNITW: "14.3 centimetres", "8.8 degrees" got half)
   const unitKey = s => { const k = String(s || '').trim().replace(/\s+/g, ' ').replace(/\^?2$/, '²').replace(/\^?3$/, '³').toLowerCase(), r = k.match(/^(.+?)(?: ?\/ ?| (?:per|each|every) )(.+)$/), p = k.match(/^(square|sq\.?|cubic) (.+)$/) || k.match(/^(?=.* (squared|cubed)$)(.+) /);
-    return UNITW[k] || (r ? unitKey(r[1]) + '/' + unitKey(r[2]) : p ? unitKey(p[2]) + (p[1][0] === 'c' ? '³' : '²') : k); };   // "cm3" = "cm^3" = "cm³" = "cubic centimetres", "Litres" = "l", "g per cm³" = "g/cm³" (MARKER-PER-01)
+    return UNITW[k] || (r ? unitKey(r[1]) + '/' + unitKey(r[2]) : p ? unitKey(p[2]) + (p[1][0] === 'c' ? '³' : '²') : k.replace(/^([a-z][a-z ]*[a-rt-z])s(?=²?$)/, '$1')); };   // "22 pupil" = "22 pupils", "units²" = "square units"; "cm3" = "cm^3" = "cm³" = "cubic centimetres", "Litres" = "l", "g per cm³" = "g/cm³" (MARKER-PER-01)
   const family = (a, b) => CONV.find(f => a in f && b in f);
   // units a learner may type after a bare number: only the unit asked for, or, when none is asked for, one the question uses (MARKER-BAREUNIT-01)
   const PHYS = new Set('µm mm cm m km mg g kg t ha ml l mm² cm² m² km² mm³ cm³ m³ s min h day week month year n j kj w kw a ma v °c °f °c/min km/h m/s'.split(' '));
@@ -208,6 +208,10 @@
   const kwSaid = (q, k, txts, p) => kwRes(q, k).some(s => { const re = toRe(s, 'gi'), on = t => { for (const m of t.matchAll(re)) if (!p || !denied(t, m.index, m[0], p)) return true; return false; };
     return txts.some(t => { const u = notOut(t); if (u === t) return on(t);
       return on(u) || on(t) && toRe(refusals(s), 'i').test(u); }); });
+  /* the question said again is no answer to it: every sentence stands word for word in the question (behind "because", "I think", "yes"). A choice out of the question ("a or b") is an answer, and so are four words or fewer (ECHO-01) */
+  const lower = t => ' ' + (String(t || '').toLowerCase().replace(/[‘’]/g, "'").match(/[a-z\d']+(?:\.\d+)?/g) || []).join(' ') + ' ';
+  const echoes = (q, t) => { const Q = lower(q.prompt), S = String(t || '').split(/[!?;:\n]|\.(?!\d)/).map(s => lower(s).replace(/^ (?:(?:yes|no|so|and|because|i think|it is|this is|that is why|that) )+/, ' ')).filter(s => s.trim()); let n = 0;
+    return S.every(s => { const i = Q.indexOf(s); n += s.trim().split(' ').length; return i >= 0 && !Q.slice(0, i + 1).endsWith(' or ') && !Q.slice(i + s.length - 1).startsWith(' or '); }) && n > 4 || lower(t) === Q; };
   /* "write 5 numbers with …": the numbers are checked, not the words (MARKER-LIST-01). A list: { n, max, mode, median, mean, distinct }. Pairs: { pair: '+' | '-' | '×', v, count, digits, not, exchange, squares } */
   function numsOk(c, text) {
     const T = String(text).replace(/[−–]/g, '-').replace(/(\d+)\s*(?:²|\^\s*2)/g, (m, a) => String(a * a));
@@ -434,7 +438,7 @@
     if (r != null && JSON.stringify(r, calm) !== JSON.stringify(r)) r = JSON.parse(JSON.stringify(r, calm));
     let best = gradeAs(q, r, inTest), was = JSON.stringify(r); if (r == null || eng(q) || /^e\d+u/.test(q.id) || !/^(?:short|cloze|table|explain|steps|expr)$/.test(q.type)) return best;
     // the signs of the units, n't and "I think", too; an explanation has read the last two itself (told, kwSaid)
-    for (const f of [thousands, s => comma(thousands(s)), comma, signs, ...(q.type === 'explain' && !q.says ? [] : [notOut, s => told(q, s)])]) { const t = JSON.stringify(r, (k, x) => (typeof x === 'string' ? f(x) : x)); if (best.ok || best.ask || t === was) continue; const g = gradeAs(q, JSON.parse(t), inTest); if (g.ok || g.ask || g.frac > best.frac) best = g; }
+    for (const f of [thousands, s => comma(thousands(s)), comma, signs, ...(q.type === 'explain' && !q.says ? [] : [notOut, s => told(q, s)])]) { const t = JSON.stringify(r, (k, x) => (typeof x === 'string' ? f(x) : x)); if (best.ok || best.ask || best.echo || t === was) continue; const g = gradeAs(q, JSON.parse(t), inTest); if (g.ok || g.ask || g.frac > best.frac) best = g; }
     return best;
   }
   function gradeAs(q, r, inTest) {
@@ -515,10 +519,11 @@
       }
       case 'explain': {
         const now = ms(q), txt = told(q, now ? String(r || '').replace(UNSURE, ' ') : String(r || '')), txt2 = mend(q, txt.replace(/[−–]/g, '-').replace(/(\d)\.(?=\s|$)/g, '$1')), listed = p => !!p.nums && numsOk(p.nums, txt);
-        const said = q.says && saysOnly(q.says, String(r || '')), hits = said ? said.hits : q.rubric.map(p => listed(p) || (p.kw || []).some(k => kwSaid(q, k, [txt, txt2], now && p)));   // txt2: typed minus as -, a sentence's full stop after a number dropped
+        const said = q.says && saysOnly(q.says, String(r || '')), echo = !said && echoes(q, r), hits = said ? said.hits : q.rubric.map(p => !echo && listed(p) || !echo && (p.kw || []).some(k => kwSaid(q, k, [txt, txt2], now && p)));   // txt2: typed minus as -, a sentence's full stop after a number dropped
         const n = hits.filter(Boolean).length; out.hits = hits; out.frac = Math.min(1, n / q.need); out.ok = said ? said.ok : n >= q.need;
         if (said && !out.ok && !said.wrong) out.ask = true;
         else if (said && said.wrong && said.fb.length) out.fb.push(...said.fb);
+        else if (echo) { out.echo = true; out.fb.push('These are the words of the question. Now say why, in your own words.'); }
         else if (!said && !q.brief && !q.rubric.some(listed) && String(r || '').trim().split(/\s+/).length < 6) {   // brief: an exam part marked point by point (a few words can score)
          out.ok = false; out.frac = 0; out.fb.push('Your answer is too short – write full sentences using “because” or “so”.'); }
         else if (!out.ok) out.fb.push(`You have ${n} of the ${q.need} points needed. Missing point: ` + q.rubric.filter((p, i) => !hits[i]).map(p => p.pt).slice(0, 1).join(' '));
@@ -714,11 +719,18 @@
     if (f === 'decimal' && p == null && /\//.test(numShow(v))) for (p = 1; p < 4 && Math.abs(+v.toFixed(p) - v) > (q.tol || 0);) p++;   // a decimal that does not end: as many places as the marker needs
     return p > 4 || p != null && +v.toFixed(p) !== v ? (v < 0 ? '−' : '') + Math.abs(v).toFixed(p) : numShow(v);   // 0.571 for "3 d.p.", not 4/7
   }
+  // a number with its unit, as people write it: $60, −$2.50, 45°, 40%, 24 cm², 1 litre; × is a pure number (ANSWER-UNIT-01)
+  function withUnit(n, u) {
+    if (!u || u === '×') return n;
+    if (/^[$£€]$/.test(u)) { const m = n.replace(/^[−-]/, ''); return (m === n ? '' : '−') + u + (/^\d+\.\d$/.test(m) ? m + '0' : m); }
+    if (/^[%°¢]$/.test(u)) return n + u;
+    return n + ' ' + (u === 'units²' ? 'square units' : n === '1' && /^[a-z]{3,}[^s]s$/.test(u) ? u.slice(0, -1) : u);
+  }
   function answerText(q) {
     switch (q.type) {
       case 'mcq': return q.options.find(o => o.ok).t;
       case 'multi': return q.options.filter(o => o.ok).map(o => o.t).join(' • ');
-      case 'num': case 'scale': return numText(q) + (q.bare || q.unit === '×' ? '' : ' ' + q.unit);
+      case 'num': case 'scale': return withUnit(numText(q), q.unit);
       case 'label': return Object.values(q.spots).map((v, i) => `${i + 1} = ${v}`).join('; ');
       case 'order': return q.items.join(' → ');
       case 'match': { const to = q.pairs.some(p => /→/.test(p.l + p.r)) ? ': ' : ' → '; return q.pairs.map(p => p.l + to + p.r).join(';\n'); }
@@ -730,7 +742,7 @@
       case 'short': return plainOf(q.accept);
       case 'say': return q.word;
       case 'expr': { const sh = q.show || q.expr; return sh.includes('=') || !q.lhs || /[\\|(]/.test(q.lhs) ? sh : q.lhs + ' = ' + sh; }   // a pattern lhs (f⁻¹(x) or y) is never shown
-      case 'steps': return (q.model || []).concat(q.model && q.model.length ? [] : [String(q.answer)]).join('  →  ') + (q.model && q.model.length ? '' : (q.unit || ''));
+      case 'steps': return (q.model || []).concat(q.model && q.model.length ? [] : [withUnit(String(q.answer), q.unit)]).join('  →  ');
       case 'cloze': { let i = 0; return String(q.text).replace(/\{\d+\}/g, () => '[' + plainOf(q.blanks[i++]) + ']'); }
       case 'sim': return '×4 ≈ 12 cells, ×10 ≈ 5 cells, ×40 ≈ 1 cell across the line → higher magnification: cells look bigger, fewer fit across the field of view.';
     }

@@ -145,7 +145,7 @@ test('"It is A", "The answer is A", "x = 45" and "A." are A; "not A", "A and B" 
 });
 test('a number in a sentence is that number; "It is not 45" and "It is 4 or 5" are asked for a number (OWN-WORDS-01)', () => {
   assert.ok(numAll.length > 9000); const bad = [], like = (q, t, v) => { const a = G.grade(q, { v: t, u: q.unit }), b = G.grade(q, { v, u: q.unit }); if (a.frac !== b.frac || a.answered !== b.answered) bad.push(`${q.id}: ${t}`); };
-  for (const q of numAll) { const v = G.answerText({ ...q, bare: true }); for (const t of [`It is ${v}`, `The answer is ${v}.`, `= ${v}`, `x = ${v}`, `${v}.`]) like(q, t, v); if (q.unit && q.unit !== '×') like(q, `The answer is ${v} ${q.unit}`, `${v} ${q.unit}`); for (const t of [`It is not ${v}`, `It is ${v} or 99`]) if (G.grade(q, { v: t, u: q.unit }).answered) bad.push(`${q.id}: ${t}`); }
+  for (const q of numAll) { const v = G.answerText({ ...q, unit: '×' }); for (const t of [`It is ${v}`, `The answer is ${v}.`, `= ${v}`, `x = ${v}`, `${v}.`]) like(q, t, v); if (q.unit && q.unit !== '×') like(q, `The answer is ${v} ${q.unit}`, `${v} ${q.unit}`); for (const t of [`It is not ${v}`, `It is ${v} or 99`]) if (G.grade(q, { v: t, u: q.unit }).answered) bad.push(`${q.id}: ${t}`); }
   assert.deepEqual(bad.slice(0, 20), []); const q = { id: 'm1', type: 'num', prompt: 'Area of the garden?', answer: 45, unit: 'm²', units: ['m²', 'm', 'cm²'], tol: 0 };
   for (const t of ['The area is 45 m²', 'Area = 45 m²', 'It’s 45 m².', 'It is forty-five']) assert.ok(G.grade(q, { v: t, u: 'm²' }).ok, t); assert.equal(G.grade(q, { v: 'The area is 45 m', u: '' }).frac, 0.5); assert.ok(!G.grade(q, { v: 'It is 54', u: 'm²' }).ok);
 });

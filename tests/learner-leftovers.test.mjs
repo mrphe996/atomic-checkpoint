@@ -119,3 +119,26 @@ test('no comment swallows the code behind it on the same line (COMMENT-GUARD-01)
     if (l.length < 6000 && /(?<![:'"`/\\])\/\/(?!\/).*\breturn\b[^.]*;\s*$/.test(l)) bad.push(`${f}:${i + 1}`); });
   assert.deepEqual(bad, []);
 });
+
+test('ANSWER-UNIT-01: the shown answer carries its unit, written as people write it', () => {
+  const a = (answer, unit, more = {}) => G.answerText({ type: 'num', prompt: 'Work it out.', answer, unit, bare: true, ...more }).replace(/\u00a0/g, ' ');
+  assert.deepEqual([[60, '$'], [-9, '$'], [2.5, '$'], [45, '°'], [40, '%'], [24, 'cm²'], [-3, '°C'], [1, 'litres'], [24, 'units²'], [8, '×'], [8, undefined]].map(([n, u]) => a(n, u)),
+    ['$60', '−$9', '$2.50', '45°', '40%', '24 cm²', '−3 °C', '1 litre', '24 square units', '8', '8']);
+  assert.equal(G.answerText({ type: 'steps', answer: 12, unit: 'cm' }), '12 cm');
+  for (const [v, unit, n] of [['1 unit', 'units', 1], ['22 pupil', 'pupils', 22], ['5 mile', 'miles', 5], ['5 mi', 'miles', 5], ['3 tins', 'tins', 3], ['4 food chain', 'food chains', 4], ['5 kms', 'km', 5], ['24 units²', 'square units', 24]]) assert.equal(G.grade({ type: 'num', prompt: 'How many?', answer: n, unit, units: [unit] }, { v, u: '' }).frac, 1, v);
+  assert.equal(G.grade({ type: 'num', prompt: 'How long?', answer: 5, unit: 'm', units: ['m'] }, { v: '5 ms', u: '' }).frac, 0.5);
+  const M = all.filter(q => q.st >= 17 && q.type === 'num' && q.unit && q.unit !== '×'); assert.ok(M.length > 1300);
+  assert.deepEqual(M.filter(q => !/[^\d.,\s−\/×^]/.test(G.answerText(q))).map(q => q.id), [], 'an answer with a unit shows it');
+  assert.deepEqual(M.filter(q => !G.grade(q, { v: G.answerText(q), u: '' }).ok).map(q => q.id + ' ' + G.answerText(q)).slice(0, 8), [], 'and typed as it is shown it is right');
+});
+
+test('ECHO-01: the words of the question alone are no answer to it', () => {
+  const q = { id: 'x1', type: 'explain', need: 2, prompt: 'Explain why the metal spoon feels colder than the wooden spoon.', rubric: [{ pt: 'metal is a good conductor', kw: ['metal|conduct'] }, { pt: 'it takes heat from the hand', kw: ['cold|heat'] }] };
+  for (const brief of [false, true]) { const m = t => G.grade({ ...q, brief }, t, brief).frac;
+    for (const t of [q.prompt, 'the metal spoon feels colder than the wooden spoon', 'Because the metal spoon feels colder than the wooden spoon.', 'Yes. I think the metal spoon feels colder than the wooden spoon!']) assert.equal(m(t), 0, t);
+    for (const t of ['The metal spoon feels colder than the wooden spoon because metal conducts heat.', 'the metal takes the heat out of her hand', 'The metal spoon feels colder than the wooden spoon. Heat goes into it.']) assert.equal(m(t), 1, t); }
+  const c = { ...q, brief: true, need: 1, prompt: 'Is it better to test each lamp three times or to test three lamps once? Explain.', rubric: [{ pt: 'each lamp three times', kw: ['each lamp three'] }] };
+  assert.equal(G.grade(c, 'to test each lamp three times', true).frac, 1, 'a choice out of the question is an answer');
+  assert.equal(G.grade({ ...c, prompt: 'Which lamp is the best one? Say why.', rubric: [{ pt: 'lamp', kw: ['lamp'] }] }, 'the best lamp', true).frac, 1);
+  const free = all.filter(x => x.type === 'explain' && !x.says && G.grade(x, x.prompt).frac > 0); assert.ok(free.length < 5, free.map(x => x.id).join(' '));
+});

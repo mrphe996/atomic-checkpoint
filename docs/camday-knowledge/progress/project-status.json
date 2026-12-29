@@ -167,13 +167,13 @@
   "log": "progress/coordination.md section 27"
  },
  "checkpoint": {
-  "status": "ON PRODUCTION since 28 Dec 2026 08:02 (+07), main bd6efbeb, by the owner's yes of 07:54",
+  "status": "ON PRODUCTION: V3 and V4 since 29 Dec 2026 18:46 (+07), main 74de5466, by the owner's yes of 18:32 (the first seventy papers stood there from 28 Dec 08:02)",
   "papers": 70,
   "sets": "A-E for Stage 6 and Stage 9, Mathematics, Science, English",
   "standard": "standards/checkpoint.md",
-  "version4": "sixty papers of Codex (all but Mathematics 9, which is V3) brought in on 29 Dec 2026, branch day-29dec, on staging; production waits for the owner",
-  "log": "progress/coordination.md sections 28, 29, 31 and 33"
+  "version4": "sixty papers of Codex (all but Mathematics 9, which is V3) brought in on 29 Dec 2026, on production since the same evening",
+  "log": "progress/coordination.md sections 28, 29, 31, 33 and 34"
  },
-  "moveOn70": {"status": "on staging since 29 Dec 2026, branch day-29dec; production waits for the owner", "rule": "standards/practice-levels.md; shared/practice-levels.js counts and countDone; public.may_open_level", "open": "one sentence of the terms", "log": "progress/coordination.md section 32"},
+  "moveOn70": {"status": "ON PRODUCTION since 29 Dec 2026, 18:46 (+07), main 74de5466", "rule": "standards/practice-levels.md; shared/practice-levels.js counts and countDone; public.may_open_level", "open": "the terms name it from 20 Jan 2027 on (web/legal/2027-01-20.*, standards/family-law.md); the letter to the families waits for the owner", "log": "progress/coordination.md section 32"},
   "homePage": {"status": "ON PRODUCTION since 29 Dec 2026, 07:00 (+07), main 553249a8", "form": "stage first, like the page before it, only the parts that a course has (owner, 28 Dec 21:08)", "code": "web/home.js, tools/build_stats.py, tools/i18n/app_home.py", "log": "progress/coordination.md section 30"}
 }

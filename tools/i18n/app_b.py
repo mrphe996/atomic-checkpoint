@@ -654,6 +654,7 @@ ROWS += [
     ("You haven't answered yet.", "Bạn chưa trả lời.", "لم تجب بعد.", "आपने अभी उत्तर नहीं दिया।", "你还没有作答。"),
     ("Please enter a number.", "Hãy nhập một số.", "أدخل عددًا من فضلك.", "कृपया एक संख्या लिखें।", "请输入一个数。"),
     ("Work it out and type one number, not a calculation.", "Hãy tính ra rồi gõ một số, không gõ phép tính.", "احسب ثم اكتب عددًا واحدًا، لا عملية حسابية.", "हल करके एक संख्या लिखें, गणना नहीं।", "请算出结果，只输入一个数，不要输入算式。"),
+    ("These are the words of the question. Now say why, in your own words.", "Đây là lời của câu hỏi. Bây giờ hãy nói lý do bằng lời của mình.", "هذه كلمات السؤال نفسه. اذكر السبب الآن بكلماتك أنت.", "ये प्रश्न के ही शब्द हैं। अब अपने शब्दों में कारण बताइए।", "这是题目中的原话。现在请用自己的话说出原因。"),
     ("Now choose a unit as well.", "Hãy chọn cả đơn vị nữa.", "اختر الوحدة أيضًا.", "अब इकाई भी चुनें।", "还要选一个单位。"),
     ("The value is right. Choose its unit as well.", "Giá trị đúng rồi. Hãy chọn cả đơn vị.", "القيمة صحيحة. اختر وحدتها أيضًا.", "मान सही है। इसकी इकाई भी चुनें।", "数值正确，请再选单位。"),
     ("The value is right but the unit is not. What unit is this quantity measured in?", "Giá trị đúng nhưng đơn vị chưa đúng. Đại lượng này đo bằng đơn vị nào?", "القيمة صحيحة لكن الوحدة غير صحيحة. بأي وحدة تُقاس هذه الكمية؟", "मान सही है पर इकाई नहीं। यह राशि किस इकाई में मापी जाती है?", "数值对了，单位不对。这个量用什么单位测量？"),

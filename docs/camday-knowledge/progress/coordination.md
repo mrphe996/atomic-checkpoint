@@ -927,3 +927,10 @@ Technical:
 - **The papers before V4** (the ones that are on production now) are kept privately in `content/private/cp/old-v2/`; they could come back as sets F-J if the owner wants more papers.
 - **For the release:** page (pictures `v4-...`, recordings, library), then all 70 rows `cp%` (Mathematics 9 was rebuilt with the same kit), `api` and `paper` at the same commit.
 
+## 34. Released on 29 Dec, 18:46 (+07), and what came after it (Claude, branch `day-29dec`)
+- **Production is 74de5466** (tree of ffd2249e) since 18:46, by the owner's yes of 18:32: Checkpoint V3 and V4, the repaired Unit Tests, lesson 1.1 without a plan, the 70 % of section 32. Pages, seventy rows, answer pack and functions equal staging (sums), 762 papers mark in full.
+- **Found on the way and mended in both projects:** a passed paper of Progress Check or Checkpoint is no finished unit (PAPER-UNIT-01, `20261229000200_papers_are_no_units.sql`).
+- **`dodo` does not exist on production** and was not created; `payos` is the only payment function there.
+- **Terms:** a change counts from 15 days after its letter. The next version lies in `web/legal/2027-01-20.{vi,en}.json` (one sentence about the 70 %), is announced on staging only, and counts by itself from its day on. Before the announcement goes to production the owner has to send the letter (`standards/family-law.md`).
+- **On staging since 29 Dec, evening, production waits for the owner:** every number answer is shown with its unit (ANSWER-UNIT-01); marking of the explanations: one rule of the marker (ECHO-01) and 167 patterns in 49 papers of the Progress Check, listed in the private notes (`content/private/pc2/patch-1229/`). No word of a question, a model answer or a mark scheme changed; 45,688 sample answers were marked before and after.
+- **For that release:** the page with `api` and `paper` at the same commit, then the function made by `patch-1229/gen.py` once for the rows (it changes a pattern only while it has its old length), then compare the sums of the 280 rows.
