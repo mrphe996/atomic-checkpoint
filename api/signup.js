@@ -25,18 +25,19 @@ async function hmac(text) {
 }
 const rpc = (name, body, f) => db('rpc/' + name, { method: 'POST', body }, f);
 
+const purpose = use => (use === 'reset' ? '|reset' : '');   // a code opens only what its letter speaks of: nobody gets at a password with a code "to confirm your address"
 const SUBJECT = { reset: c => `${c} là mã đặt lại mật khẩu Camday / is your Camday password code`, any: c => `${c} là mã xác nhận Camday / is your Camday code` };
 async function sendCode(email, f, { use = 'any', letter = true, echo = true } = {}) {   // use: what the code is for, told in the letter
   const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1e6).padStart(6, '0'), trial = env('SUPABASE_URL').startsWith('https://condufamthngjudcdtgs.'), reset = use === 'reset';
-  const r = await rpc('code_new', { p_email: email, p_hash: await hmac(`${email}|${code}`) }, f);
+  const r = await rpc('code_new', { p_email: email, p_hash: await hmac(`${email}|${code}${purpose(use)}`) }, f);
   if (r !== 'ok') return [429, { error: 'code_' + r }];
   if (letter) await db('email_outbox', { method: 'POST', prefer: 'return=minimal', body: { to_email: email, kind: 'code', subject: SUBJECT[use](code), data: { code, use },
     body: `Xin chào,\n\nMã ${reset ? 'đặt lại mật khẩu' : 'xác nhận'} Camday của bạn là ${code}. Mã dùng được trong 10 phút.\nCamday không bao giờ gọi điện hỏi mã này. Nếu bạn không yêu cầu, hãy bỏ qua email${reset ? ', mật khẩu cũ vẫn giữ nguyên' : ''}.\n\nHello,\n\nYour Camday ${reset ? 'password ' : ''}code is ${code}. It works for 10 minutes.\nCamday never calls to ask for it. If you did not ask for a code, ignore this email${reset ? ': your password stays as it is' : ''}.\n\nCamday` } }, f);
   return [200, { sent: true, ...(trial ? echo ? { echo: code } : { trial: true } : {}) }];
 }
-const goodCode = async (email, code, f) => /^\d{6}$/.test(String(code || '')) && rpc('code_check', { p_email: email, p_hash: await hmac(`${email}|${code}`) }, f);
-const ticketFor = async (email, now) => { const exp = now + 72e5; return `${exp}.${await hmac(`ticket|${email}|${exp}`)}`; };
-const goodTicket = async (email, ticket, now) => { const [exp, sig] = String(ticket || '').split('.'); return Number(exp) > now && sig === await hmac(`ticket|${email}|${exp}`); };
+const goodCode = async (email, code, f, use) => /^\d{6}$/.test(String(code || '')) && rpc('code_check', { p_email: email, p_hash: await hmac(`${email}|${code}${purpose(use)}`) }, f);
+const ticketFor = async (email, now, use) => { const exp = now + 72e5; return `${exp}.${await hmac(`ticket|${email}|${exp}${purpose(use)}`)}`; };
+const goodTicket = async (email, ticket, now, use) => { const [exp, sig] = String(ticket || '').split('.'); return Number(exp) > now && sig === await hmac(`ticket|${email}|${exp}${purpose(use)}`); };
 
 const consents = (uid, lid, base, agree, by) => base.map(kind => [kind, true]).concat(OPTIONAL.map(k => [k, agree[k] === true])).map(([kind, given]) => ({ parent_id: uid, learner_id: lid, kind, given, ...by }));
 const agreed = (b, parent) => { const a = b.agree && typeof b.agree === 'object' ? b.agree : {}; return a.terms === true && a.data === true && (!parent || a.parent === true) ? a : null; };
@@ -81,12 +82,12 @@ export async function handle(req, f = fetch, now = Date.now()) {
     return sendCode(e, f, { use: 'reset', letter: !!a, echo: !!a && now - Date.parse(a.at) < 864e5 });
   }
   if (b.action === 'check') {
-    if (!(await goodCode(e, b.code, f))) return [400, { error: 'bad_code' }];
-    return [200, { ticket: await ticketFor(e, now), taken: await rpc('email_used', { p_email: e }, f) === true }];
+    if (!(await goodCode(e, b.code, f, b.use))) return [400, { error: 'bad_code' }];
+    return [200, { ticket: await ticketFor(e, now, b.use), taken: await rpc('email_used', { p_email: e }, f) === true }];
   }
   if (b.action === 'newpass') {
     if (!goodPassword(b.password)) return [400, { error: 'weak_password' }];
-    if (!(await goodTicket(e, b.ticket, now))) return [403, { error: 'code_first' }];
+    if (!(await goodTicket(e, b.ticket, now, 'reset'))) return [403, { error: 'code_first' }];
     const a = await rpc('email_account', { p_email: e }, f); if (!a) return [404, { error: 'no_account' }];
     const r = await admin('/' + a.id, 'PUT', { password: b.password }, f); if (r.ok) return [200, { changed: true }];
     const bad = passwordError(await r.json().catch(() => ({}))); return bad ? [400, { error: bad }] : [502, { error: 'server' }];

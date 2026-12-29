@@ -4677,7 +4677,7 @@
     }
     function digits() {
       step('Type the code', null, Family.codeBox({ to: F.email, back: () => address(), send: () => Backend.resetCode(F.email),
-        check: async code => { const r = await Backend.signupCheck(F.email, code); if (!r.taken) return address(el('p', { class: 'banner adv', id: 'fpNone' }, 'There is no Camday account with this address. ', el('a', { href: '#signup' }, 'Sign up free'))); F.ticket = r.ticket; fresh(); } }),
+        check: async code => { const r = await Backend.signupCheck(F.email, code, 'reset'); if (!r.taken) return address(el('p', { class: 'banner adv', id: 'fpNone' }, 'There is no Camday account with this address. ', el('a', { href: '#signup' }, 'Sign up free'))); F.ticket = r.ticket; fresh(); } }),
         el('p', { class: 'muted authlead' }, 'No letter? Your account may use another address, for example the one of your parent.'));
     }
     function fresh() {

@@ -587,7 +587,7 @@
       async me() { if (!S) return null; try { await token(); const p = await rest(`profiles?id=eq.${uid()}`); profileCache = p[0]; const md = S.user.user_metadata || {}; return { user: { id: uid(), email: S.user.email, name: md.full_name || md.name || '' }, profile: p[0] }; } catch (e) { return null; } },
       // sign-up and the family's permissions (api/signup.js); reading them and switching one off go straight to the database
       signupCode: email => family({ action: 'code', email }),
-      signupCheck: (email, code) => family({ action: 'check', email, code }),
+      signupCheck: (email, code, use) => family({ action: 'check', email, code, use }),   // use: 'reset' for a forgotten password
       familyConfirm: f => family({ action: 'confirm', version: LEGAL, ...f }, true),
       askChoice: (lid, kind, code) => family({ action: 'choose', learner: lid, kind, code, version: LEGAL }, true),
       async choices(lid) { return rest(`consents?learner_id=eq.${lid}&order=id.desc&select=id,kind,given,actor,who,method,version,at`); },

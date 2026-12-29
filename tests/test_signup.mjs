@@ -110,13 +110,15 @@ const letter = T.email_outbox.at(-1); assert.deepEqual([letter.to_email, letter.
 n0 = mails(); assert.deepEqual(await reset('nobody@x.vn'), { sent: true, trial: true }); assert.deepEqual(await reset('an.nguyen@hanoi.students.camday.academy'), { sent: true, trial: true }); assert.equal(mails(), n0, 'no letter to strangers or to a school login');
 U.at = '2026-01-01T00:00:00Z'; assert.deepEqual(await reset('dad7@x.vn'), { sent: true, trial: true }, 'the trial site shows no code for an older account'); delete U.at;
 assert.equal(await err({ action: 'reset', email: 'dad7@x.vn' }), 'code_wait');
-r1 = await reset('dad7@x.vn'); const T1 = (await call({ action: 'check', email: 'dad7@x.vn', code: r1.echo }))[1]; assert.equal(T1.taken, true);
+r1 = await reset('dad7@x.vn'); assert.equal(await err({ action: 'check', email: 'dad7@x.vn', code: r1.echo }), 'bad_code', 'a code for a password signs nobody up'); const T1 = (await call({ action: 'check', email: 'dad7@x.vn', code: r1.echo, use: 'reset' }))[1]; assert.equal(T1.taken, true);
 const np = more => ({ action: 'newpass', email: 'dad7@x.vn', ticket: T1.ticket, password: 'new-password', ...more });
 assert.equal(await err(np({ password: 'short' })), 'weak_password'); assert.equal(await err(np({ password: 'leaked-pass' })), 'pwned_password'); assert.equal(await err(np({ ticket: undefined })), 'code_first');
 assert.equal(await err(np({ email: 'mum@x.vn' })), 'code_first', 'the ticket opens one address only'); assert.equal(U.password, 'old-password', 'no refusal changed anything');
 assert.deepEqual((await call(np()))[1], { changed: true }); assert.equal(U.password, 'new-password');
 assert.equal((await handle({ method: 'POST', headers: {}, body: np() }, f, Date.now() + 73e5))[1].error, 'code_first', 'two hours');
-const r2 = await verify('nobody2@x.vn'); assert.equal(await err({ action: 'newpass', email: 'nobody2@x.vn', ticket: r2.ticket, password: 'new-password' }), 'no_account');
+delete T.codes['dad7@x.vn']; const [, c2] = await call({ action: 'code', email: 'dad7@x.vn' }); assert.equal(await err({ action: 'check', email: 'dad7@x.vn', code: c2.echo, use: 'reset' }), 'bad_code', 'a code whose letter speaks of signing up');
+const s2 = (await call({ action: 'check', email: 'dad7@x.vn', code: c2.echo }))[1]; assert.equal(await err(np({ ticket: s2.ticket })), 'code_first', '… and its ticket change no password');
+const users = T.users; T.users = users.filter(u => u !== U); assert.equal(await err(np({})), 'no_account'); T.users = users;
 
 process.env.SUPABASE_URL = 'https://camrubtiydncxqyjmkja.supabase.co'; assert.deepEqual((await call({ action: 'code', email: 'z@x.vn' }))[1], { sent: true }, 'on production the code is only in the letter');
 assert.deepEqual([await reset('dad7@x.vn'), await reset('nobody@x.vn')], [{ sent: true }, { sent: true }], 'and nothing on the page tells the two apart');
