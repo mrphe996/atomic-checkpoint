@@ -527,7 +527,9 @@
       }
       case 'para': {
         // paragraph answer: length rules first, then the mark scheme (keyword fallback; the server can mark with AI)
-        const txt = String((r && typeof r === 'object' ? r.text : r) || ''); const st = paraStats(txt); out.stats = st;
+        // the task typed above the text does not count (skip: how its sentences begin), and nobody needs more than 4,000 characters, 700 words: the patterns must not meet a whole book (PARA-TIME-01)
+        const said = String((r && typeof r === 'object' ? r.text : r) || ''), last = q.skip ? [...said.matchAll(toRe(q.skip, 'gi'))].pop() : null, own = last ? said.slice(last.index + last[0].length).replace(/^[^.!?\n]*[.!?]?/, '') : said, txt = own.slice(0, 4000);
+        const st = paraStats(own); out.stats = st;
         if (!txt.trim()) { out.answered = false; out.fb.push('Write your answer in the box.'); break; }
         const [sMin] = q.sentences || [1], wMin = q.minWords || 0;
         // too short: practice asks for more before marking (answered = false); a test still credits what is there
@@ -737,14 +739,14 @@
 
 
   /* Mark a whole test paper. items carry pts; teacher-marked items are left pending. */
-  function scoreTest(items, answers) {
+  function scoreTest(items, answers, marks = {}) {   // marks: takes the whole result of each question, for a caller that needs more than the points
     let auto = 0; const per = {}; const pending = [];
     for (const q of items) {
       const r = answers[q.id];
       if (q.voided) { per[q.id] = { pts: q.pts, max: q.pts, voided: true }; auto += q.pts; continue; }   // withdrawn by an admin: full marks for everyone
       if (q.teacher && (r == null || (typeof r === 'string' && !r.trim()) || (r && typeof r === 'object' && 'text' in r && !String(r.text || '').trim()))) { per[q.id] = { pts: 0, max: q.pts }; continue; }   // nothing written: 0 marks, no marker needed
       if (q.teacher) { pending.push(q.id); const g = r != null ? grade(q, r, true) : null; per[q.id] = { pts: null, max: q.pts, teacher: true, suggest: g ? Math.round(q.pts * g.frac * 2) / 2 : 0 }; continue; }
-      const g = grade(q, r == null ? null : r, true);
+      const g = marks[q.id] = grade(q, r == null ? null : r, true);
       let frac = g.frac; if ((q.type === 'num' || q.type === 'scale') && !g.ok) frac = g.unitErr || ((g.accErr || g.formErr) && q.pts > 1) ? 0.5 : 0;   // a right value in the wrong form or accuracy: the method mark of a 2+ mark question
       if (q.type === 'mcq') frac = g.ok ? 1 : 0;
       const pts = Math.round(q.pts * frac * 100) / 100; per[q.id] = { pts, max: q.pts }; auto += pts;

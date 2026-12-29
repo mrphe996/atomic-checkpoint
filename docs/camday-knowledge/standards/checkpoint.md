@@ -33,5 +33,6 @@ Tests: `tests/checkpoint.test.mjs`, `tests/e2e_checkpoint.py` (fixtures only).
 - `mcq(m, prompt, options, right)` in the kit is only for "Circle …" and "Tick one …" of the original.
 - `work(…, via=[…])`: the last value before rounding stands in the list, too (ONE-LINE-01). The answer box of `work` reads a number with its sign, in figures or in words, and halves, thirds, hundreds; where "more" or "less" counts, ask in a gap.
 - An explanation: `say`, or `tell` when a point can be earned in several ways. The scripts of Science end with `soft(P)` and `deny(P)` (`py/sci6_end.py` is both; `py/sci9_deny.py`).
+- Writing (Paper 3): `skip:` says how the sentences of the task begin; what a learner types above his own text from the task is taken off once, before the points are looked for. A call of the server has about 2 s of processor time: time a changed paper with `content/private/cp/qa/p3mark.mjs <id> model|off|mix|task` (0.7 s is usual).
 - Kit and marker changed while authors worked: after any change of `tools/pc_fast.py`, `tools/cp_kit.py` or `shared/grade-core.js` run every script once more and read the mismatches.
 - `look` shows the drawings of the mark scheme, too: a blind reader uses the pictures in `web/media/papers/<id>/`.
