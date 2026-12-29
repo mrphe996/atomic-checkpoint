@@ -905,3 +905,5 @@ Technical:
 - **Marker:** ½ as one sign, .48 without its 0 and mixed numbers in algebra are read everywhere (`grade-core.js`, three equal copies): `api` and `paper` must go out with the page.
 - **Free account:** lesson 1.1 and the whole of Unit 3 (`PREVIEW`, `FREE_UNIT` in `web/core.js`).
 - **Ten lesson books** of the list in section 30 are printed again (148 pages); production needs `copy-in`.
+- **State on 29 Dec, 09:05 (+07):** `staging` is the head of `day-29dec`; its ten papers equal the private bodies (md5), the sealed pack has the 775 changed questions (two of them only got the words that the page had since 24 Dec), `api` marks all 762 papers with their own keys, none short. The whole test list is green (138 files, 251 script tests).
+- **For the release:** page first, then the ten rows `cp9-mat-…` (their pictures `v3-…` come with the page), `api` and `paper` at 9142d519, the whole answer pack from staging, `copy-in` for the ten books. GitHub answers a server that asks for more than about sixty files in a few minutes with 429: scan two courses at a time.
