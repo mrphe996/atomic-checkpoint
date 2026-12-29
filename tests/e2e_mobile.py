@@ -15,7 +15,7 @@ CHECK = r"""
   const vis = e => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && +s.opacity > 0.2; };
   const name = e => (e.id ? '#' + e.id : e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/)[0] : '')) + ' «' + (e.innerText || e.getAttribute('aria-label') || '').trim().slice(0, 24) + '»';
   const scroller = e => { for (let n = e.parentElement; n && n !== document.body; n = n.parentElement) if (/(auto|scroll)/.test(getComputedStyle(n).overflowX)) return n; return null; };
-  const ctl = [...document.querySelectorAll('a.btn,button,.btn,input,select,header a,header button')].filter(e => vis(e) && !e.closest('.confetti,.toast,.xptoast,.lvtoast,.fig,.player,.a4'));
+  const ctl = [...document.querySelectorAll('a.btn,button,.btn,input,select,header a,header button')].filter(e => vis(e) && !e.closest('.confetti,.toast,.xptoast,.lvtoast,.fig,.player,.a4,.geye'));   // .geye: the eye stands inside the field of the password
   for (const e of ctl) {
     const r = e.getBoundingClientRect();
     if (r.right > vw + 1 && !scroller(e)) bad.push(name(e) + ' runs off the screen');

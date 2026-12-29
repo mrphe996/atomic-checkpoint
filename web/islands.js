@@ -513,6 +513,40 @@ const voice = (world, kind, i) => `media/isles/s${world.key}/${kind}-${i}.mp3`;
       <text x="0" y="116" text-anchor="middle" class="isle-sub">${esc(tr(`${got} of ${units.length} expeditions done`))}</text></g>`;
     return s + '</svg>';
   }
+  /* ---------- the way into Camday (log in, sign up): five places of one world joined by the path of the map, the guide stands at the step on the screen ---------- */
+  // lv 1–6: the world of that stage, 7–9: squared paper, the way is a curve with its points. at: the place of the guide (1–5), 0 = no steps, the three guides together.
+  // W, H: the box in pixels (over 320 high = the tall picture with a name under each place). cast: the guides of Stages 7–9 (library drawings, 96 px). The guides of the subjects come in the order Science, Maths, English
+  const PAPER = { bg: '#EAF0FF', pat: 'paper' };
+  function way({ lv = 4, at = 0, W, H, cast, names = [], who = [0, 1, 2] }) {
+    const w = world(lv), T = w ? themeOf(w) : PAPER, tall = H > 320, dark = T.pat === 'stars', line = w ? '#FFFFFF' : 'rgb(59,111,208)';
+    const man = (i, s) => w ? guide(themeOf(world(lv + i * 10)), s) : `<g transform="scale(${s * .8}) translate(-48 -86)">${(cast || [])[i] || ''}</g>`;
+    let bg = w ? backdrop(T, W, H) : `<rect width="${W}" height="${H}" fill="${T.bg}"/><path d="${Array.from({ length: Math.ceil(W / 24) }, (_, i) => `M${i * 24 + 12} 0V${H}`).join('')}${Array.from({ length: Math.ceil(H / 24) }, (_, i) => `M0 ${i * 24 + 12}H${W}`).join('')}" stroke="rgb(201,215,246)" stroke-width="1.5"/>`;
+    const sun = (x, y, r) => (dark || !w ? '' : `<circle ${I} fill="rgb(255,229,85)" cx="${x}" cy="${y}" r="${r}"/>`), put = (x, y, s, g) => `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;
+    const land = (x, y, s, b, more = '') => put(x, y, s, w ? base(T, b) + more : `<ellipse cx="0" cy="24" rx="104" ry="14" fill="rgb(201,215,246)"/>`);
+    let g = '';
+    if (!at) {   // log in: the guides of the three subjects wait on one shore
+      const s = tall ? Math.min(W / 460, H / 460, 1.9) : Math.min(W / 330, H / 120) * .92, x = W / 2, y = tall ? H * .56 : H - 30 * s;
+      g += sun(W - 60 * s, 46 * s, 22 * s) + land(x, y, s * 1.55, 'long', prop(T.pat === 'paper' ? THEMES[6] : T, -78, .42) + prop(T.pat === 'paper' ? THEMES[6] : T, 80, .36));
+      if (tall && w) g += put(W * .2, H * .86, s * .8, vehicle(T)) + put(W * .8, H * .24, s * .5, base(T, 'round') + prop(T, 0, .7));
+      [[-88, 0, 1], [88, 0, 2], [0, 8, 0]].forEach(([dx, dy, i]) => { g += put(x + dx * s, y + dy * s, s, `<g class="is-bob">${man(i, i ? 1.05 : 1.2)}</g>`); });
+    } else {
+      const low = H - 84, high = 190, k = tall ? Math.min(W / 560, (low - high) / 400, 1.5) : 1, L = Math.min(W - 100, 560), P = tall   // the tall picture keeps its upper edge free for the words
+        ? (w ? [150, 412, 160, 418, 292] : [56, 148, 240, 332, 424]).map((x, i) => [W / 2 + (x - 280) * k, low - (low - high) * (w ? i / 4 : [.02, .2, .46, .72, .94][i])])
+        : [0, 1, 2, 3, 4].map(i => [(W - L) / 2 + L * i / 4, (H - 14) * (i % 2 ? .62 : .84)]);
+      const d = P.slice(1).reduce((a, [x1, y1], i) => { const [x0, y0] = P[i]; return a + (!w ? ` L${x1} ${y1}` : tall ? ` C${x0} ${(y0 + y1) / 2} ${x1} ${(y0 + y1) / 2} ${x1} ${y1}` : ` C${(x0 + x1) / 2} ${y0} ${(x0 + x1) / 2} ${y1} ${x1} ${y1}`); }, `M${P[0][0]} ${P[0][1]}`);
+      if (tall) g += sun(W - 70, 74, 32) + (w ? put(W / 2 + 206 * k, H - 40, .66 * k, vehicle(T)) : `<path d="M${W / 2 - 244 * k} ${high - 10}V${low + 44}H${W / 2 + 244 * k}" fill="none" ${I}/>`);
+      g += `<path d="${d}" fill="none" stroke="${line}" stroke-width="${tall ? 6 : 4}" stroke-dasharray="${w ? (tall ? '2 15' : '1 10') : 'none'}" stroke-linecap="round"/>`;
+      const kinds = ['round', 'rock', 'long', 'twin', 'round'], s = tall ? .72 * k : .25;
+      P.forEach(([x, y], i) => { const n = i + 1, done = n < at, here = n === at;
+        g += w ? land(x, y, s, kinds[i], tall ? prop(T, 74, .5) + (done ? `<path ${I} fill="none" d="M-52 6V-44"/><path ${I} fill="rgb(255,229,85)" d="M-52-44l26 8-26 8z"/>` : '') : '') : tall ? `<circle cx="${x}" cy="${y}" r="9" fill="${done || here ? 'rgb(255,229,85)' : '#FFFFFF'}" ${I}/>` : '';
+        if (!tall && !here) g += `<circle cx="${x}" cy="${y - 7}" r="11" fill="${done ? 'rgb(255,229,85)' : '#FFFFFF'}" ${I2}/>` + (done ? `<path d="M${x - 5} ${y - 7}l4 4 7-8" fill="none" ${I2}/>` : `<text class="way-n" x="${x}" y="${y - 2.5}" text-anchor="middle">${n}</text>`);
+        if (tall && names[i]) { const tw = names[i].length * 9.4 + 58; g += `<g transform="translate(${w ? x : x + tw / 2 + 8} ${w ? y + 40 * k : y + 14})"><rect x="${-tw / 2}" y="0" width="${tw}" height="32" rx="6" fill="${here ? 'rgb(255,229,85)' : '#FFFFFF'}" ${I2}/><circle cx="${-tw / 2 + 18}" cy="16" r="10" fill="${done || here ? '#222222' : '#FFFFFF'}" stroke="#222222" stroke-width="2"/>${done ? `<path d="M${-tw / 2 + 13.5} 16l3.5 3.5 6-7" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>` : `<text class="way-n${here ? ' on' : ''}" x="${-tw / 2 + 18}" y="20.5" text-anchor="middle">${n}</text>`}<text class="way-t" x="${-tw / 2 + 36}" y="21">${esc(names[i])}</text></g>`; }
+      });
+      const [x, y] = P[at - 1], team = tall ? who : who.slice(0, 1), n = team.length;   // the strip has room for one of them
+      team.forEach((i, j) => { g += put(x + (j - (n - 1) / 2) * 74 * k, y - (tall ? 4 * k : 6), 1, `<g class="is-bob">${man(i, tall ? (n > 1 ? 1.15 : 1.6) * k : Math.min(.82, (H - 14) / 88))}</g>`); });
+    }
+    return `<svg class="way" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${bg}${g}</svg>`;
+  }
   /* ---------- the stage badge: one per subject and stage, won with every Unit Test of the journey ---------- */
   const burst = (r, n, k) => { let d = ''; for (let i = 0; i < n * 2; i++) { const a = Math.PI * i / n - Math.PI / 2, rr = i % 2 ? r * k : r; d += (i ? 'L' : 'M') + (Math.cos(a) * rr).toFixed(1) + ' ' + (Math.sin(a) * rr).toFixed(1); } return d + 'Z'; };
   function journeyBadge(w, earned) {
@@ -737,5 +771,5 @@ const voice = (world, kind, i) => `media/isles/s${world.key}/${kind}-${i}.mp3`;
       host.append(track, h('p', { class: 'mintro' }, M.intro), body); };
     draw(); return true;
   }
-  return { prof: w => profOf(w)[1], world, map, mission, reporter, voice, journeyBadge, subjName, review, finaleText, winText, placeName, treasure: (claimed, k) => treasureArt(claimed, themeOf(world(k))), theme: themeOf, info, talk: talkOf, story, storyScene, turtle: (s, w) => guide(themeOf(w), s), music: Music, STAR_NAMES, thumb: (w, L, px) => { const a = info(w, L).art; return `<svg viewBox="-110 -110 220 160" width="${px || 120}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${base(themeOf(w), a[0])}${a[1]}</svg>`; } };
+  return { prof: w => profOf(w)[1], world, map, way, mission, reporter, voice, journeyBadge, subjName, review, finaleText, winText, placeName, treasure: (claimed, k) => treasureArt(claimed, themeOf(world(k))), theme: themeOf, info, talk: talkOf, story, storyScene, turtle: (s, w) => guide(themeOf(w), s), music: Music, STAR_NAMES, thumb: (w, L, px) => { const a = info(w, L).art; return `<svg viewBox="-110 -110 220 160" width="${px || 120}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${base(themeOf(w), a[0])}${a[1]}</svg>`; } };
 })();

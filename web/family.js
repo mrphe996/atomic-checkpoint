@@ -6,14 +6,14 @@
   const CFG = window.ATOMIC_CONFIG || {}, VERSION = CFG.legalVersion, YEAR = new Date().getFullYear(), age = by => (by ? YEAR - by : null);   // reached during this year: only the year of birth is known
   // [kind, title, what is sent and to whom] × Vietnamese, English
   const PURPOSES = [
+    ['weekly_report', 'Gửi báo cáo học tập cho cha mẹ', 'Email sau mỗi ngày con có học và khi con xong một unit. Khi có gói học, thêm báo cáo mỗi tuần và lời nhắc khi con nghỉ học vài ngày.',
+      'Study reports for the parent', 'An email after each day of study and when the child finishes a unit. With a plan, also a weekly report and a reminder when the child has not studied for some days.'],
     ['ai_text', 'Trợ lý AI đọc chữ con viết', 'Câu hỏi con gửi Tutor, lời luyện nói đã thành chữ và một số câu trả lời viết được gửi tới AI Claude của Anthropic (Hoa Kỳ) để trả lời và chấm. Tên, email và số điện thoại được bỏ trước khi gửi.',
       'The AI assistant reads what the child writes', 'Questions to the Tutor, speaking practice turned into text and some written answers go to the AI Claude of Anthropic (USA) to be answered and marked. Names, email addresses and phone numbers are taken out first.'],
     ['ai_photo', 'Trợ lý AI xem ảnh bài làm', 'Ảnh chụp lời giải viết tay được gửi tới Anthropic (Hoa Kỳ) để chỉ chỗ sai. Camday không lưu ảnh. Chỉ chụp vở, không chụp mặt.',
       'The AI assistant looks at photos of working', 'A photo of handwritten working goes to Anthropic (USA) to point out a mistake. Camday does not keep it. Photograph the book, not a face.'],
     ['voice', 'Dùng micro để luyện nói', 'Trình duyệt đổi giọng nói thành chữ, nên Google, Apple hoặc Microsoft có thể nhận âm thanh. Camday không ghi âm. Không bật thì con gõ chữ.',
       'Microphone for speaking practice', 'The browser turns the voice into text, so Google, Apple or Microsoft may receive the sound. Camday records nothing. Without it the child types.'],
-    ['weekly_report', 'Gửi báo cáo học tập cho cha mẹ', 'Email sau mỗi ngày con có học và khi con xong một unit. Khi có gói học, thêm báo cáo mỗi tuần và lời nhắc khi con nghỉ học vài ngày.',
-      'Study reports for the parent', 'An email after each day of study and when the child finishes a unit. With a plan, also a weekly report and a reminder when the child has not studied for some days.'],
     ['leaderboard', 'Cho bạn học khác thấy biệt danh của con', 'Trên bảng xếp hạng và trong nhóm bạn cùng học. Con còn phải tự bật. Không ai thấy họ tên, trường hay bài làm.',
       'Other learners may see the nickname', 'On leaderboards and among study friends. The child also has to switch it on. Nobody sees the full name, the school or the work.']];
   const WHO = { parent: ['Cha mẹ', 'Parent'], learner: ['Học sinh', 'Learner'], school: ['Nhà trường', 'School'], account: ['Trong Cài đặt', 'In Settings'] };
@@ -31,7 +31,7 @@
   for (const k of ['SpeechRecognition', 'webkitSpeechRecognition']) { const P = window[k] && window[k].prototype; if (!P || !P.start || P.camday) continue; const start = P.start; P.camday = true;
     P.start = function () { if (micOk()) return start.apply(this, arguments); micNote(); setTimeout(() => { if (this.onerror) this.onerror({ error: 'not-allowed' }); if (this.onend) this.onend({}); }, 0); }; }
 
-  window.AtomicFamily = function ({ LANG, modal, toast, errText, field, errBox, $main, render, go, vnd, courseNames, deleteFlow }) {
+  window.AtomicFamily = function ({ gateShell, LANG, modal, toast, errText, field, errBox, $main, render, go, vnd, courseNames, deleteFlow }) {
     const VI = LANG === 'vi', S = {};
     const bi = (vi, en) => (VI ? [vi] : [el('span', { lang: 'vi' }, vi), el('small', { class: 'bien', lang: 'en' }, en)]);
     const t2 = (vi, en) => (VI ? vi : `${vi} / ${en}`);
@@ -76,11 +76,14 @@
       add('data', 'suData', self ? 'Tôi đồng ý để Camday dùng tên gọi, năm sinh, lớp và kết quả học của tôi để dạy, chấm bài và báo tiến độ.' : 'Tôi đồng ý để Camday dùng tên gọi, năm sinh, lớp và kết quả học của con để dạy, chấm bài và báo tiến độ.',
         self ? 'I agree that Camday uses what to call me, my year of birth, school year and results to teach, mark and show progress.' : 'I agree that Camday uses what to call the child, the year of birth, school year and results to teach, mark and show progress.',
         el('span', { class: 'doclinks' }, link('privacy', 'Bảo vệ dữ liệu cá nhân', 'Personal data'), link('privacy-kids', 'Bản cho con', 'For learners')));
-      const opts = PURPOSES.map(([k, vi, vd, en, ed]) => { const [c, l] = tick('suOpt-' + k, was[k], vi, en, el('small', { class: 'why2' }, ...bi(vd, ed))); box[k] = c; return l; });
-      const node = nt('div', { class: 'agree', id: 'agreeForm' }, el('h2', {}, ...bi('Cần để học', 'Needed to learn')), ...need,
-        el('h2', {}, ...bi('Tuỳ bạn: bật mục nào cũng được, không bật vẫn học đủ', 'Your choice: learning works fully without them')), ...opts,
+      // each choice is one line with a switch. What it means opens when it is switched on, or with the ? beside it, so nobody says yes without having read it
+      const opts = PURPOSES.map(([k, vi, vd, en, ed]) => { const [c, l] = tick('suOpt-' + k, was[k], vi, en, el('small', { class: 'why2' }, ...bi(vd, ed))), row = el('div', { class: 'agrow' + (c.checked ? ' on' : '') }, l); box[k] = c; c.onchange = () => row.classList.toggle('on', c.checked);
+        row.append(el('button', { type: 'button', class: 'agmore', 'aria-expanded': 'false', 'aria-label': t2('Xem giải thích: ', 'What this means: ') + t2(vi, en), onclick: ev => ev.currentTarget.setAttribute('aria-expanded', String(row.classList.toggle('open'))) }, '?')); return row; });
+      const needs = nt('div', { class: 'agree agbox' }, ...need), free = nt('div', { class: 'agree agbox' }, ...opts);   // the sign-up shows them on two screens, the page for an account from before on one
+      const node = nt('div', { class: 'agree', id: 'agreeForm' }, el('h2', {}, ...bi('Cần để học', 'Needed to learn')), needs,
+        el('h2', {}, ...bi('Tuỳ bạn: bật mục nào cũng được, không bật vẫn học đủ', 'Your choice: learning works fully without them')), free,
         el('p', { class: 'muted' }, ...bi('Bạn đổi ý lúc nào cũng được ở Cài đặt → Quyền dữ liệu của con.', 'You can change your mind at any time in Settings → Your child’s data choices.')));
-      return { node, read: () => Object.fromEntries(Object.keys(box).map(k => [k, box[k].checked])), missing: () => (box.terms.checked && box.data.checked && (self || box.parent.checked) ? '' : t2('Hãy tích các ô ở phần “Cần để học”.', 'Please tick the boxes under “Needed to learn”.')) };
+      return { node, need: needs, opts: free, read: () => Object.fromEntries(Object.keys(box).map(k => [k, box[k].checked])), missing: () => (box.terms.checked && box.data.checked && (self || box.parent.checked) ? '' : t2('Hãy tích đủ các ô cần để học.', 'Please tick every box that is needed to learn.')) };
     }
 
     /* ---------- six digits by e-mail ---------- */
@@ -105,30 +108,31 @@
 
     /* ---------- the child's own screen (7 to 15, first visit), and the learner's own at 16 ---------- */
     function childGate() {
-      const l = learner(), m = $main(), e = errBox(), asked = S.asked === l.id;
+      const l = learner(), e = errBox(), asked = S.asked === l.id, point = (ic, vi, en) => el('li', {}, el('span', { 'aria-hidden': 'true' }, ic), el('span', {}, ...bi(vi, en)));
       const answer = yes => async ev => { const b = ev.currentTarget; b.disabled = true; e.textContent = '';
         try { await Backend.childSays(l.id, yes); if (!yes) { S.asked = l.id; render(); return; }
           await Core.boot(); let p = null; try { p = JSON.parse(localStorage.getItem('camday.placement') || 'null'); localStorage.removeItem('camday.placement'); } catch (x) { }   // a quiz taken while signing up waited here, not on the server
           if (p && p.lid === l.id) { (Core.S.states = Core.S.states || {}).placement = p.pl; Backend.saveProgress(l.id, 'placement', p.pl).catch(() => { }); }
           toast(t2(`Chào mừng ${l.nickname}!`, `Welcome, ${l.nickname}!`)); if (!/^#stage-/.test(location.hash)) go('home'); render(); } catch (x) { b.disabled = false; e.textContent = say(x); } };
-      m.append(nt('section', { class: 'card narrow childgate', id: 'childGate' }, el('h1', {}, ...bi(`Chào ${l.nickname}!`, `Hello ${l.nickname}!`)),
-        asked ? el('p', { class: 'banner info', id: 'childAsk' }, ...bi('Không sao cả. Con cứ hỏi cha mẹ điều con muốn biết. Khi nào sẵn sàng, con bấm “Con đồng ý”.', 'That is fine. Ask your parents whatever you want to know. When you are ready, press “Yes, I agree”.')) : null,
-        el('p', {}, ...bi('Cha mẹ đã mở tài khoản này để con học. Trước khi bắt đầu, Camday muốn hỏi con.', 'Your parent opened this account for you to learn. Before you start, Camday wants to ask you.')),
-        el('ul', { class: 'gatelist' }, el('li', {}, ...bi('Camday giữ tên gọi, câu trả lời và điểm của con để chấm bài và giúp con.', 'Camday keeps what to call you, your answers and your marks, to check your work and help you.')),
-          el('li', {}, ...bi('Bạn khác không thấy con, trừ khi cha mẹ cho phép và con muốn.', 'Other learners do not see you, unless your parent allows it and you want it.')),
-          el('li', {}, ...bi('Con đổi ý lúc nào cũng được. Con chỉ cần nói với cha mẹ.', 'You can change your mind at any time. Just tell your parent.'))),
-        el('p', {}, el('a', { href: '#privacy-kids' }, ...bi('Đọc thêm, bằng lời dễ hiểu', 'Read more, in simple words'))),
-        el('p', { class: 'lex' }, ...bi('Con có muốn học trên Camday không?', 'Do you want to learn on Camday?')), e,
-        el('div', { class: 'btnrow' }, el('button', { class: 'btn primary big', type: 'button', id: 'childYes', onclick: answer(true) }, ...bi('Con đồng ý', 'Yes, I agree')), el('button', { class: 'btn ghost', type: 'button', id: 'childNo', onclick: answer(false) }, ...bi('Con muốn hỏi thêm', 'I want to ask first'))),
-        el('p', { class: 'muted' }, ...bi('Con chưa đồng ý thì Camday chưa lưu việc học nào.', 'Until you say yes, Camday saves no learning.')),
-        el('p', { class: 'muted' }, t2('Dành cho cha mẹ', 'For the parent'), ': ', el('a', { href: '#plans' }, t2('gói học', 'plans')), ' · ', el('a', { href: '#settings' }, t2('Cài đặt', 'Settings')))));
+      show(nt('section', { class: 'card authcard childgate', id: 'childGate' }, el('h1', {}, ...bi(`Chào ${l.nickname}!`, `Hello ${l.nickname}!`)),
+        asked ? el('p', { class: 'banner info', id: 'childAsk' }, ...bi('Không sao cả. Con cứ hỏi cha mẹ điều con muốn biết. Khi nào sẵn sàng, con bấm “Con đồng ý”.', 'That is fine. Ask your parents whatever you want to know. When you are ready, press “Yes, I agree”.'))
+          : el('p', { class: 'muted' }, ...bi('Cha mẹ đã mở tài khoản này để con học. Trước khi bắt đầu, Camday muốn hỏi con.', 'Your parent opened this account for you to learn. Before you start, Camday wants to ask you.')),
+        el('ul', { class: 'gatelist' }, point('📒', 'Camday giữ tên gọi, câu trả lời và điểm của con để chấm bài và giúp con.', 'Camday keeps what to call you, your answers and your marks, to check your work and help you.'),
+          point('🔒', 'Bạn khác không thấy con, trừ khi cha mẹ cho phép và con muốn.', 'Other learners do not see you, unless your parent allows it and you want it.'),
+          point('💬', 'Con đổi ý lúc nào cũng được. Con chỉ cần nói với cha mẹ.', 'You can change your mind at any time. Just tell your parent.')),
+        el('p', { class: 'authalt' }, el('a', { href: '#privacy-kids' }, ...bi('Đọc thêm, bằng lời dễ hiểu', 'Read more, in simple words'))),
+        el('p', { class: 'muted small' }, ...bi('Con chưa đồng ý thì Camday chưa lưu việc học nào.', 'Until you say yes, Camday saves no learning.'), ' ', t2('Dành cho cha mẹ', 'For the parent'), ': ', el('a', { href: '#plans' }, t2('gói học', 'plans')), ' · ', el('a', { href: '#settings' }, t2('Cài đặt', 'Settings'))),
+        el('div', { class: 'btnrow gbar gask' }, el('p', { class: 'lex' }, ...bi('Con có muốn học trên Camday không?', 'Do you want to learn on Camday?')), e,
+          el('button', { class: 'btn primary', type: 'button', id: 'childYes', onclick: answer(true) }, ...bi('Con đồng ý', 'Yes, I agree')), el('button', { class: 'btn ghost', type: 'button', id: 'childNo', onclick: answer(false) }, ...bi('Con muốn hỏi thêm', 'I want to ask first')))));
     }
+    // these pages stand in the world of the learner's own stage, its three guides in the picture
+    const show = card => { const G = gateShell(card, 'family'), lv = Core.levelOf(Core.STAGE) || 4; $main().append(G.node); G.set({ lv, stage: lv, at: 0 }); };
     function sixteenPage() {
-      const l = learner(), m = $main(), e = errBox(), rows = PURPOSES.map(([k, vi, vd, en, ed]) => [k, ...tick('own-' + k, false, vi.replace('của con', 'của em').replace('con', 'em'), en, el('small', { class: 'why2' }, ...bi(vd, ed)), Core.may(k) ? el('small', { class: 'tag' }, t2('đang bật', 'on now')) : null)]);
+      const l = learner(), e = errBox(), rows = PURPOSES.map(([k, vi, vd, en, ed]) => [k, ...tick('own-' + k, false, vi.replace('của con', 'của em').replace('con', 'em'), en, el('small', { class: 'why2' }, ...bi(vd, ed)), Core.may(k) ? el('small', { class: 'tag' }, t2('đang bật', 'on now')) : null)]);
       const save = el('button', { class: 'btn primary', type: 'button', id: 'ownSave', onclick: async () => { save.disabled = true; e.textContent = ''; try { await Backend.turned16(l.id, rows.filter(r => r[1].checked).map(r => r[0])); await Core.boot(); toast(t2('Đã lưu lựa chọn của em.', 'Your choices are saved.')); go('home'); render(); } catch (x) { save.disabled = false; e.textContent = say(x); } } }, ...bi('Em đã đủ 16 tuổi. Lưu lựa chọn của em', 'I am 16 or over. Save my choices'));
-      m.append(nt('section', { class: 'card narrow agree', id: 'sixteen' }, el('h1', {}, ...bi('Từ 16 tuổi, em tự quyết định về dữ liệu của mình', 'From 16 you decide about your own data')),
+      show(nt('section', { class: 'card authcard', id: 'sixteen' }, el('h1', {}, ...bi('Từ 16 tuổi, em tự quyết định về dữ liệu của mình', 'From 16 you decide about your own data')),
         el('p', {}, ...bi('Trước đây cha mẹ chọn thay em. Bây giờ em chọn lại từng mục. Mục nào không tích sẽ tắt. Camday báo cho cha mẹ biết em đã nhận quyền này.', 'Until now a parent chose for you. Now you choose each point again. What you do not tick is switched off. Camday tells your parent that you have taken this over.')),
-        ...rows.map(r => r[2]), el('p', {}, link('privacy', 'Bảo vệ dữ liệu cá nhân', 'Personal data'), ' · ', link('terms', 'Điều khoản', 'Terms')), e, save));
+        el('div', { class: 'agbox' }, ...rows.map(r => r[2])), el('p', {}, link('privacy', 'Bảo vệ dữ liệu cá nhân', 'Personal data'), ' · ', link('terms', 'Điều khoản', 'Terms')), e, el('div', { class: 'btnrow gbar' }, save)));
     }
 
     /* ---------- an account a child made before these rules: a parent stands behind it ---------- */
@@ -136,8 +140,8 @@
     const staff = () => { const p = (Core.S.me || {}).profile || {}; return ['admin', 'marker'].includes(p.role) || !!Core.S.org; };
     const overdue = () => !!(CFG.familyBy && new Date() >= new Date(CFG.familyBy));
     function confirmPage() {
-      const l = learner(), m = $main(); if (!needsParent(l)) return go('settings');
-      const F = S.conf = S.conf || {}, e = errBox(), card = nt('section', { class: 'card narrow', id: 'familyConfirm' }); m.append(card);
+      const l = learner(); if (!needsParent(l)) return go('settings');
+      const F = S.conf = S.conf || {}, e = errBox(), card = nt('section', { class: 'card authcard', id: 'familyConfirm' }); show(card);
       const form = () => { const name = el('input', { type: 'text', id: 'cfName', autocomplete: 'name', maxlength: 80, value: F.name || '' }), email = el('input', { type: 'email', id: 'cfEmail', autocomplete: 'email', value: F.email || l.parent_email || '' }), A = agreeForm({ was: F.agree });
         card.replaceChildren(el('h1', {}, ...bi('Cha mẹ xác nhận tài khoản của con', 'A parent confirms this account')),
           el('p', {}, ...bi(`Tài khoản của ${l.nickname} được mở trước khi có quy định mới. Học sinh dưới 16 tuổi cần cha, mẹ hoặc người giám hộ đứng tên và đồng ý. Kết quả học của con được giữ nguyên.`, `The account of ${l.nickname} was opened before the new rules. For a learner under 16 a parent or guardian has to stand behind it and agree. All results are kept.`)),

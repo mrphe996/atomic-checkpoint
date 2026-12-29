@@ -189,6 +189,7 @@
   function navLink(href, label, on) { return el('a', { href: '#' + href, class: on ? 'on' : '', 'aria-current': on ? 'page' : null }, label); }
   function shell(opts) {
     const me = Core.S.me, r = location.hash.slice(1) || (me ? 'home' : 'welcome'); const app = document.getElementById('app'); app.innerHTML = '';
+    document.body.classList.remove('gate', 'g-signin', 'g-signup');
     const area = r.startsWith('v-') || r.startsWith('rd-') || r.startsWith('vw-') || r.startsWith('sp-') || r.startsWith('ex-') || r.startsWith('gr-') || r.startsWith('ws-') || r.startsWith('lab-') || /^u-\d+$/.test(r) || /^stage-\d+$/.test(r) || /^checkout-\d+$/.test(r) || r === 'map' || r === 'xp' || r === 'level' ? 'course' : r === 'bank' || r === 'topic' || r === 'drill' ? 'bank' : r === 'test' || r === 'tests' || r === 'result' || r === 'remedial' || r === 'final' || /^f(x|res)-\d+$/.test(r) ? 'test' : r === 'profile' || r === 'cert' ? 'profile' : r === 'board' ? 'board' : r === 'home' ? 'home' : r === 'challenge' || /^ch[lxpr]-/.test(r) ? 'challenge' : r === 'games' || /^game-/.test(r) ? 'games' : r;
     const right = el('span', { class: 'topright' });
     let nav;
@@ -4330,31 +4331,31 @@
   const field = (label, input, hint) => el('label', { class: 'field' }, el('span', {}, label), input, hint ? el('small', { class: 'muted' }, hint) : null);
   const errBox = () => el('p', { class: 'err', role: 'alert' });
   const narrow = (...kids) => el('section', { class: 'card narrow' }, ...kids);
-  /* ---------- log in / sign up: the form on the left, a panel of library drawings on the right ---------- */
-  const artOf = (e, size) => (window.CamEmoji && CamEmoji.el(CamEmoji.name(e) || '', size)) || el('span', { class: 'artfb' }, e);
-  const authMark = () => el('a', { href: '#welcome', class: 'authmark', 'aria-label': 'Camday – introduction' }, el('img', { src: 'camday_logo.svg', width: 130, height: 30, alt: 'Camday' }));
-  const AUTH_ART = {
-    signin: { t: 'Welcome back!', d: 'Your lessons, questions and progress in every subject are waiting for you.' },
-    signup: { t: 'Learn a little every day', d: 'Start free: Units 1 and 3 of your stage are open in all three subjects.' },
-  };
-  // three subjects take turns in the middle of the panel: each has its colour, a big drawing, three drawings on an orbit and a few floating words
-  const AUTH_SUBJ = [
-    { k: 'sci', name: 'Science', big: '🔬', orbit: ['🧪', '🌱', '🧲'], words: ['H₂O', 'cells', 'forces'] },
-    { k: 'math', name: 'Mathematics', big: '📐', orbit: ['🧮', '📊', '📏'], words: ['a² + b²', '½ + ¼', 'π'] },
-    { k: 'esl', name: 'English', big: '📖', orbit: ['💬', '🎧', '🔤'], words: ['Hello!', 'ABC', 'read'] },
-  ];
-  function authArt(kind) {
-    const A = AUTH_ART[kind];
-    return el('aside', { class: 'authart', 'aria-hidden': 'true' },
-      el('div', { class: 'aa-pills' }, ...AUTH_SUBJ.map((S, i) => el('span', { class: 'aa-pill ' + S.k + ' p' + i }, S.name))),
-      el('div', { class: 'aa-scene' }, el('span', { class: 'aa-blob b1' }), el('span', { class: 'aa-blob b2' }),
-        ...AUTH_SUBJ.map((S, i) => el('div', { class: 'aa-subj ' + S.k + ' s' + i },
-          el('div', { class: 'aa-ring' }, ...S.orbit.map((e, j) => el('span', { class: 'aa-orb o' + j }, el('span', { class: 'aa-orb-in' }, artOf(e, 40))))),
-          el('div', { class: 'aa-big' }, artOf(S.big, 120)),
-          ...S.words.map((w, j) => el('span', { class: 'aa-word w' + j }, w))))),
-      el('h2', {}, A.t), el('p', {}, A.d));
+  /* ---------- log in, sign up, forgotten password: the way into Camday. The picture is a world of the courses; the five steps of the sign-up are five places in it, and the guide stands at the one on the screen ---------- */
+  const castOf = lv => (lv < 7 ? null : ['science', 'maths', 'esl'].map(x => Art.svg(CAST[x][lv], 96, '').replace(CAST[x][lv] === 'astronaut' ? /<rect[^>]*>/ : /$^/, '')));   // the astronaut comes with a night sky of his own
+  // the guide of a course on the colour of its world
+  function worldPic(k) {
+    const lv = Core.levelOf(k), w = Islands.world(k), T = w && Islands.theme(w), c = stageChar(k >= 20 ? 'esl' : k >= 10 ? 'maths' : 'science', k, lv);
+    return el('span', { class: 'gworld' + (w ? '' : ' paper'), 'aria-hidden': 'true', style: w ? `background:${T.bg.replace(/#(..)(..)(..)/, (m, r, g, b) => `rgb(${parseInt(r, 16)},${parseInt(g, 16)},${parseInt(b, 16)})`)}` : null, html: w ? c.svg : castOf(lv)[k >= 20 ? 2 : k >= 10 ? 1 : 0] });
   }
-  const authShell = (kind, card) => el('div', { class: 'authwrap authsplit' }, card, authArt(kind));
+  function gateShell(card, kind = 'signin') {
+    const pic = el('div', { class: 'gpic' }), cap = el('div', { class: 'gcap' }), art = el('aside', { class: 'gart', 'aria-hidden': 'true' }, pic, cap), now = { lv: 1 + new Date().getDate() % 6, at: 0 };   // log in: another world every day
+    const paint = () => { const W = art.clientWidth, H = art.clientHeight; if (W && H) pic.innerHTML = Islands.way({ ...now, W, H, cast: castOf(now.lv), names: (now.names || []).map(TR) }); };
+    document.getElementById('wrap').classList.add('authpage'); document.body.classList.add('gate', 'g-' + kind); new ResizeObserver(paint).observe(art);
+    return { node: el('div', { class: 'gatebox' }, art, card), set(o) {
+      Object.assign(now, o); if (!now.lv) now.lv = 4; requestAnimationFrame(paint); const T = now.stage && Islands.world(now.stage) && [0, 10, 20].map(x => Islands.theme(Islands.world(now.stage + x)));   // the picture waits for the step beside it to be drawn: only then its size is right
+      cap.replaceChildren(...(T ? [el('b', { 'data-notr': '1' }, Islands.placeName(Islands.world(now.stage))), ...T.map((t, i) => el('span', {}, el('b', {}, t.guide), ' ', ['Science', 'Mathematics', 'English'][i]))]
+        : now.at ? [el('b', {}, 'Learn a little every day'), el('span', {}, `Start free: Units ${FREE_TWO} of your stage are open in all three subjects.`)] : [el('b', {}, 'Welcome back!'), el('span', {}, 'Your lessons, questions and progress in every subject are waiting for you.')]));
+    } };
+  }
+  const gateTab = (n, name) => el('p', { class: 'gtab' }, el('span', { class: 'sr-only' }, n), el('b', { 'aria-hidden': 'true' }, n.replace(/\D+/g, ' ').trim().replace(' ', '/')), ' ', name);
+  const gateBar = (back, ...kids) => el('div', { class: 'btnrow between gbar' }, back ? el('button', { class: 'btn ghost gback', type: 'button', 'aria-label': 'Back', onclick: back }, '←') : null, ...kids);
+  // a password can be looked at while it is typed
+  function eyeField(label, input, hint) {
+    const b = el('button', { type: 'button', class: 'geye', 'aria-label': 'Show the password', 'aria-pressed': 'false', onclick: () => { const on = input.type === 'password'; input.type = on ? 'text' : 'password'; b.setAttribute('aria-pressed', String(on)); input.focus(); },
+      html: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12c2.6-4.7 6-7 10-7s7.400 2.300 10 7c-2.600 4.700-6 7-10 7s-7.400-2.300-10-7z"/><circle cx="12" cy="12" r="3"/></svg>' });
+    return el('div', { class: 'geyebox' }, field(label, input, hint), b);
+  }
 
   /* ---------- the introduction page for visitors: web/home.js ---------- */
   // a visitor opens the chosen course at one lesson: its film or its practice; the menu shows what is locked
@@ -4398,7 +4399,7 @@
   }
   // ---- sign-up (B2C): account → about you and your school → choose ONE stage → choose a plan (one subject or the whole stage) ----
   const SCHOOL_YEARS = [['Year 1 / Kindergarten', 1], ['Year 2 / Grade 1', 2], ['Year 3 / Grade 2', 3], ['Year 4 / Grade 3', 4], ['Year 5 / Grade 4', 5], ['Year 6 / Grade 5', 6], ['Year 7 / Grade 6', 7], ['Year 8 / Grade 7', 8], ['Year 9 / Grade 8', 9], ['Year 10 / Grade 9', 9], ['Other', 0]];
-  const SUBJ_NAME = k => (k >= 20 ? 'English (ESL)' : k >= 10 ? 'Mathematics' : 'Science'), SUBJ_ICON = k => (k >= 20 ? '🗣' : k >= 10 ? '📐' : '🔬');
+  const SUBJ_NAME = k => (k >= 20 ? 'English (ESL)' : k >= 10 ? 'Mathematics' : 'Science'), SHORT_NAME = k => (k >= 20 ? 'English' : SUBJ_NAME(k)), SUBJ_ICON = k => (k >= 20 ? '🗣' : k >= 10 ? '📐' : '🔬');
   const priceNum = s => Number(String(s).replace(/[^\d.]/g, '')) || 0;
   const money = (n, like) => { const m = String(like).match(/^(\D*)[\d.,]+(.*)$/) || ['', '', '']; return m[1] + n.toLocaleString('en-GB') + m[2]; };
   const BUNDLE = () => (window.ATOMIC_CONFIG || {}).bundlePrice || 'US$119';
@@ -4407,9 +4408,10 @@
   const lvName = lv => (lv <= 6 ? 'Cambridge Primary' : 'Cambridge Lower Secondary');
   function viewSignup() {
     const m = $main(); const e = errBox(); const F = UI.su = UI.su || { step: 1 };
-    const card = el('section', { class: 'card narrow signup authcard' }); m.append(authShell('signup', card)); document.getElementById('wrap').classList.add('authpage');
+    const card = el('section', { class: 'card signup authcard' }), G = gateShell(card, 'signup'); m.append(G.node);
     const { bi, t2, nt } = Family;
-    const dots = () => el('div', { class: 'steps', 'aria-label': `Step ${F.step} of 5` }, ...[1, 2, 3, 4, 5].map(i => el('span', { class: i < F.step ? 'done' : i === F.step ? 'on' : '' }, String(i))));
+    const PLACES = () => ['Account', F.who === 'self' ? 'About you' : 'Your child', 'Stage', 'Permissions', 'Subjects'];
+    const dots = () => gateTab(`Step ${F.step} of 5`, PLACES()[F.step - 1]), go1 = (id, on, text = 'Next') => el('button', { class: 'btn primary', type: 'button', id, onclick: on }, text, el('span', { class: 'arr' }, ' →'));
     const next = () => { e.textContent = ''; F.step++; draw(); }, back = () => { e.textContent = ''; F.step--; draw(); };
     let at = null;   // the step on the screen
     const open = lv => Core.subjectKeys(lv).filter(k => !Core.stageLocked(k));
@@ -4419,7 +4421,6 @@
       const P = F.pl, lv = P.from, pv = lv - 1;
       const done = g => { if (Object.keys(P.done || {}).length) F.plDone = { quiz_stage: pv, at: new Date().toISOString(), results: P.done };   // kept with the account once it exists
         F.pl = null; if (g !== F.stage) { F.stage = g; F.plan = null; F.pick = null; } next(); };
-      const backBtn = () => el('button', { class: 'btn ghost', type: 'button', onclick: () => { F.pl = null; draw(); } }, '← Back');
       const D = P.done = P.done || {}, any = Object.keys(D).length > 0, left = open(pv).filter(k => !D[k]);
       // the quiz runs in its own box over the page (X closes it at any time); the card behind keeps the subject list
       const inBox = P.phase !== 'offer';
@@ -4440,13 +4441,11 @@
       }
       if (P.phase === 'offer' || inBox) {
         card.append(dots(), el('h1', {}, any ? 'Your quiz results' : `Check your Stage ${pv} first?`),
-          el('p', { class: 'muted' }, `A short quiz (about 15–20 minutes) for each subject, with questions from every Stage ${pv} unit. It shows which units you know well before you start Stage ${lv}. Take one, two or all three quizzes – or skip them.`),
+          el('p', { class: 'muted' }, `A short quiz for each subject, about 15–20 minutes. It shows which Stage ${pv} units you know well. Take one, two or all three, or skip them.`),
           el('div', { class: 'su-plans pl-subj', role: 'group', 'aria-label': 'Quiz subject' }, ...open(pv).map(k => el('button', { type: 'button', class: 'su-plan subj' + (D[k] ? ' on' : ''), 'data-pl': k, onclick: () => { if (D[k]) { P.k = k; P.res = D[k]; P.phase = 'result'; draw(); } else start(k); } },
-            el('span', { class: 'su-pi', 'aria-hidden': 'true' }, SUBJ_ICON(k)), el('span', { class: 'su-pt' }, el('b', {}, `${SUBJ_NAME(k)} quiz`), el('small', {}, D[k] ? `Done · ${D[k].pct}% · see the result` : `Stage ${pv} units`)),
-            D[k] ? el('b', { class: 'su-pp' + (D[k].pct < 50 ? ' pl-lowp' : '') }, D[k].pct + '%') : null))),
-          e, el('div', { class: 'btnrow between' }, backBtn(),
-            any ? el('button', { class: 'btn ghost', type: 'button', id: 'plRedo2', onclick: () => { P.phase = 'confirm'; draw(); } }, `Study Stage ${pv} again`) : null,
-            el('button', { class: 'btn primary', type: 'button', id: 'plSkip', onclick: () => done(lv) }, any ? `Continue to Stage ${lv}` : `Skip – go to Stage ${lv}`, el('span', { class: 'arr' }, ' →'))));
+            worldPic(k), el('b', {}, SHORT_NAME(k)), D[k] ? el('small', { class: 'su-pp' + (D[k].pct < 50 ? ' pl-lowp' : '') }, `${D[k].pct}%`) : el('small', {}, 'Start the quiz')))),
+          any ? el('p', {}, el('button', { class: 'btn small ghost', type: 'button', id: 'plRedo2', onclick: () => { P.phase = 'confirm'; draw(); } }, `Study Stage ${pv} again`)) : '', e,
+          gateBar(() => { F.pl = null; draw(); }, go1('plSkip', () => done(lv), any ? `Continue to Stage ${lv}` : `Skip – go to Stage ${lv}`)));
       }
       if (P.phase === 'load') {
         T.append(el('h1', {}, `${SUBJ_NAME(P.k)} quiz`), el('p', { class: 'muted', role: 'status' }, 'Getting your questions ready…'));
@@ -4499,7 +4498,7 @@
       }
     }
     function draw() {
-      card.innerHTML = ''; m.querySelectorAll('.plbox').forEach(b => b.remove());
+      card.innerHTML = ''; card.classList.remove('su-form4'); m.querySelectorAll('.plbox').forEach(b => b.remove()); G.set({ at: F.step, lv: F.stage, stage: F.stage, names: PLACES(), who: [0] });
       if (F.step === 3 && F.pl) placement();
       else if (F.step === 1 && F.who && F.asking) {
         card.append(dots(), nt('h1', {}, ...bi('Xác nhận email', 'Confirm your email address')), Family.codeBox({ to: F.email, back: () => { F.asking = false; draw(); }, send: () => Backend.signupCode(F.email),
@@ -4507,10 +4506,10 @@
             Object.assign(F, { ticket: r.ticket, ticketFor: F.email, asking: false }); next(); } }));
       } else if (F.step === 1) {
         // who is opening the account comes first: a child under 16 is told to fetch a parent and nothing at all is kept
-        const who = (v, id, ic, vi, vd, en, ed) => el('button', { type: 'button', class: 'whocard' + (F.who === v ? ' on' : ''), id, 'aria-pressed': String(F.who === v), onclick: () => { if (F.who !== v) Object.assign(F, { who: v, asking: false, agree: null, birthYear: null }); draw(); } }, artIcon(ic, 40), el('span', {}, el('b', {}, ...bi(vi, en)), el('small', {}, ...bi(vd, ed))));
-        card.append(dots(), el('h1', {}, 'Create your account'), nt('div', { class: 'whogrid', role: 'group', 'aria-label': t2('Ai đang đăng ký?', 'Who is signing up?') },
-          who('parent', 'whoParent', 'family', 'Cha, mẹ hoặc người giám hộ', 'Đăng ký cho con dưới 16 tuổi', 'Parent or guardian', 'For a child under 16'), who('self', 'whoSelf', 'backpack', 'Học sinh từ 16 tuổi', 'Tự đăng ký cho mình', 'Learner of 16 or over', 'For myself'),
-          who('child', 'whoChild', 'boy', 'Học sinh dưới 16 tuổi', 'Nhờ cha mẹ đăng ký', 'Learner under 16', 'Ask a parent')));
+        const who = (v, id, ic, name, what, short) => el('button', { type: 'button', class: 'whocard w-' + v + (F.who === v ? ' on' : ''), id, 'aria-pressed': String(F.who === v), onclick: () => { if (F.who !== v) Object.assign(F, { who: v, asking: false, agree: null, birthYear: null }); draw(); } }, el('span', { class: 'whopic', 'aria-hidden': 'true' }, artIcon(ic, 56)),
+          F.who ? el('b', {}, short) : el('span', {}, el('b', {}, name), el('small', {}, what)));   // once one is chosen the three become a small switch over the fields
+        card.append(dots(), el('h1', {}, 'Create your account'), F.who ? '' : el('p', { class: 'muted' }, 'Who is signing up?'), el('div', { class: 'whogrid' + (F.who ? ' mini' : ''), role: 'group', 'aria-label': 'Who is signing up?' },
+          who('parent', 'whoParent', 'family', 'Parent or guardian', 'For a child under 16', 'Parent'), who('self', 'whoSelf', 'backpack', 'Learner of 16 or over', 'For myself', '16 or over'), who('child', 'whoChild', 'boy', 'Learner under 16', 'Ask a parent', 'Under 16')));
         if (F.who === 'child') {
           const link = location.origin + location.pathname + '#signup', ok = el('span', { class: 'muted', 'aria-live': 'polite' });
           card.append(nt('div', { class: 'form', id: 'askParent' }, el('p', {}, ...bi('Con dưới 16 tuổi thì cha, mẹ hoặc người giám hộ mở tài khoản cho con. Con đưa máy cho cha mẹ, hoặc gửi đường dẫn này. Camday không lưu gì về con ở bước này.', 'If you are under 16, a parent or guardian opens the account. Hand them this device, or send them this link. Camday keeps nothing about you here.')),
@@ -4518,33 +4517,29 @@
             el('p', {}, el('a', { href: '#home' }, ...bi('Trong lúc chờ, con xem thử một bài', 'While you wait, try one lesson')))));
         } else if (F.who) {
           const parent = F.who === 'parent', name = el('input', { type: 'text', id: 'suName', autocomplete: 'name', value: F.name || '', maxlength: 80 }), email = el('input', { type: 'email', id: 'suEmail', autocomplete: 'email', value: F.email || '' }), pw = el('input', { type: 'password', id: 'suPw', autocomplete: 'new-password', value: F.password || '' });
-          card.append(el('div', { class: 'form' }, field('Your full name', name, parent ? t2('Họ tên của bạn, không phải của con.', 'Your own name, not the child’s.') : 'Printed on your certificate. Only your first name is shown in the app.'),
-            field('Email', email, parent ? t2('Email của bạn. Camday gửi mã xác nhận tới đây.', 'Your own address. Camday sends a code there.') : t2('Camday gửi mã xác nhận tới đây.', 'Camday sends a code there.')), field('Password', pw, 'At least 8 characters.'), e,
-            el('button', { class: 'btn primary', type: 'button', id: 'suNext1', onclick: () => {
+          card.append(el('div', { class: 'form' }, field('Your full name', name, parent ? 'yours, not the child’s' : 'for your certificate'), field('Email', email, 'Camday sends a code there'), eyeField('Password', pw, 'At least 8 characters.'), e),
+            gateBar(null, go1('suNext1', () => {
               if (name.value.trim().length < 2) { e.textContent = 'Please enter your name.'; return; }
               if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { e.textContent = ERR.bad_email; return; }
               if (pw.value.length < 8) { e.textContent = ERR.weak_password; return; }
               Object.assign(F, { name: name.value.trim(), email: email.value.trim(), password: pw.value });
-              if (F.ticket && F.ticketFor === F.email) { next(); return; } F.asking = true; e.textContent = ''; draw(); } }, 'Next', el('span', { class: 'arr' }, ' →'))));
-        }
-        card.append(el('p', { class: 'muted' }, 'Already have an account? ', el('a', { href: '#signin' }, 'Log in')));
+              if (F.ticket && F.ticketFor === F.email) { next(); return; } F.asking = true; e.textContent = ''; draw(); })));
+        } else card.append(el('p', { class: 'authswap' }, 'Already have an account? ', el('a', { href: '#signin', class: 'btn small ghost' }, 'Log in')));
       } else if (F.step === 2) {
         const now = new Date().getFullYear(), parent = F.who === 'parent', years = parent ? Array.from({ length: 12 }, (_, i) => now - 5 - i) : Array.from({ length: now - 16 - 2004 }, (_, i) => now - 16 - i);
-        const by = el('select', { id: 'suYear' }, el('option', { value: '' }, 'Choose…'), ...years.map(y => el('option', { value: y }, `${y} (about ${now - y} years old)`)));
+        const by = el('select', { id: 'suYear' }, el('option', { value: '' }, 'Choose…'), ...years.map(y => el('option', { value: y }, `${y} (about ${now - y} years old)`)));   // the year alone: the age stands beside it in the list
         const gr = el('select', { id: 'suGrade' }, el('option', { value: '' }, 'Choose…'), ...SCHOOL_YEARS.map(([y]) => el('option', { value: y }, y)));
         const child = el('input', { type: 'text', id: 'suChild', maxlength: 24, value: F.child || '', autocomplete: 'off' });
-        const school = el('input', { type: 'text', id: 'suSchool', maxlength: 120, value: F.school || '', placeholder: 'optional', autocomplete: 'organization' });
-        const mum = el('input', { type: 'email', id: 'suParent', autocomplete: 'off', value: F.parentEmail || '', placeholder: 'optional' });
+        const school = el('input', { type: 'text', id: 'suSchool', maxlength: 120, value: F.school || '', autocomplete: 'organization' });
+        const mum = el('input', { type: 'email', id: 'suParent', autocomplete: 'off', value: F.parentEmail || '' });
         by.value = F.birthYear || ''; gr.value = F.grade || '';
         // only the year is asked; in the year of the 16th birthday one more question settles who decides
         const s16 = el('select', { id: 'su16' }, el('option', { value: '' }, t2('Chọn…', 'Choose…')), el('option', { value: 'no' }, t2('Chưa', 'Not yet')), el('option', { value: 'yes' }, t2('Rồi, đã đủ 16', 'Yes, already 16'))), box16 = nt('div', {}, field(t2('Đã qua sinh nhật 16 tuổi chưa?', 'Has the 16th birthday passed?'), s16));
         const show16 = () => { box16.hidden = Number(by.value) !== now - 16; }; by.onchange = show16; show16();
-        card.append(dots(), nt('h1', {}, ...(parent ? bi('Về con bạn', 'About your child') : bi('Về bạn', 'About you'))), nt('p', { class: 'muted' }, ...bi('Camday chỉ hỏi điều cần để chọn bài vừa sức. Không ai khác thấy các thông tin này.', 'Camday only asks what it needs to choose suitable work. Nobody else sees it.')),
-          el('div', { class: 'form' }, parent ? field(t2('Tên gọi của con', 'What to call your child'), child, t2('Hiện trong ứng dụng, biệt danh cũng được. Họ tên đầy đủ để in chứng nhận thêm sau trong Cài đặt.', 'Shown in the app; a nickname is fine. Add the full name for certificates later in Settings.')) : null,
-            field('Year of birth', by), box16, field('School year', gr), field(t2('Trường (không bắt buộc)', 'School (optional)'), school),
-            parent ? null : field(t2('Email cha mẹ, nếu muốn gửi báo cáo (không bắt buộc)', 'A parent’s email, if you want reports sent (optional)'), mum), e,
-            el('div', { class: 'btnrow between' }, el('button', { class: 'btn ghost', type: 'button', onclick: back }, '← Back'),
-              el('button', { class: 'btn primary', type: 'button', id: 'suNext2', onclick: () => {
+        card.append(dots(), el('h1', {}, parent ? 'About your child' : 'About you'), el('p', { class: 'muted' }, 'Camday only asks what it needs to choose suitable work. Nobody else sees it.'),
+          el('div', { class: 'form gtwo' }, parent ? field('What to call your child', child, 'a nickname is fine') : null, field('Year of birth', by), field('School year', gr), box16, field('School', school, 'optional'),
+            parent ? null : field('A parent’s email', mum, 'if you want reports sent'), e),
+            gateBar(back, go1('suNext2', () => {
                 if (parent && child.value.trim().length < 2) { e.textContent = ERR.bad_nickname; return; }
                 if (!by.value) { e.textContent = t2('Hãy chọn năm sinh.', 'Please choose the year of birth.'); return; }
                 if (!box16.hidden && !s16.value) { e.textContent = t2('Hãy cho biết đã đủ 16 tuổi chưa.', 'Please say whether the 16th birthday has passed.'); return; }
@@ -4555,63 +4550,46 @@
                 if (pe && pe.toLowerCase() === F.email.toLowerCase()) { e.textContent = 'The parent email must be different from your own.'; return; }
                 const sug = (SCHOOL_YEARS.find(([y]) => y === gr.value) || [0, 0])[1];
                 Object.assign(F, { child: child.value.trim(), birthYear: Number(by.value), turned16: !parent, grade: gr.value, school: school.value.trim(), parentEmail: pe });
-                if (!F.stage && sug && open(sug).length) F.stage = sug; next(); } }, 'Next', el('span', { class: 'arr' }, ' →')))));
+                if (!F.stage && sug && open(sug).length) F.stage = sug; next(); })));
       } else if (F.step === 3) {
         const sug = (SCHOOL_YEARS.find(([y]) => y === F.grade) || [0, 0])[1];
         const grid = el('div', { class: 'su-stages', role: 'radiogroup', 'aria-label': 'Stage' });
-        const pick = lv => { F.stage = lv; F.plan = null; grid.querySelectorAll('.su-stage').forEach(b => { const on = Number(b.dataset.stage) === lv; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); }); };
+        const pick = lv => { F.stage = lv; F.plan = null; G.set({ lv, stage: lv }); grid.querySelectorAll('.su-stage').forEach(b => { const on = Number(b.dataset.stage) === lv; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); }); };
         for (let lv = 1; lv <= 9; lv++) {
           const ks = open(lv), ok = ks.length > 0;
           grid.append(el('button', { type: 'button', class: 'su-stage' + (F.stage === lv ? ' on' : '') + (ok ? '' : ' off'), role: 'radio', 'aria-checked': String(F.stage === lv), 'data-stage': lv, disabled: !ok, onclick: () => pick(lv) },
-            el('b', {}, `Stage ${lv}`), el('small', {}, lvName(lv).replace('Cambridge ', '')), el('small', { class: 'su-subj' }, ok ? ks.map(SUBJ_ICON).join(' ') : 'coming soon'),
+            worldPic(lv), el('b', {}, `Stage ${lv}`), el('small', {}, ok ? ageOf(lv) : 'coming soon'),
             lv === sug ? el('span', { class: 'su-tag' }, 'Suggested') : null));
         }
-        card.append(dots(), el('h1', {}, 'Choose your stage'), el('p', { class: 'muted' }, 'You study one stage at a time. When you have finished 70% of its practice and Unit Tests, you can move on to the next stage.'),
-          el('div', { class: 'form' }, grid, e, el('div', { class: 'btnrow between' }, el('button', { class: 'btn ghost', type: 'button', onclick: back }, '← Back'),
-            el('button', { class: 'btn primary', type: 'button', id: 'suNext3', onclick: () => { if (!F.stage) { e.textContent = 'Please choose your stage.'; return; }
-              if (F.stage > 1 && open(F.stage - 1).length) { F.pl = { phase: 'offer', from: F.stage }; draw(); } else next(); } }, 'Next', el('span', { class: 'arr' }, ' →')))));
+        card.append(dots(), el('h1', {}, 'Choose your stage'), el('p', { class: 'muted' }, 'One stage at a time. The next one opens when 70% of its practice and Unit Tests are done.'), grid, e,
+          gateBar(back, go1('suNext3', () => { if (!F.stage) { e.textContent = 'Please choose your stage.'; return; }
+            if (F.stage > 1 && open(F.stage - 1).length) { F.pl = { phase: 'offer', from: F.stage }; draw(); } else next(); })));
       } else if (F.step === 4) {
-        const A = Family.agreeForm({ self: F.who === 'self', was: F.agree || {} });
-        card.append(dots(), nt('h1', {}, ...(F.who === 'self' ? bi('Bạn đồng ý với điều gì', 'What you agree to') : bi(`Bạn cho phép gì với dữ liệu của ${F.child}`, `What you allow for ${F.child}`))), A.node, e,
-          el('div', { class: 'btnrow between' }, el('button', { class: 'btn ghost', type: 'button', onclick: () => { F.agree = A.read(); back(); } }, '← Back'),
-            el('button', { class: 'btn primary', type: 'button', id: 'suNext4', onclick: () => { F.agree = A.read(); if (A.missing()) { e.textContent = A.missing(); return; } next(); } }, 'Next', el('span', { class: 'arr' }, ' →'))));
+        const A = Family.agreeForm({ self: F.who === 'self', was: F.agree || {} }), self = F.who === 'self';   // two screens: what is needed to learn, then the choices
+        if (!F.opt) card.append(dots(), nt('h1', {}, ...(self ? bi('Bạn đồng ý với điều gì', 'What you agree to') : bi(`Dữ liệu của ${F.child}`, `${F.child}’s data`))), nt('p', { class: 'muted' }, ...bi('Ba điều này cần có để mở tài khoản.', 'These are needed to open the account.')), A.need, e,
+          gateBar(back, go1('suNext4', () => { F.agree = { ...F.agree, ...A.read() }; if (A.missing()) { e.textContent = A.missing(); return; } F.opt = true; e.textContent = ''; draw(); })));
+        else card.append(dots(), nt('h1', {}, ...(self ? bi('Phần bạn tự chọn', 'Your choices') : bi(`Phần bạn chọn cho ${F.child}`, `Your choices for ${F.child}`))), nt('p', { class: 'muted' }, ...bi('Không bật vẫn học đủ. Bạn đổi lúc nào cũng được trong Cài đặt.', 'Learning works fully without them. You can change them at any time in Settings.')), A.opts,
+          gateBar(() => { F.agree = A.read(); F.opt = false; draw(); }, go1('suNext5', () => { F.agree = A.read(); next(); })));
       } else {
-        const lv = F.stage, keys = Core.subjectKeys(lv), avail = open(lv), bundleOk = avail.length >= 2;
-        // parents drag the subjects their child will study into the plan (or tap them): 1 subject, 2 subjects or the whole stage
+        // the guides of the chosen subjects gather in the picture. One tap chooses a subject, a second one takes it out; on a computer a subject can be dragged into the picture too
+        const lv = F.stage, keys = Core.subjectKeys(lv), avail = open(lv);
         if (!Array.isArray(F.pick) || F.pickStage !== lv) { F.pick = []; F.pickStage = lv; }
-        const isAll = () => avail.length > 1 && avail.every(k => F.pick.includes(k));
-        const total = el('b', { id: 'suTotal' }), totalNote = el('small', { class: 'muted', id: 'suTotalNote' });
-        const chosen = () => avail.filter(k => F.pick.includes(k));
-        const opts = el('div', { class: 'su-plans', role: 'group', 'aria-label': 'Subjects' });
-        const basket = el('div', { class: 'su-basket', id: 'suBasket', 'aria-live': 'polite' });
-        const set = (k, on) => { F.pick = on ? (F.pick.includes(k) ? F.pick : F.pick.concat(k)) : F.pick.filter(x => x !== k); refresh(); };
-        const refresh = () => { if (chosen().length) e.textContent = '';
-          opts.querySelectorAll('.su-plan').forEach(b => { const id = b.dataset.plan, on = id === 'bundle' ? isAll() : F.pick.includes(Number(id)); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
-          const ch = chosen(), n = ch.length;
-          basket.textContent = '';
-          basket.append(el('b', { class: 'su-bh' }, `Your child’s Stage ${lv} plan`),
-            n ? el('div', { class: 'su-chips' }, ...ch.map(k => el('span', { class: 'su-chip', draggable: 'true', 'data-k': k, ondragstart: ev => { ev.dataTransfer.setData('text/plain', 'out:' + k); } },
-              SUBJ_ICON(k) + ' ' + SUBJ_NAME(k), el('button', { type: 'button', class: 'su-x', 'aria-label': `Remove ${SUBJ_NAME(k)}`, onclick: () => set(k, false) }, '×'))))
-              : el('p', { class: 'muted su-empty' }, 'Drag subjects here, or tap them.'));
-          total.textContent = planPrice(n, TERM());
+        const chosen = () => avail.filter(k => F.pick.includes(k)), isAll = () => avail.length > 1 && chosen().length === avail.length;
+        const total = el('b', { id: 'suTotal' }), totalNote = el('small', { class: 'muted', id: 'suTotalNote' }), until = el('small', { class: 'muted', id: 'suUntil' }), terms = el('div', {}), sum = el('div', { id: 'suSum' });
+        const tile = (id, ...kids) => el('button', { type: 'button', 'data-plan': id, 'aria-pressed': 'false', onclick: () => { F.pick = id === 'bundle' ? (isAll() ? [] : avail.slice()) : F.pick.includes(id) ? F.pick.filter(x => x !== id) : F.pick.concat(id); refresh(); }, class: 'su-plan ' + (id === 'bundle' ? 'bundle' : 'subj'),
+          disabled: id !== 'bundle' && !avail.includes(id), draggable: 'true', ondragstart: ev => ev.dataTransfer.setData('text/plain', String(id)) }, ...kids, el('span', { class: 'su-tick', 'aria-hidden': 'true' }, '✓'));
+        const opts = el('div', { class: 'su-plans', role: 'group', 'aria-label': 'Subjects' }, ...keys.map(k => tile(k, worldPic(k), el('b', {}, SHORT_NAME(k)), el('small', { 'data-price': '1' }))),
+          avail.length > 1 ? tile('bundle', el('b', {}, `All ${avail.length} subjects`), el('small', {}, 'cheaper together'), el('b', { class: 'su-pp', 'data-price': avail.length })) : null);
+        const drop = G.node.querySelector('.gart'); drop.ondragover = ev => ev.preventDefault(); drop.ondrop = ev => { ev.preventDefault(); const b = opts.querySelector(`[data-plan="${ev.dataTransfer.getData('text/plain')}"]`); if (b && !b.classList.contains('on')) b.click(); };
+        const refresh = () => { const ch = chosen(), n = ch.length; if (n) e.textContent = '';
+          opts.querySelectorAll('.su-plan').forEach(b => { const on = b.dataset.plan === 'bundle' ? isAll() : F.pick.includes(Number(b.dataset.plan)); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+          opts.querySelectorAll('[data-price]').forEach(x => { x.textContent = x.closest('button').disabled ? 'Soon' : planPrice(Number(x.dataset.price), TERM()); });
+          terms.replaceChildren(termPicker(n, () => { refresh(); terms.querySelector('.termcard.on').focus(); })); total.textContent = planPrice(n, TERM());
           totalNote.textContent = !n ? 'Choose at least one subject.' : `${n} subject${n > 1 ? 's' : ''}${isAll() && n > 2 ? ' · whole stage' : ''} · ${TERM_NAME[TERM()]}${BANK() ? ' · + VAT' : ''}`;
-          const sum = card.querySelector('#suSum'); if (sum) sum.replaceChildren(n ? planSummary(ch, TERM()) : '');
+          until.textContent = n ? `Open until ${planEnd(TERM()).toLocaleDateString('vi-VN')}, no automatic renewal` : '';
+          sum.replaceChildren(n ? el('details', { class: 'gmore', open: F.more, ontoggle: ev => { F.more = ev.currentTarget.open; } }, el('summary', {}, 'What is in the plan?'), planSummary(ch, TERM())) : '');
+          G.set({ who: n ? ch.map(k => (k >= 20 ? 2 : k >= 10 ? 1 : 0)) : [0] });
         };
-        basket.addEventListener('dragover', ev => { ev.preventDefault(); basket.classList.add('over'); });
-        basket.addEventListener('dragleave', () => basket.classList.remove('over'));
-        basket.addEventListener('drop', ev => { ev.preventDefault(); basket.classList.remove('over'); const d = ev.dataTransfer.getData('text/plain');
-          if (d === 'bundle') { F.pick = avail.slice(); refresh(); } else if (/^\d+$/.test(d) && avail.includes(Number(d))) set(Number(d), true); });
-        opts.addEventListener('dragover', ev => ev.preventDefault());
-        opts.addEventListener('drop', ev => { ev.preventDefault(); const d = ev.dataTransfer.getData('text/plain'); if (/^out:\d+$/.test(d)) set(Number(d.slice(4)), false); });
-        const toggle = id => { if (id === 'bundle') F.pick = isAll() ? [] : avail.slice(); else { const k = Number(id); F.pick = F.pick.includes(k) ? F.pick.filter(x => x !== k) : F.pick.concat(k); } refresh(); };
-        const plan = (id, icon, title, sub, price, ok) => el('button', { type: 'button', class: 'su-plan' + (ok ? '' : ' off') + (id === 'bundle' ? ' bundle' : ' subj'), 'aria-pressed': 'false', 'data-plan': id, disabled: !ok, draggable: ok ? 'true' : 'false',
-            ondragstart: ev => { ev.dataTransfer.setData('text/plain', id); ev.dataTransfer.effectAllowed = 'copy'; }, onclick: () => toggle(id) },
-          el('span', { class: 'su-grip', 'aria-hidden': 'true' }, '⠿'), el('span', { class: 'su-pi', 'aria-hidden': 'true' }, icon), el('span', { class: 'su-pt' }, el('b', {}, title), el('small', {}, sub)), el('b', { class: 'su-pp' }, ok ? price : 'Soon'), el('span', { class: 'su-tick', 'aria-hidden': 'true' }, '✓'));
-        const T0 = TERM();
-        keys.forEach(k => opts.append(plan(String(k), SUBJ_ICON(k), `${SUBJ_NAME(k)} · Stage ${lv}`, `${lvName(lv)} ${SUBJ_NAME(k)}`, planPrice(1, T0), avail.includes(k))));
-        if (avail.length > 1) opts.append(plan('bundle', '⭐', `All ${avail.length} subjects`, avail.map(SUBJ_NAME).join(' + '), planPrice(avail.length, T0), true));
-        const priceList = el('div', {}, el('b', {}, '1. Choose 6 months or 1 year'), termPicker(1, () => draw()),
-          el('p', { class: 'muted su-prices' }, `2. Choose the subjects · 1 subject ${planPrice(1, T0)} · 2 subjects ${planPrice(2, T0)}` + (Core.subjectKeys(lv).length > 2 ? ` · all 3 subjects ${planPrice(3, T0)}` : '')));
         const later = NOPAY || PAYOS;   // the account first, then the bank transfer for the subjects just chosen (Back leads to the card, where it is open)
         const create = async (b, free) => {   // free: not paid yet. The account is made and the first chosen subject opens at once, Units 1 and 3 with everything in them
           e.textContent = '';
@@ -4630,19 +4608,15 @@
             confetti(); if (free) { go('stage-' + Core.STAGE); return; } UI.arrived = F.stage; go('home');
           } catch (x) { b.disabled = false; if (x && ['email_taken', 'code_first', 'self_first', 'parent_first'].includes(x.code)) { F.step = 1; F.ticket = null; draw(); } e.textContent = Family.say(x); e.scrollIntoView({ block: 'nearest' }); }
         };
-        const b = el('button', { class: 'btn gold', type: 'button', id: 'suBtn', onclick: () => create(b) }, later ? 'Create my account and pay' : 'Create my account and enrol'), bf = el('button', { class: 'btn', type: 'button', id: 'suFree', onclick: () => create(bf, true) }, 'I have not paid yet and want to try more');
-        card.append(dots(), el('h1', {}, `Choose your Stage ${lv} subjects`), el('p', { id: 'suLead' }, `Then pay, or try Units ${FREE_TWO} first without paying.`), el('p', { class: 'muted' }, 'Drag the subjects your child will study into the plan, or tap them. All three subjects together cost less than buying them one by one. You can add another subject later.'),
-          el('div', { class: 'form su-form4' }, priceList, el('div', { class: 'su-dnd' }, opts, basket), el('div', { class: 'ordrow su-total' }, el('span', {}, 'Total', el('br'), totalNote), total),
-            later ? el('div', { class: 'banner info', id: 'suBank' }, el('b', {}, 'Thanh toán bằng chuyển khoản. '), 'Sau khi tạo tài khoản, bạn quét mã VietQR để chuyển khoản; Camday mở khoá học khi tiền về. / After creating the account you pay by bank transfer.')
-              : CARD ? el('div', {}) : el('div', { class: 'banner info' }, el('b', {}, 'Test checkout. '), 'This is the test server: no money is taken.'),
-            e,
-            el('div', { class: 'su-end' }, el('div', { class: 'su-way' }, el('b', {}, 'Pay now'), el('p', {}, 'Every unit of these subjects opens. One payment, no automatic renewal.'), b),
-              el('div', { class: 'su-way', id: 'suFreeBox' }, el('b', {}, 'Not paid yet?'), el('p', {}, `Units ${FREE_TWO} open at once, with everything in them. You can pay later.`), bf)),
-            el('div', { id: 'suSum' }), el('div', { class: 'btnrow' }, el('button', { class: 'btn ghost', type: 'button', onclick: back }, '← Back'))));
+        const b = el('button', { class: 'btn gold', type: 'button', id: 'suBtn', onclick: () => create(b) }, 'Pay now'), bf = el('button', { class: 'btn', type: 'button', id: 'suFree', onclick: () => create(bf, true) }, 'I have not paid yet and want to try more');
+        card.classList.add('su-form4'); card.append(dots(), el('h1', {}, `Choose your Stage ${lv} subjects`), el('p', { class: 'muted', id: 'suLead' }, `Try Units ${FREE_TWO} free first, or pay now.`), opts, terms,
+          later ? el('p', { class: 'muted', id: 'suBank', 'data-notr': '1' }, t2('Bạn thanh toán bằng chuyển khoản, quét mã VietQR ở bước sau.', 'You pay by bank transfer in the next step.')) : CARD ? null : el('p', { class: 'muted' }, 'This is the test server: no money is taken.'), sum, e,
+          el('div', { class: 'btnrow between gbar su-end' }, el('div', { class: 'su-total' }, el('span', {}, totalNote, until), total), el('button', { class: 'btn ghost gback', type: 'button', 'aria-label': 'Back', onclick: back }, '←'),
+            b, bf));
         refresh();
       }
       // a new step starts at its top, with the focus on its heading: the last one stood at its price list, the free account out of sight above it (STEP-TOP-01). A change inside a step keeps its place
-      const now = [F.step, !!F.asking, F.pl && F.pl.phase === 'offer', !!F.pl].join(), h = card.querySelector('h1'), same = now === at; at = now;
+      const now = [F.step, !!F.asking, F.pl && F.pl.phase === 'offer', !!F.pl, !!F.opt].join(), h = card.querySelector('h1'), same = now === at; at = now;
       if (!same) { h.tabIndex = -1; h.focus({ preventScroll: true }); window.scrollTo(0, 0); return; }
       const f = card.querySelector('input,select') || card.querySelector('.termcard.on,.whocard.on'); if (f) f.focus();
     }
@@ -4654,19 +4628,16 @@
     const b = el('button', { class: 'btn primary', type: 'button', id: 'siBtn', onclick: async () => { e.textContent = ''; b.disabled = true; b.classList.add('busy');
       try { await Backend.signIn({ email: email.value, password: pw.value }); await Core.boot(C); st = Core.cur(); go('home'); } catch (x) { e.textContent = errText(x); b.disabled = false; b.classList.remove('busy'); } } }, 'Log in');
     pw.addEventListener('keydown', ev => { if (ev.key === 'Enter') b.click(); });
-    document.getElementById('wrap').classList.add('authpage');
-    m.append(authShell('signin', el('section', { class: 'card authcard' }, authMark(), el('span', { class: 'eyebrow' }, 'WELCOME BACK'), el('h1', {}, 'Log in'),
-      el('p', { class: 'muted authlead' }, 'Use the email and password of your Camday account.'),
-      el('p', { class: 'muted authlead', id: 'siSchoolHint' }, 'A student of a school: use the login on your slip, for example ', el('b', {}, 'an.nguyen@school'), '.'),
+    const G = gateShell(el('section', { class: 'card authcard', id: 'loginCard' }, el('h1', {}, 'Log in'),
       UI.kicked ? el('div', { class: 'banner adv', id: 'deviceKick', role: 'alert' }, el('b', {}, 'Signed in on another device. '), 'Your account was just signed in on another device. Each account can be used on one device at a time. Your saved work is kept – log in again here to carry on, and the other device will be signed out.') : null,
-      el('div', { class: 'form' }, field('Email', email), field('Password', pw), e, b),
-      el('p', { class: 'authalt' }, el('a', { href: '#forgot' }, 'Forgotten your password?')),
-      el('p', { class: 'authswap' }, 'New to Camday? ', el('a', { href: '#signup', class: 'btn small ghost' }, 'Sign up free')))));
+      el('div', { class: 'form' }, field('Email', email), el('div', { class: 'gforgot' }, eyeField('Password', pw), el('a', { href: '#forgot' }, 'Forgotten your password?')), e, b),
+      el('p', { class: 'muted authlead', id: 'siSchoolHint' }, 'A student of a school: use the login on your slip, for example ', el('b', {}, 'an.nguyen@school'), '.'),
+      el('p', { class: 'authswap' }, 'New to Camday? ', el('a', { href: '#signup', class: 'btn small ghost' }, 'Sign up free')))); m.append(G.node); G.set({});
   }
   // forgotten password: the address, the six digits sent there, a new password, and straight on to the lessons
   function viewForgot() {
-    const m = $main(), F = { }, card = el('section', { class: 'card authcard', id: 'forgotCard' }); document.getElementById('wrap').classList.add('authpage'); m.append(authShell('signin', card));
-    const step = (h, lead, ...kids) => { const t = el('h1', { tabindex: '-1' }, h); card.replaceChildren(authMark(), t, lead ? el('p', { class: 'muted authlead' }, lead) : '', ...kids.filter(Boolean)); t.focus({ preventScroll: true }); window.scrollTo(0, 0); };
+    const m = $main(), F = { }, card = el('section', { class: 'card authcard', id: 'forgotCard' }), G = gateShell(card); m.append(G.node); G.set({});
+    const step = (h, lead, ...kids) => { const t = el('h1', { tabindex: '-1' }, h); card.replaceChildren(t, lead ? el('p', { class: 'muted authlead' }, lead) : '', ...kids.filter(Boolean)); t.focus({ preventScroll: true }); window.scrollTo(0, 0); };
     const press = (b, e, f) => async () => { e.textContent = ''; b.disabled = true; b.classList.add('busy'); try { await f(); } catch (x) { e.textContent = Family.say(x); } b.disabled = false; b.classList.remove('busy'); };
     const enter = (inp, b) => inp.addEventListener('keydown', ev => { if (ev.key === 'Enter') b.click(); });
     function address(note) {
@@ -4681,9 +4652,9 @@
         el('p', { class: 'muted authlead' }, 'No letter? Your account may use another address, for example the one of your parent.'));
     }
     function fresh() {
-      const e = errBox(), inp = el('input', { type: 'password', id: 'fpPw', autocomplete: 'new-password' }), show = el('input', { type: 'checkbox', id: 'fpShow', onchange: () => { inp.type = show.checked ? 'text' : 'password'; } }), b = el('button', { class: 'btn primary', type: 'button', id: 'fpSave' }, 'Save and log in');
+      const e = errBox(), inp = el('input', { type: 'password', id: 'fpPw', autocomplete: 'new-password' }), b = el('button', { class: 'btn primary', type: 'button', id: 'fpSave' }, 'Save and log in');
       b.onclick = press(b, e, async () => { if (inp.value.length < 8) throw { code: 'weak_password' }; await Backend.resetSave({ email: F.email, ticket: F.ticket, password: inp.value }); await Backend.signIn({ email: F.email, password: inp.value }); await Core.boot(C); st = Core.cur(); toast('Your new password is saved.'); go('home'); }); enter(inp, b);
-      step('Choose a new password', 'Every device that was logged in with the old password is logged out.', el('div', { class: 'form' }, el('input', { type: 'text', autocomplete: 'username', value: F.email, hidden: true }), field('New password', inp, 'At least 8 characters.'), el('label', { class: 'check' }, show, el('span', {}, 'Show the password')), e, b));
+      step('Choose a new password', 'Every device that was logged in with the old password is logged out.', el('div', { class: 'form' }, el('input', { type: 'text', autocomplete: 'username', value: F.email, hidden: true }), eyeField('New password', inp, 'At least 8 characters.'), e, b));
       inp.focus({ preventScroll: true });
     }
     address();
@@ -4804,7 +4775,7 @@
   }
 
   /* ---------- the family: permissions, codes, contracts and the policy pages (web/family.js, texts in web/legal) ---------- */
-  const Family = window.AtomicFamily({ LANG, modal, toast, errText: e => errText(e), field, errBox, $main, render: () => render(), go, vnd: n => vnd(n),
+  const Family = window.AtomicFamily({ gateShell, LANG, modal, toast, errText: e => errText(e), field, errBox, $main, render: () => render(), go, vnd: n => vnd(n),
     courseNames: ks => `${ks.map(k => (k >= 20 ? 'Tiếng Anh' : k >= 10 ? 'Toán' : 'Khoa học')).join(', ')} Stage ${Core.levelOf(ks[0])}`, deleteFlow: () => deleteAccountFlow() });
   const legalView = k => () => Family.legalPage(k);
 

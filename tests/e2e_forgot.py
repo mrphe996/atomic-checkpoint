@@ -23,7 +23,7 @@ with sync_playwright() as p:
     pg.fill('#suCode', '111111'); pg.click('#suCodeOk'); pg.wait_for_function("document.querySelector('.codebox .err').textContent"); ok(pg.query_selector('#fpPw') is None, 'F5 A wrong code opens nothing')
     pg.fill('#suCode', '123456'); pg.press('#suCode', 'Enter'); pg.wait_for_selector('#fpPw'); shot(pg, 'forgot-3')
     pg.fill('#fpPw', 'short'); pg.click('#fpSave'); pg.wait_for_function("document.querySelector('#forgotCard .err').textContent"); ok('8 characters' in pg.inner_text('#forgotCard .err'), 'F6 A short password is refused, the code is not asked again')
-    pg.check('#fpShow'); ok(pg.get_attribute('#fpPw', 'type') == 'text', 'F7 The password can be shown')
+    pg.click('.geye'); ok(pg.get_attribute('#fpPw', 'type') == 'text' and pg.get_attribute('.geye', 'aria-pressed') == 'true', 'F7 The password can be shown')
     pg.fill('#fpPw', 'new-password'); pg.click('#fpSave'); pg.wait_for_function("location.hash==='#home'"); ok(pg.evaluate("Core.S.me.user.email") == 'linh@example.com', 'F8 Saved, and logged in at once')
     pg.evaluate("Backend.signOut()"); pg.reload(); pg.wait_for_selector('#lpSel')
     login(pg, 'linh@example.com', 'old-password'); pg.wait_for_function("document.querySelector('.err') && document.querySelector('.err').textContent"); ok('do not match' in pg.inner_text('.err'), 'F9 The old password no longer works')
