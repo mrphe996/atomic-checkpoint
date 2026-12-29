@@ -140,5 +140,8 @@ test('ECHO-01: the words of the question alone are no answer to it', () => {
   const c = { ...q, brief: true, need: 1, prompt: 'Is it better to test each lamp three times or to test three lamps once? Explain.', rubric: [{ pt: 'each lamp three times', kw: ['each lamp three'] }] };
   assert.equal(G.grade(c, 'to test each lamp three times', true).frac, 1, 'a choice out of the question is an answer');
   assert.equal(G.grade({ ...c, prompt: 'Which lamp is the best one? Say why.', rubric: [{ pt: 'lamp', kw: ['lamp'] }] }, 'the best lamp', true).frac, 1);
+  const e = { ...q, need: 1, prompt: 'Ali says −2(x − 3) = −2x − 6. Explain his mistake and write the correct expansion.', rubric: [{ pt: '−2x + 6', kw: ['2x\\s*\\+\\s*6'] }] };
+  for (const brief of [false, true]) assert.equal(G.grade({ ...e, brief }, '−2(x − 3) = −2x + 6', true).hits[0], true, 'a sign makes another sum');
+  assert.equal(G.grade({ ...e, brief: true, prompt: 'Mai says 6 × 8 = 48. Is she right?', rubric: [{ pt: '48', kw: ['48'] }] }, '6 × 8 = 48', true).frac, 1, 'a sum is an answer');
   const free = all.filter(x => x.type === 'explain' && !x.says && G.grade(x, x.prompt).frac > 0); assert.ok(free.length < 5, free.map(x => x.id).join(' '));
 });

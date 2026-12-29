@@ -208,10 +208,10 @@
   const kwSaid = (q, k, txts, p) => kwRes(q, k).some(s => { const re = toRe(s, 'gi'), on = t => { for (const m of t.matchAll(re)) if (!p || !denied(t, m.index, m[0], p)) return true; return false; };
     return txts.some(t => { const u = notOut(t); if (u === t) return on(t);
       return on(u) || on(t) && toRe(refusals(s), 'i').test(u); }); });
-  /* the question said again is no answer to it: every sentence stands word for word in the question (behind "because", "I think", "yes"). A choice out of the question ("a or b") is an answer, and so are four words or fewer (ECHO-01) */
-  const lower = t => ' ' + (String(t || '').toLowerCase().replace(/[‘’]/g, "'").match(/[a-z\d']+(?:\.\d+)?/g) || []).join(' ') + ' ';
+  /* the question said again is no answer to it: every sentence stands word for word in the question (behind "because", "I think", "yes"). A choice out of the question ("a or b") is an answer, and so are a sum and four words or fewer (ECHO-01) */
+  const lower = t => ' ' + (String(t || '').toLowerCase().replace(/[‘’]/g, "'").replace(/[−–]/g, '-').match(/[a-z\d']+(?:\.\d+)?|[^\s\w.,!?;:"“”'()]/g) || []).join(' ') + ' ';
   const echoes = (q, t) => { const Q = lower(q.prompt), S = String(t || '').split(/[!?;:\n]|\.(?!\d)/).map(s => lower(s).replace(/^ (?:(?:yes|no|so|and|because|i think|it is|this is|that is why|that) )+/, ' ')).filter(s => s.trim()); let n = 0;
-    return S.every(s => { const i = Q.indexOf(s); n += s.trim().split(' ').length; return i >= 0 && !Q.slice(0, i + 1).endsWith(' or ') && !Q.slice(i + s.length - 1).startsWith(' or '); }) && n > 4 || lower(t) === Q; };
+    return S.every(s => { const i = Q.indexOf(s); n += (s.match(/[a-z]{2,}/g) || []).length; return i >= 0 && !Q.slice(0, i + 1).endsWith(' or ') && !Q.slice(i + s.length - 1).startsWith(' or '); }) && n > 4 || lower(t) === Q; };
   /* "write 5 numbers with …": the numbers are checked, not the words (MARKER-LIST-01). A list: { n, max, mode, median, mean, distinct }. Pairs: { pair: '+' | '-' | '×', v, count, digits, not, exchange, squares } */
   function numsOk(c, text) {
     const T = String(text).replace(/[−–]/g, '-').replace(/(\d+)\s*(?:²|\^\s*2)/g, (m, a) => String(a * a));
