@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="244" viewBox="0 0 420 244" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="420" height="244" fill="#fff"/>
+<rect x="120.0" y="8.0" width="180.0" height="42.0" rx="6" fill="#E8EEF8" stroke="#222222" stroke-width="1.8"/>
+<text x="210.0" y="35.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">air in the lungs</text>
+<rect x="4.0" y="100.0" width="186.0" height="42.0" rx="6" fill="#E8EEF8" stroke="#222222" stroke-width="1.8"/>
+<text x="97.0" y="127.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">gas P in the blood</text>
+<rect x="230.0" y="100.0" width="186.0" height="42.0" rx="6" fill="#E8EEF8" stroke="#222222" stroke-width="1.8"/>
+<text x="323.0" y="127.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">gas Q in the blood</text>
+<rect x="120.0" y="192.0" width="180.0" height="42.0" rx="6" fill="#E8EEF8" stroke="#222222" stroke-width="1.8"/>
+<text x="210.0" y="219.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">the whole body</text>
+<line x1="150.0" y1="52.0" x2="108.0" y2="97.0" stroke="#222222" stroke-width="2.2"/><path d="M 111.3 86.5 L 108.0 97.0 L 118.3 93.0 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="108.0" y1="144.0" x2="150.0" y2="189.0" stroke="#222222" stroke-width="2.2"/><path d="M 139.7 185.0 L 150.0 189.0 L 146.7 178.5 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="270.0" y1="189.0" x2="312.0" y2="144.0" stroke="#222222" stroke-width="2.2"/><path d="M 308.7 154.5 L 312.0 144.0 L 301.7 148.0 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="312.0" y1="97.0" x2="270.0" y2="52.0" stroke="#222222" stroke-width="2.2"/><path d="M 280.3 56.0 L 270.0 52.0 L 273.3 62.5 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+</svg>

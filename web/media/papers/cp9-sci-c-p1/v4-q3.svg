@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="400" height="240" fill="#fff"/>
+<rect x="10.0" y="14.0" width="196.0" height="16.0" rx="0" fill="#D5DAE1" stroke="#222222" stroke-width="1.8"/>
+<rect x="10.0" y="30.0" width="14.0" height="176.0" rx="0" fill="#D5DAE1" stroke="#222222" stroke-width="1.8"/>
+<rect x="192.0" y="30.0" width="14.0" height="34.0" rx="0" fill="#D5DAE1" stroke="#222222" stroke-width="1.8"/>
+<line x1="6.0" y1="206.0" x2="394.0" y2="206.0" stroke="#222222" stroke-width="2.4"/>
+<path d="M 199 67 C 212 59 222 83 238 75 C 252 68 262 89 280 81" fill="none" stroke="#B5481F" stroke-width="5"/>
+<text x="290.0" y="86.0" fill="#222222" stroke="none" text-anchor="start" font-size="17" font-weight="400">first ribbon</text>
+<line x1="199.0" y1="206.0" x2="199.0" y2="180.0" stroke="#222222" stroke-width="2.2"/>
+<circle cx="199.0" cy="176.0" r="15.0" fill="#FFFFFF" stroke="#B5481F" stroke-width="2.4"/>
+<text x="199.0" y="182.0" fill="#222222" stroke="none" text-anchor="middle" font-size="18" font-weight="600">?</text>
+<text x="199.0" y="229.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">second ribbon</text>
+<text x="108.0" y="112.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">workshop</text>
+<text x="108.0" y="136.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">28 °C</text>
+<text x="316.0" y="130.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">outside</text>
+<text x="316.0" y="154.0" fill="#222222" stroke="none" text-anchor="middle" font-size="17" font-weight="400">15 °C</text>
+</svg>

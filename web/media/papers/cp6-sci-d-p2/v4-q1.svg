@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="354" height="158" viewBox="0 0 354 158" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="354" height="158" fill="#fff"/>
+<g transform="translate(-18.0 2.5)">
+<rect x="30.0" y="97.5" width="330.0" height="48.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<rect x="30.0" y="49.5" width="330.0" height="48.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<rect x="30.0" y="7.5" width="330.0" height="42.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="195.0" y="34.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">top layer</text>
+<text x="195.0" y="79.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">rounded grains</text>
+<text x="195.0" y="127.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="17" font-weight="400">interlocking crystals</text>
+</g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="484" height="248" viewBox="0 0 484 248" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="484" height="248" fill="#fff"/>
+<g transform="translate(-95.2 -2.0)">
+<line x1="135.0" y1="175.5" x2="135.0" y2="33.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="135.0" y1="33.0" x2="327.0" y2="33.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="327.0" y1="54.0" x2="327.0" y2="12.0" stroke="#222222" stroke-width="1.8199999999999998"/>
+<line x1="342.0" y1="45.0" x2="342.0" y2="21.0" stroke="#222222" stroke-width="4.199999999999999"/>
+<line x1="342.0" y1="33.0" x2="540.0" y2="33.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="540.0" y1="33.0" x2="540.0" y2="175.5" stroke="#222222" stroke-width="1.4"/>
+<text x="303.0" y="31.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">+</text>
+<text x="364.5" y="31.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">−</text>
+<line x1="135.0" y1="102.0" x2="295.5" y2="102.0" stroke="#222222" stroke-width="1.4"/>
+<rect x="295.5" y="90.0" width="84.0" height="24.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<line x1="379.5" y1="102.0" x2="540.0" y2="102.0" stroke="#222222" stroke-width="1.4"/>
+<text x="337.5" y="106.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">P</text>
+<circle cx="135.0" cy="102.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="540.0" cy="102.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<line x1="135.0" y1="175.5" x2="295.5" y2="175.5" stroke="#222222" stroke-width="1.4"/>
+<rect x="295.5" y="163.5" width="84.0" height="24.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<line x1="379.5" y1="175.5" x2="540.0" y2="175.5" stroke="#222222" stroke-width="1.4"/>
+<text x="337.5" y="180.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Q</text>
+<circle cx="135.0" cy="175.5" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="540.0" cy="175.5" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<line x1="135.0" y1="175.5" x2="135.0" y2="229.5" stroke="#222222" stroke-width="1.4"/>
+<line x1="540.0" y1="175.5" x2="540.0" y2="229.5" stroke="#222222" stroke-width="1.4"/>
+<circle cx="135.0" cy="229.5" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="540.0" cy="229.5" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<text x="112.5" y="235.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">X</text>
+<text x="562.5" y="235.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">Y</text>
+</g>
+</svg>

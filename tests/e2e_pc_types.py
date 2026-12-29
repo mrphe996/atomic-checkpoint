@@ -27,6 +27,11 @@ try:
         for i, v in enumerate(['-1', '1', '3']): cells.nth(i).fill(v)
         for pt in ['0,-1', '1,1', '2,3']: pg.locator(f'{S}circle.hitc[data-p="{pt}"]').dispatch_event('click')
         ok(pg.locator(S + 'circle.pt').count() == 3, 'T2 three points plotted on the grid')
+        # the same sheet on a phone (PHONE-GRID-01)
+        ph = b.new_page(viewport={'width': 360, 'height': 740}); ph.goto(BASE + '?reset=1'); ph.wait_for_function('window.Backend && window.Core'); nostory(ph); ph.evaluate(SIGNUP.replace('pct@', 'pcp@')); ph.wait_for_timeout(2000); ph.evaluate("Core.enrol(18, '0')"); ph.wait_for_timeout(1200)
+        ph.evaluate(f"location.hash='x';location.hash='pcx-{PID}'"); ph.wait_for_selector('#startTest', timeout=15000); ph.click('#startTest'); ph.wait_for_selector('#pcSheet .graph', timeout=15000); ph.wait_for_timeout(500)
+        z = ph.evaluate("(() => { const g = document.querySelector('#pcSheet .graph'), b = e => e.getBoundingClientRect(); return [b(g).width, Math.min(...[...g.querySelectorAll('.tk')].map(e => b(e).height)), Math.min(...[...g.querySelectorAll('.hitc')].map(e => b(e).width)), document.documentElement.scrollWidth]; })()")
+        ok(z[0] >= 280 and z[1] >= 10 and z[2] >= 10 and z[3] <= 361, f'T2b on a phone the grid has the width of the sheet and numbers that can be read ({z})'); ph.close()
         # order: move items until they match, using the up buttons
         want = ['−0.5', '−1/3', '0.2', '3/4']
         # a typeset fraction reads denominator first in the page text (−1/3 shows as "−31", the minus outside the fraction); map it back

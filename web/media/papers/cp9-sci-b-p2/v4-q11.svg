@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="462" height="169" viewBox="0 0 462 169" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="462" height="169" fill="#fff"/>
+<g transform="translate(-79.5 -2.5)">
+<rect x="91.5" y="64.5" width="105.0" height="57.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="144.0" y="100.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="19" font-weight="400">motor</text>
+<line x1="198.0" y1="79.5" x2="300.0" y2="39.0" stroke="#222222" stroke-width="1.9599999999999997"/><path d="M 293.2 46.4 L 300.0 39.0 L 290.0 38.3 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="198.0" y1="93.0" x2="300.0" y2="93.0" stroke="#222222" stroke-width="1.9599999999999997"/><path d="M 291.0 97.3 L 300.0 93.0 L 291.0 88.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="198.0" y1="106.5" x2="300.0" y2="147.0" stroke="#222222" stroke-width="1.9599999999999997"/><path d="M 290.0 147.7 L 300.0 147.0 L 293.2 139.6 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="310.5" y="31.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="19" font-weight="400">raised load</text>
+<text x="310.5" y="52.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="19" font-weight="400">6600 J</text>
+<text x="310.5" y="88.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="19" font-weight="400">warming of the motor</text>
+<text x="310.5" y="109.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="19" font-weight="400">1200 J</text>
+<text x="310.5" y="156.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="19" font-weight="400">?</text>
+</g>
+</svg>

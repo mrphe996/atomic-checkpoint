@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="414" height="148" viewBox="0 0 414 148" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="414" height="148" fill="#fff"/>
+<g transform="translate(-6.0 -2.0)">
+<circle cx="66.0" cy="60.0" r="48.0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<circle cx="66.0" cy="60.0" r="26.2" fill="#0149AF" stroke="#222222" stroke-width="1.7"/>
+<text x="66.0" y="135.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">Earth</text>
+<circle cx="213.0" cy="60.0" r="48.0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<circle cx="213.0" cy="60.0" r="9.0" fill="#0149AF" stroke="#222222" stroke-width="1.7"/>
+<text x="213.0" y="135.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">model P</text>
+<circle cx="360.0" cy="60.0" r="48.0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<circle cx="360.0" cy="60.0" r="19.5" fill="#0149AF" stroke="#222222" stroke-width="1.7"/>
+<text x="360.0" y="135.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">model Q</text>
+</g>
+</svg>

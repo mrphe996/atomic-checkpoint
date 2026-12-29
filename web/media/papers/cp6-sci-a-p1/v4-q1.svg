@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="381" height="143" viewBox="0 0 381 143" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="381" height="143" fill="#fff"/>
+<g transform="translate(12.0 4.0)">
+<rect x="0.0" y="6.0" width="93.0" height="42.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="46.5" y="33.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">lung</text>
+<rect x="132.0" y="6.0" width="93.0" height="42.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="178.5" y="33.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">vein</text>
+<rect x="264.0" y="6.0" width="93.0" height="42.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="310.5" y="33.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">?</text>
+<rect x="264.0" y="87.0" width="93.0" height="42.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="310.5" y="114.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">artery</text>
+<rect x="132.0" y="87.0" width="93.0" height="42.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="178.5" y="114.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">muscle</text>
+<line x1="93.0" y1="27.0" x2="132.0" y2="27.0" stroke="#222222" stroke-width="1.8199999999999998"/><path d="M 123.0 31.3 L 132.0 27.0 L 123.0 22.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="225.0" y1="27.0" x2="264.0" y2="27.0" stroke="#222222" stroke-width="1.8199999999999998"/><path d="M 255.0 31.3 L 264.0 27.0 L 255.0 22.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="310.5" y1="48.0" x2="310.5" y2="87.0" stroke="#222222" stroke-width="1.8199999999999998"/><path d="M 306.2 78.0 L 310.5 87.0 L 314.8 78.0 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="264.0" y1="108.0" x2="225.0" y2="108.0" stroke="#222222" stroke-width="1.8199999999999998"/><path d="M 234.0 103.7 L 225.0 108.0 L 234.0 112.3 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+</g>
+</svg>

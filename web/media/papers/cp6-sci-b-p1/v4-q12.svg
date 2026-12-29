@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="244" height="133" viewBox="0 0 244 133" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="244" height="133" fill="#fff"/>
+<g transform="translate(-226.5 -9.0)">
+<rect x="238.5" y="19.5" width="138.0" height="112.5" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<rect x="238.5" y="73.5" width="138.0" height="58.5" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="450.0" y="67.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">ml</text>
+<line x1="376.5" y1="118.5" x2="352.5" y2="118.5" stroke="#222222" stroke-width="1.4"/>
+<text x="390.0" y="123.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="14" font-weight="400">40</text>
+<line x1="376.5" y1="109.5" x2="364.5" y2="109.5" stroke="#222222" stroke-width="1.4"/>
+<line x1="376.5" y1="100.5" x2="364.5" y2="100.5" stroke="#222222" stroke-width="1.4"/>
+<line x1="376.5" y1="91.5" x2="364.5" y2="91.5" stroke="#222222" stroke-width="1.4"/>
+<line x1="376.5" y1="82.5" x2="364.5" y2="82.5" stroke="#222222" stroke-width="1.4"/>
+<line x1="376.5" y1="73.5" x2="352.5" y2="73.5" stroke="#222222" stroke-width="1.4"/>
+<text x="390.0" y="78.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="14" font-weight="400">50</text>
+<line x1="376.5" y1="64.5" x2="364.5" y2="64.5" stroke="#222222" stroke-width="1.4"/>
+<line x1="376.5" y1="55.5" x2="364.5" y2="55.5" stroke="#222222" stroke-width="1.4"/>
+<line x1="376.5" y1="46.5" x2="364.5" y2="46.5" stroke="#222222" stroke-width="1.4"/>
+<line x1="376.5" y1="37.5" x2="364.5" y2="37.5" stroke="#222222" stroke-width="1.4"/>
+<line x1="376.5" y1="28.5" x2="352.5" y2="28.5" stroke="#222222" stroke-width="1.4"/>
+<text x="390.0" y="33.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="14" font-weight="400">60</text>
+</g>
+</svg>

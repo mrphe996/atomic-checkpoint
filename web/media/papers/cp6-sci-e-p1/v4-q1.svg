@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="361" height="269" viewBox="0 0 361 269" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="361" height="269" fill="#fff"/>
+<g transform="translate(-20.1 5.0)">
+<text x="69.0" y="21.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="16" font-weight="400">Time to dissolve (s)</text>
+<text x="219.0" y="249.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">Temperature of the water (°C)</text>
+<line x1="69.0" y1="201.0" x2="369.0" y2="201.0" stroke="#B9C0CA" stroke-width="0.7"/>
+<text x="60.0" y="206.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="15" font-weight="400">0</text>
+<line x1="69.0" y1="174.0" x2="369.0" y2="174.0" stroke="#B9C0CA" stroke-width="0.7"/>
+<text x="60.0" y="179.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="15" font-weight="400">20</text>
+<line x1="69.0" y1="147.0" x2="369.0" y2="147.0" stroke="#B9C0CA" stroke-width="0.7"/>
+<text x="60.0" y="152.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="15" font-weight="400">40</text>
+<line x1="69.0" y1="120.0" x2="369.0" y2="120.0" stroke="#B9C0CA" stroke-width="0.7"/>
+<text x="60.0" y="125.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="15" font-weight="400">60</text>
+<line x1="69.0" y1="93.0" x2="369.0" y2="93.0" stroke="#B9C0CA" stroke-width="0.7"/>
+<text x="60.0" y="98.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="15" font-weight="400">80</text>
+<line x1="69.0" y1="66.0" x2="369.0" y2="66.0" stroke="#B9C0CA" stroke-width="0.7"/>
+<text x="60.0" y="71.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="15" font-weight="400">100</text>
+<line x1="69.0" y1="39.0" x2="369.0" y2="39.0" stroke="#B9C0CA" stroke-width="0.7"/>
+<text x="60.0" y="44.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="end" font-size="15" font-weight="400">120</text>
+<text x="106.5" y="223.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">5</text>
+<rect x="85.5" y="39.0" width="42.0" height="162.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="181.5" y="223.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">15</text>
+<rect x="160.5" y="93.0" width="42.0" height="108.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="256.5" y="223.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">25</text>
+<text x="331.5" y="223.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">35</text>
+<rect x="310.5" y="147.0" width="42.0" height="54.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<line x1="69.0" y1="201.0" x2="369.0" y2="201.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="69.0" y1="201.0" x2="69.0" y2="39.0" stroke="#222222" stroke-width="1.4"/>
+</g>
+</svg>

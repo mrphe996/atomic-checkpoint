@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="402" height="227" viewBox="0 0 402 227" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="402" height="227" fill="#fff"/>
+<g transform="translate(12.0 7.0)">
+<rect x="111.0" y="3.0" width="126.0" height="36.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="174.0" y="27.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">question 1</text>
+<rect x="0.0" y="87.0" width="144.0" height="36.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="72.0" y="111.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">V, sedimentary</text>
+<rect x="204.0" y="87.0" width="126.0" height="36.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="267.0" y="111.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">question 2</text>
+<rect x="156.0" y="174.0" width="66.0" height="36.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="189.0" y="198.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">W</text>
+<rect x="312.0" y="174.0" width="66.0" height="36.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="345.0" y="198.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">U</text>
+<line x1="141.0" y1="39.0" x2="87.0" y2="87.0" stroke="#222222" stroke-width="1.8199999999999998"/><path d="M 90.8 77.8 L 87.0 87.0 L 96.6 84.3 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="207.0" y1="39.0" x2="255.0" y2="87.0" stroke="#222222" stroke-width="1.8199999999999998"/><path d="M 245.6 83.7 L 255.0 87.0 L 251.7 77.6 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="237.0" y1="123.0" x2="198.0" y2="174.0" stroke="#222222" stroke-width="1.8199999999999998"/><path d="M 200.0 164.2 L 198.0 174.0 L 206.9 169.5 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="297.0" y1="123.0" x2="339.0" y2="174.0" stroke="#222222" stroke-width="1.8199999999999998"/><path d="M 329.9 169.8 L 339.0 174.0 L 336.6 164.3 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="93.0" y="63.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">yes</text>
+<text x="252.0" y="63.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">no</text>
+<text x="195.0" y="150.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">yes</text>
+<text x="339.0" y="150.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">no</text>
+</g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="283" height="212" viewBox="0 0 283 212" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="283" height="212" fill="#fff"/>
+<g transform="translate(-70.7 3.8)">
+<line x1="180.0" y1="174.0" x2="336.0" y2="174.0" stroke="#222222" stroke-width="1.9599999999999997"/>
+<circle cx="180.0" cy="174.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<text x="180.0" y="193.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">O</text>
+<text x="336.0" y="193.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">X</text>
+<circle cx="262.6" cy="56.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<text x="272.1" y="47.8" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">K</text>
+<circle cx="205.0" cy="32.2" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<text x="207.9" y="21.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">L</text>
+<circle cx="155.0" cy="32.2" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<text x="152.1" y="21.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">M</text>
+<circle cx="97.4" cy="56.0" r="3.0" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<text x="87.9" y="47.8" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">N</text>
+</g>
+</svg>

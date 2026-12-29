@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="348" height="150" viewBox="0 0 348 150" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="348" height="150" fill="#fff"/>
+<g transform="translate(-163.5 -37.2)">
+<line x1="175.5" y1="124.5" x2="499.5" y2="124.5" stroke="#222222" stroke-width="1.4"/>
+<text x="187.5" y="147.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">2</text>
+<circle cx="187.5" cy="105.0" r="6.8" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<text x="262.5" y="147.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">3</text>
+<circle cx="262.5" cy="105.0" r="6.8" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="262.5" cy="79.5" r="6.8" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="262.5" cy="54.0" r="6.8" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<text x="337.5" y="147.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">4</text>
+<circle cx="337.5" cy="105.0" r="6.8" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<text x="412.5" y="147.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">5</text>
+<circle cx="412.5" cy="105.0" r="6.8" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="412.5" cy="79.5" r="6.8" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="412.5" cy="54.0" r="6.8" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<text x="487.5" y="147.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">6</text>
+<circle cx="487.5" cy="105.0" r="6.8" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="487.5" cy="79.5" r="6.8" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<text x="337.5" y="172.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">Score</text>
+</g>
+</svg>

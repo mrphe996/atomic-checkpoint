@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="143" viewBox="0 0 390 143" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="390" height="143" fill="#fff"/>
+<g transform="translate(12.0 -2.0)">
+<rect x="0.0" y="75.0" width="366.0" height="60.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<path d="M 0.0 75.0 L 75.0 75.0 L 84.0 96.0 L 129.0 96.0 L 138.0 75.0 L 228.0 75.0 L 237.0 96.0 L 282.0 96.0 L 291.0 75.0 L 366.0 75.0 L 366.0 12.0 L 0.0 12.0 Z" fill="#FFFFFF" stroke="#222222" stroke-width="1.8"/>
+<text x="183.0" y="51.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">upper layer</text>
+<text x="183.0" y="121.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">lower layer</text>
+</g>
+</svg>

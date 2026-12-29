@@ -279,6 +279,7 @@ table.grid.small{font-size:14px}
 .cellin{width:96px}
 .graph .gl{stroke:#E3EAF3;stroke-width:1}.graph .ax{stroke:var(--navy);stroke-width:2}
 .graph .tk{font-size:12px;fill:var(--muted)}.graph .al{font-size:13px;font-weight:700;fill:var(--navy)}
+@media (max-width:640px){.graph .tk{font-size:19px}.graph .al{font-size:19px}}   /* the drawing is small there, its numbers are not (PHONE-GRID-01) */
 .graph .hitc{fill:transparent;cursor:crosshair}.graph .hitc:hover{fill:rgba(243,191,105,.5)}
 .graph .pt{fill:var(--blue);pointer-events:none}.graph .pl{fill:none;stroke:var(--blue5);stroke-width:2;stroke-dasharray:5 4;pointer-events:none}
 .scope{width:min(320px,100%);margin:8px 0}.scope svg{display:block;width:100%;border-radius:50%;box-shadow:0 6px 0 #BFD3F0}
@@ -3210,6 +3211,7 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 @media (max-width:640px){.pcsheet .tablewrap{margin-right:-42px}.pcpart:not(:has(> .pcpbody:first-child)) .tablewrap{margin-left:-34px}
   .pcsheet table.grid{min-width:0;width:100%}.pcsheet table.grid th,.pcsheet table.grid td{padding:6px;font-size:14px;overflow-wrap:break-word;hyphens:auto}.pcsheet table.grid th{font-size:12px;letter-spacing:0}
   .pcsheet .pcpbody input.cellin{width:100%;min-width:40px;max-width:140px;padding:8px 5px;border-radius:8px}
+  .pcsheet .graph,.pcsheet .graph+.numrow{margin-left:-46px;margin-right:-42px}.pcsheet .graph{padding:4px}.pcpart:not(:has(> .pcpbody:first-child)) :is(.graph,.graph+.numrow){margin-left:-80px}.pcsheet .graph+.numrow{gap:8px}.pcsheet .graph+.numrow .numin{width:58px;padding:8px 6px}   /* a grid to plot on has the whole width of the sheet, too */
   .pcqbody>.pcfig:not(:first-child){margin-left:-46px}.pcsheet .pcfig img{padding:4px}   /* a picture may stand under the number of the question: its words stay readable (PHONE-PICTURE-01) */
   .pclead{overflow-x:auto}.pcsheet .pctable th,.pcsheet .pctable td{padding:5px 6px;font-size:13.5px}
   .pcfab{width:52px;padding:0;justify-content:center}.pcfab>span:not(.pcdi){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}

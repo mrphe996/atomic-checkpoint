@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="185" viewBox="0 0 328 185" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="328" height="185" fill="#fff"/>
+<g transform="translate(12.0 7.0)">
+<rect x="0.0" y="54.0" width="225.0" height="114.0" rx="0" fill="#DCEBFA" stroke="none" stroke-width="1.7"/>
+<line x1="0.0" y1="54.0" x2="225.0" y2="54.0" stroke="#0149AF" stroke-width="1.4"/>
+<rect x="60.0" y="24.0" width="105.0" height="90.0" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.7"/>
+<path d="M 54.0 114.0 L 64.5 114.0 L 64.5 28.5 L 160.5 28.5 L 160.5 114.0 L 171.0 114.0 L 171.0 18.0 L 54.0 18.0 Z" fill="#B9C0CA" stroke="#222222" stroke-width="1.8"/>
+<line x1="0.0" y1="168.0" x2="0.0" y2="3.0" stroke="#222222" stroke-width="1.9599999999999997"/>
+<line x1="0.0" y1="168.0" x2="225.0" y2="168.0" stroke="#222222" stroke-width="1.9599999999999997"/>
+<line x1="225.0" y1="168.0" x2="225.0" y2="3.0" stroke="#222222" stroke-width="1.9599999999999997"/>
+<text x="112.5" y="78.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="20" font-weight="400">X</text>
+<line x1="174.0" y1="24.0" x2="246.0" y2="24.0" stroke="#222222" stroke-width="1.4"/>
+<text x="252.0" y="30.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="16" font-weight="400">cup</text>
+<line x1="201.0" y1="132.0" x2="246.0" y2="132.0" stroke="#222222" stroke-width="1.4"/>
+<text x="252.0" y="138.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="16" font-weight="400">water</text>
+</g>
+</svg>

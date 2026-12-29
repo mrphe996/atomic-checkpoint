@@ -59,7 +59,7 @@ test('steps: a right answer with no working keeps its marks and is asked for the
   const q = all.find(x => x.type === 'steps' && !x.why), r = g(q, { w: [], v: String(q.answer) }); assert.ok(r.ok); assert.match(r.fb[0], /write your steps/);
 });
 test('Check Progress questions (qn) are marked as before', () => {
-  assert.ok(g({ qn: 1, type: 'short', prompt: '', accept: ['2^4 × 3'] }, '2^4 ÷ 3').ok); assert.equal(num({ qn: 1, type: 'num', prompt: '500 cm in m?', answer: 5, unit: '×', tol: 0 }, '5 cm'), 1);
+  assert.equal(num({ qn: 1, type: 'num', prompt: '500 cm in m?', answer: 5, unit: '×', tol: 0 }, '5 cm'), 1);
 });
 test('the browser never writes the word null on a page (HINT-NULL-01)', () => {   // el() drops null; the DOM's own append / replaceChildren print it
   const bad = []; for (const f of ['app.js', 'qengine.js', 'admin.js', 'primary.js', 'tap.js']) { const t = fs.readFileSync(path.join(ROOT, 'web', f), 'utf8'), re = /\.(append|replaceChildren|prepend|before|after)\(/g; let m;
@@ -343,4 +343,50 @@ test('a fraction typed as one sign, a decimal without its 0 and a mixed number a
   for (const v of ['0.48', '.48', '= .48', ' .48 m']) assert.ok(ok({ type: 'steps', pts: 2, answer: 0.48, unit: 'm', methods: [[0.6]] }, steps(v)), 'working ' + v);
   assert.ok(ok({ type: 'cloze', text: '{0}', blanks: [['0.48']] }, ['.48'])); assert.ok(!ok({ type: 'steps', pts: 2, answer: 48, methods: [[0.6]] }, steps('.48'))); assert.ok(!ok({ type: 'steps', pts: 2, answer: 0.48, methods: [[0.6]] }, steps('4.8')));
   for (const [e, yes, no] of [['5/2', ['2 1/2', '2½', '2.5', '5/2'], ['21/2', '2 1/4']], ['5x/2', ['2 1/2 x', '2½x', '2.5x'], ['2 1/3 x']], ['x + 3/2', ['x + 1 1/2', '1 1/2 + x', 'x+1½'], ['x + 11/2']]]) { for (const t of yes) assert.ok(ok({ type: 'expr', expr: e, vars: 'x' }, t), `${e} ← ${t}`); for (const t of no) assert.ok(!ok({ type: 'expr', expr: e, vars: 'x' }, t), `${e} ↚ ${t}`); }
+});
+test('a minus with a space behind it, "minus" and "negative" are the sign of the number (MARKER-MINUS-01)', () => {
+  const neg = ['-1', '- 1', '−1', '− 1', 'minus 1', 'Negative 1', 'minus one'], more = ['- 1 °C', 'minus 1 °C', 'The answer is minus 1', 'The answer is - 1', '4 - 5 = - 1', '4 - 5 = minus 1'];
+  for (const qn of [undefined, 3]) { const q = (type, answer) => ({ type, answer, tol: 0, prompt: 'Work it out.', unit: type === 'num' ? '×' : '', units: ['×'], pts: 2, methods: [[4]], lines: 3, id: 'cp6-mat-z-p2-q3', ...(qn && { qn }) });
+    const ok = (type, answer, v) => G.grade(q(type, answer), type === 'num' ? { v, u: '×' } : { w: [], v }).ok;
+    for (const v of [...neg, ...more]) { assert.ok(ok('steps', -1, v), v); assert.ok(!ok('steps', 1, v), 'not 1: ' + v); }
+    for (const v of neg) { assert.ok(ok('num', -1, v), 'num ' + v); assert.ok(!ok('num', 1, v), 'num, not 1: ' + v); }
+    for (const v of ['5 - 1', '5 minus 1', '12 - 1', '1']) assert.ok(!ok('steps', -1, v), v); assert.ok(ok('steps', 11, '12 - 1 = 11')); assert.ok(ok('steps', 11, '12 minus 1 = 11')); assert.ok(ok('steps', -0.5, '- 1/2')); if (!qn) assert.ok(ok('steps', -40, 'minus $40')); }
+});
+test('another sign, or "or" for a plus, is no slip of the pen (SIGN-SLIP-01)', () => {
+  for (const o of KINDS) for (const [a, yes, no] of [['magnesium + oxygen', ['magnesium + oxygen', 'magnesiun + oxygen', 'magnesium+oxygen'], ['magnesium or oxygen', 'magnesium - oxygen', 'magnesium = oxygen']], ['more or less', ['more or less', 'more or les'], ['more less']]])
+    { each(typed([a], o), ['credit'], yes); each(typed([a], o), ['refuse', 'ask'], no); }
+});
+test('the answer box of a question with working reads number words, halves and thirds, and never a part of them (MARKER-SAID-01)', () => {
+  for (const qn of [undefined, 3]) { const ok = (answer, v) => G.grade({ type: 'steps', answer, tol: 0, prompt: 'Work it out.', unit: '', pts: 2, methods: [[4]], lines: 3, id: 'cp6-mat-z-p2-q3', ...(qn && { qn }) }, { w: [], v }).ok;
+    for (const [a, yes, no] of [[2, ['two', 'two lamps', 'There are two lamps', '2 lamps', '2 cm', 'two lamps are on.'], ['2 and a half', 'two and a half', '2 thirds', 'two thirds', 'not 2', 'not two', '2 hundred', '2 dozen', '2 or 3', 'two or three', '2 or more', 'twenty-two lamps']],
+      [2.5, ['2 and a half', 'two and a half', '2 and a half hours', 'two and a half hours', '2 1/2', '2½'], ['2', 'two', '3 and a half']], [0.75, ['three quarters', '3 quarters', '3/4'], ['3', 'a quarter']], [2 / 3, ['2 thirds', 'two thirds of the cake'], ['2', 'a third']], [0.5, ['a half', 'one half', 'half'], ['1', '2']],
+      [24, ['twenty-four lamps', 'twenty four', '2 dozen eggs', '24 lamps'], ['20', '4', 'twenty']], [300, ['3 hundred', 'three hundred', 'three hundred people'], ['3']], [-2, ['minus two degrees', 'minus two'], ['two degrees']], [25, ['week 25', 'It is week 25'], ['week 2']]])
+      { for (const v of yes) assert.ok(ok(a, v), `${a}: ${v}`); for (const v of no) assert.ok(!ok(a, v), `not ${a}: ${v}`); } }
+  assert.ok(G.grade({ type: 'steps', answer: 250, tol: 0, prompt: 'How old is the rock?', unit: 'million years', pts: 1, methods: [[4]], lines: 3 }, { w: [], v: '250 million years' }).ok);
+});
+test('a long row of one sign is read as a short one (MARKER-RUN-01)', () => {
+  const q = { ...typed(['/^(?:[\\s-]*-)*x$/']), qn: 3, id: 'cp6-sci-a-p1-q3' }, t = Date.now(); assert.ok(!G.grade(q, '-'.repeat(25)).ok); assert.ok(Date.now() - t < 1000);
+  assert.ok(G.grade(typed(['12 cm']), '12' + ' '.repeat(30) + 'cm').ok); assert.ok(G.grade({ id: 'cp6-sci-a-p1-q4', qn: 4, type: 'cloze', prompt: '', text: '{0}', blanks: [['iron']] }, ['iron' + '.'.repeat(40)]).ok);
+});
+test('":" is a sign for division in a line of working, and a ratio keeps its numbers (MARKER-COLON-01)', () => {
+  const f = (methods, w) => G.grade({ type: 'steps', answer: 99, tol: 0, prompt: 'Work it out.', unit: '', pts: 2, methods, lines: 3, qn: 3, id: 'cp6-mat-z-p2-q3' }, { w, v: '98' }).work.frac;
+  assert.equal(f([[4]], ['12 : 3']), 1); assert.equal(f([[4]], ['12:3 = 5']), 1); assert.equal(f([[0.5]], ['3 : 6']), 1); assert.equal(f([[3, 5, 12]], ['3 : 5 = 12 : 20']), 1); assert.equal(f([[4]], ['12 : 5']), 0);
+});
+test('two gaps in a paper: the parts of a sum in any order, the same word for two answers only once (PAPER-GAPS-01)', () => {
+  const f = (text, blanks, a, id = 'cp6-sci-a-p1-q4') => G.grade({ id, qn: 4, type: 'cloze', prompt: '', text, blanks }, a).hits, two = [['iron', 'copper'], ['copper', 'iron']];
+  assert.deepEqual(f('Two metals: {0} and {1}.', two, ['iron', 'copper']), [true, true]); assert.deepEqual(f('Two metals: {0} and {1}.', two, ['copper', 'iron']), [true, true]); assert.deepEqual(f('Two metals: {0} and {1}.', two, ['iron', 'Iron']), [true, false]);
+  assert.deepEqual(f('P {0} and Q {1}.', [['rises'], ['rises']], ['rises', 'rises']), [true, true]); assert.deepEqual(f('{0} + {1} → water', [['hydrogen'], ['oxygen']], ['oxygen', 'hydrogen']), [true, true]);
+  assert.deepEqual(f('Look once every {0}. Write down the {1}.', [['night', 'day'], ['date', 'day']], ['day', 'day']), [true, true]);
+  assert.deepEqual(f('He {0} and she {1}.', [['ran', 'walked'], ['walked', 'ran']], ['ran', 'ran'], 'cp6-esl-a-p1-q4'), [true, true]);   // English papers as they were reviewed
+});
+test('in a paper, too, the signs × and ÷ and the brackets round a sum are part of the answer (PAPER-OPS-01)', () => {
+  for (const o of [{ qn: 1, id: 'mat7-b-p1-q19' }, { qn: 1, id: 'cp6-mat-a-p1-q6' }]) { const cl = (k, v) => G.grade({ ...o, type: 'cloze', prompt: '', text: '{0}', blanks: [[k]] }, [v]).ok, sh = (k, v) => G.grade(typed([k], o), v).ok;
+    for (const f of [cl, sh]) for (const [k, yes, no] of [['÷ 3', ['÷ 3', '÷3', ': 3'], ['× 3', 'x 3', '3']], ['× 1.5', ['× 1.5', '×1.5', '1.5'], ['÷ 1.5']], ['2^4 × 3', ['2^4 × 3', '2⁴ × 3'], ['2^4 ÷ 3']], ['(0.3 + 1.2) × 6', ['(0.3 + 1.2) × 6', '(0.3 + 1.2) * 6'], ['0.3 + 1.2 × 6']], ['(3, −4)', ['(3, −4)', '3, −4', '(3, -4)'], ['(3, 4)']], ['a(b + 2)', ['a(b + 2)', 'a (b + 2)'], ['ab + 2']]])
+      { for (const v of yes) assert.ok(f(k, v), `${k}: ${v}`); for (const v of no) assert.ok(!f(k, v), `not ${k}: ${v}`); } }
+});
+test("\"does'nt\", \"cannt\" and \"isnt\" are read as doesn't, can't and isn't in Mathematics and Science (MARKER-NT-02)", () => {
+  const ex = (kw, id, t) => G.grade({ id, qn: 3, type: 'explain', brief: true, need: 1, prompt: 'Why?', rubric: [{ pt: 'it', kw: [kw] }], model: 'x' }, t).ok;
+  for (const id of ['cp6-sci-a-p1-q3', 'sci6-a-p1-q3']) { for (const t of ["it doesn't move", "it does'nt move", 'it doesnt move', 'it does nt move']) assert.ok(ex("\\bdoesn't move", id, t), t);
+    for (const t of ["it can't move", 'it cannt move', "it can'nt move", 'it cant move', "it ca'nt move"]) assert.ok(ex("\\bcan't move", id, t), t); assert.ok(ex('\\bcan take', id, 'it can take it')); }
+  assert.ok(!G.grade({ id: 'cp6-esl-a-p1-q4', qn: 4, type: 'cloze', strict: true, prompt: '', text: '{0}', blanks: [["doesn't"]] }, ["does'nt"]).hits[0], 'in English the apostrophe is part of the answer');
 });

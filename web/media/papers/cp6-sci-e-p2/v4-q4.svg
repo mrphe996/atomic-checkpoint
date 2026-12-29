@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="387" height="154" viewBox="0 0 387 154" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="387" height="154" fill="#fff"/>
+<g transform="translate(-0.0 -22.4)">
+<line x1="12.0" y1="108.0" x2="375.0" y2="108.0" stroke="#222222" stroke-width="1.4"/>
+<text x="193.5" y="162.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">Number of discs before sinking</text>
+<text x="43.5" y="133.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">9</text>
+<circle cx="43.5" cy="90.0" r="6.6" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<text x="103.5" y="133.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">10</text>
+<circle cx="103.5" cy="90.0" r="6.6" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<text x="163.5" y="133.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">11</text>
+<circle cx="163.5" cy="90.0" r="6.6" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="163.5" cy="64.5" r="6.6" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="163.5" cy="39.0" r="6.6" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<text x="223.5" y="133.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">12</text>
+<circle cx="223.5" cy="90.0" r="6.6" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="223.5" cy="64.5" r="6.6" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<text x="283.5" y="133.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">13</text>
+<text x="343.5" y="133.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">14</text>
+</g>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="545" height="171" viewBox="0 0 545 171" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="545" height="171" fill="#fff"/>
+<rect x="12.0" y="10.0" width="161.0" height="126.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="92.5" y="161.0" fill="#222222" stroke="none" text-anchor="middle" font-size="23" font-weight="400">A</text>
+<rect x="19.5" y="17.0" width="146.0" height="112.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<circle cx="45.5" cy="22.0" r="1.8" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="28.0" y="27.5" width="35.0" height="35.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<line x1="45.5" y1="48.0" x2="45.5" y2="38.0" stroke="#222222" stroke-width="2.2"/>
+<line x1="45.5" y1="48.0" x2="52.5" y2="52.0" stroke="#222222" stroke-width="2.2"/>
+<circle cx="92.5" cy="22.0" r="1.8" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 72.0 62.1 L 92.5 26.0 L 113.0 62.1 Z" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<line x1="92.5" y1="48.0" x2="92.5" y2="38.0" stroke="#222222" stroke-width="2.2"/>
+<line x1="92.5" y1="48.0" x2="99.5" y2="52.0" stroke="#222222" stroke-width="2.2"/>
+<circle cx="139.5" cy="22.0" r="1.8" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="45.5" cy="78.0" r="1.8" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="92.5" cy="78.0" r="1.8" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="139.5" cy="78.0" r="1.8" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="139.5" cy="101.0" r="19.0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<line x1="139.5" y1="104.0" x2="139.5" y2="94.0" stroke="#222222" stroke-width="2.2"/>
+<line x1="139.5" y1="104.0" x2="146.5" y2="108.0" stroke="#222222" stroke-width="2.2"/>
+<rect x="192.0" y="10.0" width="161.0" height="126.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="272.5" y="161.0" fill="#222222" stroke="none" text-anchor="middle" font-size="23" font-weight="400">B</text>
+<rect x="199.5" y="17.0" width="146.0" height="112.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<circle cx="225.5" cy="22.0" r="1.8" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="272.5" cy="22.0" r="1.8" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 252.0 62.1 L 272.5 26.0 L 293.0 62.1 Z" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<line x1="272.5" y1="48.0" x2="272.5" y2="38.0" stroke="#222222" stroke-width="2.2"/>
+<line x1="272.5" y1="48.0" x2="279.5" y2="52.0" stroke="#222222" stroke-width="2.2"/>
+<circle cx="319.5" cy="22.0" r="1.8" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="302.0" y="27.5" width="35.0" height="35.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<line x1="319.5" y1="48.0" x2="319.5" y2="38.0" stroke="#222222" stroke-width="2.2"/>
+<line x1="319.5" y1="48.0" x2="326.5" y2="52.0" stroke="#222222" stroke-width="2.2"/>
+<circle cx="225.5" cy="78.0" r="1.8" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="272.5" cy="78.0" r="1.8" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="319.5" cy="78.0" r="1.8" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="319.5" cy="101.0" r="19.0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<line x1="319.5" y1="104.0" x2="319.5" y2="94.0" stroke="#222222" stroke-width="2.2"/>
+<line x1="319.5" y1="104.0" x2="326.5" y2="108.0" stroke="#222222" stroke-width="2.2"/>
+<rect x="372.0" y="10.0" width="161.0" height="126.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="452.5" y="161.0" fill="#222222" stroke="none" text-anchor="middle" font-size="23" font-weight="400">C</text>
+<rect x="379.5" y="17.0" width="146.0" height="112.0" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<circle cx="405.5" cy="22.0" r="1.8" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 385.0 62.1 L 405.5 26.0 L 426.0 62.1 Z" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<line x1="405.5" y1="48.0" x2="405.5" y2="38.0" stroke="#222222" stroke-width="2.2"/>
+<line x1="405.5" y1="48.0" x2="412.5" y2="52.0" stroke="#222222" stroke-width="2.2"/>
+<circle cx="452.5" cy="22.0" r="1.8" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="435.0" y="27.5" width="35.0" height="35.0" rx="0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<line x1="452.5" y1="48.0" x2="452.5" y2="38.0" stroke="#222222" stroke-width="2.2"/>
+<line x1="452.5" y1="48.0" x2="459.5" y2="52.0" stroke="#222222" stroke-width="2.2"/>
+<circle cx="499.5" cy="22.0" r="1.8" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="405.5" cy="78.0" r="1.8" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="452.5" cy="78.0" r="1.8" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="499.5" cy="78.0" r="1.8" fill="#222222" stroke="#222222" stroke-width="1"/>
+<circle cx="499.5" cy="101.0" r="19.0" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+<line x1="499.5" y1="104.0" x2="499.5" y2="94.0" stroke="#222222" stroke-width="2.2"/>
+<line x1="499.5" y1="104.0" x2="506.5" y2="108.0" stroke="#222222" stroke-width="2.2"/>
+</svg>

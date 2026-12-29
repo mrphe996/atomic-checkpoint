@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="261" height="122" viewBox="0 0 261 122" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="261" height="122" fill="#fff"/>
+<g transform="translate(-187.5 -8.0)">
+<circle cx="214.5" cy="105.0" r="15.0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="214.5" y="109.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Y</text>
+<circle cx="214.5" cy="69.0" r="15.0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="214.5" y="73.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">X</text>
+<circle cx="214.5" cy="33.0" r="15.0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="214.5" y="37.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Y</text>
+<circle cx="283.5" cy="105.0" r="15.0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="283.5" y="109.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">X</text>
+<circle cx="283.5" cy="69.0" r="15.0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="283.5" y="73.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Y</text>
+<circle cx="283.5" cy="33.0" r="15.0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="283.5" y="37.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">X</text>
+<circle cx="352.5" cy="105.0" r="15.0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="352.5" y="109.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Y</text>
+<circle cx="352.5" cy="69.0" r="15.0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="352.5" y="73.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">X</text>
+<circle cx="352.5" cy="33.0" r="15.0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="352.5" y="37.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Y</text>
+<circle cx="421.5" cy="105.0" r="15.0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="421.5" y="109.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">X</text>
+<circle cx="421.5" cy="69.0" r="15.0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="421.5" y="73.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Y</text>
+<circle cx="421.5" cy="33.0" r="15.0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="421.5" y="37.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">X</text>
+</g>
+</svg>

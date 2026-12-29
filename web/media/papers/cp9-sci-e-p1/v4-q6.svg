@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="201" height="113" viewBox="0 0 201 113" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="201" height="113" fill="#fff"/>
+<g transform="translate(-237.0 -8.0)">
+<circle cx="337.5" cy="48.0" r="30.0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="337.5" y="52.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">O</text>
+<circle cx="267.0" cy="93.0" r="18.0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="267.0" y="97.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">H</text>
+<circle cx="408.0" cy="93.0" r="18.0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="408.0" y="97.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">H</text>
+<line x1="282.0" y1="82.5" x2="312.0" y2="63.0" stroke="#222222" stroke-width="4.199999999999999"/>
+<line x1="363.0" y1="63.0" x2="393.0" y2="82.5" stroke="#222222" stroke-width="4.199999999999999"/>
+</g>
+</svg>

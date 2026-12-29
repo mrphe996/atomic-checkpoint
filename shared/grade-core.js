@@ -20,11 +20,18 @@
     for (const x of w) { const u = WORDS.indexOf(x), t = 'twenty thirty forty fifty sixty seventy eighty ninety'.split(' ').indexOf(x);
       if (u >= 0 && u < 20 && n % 10 === 0 && !(n % 100 && u > 9)) n += u; else if (t >= 0 && n % 100 === 0) n += 20 + 10 * t; else if (x === 'hundred' && n > 0 && n < 10) n *= 100; else return -1; }
     return n; };
+  /* a number said in words: "two lamps" is 2 lamps, "2 and a half" 2 1/2, "2 thirds" 2/3, "3 hundred" 300 (MARKER-SAID-01). Number words are changed only where there is no digit: "the first one is 5" */
+  const PARTS = [[2, 'hal(?:f|ves)'], [3, 'thirds?'], [4, 'quarters?'], [5, 'fifths?'], [6, 'sixths?'], [7, 'sevenths?'], [8, 'eighths?'], [9, 'ninths?'], [10, 'tenths?']], BIG = { hundred: 100, thousand: 1000, million: 1e6, dozen: 12 };
+  const saidNum = (s, asked = '') => { let t = String(s == null ? '' : s); if (!/\d/.test(t)) t = inDigits(t);
+    for (const [d, w] of PARTS) t = t.replace(new RegExp(`(\\d+)\\s+and\\s+(?:an?|one|(\\d+))\\s+${w}\\b`, 'gi'), (m, n, k) => `${n} ${k || 1}/${d}`).replace(new RegExp(`(^|[^\\d./])(\\d+|\\ban?|\\bone)\\s+${w}\\b`, 'gi'), (m, a, n) => `${a}${/\d/.test(n) ? n : 1}/${d}`);
+    return t.replace(/^\s*half\b/i, '1/2').replace(/(^|[^\d./])(\d+|\ban?)\s+(hundred|thousand|million|dozen)\b/gi, (m, a, n, w) => (asked.toLowerCase().includes(w.toLowerCase()) ? m : a + (Number(n) || 1) * BIG[w.toLowerCase()])); };   // asked: "250 million years" where the unit is "million years"
   const FRAC = { '½': '1/2', '⅓': '1/3', '⅔': '2/3', '¼': '1/4', '¾': '3/4', '⅕': '1/5', '⅖': '2/5', '⅗': '3/5', '⅘': '4/5', '⅙': '1/6', '⅚': '5/6', '⅛': '1/8', '⅜': '3/8', '⅝': '5/8', '⅞': '7/8' };
   const fracs = s => String(s).replace(/(\d)?(\s*)([½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞])/g, (m, w, gap, f) => (w ? w + ' ' : gap) + FRAC[f]);   // a phone writes ½ as one sign
   const lead0 = s => s.replace(/\.(?=\d)/g, (m, i, all) => (/(^|[^\w.,\s]|[a-z]\s)\s*$/i.test(all.slice(0, i)) ? '0.' : m));   // ".48" is 0.48
+  /* "- 1", "minus 1", "negative one": the sign belongs to the number; "5 - 1" stays a calculation (MARKER-MINUS-01) */
+  const minus = s => String(s == null ? '' : s).replace(/(^|=|[a-z]\s)\s*(?:minus|negative|[-−–])\s*(?=[$£€¥₹]?\s?\.?\d)/gi, '$1-'), minusWord = s => { const m = /^\s*(?:minus|negative)\s+(\D+)$/i.exec(s); return m && wordNum(m[1]) >= 0 ? -wordNum(m[1]) : null; };
   const parseNum = (s, old) => { if (s == null) return null;   // old: the Check Progress papers keep the reading they were reviewed with
-    const wd = wordNum(s); if (wd >= 0) return wd;
+    const wd = wordNum(s); if (wd >= 0) return wd; if (minusWord(s) != null) return minusWord(s);
     let t = approx(fracs(s)).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^' + m.split('').map(c => SUP[c]).join('')).replace(/[−–]/g, '-').trim().replace(/^[a-z]\s*=\s*/i, '').replace(/^-\s+/, '-').replace(/^(-?)\s*[$£€]\s*/, '$1').replace(/\s*(dollars?|cents?)$/i, '').replace(/^(\d+)\s*(st|nd|rd|th)(\s+(term|place|position|one))?$/i, '$1');   // "20th", "3rd term"
     let m = t.match(/^(-?\d+(?:[.,]\d+)?)\s*(?:[×x*]|\\times)\s*10\s*\^\s*\(?\s*(-?\d+)\s*\)?$/i); if (m) return Number(m[1].replace(',', '.')) * Math.pow(10, Number(m[2]));
     m = t.match(/^(-?)(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)$/); if (m) { const v = (m[2] ? Number(m[2]) : 0) + Number(m[3]) / Number(m[4]); return Number(m[4]) ? (m[1] ? -v : v) : null; }
@@ -276,12 +283,14 @@
   /* a word of one letter is a name ("point K", "plate F", "vitamin C"): another letter, or none, is another answer and no slip of the pen (LABEL-SLIP-01). "a" is a name only at the end ("as a gas", "point A"), 0 is an O, and "x-ray", "x ray", "xray" are one word */
   const label = (x, i, L) => /^[a-z]$/.test(x) && (x !== 'a' || i === L.length - 1);
   const sameLabels = (t, w) => { const [T, W] = [t, w].map(s => s.split(/[ -]/).map(x => (x === '0' ? 'o' : x))), flat = L => L.join('').replace(/[^a-z\d]/g, ''); return flat(T) === flat(W) || T.filter(label).join() === W.filter(label).join(); };
-  function slipOk(t, w, pre = PRE2, alike = ALIKE2) { const T = t.split(/[ -]/), W = w.split(/[ -]/); return sameLabels(t, w) && (T.length !== W.length || W.every((y, i) => T[i] === y || !NOT1.test(y) && !NOT1.test(T[i]) && !otherIdea(T[i], y, pre, alike))); }   // "now living" is no slip for "not living" (NO-SLIP-01)
+  const sameSigns = (t, w) => { const [a, b] = [t, w].map(s => (s.match(/[+=<>≤≥≠]| - /g) || []).join('')); return (!a || !b || a === b) && /\bor\b/.test(t) === /\bor\b/.test(w); };   // "magnesium or oxygen" and "magnesium - oxygen" are no slips for "magnesium + oxygen" (SIGN-SLIP-01)
+  function slipOk(t, w, pre = PRE2, alike = ALIKE2) { const T = t.split(/[ -]/), W = w.split(/[ -]/); return sameLabels(t, w) && sameSigns(t, w) && (T.length !== W.length || W.every((y, i) => T[i] === y || !NOT1.test(y) && !NOT1.test(T[i]) && !otherIdea(T[i], y, pre, alike))); }   // "now living" is no slip for "not living" (NO-SLIP-01)
   // normText drops × ÷ ±, so "2^4 ÷ 3" used to equal "2^4 × 3": with ops (Practice and Unit Tests) the signs typed must be the signs of the answer.
   // A × left out, or written x * ·, is still fine (MARKER-OPS-01)
   const timesX = s => String(s).replace(/([\d)²³⁰¹⁴-⁹])\s*[x*·⋅∙]\s*(?=[\d(])/gi, '$1 × ');
   const opsOf = s => (timesX(s).replace(/[*·⋅∙]/g, '×').match(/[×÷±√]/g) || []).join('');
-  const sameOps = (raw, a) => { const t = opsOf(raw), w = opsOf(a); return t === w || (!t && !/[±√÷]/.test(w)) || (!w && t === '×'); };
+  const colon = (raw, a) => (/÷/.test(a) ? String(raw).replace(/:/g, '÷') : raw);   // ": 3" is ÷ 3 where the answer has a ÷
+  const sameOps = (raw, a) => { const t = opsOf(colon(raw, a)), w = opsOf(a); return t === w || (!t && !/[±√÷]/.test(w)) || (!w && t === '×'); };
   const glue = s => s.replace(/(\d) (?=[a-zµω°%])/g, '$1');   // "70cm" = "70 cm", "0.45A" = "0.45 A"; between two digits the space stays ("1 1/2" is not "11/2") (UNIT-SPACE-01)
   function typedOk(raw, accept, strict, ops) {
     if (strict) { const t = expand(raw); if (!t) return false;
@@ -370,16 +379,19 @@
      small words may differ ("in the zoo", "at the zoo") and two words may stand as one ("icecream"). Other short words are answers ("ten hours", "two hours"), and so are letters ("row F") (LABEL-SLIP-02). */
   const tiny = w => w.length < 4 && (SMALL.has(w) || /^(?:up|off|out|and|or|but|so|if|am|me|all|any|too)$/.test(w));
   // … and the papers of Maths and Science: a slip never makes another name or the opposite word (OPPOSITE-PAPER-01); of the look-alikes only the first list
-  const slipWords = (q, v, L) => !eng(q) ? q.qn == null || /^e\d/.test(q.id) || (L || []).map(String).some(a => (a[0] === '/' || slipOk(normText(v), normText(a), PRE, ALIKE)) && typedOk(v, [a], q.strict)) : q.strict || typedOk(v, L, true) || (L || []).some(a => { if (/^\//.test(a)) return true; if (!sameLabels(...[v, a].map(x => normText(x).replace(/ an$/, ' a')))) return false; const [T, W] = [v, a].map(x => normText(x).split(' ').filter(w => !/^(?:an?|the)$/.test(w)));
+  // ... and its signs are read like those of the courses: × may be left out, ÷ ± √ and the brackets round a sum may not (PAPER-OPS-01)
+  const SUM = /\([^(),]*(?:[\w²³)]\s*[+×÷*/]\s*[\w(]|\d\s*[−-]|[−-]\s*\d|\b[a-z]\s*[−-]\s*[a-z]\b)[^(),]*\)/i;
+  const paperOps = (raw, a) => { const [t, w] = [colon(raw, a), a].map(x => opsOf(x).replace(/×/g, '')); return t === w && (!SUM.test(a) || /[([]/.test(String(raw))); };
+  const slipWords = (q, v, L) => !eng(q) ? q.qn == null || /^e\d/.test(q.id) || (L || []).map(String).some(a => (a[0] === '/' || slipOk(normText(v), normText(a), PRE, ALIKE) && paperOps(v, a)) && typedOk(v, [a], q.strict)) : q.strict || typedOk(v, L, true) || (L || []).some(a => { if (/^\//.test(a)) return true; if (!sameLabels(...[v, a].map(x => normText(x).replace(/ an$/, ' a')))) return false; const [T, W] = [v, a].map(x => normText(x).split(' ').filter(w => !/^(?:an?|the)$/.test(w)));
     return T.length !== W.length ? T.join('').replace(/-/g, '') === W.join('').replace(/-/g, '') : W.every((w, i) => w === T[i] || (tiny(w) && tiny(T[i])) || (w.length > 4 && !other(q, T[i]) && lev(T[i], w) <= (w.length > 8 ? 2 : 1))); });
   function clozeHits(q, a) {
-    const ops = ms(q), ok = (v, i) => typedOk(v, sameArt(q, v, q.blanks[i]), q.strict, ops) && slipWords(q, v, q.blanks[i]) && (!other(q, normText(v)) || typedOk(v, q.blanks[i], true, ops)) && (eng(q) || !notQuite(q, String(v || ''), plainOf(q.blanks[i]), q.blanks[i], t => typedOk(t, q.blanks[i], q.strict, ops))), hits = q.blanks.map((b, i) => ok(a[i], i)); if (!ops) return hits;
+    const ops = ms(q), ok = (v, i) => typedOk(v, sameArt(q, v, q.blanks[i]), q.strict, ops) && slipWords(q, v, q.blanks[i]) && (!other(q, normText(v)) || typedOk(v, q.blanks[i], true, ops)) && (eng(q) || !notQuite(q, String(v || ''), plainOf(q.blanks[i]), q.blanks[i], t => typedOk(t, q.blanks[i], q.strict, ops))), hits = q.blanks.map((b, i) => ok(a[i], i)); if (!ops && (eng(q) || q.qn == null)) return hits;
     for (const m of String(q.text || '').matchAll(/(?:^|[→=+(:.)])\s*(?:an? )?\{(\d+)\}((?:\s*\+\s*\{\d+\})+)(?=\s*(?:$|[.,;()→=+]))/g)) {
       const g = [+m[1], ...[...m[2].matchAll(/\{(\d+)\}/g)].map(x => +x[1])], best = { n: -1 };
       const go = (k, left, h) => { if (k === g.length) { const n = h.filter(Boolean).length; if (n > best.n) Object.assign(best, { n, h: h.slice() }); return; } left.forEach((j, x) => go(k + 1, left.filter((_, y) => y !== x), h.concat(ok(a[g[k]], j)))); };
       if (g.length < 5) { go(0, g, []); if (best.n > g.filter(i => hits[i]).length) g.forEach((i, k) => { hits[i] = best.h[k]; }); }
     }
-    q.blanks.forEach((b, i) => { for (let j = 0; j < i; j++) if (hits[i] && hits[j] && normText(a[i]) === normText(a[j]) && normText(plainOf(b)) !== normText(plainOf(q.blanks[j]))) hits[i] = false; });
+    q.blanks.forEach((b, i) => { for (let j = 0; j < i; j++) if (hits[i] && hits[j] && normText(a[i]) === normText(a[j]) && normText(plainOf(b)) !== normText(plainOf(q.blanks[j])) && (q.qn == null || ok(plainOf(b), j) && ok(plainOf(q.blanks[j]), i))) hits[i] = false; });   // in a paper only where each gap takes the other's answer: "day" may stand in both of "every {0}" and "the {1}"
     return hits;
   }
   const plainOf = list => (list || []).find(a => !(String(a)[0] === '/' && String(a).lastIndexOf('/') > 0)) || '';
@@ -415,7 +427,11 @@
      Never one number: "3, 5", "(3,5)", "1,2,3", "2 3 5", "1 1/2". "0,625" holds no thousands and "3,000" no decimals. */
   const thousands = s => s.replace(/(^|[^\d.,])([1-9]\d{0,2}(?:(?:[ \u00a0\u202f]\d{3})+(?!\d|\s*\/)|(?:,\d{3})+(?![\d,])))/g, (m, p, n) => p + n.replace(/\D/g, ''));
   const comma = s => s.replace(/[([{]\s*[-−–]?\d+,\d+\s*[)\]}]|(^|[^\d.,])(\d+),(?!000(?!\d))(?=\d+(?![.,]?\d))/g, (m, p, n) => (n ? p + n + '.' : m));
+  const NTSLIP = /\b(do|does|did|is|are|was|were|has|have|had|could|would|should|must|need|ca|wo)['’`´ ]?(?:n['’`´ ]?)?n['’`´ ]?t\b/gi;   // "does'nt", "cannt", "isnt": in Mathematics and Science the word counts, not its apostrophe (MARKER-NT-02)
+  const short = (k, x) => (typeof x === 'string' ? x.replace(/([^a-z0-9])\1{9,}/gi, '$1$1$1') : x);   // a long row of one sign says no more than three of it (MARKER-RUN-01)
   function grade(q, r, inTest) {
+    const calm = eng(q) || q.type === 'para' || /^e\d+u/.test(q.id) ? short : (k, x) => (typeof x === 'string' ? short(k, x).replace(NTSLIP, "$1n't") : x);
+    if (r != null && JSON.stringify(r, calm) !== JSON.stringify(r)) r = JSON.parse(JSON.stringify(r, calm));
     let best = gradeAs(q, r, inTest), was = JSON.stringify(r); if (r == null || eng(q) || /^e\d+u/.test(q.id) || !/^(?:short|cloze|table|explain|steps|expr)$/.test(q.type)) return best;
     // the signs of the units, n't and "I think", too; an explanation has read the last two itself (told, kwSaid)
     for (const f of [thousands, s => comma(thousands(s)), comma, signs, ...(q.type === 'explain' && !q.says ? [] : [notOut, s => told(q, s)])]) { const t = JSON.stringify(r, (k, x) => (typeof x === 'string' ? f(x) : x)); if (best.ok || best.ask || t === was) continue; const g = gradeAs(q, JSON.parse(t), inTest); if (g.ok || g.ask || g.frac > best.frac) best = g; }
@@ -439,7 +455,7 @@
       case 'num': case 'scale': {
         const old = q.qn != null, calc = !old && /\d\s*[×x*·÷:+]\s*\d/i.test(String(r.v == null ? '' : r.v));
         if (ms(q) && typeof r.v === 'string' && /\d\s*\.\s*$/.test(r.v)) r = { ...r, v: r.v.replace(/\s*\.\s*$/, '') };   // "49000." has two significant figures, as 49000 has
-        const inC = !old && aboutC(q), typed = (inC ? degC : signs)(r.v == null ? '' : r.v);
+        const inC = !old && aboutC(q), typed = (inC ? degC : signs)(minus(r.v));
         let v = parseNum(typed, old), u = r.u || q.unit, raw = String(typed == null ? '' : typed).trim(), typedU = false;
         if (v == null && !(calc && /\d\s*x\s*\d/i.test(raw))) { const m = raw.match(/^(.*?\d)\s*([a-zµ°%Ω$][a-zµ°%Ω²³\/^\d ]*)$/i); if (m && parseNum(m[1], old) != null) { v = parseNum(m[1], old); u = m[2]; raw = m[1]; typedU = true; } }   // "22 pupils", "12.5 cm": the unit typed in the box
         if (v == null) { const said = ms(q) ? numSaid(raw) : raw, g = said !== raw && said.trim() ? grade(q, { ...r, v: said }, inTest) : null; if (g && g.answered) return g;   // OWN-WORDS-01: only what could not be read at all is read again without its words
@@ -587,7 +603,7 @@
         break;
       }
       case 'steps': {   // show your working: r = { w: [lines], v: final answer, why: option index }
-        const typed = String(r.v == null ? '' : r.v); if (q.qn == null && r && q.unit === '°C' && r.v != null) r = Object.assign({}, r, { v: degC(r.v) });
+        if (r && r.v != null) r = { ...r, v: minus(saidNum(r.v, `${q.unit || ''} ${q.prompt || ''}`)) }; const typed = String(r.v == null ? '' : r.v); if (q.qn == null && r && q.unit === '°C' && r.v != null) r = Object.assign({}, r, { v: degC(r.v) });
         const cur = x => String(x == null ? '' : x).replace(/(^|=)(\s*)[-−–]\s?[$£€¥₹]\s?(?=\d)/g, q.qn == null ? '$1$2-' : '$&').replace(/(^|=)\s*(?:[A-Z]{1,3}|[$£€¥₹])\s?(?=\d)/g, '$1');   // "Q116", "USD 40": a currency before the number
         const sent = x => String(x).replace(/^[^\d=]*?\b(?:is|are|was|were|costs?|equals|needs|gives|makes|takes)\s+(?=(?:about\s+)?[$£€¥₹]?\s?-?\d)/i, '');   // "The atlas costs $15": a sentence with no number before its verb
         // a full stop at the end ("36 cm.", "$2.80.") and a one-number sentence ("The sunflower grew 36 cm") are the same answer (MARKER-STEPS-STOP-01)
@@ -596,13 +612,13 @@
         // words after the number, however many: "27 small cubes have no coconut", "64 percent of the children" (MARKER-STEPS-TAIL-01); not when they change its value ("2 and a half", "7 twelfths")
         const tail = x => { const p = String(x).split('='), m = p[p.length - 1].match(/^\s*([$£€¥₹]?\s?-?(?:\d+\s+(?=\d+\s*\/))?\d+(?:[.,]\d+)*(?:\s*\/\s*\d+)?\s*[°%]?)\s*([a-z][^\d=]*)$/i);
           return m && !/^(and|or|to|half|halves|quarters?|thirds?|fifths?|sixths?|sevenths?|eighths?|ninths?|tenths?|elevenths?|twel(f|v)ths?|hundredths?|thousandths?|hundred|thousand|million|billion|dozen)\b|\b(not|never|wrong|isn'?t|aren'?t)\b/i.test(m[2]) ? [...p.slice(0, -1), m[1]].join('=') : x; };
-        r = { ...r, v: r.v == null ? r.v : tail(cur(sent(tidy(q.qn == null ? cur(r.v) : r.v))).replace(/^\s*(?!about\b|approx\w*\b|around\b|roughly\b)[a-z]+(\s+[a-z]+)?\s+(?=-?\d)/i, '')) };   // "week 25", "wall 27": a label before the number
+        r = { ...r, v: r.v == null ? r.v : tail(cur(sent(tidy(q.qn == null ? cur(r.v) : r.v))).replace(/^\s*(?!about\b|approx\w*\b|around\b|roughly\b|not\b|never\b|isn'?t\b)[a-z]+(\s+[a-z]+)?\s+(?=-?\d)/i, '')) };   // "week 25", "wall 27": a label before the number
         const pi = x => x.replace(/(\d)\s*π/g, '$1*π').replace(/π/g, '(3.14159265)');   // "2 × π × 1.55", "2π"
-        const lines = (Array.isArray(r.w) ? r.w : []).map(cur).map(pi).filter(x => x.trim()), v = wordNum(String(r.v == null ? '' : r.v).split('=').pop()) >= 0 ? parseNum(String(r.v).split('=').pop(), q.qn != null) : parseNum(String(r.v == null ? '' : r.v).split('=').pop().replace(/[°%$£€¥₹]|(\s*[a-zµΩ]+){1,3}(\^?[23²³])?(\s*(\/|per)\s*[a-zµΩ]+(\^?[23²³])?)?\s*$/gi, ''), q.qn != null);
+        const lines = (Array.isArray(r.w) ? r.w : []).map(cur).map(pi).filter(x => x.trim()), last = String(r.v == null ? '' : r.v).split('=').pop(), v = /\d\s+(?:and|or|to)\b/i.test(last) ? null : parseNum(last.replace(/[°%$£€¥₹]|(\s*[a-zµΩ]+){1,3}(\^?[23²³])?(\s*(\/|per)\s*[a-zµΩ]+(\^?[23²³])?)?\s*$/gi, ''), q.qn != null);
         if (v == null && !lines.length) { out.answered = false; out.fb.push('Write your working and your answer.'); break; }
         // the answer box may hold the last line of working ("216 - 175 = 41"): its value is after the last =
         // working lines: a label ("P:"), x for times ("4 x 12"), mixed numbers ("6 8/20"), inequalities ("12n ≤ 126") and lists ("36, 72, 108")
-        const vals = []; lines.forEach(l => l.replace(/(^|[^\d.])(\d{1,3})((?:[ \u00a0\u202f]\d{3})+)(?![\d\/.])/g, (m, p, a, b) => p + a + b.replace(/\D/g, '')).replace(/^\s*[a-z][a-z ]{0,20}:\s*/i, '').replace(/(\d)\s*[x×]\s*(?=[\d(])/gi, '$1*').replace(/(^|[^\d.\/])(\d+)\s+(\d+)\s*\/\s*(\d+)/g, '$1($2+$3/$4)').split(/=|≤|≥|<|>|⩽|⩾|,\s+|\s+and\s+/i).forEach(side => { const f = exprFn(side.replace(/[°%$£€]/g, '').replace(/\s*(mm|cm|km|m|kg|g|mg|ml|l|litres?|liters?|ha|hectares?|s|h|min|hours?|minutes?|seconds?|cents?|dollars?)(\^?[23²³])?\s*$/i, '')); const x = f ? f({}) : NaN; if (isFinite(x)) vals.push(x); else if (!/[=<>≤≥]/.test(side)) (side.match(/-?\d+(?:\.\d+)?/g) || []).forEach(n => vals.push(Number(n))); }));   // "41 tonnes removed": a worded line still shows its value
+        const vals = []; lines.forEach(l => l.replace(/(^|[^\d.])(\d{1,3})((?:[ \u00a0\u202f]\d{3})+)(?![\d\/.])/g, (m, p, a, b) => p + a + b.replace(/\D/g, '')).replace(/^\s*[a-z][a-z ]{0,20}:\s*/i, '').replace(/(\d)\s*[x×]\s*(?=[\d(])/gi, '$1*').replace(/(^|[^\d.\/])(\d+)\s+(\d+)\s*\/\s*(\d+)/g, '$1($2+$3/$4)').split(/=|≤|≥|<|>|⩽|⩾|,\s+|\s+and\s+/i).flatMap(x => (/\d\s*:\s*\d/.test(x) ? [x, x.replace(/:/g, '/')] : [x])).forEach(side => { const f = exprFn(side.replace(/[°%$£€]/g, '').replace(/\s*(mm|cm|km|m|kg|g|mg|ml|l|litres?|liters?|ha|hectares?|s|h|min|hours?|minutes?|seconds?|cents?|dollars?)(\^?[23²³])?\s*$/i, '')); const x = f ? f({}) : NaN; if (isFinite(x)) vals.push(x); else if (!/[=<>≤≥]/.test(side)) (side.match(/-?\d+(?:\.\d+)?/g) || []).forEach(n => vals.push(Number(n))); }));   // "41 tonnes removed": a worded line still shows its value
         const has = x => vals.some(y => near(y, x, q.mtol != null ? q.mtol : q.tol));   // mtol: method values may need a tighter tolerance than the answer (MARKER-007)
         let best = 0, bm = -1; (q.methods || []).forEach((m, i) => { const f = m.filter(has).length / m.length; if (f > best) { best = f; bm = i; } });
         const pct = v != null && Math.abs(q.answer) < 1 && /%\s*$/.test(String(r.v));   // "11.8%" for an answer of 0.118

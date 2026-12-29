@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="190" viewBox="0 0 288 190" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="288" height="190" fill="#fff"/>
+<g transform="translate(-198.2 -35.0)">
+<path d="M 264.0 165.0 L 474.0 165.0 L 264.0 45.0 Z" fill="#E8EEF8" stroke="#222222" stroke-width="1.8"/>
+<rect x="264.0" y="153.0" width="12.0" height="12.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="228.0" y="105.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">8 cm</text>
+<text x="369.0" y="187.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">14 cm</text>
+<line x1="264.0" y1="45.0" x2="474.0" y2="45.0" stroke="#0149AF" stroke-width="1.54" stroke-dasharray="7 6"/>
+<line x1="474.0" y1="45.0" x2="474.0" y2="165.0" stroke="#0149AF" stroke-width="1.54" stroke-dasharray="7 6"/>
+<text x="369.0" y="210.0" fill="#5B6470" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">Not to scale</text>
+</g>
+</svg>

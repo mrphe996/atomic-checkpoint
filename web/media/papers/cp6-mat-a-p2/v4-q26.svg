@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="128" viewBox="0 0 330 128" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="330" height="128" fill="#fff"/>
+<line x1="12.0" y1="92.0" x2="318.0" y2="92.0" stroke="#8A93A0" stroke-width="2"/>
+<path d="M 85.5 82.0 L 94.5 82.0 L 90.0 34.0 Z" fill="#D5D9E0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="90.0" cy="84.5" rx="26.0" ry="7.0" fill="#AFC1E4" stroke="#222222" stroke-width="1.6"/>
+<path d="M 231.0 73.3 L 235.4 65.4 L 275.0 92.0 Z" fill="#D5D9E0" stroke="#222222" stroke-width="1.5"/>
+<ellipse cx="235.0" cy="69.4" rx="6.5" ry="26.0" fill="#AFC1E4" stroke="#222222" stroke-width="1.6" transform="rotate(29.5 235.0 69.4)"/>
+<text x="90.0" y="116.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">point up</text>
+<text x="250.0" y="116.0" fill="#222222" stroke="none" text-anchor="middle" font-size="16" font-weight="400">on its side</text>
+</svg>
