@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="313" height="198" viewBox="0 0 313 198" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="313" height="198" fill="#fff"/>
+<g transform="translate(-172.0 -22.2)">
+<line x1="184.0" y1="60.7" x2="472.6" y2="207.7" stroke="#222222" stroke-width="1.4"/>
+<line x1="447.7" y1="66.6" x2="189.2" y2="209.9" stroke="#222222" stroke-width="1.4"/>
+<line x1="184.0" y1="60.7" x2="189.2" y2="209.9" stroke="#222222" stroke-width="1.4"/>
+<line x1="472.6" y1="207.7" x2="447.7" y2="66.6" stroke="#222222" stroke-width="1.4"/>
+<path d="M 185.0 89.1 A 28.5 28.5 0 0 0 209.4 73.6" fill="none" stroke="#222222" stroke-width="1.7"/>
+<path d="M 214.2 196.0 A 28.5 28.5 0 0 0 188.3 181.4" fill="none" stroke="#222222" stroke-width="1.7"/>
+<path d="M 422.8 80.4 A 28.5 28.5 0 0 0 452.6 94.7" fill="none" stroke="#222222" stroke-width="1.7"/>
+<path d="M 467.6 179.6 A 28.5 28.5 0 0 0 447.2 194.7" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="211.8" y="108.7" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">61°</text>
+<text x="217.8" y="165.8" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">63°</text>
+<text x="425.1" y="117.3" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">71°</text>
+<text x="441.6" y="163.4" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">x°</text>
+<text x="321.0" y="76.5" fill="#5B6470" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Not to scale</text>
+</g>
+</svg>

@@ -57,6 +57,10 @@ with sync_playwright() as p:
     pg.click('#mqT .mqf'); pg.keyboard.type('3x^2+x/2'); pg.keyboard.press('ArrowRight'); pg.keyboard.type('-1')
     v = pg.evaluate('window.__mq')
     ok(v == '3x^2+x/2-1' and pg.query_selector('#mqT .mqf .katex .mfrac') is not None and pg.query_selector('#mqT .mqf .katex .msupsub') is not None, f'A13 Maths field builds powers and fractions as you type ({v})')
+    got = []
+    for keys in ('124/2=62', 'x^2=9', '√16=4', '4 17/24+1/2=5', '3/4+1/2-1.5/3', '450/9×4', '1/2x+3', '5/(x+2)+1', 'x^2+1'):
+        pg.evaluate("(() => { const m = AtomicMath.field({ value: '', vars: 'x', onInput: v => { window.__mq = v; } }); document.getElementById('mqT').replaceWith(m.el); m.el.id = 'mqT'; })()"); pg.click('#mqT .mqf'); pg.keyboard.type(keys); got.append(pg.evaluate('window.__mq'))
+    ok(got == ['124/2=62', 'x^2=9', '√16=4', '4 17/24+1/2=5', '3/4+1/2-1.5/3', '450/9×4', '1/(2x+3)', '5/(x+2)+1', 'x^2+1'], f'A13b What is typed after a fraction, a power or a root of numbers stands behind it (EQUALS-OUT-01) {got}')
     pg.click('#mqT .mkey[aria-label=clear]'); pg.click('#mqT .mkey[aria-label="square root"]'); pg.keyboard.type('50')
     ok(pg.evaluate('window.__mq') == '√50', 'A14 Keypad root key builds √50')
     pg.evaluate("Backend.logError({ msg: 'E2E test error', src: '/app.js', line: 1, route: '#home' })"); pg.evaluate("location.hash='admin'"); pg.wait_for_timeout(900); pg.click('#adTab-errors'); pg.wait_for_timeout(900)

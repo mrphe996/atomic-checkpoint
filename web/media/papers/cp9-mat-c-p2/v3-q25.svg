@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="50" height="206" viewBox="0 0 50 206" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="50" height="206" fill="#fff"/>
+<g transform="translate(-162.8 -50.0)">
+<circle cx="195.0" cy="235.5" r="2.7" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<line x1="195.0" y1="235.5" x2="195.0" y2="82.5" stroke="#222222" stroke-width="1.4"/><path d="M 199.3 91.5 L 195.0 82.5 L 190.7 91.5 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="195.0" y="75.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">N</text>
+<text x="180.0" y="241.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">S</text>
+</g>
+</svg>

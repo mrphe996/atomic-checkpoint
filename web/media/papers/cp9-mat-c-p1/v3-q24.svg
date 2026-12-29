@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="367" height="212" viewBox="0 0 367 212" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="367" height="212" fill="#fff"/>
+<g transform="translate(-229.6 -26.0)">
+<path d="M 268.5 198.0 L 403.5 198.0 L 336.0 36.0 Z" fill="#E8EEF8" stroke="#222222" stroke-width="1.8"/>
+<line x1="336.0" y1="36.0" x2="336.0" y2="198.0" stroke="#222222" stroke-width="1.204" stroke-dasharray="7 6"/>
+<rect x="336.0" y="184.5" width="13.5" height="13.5" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<line x1="302.2" y1="192.0" x2="302.2" y2="204.0" stroke="#222222" stroke-width="1.4"/>
+<line x1="369.8" y1="192.0" x2="369.8" y2="204.0" stroke="#222222" stroke-width="1.4"/>
+<text x="336.0" y="223.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">10 cm</text>
+<text x="264.0" y="112.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">13 cm</text>
+<text x="408.0" y="112.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">13 cm</text>
+<text x="352.5" y="132.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">h</text>
+<text x="535.5" y="52.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">One side face</text>
+<text x="535.5" y="76.5" fill="#5B6470" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Not to scale</text>
+</g>
+</svg>

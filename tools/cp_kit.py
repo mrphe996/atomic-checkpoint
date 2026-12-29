@@ -50,7 +50,7 @@ def drawing(f):
             out.append(_d.P(f'M {p[0]:.1f} {p[1]:.1f} A {r:.1f} {r:.1f} 0 {int(abs(sw) > math.pi)} 0 {q[0]:.1f} {q[1]:.1f}', 'none', _d.INK, 1.7))
         elif k == 'T':
             t, z = re.sub(r'^-(?=[\d.])', '−', str(a[2])), max(14, round((g(3) or 10) * S * .97)); al = {'L': 'start', 'R': 'end'}.get(g(4), 'middle'); x, y, w = X(a[0]), Y(a[1]), _d.text_w(t, z); x0 = x - (0 if al == 'start' else w if al == 'end' else w / 2)
-            see((x0, y - z), (x0 + w, y + z * .3)); out.append(_d.T(x, y, t.replace('<', '&lt;'), al, z, fill=col(g(5)), halo=True))
+            see((x0, y - z), (x0 + w, y + z * .3)); out.append(_d.T(x, y, t.replace('<', '&lt;'), al, z, fill=col('muted' if g(5) == 'grey' else g(5)), halo=True))   # words in the pale grey of the lines cannot be read
         elif k == 'V': z = max(14, round((g(3) or 9) * S * .97)); w = _d.text_w(a[2], z); x, y = X(a[0]), Y(a[1]); see((x - z, y - w / 2), (x + 4, y + w / 2)); out.append(_d.T(x, y, a[2], 'middle', z, rot=-90))   # a word along the y-axis
         else: raise ValueError(f'drawing command {k}')
     x0, y0, x1, y1 = min(p[0] for p in box) - 12, min(p[1] for p in box) - 10, max(p[0] for p in box) + 12, max(p[1] for p in box) + 10
@@ -74,6 +74,12 @@ class Part(_f.Question):
         th = f'(?:{thing}|' if thing else '(?:'; rx = rf"/^\W*(?:{th}it is|it.?s|the|answer|number|letter)\W+)*{letter}\W*$/i"
         return s.add(m, 'short', prompt, [('accept', rx)], L, why or f'{m} mark for {letter}.', slip, f'{why} Answer: {letter}' if why else letter, (letter, letter.lower(), f'{thing} {letter}'.strip(), f'It is {letter}.', *ok), (), [x for o in others for x in (o, f'{thing} {o}'.strip())] + [f'{letter} or {others[:1] or "Z"}', *bad])
 
+    def mcq(s, m, prompt, options, right, L=1, why='', slip=''):
+        """choose one: the options as they are written, in this order; right = the text of the right one. For "Circle ..." and "Tick one ..." of the original"""
+        o = [str(x) for x in options]
+        if not 3 <= len(set(o)) == len(o) <= 6 or str(right) not in o: s.P.fail(s.n, 'mcq: 3 to 6 different options, one of them right')
+        return s.add(m, 'mcq', prompt, [('opt', ('* ' if x == str(right) else '') + x) for x in o], L, why, slip, '')
+
     def sol(s, d):   # a drawing for the mark scheme, shown only after the paper is handed in; it belongs to the part before this line
         s.P.sols[f'{s.n}{"abcdef"[len(s.parts) - 1]}'] = svg_text(d if isinstance(d, tuple) else drawing(d)); return s
 
@@ -81,7 +87,7 @@ class Part(_f.Question):
 class CP(_f.Paper):
     def __init__(s, pid):
         c, sub, st, x = pid.split('-'); s.id = pid; s.stage = int(c[2:]); s.subject = {'mat': 'Mathematics', 'sci': 'Science'}[sub]; s.set = st.upper(); s.num = int(x[1:]); s.level = 'hard'
-        s.qs, s.cases, s.errs, s.sols, s.used = [], [], [], {}, []; s.min, s.max = FRAME[s.subject, s.stage]; s.A, s.B = source(pid)
+        s.qs, s.cases, s.errs, s.sols, s.used = [], [], [], {}, []; s.min, s.max = FRAME[s.subject, s.stage]; s.A, s.B = source(pid); s.v = 'v3' if s.A.get('version') == 'V3' else 'v1'   # name of the pictures: a browser keeps the old ones, so new questions need new names
         s.note = (f"You may {'use' if s.num == 2 else 'not use'} a calculator. Show your working: it can earn marks." if sub == 'mat' else 'You may use a calculator. Give units where a question asks for them.') + ' An original Camday paper in the format of the Cambridge Checkpoint test, written to be a little harder than the test.'
 
     def q(s, n, lead=None, pic='keep', alt='', area=None, swap=None):
@@ -100,7 +106,7 @@ class CP(_f.Paper):
         for q in s.qs:
             img = ''
             if q.k['pic']:
-                name = f'v1-q{q.n}.svg'; img = f'img: {name} | {q.k["alt"]}\n'
+                name = f'{s.v}-q{q.n}.svg'; img = f'img: {name} | {q.k["alt"]}\n'
                 if isinstance(q.k['pic'], dict): jobs.append({'file': os.path.join(med, name), 'fig': q.k['pic']})
                 else: open(os.path.join(med, name), 'w', encoding='utf-8').write(svg_text(q.k['pic']))
             got, want = sum(p['m'] for p in q.parts), sum(p['marks'] for p in q.k['src']['parts'])
@@ -134,7 +140,7 @@ if __name__ == '__main__':
     for pid in sys.argv[2:]:
         if sys.argv[1] == 'look':
             t = open(f'{DIR}/txt/{pid}.paper.txt', encoding='utf-8').read(); X = json.load(open(f'{DIR}/txt/{pid}.extra.json'))['sols']
-            sheet([(os.path.basename(f), open(f, encoding='utf-8').read()) for f in sorted(glob.glob(f'{ROOT}/web/media/papers/{pid}/v1-*.svg'), key=lambda f: (len(f), f)) if os.path.basename(f) in t] + [(f'mark scheme {k}', v) for k, v in X.items()], f'{DIR}/look/{pid}.png'); continue
+            sheet([(os.path.basename(f), open(f, encoding='utf-8').read()) for f in sorted(glob.glob(f'{ROOT}/web/media/papers/{pid}/v?-*.svg'), key=lambda f: (len(f), f)) if os.path.basename(f) in t] + [(f'mark scheme {k}', v) for k, v in X.items()], f'{DIR}/look/{pid}.png'); continue
         A, B = source(pid); ims = []; print(f'##### {pid} = {A["id"]} · {A["subject"]} · {A["name"]} · {A["duration_min"]} min · {A["marks"]} marks')
         for i, (x, y) in enumerate(zip(A['items'], B['items']), 1):
             print(f'\n=== {i} · {x["title"]} · {x["topic"]} · {x.get("codes", "")}{" · DRAWING" if x.get("fig") else ""}\n{x["stem"]}'); [print('| ' + ' | '.join(map(str, r)) + ' |') for r in x.get('table') or []]

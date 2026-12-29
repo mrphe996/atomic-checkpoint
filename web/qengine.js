@@ -95,10 +95,11 @@
     if (q.pic) W.append(el('div', { class: 'qpic', 'aria-hidden': 'true' }, artPic(q.pic)));   // every kind of question: the word questions of ESL Stages 3–5 had a drawing that was never shown
     switch (q.type) {
       case 'mcq': case 'multi': {
-        const order = q.fixed ? q.options.map((_, i) => i) : shuffle(q.options.map((_, i) => i), seed); const multi = q.type === 'multi';
+        const ids = q.options.map((_, i) => i), letters = q.options.every(o => /^[A-Z]$/.test(o.t)), multi = q.type === 'multi';
+        const order = letters ? ids.sort((a, b) => (q.options[a].t < q.options[b].t ? -1 : 1)) : q.fixed ? ids : shuffle(ids, seed);   // P, Q, R stand in the order of the picture (LETTER-ORDER-02)
         if (multi) resp = resp || [];
         // picture questions (Primary): a big picture above, and picture cards to tap when every option has one
-        const pics = q.options.every(o => o.e), own = ctx.live && q.options.every(o => /^[A-Z]$/.test(o.t));   // own: the answers are letters of the picture (P, Q, R), so no A, B, C stands beside them (TWO-LETTERS-01)
+        const pics = q.options.every(o => o.e), own = ctx.live && letters;   // own: the answers are letters of the picture (P, Q, R), so no A, B, C stands beside them (TWO-LETTERS-01)
         const list = el('div', { class: 'opts' + (pics ? ' pics n' + q.options.length : ''), role: multi ? 'group' : 'radiogroup' });
         order.forEach((oi, k) => {
           const b = pics ? el('button', { class: 'opt pcard', type: 'button', 'aria-pressed': 'false', 'data-oi': oi, 'aria-label': q.options[oi].t },

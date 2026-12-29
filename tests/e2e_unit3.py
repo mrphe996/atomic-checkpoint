@@ -138,7 +138,7 @@ def learner(pg, g):
     if pg.evaluate("Core.C.cmap.nodes.length") < 2 and 'oncept map' in t: bad.append('unit page: a concept map with one box')
     pg.set_viewport_size({'width': 390, 'height': 800}); bad += pg.evaluate(CARDS, g)[:6]; pg.set_viewport_size({'width': 1280, 'height': 900})
     go(pg, 'v-4-1', LOCK); t = pg.inner_text(LOCK)
-    if 'The free plan opens Unit 3 only' not in t or not pg.locator(LOCK + ' button', has_text='See the plans').count(): bad.append('Unit 4 without the plan message: ' + t[:120])
+    if 'The free plan opens Unit 3 and lesson 1.1.' not in t or not pg.locator(LOCK + ' button', has_text='See the plans').count(): bad.append('Unit 4 without the plan message: ' + t[:120])
     return bad
 
 def subjects(pg, courses):   # by clicking on the subjects of its stage, as a child would; one it has not bought opens with "Open Unit 3 free"

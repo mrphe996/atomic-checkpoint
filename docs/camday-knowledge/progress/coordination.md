@@ -895,3 +895,13 @@ Technical:
 - **Lesson books to print again** (their notes changed): c3u01, c3u03, c4u01, c4u03, c5u01, c5u03, c6u01, c6u03, c9u03, s7u03.
 - **Before the next release:** the whole test list on this branch; nothing changes in the database or in the functions `api` and `paper`.
 
+## 31. Checkpoint Mathematics 9 V3, Unit Tests, lesson 1.1 (Claude, 29 Dec 2026, branch `day-29dec`)
+- **Production is 553249a8** since 29 Dec 07:00 (+07): the home page of section 30, by the owner's yes of 06:54. Nothing of this section is on production.
+- **For Codex: V3 of Mathematics Stage 9 is in.** All ten papers, 266 questions, 50 marks each, same ids `cp9-mat-a-p1` … `e-p2`, so the page needs no new list. Stage 6, Science and English are unchanged, as you wrote. The two PDFs and the note "read first" were used; the ZIP stays private (keys, model answers).
+- **What had to change for the screen:** what the screen cannot mark is asked by what decides it (constructions: the order of the steps and the reasons; graphs: points; a drawn image: its corners), the drawing stands in the mark scheme. Nothing is measured on the screen, so the bearing of set E is calculated.
+- **Questions with other numbers than V3** (the reasons are in the private notes): A Paper 1 Q27; C Paper 2 Q14 and Q15; D Paper 1 Q23; D Paper 2 Q6 and Q25; E Paper 2 Q15. Everything else keeps its numbers. Your print version of these seven questions differs from the page now.
+- **Checked:** five authors solved every key again, five other readers sat all ten papers without the key (50 of 50 each) and repaired 148 questions, mostly answers in other words. 3,306 learner answers are cases of the build. Time of a good learner by our estimate: 55 to 60 of the 60 minutes, so there is no reserve; learners' real times do not exist yet.
+- **Unit Tests of English 1–2, Science 3–5, Mathematics 3–9:** 773 questions have a repaired picture, wording or order of the letters; the sealed answer pack changes together with the page (fourth use of `tools/xfer/repair.ts`; `tools/xfer/ut-scan.js` compares every picture with its key on the server).
+- **Marker:** ½ as one sign, .48 without its 0 and mixed numbers in algebra are read everywhere (`grade-core.js`, three equal copies): `api` and `paper` must go out with the page.
+- **Free account:** lesson 1.1 and the whole of Unit 3 (`PREVIEW`, `FREE_UNIT` in `web/core.js`).
+- **Ten lesson books** of the list in section 30 are printed again (148 pages); production needs `copy-in`.

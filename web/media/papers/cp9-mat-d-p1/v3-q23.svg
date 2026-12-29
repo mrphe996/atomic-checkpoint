@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="378" height="241" viewBox="0 0 378 241" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="378" height="241" fill="#fff"/>
+<g transform="translate(-184.5 -6.0)">
+<path d="M 412.5 214.5 L 531.0 154.5 L 388.5 46.5 L 270.0 106.5 Z" fill="#E8EEF8" stroke="#222222" stroke-width="1.8"/>
+<path d="M 196.5 214.5 L 412.5 214.5 L 270.0 106.5 Z" fill="none" stroke="#222222" stroke-width="1.8"/>
+<line x1="196.5" y1="214.5" x2="315.0" y2="154.5" stroke="#222222" stroke-width="1.204" stroke-dasharray="7 6"/>
+<line x1="531.0" y1="154.5" x2="315.0" y2="154.5" stroke="#222222" stroke-width="1.204" stroke-dasharray="7 6"/>
+<line x1="315.0" y1="154.5" x2="388.5" y2="46.5" stroke="#222222" stroke-width="1.204" stroke-dasharray="7 6"/>
+<line x1="270.0" y1="106.5" x2="270.0" y2="214.5" stroke="#222222" stroke-width="1.204" stroke-dasharray="7 6"/>
+<rect x="270.0" y="202.5" width="12.0" height="12.0" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="301.5" y="232.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">12 cm</text>
+<text x="505.5" y="30.0" fill="#5B6470" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Not to scale</text>
+<text x="297.0" y="193.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">9 cm</text>
+<text x="484.5" y="199.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="16" font-weight="400">?</text>
+</g>
+</svg>

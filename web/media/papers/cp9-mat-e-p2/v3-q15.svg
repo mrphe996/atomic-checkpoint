@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="285" height="283" viewBox="0 0 285 283" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="285" height="283" fill="#fff"/>
+<g transform="translate(-194.2 -11.0)">
+<circle cx="229.5" cy="111.0" r="2.7" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<line x1="229.5" y1="111.0" x2="229.5" y2="43.5" stroke="#222222" stroke-width="1.4"/><path d="M 233.8 52.5 L 229.5 43.5 L 225.2 52.5 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="229.5" y="36.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">N</text>
+<text x="211.5" y="115.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">B</text>
+<line x1="229.5" y1="111.0" x2="229.5" y2="261.0" stroke="#222222" stroke-width="1.26" stroke-dasharray="7 6"/>
+<circle cx="446.8" cy="274.8" r="2.7" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<text x="461.8" y="279.3" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">K</text>
+<line x1="229.5" y1="111.0" x2="446.8" y2="274.8" stroke="#222222" stroke-width="1.4"/>
+<path d="M 229.5 150.0 A 39.0 39.0 0 0 0 260.6 134.5" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="259.5" y="172.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">53°</text>
+<text x="354.0" y="180.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="start" font-size="15" font-weight="400">6.4 cm</text>
+</g>
+</svg>

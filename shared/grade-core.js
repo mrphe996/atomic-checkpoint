@@ -20,9 +20,12 @@
     for (const x of w) { const u = WORDS.indexOf(x), t = 'twenty thirty forty fifty sixty seventy eighty ninety'.split(' ').indexOf(x);
       if (u >= 0 && u < 20 && n % 10 === 0 && !(n % 100 && u > 9)) n += u; else if (t >= 0 && n % 100 === 0) n += 20 + 10 * t; else if (x === 'hundred' && n > 0 && n < 10) n *= 100; else return -1; }
     return n; };
+  const FRAC = { '½': '1/2', '⅓': '1/3', '⅔': '2/3', '¼': '1/4', '¾': '3/4', '⅕': '1/5', '⅖': '2/5', '⅗': '3/5', '⅘': '4/5', '⅙': '1/6', '⅚': '5/6', '⅛': '1/8', '⅜': '3/8', '⅝': '5/8', '⅞': '7/8' };
+  const fracs = s => String(s).replace(/(\d)?(\s*)([½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞])/g, (m, w, gap, f) => (w ? w + ' ' : gap) + FRAC[f]);   // a phone writes ½ as one sign
+  const lead0 = s => s.replace(/\.(?=\d)/g, (m, i, all) => (/(^|[^\w.,\s]|[a-z]\s)\s*$/i.test(all.slice(0, i)) ? '0.' : m));   // ".48" is 0.48
   const parseNum = (s, old) => { if (s == null) return null;   // old: the Check Progress papers keep the reading they were reviewed with
     const wd = wordNum(s); if (wd >= 0) return wd;
-    let t = approx(String(s).replace(/(\d?)\s*([½⅓⅔¼¾⅛⅜⅝⅞])/g, (m, w, f) => (w ? w + ' ' : '') + ({'½':'1/2','⅓':'1/3','⅔':'2/3','¼':'1/4','¾':'3/4','⅛':'1/8','⅜':'3/8','⅝':'5/8','⅞':'7/8'})[f])).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^' + m.split('').map(c => SUP[c]).join('')).replace(/[−–]/g, '-').trim().replace(/^[a-z]\s*=\s*/i, '').replace(/^-\s+/, '-').replace(/^(-?)\s*[$£€]\s*/, '$1').replace(/\s*(dollars?|cents?)$/i, '').replace(/^(\d+)\s*(st|nd|rd|th)(\s+(term|place|position|one))?$/i, '$1');   // "20th", "3rd term"
+    let t = approx(fracs(s)).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^' + m.split('').map(c => SUP[c]).join('')).replace(/[−–]/g, '-').trim().replace(/^[a-z]\s*=\s*/i, '').replace(/^-\s+/, '-').replace(/^(-?)\s*[$£€]\s*/, '$1').replace(/\s*(dollars?|cents?)$/i, '').replace(/^(\d+)\s*(st|nd|rd|th)(\s+(term|place|position|one))?$/i, '$1');   // "20th", "3rd term"
     let m = t.match(/^(-?\d+(?:[.,]\d+)?)\s*(?:[×x*]|\\times)\s*10\s*\^\s*\(?\s*(-?\d+)\s*\)?$/i); if (m) return Number(m[1].replace(',', '.')) * Math.pow(10, Number(m[2]));
     m = t.match(/^(-?)(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)$/); if (m) { const v = (m[2] ? Number(m[2]) : 0) + Number(m[3]) / Number(m[4]); return Number(m[4]) ? (m[1] ? -v : v) : null; }
     if ((old ? /^-?\d{1,3}(,\d{3})+(\.\d+)?$/ : /^-?[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/).test(t)) t = t.replace(/,/g, '');   // 16,000 and 12,345.6 use commas for thousands; 1,25 and 0,625 stay a decimal comma (MARKER-COMMA-01)
@@ -31,7 +34,7 @@
   /* algebra: a small, safe expression evaluator used to mark typed expressions by value.
      Supports numbers, single-letter variables, + − × ÷ * / ^ ² ³, brackets, implicit multiplication (2x, 3(x+1), (a+b)(a−b)) and √. */
   function exprFn(src) {
-    let s = String(src == null ? '' : src).toLowerCase().replace(/sqrt/g, '√').replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/÷\s*(\d+(?:\.\d+)?\s*\/\s*\d+(?:\.\d+)?)/g, '/($1)').replace(/÷/g, '/').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^(' + m.split('').map(c => SUP[c]).join('') + ')').replace(/\s+/g, '').replace(/\*\*/g, '^');
+    let s = String(src == null ? '' : src).toLowerCase().replace(/(^|[^\d.\/])(\d+)\s+(\d+)\s*\/\s*(\d+)/g, '$1($2+$3/$4)').replace(/sqrt/g, '√').replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/÷\s*(\d+(?:\.\d+)?\s*\/\s*\d+(?:\.\d+)?)/g, '/($1)').replace(/÷/g, '/').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^(' + m.split('').map(c => SUP[c]).join('') + ')').replace(/\s+/g, '').replace(/\*\*/g, '^');
     if (!s || /[^0-9a-z.+\-*/^()√]/.test(s)) return null;
     const tk = []; for (let i = 0; i < s.length;) { const c = s[i];
       if (/[0-9.]/.test(c)) { let j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++; tk.push({ n: Number(s.slice(i, j)) }); i = j; }
@@ -83,7 +86,7 @@
   }
   /* °C the way learners type it: "20 C", "20 ºC", "20 ℃", "20oC", "20 degrees C" (many keyboards have no ° key). Only where the question is about °C: "20 c" can be cents (MARKER-CELSIUS-01) */
   const aboutC = q => q.unit === '°C' || (/°\s*C\b|\bcelsius\b|\btemperatures?\b/i.test(q.prompt || '') && !/kelvin|\bangles?\b/i.test(q.prompt || ''));
-  const signs = s => String(s).replace(/℃/g, '°C').replace(/[º˚ᵒ]/g, '°').replace(/°\s+(?=C\b)/g, '°').replace(/\u2126/g, 'Ω').replace(/μ/g, 'µ');   // keyboards have more than one sign for the degree, the ohm and the micro (OHM)
+  const signs = s => lead0(fracs(s)).replace(/℃/g, '°C').replace(/[º˚ᵒ]/g, '°').replace(/°\s+(?=C\b)/g, '°').replace(/\u2126/g, 'Ω').replace(/μ/g, 'µ');   // keyboards have more than one sign for the degree, the ohm and the micro (OHM); ½ and .48 (SHORT-NUMBER-01)
   const degC = s => signs(s).replace(/(\d)\s*o\s*C(?![a-z])/i, '$1 °C').replace(/(\d)\s*(?:°|deg(?:ree)?s?\.?)?\s*(?:c|celsius|celcius|centigrade)(?![a-z])/i, '$1 °C');
   /* a rate typed another way: "km per year" = "km/year", "grams per hour" = "g/h", "20 degrees a minute" where the question asks how many degrees each minute (MARKER-RATE-01) */
   const rateKey = (s, C) => { const m = String(s || '').trim().toLowerCase().replace(/\s+/g, ' ').match(/^(.+?)(?:\s*\/\s*| (?:per|an?|each|every) )(.+)$/); if (!m) return null; const a = unitKey(m[1]), b = unitKey(m[2]).replace(/([a-z]{2}[^s])s$/, '$1'); return (C && a === '°' ? '°c' : a) + '/' + b; };
@@ -588,7 +591,7 @@
         const sent = x => String(x).replace(/^[^\d=]*?\b(?:is|are|was|were|costs?|equals|needs|gives|makes|takes)\s+(?=(?:about\s+)?[$£€¥₹]?\s?-?\d)/i, '');   // "The atlas costs $15": a sentence with no number before its verb
         // a full stop at the end ("36 cm.", "$2.80.") and a one-number sentence ("The sunflower grew 36 cm") are the same answer (MARKER-STEPS-STOP-01)
         const tidy = x => { x = String(x).replace(/[−–](?=\s?[$£€¥₹]?\s?[\d.])/g, '-').replace(/\s*[.!]+\s*$/, ''); const nums = x.match(/-?\d+(?:[.,]\d+)*/g) || [];
-          return nums.length === 1 && !/=/.test(x) && !/\b(not|no|never|isn'?t|aren'?t)\b/i.test(x) ? x.replace(/^[^\d=]*?(?=[$£€¥₹]?\s?-?\d)/, m => /\b(about|approx\w*|around|roughly)\s*$/i.test(m) ? m : '') : x; };
+          return nums.length === 1 && !/=/.test(x) && !/\b(not|no|never|isn'?t|aren'?t)\b/i.test(x) ? x.replace(/^[^\d=]*?(?=[$£€¥₹]?\s?-?\.?\d)/, m => /\b(about|approx\w*|around|roughly)\s*$/i.test(m) ? m : '') : x; };
         // words after the number, however many: "27 small cubes have no coconut", "64 percent of the children" (MARKER-STEPS-TAIL-01); not when they change its value ("2 and a half", "7 twelfths")
         const tail = x => { const p = String(x).split('='), m = p[p.length - 1].match(/^\s*([$£€¥₹]?\s?-?(?:\d+\s+(?=\d+\s*\/))?\d+(?:[.,]\d+)*(?:\s*\/\s*\d+)?\s*[°%]?)\s*([a-z][^\d=]*)$/i);
           return m && !/^(and|or|to|half|halves|quarters?|thirds?|fifths?|sixths?|sevenths?|eighths?|ninths?|tenths?|elevenths?|twel(f|v)ths?|hundredths?|thousandths?|hundred|thousand|million|billion|dozen)\b|\b(not|never|wrong|isn'?t|aren'?t)\b/i.test(m[2]) ? [...p.slice(0, -1), m[1]].join('=') : x; };

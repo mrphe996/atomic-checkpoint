@@ -171,7 +171,8 @@
   "papers": 70,
   "sets": "A-E for Stage 6 and Stage 9, Mathematics, Science, English",
   "standard": "standards/checkpoint.md",
-  "log": "progress/coordination.md sections 28 and 29"
+  "mathematics9": "V3 (Codex, 29 Dec 2026): ten papers, 266 questions, branch day-29dec, on staging; production waits for the owner",
+  "log": "progress/coordination.md sections 28, 29 and 31"
  },
-  "homePage": {"status": "ON STAGING since 28 Dec 2026 (+07), branch home-28dec; production waits for the owner", "form": "stage first, like the page before it, only the parts that a course has (owner, 28 Dec 21:08)", "code": "web/home.js, tools/build_stats.py, tools/i18n/app_home.py", "log": "progress/coordination.md section 30"}
+  "homePage": {"status": "ON PRODUCTION since 29 Dec 2026, 07:00 (+07), main 553249a8", "form": "stage first, like the page before it, only the parts that a course has (owner, 28 Dec 21:08)", "code": "web/home.js, tools/build_stats.py, tools/i18n/app_home.py", "log": "progress/coordination.md section 30"}
 }

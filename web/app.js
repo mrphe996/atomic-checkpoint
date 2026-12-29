@@ -541,7 +541,7 @@
     if (isGuest()) m.append(el('div', { class: 'banner info', id: 'guestBanner' }, el('b', {}, 'You are learning as a guest. '), `Lessons ${GUEST_TWO} of every course are open, and your progress is kept on this device only. Sign up free to save it and open every lesson of Unit ${Core.FREE_UNIT}.`, el('a', { class: 'btn small gold', href: '#signup' }, 'Sign up free')));
     else if (Core.freeMode()) m.append(el('div', { class: 'banner info', id: 'freeBanner' }, el('b', {}, Core.expiredCourses().length ? 'Your course has expired. ' : 'Free plan: '),
       Core.expiredCourses().length ? 'The plan has ended, or nobody studied for a year. Renew it to carry on: your progress is kept, and your free Unit 3 lessons stay open.'
-        : `every lesson of Unit ${Core.FREE_UNIT} and its ${FOUR() ? 'required questions' : 'Core questions (8 per section)'} are free, one lesson after the other. A plan for Cambridge ${Core.stageName(Core.STAGE)} (6 months or 1 year) opens every unit, all practice and the Unit Tests.`,
+        : `lesson ${Core.PREVIEW[0]}.1 and every lesson of Unit ${Core.FREE_UNIT}, with their ${FOUR() ? 'required questions' : 'Core questions (8 per section)'}. A plan for Cambridge ${Core.stageName(Core.STAGE)} (6 months or 1 year) opens every unit, all practice and the Unit Tests.`,
       el('a', { class: 'btn small gold', href: '#plans' }, 'See plans'), ...Core.subjectKeys(Core.learnerStage()).filter(k => k !== Core.STAGE && !Core.enrolled(k) && Core.mayTry(k)).map(k => el('button', { type: 'button', class: 'btn small', 'data-try': k, onclick: () => tryCourse(k) }, `Unit 3 of ${SUBJ_NAME(k)}, free`))));
     if (Backend.mode === 'demo' && !isGuest()) m.append(el('div', { class: 'banner adv' }, el('b', {}, 'Trying the preview? '), 'Use the tester tools on the Progress page to unlock sections instantly.', el('a', { class: 'btn small', href: '#profile' }, 'Open tester tools')));
     const left = el('div', { class: 'dmain' }), aside = el('aside', { class: 'daside' });
@@ -2392,7 +2392,8 @@
   // what a visitor may open on a course page: the first lesson of Unit 1 and of Unit 3, side by side (GUEST-TWO-01); in its table each unit says what opens it
   const freeNow = () => el('section', { class: 'card freenow', id: 'freeNow' }, el('div', {}, el('h2', {}, 'Free now, no account'), el('p', {}, `Lessons ${GUEST_TWO} are open: the film and its practice. A free account opens the whole of Unit ${Core.FREE_UNIT}, a plan opens every unit.`)),
     el('div', { class: 'btnrow' }, ...Core.INDEX.units.filter(u => u.ready && Core.PREVIEW.includes(u.n)).flatMap(u => u.sections.filter(s => Core.canOpen(s.id))).map(s => el('a', { class: 'btn gold', href: '#v-' + R(s.id) }, el('b', {}, s.id), ' ', s.t))));
-  const freeUnit = n => !isGuest() ? null : Core.PREVIEW.includes(n) ? el('span', { class: 'status done' }, `Lesson ${n}.1 free`) : el('span', { class: 'status todo' }, 'With a plan');
+  const freeUnit = n => !isGuest() && !Core.freeMode() ? null : !isGuest() && n === Core.FREE_UNIT ? el('span', { class: 'status done' }, 'Free') : Core.PREVIEW.includes(n) ? el('span', { class: 'status done' }, `Lesson ${n}.1 free`) : el('span', { class: 'status todo' }, 'With a plan');
+  const unitStatus = (n, res, sec) => isGuest() && freeUnit(n) || (res ? el('span', { class: 'status done' }, `✓ ${res.pct.toFixed(0)}%`) : sec ? el('span', { class: 'status cur' }, 'In progress') : freeUnit(n) || el('span', { class: 'status todo' }, 'Not started'));
   async function viewStage(g) {
     const m = $main();
     if (g !== Core.STAGE && Core.stageLocked(g)) { stageSoon(g); return; }
@@ -2418,7 +2419,7 @@
     const rows = Core.INDEX.units.map(u => { const res = (st.results || {})[u.id], sec = Core.unitSeconds(u.n);
       return el('a', { class: 'lbrow srow2', href: '#u-' + u.n, 'data-unit': u.n }, el('span', {}, unitIcon(u.n)), el('span', {}, el('b', {}, `Unit ${u.n} · ${u.t}`), el('br'), el('small', { class: 'muted' }, `${u.strand} · ${(u.sections || []).length} topics · ${u.qs || 0} questions`)),
         el('span', {}, el('small', { class: 'muted' }, 'Estimated'), el('br'), el('b', {}, estH(u.est || 0))), el('span', {}, el('small', { class: 'muted' }, res ? 'Completed in' : 'Studied'), el('br'), el('b', {}, hrs(sec))),
-        el('span', {}, freeUnit(u.n) || (res ? el('span', { class: 'status done' }, `✓ ${res.pct.toFixed(0)}%`) : sec ? el('span', { class: 'status cur' }, 'In progress') : el('span', { class: 'status todo' }, 'Not started')))); });
+        el('span', {}, unitStatus(u.n, res, sec))); });
     m.append(el('section', { class: 'card lbtable', id: 'stageUnits' }, el('div', { class: 'lbrow h srow2' }, el('span', {}, ''), el('span', {}, 'UNIT'), el('span', {}, 'ESTIMATED'), el('span', {}, 'YOUR TIME'), el('span', {}, 'STATUS')), ...rows,
       el('div', { class: 'lbrow srow2 tot' }, el('span', {}, ''), el('b', {}, 'Whole course'), el('b', {}, estH(Core.INDEX.est || 0)), el('b', {}, hrs(tot)), el('span', {}))));
     pcList().then(L => { if (L.length && $main() === m) m.append(progressCard(L)); });
@@ -2455,7 +2456,7 @@
       (pack.sections || []).forEach(s => { const r = lessonStars(W, s, us), stars = r.v.filter(Boolean).length;
         const objs = (s.objs || []).map(o => ((pack.objectives || {})[o] || {}).t).filter(Boolean);
         const L = { id: s.id, title: s.title, unit: u.n, idx: idx++, stars, v: r.v, open: true, mission: r.mission, done: r.mission && stars >= 3, g: r.g,
-          free: isGuest() && Core.canOpen(s.id) ? TR('Free') : '', home: !!((us.video || {})[s.id] || {}).home, q: (((s.stops || [])[0] || {}).q || {}).prompt || '', obj: objs[0] || '', objs, vocab: s.vocab || [] };
+          free: (isGuest() || Core.freeMode()) && Core.canOpen(s.id) ? TR('Free') : '', home: !!((us.video || {})[s.id] || {}).home, q: (((s.stops || [])[0] || {}).q || {}).prompt || '', obj: objs[0] || '', objs, vocab: s.vocab || [] };
         if (stars < 2 && !here && u.n === Core.UNO) here = L;   // the boat waits in the unit being studied
         lessons.push(L); });
       const res = (st.results || {})[isleKey(u.n)];
@@ -2669,7 +2670,7 @@
     const rows = Core.INDEX.units.map(u => { const res = (st.results || {})[u.id], sec = Core.unitSeconds(u.n);
       return el('a', { class: 'lbrow srow2', href: '#u-' + u.n, 'data-unit': u.n }, el('span', {}, unitIcon(u.n)), el('span', {}, el('b', {}, `Unit ${u.n} · ${u.t}`), el('br'), el('small', { class: 'muted' }, `${(u.sections || []).length} lessons`)),
         el('span', {}, el('small', { class: 'muted' }, 'Estimated'), el('br'), el('b', {}, estH(u.est || 0))), el('span', {}, el('small', { class: 'muted' }, 'Studied'), el('br'), el('b', {}, hrs(sec))),
-        el('span', {}, freeUnit(u.n) || (res ? el('span', { class: 'status done' }, `✓ ${res.pct.toFixed(0)}%`) : sec ? el('span', { class: 'status cur' }, 'In progress') : el('span', { class: 'status todo' }, 'Not started')))); });
+        el('span', {}, unitStatus(u.n, res, sec))); });
     return el('div', { class: 'lbtable', id: 'stageUnits' }, ...rows, el('div', { class: 'lbrow srow2 tot' }, el('span', {}, ''), el('b', {}, 'Whole course'), el('b', {}, estH(Core.INDEX.est || 0)), el('b', {}, hrs(tot)), el('span', {})));
   }
   async function viewIsle(sid) {
@@ -4355,7 +4356,7 @@
   const Home = window.AtomicHome({ UI, go, $main, openPreview, videoUrl, gsrc, docUrl, gameCtx, noteBlock, unitIcon, faq, langPick, coverFilm, TR });
   function faq() {
     const qa = [['Who is Camday for?', 'Learners aged about 5–14 following Cambridge Primary or Lower Secondary Science, Mathematics or English (Stages 1 to 9), at an international or bilingual school or studying at home.'],
-      ['Do I need an account?', 'Not to look around: from the home page you can open the first lesson of Unit 1 or Unit 3 of any course, with its practice. A free account opens Unit 3 of your stage in all three subjects, and Sets A and B of the Progress Check and Checkpoint papers (or Papers 1 and 2). A plan opens every unit, the Unit Tests and all the papers of your subjects.'],
+      ['Do I need an account?', 'Not to look around: from the home page you can open the first lesson of Unit 1 or Unit 3 of any course, with its practice. A free account opens Unit 3 and lesson 1.1 of your stage in all three subjects, and Sets A and B of the Progress Check and Checkpoint papers (or Papers 1 and 2). A plan opens every unit, the Unit Tests and all the papers of your subjects.'],
       ['Which stage should I choose?', 'The stage your school year is studying. When you sign up you can take a short quiz on the stage before, per subject, and see which units are not secure yet.'],
       ['Can I study more than one stage?', 'One learner account studies one stage at a time, in one, two or all three subjects. When 70% of its practice is done and 70% of its Unit Tests are passed, you can move on to another stage.'],
       ['Is it a subscription?', 'No. You pay once for 6 months or for 1 year, for one, two or all three subjects of your stage. Nothing renews by itself. When the plan ends the course closes; your progress is kept, and you can renew at any time.'],
@@ -4732,7 +4733,7 @@
     m.append(el('div', { style: 'text-align:center' }, el('span', { class: 'eyebrow' }, 'PLANS'), el('h1', { style: 'margin:4px 0' }, 'Two plans. One payment.'),
       el('p', { class: 'muted', id: 'oneTimeNote' }, 'Choose 6 months or 1 year. You pay once for the plan – there is no automatic renewal. When a plan ends the course closes and your progress is kept for when you renew.')),
       el('div', { class: 'plans' },
-        plan('planFree', 'Free', BANK() ? '0đ' : '$0', '', [`Unit ${Core.FREE_UNIT} of your stage, in all three subjects`, 'Every lesson video of that unit, with pause questions', 'The Core questions and the lesson notes of that unit', 'Progress Check and Checkpoint papers: Sets A and B (or Papers 1 and 2)', 'Learning streak and progress'], me ? el('a', { class: 'btn', href: '#home' }, 'Keep learning free') : el('a', { class: 'btn', href: '#signup' }, 'Start free'), false, ['gift', 'book', 'play', 'pencil', 'check', 'fire']),
+        plan('planFree', 'Free', BANK() ? '0đ' : '$0', '', [`Unit ${Core.FREE_UNIT} and lesson ${Core.PREVIEW[0]}.1 of your stage, in all three subjects`, 'Every lesson video of that unit, with pause questions', 'The Core questions and the lesson notes of that unit', 'Progress Check and Checkpoint papers: Sets A and B (or Papers 1 and 2)', 'Learning streak and progress'], me ? el('a', { class: 'btn', href: '#home' }, 'Keep learning free') : el('a', { class: 'btn', href: '#signup' }, 'Start free'), false, ['gift', 'book', 'play', 'pencil', 'check', 'fire']),
         plan('plan6', '6 months · Basic', planPrice(1, '6m'), per('6m'), ['One, two or all three subjects of your stage', ...IN_PLAN, 'Move on to the next stage at 70 %'], cta('Choose 6 months', 'primary', '6m'), false, ['books', 'books', 'play', 'book', 'pencil', 'testtube', 'check', 'certificate', 'trophy']),
         plan('plan12', '1 year · with Tutor', planPrice(1, '12m'), per('12m'), ['Everything in the 6-month plan, for 12 months', ...IN_YEAR], cta('Choose 1 year', 'gold', '12m'), true, ['robot', 'calendar', 'bulb', 'microphone', 'gift'])),
       el('p', { class: 'muted', style: 'text-align:center' }, BANK() ? `Prices before ${Number.isFinite(VQR.vat) ? VQR.vat : 10}% VAT. Pay by bank transfer (VietQR).`

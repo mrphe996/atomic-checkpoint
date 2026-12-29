@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="386" height="151" viewBox="0 0 386 151" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="386" height="151" fill="#fff"/>
+<g transform="translate(-76.8 1.6)">
+<rect x="88.8" y="8.4" width="362.4" height="130.8" rx="0" fill="none" stroke="#222222" stroke-width="1.7"/>
+<circle cx="235.2" cy="80.4" r="50.4" fill="none" stroke="#222222" stroke-width="1.7"/>
+<circle cx="304.8" cy="80.4" r="50.4" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="204.0" y="24.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Chess</text>
+<text x="337.2" y="24.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Go</text>
+<text x="270.0" y="84.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">8</text>
+<text x="324.0" y="84.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">7</text>
+<text x="214.8" y="84.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">p</text>
+<text x="417.6" y="127.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">q</text>
+</g>
+</svg>

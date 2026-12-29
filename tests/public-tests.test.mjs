@@ -1,7 +1,7 @@
 // Unit Tests that anyone can download never carry an answer, at any depth (ESL Stage 9 Unit 1 once held eight answers inside a skill label: ESL-LEAK-01).
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import { createRequire } from 'node:module'; import { lessonText } from '../tools/esl_apply.mjs';
 const Core = createRequire(import.meta.url)('../shared/grade-core.js');
-const DIR = new URL('../web/content/', import.meta.url), SAFE = new Set('audio bare caption cols ctx data diff e frame head id items label lefts lhs lines listen max min minWords mode n obj options part pic pics pic prompt pts rights rows blank l say scene sec sentences set show skill step t tap teacher text title type unit units vars x y'.split(' '));
+const DIR = new URL('../web/content/', import.meta.url), SAFE = new Set('audio bare caption cols ctx data diff e fixed frame head id items label lefts lhs lines listen max min minWords mode n obj options part pic pics pic prompt pts rights rows blank l say scene sec sentences set show skill step t tap teacher text title type unit units vars x y'.split(' '));
 const unsafe = (x, at = '') => Array.isArray(x) ? x.flatMap(v => unsafe(v, at)) : x && typeof x === 'object' ? Object.entries(x).flatMap(([k, v]) => [...(SAFE.has(k) ? [] : [at + k]), ...unsafe(v, at + k + '.')]) : [];
 test('no public Unit Test question holds a key, a reason or a model answer', () => {
   let n = 0; const bad = [];

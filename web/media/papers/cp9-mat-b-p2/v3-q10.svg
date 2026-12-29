@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="509" height="58" viewBox="0 0 509 58" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="509" height="58" fill="#fff"/>
+<g transform="translate(-15.6 -0.8)">
+<rect x="27.6" y="10.8" width="106.8" height="38.4" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="81.0" y="33.6" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Input</text>
+<rect x="153.6" y="10.8" width="106.8" height="38.4" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="207.0" y="33.6" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Cube</text>
+<line x1="134.4" y1="30.0" x2="153.6" y2="30.0" stroke="#222222" stroke-width="1.68"/><path d="M 144.6 34.3 L 153.6 30.0 L 144.6 25.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="279.6" y="10.8" width="106.8" height="38.4" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="333.0" y="33.6" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Add ___</text>
+<line x1="260.4" y1="30.0" x2="279.6" y2="30.0" stroke="#222222" stroke-width="1.68"/><path d="M 270.6 34.3 L 279.6 30.0 L 270.6 25.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<rect x="405.6" y="10.8" width="106.8" height="38.4" rx="0" fill="#E8EEF8" stroke="#222222" stroke-width="1.7"/>
+<text x="459.0" y="33.6" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Output</text>
+<line x1="386.4" y1="30.0" x2="405.6" y2="30.0" stroke="#222222" stroke-width="1.68"/><path d="M 396.6 34.3 L 405.6 30.0 L 396.6 25.7 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+</g>
+</svg>

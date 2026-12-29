@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="475" height="204" viewBox="0 0 475 204" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="475" height="204" fill="#fff"/>
+<g transform="translate(-139.5 -2.0)">
+<path d="M 232.5 40.5 A 78.0 78.0 0 0 0 232.5 196.5" fill="none" stroke="#222222" stroke-width="1.7"/>
+<path d="M 427.5 196.5 A 78.0 78.0 0 0 0 427.5 40.5" fill="none" stroke="#222222" stroke-width="1.7"/>
+<line x1="232.5" y1="40.5" x2="427.5" y2="40.5" stroke="#222222" stroke-width="1.4"/>
+<line x1="232.5" y1="196.5" x2="427.5" y2="196.5" stroke="#222222" stroke-width="1.4"/>
+<line x1="232.5" y1="196.5" x2="232.5" y2="40.5" stroke="#222222" stroke-width="1.204" stroke-dasharray="7 6"/>
+<line x1="427.5" y1="196.5" x2="427.5" y2="40.5" stroke="#222222" stroke-width="1.204" stroke-dasharray="7 6"/>
+<text x="330.0" y="27.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">15 m</text>
+<text x="330.0" y="121.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">Rectangle</text>
+<text x="558.0" y="67.5" fill="#5B6470" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Not to scale</text>
+<line x1="151.5" y1="118.5" x2="151.5" y2="118.5" stroke="#FFFFFF" stroke-width="0.13999999999999999"/>
+</g>
+</svg>

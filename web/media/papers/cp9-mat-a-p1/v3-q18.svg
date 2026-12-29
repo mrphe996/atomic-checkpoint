@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="394" height="146" viewBox="0 0 394 146" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="394" height="146" fill="#fff"/>
+<g transform="translate(-78.0 11.2)">
+<line x1="90.0" y1="33.6" x2="456.0" y2="33.6" stroke="#222222" stroke-width="1.4"/>
+<line x1="90.0" y1="102.2" x2="456.0" y2="102.2" stroke="#222222" stroke-width="1.4"/>
+<line x1="378.0" y1="33.6" x2="397.2" y2="33.6" stroke="#222222" stroke-width="1.4"/><path d="M 388.2 37.9 L 397.2 33.6 L 388.2 29.3 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<line x1="378.0" y1="102.2" x2="397.2" y2="102.2" stroke="#222222" stroke-width="1.4"/><path d="M 388.2 106.6 L 397.2 102.2 L 388.2 97.9 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<path d="M 274.8 33.6 L 169.1 102.2 L 380.5 102.2 Z" fill="none" stroke="#222222" stroke-width="1.8"/>
+<line x1="224.6" y1="71.9" x2="219.3" y2="63.9" stroke="#222222" stroke-width="1.4"/>
+<line x1="330.3" y1="63.9" x2="325.0" y2="71.9" stroke="#222222" stroke-width="1.4"/>
+<path d="M 240.0 33.6 A 34.8 34.8 0 0 0 245.6 52.6" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="219.9" y="54.7" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">33°</text>
+<path d="M 254.7 46.7 A 24.0 24.0 0 0 0 294.9 46.7" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="274.8" y="76.8" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">x°</text>
+<text x="274.8" y="22.8" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">V</text>
+<text x="387.7" y="120.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">C</text>
+<text x="161.9" y="120.2" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">B</text>
+<text x="415.2" y="20.4" fill="#5B6470" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Not to scale</text>
+</g>
+</svg>

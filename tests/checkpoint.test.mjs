@@ -24,3 +24,6 @@ test('the mark scheme writes money and fractions the usual way, and the learner\
   const P = PC.parse('paper: cp6-mat-z-p1\nsubject: Mathematics\nstage: 6\n\n=== 1\n--- a [2] steps NUM\nFind it.\nspec: {"answer":310.5,"unit":"$"}\nmodel: x\n--- b [2] steps NUM\nFind it.\nspec: {"answer":1.75,"unit":"m","show":"1 3/4 m"}\nmodel: x\n');
   assert.deepEqual(Object.values(PC.mark(P, {}).scheme).map(s => s.answer), ['$310.50', '1 3/4 m']); assert.ok(!/3\/4|"show"/.test(JSON.stringify(PC.publicPaper(P))));
 });
+test('the folder of a paper holds the pictures of one version only: new questions, new names, the old files gone (PICTURE-NAME-01)', () => {
+  const D = new URL('../web/media/papers/', import.meta.url); for (const d of fs.readdirSync(D).filter(x => /^cp\d/.test(x))) assert.ok(new Set(fs.readdirSync(new URL(d + '/', D)).filter(f => /\.svg$/.test(f)).map(f => f.split('-')[0])).size <= 1, d);
+});

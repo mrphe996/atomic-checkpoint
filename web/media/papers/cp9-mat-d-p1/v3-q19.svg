@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="441" height="161" viewBox="0 0 441 161" font-family="Lexend, Arial, sans-serif" font-size="15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="441" height="161" fill="#fff"/>
+<g transform="translate(-157.7 -3.5)">
+<circle cx="322.5" cy="126.0" r="2.7" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<line x1="322.5" y1="126.0" x2="322.5" y2="36.0" stroke="#222222" stroke-width="1.4"/><path d="M 326.8 45.0 L 322.5 36.0 L 318.2 45.0 Z" fill="#222222" stroke="#222222" stroke-width="1"/>
+<text x="322.5" y="28.5" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">N</text>
+<line x1="322.5" y1="126.0" x2="453.0" y2="81.1" stroke="#222222" stroke-width="1.4"/>
+<line x1="322.5" y1="126.0" x2="191.5" y2="142.1" stroke="#222222" stroke-width="1.4"/>
+<circle cx="453.0" cy="81.1" r="2.7" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<circle cx="191.5" cy="142.1" r="2.7" fill="#222222" stroke="#222222" stroke-width="1.7"/>
+<text x="324.0" y="150.0" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">W</text>
+<text x="466.5" y="85.6" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">T</text>
+<text x="175.0" y="146.6" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">L</text>
+<path d="M 358.0 113.8 A 37.5 37.5 0 0 0 322.5 88.5" fill="none" stroke="#222222" stroke-width="1.7"/>
+<text x="363.1" y="83.9" fill="#222222" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="15" font-weight="400">71°</text>
+<text x="541.5" y="40.5" fill="#5B6470" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" text-anchor="middle" font-size="14" font-weight="400">Not to scale</text>
+</g>
+</svg>

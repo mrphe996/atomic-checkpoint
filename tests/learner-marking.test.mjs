@@ -330,3 +330,11 @@ test('the ends of "I\'m", "it\'s", "don\'t" and "I\'d" are no answer letters (SH
   for (const [k, yes, no] of [['m', ['M', "it's M", 'I choose M because it is long'], ["I'm sure it is K", 'I’m for K']], ['s', ['S', "It's S", 'bag s'], ["It's P", 'That’s P']], ['t', ['T'], ["I don't like K", "It can't be K"]], ['d', ['D', "I'd say D"], ["I'd say K"]]]) both(`\\b${k}\\b`, yes, no);
   both('\\b(?:m|n)\\b', ['N or so'], ["I'm for K"]);
 });
+test('a fraction typed as one sign, a decimal without its 0 and a mixed number are read in every kind of box (SHORT-NUMBER-01: ½, .48 and 2 1/2 were refused)', () => {
+  const ok = (q, r) => G.grade({ id: 'm9u01x', prompt: 'Work it out.', ...q }, r, true).ok, steps = v => ({ w: ['0.6 x 0.8'], v });
+  for (const t of ['1/2', '½', ' ½ ']) { assert.ok(ok({ type: 'short', accept: ['1/2'] }, t), 'short ' + t); assert.ok(ok({ type: 'cloze', text: '{0}', blanks: [['1/2']] }, [t]), 'gap ' + t); assert.ok(ok({ type: 'table', head: ['x', 'y'], rows: [['1', { ans: '1/2' }]] }, { 0: { 1: t } }), 'table ' + t); }
+  assert.ok(ok({ type: 'short', accept: ['/^\\s*2 1\\/2\\s*$/'] }, '2½')); assert.ok(!ok({ type: 'short', accept: ['1/2'] }, '¼')); assert.ok(!ok({ type: 'short', accept: ['1/2'] }, '2½'));
+  for (const v of ['0.48', '.48', '= .48', ' .48 m']) assert.ok(ok({ type: 'steps', pts: 2, answer: 0.48, unit: 'm', methods: [[0.6]] }, steps(v)), 'working ' + v);
+  assert.ok(ok({ type: 'cloze', text: '{0}', blanks: [['0.48']] }, ['.48'])); assert.ok(!ok({ type: 'steps', pts: 2, answer: 48, methods: [[0.6]] }, steps('.48'))); assert.ok(!ok({ type: 'steps', pts: 2, answer: 0.48, methods: [[0.6]] }, steps('4.8')));
+  for (const [e, yes, no] of [['5/2', ['2 1/2', '2½', '2.5', '5/2'], ['21/2', '2 1/4']], ['5x/2', ['2 1/2 x', '2½x', '2.5x'], ['2 1/3 x']], ['x + 3/2', ['x + 1 1/2', '1 1/2 + x', 'x+1½'], ['x + 11/2']]]) { for (const t of yes) assert.ok(ok({ type: 'expr', expr: e, vars: 'x' }, t), `${e} ← ${t}`); for (const t of no) assert.ok(!ok({ type: 'expr', expr: e, vars: 'x' }, t), `${e} ↚ ${t}`); }
+});

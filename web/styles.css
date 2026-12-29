@@ -3210,6 +3210,7 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 @media (max-width:640px){.pcsheet .tablewrap{margin-right:-42px}.pcpart:not(:has(> .pcpbody:first-child)) .tablewrap{margin-left:-34px}
   .pcsheet table.grid{min-width:0;width:100%}.pcsheet table.grid th,.pcsheet table.grid td{padding:6px;font-size:14px;overflow-wrap:break-word;hyphens:auto}.pcsheet table.grid th{font-size:12px;letter-spacing:0}
   .pcsheet .pcpbody input.cellin{width:100%;min-width:40px;max-width:140px;padding:8px 5px;border-radius:8px}
+  .pcqbody>.pcfig:not(:first-child){margin-left:-46px}.pcsheet .pcfig img{padding:4px}   /* a picture may stand under the number of the question: its words stay readable (PHONE-PICTURE-01) */
   .pclead{overflow-x:auto}.pcsheet .pctable th,.pcsheet .pctable td{padding:5px 6px;font-size:13.5px}
   .pcfab{width:52px;padding:0;justify-content:center}.pcfab>span:not(.pcdi){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 /* Progress Check: how you compare + leaderboard */
