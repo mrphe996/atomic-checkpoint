@@ -13,6 +13,8 @@ export async function hasStage(learner, unit, f) {
   const e = await db(`enrolments?learner_id=eq.${learner.id}&stage=eq.${s}&status=eq.active&select=stage`, {}, f);
   return !!(e && e.length);
 }
+// the free units of the learner's own stage may be tried without a plan, the Unit Test too (Core.mayTry on the page); a school's student has the subjects of the school only
+export const mayTry = (learner, unit) => Rules.isFreeUnit(unit) && stageOf(unit) % 10 === (learner.stage || 7) && !learner.org_id;
 export async function learnerXp(learnerId, f) {
   const rows = await db(`progress?learner_id=eq.${learnerId}&select=unit,state`, {}, f);
   const passes = await db(`unit_results?learner_id=eq.${learnerId}&select=unit`, {}, f);
@@ -33,7 +35,7 @@ export async function isTester(learnerId, f) {
 export async function gate(user, learner, learnerId, unit, form, pack, f, sent = () => null) {
   const tester = await isTester(learnerId, f), no = (error, more) => ({ no: [409, { error, ...more }] });
   // courses are bought once (no subscription): access is the learner's active enrolment
-  if (!(await hasStage(learner, unit, f)) && !tester && !(await isStaff(user.id, f))) return { no: [402, { error: 'not_enrolled' }] };
+  if (!mayTry(learner, unit) && !(await hasStage(learner, unit, f)) && !tester && !(await isStaff(user.id, f))) return { no: [402, { error: 'not_enrolled' }] };
   // Maths Challenge: a paper practised question by question (solutions seen) cannot then be sat as a timed paper
   if (isChallenge(unit) && pack.papers[form] && await practised(learnerId, unit, form, f)) return no('practised');
   const prev = await db(`attempts?learner_id=eq.${learnerId}&unit=eq.${unit}&order=n.asc`, {}, f), last = prev[prev.length - 1];

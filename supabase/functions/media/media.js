@@ -3,9 +3,9 @@
 // with the learner's login token when signed in (either Camday project: production or staging). Answers { url } signed for 4 hours, or 401/403.
 // Who may watch what (the same rules as the app; open.js names the films, a file name alone does not say which lesson plays it):
 //   anyone, no account   videos: topic x.1 of Unit 1 and Unit 3 (the visitor preview and the home-page demo); documents: the Unit 1 experiment guide (home page)
-//   any account          all of Unit 3 (the free plan)
+//   any account          all of Units 1 and 3 (the free plan)
 //   the course itself    an active, unexpired enrolment of one of the account's learners, a tester, admin, marker or school staff (public.media_access)
-import { GUEST, FREE } from './open.js';
+import { UNITS, GUEST, FREE } from './open.js';
 const PATH = /^((sc|s|e)([1-9])g?\/b?\d{1,2}-\d{1,2})(?:-\d{1,2})?\.mp4$/;
 const STAGING = { url: 'https://condufamthngjudcdtgs.supabase.co', key: 'sb_publishable_4qi61SaPrMO_cDsEWcfOag_QJac0izy' };   // public key
 
@@ -20,7 +20,7 @@ export function parse(f) {
   return { stage: (m[2] === 's' ? 10 : m[2] === 'e' ? 20 : 0) + Number(m[3]), film: m[1] };
 }
 export const openToAll = v => (v.doc ? v.doc === 'xp' && v.unit === 1 : GUEST.includes(v.film));
-export const freePlan = v => (v.doc ? v.unit === 3 : FREE.includes(v.film));
+export const freePlan = v => (v.doc ? UNITS.includes(v.unit) : FREE.includes(v.film));
 
 // the project that issued the login token (its "iss"): production or staging only
 export function issuer(tok, env) {

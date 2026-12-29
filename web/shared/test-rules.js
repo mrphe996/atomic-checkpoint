@@ -14,6 +14,8 @@
   const isOpen = unit => OPEN_UNITS.includes(unit) || /^stage2[7-9]-/.test(String(unit || ''));
   const hasExp = unit => /^stage[1-9]-unit/.test(String(unit || ''));   // every Science unit ends with an experiment (the list is in web/exp.js; tests/unit-gate.test.mjs compares the two)
   const isPass = (score, max = MAX) => score / max > PASS;
+  // what a family may try before it pays (owner, 29 Dec 2026): a visitor the first lesson of these units, a free account all of them, the Unit Test too. The page, the server of the tests and the film gate (tools/media-open.mjs) read this one list
+  const FREE_UNITS = [1, 3], isFreeUnit = unit => FREE_UNITS.includes(Number((/^stage\d+-unit(\d+)$/.exec(String(unit || '')) || [])[1]));
 
   // another Stage opens with 70 % of the practice and of the Unit Tests (api: have >= ceil(need * 0.7)): counted, never compared as a rounded percentage; pct is only for the page (MOVE-ON-01)
   const MOVE_ON = 70, moveOn = (done, total) => ({ ok: total > 0 && done * 100 >= total * MOVE_ON, left: Math.max(0, Math.ceil(total * MOVE_ON / 100) - done), pct: total ? Math.min(100, Math.floor(done * 100 / total)) : 0 });
@@ -100,5 +102,5 @@
   }
   const isFinal = unit => /-(final|cp)$|^ch-/.test(String(unit));   // ch-*: Maths Challenge papers
 
-  return { paperMax, bySection, PASS, MAX, UNIT_MINUTES, GRACE_S, OPEN_UNITS, isOpen, FINAL_LEVEL, isPass, MOVE_ON, moveOn, missingForTest, pickRemediation, finalize, finalizeFinal, isFinal, mark, solutions, nextForm, pts, xpOfState, xpTotal, xpForLevel, levelOf };
+  return { paperMax, bySection, PASS, MAX, UNIT_MINUTES, GRACE_S, OPEN_UNITS, isOpen, FREE_UNITS, isFreeUnit, FINAL_LEVEL, isPass, MOVE_ON, moveOn, missingForTest, pickRemediation, finalize, finalizeFinal, isFinal, mark, solutions, nextForm, pts, xpOfState, xpTotal, xpForLevel, levelOf };
 });

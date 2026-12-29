@@ -41,12 +41,13 @@ with sync_playwright() as p:
     go(pg, 'home'); t = txt(pg)
     ok('Your course has expired' in t, 'dashboard explains the expiry')
 
-    # free plan: Unit 3 only, videos + 8 Core questions, no Practice / Advanced, no Unit Test
+    # without a plan: Units 1 and 3 with everything in them, the Unit Test too; every other unit asks for a plan
     pg.evaluate('Core.switchUnit(3)'); pg.wait_for_timeout(600)
-    ok(pg.evaluate('Core.UNO') == 3 and pg.evaluate("Core.C.sections.every(s => s.prac.length === 0 && s.adv.length === 0)"), 'free plan: Practice and Advanced removed')
+    ok(pg.evaluate('Core.UNO') == 3 and pg.evaluate("Core.C.sections.every(s => s.prac.length > 0)"), 'without a plan: Unit 3 has all its practice')
     ok(pg.evaluate("Core.C.sections.every(s => s.req.length === 8)"), 'free plan: 8 Core questions per section')
     ok(pg.evaluate("Core.C.sections.every(s => Core.canOpen(s.id))"), 'free plan: every section of Unit 3 opens (video)')
-    ok(pg.evaluate("Core.testState(Core.cur()).state") == 'paywall', 'free plan: Unit Test needs the course')
+    ok(pg.evaluate("Core.testState(Core.cur()).state") != 'paywall', 'without a plan: the Unit Test of Unit 3 is open')
+    pg.evaluate('Core.switchUnit(2)'); pg.wait_for_timeout(600); ok(pg.evaluate("Core.testState(Core.cur()).state") == 'paywall', 'without a plan: the Unit Test of Unit 2 needs the course')
     go(pg, 'test'); ok('needs the Cambridge Stage 7 course' in txt(pg), 'Unit Test page shows the buy screen')
     n4 = pg.evaluate("Core.INDEX.units.find(u => u.n === 4 && u.ready) ? 4 : 0")
     if n4:

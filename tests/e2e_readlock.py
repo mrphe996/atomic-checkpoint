@@ -10,9 +10,9 @@ with sync_playwright() as p:
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(BASE + '?reset=1'); pg.wait_for_function('window.Backend && window.Core')
     pg.evaluate(SIGNUP); pg.wait_for_timeout(2500)
-    fu = pg.evaluate('Core.FREE_UNIT'); other = 2 if fu != 2 else 3
+    fu, other = pg.evaluate('Core.PREVIEW')[-1], 2
     pg.evaluate(f"location.hash='u-{fu}'"); pg.wait_for_selector('#readFirst', timeout=15000)
-    ok(pg.query_selector('#readPdf') is not None and pg.query_selector('#readLocked') is None, f'K1 Free account: Unit {fu} (the free unit) has Download PDF')
+    ok(pg.query_selector('#readPdf') is not None and pg.query_selector('#readLocked') is None, f'K1 Free account: Unit {fu} (a free unit) has Download PDF')
     pg.evaluate(f"location.hash='u-{other}'"); pg.wait_for_selector('#readLocked', timeout=15000)
     ok(pg.query_selector('#readPdf') is None and 'See plans' in pg.inner_text('#readFirst'), f'K2 Free account: Unit {other} shows the plans card, no PDF')
     ok(not errs, f'K3 No page errors {errs[:2]}')

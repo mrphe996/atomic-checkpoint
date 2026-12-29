@@ -110,7 +110,7 @@
         try { await Backend.childSays(l.id, yes); if (!yes) { S.asked = l.id; render(); return; }
           await Core.boot(); let p = null; try { p = JSON.parse(localStorage.getItem('camday.placement') || 'null'); localStorage.removeItem('camday.placement'); } catch (x) { }   // a quiz taken while signing up waited here, not on the server
           if (p && p.lid === l.id) { (Core.S.states = Core.S.states || {}).placement = p.pl; Backend.saveProgress(l.id, 'placement', p.pl).catch(() => { }); }
-          toast(t2(`Chào mừng ${l.nickname}!`, `Welcome, ${l.nickname}!`)); go('home'); render(); } catch (x) { b.disabled = false; e.textContent = say(x); } };
+          toast(t2(`Chào mừng ${l.nickname}!`, `Welcome, ${l.nickname}!`)); if (!/^#stage-/.test(location.hash)) go('home'); render(); } catch (x) { b.disabled = false; e.textContent = say(x); } };
       m.append(nt('section', { class: 'card narrow childgate', id: 'childGate' }, el('h1', {}, ...bi(`Chào ${l.nickname}!`, `Hello ${l.nickname}!`)),
         asked ? el('p', { class: 'banner info', id: 'childAsk' }, ...bi('Không sao cả. Con cứ hỏi cha mẹ điều con muốn biết. Khi nào sẵn sàng, con bấm “Con đồng ý”.', 'That is fine. Ask your parents whatever you want to know. When you are ready, press “Yes, I agree”.')) : null,
         el('p', {}, ...bi('Cha mẹ đã mở tài khoản này để con học. Trước khi bắt đầu, Camday muốn hỏi con.', 'Your parent opened this account for you to learn. Before you start, Camday wants to ask you.')),

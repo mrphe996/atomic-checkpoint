@@ -212,14 +212,16 @@ test('end-of-year exam: needs Level 10, one attempt per paper, marked out of 50'
   } finally { process.env.BILLING = 'on'; }
 });
 
-test('a course the learner has not bought is refused (learners.stage alone opens nothing)', async () => {
+test('without a plan only Units 1 and 3 of the own Stage may be sat; a school decides for its own students', async () => {
   const { T, f } = fakeSupabase(); process.env.BILLING = 'off';
+  const sit = async clientKey => { const [s, b] = await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit03', form: 'A', answers: {}, clientKey }), f); return s === 201 ? 'sat' : `${s} ${b.error}`; };
   try {
-    T.enrolments.length = 0;   // one stage per learner: the learner's stage level alone opens nothing – only bought courses
-    const [s, b] = await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit03', form: 'A', answers: {}, clientKey: 'e1' }), f);
-    assert.equal(s, 402); assert.equal(b.error, 'not_enrolled');
-    T.enrolments.push({ learner_id: KID, stage: 7, status: 'active' });
-    assert.equal((await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit03', form: 'A', answers: {}, clientKey: 'e2' }), f))[0], 201);
+    T.enrolments.length = 0; const l = T.learners.find(x => x.id === KID);
+    l.stage = 8; assert.equal(await sit('e1'), '402 not_enrolled', 'another Stage');
+    l.stage = 7; l.org_id = 1; assert.equal(await sit('e2'), '402 not_enrolled', 'a subject the school has not chosen'); delete l.org_id;
+    assert.equal(await sit('e3'), 'sat');
+    const { mayTry } = await import(base + 'submit-test.js'); assert.deepEqual(['stage7-unit01', 'stage17-unit03', 'stage27-unit01', 'stage7-unit02', 'stage7-unit13', 'stage8-unit01', 'stage7-final', 'pc-sci7-a-p1'].map(u => mayTry({ stage: 7 }, u)), [true, true, true, false, false, false, false, false]);
+    T.attempts.length = 0; l.stage = 8; T.enrolments.push({ learner_id: KID, stage: 7, status: 'active' }); assert.equal(await sit('e4'), 'sat', 'a bought course');
   } finally { process.env.BILLING = 'on'; }
 });
 

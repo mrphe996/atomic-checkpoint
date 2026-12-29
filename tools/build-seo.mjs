@@ -11,10 +11,10 @@ const SITE = (process.env.SITE_URL || 'https://camday.academy').replace(/\/$/, '
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // [address, route, title, description, more words for the page itself]. Search results show about 160 letters of a description
 const PAGES = [
-  ['science', 'courses-science', 'Cambridge Science online, Stages 1 to 9 – Camday', 'Science for Cambridge Stages 1 to 9: lesson films that ask questions, experiments, practice, Unit Tests, Progress Check and Checkpoint papers. Unit 3 is free.'],
-  ['maths', 'courses-maths', 'Cambridge Mathematics online, Stages 1 to 9 – Camday', 'Mathematics for Cambridge Stages 1 to 9: lesson films, practice with worked steps, Unit Tests, Progress Check and Checkpoint papers. Unit 3 is free.'],
-  ['english', 'courses-esl', 'Cambridge English (ESL) online, Stages 1 to 9 – Camday', 'English for Cambridge Stages 1 to 9: listening, speaking, reading, writing and grammar, Progress Check and Checkpoint papers. Unit 3 is free.'],
-  ['pricing', 'pricing', 'Prices and plans – Camday', 'Camday plans: one, two or three subjects of a stage, for 6 months or 1 year. One payment, nothing renews by itself. Unit 3 is free with an account.'],
+  ['science', 'courses-science', 'Cambridge Science online, Stages 1 to 9 – Camday', 'Science for Cambridge Stages 1 to 9: films that ask questions, experiments, practice, Unit Tests, Progress Check and Checkpoint papers. Units 1 and 3 are free.'],
+  ['maths', 'courses-maths', 'Cambridge Mathematics online, Stages 1 to 9 – Camday', 'Mathematics for Cambridge Stages 1 to 9: lesson films, practice with worked steps, Unit Tests, Progress Check and Checkpoint papers. Units 1 and 3 are free.'],
+  ['english', 'courses-esl', 'Cambridge English (ESL) online, Stages 1 to 9 – Camday', 'English for Cambridge Stages 1 to 9: listening, speaking, reading, writing and grammar, Progress Check and Checkpoint papers. Units 1 and 3 are free.'],
+  ['pricing', 'pricing', 'Prices and plans – Camday', 'Camday plans: one, two or three subjects of a stage, for 6 months or 1 year. One payment, nothing renews by itself. Units 1 and 3 are free with an account.'],
   ['schools', 'schools', 'Camday for schools and centres', 'Camday for schools, centres and teachers with 50 students or more: classes, homework, class tests and progress for every student.'],
   ['refund', 'refund', 'Refund and after-sales policy – Camday', 'When Camday refunds a payment, how plans are activated, and the support every learner gets after buying a plan.'],
   ['contact', 'contact', 'Contact Camday', 'Contact Camday, made by Atomic Education: hotline 0333 373 106, support@camday.academy, billing@camday.academy.',
