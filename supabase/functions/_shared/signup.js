@@ -131,6 +131,8 @@ export async function handle(req, f = fetch, now = Date.now()) {
       school_other: String(b.schoolOther || '').trim().slice(0, 120) || null, parent_email: parentEmail, consent_status: !parent ? 'not_required' : age(by) < 7 ? 'approved' : 'pending',
       stage: [1, 2, 3, 4, 5, 6, 7, 8, 9].includes(Number(b.stage)) ? Number(b.stage) : 7 } }, f))[0];
     await db('consents', { method: 'POST', prefer: 'return=minimal', body: consents(j.id, l.id, ['terms', 'privacy', parent ? 'parental_consent' : 'age16'], agree, { actor: parent ? 'parent' : 'learner', who: `${name} <${e}>`, method: 'code', version: versionOf(b) }) }, f);
+    // the welcome letter (shared/mail-core.js), now that the child and the permissions are known; a sign-up never fails for it
+    await db('email_outbox', { method: 'POST', prefer: 'return=minimal', body: { learner_id: l.id, to_email: e, kind: 'welcome', subject: 'Camday', body: '', data: { email: e, reports: agree.weekly_report === true } } }, f).catch(x => console.error('welcome', x));
   } catch (x) { await admin('/' + j.id, 'DELETE', null, f).catch(() => { }); throw x; }   // no login without its profile and its permissions
   return [201, { created: true }];
 }
