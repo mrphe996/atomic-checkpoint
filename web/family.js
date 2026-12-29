@@ -122,7 +122,7 @@
           point('💬', 'Con đổi ý lúc nào cũng được. Con chỉ cần nói với cha mẹ.', 'You can change your mind at any time. Just tell your parent.')),
         el('p', { class: 'authalt' }, el('a', { href: '#privacy-kids' }, ...bi('Đọc thêm, bằng lời dễ hiểu', 'Read more, in simple words'))),
         el('p', { class: 'muted small' }, ...bi('Con chưa đồng ý thì Camday chưa lưu việc học nào.', 'Until you say yes, Camday saves no learning.'), ' ', t2('Dành cho cha mẹ', 'For the parent'), ': ', el('a', { href: '#plans' }, t2('gói học', 'plans')), ' · ', el('a', { href: '#settings' }, t2('Cài đặt', 'Settings'))),
-        el('div', { class: 'btnrow gbar gask' }, el('p', { class: 'lex' }, ...bi('Con có muốn học trên Camday không?', 'Do you want to learn on Camday?')), e,
+        el('div', { class: 'btnrow gatebar gask' }, el('p', { class: 'lex' }, ...bi('Con có muốn học trên Camday không?', 'Do you want to learn on Camday?')), e,
           el('button', { class: 'btn primary', type: 'button', id: 'childYes', onclick: answer(true) }, ...bi('Con đồng ý', 'Yes, I agree')), el('button', { class: 'btn ghost', type: 'button', id: 'childNo', onclick: answer(false) }, ...bi('Con muốn hỏi thêm', 'I want to ask first')))));
     }
     // these pages stand in the world of the learner's own stage, its three guides in the picture
@@ -132,7 +132,7 @@
       const save = el('button', { class: 'btn primary', type: 'button', id: 'ownSave', onclick: async () => { save.disabled = true; e.textContent = ''; try { await Backend.turned16(l.id, rows.filter(r => r[1].checked).map(r => r[0])); await Core.boot(); toast(t2('Đã lưu lựa chọn của em.', 'Your choices are saved.')); go('home'); render(); } catch (x) { save.disabled = false; e.textContent = say(x); } } }, ...bi('Em đã đủ 16 tuổi. Lưu lựa chọn của em', 'I am 16 or over. Save my choices'));
       show(nt('section', { class: 'card authcard', id: 'sixteen' }, el('h1', {}, ...bi('Từ 16 tuổi, em tự quyết định về dữ liệu của mình', 'From 16 you decide about your own data')),
         el('p', {}, ...bi('Trước đây cha mẹ chọn thay em. Bây giờ em chọn lại từng mục. Mục nào không tích sẽ tắt. Camday báo cho cha mẹ biết em đã nhận quyền này.', 'Until now a parent chose for you. Now you choose each point again. What you do not tick is switched off. Camday tells your parent that you have taken this over.')),
-        el('div', { class: 'agbox' }, ...rows.map(r => r[2])), el('p', {}, link('privacy', 'Bảo vệ dữ liệu cá nhân', 'Personal data'), ' · ', link('terms', 'Điều khoản', 'Terms')), e, el('div', { class: 'btnrow gbar' }, save)));
+        el('div', { class: 'agbox' }, ...rows.map(r => r[2])), el('p', {}, link('privacy', 'Bảo vệ dữ liệu cá nhân', 'Personal data'), ' · ', link('terms', 'Điều khoản', 'Terms')), e, el('div', { class: 'btnrow gatebar' }, save)));
     }
 
     /* ---------- an account a child made before these rules: a parent stands behind it ---------- */

@@ -4,7 +4,7 @@ The paper is tests/fixtures/sci7-zz-p1.paper.txt, given to the page by the test:
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from playwright.sync_api import sync_playwright
-from _nostory import nostory
+from _nostory import nostory, at
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1], flush=True)
 def go(pg, h, sel): pg.evaluate(f"location.hash='x';location.hash='{h}'"); pg.wait_for_selector(sel, timeout=15000)
@@ -25,7 +25,7 @@ with sync_playwright() as p:
         pg.evaluate(SIGNUP); pg.wait_for_timeout(2000); pg.evaluate("Core.enrol(7, '0')"); pg.wait_for_timeout(1200)
         go(pg, 'tests', '#pcCard'); ok(True, f'[{tag}] P1 Tests & exams shows the Progress Check card')
         go(pg, 'pc', '#pcList'); card = pg.locator('#pcList .pcc').first; txt = card.inner_text()
-        ok(all(x in txt for x in ('Set A · Paper 1', 'Science · Stage 7', '45 min', '20 marks', 'Normal', 'Free')), f'[{tag}] P2 The paper is listed with its set, time, level and marks ({txt[:70]!r})')
+        head = pg.inner_text('.band'); ok(all(x in txt for x in ('Set A · Paper 1', '45 min', '20 marks', 'Normal', 'Free')) and 'Science' in head and 'Stage 7' in head, f'[{tag}] P2 The paper is listed with its set, time, level and marks ({txt[:70]!r})')
         pg.click('.pctabs[aria-label="Paper level"] button:has-text("Hard")'); ok(not card.is_visible() and pg.locator('#pcList .pcc:visible').count() == 1, f'[{tag}] P2b The filter Hard leaves only the hard papers'); pg.click('.pctabs[aria-label="Paper level"] button:has-text("All papers")')
         ok(card.locator('.pccdl.off', has_text='Mark scheme').count() == 1 and card.locator(f'[href="#pcms-{PID}"]').count() == 0 and card.locator(f'[href="#pcd-{PID}"]').count() == 1, f'[{tag}] DL1 Each paper has Paper and Mark scheme downloads; the mark scheme is locked before the first hand-in')
         go(pg, f'pcms-{PID}', '#pcPrintNo'); ok('not open yet' in pg.inner_text('#pcPrintNo'), f'[{tag}] DL2 The mark scheme (with the keys) is not served before the paper has been sat')
@@ -35,20 +35,21 @@ with sync_playwright() as p:
         ok(pg.locator('.pcq').count() == 6 and pg.locator('.pcpart').count() == 12, f'[{tag}] P3 One sheet: 6 questions, 12 parts')
         ok(pg.inner_text(f'#pcp-{PID}-q1a .pcmk') == '[3]' and pg.inner_text('#pcq1 .pcqn') == '1' and '(a)' in pg.inner_text(f'#pcp-{PID}-q1a'), f'[{tag}] P4 Question number, part letter and [marks] as on the printed paper')
         ok(pg.locator('#pcq4 table.pctable tr').count() == 5 and pg.locator('#pcq1 .pcfig img').count() == 1, f'[{tag}] P5 Tables and diagrams in the lead-in')
+        ok((pg.locator('nav.fqs .fq').count(), pg.locator('.pcq:visible').count()) == ((6, 1) if tag == 'phone' else (0, 6)), f'[{tag}] P5a A laptop shows the whole paper, a phone one question at a time under its numbers')
         ok(pg.locator('#pcSheet select, #pcSheet .opt, #pcSheet button.chip').count() == 0, f'[{tag}] P5b Every answer is written: no drop-downs, no A/B/C/D choices')
         ok(pg.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), f'[{tag}] P6 No sideways scrolling')
         # answer: 1b right (the first word of the key), 2a, 3a, 3b with a slip in "gravity", 6b a short answer with two of its four points
-        pg.fill(f'#pcp-{PID}-q1b input', 'flower')
-        pg.fill(f'#pcp-{PID}-q2a input', 'spider'); pg.fill(f'#pcp-{PID}-q3a input', 'friction'); pg.fill(f'#pcp-{PID}-q3b input', 'gravty')
-        pg.fill(f'#pcp-{PID}-q6b textarea', 'neutralisation, the acid is cancelled'); pg.wait_for_timeout(400)
+        at(pg, f'#pcp-{PID}-q1b input').fill('flower')
+        at(pg, f'#pcp-{PID}-q2a input').fill('spider'); at(pg, f'#pcp-{PID}-q3a input').fill('friction'); at(pg, f'#pcp-{PID}-q3b input').fill('gravty')
+        at(pg, f'#pcp-{PID}-q6b textarea').fill('neutralisation, the acid is cancelled'); pg.wait_for_timeout(400)
         ok('5 of 12' in pg.inner_text('.exprog'), f'[{tag}] P7 Progress counts answered parts')
         # exam tools: Periodic Table, words to learn, questions saved for later
         pg.click('#pcTools'); pg.click('#pcPeriodic'); pg.wait_for_selector('#pcDrawer .ptgrid'); pg.click('#pcDrawer .ptel[data-z="11"]'); ok(pg.locator('#pcDrawer .ptgrid .ptel[data-z]').count() == 118 and all(x in pg.inner_text('#pcDrawer .ptinfo') for x in ('Sodium', 'atomic number 11', 'Group 1')), f'[{tag}] T1 The Periodic Table opens beside the paper (118 elements); a tap shows the details of one')
         pg.click('#pcDrawer .pcdhead button'); pg.click('#pcTools'); pg.click('#pcWords'); pg.fill('#pcWordIn', 'dissolves'); pg.press('#pcWordIn', 'Enter'); pg.wait_for_timeout(200)
-        pg.evaluate("""(()=>{ const p=document.querySelector('#pcq5 .pclead p'); const t=p.firstChild; const i=t.textContent.indexOf('mixture'); const r=document.createRange(); r.setStart(t,i); r.setEnd(t,i+7); const s=getSelection(); s.removeAllRanges(); s.addRange(r); p.dispatchEvent(new MouseEvent('mouseup',{bubbles:true})); })()""")
+        at(pg, '#pcq5'); pg.evaluate("""(()=>{ const p=document.querySelector('#pcq5 .pclead p'); const t=p.firstChild; const i=t.textContent.indexOf('mixture'); const r=document.createRange(); r.setStart(t,i); r.setEnd(t,i+7); const s=getSelection(); s.removeAllRanges(); s.addRange(r); p.dispatchEvent(new MouseEvent('mouseup',{bubbles:true})); })()""")
         pg.wait_for_selector('#pcPick:not([hidden])'); pg.click('#pcPick'); pg.wait_for_timeout(200)
         ok(pg.text_content('#pcWords em') == '2', f'[{tag}] T2 Words are saved by typing and by selecting them in the paper')
-        pg.click('[data-save="sci7-zz-p1-q2b"]'); pg.wait_for_timeout(200)
+        at(pg, '[data-save="sci7-zz-p1-q2b"]').click(); pg.wait_for_timeout(200)
         ok(pg.text_content('#pcSavedN') == '1' and 'Saved for later' in pg.inner_text('[data-save="sci7-zz-p1-q2b"]'), f'[{tag}] T3 A question can be saved for later')
         pg.click('#pcDrawer .pcdhead button')
         # the dock stays on screen wherever the learner is in the paper
@@ -68,21 +69,23 @@ with sync_playwright() as p:
         ok(pg.inner_text('#pcScore').startswith('6/20'), f'[{tag}] P8 Marked on hand-in: 6/20 ({pg.inner_text("#pcScore")})')
         ok('flower' in pg.inner_text(f'#pcp-{PID}-q1b') and '1/1' in pg.inner_text(f'#pcp-{PID}-q1b .pcgot'), f'[{tag}] P9 Each part shows the answer, the marks and the mark scheme')
         ok('neutralisation' in pg.inner_text(f'#pcp-{PID}-q6b .pcms').lower(), f'[{tag}] P10 The mark scheme shows the marking points')
+        ok(pg.locator('nav.fqs .fq').count() == 6 and pg.locator('.pcq:visible').count() == 1 and pg.locator('#pcq1').is_visible(), f'[{tag}] P10b The marked paper shows one question at a time and opens at the first one that lost marks')
         ok('null' not in pg.inner_text('#pcSheet') + pg.inner_text('#pcResult'), f'[{tag}] P11 No stray "null" text')
         go(pg, 'pc', '#pcList'); ok('6/20' in pg.inner_text('#pcList'), f'[{tag}] P12 The list shows the score')
         ok(pg.locator('#pcHistory .pchrow:not(.h)').count() == 1, f'[{tag}] H1 History lists the paper handed in')
         # leave the paper: the next sitting starts from the beginning
         pg.click(f'[data-pc="{PID}"]'); pg.wait_for_selector('#startTest'); pg.click('#startTest'); pg.wait_for_selector('#pcSheet', timeout=15000)
-        pg.fill(f'#pcp-{PID}-q2a input', 'spider'); pg.wait_for_timeout(300); pg.click('#pcQuit'); pg.click('.modal .btn.danger'); pg.wait_for_selector('#pcList', timeout=15000)
+        at(pg, f'#pcp-{PID}-q2a input').fill('spider'); pg.wait_for_timeout(300); pg.click('#pcQuit'); pg.click('.modal .btn.danger'); pg.wait_for_selector('#pcList', timeout=15000)
         ok(pg.evaluate('location.hash') == '#pc-7', f'[{tag}] Q4 Leaving goes back to the paper\'s own stage list ({pg.evaluate("location.hash")})')
         ok(not pg.evaluate("document.body.classList.contains('exam-mode')") and 'Sit again' in pg.inner_text('#pcList'), f'[{tag}] Q1 Leave the paper goes back to the list and the site opens again')
         pg.click(f'[data-pc="{PID}"]'); pg.wait_for_selector('#startTest'); ok(pg.query_selector('#draftNote') is None, f'[{tag}] Q2 After leaving, the paper starts again (not "already running")')
         pg.click('#startTest'); pg.wait_for_selector('#pcSheet', timeout=15000); ok(pg.input_value(f'#pcp-{PID}-q2a input') == '' and '45:' in pg.inner_text('#examClock'), f'[{tag}] Q3 Answers are cleared and the full time is back')
-        pg.fill(f'#pcp-{PID}-q3a input', 'friction'); pg.click('#submitTest'); pg.click('.modal .btn.primary'); pg.wait_for_selector('#pcScore', timeout=15000)
+        at(pg, f'#pcp-{PID}-q3a input').fill('friction'); pg.click('#submitTest'); pg.click('.modal .btn.primary'); pg.wait_for_selector('#pcScore', timeout=15000)
+        pg.wait_for_selector('details.fold #pcBoard', state='attached'); OPEN = "document.querySelectorAll('details.fold').forEach(d => { d.open = true; })"; pg.evaluate(OPEN)   # on a phone they wait closed
         ok(pg.locator('#pcHistory .pchrow:not(.h)').count() == 2 and 'attempt 2' in pg.inner_text('#pcHistory'), f'[{tag}] H2 Results show every attempt at the paper')
         pg.wait_for_function("/five learners/.test((document.querySelector('#pcBoard') || {}).innerText || '')", timeout=15000); ok(not pg.locator('#pcBoard .pcbrow, #pcBoard .pcbstat').count(), f'[{tag}] B0 One learner is not compared with nobody: the table opens with the fifth')
         pg.evaluate("() => { const f = Backend.paper; Backend.paper = async (a, o) => { const x = await f.call(Backend, a, o); if (a === 'board') { x.board.n = 5; for (let r = 2; r < 6; r++) x.board.top.push({ rank: r, score: 1, duration: 900 }); } return x; }; }")   # four more, all below
-        go(pg, f'pcr-{PID}', '#pcBoard .pcbrow.me'); bt = pg.inner_text('#pcBoard')
+        pg.evaluate(f"location.hash='x';location.hash='pcr-{PID}'"); pg.wait_for_selector('#pcBoard .pcbrow.me', state='attached', timeout=15000); pg.evaluate(OPEN); bt = pg.inner_text('#pcBoard')
         ok(pg.locator('#pcBoard .pcbstat').count() == 4 and '/20' in pg.inner_text('#pcBoard .pcbstat.you') and 'average of 5 learners' in bt and '#1' in bt, f'[{tag}] B1 How you compare: your best, the average and the rank ({bt[:120]!r})')
         ok(pg.locator('#pcBoard .pcbrow:not(.h)').count() == 5 and pg.locator('#pcBoard .pcbrow.me').count() == 1 and 'You' in pg.inner_text('#pcBoard .pcbrow.me'), f'[{tag}] B2 The leaderboard counts each learner once (best attempt) and marks your row')
         pg.click(f'#pcHistory a[href="#pcr-{PID}~1"]'); pg.wait_for_function("document.querySelector('#pcScore') && document.querySelector('#pcScore').textContent.startsWith('6/20')", timeout=15000); ok(True, f'[{tag}] H3 An older attempt opens with its own marks')

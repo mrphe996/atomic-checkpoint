@@ -64,7 +64,7 @@ with sync_playwright() as p:
         if got != [[x0, x0], [x0, x0], [x1, x1]] or once != twice: print('      page and server before, opened twice, answered:', got, '' if once == twice else f'· marks {once} then {twice}')
     # done again in "Redo wrong answers": review, so the points of the first time stay and no more come; the page says so
     go(pg, 'profile'); n = pg.inner_text('#tileWrong small'); x0 = pg.evaluate(XP2) + [pg.evaluate('Core.xpNow()')]; pg.click('#tileWrong'); pg.wait_for_timeout(500); top = pg.inner_text('#main > p.muted'); c = pg.locator('.qcard').first; chip = c.locator('.qxp').count()
-    ok(n.startswith('1 ') and 'first time you answer' in top and 'review and gives no XP' in top and not chip, f'the list of wrong answers says that doing a question again gives no XP, and the question promises none: {n} · {top}')
+    ok(n.startswith('1 ') and 'XP comes only the first time you answer a question' in top and not chip, f'the list of wrong answers says that doing a question again gives no XP, and the question promises none: {n} · {top}')
     c.locator('.opt', has_text='at a fire station').click(); c.locator('button', has_text='Check').click(); pg.wait_for_timeout(400); x1 = pg.evaluate(XP2) + [pg.evaluate('Core.xpNow()')]
     ok(x1 == x0 and 'Spot on' in c.inner_text() and 'XP' not in c.inner_text(), f'right first time in the drill: page, server and level stay {x0} (Codex, 25 Dec: 35 became 47) {x1}')
     go(pg, 'profile'); ok(pg.inner_text('#tileWrong small').startswith('0 '), 'and it leaves the list')

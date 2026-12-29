@@ -30,7 +30,7 @@ with sync_playwright() as p:
     rows = pg.query_selector_all('#gapCard .wrev')
     ok(len(rows) >= 1 and pg.query_selector('#gapCard a[href^="#gaps-4-"]') is not None, 'R6 Fix-the-gaps card lists the weak Stage 4 units with a Practise button')
     pg.click('#gapCard a[href^="#gaps-4-"] >> nth=0'); pg.wait_for_selector('.qcard', timeout=15000); pg.wait_for_timeout(500)
-    ok(len(pg.query_selector_all('.qcard')) == 8 and 'Science Stage 4' in pg.inner_text('h2'), 'R7 The gap practice opens 8 questions from that Stage 4 unit')
+    ok(len(pg.query_selector_all('.qcard')) == 8 and 'Science Stage 4' in pg.inner_text('#gapHead h1'), 'R7 The gap practice opens 8 questions from that Stage 4 unit')
     pg.evaluate("location.hash='settings'"); pg.wait_for_selector('#ch-weekly_report')
     ok(not pg.is_checked('#ch-weekly_report') and pg.evaluate("Core.S.learners[0].report_weekly") is False, 'R8 Settings: the weekly report is off until the parent asks for it')
     pg.click('#ch-weekly_report'); pg.fill('.modal #suCode', '123456'); pg.click('.modal #suCodeOk'); pg.wait_for_selector('#ch-weekly_report:checked'); pg.wait_for_timeout(300)

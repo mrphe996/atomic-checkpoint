@@ -15,9 +15,10 @@ const has = (r, ...xs) => xs.forEach(x => assert.ok(r.text.includes(x), `text ha
 t('the day: who, how long, how many, right at the first try, what needs work, how the family helps, and two ways to stop', () => {
   const r = M.render('daily_report', daily); sane(r);
   assert.equal(r.subject, 'Minh hôm nay: xong bài 1.2, 18 câu, 25 phút');
-  has(r, 'Kính gửi Quý phụ huynh Trần Thị Mai,', 'học Toán Stage 4 trong 25 phút', 'làm 18 câu và đúng ngay lần đầu 13 câu', 'tự sửa đúng thêm 4 câu', '72% đúng ngay lần đầu', '✓ Bài 1.2: Negative numbers', '- Bài 1.3: Place value (Làm 4 câu, còn 4 câu bắt buộc)', 'Bài 1.2: Negative numbers: 3 câu sai. Order negative numbers.', 'Nhờ Minh làm lại câu “Smaller: −9 or −2?”', 'Lần học tới: bài 1.3, Place value.', 'https://x.test/#report-tok-1', 'https://x.test/#unsubday-tok-1', 'https://x.test/#unsub-tok-1');
+  has(r, 'Kính gửi Quý phụ huynh Trần Thị Mai,', 'Hôm nay Minh học Toán Stage 4. Có 4 câu con sai lần đầu, xem gợi ý rồi tự sửa đúng.', '25 phút học · 18 câu đã làm · 72% đúng ngay lần đầu', '✓ Bài 1.2: Negative numbers\n', '- Bài 1.3: Place value (Còn 4 câu bắt buộc)', 'Bài 1.2: Negative numbers: 3 câu sai\n  Ví dụ: “Smaller: −9 or −2?”', 'Nhờ Minh làm lại câu “Smaller: −9 or −2?”', 'Lần học tới: bài 1.3.', 'https://x.test/#report-tok-1', 'https://x.test/#unsubday-tok-1', 'https://x.test/#unsub-tok-1');
   has(M.render('daily_report', { ...daily, fixes: [{ ...daily.fixes[0], code: 24, eg: ['Spell: ‘page’'] }] }), 'Nhờ Minh làm lại câu “Spell: ‘page’” rồi đọc to');
-  has(M.render('daily_report', { ...daily, lang: 'en' }), 'Dear Trần Thị Mai,', 'studied Mathematics Stage 4 for 25 minutes', 'did 18 questions and got 13 right at the first try', 'Next time: lesson 1.3, Place value.');
+  has(M.render('daily_report', { ...daily, fixes: [{ ...daily.fixes[0], eg: [] }] }), '3 câu sai. Order negative numbers.');   // no question to show: the goal says what it is about
+  has(M.render('daily_report', { ...daily, lang: 'en' }), 'Dear Trần Thị Mai,', 'Today Minh studied Mathematics Stage 4. 4 questions went wrong at first and came right with a hint.', '25 minutes · 18 questions done · 72% right first time', 'Next time: lesson 1.3.');
 });
 t('the day without a count of time claims none; without a mistake it says so; a paper alone is a letter too', () => {
   const r = M.render('daily_report', { ...daily, mins: undefined, first: 18, later: 0, fixes: [] }); sane(r);
@@ -37,7 +38,9 @@ t('a finished unit: weak goals by name, and nothing about them when nobody knows
 });
 t('the week: numbers, tests, weak units, estimate, next steps and the links, in both languages', () => {
   let r = M.render('weekly_report', week, now); sane(r);
-  has(r, '95 phút học', 'Tuần trước con học 40 phút', 'Khoa học Stage 9 · Unit 2: Forces (chưa đạt): 50%', 'Chỗ cần cải thiện', 'Dự đoán điểm Checkpoint', 'Còn 19 tuần đến kỳ thi tháng 4/2027', 'Học tiếp', 'https://x.test/#unsub-tok-1');
+  has(r, '95 phút học', 'Tuần trước con học 40 phút', 'Khoa học Stage 9 · Unit 2: Forces (chưa đạt): 50%', 'Ôn lại Khoa học Stage 9 · Unit 2: Unit 2', 'Dự đoán điểm Checkpoint', 'Còn 19 tuần đến kỳ thi tháng 4/2027', 'Học tiếp', 'https://x.test/#unsub-tok-1');
+  assert.equal(r.text.split(' · Unit 2: ').length, 3, 'a test of this week stands once with its bar, and once in the plan for next week');
+  has(M.render('weekly_report', { ...week, tests: [] }, now), 'Chỗ cần cải thiện\n- Khoa học Stage 9 · Unit 2: Unit 2: 50%');   // failed in an earlier week
   r = M.render('weekly_report', { ...week, lang: 'en', mins: 0, questions: 0, tests: [], courses: [{ code: 17, units: units.map(u => ({ ...u, unit: u.unit.replace('stage9', 'stage17'), best: null })) }] }, now); sane(r);
   has(r, 'did not study on Camday this week', 'End-of-stage estimate', 'Mathematics Stage 7');
   // a school student's homework: its due date and whether it is done; absent for others

@@ -12,8 +12,8 @@ CHECK = r"""
 (() => {
   const vw = document.documentElement.clientWidth, bad = [];
   if (innerWidth > vw + 1 || document.documentElement.scrollWidth > vw + 1) bad.push('page is ' + document.documentElement.scrollWidth + 'px wide');
-  const vis = e => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && +s.opacity > 0.2; };
-  const name = e => (e.id ? '#' + e.id : e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/)[0] : '')) + ' «' + (e.innerText || e.getAttribute('aria-label') || '').trim().slice(0, 24) + '»';
+  const vis = e => { if (!e.checkVisibility()) return false; const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && +s.opacity > 0.2; };
+  const name = e => (e.id ? '#' + e.id : e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/)[0] : '')) + ' «' + (e.innerText || e.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 24) + '»';
   const scroller = e => { for (let n = e.parentElement; n && n !== document.body; n = n.parentElement) if (/(auto|scroll)/.test(getComputedStyle(n).overflowX)) return n; return null; };
   const ctl = [...document.querySelectorAll('a.btn,button,.btn,input,select,header a,header button')].filter(e => vis(e) && !e.closest('.confetti,.toast,.xptoast,.lvtoast,.fig,.player,.a4,.geye'));   // .geye: the eye stands inside the field of the password
   for (const e of ctl) {
@@ -23,7 +23,8 @@ CHECK = r"""
     if (/^(A|BUTTON)$/.test(e.tagName) && (e.innerText || '').trim() && e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).overflowX !== 'visible') bad.push(name(e) + ' text is cut off');
   }
   const fixed = e => { for (let n = e; n && n !== document.body; n = n.parentElement) if (/fixed|sticky/.test(getComputedStyle(n).position)) return true; return false; };
-  const solid = ctl.filter(e => /^(A|BUTTON|INPUT|SELECT)$/.test(e.tagName) && !fixed(e) && getComputedStyle(e).display !== 'inline').map(e => [e, e.getBoundingClientRect()]);
+  const seen = e => { const q = e.getBoundingClientRect(), b = { left: q.left, right: q.right, top: q.top, bottom: q.bottom }; for (let n = e.parentElement; n && n !== document.body; n = n.parentElement) if (getComputedStyle(n).overflowY !== 'visible') { const c = n.getBoundingClientRect(); b.top = Math.max(b.top, c.top); b.bottom = Math.min(b.bottom, c.bottom); } return b; };   // a list with its own scrolling hides the rows above and below its window
+  const solid = ctl.filter(e => /^(A|BUTTON|INPUT|SELECT)$/.test(e.tagName) && !fixed(e) && getComputedStyle(e).display !== 'inline').map(e => [e, seen(e)]);
   for (let i = 0; i < solid.length; i++) for (let j = i + 1; j < solid.length; j++) {
     const [a, ra] = solid[i], [b, rb] = solid[j]; if (a.contains(b) || b.contains(a)) continue;
     const ox = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), oy = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
@@ -44,6 +45,7 @@ def unlock(pg):
 
 GUEST = ['home', 'signin', 'signup', 'pricing', 'help', 'courses', 'stage-7', 'u-1', 'v-1-1', 'tests', 'bank', 'board']
 LEARN = ['home', 'u-1', 'v-1-1', 'ex-1-1', 'ws-1-1', 'tests', 'test', 'final', 'checkpoint', 'map', 'profile', 'bank', 'board', 'cert', 'settings', 'words']
+SCREENS = {'home': 4.5, 'u-1': 3, 'ws-1-1': 3, 'tests': 3, 'test': 2, 'final': 3, 'checkpoint': 3, 'bank': 3, 'settings': 2, 'cert': 2.5, 'profile': 5}   # how long a page may be on a phone; the owner had to scroll 9 to 41 screens (29 Dec 2026)
 PRIM = ['home', 'u-1', 'v-1-1', 'ex-1-1', 'words', 'tests']
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); errs = []
@@ -57,6 +59,7 @@ with sync_playwright() as p:
                 pg.evaluate(f"location.hash='{r}'"); pg.wait_for_timeout(700)
                 if pg.query_selector('#leaveAnyway'): pg.click('#leaveAnyway'); pg.wait_for_timeout(500); pg.evaluate(f"location.hash='{r}'"); pg.wait_for_timeout(700)
                 bad = pg.evaluate(CHECK); ok(not bad, f'M {w}px {"dark" if dark else "light"} {tag} #{r} fits the phone' + (': ' + '; '.join(bad) if bad else ''))
+                if w == 390 and (tag, r) != ('guest', 'home'): n = round(pg.evaluate("document.querySelector('.foot').getBoundingClientRect().top + scrollY") / 760, 1); ok(n <= SCREENS.get(r, 4), f'M {tag} #{r} is {n} screens long, at most {SCREENS.get(r, 4)} (ONE-SCREEN-01)')
         run('guest', GUEST)
         ok(pg.is_visible('#signUpLink') and pg.evaluate("document.querySelector('#signUpLink').getBoundingClientRect().right <= document.documentElement.clientWidth"), f'M {w}px Guest header shows Log in and Sign up in full')
         if dark: pg.evaluate("AtomicTheme.setMode('dark')")

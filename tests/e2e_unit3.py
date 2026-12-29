@@ -134,19 +134,19 @@ def learner(pg, g):
         pg.evaluate("id => { const s = Core.sec(id), v = Core.vstate(Core.cur(), id); s.stops.forEach(x => { v.stops[x.id] = { done: true, ok: true, tries: 1 }; }); v.completed = true; Core.persist(); localStorage.setItem(`camday.isleHop.${Core.STAGE}.${Core.cur().id}`, JSON.stringify({ l: Object.fromEntries(Core.C.sections.map(s => [s.id, 3])), t: {} })); }", s['id'])   # the film itself is played by the visitor; the map has shown its stars already, so it does not come between two lessons
         go(pg, 'ex-' + r, '.tp-play, .fcard .qp, .lockcard'); bad += [f"practice {s['id']} is locked"] if pg.query_selector(LOCK) else practice(pg, s, True)
         pg.evaluate("id => { Core.sec(id).req.forEach(q => { Core.cur().items[q.id] = { done: true, ok: true, tries: 1, score: 1 }; }); Core.persist(); }", s['id'])
-    go(pg, 'u-3', '#unitTestCard'); t = pg.inner_text('#wrap'); bad += [f"unit page: film {r.replace('-', '.')} is not {x} long" for r, x in long.items() if f'{x} · ' not in pg.inner_text(f'#topic-{r}')] + (['unit page: 0/0'] if '0/0' in t else []) + (['the Unit Test is not open though every lesson is done'] if g > 9 and 'Ready when you are' not in t else [])   # Science asks for its experiment first
+    go(pg, 'u-3', '#unitTestCard'); t = pg.inner_text('#wrap'); bad += [f"unit page: film {r.replace('-', '.')} is not {x} long" for r, x in long.items() if f'{x} · ' not in pg.inner_text(f'#topic-{r}')] + (['unit page: 0/0'] if '0/0' in t else []) + (['the Unit Test is not open though every lesson is done'] if g > 9 and 'Open now' not in t else [])   # Science asks for its experiment first
     if pg.evaluate("Core.C.cmap.nodes.length") < 2 and 'oncept map' in t: bad.append('unit page: a concept map with one box')
     pg.set_viewport_size({'width': 390, 'height': 800}); bad += pg.evaluate(CARDS, g)[:6]; pg.set_viewport_size({'width': 1280, 'height': 900})
     go(pg, 'v-4-1', LOCK); t = pg.inner_text(LOCK)
     if 'Opens with a plan.' not in t or not pg.locator(LOCK + ' button', has_text='See the plans').count(): bad.append('Unit 4 without the plan message: ' + t[:120])
     return bad
 
-def subjects(pg, courses):   # by clicking on the subjects of its stage, as a child would; one it has not bought opens with "Open Units 1 and 3 free"
+def subjects(pg, courses):   # by clicking on the subjects of its stage, as a child would; one it has not bought opens at once, with Units 1 and 3
     bad = []
     for g in courses:
         go(pg, 'home', '#stageSwitch'); pg.click(f'#stageSwitch .sw[data-stage="{g}"]')
         try:
-            if pg.evaluate("Core.STAGE") != g: pg.click('#tryFree', timeout=3000); pg.wait_for_function("g => Core.STAGE === g && document.querySelector('#tryNow a[href=\"#u-3\"]')", arg=g, timeout=9000)
+            if g > 9: pg.wait_for_function("g => Core.STAGE === g && document.querySelector('#tryNow a[href=\"#u-3\"]')", arg=g, timeout=9000)
             go(pg, 'u-3', '#unitTestCard'); pg.wait_for_function("g => Core.STAGE === g && Core.UNO === 3 && !document.querySelector('.lockcard')", arg=g, timeout=5000)
         except Exception: bad.append(f"{g}: {' '.join(pg.inner_text(LOCK).split())[:60] if pg.query_selector(LOCK) else 'does not open'}")
     return bad

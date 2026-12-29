@@ -19,6 +19,13 @@ test('every CamDay drawing is in the catalogue (node tools/build-library.mjs) an
   assert.match(fs.readFileSync('web/art1.js', 'utf8'), /\.art :has\(>animateTransform\)\{transform-box:view-box\}/);   // a part that turns about a point of the drawing: without it the arm of grandpa came off when he waved (ARM-OFF-01)
 });
 
+test('an icon of the interface has a name that no other drawing has: the download button showed the word picture of "download" (ICON-NAME-01)', () => {
+  const site = [...fs.readFileSync('web/index.html', 'utf8').matchAll(/src="(art[\w-]*)\.js"/g)].map(m => m[1]).filter(a => a !== 'art-icons'), load = (g, a) => vm.runInContext(fs.readFileSync(`web/${a}.js`, 'utf8'), g);
+  const g = vm.createContext({ console }); vm.runInContext('globalThis.window = globalThis', g); site.forEach(a => load(g, a)); const taken = new Set(vm.runInContext('Art.names()', g));
+  const icons = [], h = vm.createContext({ console }); vm.runInContext('globalThis.window = globalThis', h); h.Art = { has: () => false, add: n => icons.push(n) }; load(h, 'art-icons');
+  assert.ok(icons.length > 100); assert.deepEqual(icons.filter(n => taken.has(n)), []);
+});
+
 test('the words of Science 3-6 find the drawing they name (vocab-art.js: a sieve was a cobweb, a skull a brain)', async () => {
   const g = vm.createContext({ console, Response }); g.window = g; vm.runInContext('globalThis.window = globalThis', g); for (const [, a] of fs.readFileSync('web/index.html', 'utf8').matchAll(/src="(art[\w-]*)\.js"/g)) vm.runInContext(fs.readFileSync(`web/${a}.js`, 'utf8'), g);
   g.fetch = async f => new Response(fs.readFileSync('web/' + f, 'utf8')); vm.runInContext(fs.readFileSync('web/vocab-art.js', 'utf8'), g);

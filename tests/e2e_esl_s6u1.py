@@ -111,7 +111,7 @@ with sync_playwright() as p:
         parts = pg.evaluate("[...document.querySelectorAll('#pcSheet .pcq')].map(x => [...x.querySelectorAll('.pcpl')].map(y => y.textContent).join(''))")
         ok(parts[:4] == ['(a)(b)(c)(d)', '(a)(b)(c)(d)', '(a)(b)(c)(d)(e)(f)(g)(h)', ''], f'T3b {name}: the questions of one recording or one text are the parts of one question {parts[:4]}')
         ok(pg.locator('#pcSheet .lstn').count() == 2 and pg.locator('#pcSheet .qctx').count() == 1, f'T3c {name}: each recording and the text stand once above their parts')
-        ok(pg.locator('.pcsecname').count() == 4, f'T4 {name}: the four sections have their headings')
+        ok(pg.eval_on_selector_all('.pcsecname', 'x => new Set(x.map(e => e.textContent)).size') == 4, f'T4 {name}: the four sections have their headings')
         pg.on('dialog', lambda d: d.accept())
         pg.evaluate("""(() => { const st = Core.cur(), d = st.test.drafts.A; Core.C.tests.A.forEach(q => { d.answers[q.id] = q.type === 'mcq' ? 0 : q.type === 'cloze' ? ['nervous', 'x'] : q.type === 'para' ? 'My First Swim. I have never been so scared. Last year I swam in the sea and I felt proud.' : 'nervous'; }); Core.persist(); })()""")
         pg.click('#submitTest'); pg.wait_for_timeout(400); pg.click('.modal-bg button:text-is("Hand in")'); pg.wait_for_timeout(3000)

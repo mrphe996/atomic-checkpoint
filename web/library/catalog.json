@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28",
+ "generated": "2026-12-29",
  "layers": [
   "bg",
   "char",
@@ -31308,6 +31308,19 @@
    ],
    "animated": true,
    "use": "Art.svg('arrowdown', size)"
+  },
+  {
+   "id": "art/traydown",
+   "kind": "asset",
+   "set": "art",
+   "name": "traydown",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('traydown', size)"
   },
   {
    "id": "art/play",

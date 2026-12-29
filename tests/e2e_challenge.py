@@ -49,7 +49,7 @@ with sync_playwright() as p:
     ok(len(pg.query_selector_all('.chrev')) == 25 and 'Solution:' in t and len(pg.query_selector_all('.chrev .opt.right')) == 25, 'C7 The results show all 25 questions with the right answer and a worked solution')
     # reload: solutions come back from the server
     p2 = ctx.new_page(); p2.goto(BASE + '#chr-junior-01'); p2.wait_for_timeout(2500)
-    ok(p2.inner_text('#main').count('Solution:') == 25, 'C8 Solutions come back from the server in a new tab'); p2.close()
+    ok(p2.text_content('#main').count('Solution:') == 25, 'C8 Solutions come back from the server in a new tab'); p2.close()
     # practice mode on paper 02
     pg.evaluate("location.hash='chp-junior-02'"); pg.wait_for_timeout(1200)
     ok(pg.query_selector('#chPracGate') is not None, 'C9 Practicing first explains that the paper then cannot be sat for an award')

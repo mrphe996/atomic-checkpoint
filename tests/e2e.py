@@ -127,7 +127,7 @@ with sync_playwright() as p:
 
     # ---------- 2i. dashboard (Design 02) ----------
     go(pg, 'home'); t = txt(pg)
-    ok(pg.query_selector('.dhero') and len(pg.query_selector_all('.drow')) == 5 and pg.query_selector('.dtest') and pg.query_selector('#weekStrip'), '2i Dashboard: dotted hero, unit table, Unit Test card and this-week streak')
+    ok(pg.query_selector('#homeBand .bd-nums') and len(pg.query_selector_all('.drow')) == 5 and pg.query_selector('.dtest') and pg.query_selector('#weekStrip'), '2i Dashboard: the head with the guide and four figures, unit table, Unit Test card and this-week streak')
     ok(pg.query_selector('#xpPill') is None and 'bolts' not in t.lower() and 'shop' not in t.lower(), '2j No bolts, shop or XP anywhere on the dashboard')
     ok(pg.evaluate('Core.streak(Core.cur())') >= 1 and pg.query_selector('.pill.streak') is not None, '2k Streak pill in the header')
     pg.screenshot(path=f'{SHOTS}/04_dashboard.png', full_page=True)
@@ -169,7 +169,7 @@ with sync_playwright() as p:
     pg.evaluate("Core.selectLearner(Core.S.learners[0].id)"); pg.wait_for_timeout(300)
     a = pg.evaluate('Core.lastAttempt(Core.cur())')
     ok(a['status'] == 'final' and not a['passed'], f"5h Attempt 1 final and not passed ({a['score']}/30)")
-    go(pg, 'result'); ok('NOT PASSED' in txt(pg) and pg.query_selector('#goRemedial') is not None, '5i Result page sends the learner to review questions')
+    go(pg, 'result'); ok('Not passed yet' in txt(pg) and pg.query_selector('#goRemedial') is not None, '5i Result page sends the learner to review questions')
     go(pg, 'test'); ok("can't retake yet" in txt(pg), '5j Retake blocked until review questions are done')
     rem = pg.evaluate("(()=>{const st=Core.cur(), a=Core.lastAttempt(st); a.remed.forEach(id=>st.rem[Core.remKey(a,id)]={done:true,ok:true,tries:1}); Core.persist(); Core.flush(); return a.remed.length})()")
     pg.wait_for_timeout(300)

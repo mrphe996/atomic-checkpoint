@@ -12,7 +12,7 @@ with sync_playwright() as p:
     pg.evaluate("""(async()=>{ await Backend.signUp({email:'yy@example.com',password:'password123',name:'Yen Young',birthYear:2019,grade:'Year 1',country:'VN',schoolOther:'Camday',tester:true}); await Core.boot(Core.C); await Core.switchStage(1); await Core.switchUnit(1); location.hash='u-1'; })()""")
     pg.wait_for_timeout(3000)
     ok(all(g in pg.evaluate('Core.STAGES') for g in (1, 2, 11, 12)), 'Y1 Science Stages 1–2 and Mathematics Stages 1–2 are courses on the platform')
-    ok(pg.evaluate("document.body.classList.contains('tiny')") and any(w in pg.inner_text('.u4steps') for w in ('1 Watch', '1 Read the lesson')), 'Y2 A Stage 1 unit uses the young path: watch (or read), practice, word games, Unit Test')
+    ok(pg.evaluate("document.body.classList.contains('tiny')") and (lambda t: ('Watch' in t or 'Read' in t) and 'practise' in t and 'Word games' in t and 'Worksheet' not in t)(pg.inner_text('.u4topic .u4tiles')) and pg.query_selector('#unitTestCard') is not None, 'Y2 A Stage 1 unit uses the young path: watch (or read), practice, word games, Unit Test')
     ok(pg.query_selector('a[href="#gm-1-1"]') is not None, 'Y3 Word games sit inside the course, next to Practice')
     pg.evaluate("location.hash='v-1-1'"); pg.wait_for_timeout(1800)
     # a Stage 1 lesson opens its video; the picture lesson is under it, and the video stops for picture-card questions
@@ -41,7 +41,7 @@ with sync_playwright() as p:
     # Mathematics Stage 1: the clock lesson
     pg.evaluate("(async()=>{ await Core.switchStage(11); await Core.switchUnit(8); location.hash='profile'; })()"); pg.wait_for_timeout(2500); pg.click('#simAll'); pg.wait_for_timeout(800)
     pg.evaluate("location.hash='v-8-1'"); pg.wait_for_timeout(1800)
-    ok(pg.query_selector('.lessonbody .qfig svg circle') is not None and 'o\'clock' in pg.inner_text('.lessonbody'), 'Y11 Maths Stage 1 Time: the lesson draws clocks')
+    ok(pg.query_selector('.lessonbody .qfig svg circle') is not None and 'o\'clock' in pg.text_content('.lessonbody'), 'Y11 Maths Stage 1 Time: the lesson draws clocks')
     pg.evaluate("location.hash='ex-8-1'"); pg.wait_for_timeout(1800)
     if pg.query_selector('.tp-play'): pg.click('.tp-play'); pg.wait_for_timeout(800)
     ok(pg.query_selector('.qcard .opt, .tp-q, .tp-room .opt, .tp-room .tile') is not None and pg.query_selector('.mqf, input[type=text]') is None, 'Y12 Maths Stage 1 practice is tap-only (no keypad)')

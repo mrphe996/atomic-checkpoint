@@ -470,21 +470,24 @@ const voice = (world, kind, i) => `media/isles/s${world.key}/${kind}-${i}.mp3`;
         : `<path ${I} fill="#D99A3D" d="M-46-56C-46-90 46-90 46-56z"/><rect ${I} fill="#FFE555" x="-10" y="-48" width="20" height="20" rx="3"/>`}</g>
     ${spark(-60, -86)}${spark(66, -96, 'd2')}`);
   const wrap = (t, n) => { const out = []; let line = ''; String(t).split(/\s+/).forEach(w => { if ((line + ' ' + w).trim().length > n) { out.push(line.trim()); line = w; } else line += ' ' + w; }); if (line.trim()) out.push(line.trim()); return out; };
-  /* the map runs top to bottom: each group opens with Captain Shelly's introduction, then its islands in a zigzag, then the expedition ship; the treasure waits at the end */
-  function geometry(units, narrow, intro) {
-    const W = narrow ? 460 : 900, X = narrow ? [120, 340] : [190, 450, 710, 450], STEP = narrow ? 190 : 170;
-    let y = 40, k = 0; const isl = [], exp = [], clusters = [];
-    units.forEach(u => { const y0 = y, lines = intro(u).length; y += 222 + lines * 22;   // the first island with its flag stands clear of the card above it (MAP-COVER-01)
-      u.lessons.forEach(l => { isl.push({ ...l, unit: u.n, x: X[k % X.length], y }); y += STEP; k++; });
-      exp.push({ unit: u.n, x: W / 2, y: y + 40 }); y += 180; clusters.push({ n: u.n, y0, y1: y - 30 }); y += 30; });
-    return { W, isl, exp, clusters, tr: { x: W / 2, y: y + 90 }, H: y + 270 };
+  /* the map runs top to bottom; the treasure waits at the end.
+     per = 0: one long way, each group opens with the card of its guide (the landing page shows its beginning).
+     per = 2, 4 or 6 islands to a row: the course page. The rows of a group turn like a snake, the expedition ship is the last stop, and win holds the part of the picture with that group, [top, height]: the page looks at one group at a time (MAP-LONG-01) */
+  function geometry(units, narrow, intro, per) {
+    const X = narrow ? [120, 340] : [190, 450, 710, 450], STEP = narrow ? 190 : 170, ROW = 222, DIP = 36, W = per ? 235 * per : narrow ? 460 : 900, isl = [], exp = [], clusters = [], win = {}; let y = 40, k = 0;
+    units.forEach(u => {
+      const y0 = y, n = u.lessons.length, top = y + (per ? 130 : 222 + intro(u).length * 22), rows = per ? Math.ceil((n + 1) / per) : 0, cols = per && Math.ceil((n + 1) / rows), off = (per - cols) / 2;   // the first island with its flag stands clear of the card above it (MAP-COVER-01); rows of one length, in the middle
+      const stop = j => { const r = Math.floor(j / cols), c = j % cols, col = r % 2 ? cols - 1 - c : c; return { x: W / per * (col + off + .5), y: top + r * ROW + (col % 2 ? DIP : 0) }; };
+      u.lessons.forEach((l, j) => isl.push({ ...l, unit: u.n, ...(per ? stop(j) : { x: X[k++ % X.length], y: top + j * STEP }) })); exp.push({ unit: u.n, ...(per ? stop(n) : { x: W / 2, y: top + n * STEP + 40 }) });
+      y = per ? top + (rows - 1) * ROW + DIP + 126 : top + n * STEP + 180; win[u.n] = [top - 120, y - top + 120]; clusters.push({ n: u.n, y0, y1: y - 30 }); y += 30; });
+    win.end = [y - 20, 270]; return { W, isl, exp, clusters, win, tr: { x: W / 2, y: y + 90 }, H: y + 270 };
   }
   // units: [{n, title, blurb, lessons:[{id, title, idx, stars, mission, done, here, q, obj}], testDone}]; treasure: {claimed}
-  function map(world, units, narrow, treasure = {}, tr = t => t) {   // tr: the words of the page in the language of the visitor; names of units and lessons stay English
+  function map(world, units, narrow, treasure = {}, tr = t => t, per = 0) {   // tr: the words of the page in the language of the visitor; names of units and lessons stay English
     const chars = narrow ? 34 : 62, intro = u => wrap(talkOf(world, u), chars);
-    const G = geometry(units, narrow, intro), W = G.W, H = G.H, T = themeOf(world); Music.use(world.level || world.key);
-    let s = `<svg class="isle-map" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="${esc(world.title)}">${backdrop(T, W, H)}`, cards = '';
-    G.clusters.forEach((c, i) => { const u = units.find(x => x.n === c.n), lines = intro(u), got = u.lessons.reduce((a, l) => a + l.stars, 0), bw = W - 80, bh = 78 + lines.length * 22;
+    const EXP = per ? 76 : 38, half = per ? 108 : 128, G = geometry(units, narrow, intro, per), W = G.W, H = G.H, T = themeOf(world); Music.use(world.level || world.key);
+    let s = `<svg class="isle-map" viewBox="0 0 ${W} ${H}" data-win='${JSON.stringify(G.win)}' xmlns="http://www.w3.org/2000/svg" role="group" aria-label="${esc(world.title)}">${backdrop(per ? { ...T, bg: 'none' } : T, W, H)}`, cards = '';
+    if (!per) G.clusters.forEach((c, i) => { const u = units.find(x => x.n === c.n), lines = intro(u), got = u.lessons.reduce((a, l) => a + l.stars, 0), bw = W - 80, bh = 78 + lines.length * 22;
       s += `<rect x="16" y="${c.y0}" width="${W - 32}" height="${c.y1 - c.y0}" rx="40" fill="#FFFFFF" opacity="${i % 2 ? .14 : .22}"/>`;
       cards += `<g id="clu-${c.n}" class="clu" data-unit="${c.n}" tabindex="0" role="button" aria-label="Hear ${esc(T.guide)} introduce Unit ${c.n} ${esc(u.title)}" transform="translate(40 ${c.y0 + 18})"><rect width="${bw}" height="${bh}" rx="18" fill="#FFFFFF" ${I2}/><text class="isle-sub" x="${bw - 18}" y="${bh - 14}" text-anchor="end">🔊 ${esc(tr('Tap to listen'))}</text>
         <text class="isle-clu" x="${narrow ? 18 : 120}" y="32">Unit ${c.n} · ${esc(u.title)}</text><text class="isle-sub" x="${bw - 18}" y="32" text-anchor="end">★ ${got}/${u.lessons.length * 3}</text>
@@ -498,29 +501,33 @@ const voice = (world, kind, i) => `media/isles/s${world.key}/${kind}-${i}.mp3`;
       s += `<g class="isle${p.stars >= 3 ? ' won' : ''}${p.mission && p.done ? ' on' : ''}" id="isle-${p.id.replace('.', '-')}" transform="translate(${p.x} ${p.y})">
         <g class="isle-pic" data-sid="${p.id}" tabindex="0" role="button" aria-label="Start lesson ${p.id} ${esc(p.title)}, ${p.stars} of 3 stars"><title>${esc(p.id + ' ' + p.title + ' – ' + f.q)}</title>
         <g class="isle-body">${base(T, bs)}${art}${p.stars >= 3 && !p.mission ? `<g transform="translate(70 -8)"><path ${I} fill="none" d="M0 10V-36"/><path ${I} fill="#FFE555" d="M0-36l22 7-22 7z"/></g>` : ''}</g>
-        ${p.free || p.mission ? `<g transform="translate(-86 -96)"><rect x="-4" y="-14" width="74" height="22" rx="11" fill="#222"/><text class="isle-tag" x="33" y="2" text-anchor="middle">${esc(tr(p.free || 'Mission'))}</text></g>` : ''}
+        ${(p.free || '').trim() || p.mission ? `<g transform="translate(-86 -96)"><rect x="-4" y="-14" width="74" height="22" rx="11" fill="#222"/><text class="isle-tag" x="33" y="2" text-anchor="middle">${esc(tr((p.free || '').trim() || 'Mission'))}</text></g>` : ''}
         ${star(-26, p.stars > 0)}${star(0, p.stars > 1)}${star(26, p.stars > 2)}</g>
         <g class="isle-peek" data-peek="${p.id}" tabindex="0" role="button" aria-label="Peek inside lesson ${p.id}: summary and words"><rect x="-96" y="76" width="192" height="30" rx="8" fill="#FFFFFF" ${I2}/>
           <text x="-8" y="96" text-anchor="middle" class="isle-name"${(p.id + f.label).length > 17 ? ' textLength="146" lengthAdjust="spacingAndGlyphs"' : ''}>${p.id} ${esc(f.label)}</text><circle cx="80" cy="91" r="10" fill="#FFE555" ${I2}/><text x="80" y="96" text-anchor="middle" class="isle-i">i</text></g>
         ${p.here ? `<g class="herechar" transform="translate(0 -40)"><g class="is-bob">${guide(T, 1.25)}</g></g>` : ''}</g>`; });
-    G.exp.forEach(e => { const u = units.find(x => x.n === e.unit);
+    G.exp.forEach(e => { const u = units.find(x => x.n === e.unit), t = `${u.testDone ? '✓ ' : ''}${tr(`Unit ${e.unit} expedition · Unit Test`)}`;
       s += `<g class="isle exp" id="exp-${e.unit}" data-test="${e.unit}" tabindex="0" role="button" aria-label="Unit ${e.unit} expedition: Unit Test${u.testDone ? ', done' : ''}" transform="translate(${e.x} ${e.y})">${vehicle(T)}
-        <rect x="-128" y="38" width="256" height="30" rx="8" fill="${u.testDone ? '#FFE555' : '#FFFFFF'}" ${I2}/><text x="0" y="58" text-anchor="middle" class="isle-name">${u.testDone ? '✓ ' : ''}${esc(tr(`Unit ${e.unit} expedition · Unit Test`))}</text>
-</g>`; });
+        <rect x="${-half}" y="${EXP}" width="${half * 2}" height="30" rx="8" fill="${u.testDone ? '#FFE555' : '#FFFFFF'}" ${I2}/><text x="0" y="${EXP + 20}" text-anchor="middle" class="isle-name">${esc(t)}</text></g>`; });
     const got = units.filter(u => u.testDone).length;
     s += `<g class="isle treasure${treasure.claimed ? ' claimed' : ''}" id="treasure" data-treasure="1" tabindex="0" role="button" aria-label="The treasure: ${treasure.claimed ? 'found' : 'pass every Unit Test to claim it'}" transform="translate(${G.tr.x} ${G.tr.y})">${treasureArt(treasure.claimed, T)}
       <rect x="-150" y="70" width="300" height="56" rx="12" fill="#FFE555" ${I2}/><text x="0" y="94" text-anchor="middle" class="isle-name">${esc(tr(treasure.claimed ? 'Treasure found!' : profOf(world)[1] + '\'s Treasure'))}</text>
       <text x="0" y="116" text-anchor="middle" class="isle-sub">${esc(tr(`${got} of ${units.length} expeditions done`))}</text></g>`;
     return s + '</svg>';
   }
+  /* ---------- one guide at home, 220 × 130: the picture at the head of every page of a learner. cast: the guide of a course of Stages 7–9 (a library drawing, 96 px); the squared paper is the page's ---------- */
+  function scene(k, cast = '') {
+    const w = world(k), T = w ? themeOf(w) : PAPER;
+    return `<svg viewBox="0 0 220 130" preserveAspectRatio="xMidY${w ? 'Mid slice' : 'Max meet'}" xmlns="http://www.w3.org/2000/svg">${w ? backdrop(T, 220, 130) + `<g transform="translate(110 86)">${base(T, 'long')}${prop(T, -76, .42)}${prop(T, 78, .36)}</g>` : `<ellipse cx="110" cy="116" rx="74" ry="9" fill="rgb(201,215,246)"/>`}<g transform="translate(110 ${w ? 74 : 116})"><g class="is-bob">${w ? guide(T, 1.3) : `<g transform="scale(1.2) translate(-48 -88)">${cast}</g>`}</g></g></svg>`;
+  }
   /* ---------- the way into Camday (log in, sign up): five places of one world joined by the path of the map, the guide stands at the step on the screen ---------- */
   // lv 1–6: the world of that stage, 7–9: squared paper, the way is a curve with its points. at: the place of the guide (1–5), 0 = no steps, the three guides together.
   // W, H: the box in pixels (over 320 high = the tall picture with a name under each place). cast: the guides of Stages 7–9 (library drawings, 96 px). The guides of the subjects come in the order Science, Maths, English
-  const PAPER = { bg: '#EAF0FF', pat: 'paper' };
+  const PAPER = { bg: '#EAF0FF', pat: 'paper' }, paper = (W, H) => `<rect width="${W}" height="${H}" fill="${PAPER.bg}"/><path d="${Array.from({ length: Math.ceil(W / 24) }, (_, i) => `M${i * 24 + 12} 0V${H}`).join('')}${Array.from({ length: Math.ceil(H / 24) }, (_, i) => `M0 ${i * 24 + 12}H${W}`).join('')}" stroke="rgb(201,215,246)" stroke-width="1.5"/>`;
   function way({ lv = 4, at = 0, W, H, cast, names = [], who = [0, 1, 2] }) {
     const w = world(lv), T = w ? themeOf(w) : PAPER, tall = H > 320, dark = T.pat === 'stars', line = w ? '#FFFFFF' : 'rgb(59,111,208)';
     const man = (i, s) => w ? guide(themeOf(world(lv + i * 10)), s) : `<g transform="scale(${s * .8}) translate(-48 -86)">${(cast || [])[i] || ''}</g>`;
-    let bg = w ? backdrop(T, W, H) : `<rect width="${W}" height="${H}" fill="${T.bg}"/><path d="${Array.from({ length: Math.ceil(W / 24) }, (_, i) => `M${i * 24 + 12} 0V${H}`).join('')}${Array.from({ length: Math.ceil(H / 24) }, (_, i) => `M0 ${i * 24 + 12}H${W}`).join('')}" stroke="rgb(201,215,246)" stroke-width="1.5"/>`;
+    let bg = w ? backdrop(T, W, H) : paper(W, H);
     const sun = (x, y, r) => (dark || !w ? '' : `<circle ${I} fill="rgb(255,229,85)" cx="${x}" cy="${y}" r="${r}"/>`), put = (x, y, s, g) => `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;
     const land = (x, y, s, b, more = '') => put(x, y, s, w ? base(T, b) + more : `<ellipse cx="0" cy="24" rx="104" ry="14" fill="rgb(201,215,246)"/>`);
     let g = '';
@@ -771,5 +778,5 @@ const voice = (world, kind, i) => `media/isles/s${world.key}/${kind}-${i}.mp3`;
       host.append(track, h('p', { class: 'mintro' }, M.intro), body); };
     draw(); return true;
   }
-  return { prof: w => profOf(w)[1], world, map, way, mission, reporter, voice, journeyBadge, subjName, review, finaleText, winText, placeName, treasure: (claimed, k) => treasureArt(claimed, themeOf(world(k))), theme: themeOf, info, talk: talkOf, story, storyScene, turtle: (s, w) => guide(themeOf(w), s), music: Music, STAR_NAMES, thumb: (w, L, px) => { const a = info(w, L).art; return `<svg viewBox="-110 -110 220 160" width="${px || 120}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${base(themeOf(w), a[0])}${a[1]}</svg>`; } };
+  return { prof: w => profOf(w)[1], world, map, way, scene, mission, reporter, voice, journeyBadge, subjName, review, finaleText, winText, placeName, treasure: (claimed, k) => treasureArt(claimed, themeOf(world(k))), theme: themeOf, info, talk: talkOf, story, storyScene, turtle: (s, w) => guide(themeOf(w), s), music: Music, STAR_NAMES, thumb: (w, L, px) => { const a = info(w, L).art; return `<svg viewBox="-110 -110 220 160" width="${px || 120}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${base(themeOf(w), a[0])}${a[1]}</svg>`; } };
 })();

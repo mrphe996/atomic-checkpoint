@@ -941,3 +941,12 @@ Technical:
 - **Letters:** `shared/mail-core.js` holds every letter to a family (one frame, Vietnamese or English, HTML and text), `supabase/functions/mailer/day.js` reads the day of a learner from its answers. **New: the result of the day**, at 21:07 in Vietnam, only for parents who say yes to the reports in the new words. `20261229000400_letters.sql`; its tests: `sh tests/sql/letters.sh`.
 - **For whoever writes lessons:** the letter names a lesson by its title and quotes the goal of `objectives` and, when it stands on its own, the question that went wrong. Both are read by parents, so keep them plain.
 - **For the release:** both migrations, then `mailer`, then `signup` and `api`, then `media` (its new list opens the films of Unit 1), then the page. The trial site has no mail key, so nothing leaves it; its films of Unit 1 open only when the gate on production has the new list.
+
+## 36. New look of all pages of a learner (Claude, 30 Dec 2026, branch `day-29dec`, on staging; production waits for the owner)
+- **Why:** the owner's words of 29 Dec, 22:41 and 22:42 (`experience/owner-feedback.md`). The home page of a visitor is approved and did not change by a pixel.
+- **One head for every page** (`band` in `web/app.js`): the guide of the course in its world, the title, one line, the numbers, one main button. Under it compact lists (`utile`, `trow`, `u4topic`, `pcc`), and `fold`/`foldCard` for what a visit does not need.
+- **One at a time** (`inParts`, `oneByOne`, `sheetParts`): the reading under a film, review questions, drills, target and gap practice, class tests, every marked paper, and on a phone the exam room of Unit Tests, Progress Check and Checkpoint. Questions without a text or recording of their own stay with the question whose text they ask about, in the same `sec`. For whoever writes papers: `sec` must be the same for all questions of one text.
+- **Styles:** `web/styles.css` lost about 530 old rules of these pages; the new ones stand at its end from "the pages of a learner (30 Dec 2026)" on. Search a class name before you use it (GAME-BAR-CLASS-01).
+- **Words:** `tools/i18n/app_exam.py` holds the exam room and the results in four languages (EXAM-WORDS-01).
+- **Letters to families** are about a third shorter (`shared/mail-core.js`; the function `mailer` has to be deployed with the page).
+- **An ordering question** has a button "Keep this order" in an exam (ORDER-KEEP-01). Nothing changed in the marking.

@@ -6,6 +6,7 @@ question again starts a new one; a go left half-way goes on. The same in the Que
 Start the preview first: node tools/write-config.mjs && node tools/dev-server.mjs &   then: python3 tests/e2e_redo.py"""
 import os, sys, json, glob, collections
 from playwright.sync_api import sync_playwright
+from _nostory import at as turn
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(bool(c)); print(('PASS  ' if c else 'FAIL  ') + m, flush=True)
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -41,12 +42,12 @@ with sync_playwright() as p:
                 n, seen = redo(pg); ok(seen == [], f'course {stg} pause {i + 1}, {x} put right in the drill, {o}: {n} {seen}')
     # right first time in the drill: this one leaves the list, the other lesson's stays; closing and opening the page changes nothing
     pg.evaluate("async () => { await Core.switchStage(24); await Core.switchUnit(2); }"); t = pg.evaluate(SET, ['2.1', '2.2', 1, ['2.1', '2.2'], False]); redo(pg)
-    card = pg.locator('.qcard', has_text=t['2.2']); card.locator('.opt', has_text='in Africa').click(); btn = card.locator('button', has_text='Check'); btn.click() if btn.count() else None; pg.wait_for_timeout(400)
+    card = pg.locator('.qcard', has_text=t['2.2']); turn(pg, card); card.locator('.opt', has_text='in Africa').click(); btn = card.locator('button', has_text='Check'); btn.click() if btn.count() else None; pg.wait_for_timeout(400)
     pg.evaluate("Core.flush()"); pg.wait_for_timeout(300); pg.goto(BASE + '#profile'); pg.wait_for_function('window.Core && Core.C && Core.cur()'); pg.wait_for_timeout(800); n, seen = redo(pg)
     ok(seen == [t['2.1']], f'answered in the drill, page opened again: {n} {seen}')
     # ---- a redo can be done again ----
     def reopen(pg): pg.evaluate("Core.flush()"); pg.wait_for_timeout(200); pg.goto(BASE + '#x'); pg.reload(); pg.wait_for_function('window.Core && Core.C && Core.cur()'); pg.wait_for_timeout(500)
-    def card(pg, prompt): return pg.locator('.qcard', has_text=prompt)
+    def card(pg, prompt): turn(pg, pg.locator('.qcard', has_text=prompt)); return pg.locator('.qcard', has_text=prompt)   # one question at a time: turn to it
     def tap(pg, prompt, o): c = card(pg, prompt); (c.locator(f'.opt[data-oi="{o}"]') if type(o) is int else c.locator('.opt', has_text=o)).click(); c.locator('button', has_text='Check').click(); pg.wait_for_timeout(350); return c.inner_text()
     def is_open(pg, prompt): c = card(pg, prompt); return c.count() == 1 and c.locator('button', has_text='Check').count() == 1 and c.locator('.opt[disabled]').count() == 0
     def is_new(pg, prompt): return is_open(pg, prompt) and card(pg, prompt).locator('.opt.sel').count() == 0 and not card(pg, prompt).locator('.fb').inner_text().strip()
