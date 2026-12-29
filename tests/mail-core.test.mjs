@@ -23,7 +23,7 @@ t('the day without a count of time claims none; without a mistake it says so; a 
   const r = M.render('daily_report', { ...daily, mins: undefined, first: 18, later: 0, fixes: [] }); sane(r);
   assert.ok(!/phút/.test(r.text) && r.text.includes('Hôm nay con không sai câu nào ở lần đầu.'));
   const p = M.render('daily_report', { ...daily, mins: undefined, answered: 0, first: 0, later: 0, lessons: [], fixes: [], next: null, tests: [{ t: 'Science · Stage 9 · Set C · Paper 1', pct: 78 }], courses: [9] }); sane(p);
-  assert.equal(p.subject, 'Minh hôm nay: 1 đề'); has(p, 'Science · Stage 9 · Set C · Paper 1: 78%'); assert.ok(!p.text.includes('không sai câu nào') && !p.text.includes('0 câu'), p.text);
+  assert.equal(p.subject, 'Minh hôm nay: làm xong 1 đề, 78%'); has(p, 'Science · Stage 9 · Set C · Paper 1: 78%'); assert.ok(!p.text.includes('không sai câu nào') && !p.text.includes('0 câu'), p.text);
 });
 t('all lessons of the unit done: the next step is its test, or the next unit', () => {
   has(M.render('daily_report', { ...daily, next: { test: 1 } }), 'Lần học tới: bài kiểm tra Unit 1.');
