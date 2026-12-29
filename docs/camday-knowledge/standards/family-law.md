@@ -8,7 +8,7 @@ Read before touching sign-up, Settings, payments, AI calls, letters or the polic
 - A new flow that sends a learner's words, picture or voice to another company: gate it with `may(...)` on the server, take names out with `api/_lib/hide.js`, add the receiver to the privacy page, and give it its own purpose if the use is new.
 - A visitor may speak without an account (the speaking card of the home page, `web/say.js`): the card names who may receive the sound, says that under 16 a parent is asked first, and offers typing instead. The yes counts until the page is closed or loaded again and is written down nowhere (`CamMic` in `web/family.js`), so the cookie page stays true. In an account only `voice` decides.
 - Before paying the family sees every line of the order and ticks one box; the server refuses another sum than the one on screen. The order (`bank_txns.detail`) and the terms version make the contract page, which stays readable and can be downloaded.
-- A policy text is a file per version, `web/legal/<date>.<vi|en>.json`. Vietnamese is binding. A published version is never edited: add a new file, change `legalVersion` in `tools/write-config.mjs`, write to the families 15 days before.
+- A policy text is a file per version, `web/legal/<date>.<vi|en>.json`. Vietnamese is binding. A published version is never edited: add a new file (with `changes`: heading and new text of each point) and put its date into `legalNext` in `tools/write-config.mjs`. The Terms page then announces it with what is new, and from that day (Vietnam) it counts by itself. The Terms promise the families a letter 15 days before: on production `legalNext` stays empty until that letter is out; afterwards move the date into `legalVersion` (tests/legal.test.mjs).
 
 ## Where it is
 | Piece | File |
@@ -24,7 +24,7 @@ Codes 2 days · a profile waiting for the child 7 days · letters, AI log, page 
 ## On production since 27 Dec 2026
 Database, functions and pages as on staging; `COMPANY_REP` is in `tools/write-config.mjs`. Accounts made before that day only see a reminder to let a parent confirm (`FAMILY_BY` is empty).
 Still open, all with the owner:
-1. A lawyer reads the texts; changes go into a new version file, and the families hear of them 15 days before.
+1. A lawyer reads the texts; changes go into a new version file, and the families hear of them 15 days before. Version 2027-01-20 (one sentence about the 70 %) lies ready and is announced on staging; the letter waits for the owner's yes.
 2. Someone reads the mailboxes support@, billing@, legal@, privacy@ (the pages promise answers within 1 to 7 working days).
 3. Supabase → Authentication: "Allow new users to sign up" off (our function creates the accounts).
 4. `FAMILY_BY`: the day from which an account of a child without a parent waits for one.

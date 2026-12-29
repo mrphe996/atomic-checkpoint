@@ -52,9 +52,13 @@
     async function legalPage(key) {
       const m = $main(), other = l => (l === 'vi' ? 'en' : 'vi'), lang = S.legalLang || (localeChosen() && !VI ? 'en' : 'vi');
       let D; try { D = await doc(lang); } catch (e) { m.append(el('p', { class: 'err', role: 'alert' }, t2('Chưa tải được trang này. Hãy thử lại.', 'This page could not load. Please try again.'))); return; }
+      const N = key === 'terms' && CFG.legalNext ? await doc(lang, CFG.legalNext).catch(() => null) : null, read = S.legalNew && N;   // the version to come: what is new, and the whole text on request
+      if (read) D = N;
+      const news = N && el('div', { class: 'card', id: 'legalNext' }, el('b', {}, lang === 'vi' ? 'Điều khoản sắp có bản mới. ' : 'A new version is coming. ', N.note), ...N.changes.map(([h, t]) => el('p', {}, el('b', {}, h + ': '), ...rich(t))),
+        el('button', { class: 'btn small ghost', type: 'button', onclick: () => { S.legalNew = !S.legalNew; render(); } }, lang === 'vi' ? (read ? 'Đọc bản đang áp dụng' : 'Đọc cả bản mới') : read ? 'Read the version in force' : 'Read the whole new version'));
       const P = D.pages[key], top = [el('p', { class: 'muted', id: 'legalVer' }, D.note), el('button', { class: 'btn small ghost', type: 'button', id: 'legalLang', onclick: () => { S.legalLang = other(lang); render(); } }, D.other)];
       if (key === 'kids') m.append(nt('div', { class: 'kidslegal', lang }, el('div', { class: 'btnrow between' }, ...top), el('h1', {}, P[0]), ...P[1].map(([i, t, d]) => el('div', { class: 'card kidrow' }, el('span', { 'aria-hidden': 'true' }, i), el('div', {}, el('b', { class: 'lex' }, t), el('p', {}, d))))));
-      else m.append(nt('article', { class: 'card legal', lang, id: key === 'contact' ? 'contactPage' : null }, el('div', { class: 'btnrow between' }, ...top), el('h1', {}, P[0]), ...(key === 'contact' ? company(lang) : []), ...sections(P)));
+      else m.append(nt('article', { class: 'card legal', lang, id: key === 'contact' ? 'contactPage' : null }, el('div', { class: 'btnrow between' }, ...top), el('h1', {}, P[0]), news, ...(key === 'contact' ? company(lang) : []), ...sections(P)));
     }
     const localeChosen = () => { try { return !!localStorage.getItem('camday.lang'); } catch (e) { return false; } };   // nobody picked a language yet: the version that applies comes first
     const company = lang => { const c = CFG.company || {}, vi = lang === 'vi', row = (k, v) => el('li', {}, el('b', {}, k + ' '), v);

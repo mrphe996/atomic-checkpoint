@@ -105,5 +105,11 @@ with sync_playwright() as p:
     for r in ('terms', 'payment', 'refund', 'privacy', 'privacy-kids', 'cookies', 'contact'):
         go(pg, r); pg.wait_for_selector('#legalLang'); vi = pg.inner_text('h1'); shot(pg, 'legal-' + r); pg.click('#legalLang'); pg.wait_for_timeout(350); en = pg.inner_text('h1'); ok(vi != en and 'In force from' in pg.inner_text('#legalVer'), f'#{r}: {vi} / {en}'); pg.click('#legalLang'); pg.wait_for_timeout(250)
         for h in set(pg.evaluate("[...document.querySelectorAll('#main a[href^=\"#\"]')].map(a => a.getAttribute('href').slice(1))")): ok(h in ('terms', 'payment', 'refund', 'privacy', 'privacy-kids', 'contact', 'pricing', 'help', 'cookies'), f'link #{h}')
+    # a version to come: announced on the Terms page with what is new; the text in force stays until its day
+    nxt = pg.evaluate('ATOMIC_CONFIG.legalNext')
+    if nxt:
+        go(pg, 'terms'); box = pg.inner_text('#legalNext'); now = pg.inner_text('#legalVer'); ok('trò chơi ngữ pháp' in box and '/'.join(reversed(nxt.split('-'))) in box and box.split('. ')[1] not in now, 'the coming version is announced: ' + box[:80])
+        shot(pg, 'legal-next'); pg.click('#legalNext button'); pg.wait_for_timeout(350); ok('/'.join(reversed(nxt.split('-'))) in pg.inner_text('#legalVer') and pg.inner_text('.legal').count('trò chơi ngữ pháp') == 2, 'the whole new version can be read')
+        pg.click('#legalNext button'); pg.wait_for_timeout(350); ok(pg.inner_text('#legalVer') == now, 'and back to the one in force')
     ok(not pg.errs, 'no page errors ' + str(pg.errs[:2])); b.close()
 print(f'{n - len(bad)} of {n} passed'); sys.exit(1 if bad else 0)
