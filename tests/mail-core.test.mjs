@@ -1,0 +1,78 @@
+// node tests/mail-core.test.mjs — every letter to a family: what stands in it, in both languages, as HTML and as text
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+const req = createRequire(import.meta.url), M = req('../shared/mail-core.js'), TR = req('../shared/test-rules.js');
+const t = (name, f) => { f(); console.log('ok ' + name); }, now = new Date(2026, 11, 13);
+const base = { lang: 'vi', name: 'Minh', to: 'Trần Thị Mai', site: 'https://x.test', unsub: 'tok-1', stage: 9 };
+const units = [1, 2, 3, 4].map(n => ({ unit: `stage9-unit0${n}`, n, t: 'Unit ' + n }));
+const week = { ...base, first: false, mins: 95, mins_prev: 40, lessons: 3, questions: 42, tests: [{ unit: 'stage9-unit02', n: 2, t: 'Forces', pct: 50, passed: false }], current: { unit: 'stage9-unit03', n: 3, t: 'Light' },
+  courses: [{ code: 9, units: units.map(u => ({ ...u, best: u.n === 2 ? 50 : null })) }], exam: '2027-04' };
+const daily = { ...base, day: '2026-12-29', mins: 25, answered: 18, first: 13, later: 4, courses: [14], tests: [], lessons: [{ code: 14, n: 1, ut: 'Numbers', id: '1.2', t: 'Negative numbers', film: true, done: true, left: 0, q: 14 }, { code: 14, n: 1, ut: 'Numbers', id: '1.3', t: 'Place value', film: false, done: false, left: 4, q: 4 }],
+  fixes: [{ id: '1.2', t: 'Negative numbers', goal: 'Order negative numbers.', wrong: 3, eg: ['Smaller: −9 or −2?'] }], next: { id: '1.3', t: 'Place value' }, trial: false };
+const has = (r, ...xs) => xs.forEach(x => assert.ok(r.text.includes(x), `text has: ${x}\n${r.text}`)), sane = r => { for (const s of [r.subject, r.html, r.text]) { const m = /undefined|NaN|\[object|null/.exec(s); assert.ok(s && !m, m && s.slice(Math.max(0, m.index - 90), m.index + 40)); } assert.ok(r.html.startsWith('<!doctype html>') && r.html.endsWith('</html>')); };
+
+t('the day: who, how long, how many, right at the first try, what needs work, how the family helps, and two ways to stop', () => {
+  const r = M.render('daily_report', daily); sane(r);
+  assert.equal(r.subject, 'Minh hôm nay: xong bài 1.2, 18 câu, 25 phút');
+  has(r, 'Kính gửi Quý phụ huynh Trần Thị Mai,', 'học Toán Stage 4 trong 25 phút', 'làm 18 câu và đúng ngay lần đầu 13 câu', 'tự sửa đúng thêm 4 câu', '72% đúng ngay lần đầu', '✓ Bài 1.2: Negative numbers', '- Bài 1.3: Place value (Làm 4 câu, còn 4 câu bắt buộc)', 'Bài 1.2: Negative numbers: 3 câu sai. Order negative numbers.', 'Nhờ Minh làm lại câu “Smaller: −9 or −2?”', 'Lần học tới: bài 1.3, Place value.', 'https://x.test/#report-tok-1', 'https://x.test/#unsubday-tok-1', 'https://x.test/#unsub-tok-1');
+  has(M.render('daily_report', { ...daily, fixes: [{ ...daily.fixes[0], code: 24, eg: ['Spell: ‘page’'] }] }), 'Nhờ Minh làm lại câu “Spell: ‘page’” rồi đọc to');
+  has(M.render('daily_report', { ...daily, lang: 'en' }), 'Dear Trần Thị Mai,', 'studied Mathematics Stage 4 for 25 minutes', 'did 18 questions and got 13 right at the first try', 'Next time: lesson 1.3, Place value.');
+});
+t('the day without a count of time claims none; without a mistake it says so; a paper alone is a letter too', () => {
+  const r = M.render('daily_report', { ...daily, mins: undefined, first: 18, later: 0, fixes: [] }); sane(r);
+  assert.ok(!/phút/.test(r.text) && r.text.includes('Hôm nay con không sai câu nào ở lần đầu.'));
+  const p = M.render('daily_report', { ...daily, mins: undefined, answered: 0, first: 0, later: 0, lessons: [], fixes: [], next: null, tests: [{ t: 'Science · Stage 9 · Set C · Paper 1', pct: 78 }], courses: [9] }); sane(p);
+  assert.equal(p.subject, 'Minh hôm nay: 1 đề'); has(p, 'Science · Stage 9 · Set C · Paper 1: 78%'); assert.ok(!p.text.includes('không sai câu nào') && !p.text.includes('0 câu'), p.text);
+});
+t('all lessons of the unit done: the next step is its test, or the next unit', () => {
+  has(M.render('daily_report', { ...daily, next: { test: 1 } }), 'Lần học tới: bài kiểm tra Unit 1.');
+  assert.ok(!M.render('daily_report', { ...daily, next: null }).text.includes('Lần học tới'));
+});
+t('a finished unit: weak goals by name, and nothing about them when nobody knows their names', () => {
+  const d = { ...base, unit: 'stage14-unit01', n: 1, t: 'Numbers', pct: 86.7, secs: 11400, done: 96 };
+  const r = M.render('unit_complete', { ...d, weak: ['Order negative numbers.'] }); sane(r); has(r, 'Chúc mừng, Minh đã hoàn thành Unit 1', '87% bài kiểm tra · 190 phút học unit này · 96 câu luyện tập', 'Order negative numbers.');
+  has(M.render('unit_complete', { ...d, weak: [] }), 'Con làm tốt ở mọi mục tiêu của unit.');
+  assert.ok(!/ôn thêm|mọi mục tiêu/.test(M.render('unit_complete', d).text));
+});
+t('the week: numbers, tests, weak units, estimate, next steps and the links, in both languages', () => {
+  let r = M.render('weekly_report', week, now); sane(r);
+  has(r, '95 phút học', 'Tuần trước con học 40 phút', 'Khoa học Stage 9 · Unit 2: Forces (chưa đạt): 50%', 'Chỗ cần cải thiện', 'Dự đoán điểm Checkpoint', 'Còn 19 tuần đến kỳ thi tháng 4/2027', 'Học tiếp', 'https://x.test/#unsub-tok-1');
+  r = M.render('weekly_report', { ...week, lang: 'en', mins: 0, questions: 0, tests: [], courses: [{ code: 17, units: units.map(u => ({ ...u, unit: u.unit.replace('stage9', 'stage17'), best: null })) }] }, now); sane(r);
+  has(r, 'did not study on Camday this week', 'End-of-stage estimate', 'Mathematics Stage 7');
+  // a school student's homework: its due date and whether it is done; absent for others
+  r = M.render('weekly_report', { ...week, lang: 'en', homework: [{ unit: 'stage9-unit03', n: 3, t: 'Light', due: '2026-12-22', passed: false, started: true }, { unit: 'stage9-unit01', n: 1, t: 'Cells', due: '2026-12-10', passed: true, started: true }] }, now);
+  has(r, 'Homework from school', '- Science Stage 9 · Unit 3: Light (due 22 Dec: started, not passed yet)', '✓ Science Stage 9 · Unit 1: Cells (due 10 Dec: done)');
+  assert.ok(!M.render('weekly_report', week, now).text.includes('Bài về nhà'));
+  // the page #report-… shows the same report without the letter around it
+  const live = M.render('weekly_report', { ...week, live: true }, now); assert.ok(!live.html.includes('Kính gửi') && !live.html.includes('#report-') && live.html.includes('95'));
+});
+t('placement, payment, end of a plan, a pause, welcome', () => {
+  let r = M.render('placement_result', { ...base, lang: 'en', name: 'Lan', chose_stage: 7, quiz_stage: 6, results: { 6: { pct: 55, units: [{ n: 1, t: 'Cells', pct: 80 }, { n: 2, t: 'Rocks', pct: 33 }] }, 16: { pct: 40, units: [{ n: 1, t: 'Number', pct: 40 }] } } }); sane(r);
+  has(r, 'Science Stage 6: 55%', 'Unit 2: Rocks: 33%', 'We suggest studying Stage 6 first', 'gap-repair', '#plans'); assert.ok(r.subject.includes('Lan'));
+  r = M.render('payment_confirmed', { ...base, stages: [14, 4], term: '12m', ends: '2027-12-29T17:00:00Z', amount: '2.300.000đ' }); sane(r); has(r, 'Toán Stage 4 và Khoa học Stage 4', '1 năm, có Tutor Camday', '2.300.000đ', '30/12/2027');
+  r = M.render('plan_ending', { ...base, stages: [14], ends: '2027-01-12', left: 3 }); sane(r); has(r, 'còn 3 ngày', '12/1/2027', 'Unit 1 và Unit 3');
+  r = M.render('study_nudge', { ...base, last: '2026-12-25T12:00:00Z', days: 4, current: { unit: 'stage14-unit02', n: 2, t: 'Addition' } }); sane(r); has(r, '25/12/2026', 'Toán Stage 4 · Unit 2: Addition');
+  r = M.render('welcome', { ...base, email: 'mai@x.test', reports: true }); sane(r); has(r, 'Chúc mừng gia đình đã có Minh học cùng Camday', 'mai@x.test', 'Sau mỗi ngày con có học', 'https://x.test/#forgot');
+  has(M.render('welcome', { ...base, reports: false }), 'bật mục');
+  r = M.render('welcome', { ...base, self: true, lang: 'en', email: 'a@x.test' }); sane(r); has(r, 'Hello Minh,', 'Welcome to Camday, Minh'); assert.ok(!r.text.includes('How you follow'));
+});
+t('a code: both languages, the digits in the subject, what it is for', () => {
+  const r = M.render('code', { code: '482915', use: 'reset' }); sane(r); has(r, '482915', 'đặt lại mật khẩu', 'new password'); assert.ok(r.subject.startsWith('482915 là mã đặt lại mật khẩu Camday'));
+  assert.ok(M.render('code', { code: '482915', use: 'any' }).subject.startsWith('482915 là mã xác nhận Camday'));
+});
+t('names cannot break the page, and a mailbox gets no script, no style sheet and no picture from elsewhere', () => {
+  const kinds = { daily_report: daily, weekly_report: week, unit_complete: { ...base, unit: 'stage9-unit01', n: 1, t: 'A', pct: 90, weak: ['<i>g'] }, welcome: { ...base, email: 'e' }, code: { code: '1' } };
+  for (const [k, d] of Object.entries(kinds)) { const h = M.render(k, { ...d, name: '<b>x', to: '"><script>' }, now).html; assert.ok(!h.includes('<b>x') && !/<script|<style|<svg|<link|javascript:/i.test(h), k); for (const [, u] of h.matchAll(/<img src="([^"]+)"/g)) assert.ok(u.startsWith('https://x.test/') || u.startsWith('https://camday.academy/'), u); assert.ok(h.length < 60000, 'Gmail cuts a letter over 102 KB'); }
+});
+t('any other letter keeps its own words, in the frame; a row from before the design too', () => {
+  const r = M.render('account_closed', null, now, { subject: 'Camday: đã xoá', body: 'Xin chào,\n\nĐã xoá. Viết cho https://camday.academy/#help.\n<b>' }); sane(r);
+  assert.equal(r.subject, 'Camday: đã xoá'); has(r, 'Xin chào,', 'https://camday.academy/#help.'); assert.ok(r.html.includes('<a href="https://camday.academy/#help"') && r.html.includes('&lt;b&gt;'));
+  assert.ok(M.render('payment_confirmed', null, now, { subject: 'S', body: 'Old words' }).text.includes('Old words')); assert.equal(M.render('other', {}), null);
+});
+t('the letters name the units that are really open, the real company, and drawings that are there', () => {
+  assert.deepEqual(M.FREE.map(Number), TR.FREE_UNITS);
+  const cfg = fs.readFileSync(new URL('../tools/write-config.mjs', import.meta.url), 'utf8'); for (const w of [M.COMPANY.vi[0], M.COMPANY.en[0]]) assert.ok(cfg.includes(w), w);
+  const src = fs.readFileSync(new URL('../shared/mail-core.js', import.meta.url), 'utf8'), art = src.match(/const ART = \[([^\]]+)\]/)[1].match(/[a-z]+/g); art.forEach(a => assert.ok(fs.existsSync(new URL(`../web/mail/${a}.png`, import.meta.url)), a));
+  for (const [, a] of src.matchAll(/art: '([a-z]+)'/g)) assert.ok(art.includes(a), a);
+});

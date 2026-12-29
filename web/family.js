@@ -12,8 +12,8 @@
       'The AI assistant looks at photos of working', 'A photo of handwritten working goes to Anthropic (USA) to point out a mistake. Camday does not keep it. Photograph the book, not a face.'],
     ['voice', 'Dùng micro để luyện nói', 'Trình duyệt đổi giọng nói thành chữ, nên Google, Apple hoặc Microsoft có thể nhận âm thanh. Camday không ghi âm. Không bật thì con gõ chữ.',
       'Microphone for speaking practice', 'The browser turns the voice into text, so Google, Apple or Microsoft may receive the sound. Camday records nothing. Without it the child types.'],
-    ['weekly_report', 'Gửi báo cáo học tập cho cha mẹ', 'Khi có gói học: email mỗi tuần, khi con xong một unit và khi con nghỉ học vài ngày.',
-      'Study reports for the parent', 'With a plan: an email every week, when the child finishes a unit and when the child has not studied for some days.'],
+    ['weekly_report', 'Gửi báo cáo học tập cho cha mẹ', 'Email sau mỗi ngày con có học và khi con xong một unit. Khi có gói học, thêm báo cáo mỗi tuần và lời nhắc khi con nghỉ học vài ngày.',
+      'Study reports for the parent', 'An email after each day of study and when the child finishes a unit. With a plan, also a weekly report and a reminder when the child has not studied for some days.'],
     ['leaderboard', 'Cho bạn học khác thấy biệt danh của con', 'Trên bảng xếp hạng và trong nhóm bạn cùng học. Con còn phải tự bật. Không ai thấy họ tên, trường hay bài làm.',
       'Other learners may see the nickname', 'On leaderboards and among study friends. The child also has to switch it on. Nobody sees the full name, the school or the work.']];
   const WHO = { parent: ['Cha mẹ', 'Parent'], learner: ['Học sinh', 'Learner'], school: ['Nhà trường', 'School'], account: ['Trong Cài đặt', 'In Settings'] };
@@ -182,10 +182,12 @@
         l.consent_status === 'approved' && age(l.birth_year) === 16 ? el('p', {}, el('a', { href: '#sixteen' }, ...bi('Con đã đủ 16 tuổi: chuyển quyền quyết định cho con', 'Already 16: let the learner decide'))) : null,
         org ? null : el('p', { class: 'muted' }, ...bi('Muốn rút đồng ý với dữ liệu học thì Camday không dạy tiếp được: tài khoản sẽ được xoá.', 'If you take back permission for learning data, Camday cannot teach: the account is deleted.'), ' ', el('button', { class: 'btn small ghost', type: 'button', id: 'withdrawAll', onclick: () => deleteFlow() }, ...bi('Rút đồng ý và xoá tài khoản', 'Withdraw and delete the account'))));
     }
+    // the words and the look of the letters (shared/mail-core.js, 40 KB): only the report page needs them here
+    const letters = () => (window.MailCore ? Promise.resolve(window.MailCore) : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'shared/mail-core.js?v=' + (window.CAMDAY_BUILD || ''); s.onload = () => ok(window.MailCore); s.onerror = no; document.head.append(s); }));
     // the report by its link (public.report_view): no login, so a child who is learning or sitting a test is not signed out
     async function reportPage(token) {
-      const m = $main(); let d = null; try { d = await Backend.reportView(token); } catch (e) { }
-      m.append(d ? nt('div', { id: 'reportView', html: new DOMParser().parseFromString(window.ReportCore.weeklyEmail({ ...d, live: true }).html, 'text/html').body.innerHTML })
+      const m = $main(); let h = null; try { const d = await Backend.reportView(token); if (d) h = (await letters()).render('weekly_report', { ...d, live: true }).html; } catch (e) { }
+      m.append(h ? nt('div', { id: 'reportView', html: new DOMParser().parseFromString(h, 'text/html').body.innerHTML })
         : nt('section', { class: 'card narrow' }, el('h1', {}, ...bi('Đường dẫn này không còn dùng được', 'This link no longer works')), el('p', {}, ...bi('Báo cáo đã tắt hoặc đường dẫn đã đổi. Cha mẹ lấy đường dẫn mới ở Cài đặt → Quyền dữ liệu của con.', 'The reports are off or the link has changed. A parent finds the new link in Settings → Your child’s data choices.'))));
     }
     const micOff = () => toast(Core.S.guest ? t2('Micro đang tắt. Ở trang chủ, chọn “Luyện nói” rồi “Dùng micro” để đồng ý trước.', 'The microphone is off. On the home page choose “Speak”, then “Use the microphone”, and say yes first.') : t2('Micro đang tắt. Bật ở Cài đặt → Quyền dữ liệu của con.', 'The microphone is off. Switch it on in Settings → Your child’s data choices.'));

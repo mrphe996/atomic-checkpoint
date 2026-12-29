@@ -885,13 +885,14 @@
     };
     next();
   }
-  // the link in every weekly e-mail: switches reports off after one click (a click, so mail scanners that open links do not)
-  function viewUnsub(token) {
-    const out = el('p', { 'aria-live': 'polite' });
-    $main().append(narrow(el('h1', {}, 'Weekly report e-mails'), el('p', {}, 'Stop the weekly progress e-mails for this learner? / Ngừng nhận email báo cáo hằng tuần?'),
-      el('button', { class: 'btn primary', type: 'button', id: 'unsubBtn', onclick: async ev => { ev.target.disabled = true;
-        try { const ok = await Backend.reportUnsubscribe(token); out.textContent = ok ? 'Done – no more weekly reports. You can switch them on again in Settings. / Đã ngừng gửi. Bật lại được trong Cài đặt.' : 'This link is not valid any more.'; }
-        catch (x) { ev.target.disabled = false; out.textContent = 'Something went wrong. Please try again.'; } } }, 'Stop the weekly e-mails'), out));
+  // the two links at the foot of the reports, one for the daily letters only: one click switches them off (a click, so mail scanners that open links do not)
+  function viewUnsub(token, daily) {
+    const { bi, nt } = Family, out = el('p', { 'aria-live': 'polite' });
+    $main().append(narrow(nt('div', {}, el('h1', {}, ...(daily ? bi('Thư mỗi ngày', 'Daily letters') : bi('Báo cáo học tập', 'Study reports'))),
+      el('p', {}, ...(daily ? bi('Ngừng gửi thư sau mỗi ngày con học? Các báo cáo khác vẫn gửi như cũ.', 'Stop the letter after each day of study? The other reports stay on.') : bi('Ngừng gửi mọi báo cáo học tập của học sinh này?', 'Stop all study reports for this learner?'))),
+      el('button', { class: 'btn primary', type: 'button', id: 'unsubBtn', onclick: async ev => { const b = ev.currentTarget; b.disabled = true;
+        try { const ok = await Backend.reportUnsubscribe(token, daily); out.replaceChildren(...(ok ? bi('Đã ngừng gửi. Muốn nhận lại, cha mẹ bật báo cáo ở Cài đặt → Quyền dữ liệu của con.', 'Done, no more of these letters. To get them again, switch the reports on in Settings → Your child’s data choices.') : bi('Đường dẫn này không còn dùng được.', 'This link no longer works.'))); }
+        catch (x) { b.disabled = false; out.replaceChildren(...bi('Chưa làm được. Hãy thử lại.', 'Something went wrong. Please try again.')); } } }, ...(daily ? bi('Ngừng thư mỗi ngày', 'Stop the daily letters') : bi('Ngừng mọi báo cáo', 'Stop all reports'))), out)));
   }
   const statTile = (ic, big, small) => el('div', { class: 'tile', style: 'cursor:default' }, el('span', { class: 'ti' }, ic), el('b', {}, big), el('small', {}, small));
   function levelCards() {
@@ -1801,7 +1802,7 @@
     // background music (the app's own generated music), kept quiet under Puddle and the book recordings; it stops when the room is left
     const M = window.Islands && Islands.music, music = M && { get on() { return M.on; },
       toggle() { if (M.on) M.stop(); else if (M.start()) M.duck(true); setMusicPref(M.on); }, auto() { if (musicPref() && !M.on && M.start()) M.duck(true); } };
-    T = CamTap.run(inner, items, { rec: q => { const r = st.items[q.id] = st.items[q.id] || { tries: 0 }; Core.banked(st, q.id, r); return r; }, seen: q => st.items[q.id], save: () => Core.persist(), back: leave, music, finished: () => { if (!gram && journeyDue('unit')) leave(); },
+    T = CamTap.run(inner, items, { rec: q => { const r = st.items[q.id] = st.items[q.id] || { tries: 0 }; Core.banked(st, q.id, r); return r; }, seen: q => st.items[q.id], save: () => Core.persist(), answered: (q, n) => Backend.track('answer', { learner: st.id, unit: Core.UNIT, q: q.id, ok: true, try: n }), back: leave, music, finished: () => { if (!gram && journeyDue('unit')) leave(); },
       gram: gram && g ? { video: g.from != null ? () => gramVideo(s, g) : null, rule: g.name, ex: g.ex[0] || '', cards: (s.cards || []).filter(c => c.t == null).map(c => () => extraCard(c, Core.vstate(st, s.id))) } : null,
       toGram: !gram && g ? () => { T.stop(); focusOff(); document.querySelector('.tp-room') && document.querySelector('.tp-room').remove(); viewTapRoom(s, true); } : null });
   }
@@ -4371,7 +4372,7 @@
       ['Is it a subscription?', 'No. You pay once for 6 months or for 1 year, for one, two or all three subjects of your stage. Nothing renews by itself. When the plan ends the course closes; your progress is kept, and you can renew at any time.'],
       ['What is the difference between the two plans?', `Both open everything in the course: lessons, notes, practice, Unit Tests and exam papers, and the experiments and lesson books where a course has them. The 1-year plan costs ${OFF12}% less than two 6-month plans and adds Tutor Camday – an AI tutor you can ask about any lesson – and, in English, speaking practice with the Tutor.`],
       ['What is Tutor Camday?', 'An AI tutor inside the course, in the 1-year plan. It knows the lesson you are on, gives a hint first and helps you reach the answer yourself. It is closed during tests. In English lessons you can also speak with the Tutor: a short conversation, with feedback. A parent allows the AI first; from 16 the learner decides.'],
-      ['Will my parents know how I am doing?', 'With a plan, the parent who opened the account can switch on study reports: an email every week and when a unit is finished. They can be switched off at any time in Settings.'],
+      ['Will my parents know how I am doing?', 'The parent who opened the account can switch on study reports: an email after each day of study and when a unit is finished, and with a plan also one every week. They can be switched off at any time in Settings.'],
       ['How are Unit Tests marked?', 'Multiple-choice, diagram and data questions are marked automatically. If the family allows the AI, it marks longer written answers first. The Camday teaching team marks the rest, and you get a notification when it is done.'],
       ['Can I delete my data?', 'Yes. In Settings you can download everything we hold about you or delete your account, which removes all your learning records.']];
     return el('section', { class: 'card' }, el('h2', {}, 'Questions'), ...qa.map(([q, a]) => el('details', { class: 'faq' }, el('summary', {}, q), el('p', {}, a))));
@@ -4913,7 +4914,7 @@
       else if (r.startsWith('ctest-')) await viewClassTest(r.slice(6));
       else if (r.startsWith('gm-')) await viewSecGames(secFromRoute(r)); else if (r.startsWith('v-')) viewVideo(secFromRoute(r)); else if (r.startsWith('vw-')) viewVideo(secFromRoute(r), true); else if (r.startsWith('sp-')) viewSpeak(secFromRoute(r)); else if (r.startsWith('ex-')) viewExercises(secFromRoute(r)); else if (r.startsWith('gr-')) viewGrammar(secFromRoute(r)); else if (r.startsWith('rd-')) { const x = secFromRoute(r); UI.rdTab = x; go('ex-' + r.slice(3)); }   /* old Read links open the Reading round of Practice */ else if (r.startsWith('ws-')) { if (Core.TAP) return go('v-' + r.slice(3)); await viewWorksheet(secFromRoute(r)); } else if (r.startsWith('lab-')) viewLab(secFromRoute(r)); else if (r.startsWith('isle-')) await viewIsle(secFromRoute(r));
       else if (PP && /^ppm?-[0-9a-f-]{36}$/.test(r)) { if (!me) go('signin'); else if (r.startsWith('ppm-')) await PP.markView(r.slice(4)); else await PP.view(r.slice(3)); }
-      else if (/^unsub-[0-9a-f-]{36}$/.test(r)) viewUnsub(r.slice(6));
+      else if (/^unsub(day)?-[0-9a-f-]{36}$/.test(r)) viewUnsub(r.slice(-36), r[5] === 'd');
       else if (/^report-[0-9a-f-]{36}$/.test(r)) await Family.reportPage(r.slice(7));
       else if (/^gaps-\d+-\d+$/.test(r)) { if (!st || isGuest()) go('signin'); else await viewGaps(...r.slice(5).split('-').map(Number)); }
       else if (/^courses(-\w+)?$/.test(r)) await viewCourses(r.split('-')[1]);

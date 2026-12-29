@@ -189,6 +189,7 @@
       if (busy) return; busy = true; const my = ++turn, q = Q(), t = q.tap || {}; hush(); dropHand(); el.classList.add('yes');
       if (t.part === 'gram') { const g = host.querySelector('.tp-gap'); if (g) { g.textContent = q.options.find(x => x.ok).t; g.classList.add('on'); } const tr = host.querySelector('.gtrain'); if (tr) tr.classList.add('go'); }
       const r = rec(q); if (!r.done) { r.tries = tries + 1; r.done = true; r.ok = true; r.score = tries === 0 && !hinted ? 1 : 0.5; r.hint = hinted; o.save(); }
+      if (o.answered) o.answered(q, tries + (hinted ? 2 : 1));
       if (window.Sfx) { await Sfx.cue(tries ? 'sua-dung' : 'dung'); if (my !== turn) return; }   // a different sound when the child put it right after a wrong try
       await say(t.part === 'speak' ? 'Well done!' : o.gram && t.full ? t.full : t.yes || 'Yes!'); if (my !== turn) return;
       const n = tries || hinted ? why(q.reason) : 0;   // put right after a mistake: time to read why

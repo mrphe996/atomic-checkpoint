@@ -264,8 +264,9 @@ t('MARKER-GAP-01: the exam room keeps the answer of gap {1} at index 1; Practice
 });
 t('MARKER-COPY-01: the browser and the server functions mark with the same file', () => {
   const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
-  for (const f of ['grade-core', 'test-rules', 'paper-core', 'practice-levels', 'exam-tools', 'report-core', 'study-core']) assert.ok(read(`shared/${f}.js`) === read(`web/shared/${f}.js`), `web/shared/${f}.js is an old copy: cp shared/${f}.js web/shared/`);
+  for (const f of ['grade-core', 'test-rules', 'paper-core', 'practice-levels', 'exam-tools', 'report-core', 'mail-core', 'study-core']) assert.ok(read(`shared/${f}.js`) === read(`web/shared/${f}.js`), `web/shared/${f}.js is an old copy: cp shared/${f}.js web/shared/`);
   for (const f of ['grade-core', 'test-rules']) assert.ok(read(`shared/${f}.js`) === read(`supabase/functions/_shared/${f}.js`), `supabase/functions/_shared/${f}.js is an old copy`);
+  for (const f of ['report-core', 'mail-core']) assert.ok(read(`shared/${f}.js`) === read(`supabase/functions/mailer/${f}.js`), `supabase/functions/mailer/${f}.js is an old copy: cp shared/${f}.js supabase/functions/mailer/`);
 });
 const ENG = `paper: esl6-b-p1
 subject: English as a Second Language

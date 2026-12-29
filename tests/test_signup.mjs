@@ -5,7 +5,7 @@ if (process.env.EDGE) { globalThis.self = globalThis; globalThis.Deno = { env: {
 const { handle } = await import(process.env.EDGE ? '../supabase/functions/_shared/signup.js' : '../api/signup.js');
 
 const T = { users: [], learners: [], consents: [], email_outbox: [], codes: {} }, res = (s, b) => ({ ok: s < 400, status: s, json: async () => b, text: async () => (b == null ? '' : JSON.stringify(b)) });
-let broken = false;
+let broken = false, noMail = false;
 const f = async (url, o = {}) => {
   const u = new URL(url), p = u.pathname, m = o.method || 'GET', body = o.body ? JSON.parse(o.body) : null, q = k => (u.searchParams.get(k) || '').replace(/^eq\./, '');
   if (p === '/auth/v1/user') { const x = T.users.find(v => 'Bearer ' + v.id === o.headers.Authorization); return x ? res(200, x) : res(401, {}); }
@@ -17,7 +17,7 @@ const f = async (url, o = {}) => {
   if (p === '/rest/v1/rpc/email_account') { const x = T.users.find(v => v.email === body.p_email); return res(200, x ? { id: x.id, at: x.at || new Date().toISOString() } : null); }
   if (p === '/rest/v1/rpc/email_used') return res(200, T.users.some(x => x.email === body.p_email));
   const t = p.replace('/rest/v1/', '');
-  if (m === 'POST') { if (broken && t === 'consents') return res(500, 'x'); const rows = [].concat(body).map((r, i) => ({ id: t === 'learners' ? `10000000-0000-4000-8000-${String(T[t].length + 1 + i).padStart(12, '0')}` : T[t].length + 1 + i, ...r })); T[t].push(...rows); return res(201, rows); }
+  if (m === 'POST') { if (broken && t === 'consents' || noMail && t === 'email_outbox' && body.kind === 'welcome') return res(500, 'x'); const rows = [].concat(body).map((r, i) => ({ id: t === 'learners' ? `10000000-0000-4000-8000-${String(T[t].length + 1 + i).padStart(12, '0')}` : T[t].length + 1 + i, ...r })); T[t].push(...rows); return res(201, rows); }
   let rows = T[t].filter(r => (!u.searchParams.has('id') || r.id === q('id')) && (!u.searchParams.has('learner_id') || r.learner_id === q('learner_id')) && (!u.searchParams.has('kind') || r.kind === q('kind')) && (!u.searchParams.has('or') || u.searchParams.get('or').includes(r.user_id)));
   if (m === 'PATCH') { rows.forEach(r => Object.assign(r, body)); return res(204, null); }
   return res(200, t === 'consents' ? rows.slice().reverse().slice(0, 1) : rows);
@@ -60,6 +60,7 @@ for (const [years, status] of [[6, 'approved'], [7, 'pending'], [15, 'pending'],
   assert.deepEqual([l.user_id, l.nickname, l.certificate_name, l.consent_status, l.parent_email], [u.id, 'An', null, status, null], String(years));
   assert.deepEqual([u.email, u.email_confirm, u.user_metadata.display_name], [email, true, 'Trần Thị Mai'], 'the account carries the adult\'s own details');
   assert.deepEqual(given(l.id), { terms: true, privacy: true, parental_consent: true, ai_text: true, ai_photo: false, voice: false, weekly_report: false, leaderboard: false }, 'only a real tick counts');
+  const w = T.email_outbox.at(-1); assert.deepEqual([w.kind, w.to_email, w.learner_id, w.data], ['welcome', email, l.id, { email, reports: false }], 'the welcome letter, when the child is known');
   const row = T.consents.at(-1); assert.deepEqual([row.actor, row.who, row.method, row.version], ['parent', `Trần Thị Mai <${email}>`, 'code', 'v1']);
 }
 t = (await verify('teen@x.vn')).ticket;
@@ -72,7 +73,7 @@ const teen = more => ({ who: 'self', turned16: true, email: 'bao@school.org', na
 t = (await verify('bao@school.org')).ticket;
 for (const [more, e] of [[{ email: 'bad' }, 'bad_email'], [{ password: 'short' }, 'weak_password'], [{ name: 'A' }, 'bad_name'], [{ birthYear: undefined }, 'bad_birth_year'], [{ parentEmail: 'nope' }, 'bad_parent_email'], [{ parentEmail: 'Bao@school.org' }, 'parent_email_same']]) assert.equal(await err(teen(more)), e);
 process.env.DIRECT_SIGNUP = 'off'; for (const b of [teen({}), { action: 'code', email: 'new@x.vn' }]) assert.equal((await call(b))[0], 404, 'sign-up is closed'); delete process.env.DIRECT_SIGNUP;
-assert.equal((await call(teen({ email: 'Bao@School.org' })))[0], 201);
+noMail = true; assert.equal((await call(teen({ email: 'Bao@School.org' })))[0], 201, 'a welcome letter that cannot be written stops nobody'); noMail = false;
 assert.deepEqual([last().nickname, last().certificate_name, last().grade, last().school_other, last().parent_email, last().stage], ['Bảo', 'Trần Gia Bảo', 'Year 9', 'Home school', 'mum@family.org', 9]);
 assert.deepEqual([T.users.at(-1).email, T.users.at(-1).email_confirm, T.users.at(-1).user_metadata.role, given(last().id).weekly_report], ['bao@school.org', true, 'student', true]);
 

@@ -638,7 +638,7 @@
       async startTest(b) { return api('start-test', { method: 'POST', body: b }); },
       async bestScores(lid) { const out = {}; for (const a of await rest(`attempts?learner_id=eq.${lid}&status=eq.final&select=unit,pct`)) if (a.pct != null) out[a.unit] = Math.max(out[a.unit] || 0, Number(a.pct)); return out; },
       // the links of the letters work without signing in
-      async reportUnsubscribe(token) { return anonRpc('report_unsubscribe', { p_token: token }); },
+      async reportUnsubscribe(token, daily) { return anonRpc(daily ? 'report_daily_off' : 'report_unsubscribe', { p_token: token }); },
       async reportView(token) { return anonRpc('report_view', { p_token: token }); },
       async saveProgress(lid, unit, state) { await rest('progress?on_conflict=learner_id,unit', { method: 'POST', prefer: 'resolution=merge-duplicates', body: { learner_id: lid, unit, state, updated_at: new Date().toISOString() } }); },
       async allAttempts(lid) { return rest(`attempts?learner_id=eq.${lid}&select=unit,n,form,status,passed,remed&order=n.asc`); },
