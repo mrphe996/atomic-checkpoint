@@ -9,10 +9,12 @@ let broken = false;
 const f = async (url, o = {}) => {
   const u = new URL(url), p = u.pathname, m = o.method || 'GET', body = o.body ? JSON.parse(o.body) : null, q = k => (u.searchParams.get(k) || '').replace(/^eq\./, '');
   if (p === '/auth/v1/user') { const x = T.users.find(v => 'Bearer ' + v.id === o.headers.Authorization); return x ? res(200, x) : res(401, {}); }
-  if (p === '/auth/v1/admin/users') { if (T.users.some(x => x.email === body.email)) return res(422, { msg: 'already registered' }); const x = { id: `00000000-0000-4000-8000-${String(T.users.length + 1).padStart(12, '0')}`, ...body }; T.users.push(x); return res(200, x); }
+  if (p === '/auth/v1/admin/users') { if (body.password === 'leaked-pass') return res(422, { code: 'weak_password', msg: 'Password is known to be weak', weak_password: { reasons: ['pwned'] } }); if (T.users.some(x => x.email === body.email)) return res(422, { msg: 'already registered' }); const x = { id: `00000000-0000-4000-8000-${String(T.users.length + 1).padStart(12, '0')}`, ...body }; T.users.push(x); return res(200, x); }
+  if (m === 'PUT' && p.startsWith('/auth/v1/admin/users/')) { if (body.password === 'leaked-pass') return res(422, { code: 'weak_password', msg: 'Password is known to be weak', weak_password: { reasons: ['pwned'] } }); T.users.find(x => p.endsWith(x.id)).password = body.password; return res(200, {}); }
   if (p.startsWith('/auth/v1/admin/users/')) { T.users = T.users.filter(x => !p.endsWith(x.id)); return res(200, {}); }
   if (p === '/rest/v1/rpc/code_new') { if (T.codes[body.p_email] && T.codes[body.p_email].fresh) return res(200, 'wait'); T.codes[body.p_email] = { h: body.p_hash, fresh: true }; return res(200, 'ok'); }
   if (p === '/rest/v1/rpc/code_check') { const c = T.codes[body.p_email], ok = !!c && c.h === body.p_hash; if (ok) c.h = null; return res(200, ok); }
+  if (p === '/rest/v1/rpc/email_account') { const x = T.users.find(v => v.email === body.p_email); return res(200, x ? { id: x.id, at: x.at || new Date().toISOString() } : null); }
   if (p === '/rest/v1/rpc/email_used') return res(200, T.users.some(x => x.email === body.p_email));
   const t = p.replace('/rest/v1/', '');
   if (m === 'POST') { if (broken && t === 'consents') return res(500, 'x'); const rows = [].concat(body).map((r, i) => ({ id: t === 'learners' ? `10000000-0000-4000-8000-${String(T[t].length + 1 + i).padStart(12, '0')}` : T[t].length + 1 + i, ...r })); T[t].push(...rows); return res(201, rows); }
@@ -96,5 +98,25 @@ assert.equal(await err(conf, ot), 'code_first');
 t = (await verify('dad@x.vn')).ticket; assert.equal(await err({ ...conf, ticket: t, agree: {} }, ot), 'agree_first');
 assert.deepEqual((await call({ ...conf, ticket: t }, ot))[1], { status: 'pending' }); assert.equal(old.consent_status, 'pending');
 assert.equal(await err({ ...conf, ticket: t }, ot), 'nothing_to_confirm');
+
+// a password the leak list knows is named as such, not as "too short" and not as "this address is taken"
+t = (await verify('new@x.vn')).ticket; assert.equal(await err(mum('new@x.vn', 10, { ticket: t, password: 'leaked-pass' })), 'pwned_password');
+
+// forgotten password: the answer never tells whether the address has an account, and only a known address gets a letter
+const mails = () => T.email_outbox.length, reset = async email => { delete T.codes[email]; return (await call({ action: 'reset', email }))[1]; }, U = T.users.find(u => u.email === 'dad7@x.vn') || (T.users.push({ id: '00000000-0000-4000-8000-0000000000bb', email: 'dad7@x.vn', password: 'old-password' }), T.users.at(-1));
+let n0 = mails(), r1 = await reset('dad7@x.vn'); assert.equal(mails(), n0 + 1);
+const letter = T.email_outbox.at(-1); assert.deepEqual([letter.to_email, letter.kind, letter.data], ['dad7@x.vn', 'code', { code: r1.echo, use: 'reset' }]); assert.ok(letter.subject.includes(r1.echo) && /đặt lại mật khẩu/.test(letter.body));
+n0 = mails(); assert.deepEqual(await reset('nobody@x.vn'), { sent: true, trial: true }); assert.deepEqual(await reset('an.nguyen@hanoi.students.camday.academy'), { sent: true, trial: true }); assert.equal(mails(), n0, 'no letter to strangers or to a school login');
+U.at = '2026-01-01T00:00:00Z'; assert.deepEqual(await reset('dad7@x.vn'), { sent: true, trial: true }, 'the trial site shows no code for an older account'); delete U.at;
+assert.equal(await err({ action: 'reset', email: 'dad7@x.vn' }), 'code_wait');
+r1 = await reset('dad7@x.vn'); const T1 = (await call({ action: 'check', email: 'dad7@x.vn', code: r1.echo }))[1]; assert.equal(T1.taken, true);
+const np = more => ({ action: 'newpass', email: 'dad7@x.vn', ticket: T1.ticket, password: 'new-password', ...more });
+assert.equal(await err(np({ password: 'short' })), 'weak_password'); assert.equal(await err(np({ password: 'leaked-pass' })), 'pwned_password'); assert.equal(await err(np({ ticket: undefined })), 'code_first');
+assert.equal(await err(np({ email: 'mum@x.vn' })), 'code_first', 'the ticket opens one address only'); assert.equal(U.password, 'old-password', 'no refusal changed anything');
+assert.deepEqual((await call(np()))[1], { changed: true }); assert.equal(U.password, 'new-password');
+assert.equal((await handle({ method: 'POST', headers: {}, body: np() }, f, Date.now() + 73e5))[1].error, 'code_first', 'two hours');
+const r2 = await verify('nobody2@x.vn'); assert.equal(await err({ action: 'newpass', email: 'nobody2@x.vn', ticket: r2.ticket, password: 'new-password' }), 'no_account');
+
 process.env.SUPABASE_URL = 'https://camrubtiydncxqyjmkja.supabase.co'; assert.deepEqual((await call({ action: 'code', email: 'z@x.vn' }))[1], { sent: true }, 'on production the code is only in the letter');
+assert.deepEqual([await reset('dad7@x.vn'), await reset('nobody@x.vn')], [{ sent: true }, { sent: true }], 'and nothing on the page tells the two apart');
 console.log('signup: all checks passed');

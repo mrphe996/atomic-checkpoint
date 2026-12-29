@@ -212,7 +212,8 @@
       // one device at a time (preview): each tab is a "device"; the store keeps the newest one per account (read fresh: another tab may have saved)
       async claimDevice() { const a = acct(); if (!a || a.profile.role !== 'student') return; D.dev = D.dev || {}; D.dev[a.email] = demoDevice(); save(); },
       async deviceOk() { const a = acct(); let d = null; try { d = (JSON.parse(localStorage.getItem(KEY)) || {}).dev; } catch (e) { } return !a || !d || !d[a.email] || d[a.email] === demoDevice(); },
-      async resetPassword(email) { return { sent: true, demo: true, email }; },
+      resetCode(email) { return this.signupCode(email); },
+      async resetSave({ email, ticket, password }) { const a = D.accounts[String(email).trim().toLowerCase()]; if (String(password || '').length < 8) throw err('weak_password'); if (ticket !== 'demo') throw err('code_first'); if (!a) throw err('no_account'); a.pw = await sha(password); save(); return { changed: true }; },
       async verifyPassword(password) { const a = need(); return a.pw === await sha(password); },
       async updateProfile(patch) { const a = need(); const allowed = ['display_name', 'country', 'weekly_report', 'marketing_opt_in', 'product_analytics'];
         for (const k of allowed) if (k in patch) a.profile[k] = patch[k];
@@ -605,7 +606,8 @@
       async claimDevice() { try { await rpc('claim_device'); } catch (e) { } },
       async deviceOk() { if (!S) return true; try { return (await rpc('device_ok')) !== false; } catch (e) { return !(e && e.code === 'sign_in'); } },
       async signOut() { try { await fetch(`${URL_}/auth/v1/logout`, { method: 'POST', headers: { apikey: ANON, Authorization: `Bearer ${S && S.access_token}` } }); } catch (e) { } keep(null); },
-      async resetPassword(email) { await auth('recover', { email }); return { sent: true }; },
+      resetCode: email => family({ action: 'reset', email }),   // forgotten password: the six digits, then a new password (api/signup.js)
+      resetSave: f => family({ action: 'newpass', ...f }),
       async verifyPassword(password) { try { await auth('token?grant_type=password', { email: S.user.email, password }); return true; } catch (e) { return false; } },
       async updateProfile(patch) { const r = await rest(`profiles?id=eq.${uid()}`, { method: 'PATCH', prefer: 'return=representation', body: patch });
         return r[0]; },

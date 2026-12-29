@@ -94,7 +94,8 @@
       const e = errBox(), inp = el('input', { type: 'text', id: 'suCode', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: 6, placeholder: '000000', 'aria-label': t2('Mã 6 số', 'Six-digit code') }), sent = el('p', { class: 'muted', id: 'codeSent' }), test = el('p', { class: 'banner info', id: 'codeEcho', hidden: true });
       const busy = (b, f) => async () => { e.textContent = ''; b.disabled = true; try { await f(); } catch (x) { e.textContent = say(x); } b.disabled = false; };
       const fire = async () => { const r = await send(); sent.replaceChildren(...bi(`Camday đã gửi mã 6 số tới ${r.to || to}. Mã dùng được trong 10 phút. Không thấy thư thì xem mục thư rác.`, `Camday sent a six-digit code to ${r.to || to}. It works for 10 minutes. If you cannot see it, look in spam.`));
-        if (r.echo) { test.hidden = false; test.textContent = t2(`Bản thử, không gửi thư thật. Mã là ${r.echo}.`, `Test site, no real letter. The code is ${r.echo}.`); } inp.focus({ preventScroll: true }); };
+        if (r.echo || r.trial) { test.hidden = false; test.textContent = r.echo ? t2(`Bản thử, không gửi thư thật. Mã là ${r.echo}.`, `Test site, no real letter. The code is ${r.echo}.`)
+          : t2('Bản thử, không gửi thư thật. Mã chỉ hiện ở đây với tài khoản mới mở trong 24 giờ.', 'Test site, no real letter. The code shows here only for an account made in the last 24 hours.'); } inp.focus({ preventScroll: true }); };
       const again = el('button', { class: 'btn small ghost', type: 'button', id: 'suCodeAgain' }, ...bi('Gửi lại mã', 'Send again')), ok = el('button', { class: 'btn primary', type: 'button', id: 'suCodeOk' }, ...bi('Xác nhận', 'Confirm'));
       again.onclick = busy(again, fire); ok.onclick = busy(ok, async () => { if (!/^\d{6}$/.test(inp.value.trim())) throw { code: 'bad_code' }; await check(inp.value.trim()); });
       inp.onkeydown = ev => { if (ev.key === 'Enter') ok.click(); };

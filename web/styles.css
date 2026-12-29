@@ -2492,6 +2492,7 @@ body:has(.isle-sea){overflow-x:hidden}
 .authcard .form .btn.primary{width:100%;min-height:52px;border-radius:14px;font-size:17px}
 .authmark{display:block;width:max-content;margin-bottom:22px}.authmark img{height:30px;width:auto;display:block}
 .authalt{margin:14px 0 0;font-size:14px}
+#forgotCard .check{align-items:center;margin:2px 0 6px}#forgotCard .check input{margin:0}#forgotCard .form+.authlead{margin:12px 0 0}
 .authswap{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line2);display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600}
 .authart{position:relative;border-radius:28px;padding:28px 32px 28px;overflow:hidden;display:flex;flex-direction:column;color:rgb(255,255,255);
   background:radial-gradient(420px 300px at 85% 10%,rgba(124,92,255,.55) 0,rgba(124,92,255,0) 70%),radial-gradient(380px 300px at 0% 100%,rgba(0,170,150,.45) 0,rgba(0,170,150,0) 70%),linear-gradient(160deg,rgb(27,31,75) 0%,rgb(35,42,107) 55%,rgb(20,51,79) 100%);

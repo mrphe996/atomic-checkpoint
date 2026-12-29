@@ -4312,7 +4312,7 @@
   /* =====================================================================
      ACCOUNT, PLANS, HELP, LEGAL  (P0 / P1 screens)
      ===================================================================== */
-  const ERR = { other_device: 'Your account was signed in on another device.', practised: 'You have practised this paper, so it can no longer be sat as a timed paper.', not_taken: 'Sit this paper first to see all its solutions.', wrong_question: 'That question is not on this paper.', locked: 'This course is not open yet.', bad_email: 'Please enter a valid email address.', weak_password: 'Use at least 8 characters for your password.', pwned_password: 'This password has appeared in a data leak on another website. Please choose a different one.', email_taken: 'An account with this email already exists – sign in instead.',
+  const ERR = { other_device: 'Your account was signed in on another device.', practised: 'You have practised this paper, so it can no longer be sat as a timed paper.', not_taken: 'Sit this paper first to see all its solutions.', wrong_question: 'That question is not on this paper.', locked: 'This course is not open yet.', bad_email: 'Please enter a valid email address.', weak_password: 'Use at least 8 characters for your password.', pwned_password: 'This password has appeared in a data leak on another website. Please choose a different one.', email_taken: 'An account with this email already exists – sign in instead.', no_account: 'There is no Camday account with this address.',
     bad_credentials: 'That email and password do not match.', account_disabled: 'This account has been switched off by Camday. Please contact us via Help & contact.', user_banned: 'This account has been switched off by Camday. Please contact us via Help & contact.', admin_only: 'Only administrators can do this.', own_admin: 'You cannot remove your own administrator role.', own_account: 'You cannot switch off your own account.', sign_in: 'Please sign in again.', parental_consent: 'Please tick the parental consent box.', bad_nickname: 'Use a nickname of 2–24 characters.',
     subscription_required: 'This needs a Camday course plan.', locked: 'Finish every lesson or video and every Core question first.', awaiting_marking: 'Your last test is still being marked.', review_first: 'Finish your review questions first.',
     already_passed: 'You have already passed this test.', wrong_paper: 'Please reload the page and try again.', confirm: 'Type the confirmation exactly as shown.', staff_only: 'Staff only.', message: 'Please write a short message.' };
@@ -4653,10 +4653,30 @@
       el('p', { class: 'authalt' }, el('a', { href: '#forgot' }, 'Forgotten your password?')),
       el('p', { class: 'authswap' }, 'New to Camday? ', el('a', { href: '#signup', class: 'btn small ghost' }, 'Sign up free')))));
   }
+  // forgotten password: the address, the six digits sent there, a new password, and straight on to the lessons
   function viewForgot() {
-    const m = $main(); const e = errBox(); const email = el('input', { type: 'email', id: 'fpEmail' });
-    const b = el('button', { class: 'btn primary', type: 'button', onclick: async () => { try { await Backend.resetPassword(email.value); m.innerHTML = ''; m.append(narrow(el('h2', {}, 'Check your email'), el('p', {}, 'If an account exists for that address, we have sent a link to reset the password.'))); } catch (x) { e.textContent = errText(x); } } }, 'Send reset link');
-    m.append(narrow(el('h1', {}, 'Reset your password'), el('div', { class: 'form' }, field('Email', email), e, b)));
+    const m = $main(), F = { }, card = el('section', { class: 'card authcard', id: 'forgotCard' }); document.getElementById('wrap').classList.add('authpage'); m.append(authShell('signin', card));
+    const step = (h, lead, ...kids) => { const t = el('h1', { tabindex: '-1' }, h); card.replaceChildren(authMark(), t, lead ? el('p', { class: 'muted authlead' }, lead) : '', ...kids.filter(Boolean)); t.focus({ preventScroll: true }); window.scrollTo(0, 0); };
+    const press = (b, e, f) => async () => { e.textContent = ''; b.disabled = true; b.classList.add('busy'); try { await f(); } catch (x) { e.textContent = Family.say(x); } b.disabled = false; b.classList.remove('busy'); };
+    const enter = (inp, b) => inp.addEventListener('keydown', ev => { if (ev.key === 'Enter') b.click(); });
+    function address(note) {
+      const e = errBox(), inp = el('input', { type: 'text', inputmode: 'email', id: 'fpEmail', autocomplete: 'username', autocapitalize: 'none', spellcheck: 'false', value: F.email || '' }), b = el('button', { class: 'btn primary', type: 'button', id: 'fpSend' }, 'Send me a code');
+      b.onclick = () => { const v = inp.value.trim(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { e.textContent = /^[a-z0-9._-]+@[a-z0-9]{3,20}$/i.test(v) ? 'This is a school login. Ask your teacher for a new password.' : ERR.bad_email; return; } F.email = v; digits(); }; enter(inp, b);
+      step('Forgotten your password?', 'Type the email address of your account. We send six digits there, and you choose a new password.', note, el('div', { class: 'form' }, field('Email', inp), e, b),
+        el('p', { class: 'muted authlead' }, 'A student of a school: ask your teacher for a new password.'), el('p', { class: 'authalt' }, el('a', { href: '#signin' }, 'Back to log in')));
+    }
+    function digits() {
+      step('Type the code', null, Family.codeBox({ to: F.email, back: () => address(), send: () => Backend.resetCode(F.email),
+        check: async code => { const r = await Backend.signupCheck(F.email, code); if (!r.taken) return address(el('p', { class: 'banner adv', id: 'fpNone' }, 'There is no Camday account with this address. ', el('a', { href: '#signup' }, 'Sign up free'))); F.ticket = r.ticket; fresh(); } }),
+        el('p', { class: 'muted authlead' }, 'No letter? Your account may use another address, for example the one of your parent.'));
+    }
+    function fresh() {
+      const e = errBox(), inp = el('input', { type: 'password', id: 'fpPw', autocomplete: 'new-password' }), show = el('input', { type: 'checkbox', id: 'fpShow', onchange: () => { inp.type = show.checked ? 'text' : 'password'; } }), b = el('button', { class: 'btn primary', type: 'button', id: 'fpSave' }, 'Save and log in');
+      b.onclick = press(b, e, async () => { if (inp.value.length < 8) throw { code: 'weak_password' }; await Backend.resetSave({ email: F.email, ticket: F.ticket, password: inp.value }); await Backend.signIn({ email: F.email, password: inp.value }); await Core.boot(C); st = Core.cur(); toast('Your new password is saved.'); go('home'); }); enter(inp, b);
+      step('Choose a new password', 'Every device that was logged in with the old password is logged out.', el('div', { class: 'form' }, el('input', { type: 'text', autocomplete: 'username', value: F.email, hidden: true }), field('New password', inp, 'At least 8 characters.'), el('label', { class: 'check' }, show, el('span', {}, 'Show the password')), e, b));
+      inp.focus({ preventScroll: true });
+    }
+    address();
   }
 
   /* ---------- student settings & privacy ---------- */
