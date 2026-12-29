@@ -11,6 +11,7 @@ insert into public.stage_units (stage, unit, title) select s, 'stage' || s || '-
 
 \ir ../../supabase/migrations/20261229000100_move_on_counts.sql
 \ir ../../supabase/migrations/20261229000100_move_on_counts.sql
+\ir ../../supabase/migrations/20261229000200_papers_are_no_units.sql
 create trigger attempts_first_pass after insert or update of status on public.attempts for each row execute function public.record_first_pass();
 
 \set mum '''00000000-0000-0000-0000-0000000000a1'''
@@ -65,3 +66,9 @@ insert into public.attempts (learner_id, unit, form, status, passed, pct) values
 select 'one letter for each unit, none for an exam', count(*) = 4 from public.email_outbox;
 select 'the first pass is kept', first_pass_pct = 80 from public.unit_results where unit = 'stage29-unit03';
 select 'a note on the page for every paper', count(*) = 6 from public.notifications where kind = 'test_passed';
+
+-- a paper of Progress Check or Checkpoint is no unit (PAPER-UNIT-01)
+create table if not exists public.pc_papers (id text primary key, title text); insert into public.pc_papers values ('cp6-mat-a-p1', 'Checkpoint Mathematics · Stage 6 · Set A · Paper 1');
+insert into public.attempts (learner_id, unit, form, status, passed, pct) values (:kid, 'pc-cp6-mat-a-p1', '1', 'final', true, 80), (:kid, 'pc-gone', '1', 'final', true, 60), (:kid, 'ch-inter', '03', 'final', true, 70), (:kid, 'stage9-cp', '02', 'final', true, 70);
+select 'no finished unit and no letter for a paper', (select count(*) = 4 from public.email_outbox) and (select count(*) = 4 from public.unit_results);
+select 'the note names the paper', (select count(*) = 4 from public.notifications where title in ('Checkpoint Mathematics · Stage 6 · Set A · Paper 1: marked', 'Practice paper: marked', 'Maths Challenge paper 03 marked', 'Checkpoint practice paper 02 marked'));
