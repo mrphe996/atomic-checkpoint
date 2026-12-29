@@ -301,8 +301,8 @@
     for (const u of units) {
       const key = `stage${g}-unit${String(u.n).padStart(2, '0')}`; const sv = (g === STAGE && u.n === UNO ? st.video : ((S.states[key] || {}).video)) || {};
       for (const s of u.sections || []) { secs++; if ((sv[s.id] || {}).completed) done++; }
-      const items = (g === STAGE && u.n === UNO ? st.items : ((S.states[key] || {}).items)) || {};   // practice: questions done of the unit's questions
-      qs += u.qs || 0; qd += Object.values(items).filter(x => x && x.done).length;
+      const items = (g === STAGE && u.n === UNO ? st.items : ((S.states[key] || {}).items)) || {};   // practice: questions done of the unit's questions that count
+      qs += u.qs || 0; qd += PracticeLevels.countDone(items, u.qs || 0);
       if (st && st.results && st.results[key]) passed++;
     }
     return { lessons: secs ? Math.round(done / secs * 100) : 0, practice: qs ? Math.min(100, Math.round(qd / qs * 100)) : 0, qs, qd, tests: units.length ? Math.round(passed / units.length * 100) : 0, units: units.length, passed, secs, done };

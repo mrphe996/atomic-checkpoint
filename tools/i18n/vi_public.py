@@ -44,7 +44,7 @@ VI = [
     "Nên chọn Stage nào?",
     "Stage mà lớp của con đang học ở trường. Khi đăng ký, bạn có thể làm bài kiểm tra ngắn về Stage trước cho từng môn để xem unit nào còn chưa vững.",
     "Có học được nhiều Stage cùng lúc không?",
-    "Mỗi tài khoản học sinh học một Stage tại một thời điểm, với một, hai hoặc cả ba môn. Khi xong 70% phần luyện tập và qua 70% bài kiểm tra Unit, bạn có thể chuyển sang Stage khác.",
+    "Mỗi tài khoản học sinh học một Stage tại một thời điểm, với một, hai hoặc cả ba môn. Khi xong 70% phần luyện tập và qua 70% bài kiểm tra Unit, bạn có thể chuyển sang Stage khác. Mọi câu luyện tập đều được tính, trừ các câu bổ trợ của môn Tiếng Anh: phần Reading và Extra (Thêm) ở Stage 6–9, trò chơi ngữ pháp ở Stage 1–2.",
     "Có phải gói thuê bao không?",
     "Không. Bạn trả một lần cho 6 tháng hoặc 1 năm, cho một, hai hoặc cả ba môn của Stage. Không tự động gia hạn. Khi hết gói, khoá học đóng lại; tiến độ được giữ và bạn có thể gia hạn bất cứ lúc nào.",
     "Hai gói khác nhau thế nào?",

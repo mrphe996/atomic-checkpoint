@@ -26,6 +26,11 @@ Owner decision, 19 Dec 2026: every Maths and Science lesson in Stages 7–9 has 
 - Every question has a worked answer (`reason`), marks, accepted alternatives and, where useful, the common mistake.
 - New pictures go into the visual library at once (web/library/qfigs, `python3 tools/build_qfigs.py <course>`).
 - Video, Science experiments, Check Progress papers and learners' history are never changed.
+- **What counts towards the 70 % for the next Stage** (owner, 29 Dec 2026): every question on the page, except the optional ones of English: Reading (`e…`)
+  and Extra (`m…`) in Stages 6-9, the grammar game (`g…`) in Stages 1-2. One rule for all: `PracticeLevels.counts` and `countDone` in
+  shared/practice-levels.js; the server has the same pattern in `public.admin_progress_of`. `qs` in web/content/stageNN.json is what counts, `xq` what is
+  optional (`python3 tools/build_stats.py` writes both). A new kind of question in English needs a decision here first. The other half is 70 % of the Unit
+  Tests of the subjects that the learner studies; the payment servers ask `public.may_open_level`.
 
 Inventory and per-lesson work table: `python3 tools/align_inventory.py` → content/private/align/worktable.md.
 

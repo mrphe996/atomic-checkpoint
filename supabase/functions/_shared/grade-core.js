@@ -223,7 +223,7 @@
      (1 letter in words of 5+ letters, 2 in words of 9+). Accepted answers starting and ending with "/" are regular expressions. */
   const normText = s => String(s == null ? '' : s).toLowerCase().replace(/[‘’`]/g, "'").replace(/[“”]/g, '"').replace(/[−–]/g, '-').replace(/<=|=</g, '≤').replace(/>=|=>/g, '≥').replace(/₂/g, '2').replace(/₃/g, '3').replace(/₄/g, '4')
     .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^' + [...m].map(c => SUP[c]).join(''))   // 3⁸ = 3^8, never just 3
-    .replace(/[^a-z0-9+\-./'%°<>=≤≥≠^ ]+/g, ' ').replace(/\s*\^\s*/g, '^').replace(/\s*([<>=≤≥≠])\s*/g, ' $1 ').replace(/\s+/g, ' ').trim().replace(/^(the|a|an) /, '').replace(/[.]+$/, '').replace(/\bpractis(?=e|ed|es|ing)/g, 'practic');   // the British verb spelling and practice/practiced are the same answer
+    .replace(/[^a-z0-9+\-./'%°<>=≤≥≠^ ]+/g, ' ').replace(/\s*\^\s*/g, '^').replace(/\s*([<>=≤≥≠])\s*/g, ' $1 ').replace(/\s+/g, ' ').trim().replace(/^(?:the |an |a (?![a-z]$))/, '').replace(/[.]+$/, '').replace(/\bpractis(?=e|ed|es|ing)/g, 'practic');   // the British verb spelling and practice/practiced are the same answer
   function lev(a, b) { // edit distance; swapping two neighbouring letters counts as one slip
     if (a === b) return 0; const m = a.length, n = b.length; if (!m || !n) return m || n; const d = Array.from({ length: m + 1 }, (_, i) => [i]);
     for (let j = 1; j <= n; j++) d[0][j] = j;
@@ -367,10 +367,11 @@
      not "carbon {0} + {1}", where the gap is only part of a term. Two gaps that list each other's answers do not take the same word twice. */
   const art = s => (String(s).trim().toLowerCase().match(/^(an?|the)\s+\S/) || [])[1], sameArt = (q, v, L) => eng(q) && q.strict && q.obj === 'USE' ? L.filter(b => /^\//.test(b) || art(b) === art(v)) : L;   // Use of English: "a plenty of" and "lot of" are mistakes, though elsewhere the article is not part of an answer
   /* English papers, not strict: a slip is counted word by word. "On Tuesday" is two letters away from "on Thursday" and "red boat" one from "red coat", but they are other answers;
-     small words may differ ("in the zoo", "at the zoo") and two words may stand as one ("icecream"). */
+     small words may differ ("in the zoo", "at the zoo") and two words may stand as one ("icecream"). Other short words are answers ("ten hours", "two hours"), and so are letters ("row F") (LABEL-SLIP-02). */
+  const tiny = w => w.length < 4 && (SMALL.has(w) || /^(?:up|off|out|and|or|but|so|if|am|me|all|any|too)$/.test(w));
   // … and the papers of Maths and Science: a slip never makes another name or the opposite word (OPPOSITE-PAPER-01); of the look-alikes only the first list
-  const slipWords = (q, v, L) => !eng(q) ? q.qn == null || /^e\d/.test(q.id) || (L || []).map(String).some(a => (a[0] === '/' || slipOk(normText(v), normText(a), PRE, ALIKE)) && typedOk(v, [a], q.strict)) : q.strict || typedOk(v, L, true) || (L || []).some(a => { if (/^\//.test(a)) return true; const [T, W] = [v, a].map(x => normText(x).split(' ').filter(w => !/^(?:an?|the)$/.test(w)));
-    return T.length !== W.length ? T.join('') === W.join('') : W.every((w, i) => w === T[i] || (w.length < 4 && T[i].length < 4) || (w.length > 4 && !other(q, T[i]) && lev(T[i], w) <= (w.length > 8 ? 2 : 1))); });
+  const slipWords = (q, v, L) => !eng(q) ? q.qn == null || /^e\d/.test(q.id) || (L || []).map(String).some(a => (a[0] === '/' || slipOk(normText(v), normText(a), PRE, ALIKE)) && typedOk(v, [a], q.strict)) : q.strict || typedOk(v, L, true) || (L || []).some(a => { if (/^\//.test(a)) return true; if (!sameLabels(...[v, a].map(x => normText(x).replace(/ an$/, ' a')))) return false; const [T, W] = [v, a].map(x => normText(x).split(' ').filter(w => !/^(?:an?|the)$/.test(w)));
+    return T.length !== W.length ? T.join('').replace(/-/g, '') === W.join('').replace(/-/g, '') : W.every((w, i) => w === T[i] || (tiny(w) && tiny(T[i])) || (w.length > 4 && !other(q, T[i]) && lev(T[i], w) <= (w.length > 8 ? 2 : 1))); });
   function clozeHits(q, a) {
     const ops = ms(q), ok = (v, i) => typedOk(v, sameArt(q, v, q.blanks[i]), q.strict, ops) && slipWords(q, v, q.blanks[i]) && (!other(q, normText(v)) || typedOk(v, q.blanks[i], true, ops)) && (eng(q) || !notQuite(q, String(v || ''), plainOf(q.blanks[i]), q.blanks[i], t => typedOk(t, q.blanks[i], q.strict, ops))), hits = q.blanks.map((b, i) => ok(a[i], i)); if (!ops) return hits;
     for (const m of String(q.text || '').matchAll(/(?:^|[→=+(:.)])\s*(?:an? )?\{(\d+)\}((?:\s*\+\s*\{\d+\})+)(?=\s*(?:$|[.,;()→=+]))/g)) {

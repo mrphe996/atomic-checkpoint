@@ -35,7 +35,7 @@ assert.ok(!await verify(SECRET, 'msg_1', ts, `v2,${sig}`, raw, now));
 // checkout
 let calls = [];
 const fake = routes => async (url, o = {}) => { calls.push({ url, o }); for (const [re, res] of routes) if (re.test(url)) return { ok: res[0] < 400, status: res[0], json: async () => res[1], text: async () => JSON.stringify(res[1]) }; throw new Error('no route ' + url); };
-const okRoutes = [[/auth\/v1\/user/, [200, { id: U, email: 'mum@example.com' }]], [/learners\?/, [200, [{ id: L }]]], [/enrolments\?/, [200, []]],
+const okRoutes = [[/auth\/v1\/user/, [200, { id: U, email: 'mum@example.com' }]], [/learners\?/, [200, [{ id: L }]]], [/enrolments\?/, [200, []]], [/rpc\/may_open_level/, [200, true]],
   [/test\.dodopayments\.com\/checkouts/, [200, { session_id: 'cks_1', checkout_url: 'https://test.checkout.dodopayments.com/session/cks_1' }]]];
 const body = { learner: L, stages: [4, 14], term: '12m' };
 assert.deepStrictEqual(await checkout('Bearer t', 'https://camday.academy', body, env({}), fake(okRoutes)), [503, { error: 'payments_closed' }]);
@@ -46,6 +46,12 @@ assert.strictEqual((await checkout('Bearer t', 'https://camday.academy', body, E
 assert.strictEqual((await checkout('Bearer t', null, { ...body, stages: [4, 15] }, E, fake(okRoutes)))[0], 400);
 assert.strictEqual((await checkout('Bearer t', null, body, E, fake([okRoutes[0], [/learners/, [200, []]]])))[0], 403);   // not this account's learner
 assert.deepStrictEqual(await checkout('Bearer t', null, body, E, fake([okRoutes[0], okRoutes[1], [/enrolments/, [200, [{ stage: 4 }]]]])), [409, { error: 'already_enrolled' }]);
+// another Stage: the database says whether 70 % of the Unit Tests are passed, and nobody is sent to pay for a locked Stage (MOVE-ON-02: only the page asked)
+calls = [];
+assert.deepStrictEqual(await checkout('Bearer t', null, body, E, fake([[/may_open_level/, [200, false]], ...okRoutes])), [409, { error: 'stage_locked' }]);
+assert.ok(calls.find(c => /may_open_level/.test(c.url)).url.endsWith(`?p_learner=${L}&p_level=4`));
+assert.ok(!calls.some(c => /checkouts/.test(c.url)));
+assert.strictEqual((await checkout('Bearer t', null, body, E, fake([[/may_open_level/, [500, {}]], ...okRoutes])))[0], 200, 'a family may pay when this one question gets no answer');
 calls = [];
 const out = await checkout('Bearer t', 'https://evil.example', body, E, fake(okRoutes));
 assert.deepStrictEqual(out, [200, { url: 'https://test.checkout.dodopayments.com/session/cks_1', session: 'cks_1' }]);

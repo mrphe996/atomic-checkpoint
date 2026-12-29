@@ -266,6 +266,12 @@ test('a word of one letter is a name: another letter, or none, is no slip of the
     { each(typed([a], o), ['credit'], yes); each(typed([a], o), ['refuse', 'ask'], no); }
   const gaps = v => G.grade({ id: 'cp6-sci-a-p1-q4', qn: 4, type: 'cloze', prompt: '', text: 'It is {0} beside {1}.', blanks: [['plate F'], ['point K']] }, v).hits; assert.deepEqual([gaps(['plate F', 'point K']), gaps(['plate E', 'point k'])], [[true, true], [false, true]]);
 });
+test('a letter as an answer is compared exactly in English papers, too (LABEL-SLIP-02)', () => {
+  const E = [{ qn: 1, id: 'esl9-a-p1-q1' }, { qn: 1, id: 'cp6-esl-a-p1-q1' }], gap = (id, L, v) => G.grade({ id, qn: 1, type: 'cloze', prompt: '', text: 'It is {0}.', blanks: [L] }, [v]).hits[0];
+  for (const o of E) for (const [L, yes, no] of [[['D', 'section D'], ['D', 'd', '(D)', 'D.', 'section D', 'Section d', 'the section D', 'sectoin D'], ['B', 'section B', 'section', 'section DB', 'A, D', 'a d', 'A D', 'D, B']], [['A', 'section A'], ['A', 'a', 'section A', 'Section a'], ['section', 'section B', 'B']],
+    [['row F'], ['row F', 'the row f'], ['row G', 'row']], [['such a'], ['such a', 'such an'], ['such']], [['in the zoo'], ['in the zoo', 'at the zoo'], ['in the box', 'the zoo']], [['ten hours'], ['ten hours', 'ten huors'], ['two hours']], [['ten to five'], ['ten too five'], ['ten to nine']], [['her old cat'], ['his old cat'], ['her old car']], [['T-shirt'], ['T-shirt', 't shirt', 'tshirt'], ['shirt']], [['an umbrella'], ['umbrella', 'a umbrella', 'umbrela'], ['umbrellas and a']]])
+    { each(typed(L, o), ['credit'], yes); each(typed(L, o), ['refuse', 'ask'], no); for (const v of yes) assert.ok(gap(o.id, L, v), v); for (const v of no) assert.ok(!gap(o.id, L, v), v); }
+});
 test('a spelling slip is never the opposite word, in papers as in the courses (OPPOSITE-PAPER-01)', () => {
   for (const o of KINDS) for (const [a, yes, no] of [['insoluble', ['insoluble', 'insolubel', 'insolluble'], ['soluble']], ['conductor', ['conductor', 'conducter'], ['convector']], ['non-conductor', ['non-conductor', 'non conductor'], ['non-convector']], ['south pole', ['south pole', 'sotuh pole'], ['north pole']], ['is reflected', ['is reflected', 'is relfected'], ['is refracted']], ['unreactive', ['unreactive', 'unreactiv'], ['reactive']]])
     { each(typed([a], o), ['credit'], yes); each(typed([a], o), ['refuse', 'ask'], no); }

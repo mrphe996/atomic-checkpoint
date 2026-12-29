@@ -113,3 +113,9 @@ test('Maths 7-9: a product under a fraction bar has brackets, 6x/(5y), or it is 
   let n = 0; for (const f of fs.readdirSync(path.join(ROOT, 'web/content')).filter(f => /^stage1[789]-unit\d+\.json$/.test(f))) { n++; walk(JSON.parse(fs.readFileSync(path.join(ROOT, 'web/content', f), 'utf8')), f, ''); }
   assert.ok(n > 40, n); assert.deepEqual(off, []);
 });
+
+test('no comment swallows the code behind it on the same line (COMMENT-GUARD-01)', () => {   // "… is not waiting if (!r) return;" was one long comment: the guard of the payment note never ran
+  const bad = []; for (const f of fs.readdirSync(path.join(ROOT, 'web')).filter(f => f.endsWith('.js'))) fs.readFileSync(path.join(ROOT, 'web', f), 'utf8').split('\n').forEach((l, i) => {
+    if (l.length < 6000 && /(?<![:'"`/\\])\/\/(?!\/).*\breturn\b[^.]*;\s*$/.test(l)) bad.push(`${f}:${i + 1}`); });
+  assert.deepEqual(bad, []);
+});

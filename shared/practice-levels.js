@@ -24,12 +24,17 @@
     const out = []; POOLS.forEach(p => (s[p] || []).forEach((q, i) => out.push({ q, pool: p, i, lvl: levelOf(q, p) })));
     return LEVELS.flatMap(l => out.filter(x => x.lvl === l));
   }
+  // What counts towards the 70 % that opens the next Stage: every question on the practice pages, except the optional parts of English – Reading (e), Extra (m) and the
+  // grammar game of Stages 1–2 (g); the letter stands in the id (MOVE-ON-02). The database has the same rule: public.admin_progress_of
+  const counts = id => !/^e\d+u\d+s\d+[egm]\d+$/.test(id);
+  // done questions of one unit that count, never more than the unit has (`of`): nothing done in one unit or subject can stand for another
+  const countDone = (items, of) => Math.min(of, Object.entries(items || {}).filter(([id, r]) => r && r.done && counts(id)).length);
   const byLevel = s => { const b = { E: [], M: [], H: [], C: [] }; practiceList(s).forEach(x => b[x.lvl].push(x.q)); return b; };
   // One lesson's numbers for every screen that counts Practice (dashboard, unit page, room, tracker, parent report, exit, unlock).
   // required = Core (req): the lesson completion and unlock rule (Core.secDone, the server) does not change here; the rest is optional.
   // items = a learner's st.items ({ id: { done, ok, tries } }).
   function progress(s, items) {
-    const it = q => (items || {})[q.id] || {}, list = practiceList(s), req = s.req || [];
+    const it = q => (items || {})[q.id] || {}, list = practiceList(s).filter(x => counts(x.q.id)), req = s.req || [];
     const levels = {}; LEVELS.forEach(l => { levels[l] = { n: 0, done: 0 }; });
     list.forEach(x => { levels[x.lvl].n++; if (it(x.q).done) levels[x.lvl].done++; });
     const total = list.length, correct = list.filter(x => it(x.q).ok).length, left = req.filter(q => !it(q).done);
@@ -39,5 +44,5 @@
   }
   // the one sentence every screen uses for the completion rule
   const rule = p => `Complete the ${p.required} required questions to finish this lesson · ${p.total} practice questions in 4 levels`;
-  return { LEVELS, POOLS, NAME, STAGES, applies: stage => STAGES.has(stage), levelOf, practiceList, byLevel, progress, rule };
+  return { LEVELS, POOLS, NAME, STAGES, applies: stage => STAGES.has(stage), levelOf, practiceList, counts, countDone, byLevel, progress, rule };
 });

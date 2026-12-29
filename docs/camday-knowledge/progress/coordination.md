@@ -907,3 +907,13 @@ Technical:
 - **Ten lesson books** of the list in section 30 are printed again (148 pages); production needs `copy-in`.
 - **State on 29 Dec, 09:05 (+07):** `staging` is the head of `day-29dec`; its ten papers equal the private bodies (md5), the sealed pack has the 775 changed questions (two of them only got the words that the page had since 24 Dec), `api` marks all 762 papers with their own keys, none short. The whole test list is green (138 files, 251 script tests).
 - **For the release:** page first, then the ten rows `cp9-mat-…` (their pictures `v3-…` come with the page), `api` and `paper` at 9142d519, the whole answer pack from staging, `copy-in` for the ten books. GitHub answers a server that asks for more than about sixty files in a few minutes with 429: scan two courses at a time.
+
+## 32. The 70 % for the next Stage (Claude, 29 Dec 2026, branch `day-29dec`, on staging; production waits for the owner)
+- **Decision of the owner, 09:34 (+07):** what every learner has to do counts; Reading, Extra and the grammar game of English are optional, do not count, and are shown as optional. The rule stands in `standards/practice-levels.md`.
+- **What was wrong** (`mistakes.jsonl`: MOVE-ON-02, UNITS-ON-SERVER-01, TILE-COUNT-01, LETTER-COURSE-01, TR-SPACE-01): the number above the line held every question of English, the number below only the required ones, and one unit or subject could fill up another; the payment servers did not ask the rule at all; the server's list of units for English 6-9 was the old one.
+- **Now one rule** (`shared/practice-levels.js`) for the page, the admin page, the Question Bank and the cards of the units. The page says "160 questions + 111 optional", marks the two rooms "Optional", and the card of a closed Stage says what is still to do and what does not count.
+- **Database** (`supabase/migrations/20261229000100_move_on_counts.sql`, may run twice): 36 rows of units, `may_open_level`, `admin_progress_of.counted`, the letter for a finished unit. `payos` and `dodo` ask `may_open_level` before anybody pays; if the database gives no answer, the payment goes on.
+- **The practice half stays with the page:** that record is written by the learner's own browser, so the server checks only the half that it marks itself, the Unit Tests.
+- **For the release:** the migration first, then `payos` and `dodo`, then the page. No learner on production had a plan of a second Stage, a Unit Test result or a certificate on the morning of 29 Dec, so nobody loses a right.
+- **Waits for the owner:** one sentence of the terms ("70 % of the practice and tests") that should name the optional parts; it needs a new version of the terms, so it is not changed.
+

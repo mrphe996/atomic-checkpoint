@@ -489,7 +489,8 @@
     const payCheck = () => { if (isGuest() || !st) return; const me = st.id; Backend.reports().then(async rs => { const mine = (rs || []).filter(x => x.kind === 'billing' && /^VietQR: /.test(x.message || '') && (x.learner_id || x.learnerId) === me);
       const keys = x => ((String(x.message).match(/^VietQR: CAMDAY \w+((?: \d{1,2})+)/) || [])[1] || '').trim().split(' ').map(Number).filter(Boolean);
       if (mine.some(x => x.status === 'fixed' && keys(x).some(g => !Core.enrolled(g)))) { await Core.refreshEnrolments(); toast('Khoá học đã được mở! / Your course is open.'); confetti(); return; }
-      const r = mine.find(x => x.status === 'open' && keys(x).some(g => !Core.enrolled(g))), mm = $main();   // a report whose courses SePay already opened is not waiting if (!r || !mm || location.hash !== '#home') return;
+      const r = mine.find(x => x.status === 'open' && keys(x).some(g => !Core.enrolled(g))), mm = $main();   // a report whose courses SePay already opened is not waiting
+      if (!r || !mm || location.hash !== '#home') return;
       const age = Date.now() - Date.parse(r.created_at), sup = (window.ATOMIC_CONFIG || {}).supportEmail || 'support@camday.academy';
       if (age > 7 * 864e5) return;   // an old report with no money: say nothing any more
       if (!mm.querySelector('#payWait')) mm.prepend(age < 30 * 60e3
@@ -978,8 +979,8 @@
       const vlen = Core.isRead(s) ? `about ${Math.max(5, Math.round(s.video.dur / 60))} min · ${s.stops.length} check questions` : `${fmt(filmSec(s))} · ${s.stops.length} pause questions`;
       const tiles = el('div', { class: 'u4tiles' },
         tile(vd ? 'ok' : ansStops ? 'go' : '', Core.isRead(s) ? '📖' : '▶', Core.isRead(s) ? 'Read the lesson' : 'Watch', vd ? vlen + ' ✓' : ansStops ? `${ansStops} of ${s.stops.length} pauses · ${fmt(vs.pos || 0)}` : vlen, '#v-' + R(s.id), !!lock),
-        tile(reqDone === s.req.length ? 'ok' : reqDone || pracDone ? 'go' : '', reqDone === s.req.length ? '✓' : s.vocab ? (C.unit.young ? '🎧' : '🎤') : '✎', s.vocab ? (C.unit.young ? 'Listen & practise' : 'Listen, say & practise') : 'Practice', C.freeTaster ? `${reqDone}/${s.req.length} ${REQW()}` : FOUR() ? `${pracDone}/${P4.total} in 4 levels · ${reqDone}/${s.req.length} required` : `${pracDone}/${s.prac.length} · ${reqDone}/${s.req.length} Core`, '#ex-' + R(s.id), !!lock || !Core.practiceOpen(st, s), reqDone && reqDone < s.req.length ? el('span', { class: 'u4mini' }, el('i', { style: `width:${reqDone / s.req.length * 100}%` })) : null),
-        (() => { const g = gramOf(s); if (!g) return null; const d = g.qs.filter(q => (st.items[q.id] || {}).done).length; return tile(d === g.qs.length ? 'ok' : d ? 'go' : '', '🔤', 'Grammar', `${g.name} · ${d}/${g.qs.length}`, '#gr-' + R(s.id), !!lock); })(),
+        tile(reqDone === s.req.length ? 'ok' : reqDone || pracDone ? 'go' : '', reqDone === s.req.length ? '✓' : s.vocab ? (C.unit.young ? '🎧' : '🎤') : '✎', s.vocab ? (C.unit.young ? 'Listen & practise' : 'Listen, say & practise') : 'Practice', C.freeTaster ? `${reqDone}/${s.req.length} ${REQW()}` : FOUR() ? `${pracDone}/${P4.total} in 4 levels · ${reqDone}/${s.req.length} required` : `${s.prac.filter(q => (st.items[q.id] || {}).done).length}/${s.prac.length} · ${reqDone}/${s.req.length} Core`, '#ex-' + R(s.id), !!lock || !Core.practiceOpen(st, s), reqDone && reqDone < s.req.length ? el('span', { class: 'u4mini' }, el('i', { style: `width:${reqDone / s.req.length * 100}%` })) : null),
+        (() => { const g = gramOf(s); if (!g) return null; const d = g.qs.filter(q => (st.items[q.id] || {}).done).length; return tile(d === g.qs.length ? 'ok' : d ? 'go' : '', '🔤', 'Grammar', `${g.name} · ${d}/${g.qs.length}${PracticeLevels.counts(g.qs[0].id) ? '' : ' · optional'}`, '#gr-' + R(s.id), !!lock); })(),
         s.lab ? (() => { const L = (st.labs || {})[s.id] || {}; const vdn = !!(L.v || {}).done, hdn = !!(L.h || {}).done; return tile(vdn && hdn ? 'ok' : vdn || hdn ? 'go' : '', '🧪', 'Experiment', vdn && hdn ? 'Lab + home ✓' : vdn ? 'Lab ✓ · try it at home' : 'Virtual lab + at home', '#lab-' + R(s.id), !!lock); })()
           : Core.TAP ? null : tile(st.ws.includes(s.id) ? 'ok' : '', '🖨', 'Worksheet', st.ws.includes(s.id) ? 'Printed' : 'Print only', '#ws-' + R(s.id), !!lock),
         Core.IS_ESL ? (() => { const sp = (st.speak || {})[s.id]; return tile(sp ? 'ok' : '', '🎤', 'Speaking', sp ? `${sp.n} talk${sp.n === 1 ? '' : 's'} · best ${'★'.repeat(sp.best)}` : 'Talk with the tutor', '#sp-' + R(s.id), !!lock); })() : null,
@@ -1812,7 +1813,7 @@
     // Science and Maths 7–9: four levels Easy → Medium → Hard → Challenge across every pool (shared/practice-levels.js); lesson completion still counts Core (req)
     const four = PracticeLevels.applies(Core.STAGE), L = four ? PracticeLevels.byLevel(s) : s, PK = { E: 'req', M: 'prac', H: 'adv', C: 'ext' };
     const LV = (four ? [['E', 'Easy', '🟢', 'One step'], ['M', 'Medium', '🟡', 'Apply'], ['H', 'Hard', '🔴', 'Multi-step'], ['C', 'Challenge', '⚫', 'Open problem']]
-      : [['req', 'Easy', '🟢', 'Core'], ['prac', 'Medium', '🟡', 'Practice'], ['rdq', 'Reading', '📖', 'The text'], ['grq', 'Grammar', '🔤', 'Use of English'], ['adv', 'Hard', '🔴', 'Challenge'], ['ext', 'Extreme', '⚫', 'Extreme'], ['more', 'Extra', '🔵', 'More practice']]).filter(([k]) => L[k] && L[k].length);
+      : [['req', 'Easy', '🟢', 'Core'], ['prac', 'Medium', '🟡', 'Practice'], ['rdq', 'Reading', '📖', 'Optional'], ['grq', 'Grammar', '🔤', 'Use of English'], ['adv', 'Hard', '🔴', 'Challenge'], ['ext', 'Extreme', '⚫', 'Extreme'], ['more', 'Extra', '🔵', Core.IS_ESL ? 'Optional' : 'More practice']]).filter(([k]) => L[k] && L[k].length);   // optional: does not count towards the next Stage (PracticeLevels.counts)
     const notDone = q => !(st.items[q.id] || {}).done, isCore = q => four && s.req.includes(q);
     const at = q => { for (const [k] of LV) { const i = L[k].indexOf(q); if (i >= 0) return { tab: k, i }; } return null; };   // a question's place in the four levels
     let P = UI.fl[key]; if (four && P && !LV.some(x => x[0] === P.tab)) P = UI.fl[key] = at((s[P.tab] || [])[P.i]);   // a position saved with an old tab id (req/prac/adv/more/ext)
@@ -2417,7 +2418,7 @@
       [statCard(el('span', { class: 'ti big' }, '⏱'), `≈ ${estH(Core.INDEX.est || 0)}`, 'whole course'), statCard(el('span', { class: 'ti big' }, '📚'), hrs(tot), 'you have studied'), statCard(ringIcon(Math.round(passedN / Core.unitCount() * 100)), `${passedN} / ${Core.unitCount()}`, 'units completed')]);
     m.append(crumbs(`Cambridge ${Core.stageName(Core.STAGE)}`), isGuest() ? freeNow() : '');
     const rows = Core.INDEX.units.map(u => { const res = (st.results || {})[u.id], sec = Core.unitSeconds(u.n);
-      return el('a', { class: 'lbrow srow2', href: '#u-' + u.n, 'data-unit': u.n }, el('span', {}, unitIcon(u.n)), el('span', {}, el('b', {}, `Unit ${u.n} · ${u.t}`), el('br'), el('small', { class: 'muted' }, `${u.strand} · ${(u.sections || []).length} topics · ${u.qs || 0} questions`)),
+      return el('a', { class: 'lbrow srow2', href: '#u-' + u.n, 'data-unit': u.n }, el('span', {}, unitIcon(u.n)), el('span', {}, el('b', {}, `Unit ${u.n} · ${u.t}`), el('br'), el('small', { class: 'muted' }, `${u.strand} · ${(u.sections || []).length} topics · ${u.qs || 0} questions${u.xq ? ` + ${u.xq} optional` : ''}`)),
         el('span', {}, el('small', { class: 'muted' }, 'Estimated'), el('br'), el('b', {}, estH(u.est || 0))), el('span', {}, el('small', { class: 'muted' }, res ? 'Completed in' : 'Studied'), el('br'), el('b', {}, hrs(sec))),
         el('span', {}, unitStatus(u.n, res, sec))); });
     m.append(el('section', { class: 'card lbtable', id: 'stageUnits' }, el('div', { class: 'lbrow h srow2' }, el('span', {}, ''), el('span', {}, 'UNIT'), el('span', {}, 'ESTIMATED'), el('span', {}, 'YOUR TIME'), el('span', {}, 'STATUS')), ...rows,
@@ -2703,10 +2704,11 @@
     const p = await Core.levelProgress(lv);
     if (p.ready) return el('section', { class: 'card done', id: 'moveOn' }, el('h2', {}, `🎉 You can move on to Cambridge ${Core.stageName(g)}`),
       el('p', {}, `You have done ${p.practice}% of the practice and passed ${p.tests}% of the Unit Tests of Stage ${lv}.`), el('a', { class: 'btn gold', href: '#checkout-' + g }, `Enrol · ${cardPrice()}`, el('span', { class: 'arr' }, ' →')));
+    const optional = p.keys.some(k => k > 20) ? (lv <= 2 ? 'In English, the grammar game is optional: it does not count here.' : lv >= 6 ? 'In English, Reading and Extra are optional: they do not count here.' : null) : null;   // PracticeLevels.counts
     const bar = (label, v) => el('div', { class: 'mvbar' }, el('span', {}, label), el('span', { class: 'pbar' }, el('i', { style: `width:${Math.min(100, v)}%` })), el('b', {}, `${v}% / ${Core.MOVE_ON}%`));
     return el('section', { class: 'card lockcard', id: 'stageLocked' }, el('h2', {}, `🔒 Cambridge ${Core.stageName(g)} is locked`),
       el('p', {}, `You are studying Stage ${lv}. You must finish ${Core.MOVE_ON}% of the practice and ${Core.MOVE_ON}% of the Unit Tests of Stage ${lv} before you can open a new stage.`),
-      bar('Practice done', p.practice), bar('Unit Tests passed', p.tests),
+      bar('Practice done', p.practice), bar('Unit Tests passed', p.tests), optional ? el('p', { class: 'muted', id: 'moveOnOptional' }, optional) : null,
       el('p', { id: 'moveOnLeft' }, el('b', {}, 'Still to do: '), [p.left.practice ? `${p.left.practice} practice question${p.left.practice === 1 ? '' : 's'}` : '', p.left.tests ? `${p.left.tests} Unit Test${p.left.tests === 1 ? '' : 's'}` : ''].filter(Boolean).join(' and ') + '.'),
       el('div', { class: 'btnrow' }, el('a', { class: 'btn primary small', href: '#stage-' + Core.STAGE }, `Back to my Stage ${lv}`, el('span', { class: 'arr' }, ' →'))));
   }
@@ -2916,12 +2918,11 @@
     UI.bank = Object.assign({}, DEF, { q: '', sort: 'id', n: 40, sel: {} }, UI.bank || {}); const F = UI.bank;
     if (F.unit !== Core.UNIT) { F.sel = {}; F.n = 40; F.unit = Core.UNIT; if (F.sec !== 'all' && !C.sections.some(s => s.id === F.sec)) F.sec = 'all'; }
     pageHero(`CAMBRIDGE ${Core.stageName(Core.STAGE).toUpperCase()} · ALL ${Core.unitCount()} UNITS`, 'Question Bank', `Every practice question of Cambridge ${Core.stageName(Core.STAGE)}, unit by unit. Choose a unit, then narrow the list with the filters. Tick questions to practise exactly the ones you want.`);
-    const doneIn = n => Object.values((Core.S.states[Core.unitId(n)] || {}).items || {}).filter(x => x && x.done).length;
     const strip = el('div', { class: 'bankunits' });
     const nudge = d => strip.scrollBy({ left: d * Math.max(220, strip.clientWidth * 0.8), behavior: 'smooth' });
     m.append(el('section', { class: 'card bkpick', id: 'bankUnits' }, el('div', { class: 'bkhead' }, el('b', { class: 'lex' }, 'Choose a unit'), el('span', { class: 'muted' }, `${Core.INDEX.units.filter(u => u.ready).length} units`), el('span', { class: 'grow' }),
       el('button', { type: 'button', class: 'bkarrow', 'aria-label': 'Earlier units', onclick: () => nudge(-1) }, '‹'), el('button', { type: 'button', class: 'bkarrow', 'aria-label': 'Later units', onclick: () => nudge(1) }, '›')), strip));
-    strip.append(...Core.INDEX.units.filter(u => u.ready).map(u => { const d = Math.min(doneIn(u.n), u.qs || 0), pct = u.qs ? Math.round(d / u.qs * 100) : 0;
+    strip.append(...Core.INDEX.units.filter(u => u.ready).map(u => { const d = PracticeLevels.countDone((Core.S.states[Core.unitId(u.n)] || {}).items, u.qs || 0), pct = u.qs ? Math.round(d / u.qs * 100) : 0;
         const b = el('button', { type: 'button', class: 'bunit' + (u.n === Core.UNO ? ' on' : ''), 'aria-pressed': String(u.n === Core.UNO), 'data-unit': u.n, onclick: () => { if (u.n === Core.UNO) return; F.sec = 'all'; F.obj = 'all'; b.classList.add('busy'); Loading.busy(b, Core.switchUnit(u.n)).then(() => render()); } },
           unitIcon(u.n), el('span', {}, el('b', {}, `Unit ${u.n}`), el('br'), el('small', { 'data-notr': '' }, u.t)), el('span', { class: 'bpct' }, el('span', { class: 'pbar' }, el('i', { style: `width:${pct}%` })), el('small', {}, `${d}/${u.qs}`)));
         return b; }));
@@ -2956,10 +2957,10 @@
     const SORT = { id: null, easy: (a, b) => rank(a) - rank(b), hard: (a, b) => rank(b) - rank(a), todo: (a, b) => (STATUS.done(a) ? 1 : 0) - (STATUS.done(b) ? 1 : 0), wrong: (a, b) => (STATUS.wrong(b) ? 1 : 0) - (STATUS.wrong(a) ? 1 : 0) };
 
     // ---- unit summary: how much is done, and one-tap sets ----
-    const nDone = ALL.filter(STATUS.done).length, nWrong = ALL.filter(STATUS.wrong).length, nMark = ALL.filter(STATUS.mark).length, pctU = ALL.length ? Math.round(nDone / ALL.length * 100) : 0;
+    const nDone = ALL.filter(STATUS.done).length, nWrong = ALL.filter(STATUS.wrong).length, nMark = ALL.filter(STATUS.mark).length, nOpt = ALL.filter(q => !PracticeLevels.counts(q.id)).length, pctU = ALL.length ? Math.round(nDone / ALL.length * 100) : 0;
     const quick = (id, n, label, sub, v) => el('button', { type: 'button', class: 'qbquick', id, 'data-v': v, onclick: () => { F.status = F.status === v ? 'all' : v; F.n = 40; update(); } }, el('b', {}, String(n)), el('span', {}, label), el('small', {}, sub));
     sumBox.append(el('div', { class: 'qbsum-l' }, el('span', { class: 'hl' }, `Unit ${Core.UNO}`), el('h2', { 'data-notr': '' }, C.unit.title),
-        el('p', {}, `${ALL.length} questions. Practicing here never changes your Core progress or test scores.`),
+        el('p', {}, `${ALL.length} questions${nOpt ? `, ${nOpt} of them optional` : ''}. Practicing here never changes your Core progress or test scores.`),
         el('div', { class: 'qbsum-bar' }, el('div', { class: 'pbar' + (pctU === 100 ? ' ok' : '') }, el('i', { style: `width:${pctU}%` })), el('b', {}, `${nDone} of ${ALL.length} done`))),
       el('div', { class: 'qbquicks' }, quick('qkTodo', ALL.length - nDone, 'Not done yet', 'Start with these', 'todo'), quick('qkWrong', nWrong, 'Got wrong before', 'Worth another try', 'wrong'), quick('qkMark', nMark, 'Bookmarked', 'Saved by you', 'mark')));
     // section and set as tabs (the same filters as the menus below)
@@ -4358,7 +4359,7 @@
     const qa = [['Who is Camday for?', 'Learners aged about 5–14 following Cambridge Primary or Lower Secondary Science, Mathematics or English (Stages 1 to 9), at an international or bilingual school or studying at home.'],
       ['Do I need an account?', 'Not to look around: from the home page you can open the first lesson of Unit 1 or Unit 3 of any course, with its practice. A free account opens Unit 3 and lesson 1.1 of your stage in all three subjects, and Sets A and B of the Progress Check and Checkpoint papers (or Papers 1 and 2). A plan opens every unit, the Unit Tests and all the papers of your subjects.'],
       ['Which stage should I choose?', 'The stage your school year is studying. When you sign up you can take a short quiz on the stage before, per subject, and see which units are not secure yet.'],
-      ['Can I study more than one stage?', 'One learner account studies one stage at a time, in one, two or all three subjects. When 70% of its practice is done and 70% of its Unit Tests are passed, you can move on to another stage.'],
+      ['Can I study more than one stage?', 'One learner account studies one stage at a time, in one, two or all three subjects. When 70% of its practice is done and 70% of its Unit Tests are passed, you can move on to another stage. Every practice question counts, except the optional ones in English: Reading and Extra in Stages 6 to 9, and the grammar game in Stages 1 and 2.'],
       ['Is it a subscription?', 'No. You pay once for 6 months or for 1 year, for one, two or all three subjects of your stage. Nothing renews by itself. When the plan ends the course closes; your progress is kept, and you can renew at any time.'],
       ['What is the difference between the two plans?', `Both open everything in the course: lessons, notes, practice, Unit Tests and exam papers, and the experiments and lesson books where a course has them. The 1-year plan costs ${OFF12}% less than two 6-month plans and adds Tutor Camday – an AI tutor you can ask about any lesson – and, in English, speaking practice with the Tutor.`],
       ['What is Tutor Camday?', 'An AI tutor inside the course, in the 1-year plan. It knows the lesson you are on, gives a hint first and helps you reach the answer yourself. It is closed during tests. In English lessons you can also speak with the Tutor: a short conversation, with feedback. A parent allows the AI first; from 16 the learner decides.'],

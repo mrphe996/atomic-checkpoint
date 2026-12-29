@@ -42,6 +42,9 @@ export async function buyer(auth, body, env, f) {
   if (!(await lr.json()).length) return fail(403, 'not_your_learner');
   const er = await db(`/rest/v1/enrolments?learner_id=eq.${learner}&status=eq.active&stage=in.(${stages.join(',')})&select=stage`);
   if (er.ok && (await er.json()).length) return fail(409, 'already_enrolled');
+  // another Stage opens with 70 % of the Unit Tests of the present one, as the page says (the database has the rule; MOVE-ON-02)
+  const mv = await db(`/rest/v1/rpc/may_open_level?p_learner=${learner}&p_level=${stages[0] % 10}`);
+  if (mv.ok && (await mv.json()) === false) return fail(409, 'stage_locked');
   return { user, learner, stages, term };
 }
 // the page the family came from, when it is ours
