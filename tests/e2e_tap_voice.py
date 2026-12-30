@@ -1,5 +1,5 @@
 """The tap rooms of English Stages 1-2: how a child's reading is heard and checked (MIC-TWO-01, HEAR-END-01, SELF-SAID-01).
-A stand-in recogniser answers what the test puts in window.__turn: { alts, err, never, slow }. An iPhone gives the microphone to one listener at a time."""
+A stand-in recogniser answers what the test puts in window.__turn: { alts, err, never, slow, ask: how long the browser's own question stands }. An iPhone gives the microphone to one listener at a time."""
 import os, sys
 from playwright.sync_api import sync_playwright
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
@@ -8,7 +8,7 @@ IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605
 FAKE = """window.__turn = {}; window.__gum = 0; window.__with = 0; window.__open = 0;
 window.SpeechRecognition = class { start() { const t = window.__turn; this.t = t; if (window.__open) window.__with++;
     const end = () => { if (this.over) return; this.over = 1; if (t.err) this.onerror && this.onerror({ error: t.err }); else if (t.alts) this.onresult && this.onresult({ results: [t.alts.map(x => ({ transcript: x }))] }); this.onend && this.onend(); };
-    this.end = end; if (!t.never && !t.slow) setTimeout(end, 200); }
+    this.end = end; setTimeout(() => { if (this.over) return; this.onstart && this.onstart(); if (!t.never && !t.slow) setTimeout(end, 200); }, t.ask || 0); }
   stop() { if (!this.t.never) setTimeout(this.end, 50); } abort() { if (this.over) return; this.over = 1; this.onerror && this.onerror({ error: 'aborted' }); this.onend && this.onend(); } };
 if (navigator.mediaDevices) { const g = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices); navigator.mediaDevices.getUserMedia = c => { window.__gum++; return g(c).then(s => { window.__open++; s.getTracks().forEach(t => { const f = t.stop.bind(t); t.stop = () => { window.__open--; f(); }; }); return s; }); }; }"""
 def room(b, ua=None):
@@ -50,6 +50,9 @@ with sync_playwright() as p:
     say(pg, {'alts': ['my birthday is on the third of June']}, 1200); ok(pg.evaluate(item, pg.k)[0], 'V9 A turn that was left does not block the next one')
     pg.close(); pg = room(b, IPHONE); pg.evaluate("window.__turn = { never: 1 }"); pg.click('.tp-mic'); pg.wait_for_timeout(15500); t = pg.inner_text('.tp-state')
     ok('does not answer' in t and pg.is_visible('.tp-star') and pg.query_selector('.tp-mic.on') is None, f'V10 A recogniser that never answers is given up ({t})'); pg.close()
+
+    pg = room(b, IPHONE); pg.evaluate("window.__turn = { ask: 12000, alts: ['my birthday is on the third of June'] }"); pg.click('.tp-mic'); pg.wait_for_timeout(1500); early = pg.inner_text('.tp-state'), pg.query_selector('.tp-mic.on') is None; pg.wait_for_timeout(12000)
+    ok('Get ready' in early[0] and early[1] and pg.evaluate(item, pg.k)[0], f'V14 The browser asks about the microphone for twelve seconds: the room does not say that it listens yet, and the reading counts afterwards ({early[0]})'); pg.close()
 
     pg = room(b); say(pg, {'alts': ['banana']}, 1200); ok(pg.is_visible('.tp-me'), 'V11 On a computer the child can still hear the own voice'); pg.wait_for_timeout(2600)
     say(pg, {}, 700); g = pg.evaluate('__gum'); pg.wait_for_timeout(2200); say(pg, {'alts': ['my birthday is on the third of June']}, 1500)

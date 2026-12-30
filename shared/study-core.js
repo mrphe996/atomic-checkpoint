@@ -89,10 +89,10 @@
   const even = q => { const n = ok => Math.max(...q.options.filter(o => !!o.ok === ok).map(o => o.t.length)); return n(true) <= n(false) * 1.2; };
   const room = s => (!s.rd || !s.rd.paras ? [] : [s.rd.first].concat(s.rd.close).filter(q => q && q.type === 'mcq' && even(q)).map(q => { const num = /paragraph/i.test(q.prompt + q.options.map(o => o.t).join());
     return Object.assign({}, q, { ctx: [s.rd.title].concat(s.rd.paras.map((p, i) => (num ? `${i + 1}. ` : '') + p)).join('\n') }); }));
-  // the questions of a unit in groups, one question is asked from each: English by skill (listening, reading a text, language; a choice of three or more, no typing), the other subjects by lesson.
+  // the questions of a unit in groups, one question is asked from each: English by skill (listening, reading a text, language; a choice of three to six, no typing), the other subjects by lesson.
   // Core questions; Practice where Core has fewer than two (reading: four, so that a quiz taken again has other texts), and for language, so that not every question asks why a sentence is right; for reading also the Reading rooms
   function quizSlots(pack, english) {
-    const S = pack.sections, can = l => (l || []).filter(q => askable(q) && (!english || q.type === 'mcq' && (q.tap || q.options.length > 2)));
+    const S = pack.sections, can = l => (l || []).filter(q => askable(q) && (!english || q.type === 'mcq' && (q.tap || q.options.length > 2 && q.options.length < 7)));
     const most = (of, min = 2) => { const a = of('req'); return a.length < min ? a.concat(of('prac')) : a; }, of = k => p => S.flatMap(s => can(s[p])).filter(q => skillOf(q) === k);
     return (english ? [most(of('L')), most(of('R'), 4).concat(S.flatMap(s => can(room(s)))), most(of('G'), 1e9)] : S.map(s => most(p => can(s[p])))).filter(l => l.length);
   }

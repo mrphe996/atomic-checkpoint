@@ -154,11 +154,10 @@
     const ownWord = why => { state(why, ' ', 'Say it aloud, then tap the star.'); const sb = host.querySelector('.tp-star'); sb.hidden = false; sb.dataset.self = '1'; };
     async function readAloud() {
       if (ear) { Primary.hearStop(); state('Checking…'); return; }   // the second tap: what was said so far counts
-      if (busy) return; busy = ear = true; const b = host.querySelector('.tp-mic'), q = Q(), t = q.tap || {}, words = t.show.split(/\s+/), my = ++turn; hush();
+      if (busy) return; busy = ear = true; const b = host.querySelector('.tp-mic'), q = Q(), t = q.tap || {}, words = t.show.split(/\s+/), my = ++turn; hush(); state('Get ready');   // the browser may ask about the microphone first, and starts to listen a moment after the tap
       let stream = null, chunks = [];
       if (!noRecorder) try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); recr = new MediaRecorder(stream); recr.ondataavailable = e => chunks.push(e.data); recr.start(); } catch (e) { stream = null; }
-      b.classList.add('on'); state('Listening… say it, then tap again.');
-      const h = await Primary.hear(Math.max(4000, words.length * 900 + 2500), () => { if (ear && my === turn) state('Checking…'); }); ear = false; b.classList.remove('on');
+      const h = await Primary.hear(Math.max(4000, words.length * 900 + 2500), on => { if (!ear || my !== turn) return; b.classList.toggle('on', on); state(on ? 'Listening… say it, then tap again.' : 'Checking…'); }); ear = false; b.classList.remove('on');
       if (stream) { if (recr.state === 'recording') recr.stop(); await new Promise(r => setTimeout(r, 150)); stream.getTracks().forEach(x => x.stop()); if (chunks.length) mine = URL.createObjectURL(new Blob(chunks, { type: recr.mimeType })); }
       if (my !== turn) return; busy = false;
       const me = host.querySelector('.tp-me'); if (me && mine) me.hidden = false;
