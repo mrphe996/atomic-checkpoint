@@ -13,7 +13,7 @@ def to_stage(pg, email, stage, w=1200):
     pg.select_option('#suYear', index=3); pg.select_option('#suGrade', index=3); pg.fill('#suSchool', 'Test School'); pg.click('#suNext2'); pg.wait_for_selector('.su-stage')
     pg.click(f'.su-stage[data-stage="{stage}"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,#suTerms')
 LOAD = """async k => { const idx = await (await fetch(`content/stage${k}.json`)).json(); window.__Q = {};
-  await Promise.all(idx.units.filter(u => u.ready).map(async u => (await (await fetch(`content/${u.id}.json`)).json()).sections.forEach(s => ['req', 'prac'].forEach(p => (s[p] || []).forEach(q => { __Q[q.id] = q; })))));
+  await Promise.all(idx.units.filter(u => u.ready).map(async u => StudyCore.quizSlots(await (await fetch(`content/${u.id}.json`)).json(), k > 20).flat().forEach(q => { __Q[q.id] = q; })));
   window.__ans = right => { const h = document.querySelector('.pl-q'), q = __Q[h.dataset.qid], n = h.querySelector('.numin'), i = (q.options || []).findIndex(o => !!o.ok === right);
     if (q.type === 'mcq') h.querySelector(`.opt[data-i="${i}"],.opt[data-oi="${i}"]`).click(); else if (n) { n.value = '987654'; n.dispatchEvent(new Event('input', { bubbles: true })); } return q.id; }; }"""
 def start_quiz(pg, k):
@@ -93,7 +93,7 @@ with sync_playwright() as p:
             pg.click('.plbox .lstn-play'); pg.wait_for_timeout(900); a = rec(); pg.click('#plNext'); pg.wait_for_timeout(300); off = pg.evaluate("Primary.current()"); pg.click('#plBack'); pg.wait_for_timeout(300); pg.click('.plbox .lstn-play'); pg.wait_for_timeout(900)
             ok(a and off is None and rec(), 'Q5 A recording plays, stops with its question and plays again when the learner comes back')
         pg.evaluate('r => __ans(r)', i < 14); pg.click('#plNext')
-    ok(decks == 9 and texts >= 4 and not lone, f'Q6 English 8: a recording with a button in every unit ({decks}), texts to read ({texts}), nothing without its sound or text {lone}')
+    ok(decks == 9 and texts == 9 and not lone, f'Q6 English 8: in every unit a recording with its button and a text to read ({decks}, {texts}), nothing without its sound or text {lone}')
     ok(percent(pg) == 52 and 'You can start Stage 9' in pg.inner_text('#plAdvice') and len(pg.query_selector_all('.pl-row.low')) == 4, f'Q7 14 of 27 right is 52%: Stage 9, with the weak units named ({percent(pg)}%)')
     pg.click('#plAgain'); pg.wait_for_selector('#plNext'); [(pg.evaluate('r => __ans(r)', i < 13), pg.click('#plNext')) for i in range(27)]; pg.wait_for_selector('#plScore')
     ok(percent(pg) == 48 and 'Stage 8 again first' in pg.inner_text('#plAdvice'), f'Q8 Taken again, 13 of 27 is 48%: Stage 8 first ({percent(pg)}%)')

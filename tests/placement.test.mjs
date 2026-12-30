@@ -1,5 +1,5 @@
 // The placement quiz of the sign-up (web/app.js, placement): which questions it may ask and what their answers say.
-// It once asked learners to speak where nothing listened, gave no sound to listening questions and counted what could not be answered as wrong (PLACE-ASK-01, PLACE-MARK-01).
+// It asks what its page can show and mark, and tells right, wrong, left open and lost apart (PLACE-ASK-01, PLACE-MARK-01).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -17,13 +17,14 @@ test('PLACE-ASK-01: every question the quiz can ask has its choice, its recordin
     for (const u of U) {
       const pack = J(`${u.id}.json`), slots = SC.quizSlots(pack, eng), at = `${k} unit ${u.n}`;
       assert.equal(SC.quizPick(pack, n, eng, same).length, n, at);
-      if (eng) assert.deepEqual([...new Set(slots.map(l => skill(l[0])))].sort().filter(x => x !== 'R'), ['G', 'L'], `${at}: listening and language`);
+      if (eng) { assert.deepEqual(slots.map(l => [...new Set(l.map(skill))].join()), ['L', 'R', 'G'], `${at}: listening, reading, language`); assert.ok(slots[1].length > 3, `${at}: other texts when the quiz is taken again`); }
       for (const q of new Set(slots.flat())) {
         const w = `${at} ${q.id}`;
         assert.ok(!['say', 'explain', 'para', 'repeat'].includes(q.type) && !q.teacher && !q.audio, w);
         if (q.options) assert.ok(q.options.length > 1 && (q.type !== 'mcq' || q.options.filter(o => o.ok).length === 1), `${w}: a choice with one right answer`);
         if (q.listen) { assert.match(q.listen.audio, /^media\//, `${w}: a recording without an account`); assert.ok(fs.statSync(new URL('../web/' + q.listen.audio, import.meta.url)).size > 4000, w); }
-        assert.doesNotMatch(SC.quizAsk(q).replace(/“[^”]*”/g, ''), /\bthe (lesson|video)\b|^(Listen|Read) .*\bagain\b/i, `${w}: nothing that was shown before`);
+        assert.doesNotMatch(SC.quizAsk(q).replace(/“[^”]*”/g, ''), /\bthe (lesson|video)\b|^(Listen|Read)\b[^.?!]*\bagain\b/i, `${w}: nothing that was shown before`);
+        if (/\bparagraph \d/i.test([q.prompt, ...(q.options || []).map(o => o.t)].join()) && /e\d\d$/.test(q.id)) assert.match(q.ctx, /\n1\. .*\n2\. /, `${w}: the paragraphs have their numbers`);
         if (eng) assert.equal(q.type, 'mcq', w);
         if (q.type === 'mcq') q.options.forEach((o, i) => assert.equal(G.grade(q, i).ok, !!o.ok, w));
       }

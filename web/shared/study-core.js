@@ -85,17 +85,21 @@
   const skillOf = q => { const part = (q.tap || {}).part; return q.listen || part === 'listen' ? 'L' : part === 'read' || (q.ctx || '').length >= 200 ? 'R' : 'G'; };
   // a question asked alone does not say "again"
   const quizAsk = q => q.prompt.replace(/^Listen again\b/, 'Listen to the recording').replace(/^(Read (?:“[^”]*”|[^“.:])*?) again(?=[.:,])/, '$1');
-  // the questions of a unit in groups, one question is asked from each: English by skill (listening, reading a text, language; a choice, no typing), the other subjects by lesson.
-  // Core questions; Practice where Core has fewer than two, and for language, so that not every question asks why a sentence is right
+  // the Reading room of a lesson (Stages 6–9) has a text with questions about it: here the text stands above its question, with numbers where the question names a paragraph. Only questions whose choices are about equally long
+  const even = q => { const n = ok => Math.max(...q.options.filter(o => !!o.ok === ok).map(o => o.t.length)); return n(true) <= n(false) * 1.2; };
+  const room = s => (!s.rd || !s.rd.paras ? [] : [s.rd.first].concat(s.rd.close).filter(q => q && q.type === 'mcq' && even(q)).map(q => { const num = /paragraph/i.test(q.prompt + q.options.map(o => o.t).join());
+    return Object.assign({}, q, { ctx: [s.rd.title].concat(s.rd.paras.map((p, i) => (num ? `${i + 1}. ` : '') + p)).join('\n') }); }));
+  // the questions of a unit in groups, one question is asked from each: English by skill (listening, reading a text, language; a choice of three or more, no typing), the other subjects by lesson.
+  // Core questions; Practice where Core has fewer than two (reading: four, so that a quiz taken again has other texts), and for language, so that not every question asks why a sentence is right; for reading also the Reading rooms
   function quizSlots(pack, english) {
-    const S = pack.sections, can = l => (l || []).filter(q => askable(q) && (!english || q.type === 'mcq'));
-    const most = (of, all) => { const a = of('req'); return a.length > 1 && !all ? a : a.concat(of('prac')); };
-    return (english ? ['L', 'R', 'G'].map(k => most(p => S.flatMap(s => can(s[p])).filter(q => skillOf(q) === k), k === 'G')) : S.map(s => most(p => can(s[p])))).filter(l => l.length);
+    const S = pack.sections, can = l => (l || []).filter(q => askable(q) && (!english || q.type === 'mcq' && (q.tap || q.options.length > 2)));
+    const most = (of, min = 2) => { const a = of('req'); return a.length < min ? a.concat(of('prac')) : a; }, of = k => p => S.flatMap(s => can(s[p])).filter(q => skillOf(q) === k);
+    return (english ? [most(of('L')), most(of('R'), 4).concat(S.flatMap(s => can(room(s)))), most(of('G'), 1e9)] : S.map(s => most(p => can(s[p])))).filter(l => l.length);
   }
   // per groups, each in the order to try (the first may have lost its recording), from different lessons where the unit has them; too few groups: the last one is asked twice.
   // mix(list): the list in a random order
   function quizPick(pack, per, english, mix) {
-    const all = quizSlots(pack, english), slots = (english ? all : mix(all)).slice(0, per), met = new Set(), lesson = q => pack.sections.findIndex(s => (s.req || []).concat(s.prac || []).includes(q));
+    const all = quizSlots(pack, english), slots = (english ? all : mix(all)).slice(0, per), met = new Set(), lesson = q => pack.sections.findIndex(s => (s.req || []).concat(s.prac || [], room(s)).some(x => x.id === q.id));
     while (slots.length && slots.length < per) slots.push(slots[slots.length - 1]);
     return slots.map(l => { const m = mix(l), k = m.findIndex(q => !met.has(lesson(q))); if (k > 0) m.unshift(...m.splice(k, 1)); met.add(lesson(m[0])); return m; });
   }
