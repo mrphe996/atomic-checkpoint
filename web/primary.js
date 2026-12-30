@@ -11,17 +11,19 @@
   const tell = (key, state, a) => document.dispatchEvent(new CustomEvent('cam-audio', { detail: { key, state, t: a ? a.currentTime : 0, d: a && isFinite(a.duration) ? a.duration : 0 } }));
   function stop() { want++; if (playing) { const k = playing.key; try { playing.pause(); } catch (e) { } playing = null; tell(k, 'end'); } try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) { } }
   // one player for every recording, for the guide of the tap rooms and the words of the games: an iPhone lets a player sound by itself only when a tap has started that same player before (IOS-VOICE-01)
-  const box = new Audio(); A.voice = url => { box.onplay = box.ontimeupdate = box.onpause = box.onended = box.onerror = null; box.src = url; box.playbackRate = 1; return box; };
+  const box = new Audio(); A.voice = url => { box.onplaying = box.ontimeupdate = box.onpause = box.onended = box.onerror = null; box.src = url; box.playbackRate = 1; return box; };
   function start(url, rate, key) {
     try { if (playing) { const k = playing.key; playing.pause(); tell(k, 'end'); } const a = A.voice(url); a.playbackRate = rate; a.preservesPitch = true; a.key = key; playing = a;
-      a.onplay = () => tell(key, 'play', a); a.ontimeupdate = () => tell(key, 'time', a); a.onpause = () => tell(key, 'end', a);
+      a.onplaying = () => tell(key, 'play', a); a.ontimeupdate = () => tell(key, 'time', a); a.onpause = () => tell(key, 'end', a);
       a.onended = () => { if (playing === a) playing = null; tell(key, 'end', a); }; return a.play().then(() => true, () => { tell(key, 'end'); return false; }); } catch (e) { return Promise.resolve(false); }   // true: the recording has started
   }
   // resolves true: the recording has started; false: it did not, and the caller shows why (A.missed); null: the learner has moved on. words: the voice of the device reads them instead (NO-SOUND-01)
   function play(src, rate = 1, words) {
     const t = ++want; if (playing) { try { playing.pause(); } catch (e) { } }
     const on = /^cup:/.test(src) ? window.Backend.audioUrl(src.slice(4)).then(u => t === want && start(u, rate, src), () => false) : start(src, rate, src);   // licensed audio: not started if the learner moved on while it loaded
-    return on.then(ok => ok || (t !== want ? null : words ? window.QE.speak(words) : false));
+    const read = () => { if (!words) return false; tell(src, 'play'); return window.QE.speak(words); };
+    // a recording that is not there after 12 seconds is given up: nobody waits for ever, and it does not sound later by itself (SOUND-WAIT-01)
+    return Promise.race([on, new Promise(res => setTimeout(res, 12000, 'late'))]).then(ok => (ok === true ? ok : t !== want ? null : (ok === 'late' && stop(), read())));
   }
   // why nothing is heard: the licensed recordings open with an account
   A.missed = src => el('p', { class: 'nosound' }, ...(/^cup:/.test(src) && !(window.Core && Core.S.me) ? ['This recording plays with a free account. ', el('a', { href: '#signup' }, 'Sign up free')] : ['The recording did not start. Check the internet, then try again.']));

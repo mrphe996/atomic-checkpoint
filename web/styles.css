@@ -2088,6 +2088,7 @@ body:has(.isle-sea){overflow-x:hidden}
 .lstn-wave{flex:1;min-width:90px;height:34px;display:flex;align-items:center;gap:3px}
 .lstn-wave i{flex:1;max-width:6px;background:#5B8DEF;border-radius:3px;transform:scaleY(.35);transition:transform .3s}
 .lstn.on .lstn-wave i{animation:lstnWave .8s ease-in-out infinite alternate;background:#FFE555}
+.lstn.wait .lstn-art,.lstn.wait .lstn-wave i{animation:none}
 @keyframes lstnWave{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
 .lstn-time{color:#fff;font:700 13px Outfit,sans-serif;font-variant-numeric:tabular-nums}
 .lstn-deck small,.lstn-deck .muted{color:#DCE6F5}
@@ -2161,6 +2162,8 @@ body:has(.isle-sea){overflow-x:hidden}
 .plbox-body .pl-qn{display:inline;font-size:17px}.plbox-body .pl-un{display:inline;margin-left:8px}.plbox-body .pl-qn~.qp{margin:14px 0 8px}
 .plbox-body .btnrow{flex-wrap:wrap}
 .pl-lowp{color:#B4471F}
+.pl-row.off b{font-weight:400}#plSkills{margin-bottom:0;padding-bottom:12px;border-bottom:1px solid #D5DEEA}
+#suOwn{margin-top:10px}.pl-sum{display:grid;gap:12px;margin:16px 0;padding:0;list-style:none}.pl-sum li{padding-inline-start:12px;border-inline-start:4px solid #1F9D5C}.pl-sum li.low{border-color:#E0663A}.pl-sum li>span{display:block}
 /* show your working (steps questions) */
 .stepsbox{display:grid;gap:8px;margin-top:10px;padding:12px 14px;border:1.5px solid #D5DEEA;border-radius:12px;background:#FAFCFF}
 .stepl{margin:0;padding-left:26px;list-style:none;counter-reset:line}.stepl li{position:relative;counter-increment:line}.stepl li+li{margin-top:8px}

@@ -376,19 +376,19 @@
   function listenDeck(o) {
     const root = el('section', { class: 'lstn', 'aria-label': 'Listening' });
     const btnL = (n, t) => [pic(n, 30), el('span', {}, t)];
-    const on = v => { root.classList.toggle('on', v); pb.replaceChildren(...btnL(v ? 'sympause' : 'play', v ? 'Pause' : (o.label || 'Listen'))); pb.setAttribute('aria-pressed', String(v)); if (!v) time.textContent = ''; };
+    const on = (v, wait) => { root.classList.toggle('on', v); root.classList.toggle('wait', !!wait); pb.replaceChildren(...btnL(v ? wait ? 'hourglass' : 'sympause' : 'play', v ? wait ? 'Loading…' : 'Pause' : (o.label || 'Listen'))); pb.setAttribute('aria-pressed', String(v)); if (!v) time.textContent = ''; };
     const fmt = x => Math.floor(x / 60) + ':' + String(Math.floor(x % 60)).padStart(2, '0');
     const time = el('span', { class: 'lstn-time', 'aria-hidden': 'true' });
     const stopAll = () => { if (window.Primary) Primary.stop(); else if ('speechSynthesis' in window) speechSynthesis.cancel(); on(false); };
-    let heard = 0;   // a recording that never starts (no network, not signed in) must not leave the panel 'playing'
-    const sorry = el('div', { role: 'status' });   // … and the panel says why
-    const go = rate => { if (root.classList.contains('on')) return stopAll(); if (o.allow && !o.allow()) return; on(true); sorry.replaceChildren(); const n = heard;
-      Promise.resolve(o.play(rate)).then(r => { if (r === 'spoken-end' || r === false) on(false); if (r === false) sorry.append(window.Primary.missed(o.key)); }); if (o.key) setTimeout(() => { if (heard === n) on(false); }, 6000); };
+    const sorry = el('div', { role: 'status' });   // a recording that does not start (no network, not signed in): the panel says why
+    // the panel says that it loads until the first sound is there (SOUND-WAIT-01); a recording that never comes is given up in Primary.play
+    const go = rate => { if (root.classList.contains('on')) return stopAll(); if (o.allow && !o.allow()) return; on(true, !!o.key); sorry.replaceChildren();
+      Promise.resolve(o.play(rate)).then(r => { if (r === 'spoken-end' || r === false) on(false); if (r === false) sorry.replaceChildren(window.Primary.missed(o.key)); }); };
     const pb = el('button', { type: 'button', class: 'lstn-play listen', onclick: () => go(1) }, ...btnL('play', o.label || 'Listen'));
     const slow = o.noSlow ? null : el('button', { type: 'button', class: 'lstn-slow', onclick: () => go(o.slowRate || 0.75) }, ...btnL('tortoise', 'Slowly'));
     const wave = el('div', { class: 'lstn-wave', 'aria-hidden': 'true' }, ...Array.from({ length: 18 }, (_, i) => el('i', { style: `animation-delay:${(i * 0.07).toFixed(2)}s;height:${[30, 55, 80, 45, 95, 60, 35, 70, 100, 50, 75, 40, 90, 55, 30, 65, 85, 45][i]}%` })));
     if (o.key) {   // the book recording: follow its playing state
-      const h = e => { const d = e.detail; if (d.key !== o.key) { if (d.state === 'play') on(false); return; } heard++; if (d.state === 'play') on(true); else if (d.state === 'end') on(false); else if (d.d) time.textContent = fmt(d.t) + ' / ' + fmt(d.d); };
+      const h = e => { const d = e.detail; if (d.key !== o.key) { if (d.state === 'play') on(false); return; } if (d.state === 'play') on(true); else if (d.state === 'end') on(false); else if (d.d) time.textContent = fmt(d.t) + ' / ' + fmt(d.d); };
       document.addEventListener('cam-audio', h); new MutationObserver((_, ob) => { if (!root.isConnected) { document.removeEventListener('cam-audio', h); ob.disconnect(); } }).observe(document.body, { childList: true, subtree: true });
     }
     const head = el('div', { class: 'lstn-top' }, el('span', { class: 'lstn-art' }, pic('headphones', 72)),
@@ -620,8 +620,8 @@
     const CE = window.CamEmoji, m = CE && String(e).match(CE.RE), names = m && m.map(CE.name);
     if (names && names.every(n => n && Art.has(n)) && !String(e).replace(CE.RE, '').trim()) { sp.classList.add('drawn'); if (names.length > 1) sp.classList.add('n' + Math.min(names.length, 3)); sp.innerHTML = names.map(n => Art.svg(n, names.length > 1 ? 80 : 120)).join(''); return sp; }
     sp.textContent = e; return sp; }
-  // resolves 'spoken-end' when the browser voice has finished (a listening panel then stops its wave)
-  function speak(t) { return new Promise(res => { try { const ss = window.speechSynthesis; if (!ss) return res('spoken-end'); ss.cancel(); const u = new SpeechSynthesisUtterance(String(t).replace(/\*\*/g, '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ')); u.lang = 'en-GB'; u.rate = 0.82; const v = ss.getVoices().find(x => /en-GB/i.test(x.lang)); if (v) u.voice = v; u.onend = u.onerror = () => res('spoken-end'); ss.speak(u); } catch (e) { res('spoken-end'); } }); }
+  // resolves 'spoken-end' when the browser voice has finished (a listening panel then stops its wave), false when this device has said nothing (NO-SOUND-01)
+  function speak(t) { return new Promise(res => { let said = false; const end = () => res(said ? 'spoken-end' : false); try { const ss = window.speechSynthesis; if (!ss) return end(); ss.cancel(); const u = new SpeechSynthesisUtterance(String(t).replace(/\*\*/g, '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ')); u.lang = 'en-GB'; u.rate = 0.82; const v = ss.getVoices().find(x => /en-GB/i.test(x.lang)); if (v) u.voice = v; u.onstart = () => { said = true; }; u.onend = u.onerror = end; ss.speak(u); setTimeout(() => said || end(), 4000); } catch (e) { end(); } }); }
   // the "Check my working" button: take or choose a photo, shrink it, send it, show the teacher-style reply under the question
   const WMSG = { plan: 'Checking your working from a photo is part of the 1-year plan.', limit: 'You have used today’s photo checks. Try again tomorrow.', off: 'Photo checks are not switched on yet.', consent: 'Photos are switched off. A parent can allow them in Settings.', busy: 'The photo could not be read right now. Please try again.' };
   function shrink(file) { return new Promise((ok, no) => { const im = new Image(), u = URL.createObjectURL(file);

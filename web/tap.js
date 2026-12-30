@@ -9,10 +9,10 @@
   const slug = t => t.toLowerCase().replace(/[‘’“”]/g, '').replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
   let now = null;
   const hush = () => { if (now) { const f = now.onpause; now.onpause = now.onended = null; now.pause(); now = null; if (f) f(); } if (window.Primary) Primary.stop(); };
-  const say = t => silent() ? Promise.resolve() : new Promise(res => {
-    hush(); let done = false, aloud = false; const fin = () => { if (!done) { done = true; res(); } };
-    const lost = e => { if (e && e.name === 'NotAllowedError') return fin(); if (done || aloud) return; aloud = true; QE.speak(t).then(fin); };   // the clip does not come: the voice of the device says it. Not allowed: the browser waits for a tap
-    const a = now = Primary.voice(clips() + slug(t) + '.mp3'); a.onended = a.onpause = fin; a.onerror = () => lost();
+  const say = (t, heard) => silent() ? Promise.resolve() : new Promise(res => {
+    hush(); let done = false, aloud = false, began = null; const fin = () => { if (!done) { done = true; res(began); } };   // true: it was heard; false: neither the clip nor the device said it; null: cut short, or still on its way
+    const lost = e => { if (e && e.name === 'NotAllowedError') return fin(); if (done || aloud) return; aloud = true; QE.speak(t).then(x => { began = x !== false; fin(); }); };   // the clip does not come: the voice of the device says it. Not allowed: the browser waits for a tap
+    const a = now = Primary.voice(clips() + slug(t) + '.mp3'); a.onplaying = () => { began = true; if (heard) heard(true); }; a.onended = a.onpause = fin; a.onerror = () => lost();
     setTimeout(fin, 3000 + t.length * 200);   // a clip that never loads must not stall the turn
     a.play().catch(lost);
   });
@@ -294,7 +294,8 @@
   // One Unit Test question for Stage 1, in the same look as the practice room (no marking here: the choice is saved and the paper is marked on the server).
   // q.tap.part: listen (book recording), hear (the guide says a word), read (read the words, tap the picture), look (look at the picture, tap the word)
   const TEST_SAY = { listen: 'Listen, and tap the picture.', hear: 'Listen, and tap the picture.', read: 'Read, and tap the picture.', look: 'Look, and tap the word.', gram: 'Look, and tap the word.' };
-  function testCard(q, resp, pick) {
+  // heard(x): what became of the word to hear – 'wait': asked for, not there yet; true; false: it did not come, and the card says so
+  function testCard(q, resp, pick, heard = () => { }) {
     const t = q.tap || {}, box = document.createElement('div'); box.className = 'tp-room tp-test';
     const top = `<div class="bar">${btn('spk', 'Listen again', I.spk)}${q.audio ? btn('spk bk', 'Play the recording', I.book) : ''}</div>`;
     const words = (t.part === 'read' || t.part === 'gram' || t.part === 'look' && t.show !== q.prompt) && t.show ? `<p class="tp-words" data-notr>${t.part === 'gram' ? gap(t.show) : plain(t.show)}</p>` : '';
@@ -306,9 +307,10 @@
     letters(box);
     if (q.fig && window.QE && QE.figure) { const fb = document.createElement('div'); fb.className = 'tp-fig'; fb.append(QE.figure(q.fig)); box.querySelector('.opts').before(fb); queueMicrotask(() => fit(fb)); }   // measured once the page holds the card
     let turn = 0;   // a guide who is cut short (the next question, the book button, a second tap) says nothing more
-    const speak = async () => { if (silent()) return voiceQ(q); const my = ++turn, on = () => my === turn && box.isConnected;
-      if (on()) await say(TEST_SAY[t.part] || TEST_SAY.hear);
-      if (on() && t.say && /^(hear|listen)$/.test(t.part)) await say(t.say);
+    const speak = async () => { if (silent()) return voiceQ(q); const my = ++turn, on = () => my === turn && box.isConnected, word = t.say && /^(hear|listen)$/.test(t.part), got = v => { heard(v); const m = box.querySelector('.nosound'); if (v === false && !m) box.prepend(Primary.missed('')); else if (v === true && m) m.remove(); };
+      if (word) got('wait');
+      if (on()) { const ok = await say(TEST_SAY[t.part] || TEST_SAY.hear); if (word && ok === false && on()) got(false); }
+      if (on() && word) { const ok = await say(t.say, got); if (ok) got(true); else if (on()) got(false); }
       if (on() && t.say && t.part === 'listen' && q.audio) recording(q, box); };
     box.querySelector('.spk').onclick = speak;
     const bk = box.querySelector('.bk'); if (bk) bk.onclick = () => { turn++; hush(); recording(q, box); };

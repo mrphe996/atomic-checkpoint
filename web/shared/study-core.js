@@ -2,9 +2,9 @@
    schedule (Leitner boxes), the "Today" list and the placement quiz. Pure functions; the page (web/app.js) fetches and saves.
    Used by: web/app.js, tests/study-core.test.mjs, tests/placement.test.mjs. */
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory();
-  else root.StudyCore = factory();
-})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./practice-levels.js'));
+  else root.StudyCore = factory(root.PracticeLevels);
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (PL) {
   const GAP = [0, 1, 3, 7, 16, 35];   // days until a card comes back, by box; past box 5 the card is learnt
   const DAILY = 15;                     // cards per day, so a long break does not bring back a wall of cards
   const day = (d = new Date()) => Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5);   // the learner's own calendar day
@@ -80,36 +80,65 @@
   // "Say it" and "Spell it" of Stages 1–2 belong to the tap room, which hears or spells them
   const oneAnswer = q => !!q.options && q.options.length < 2;
   // what the quiz can show and mark by itself: no speaking or writing, no recording that needs an account (cup:), nothing that leans on a lesson or a text that does not stand there (PLACE-ASK-01)
-  const leans = q => { const own = q.prompt.replace(/“[^”]*”/g, ''); return /\bthe (lesson|video)\b/i.test(own) || !q.ctx && !q.listen && /^Read .*\b(again|once more)\b|\bin the poem\b/i.test(own); };
-  const askable = q => !['say', 'explain', 'para', 'repeat'].includes(q.type) && !oneAnswer(q) && !q.audio && !q.teacher && !(q.listen && !/^media\//.test(q.listen.audio || '')) && !leans(q);
-  const skillOf = q => { const part = (q.tap || {}).part; return q.listen || part === 'listen' ? 'L' : part === 'read' || (q.ctx || '').length >= 200 ? 'R' : 'G'; };
+  const leans = q => { const own = q.prompt.replace(/“[^”]*”/g, ''); return /\bthe (lesson|video)\b/i.test(own) || !q.ctx && !q.listen && (/^Read .*\b(again|once more)\b|\bin the poem\b/i.test(own) || /\bparagraph \d/i.test(own + (q.hint || ''))); };
+  const askable = q => !['say', 'explain', 'para', 'repeat', 'steps', 'sim'].includes(q.type) && !oneAnswer(q) && !q.audio && !q.teacher && !(q.listen && !/^media\//.test(q.listen.audio || '')) && !leans(q);
+  // the skill an English question tests: a recording, a text of 200 letters and more, or the language. Marked as reading or reasoning and without such a text it is none of the three (PLACE-SKILL-01)
+  const skillOf = q => { const part = (q.tap || {}).part; return q.listen || part === 'listen' ? 'L' : part === 'read' || (q.ctx || '').length >= 200 ? 'R' : /^(?:Reading|Reasoning|Inference|Listening)/.test(q.skill || '') ? '' : 'G'; };
+  // E, M or H (practice-levels.js). Courses without levels of their own (Stages 1–6) call every short question Easy: a problem in words, 60 letters and more, out of their Practice is Medium here
+  const levelIn = (q, pool) => { const l = PL.levelOf(q, pool); return l === 'E' && !q.lvl && pool === 'prac' && q.prompt.length > 59 ? 'M' : l; };
+  const QUICK = new Set(['mcq', 'num', 'multi', 'expr', 'order', 'match', 'grid']);   // a problem of the quiz is answered in one go: no table to fill, no graph to plot
   // a question asked alone does not say "again"
-  const quizAsk = q => q.prompt.replace(/^Listen again\b/, 'Listen to the recording').replace(/^(Read (?:“[^”]*”|[^“.:])*?) again(?=[.:,])/, '$1');
+  const quizAsk = q => q.prompt.replace(/^\* Advanced\.\s*/, '').replace(/^Listen again\b/, 'Listen to the recording').replace(/^(Read (?:“[^”]*”|[^“.:])*?) again(?=[.:,])/, '$1');
   // the Reading room of a lesson (Stages 6–9) has a text with questions about it: here the text stands above its question, with numbers where the question names a paragraph. Only questions whose choices are about equally long
   const even = q => { const n = ok => Math.max(...q.options.filter(o => !!o.ok === ok).map(o => o.t.length)); return n(true) <= n(false) * 1.2; };
   const room = s => (!s.rd || !s.rd.paras ? [] : [s.rd.first].concat(s.rd.close).filter(q => q && q.type === 'mcq' && even(q)).map(q => { const num = /paragraph/i.test(q.prompt + q.options.map(o => o.t).join());
     return Object.assign({}, q, { ctx: [s.rd.title].concat(s.rd.paras.map((p, i) => (num ? `${i + 1}. ` : '') + p)).join('\n') }); }));
-  // the questions of a unit in groups, one question is asked from each: English by skill (listening, reading a text, language; a choice of three to six, no typing), the other subjects by lesson.
-  // Core questions; Practice where Core has fewer than two (reading: four, so that a quiz taken again has other texts), and for language, so that not every question asks why a sentence is right; for reading also the Reading rooms
+  /* the questions of a unit by what they are for. English: L listening, R reading a text, G grammar and words, each a choice of three to six, no typing. The other subjects: E easy, M a problem that uses the same ideas, H a hard one.
+     Core questions first, then Practice; the Reading rooms for reading, the Extension for the hard ones. A list with few questions takes the next source too, so that a quiz taken again asks others */
   function quizSlots(pack, english) {
-    const S = pack.sections, can = l => (l || []).filter(q => askable(q) && (!english || q.type === 'mcq' && (q.tap || q.options.length > 2 && q.options.length < 7)));
-    const most = (of, min = 2) => { const a = of('req'); return a.length < min ? a.concat(of('prac')) : a; }, of = k => p => S.flatMap(s => can(s[p])).filter(q => skillOf(q) === k);
-    return (english ? [most(of('L')), most(of('R'), 4).concat(S.flatMap(s => can(room(s)))), most(of('G'), 1e9)] : S.map(s => most(p => can(s[p])))).filter(l => l.length);
+    const S = pack.sections, get = (pool, f) => S.flatMap(s => (s[pool] || []).filter(q => askable(q) && f(q, pool))), upTo = (n, ...from) => from.reduce((a, f) => (a.length < n ? a.concat(f()) : a), []);
+    if (english) {
+      const can = q => q.type === 'mcq' && (q.tap || q.options.length > 2 && q.options.length < 7), of = k => pool => get(pool, q => can(q) && skillOf(q) === k), L = of('L'), R = of('R'), G = of('G');
+      return { L: upTo(2, () => L('req'), () => L('prac')), R: upTo(4, () => R('req'), () => R('prac')).concat(S.flatMap(s => room(s).filter(q => askable(q) && can(q)))), G: G('req').concat(G('prac')) };
+    }
+    const at = (l, quick) => pool => get(pool, (q, p) => levelIn(q, p) === l && (!quick || QUICK.has(q.type))), E = at('E'), M = at('M', true), H = at('H', true), hard = () => H('req').concat(H('prac')), medium = () => M('req').concat(M('prac'));
+    const cards = S.some(s => (s.req || []).some(q => q.tap));   // the cards of Stages 1 and 2 are Easy or Hard, hardly any is Medium
+    return { E: upTo(6, () => E('req'), () => E('prac')), M: upTo(3, () => medium().concat(cards ? hard() : []), () => E('prac')), H: upTo(3, hard, () => H('adv')) };
   }
-  // per groups, each in the order to try (the first may have lost its recording), from different lessons where the unit has them; too few groups: the last one is asked twice.
-  // mix(list): the list in a random order
-  function quizPick(pack, per, english, mix) {
-    const all = quizSlots(pack, english), slots = (english ? all : mix(all)).slice(0, per), met = new Set(), lesson = q => pack.sections.findIndex(s => (s.req || []).concat(s.prac || [], room(s)).some(x => x.id === q.id));
-    while (slots.length && slots.length < per) slots.push(slots[slots.length - 1]);
-    return slots.map(l => { const m = mix(l), k = m.findIndex(q => !met.has(lesson(q))); if (k > 0) m.unshift(...m.splice(k, 1)); met.add(lesson(m[0])); return m; });
+  /* what each unit is asked. English: listening, reading, language. The other subjects: an easy question and a problem, and in a quarter of the units, drawn by lot, a hard one as well; up to nine units have three questions each.
+     So every draw has the same number of each kind, and the easy ones alone stay below half: they do not open the next Stage (PLACE-LEVEL-01) */
+  function quizPlan(slots, english, mix) {
+    if (english) return slots.map(() => 'LRG'); const n = slots.length, hard = new Set(mix(slots.map((s, i) => i).filter(i => slots[i].H.length > 1)).slice(0, Math.round(n / 4))); let k = 0;
+    return slots.map((s, i) => 'EM' + (hard.has(i) ? 'H' : n < 10 ? 'ME'[k++ % 2] : ''));
   }
-  // rows: [{ n, t, s }], s = right, wrong, blank (left open) or lost (a sound or a picture did not come, or it could not be marked: neither for nor against the learner).
+  // [the whole question, its words alone]: courses ask some questions again in another lesson, with the same words and the same choices or answer (PLACE-TWICE-01)
+  const flat = s => String(s == null ? '' : s).replace(/^\* Advanced\.\s*/, '').toLowerCase().replace(/[−–]/g, '-').replace(/[\s.,!?…:;()‘’“”"']+/g, ' ').trim();
+  const quizKey = q => { const words = flat([q.prompt, (q.tap || {}).show, q.ctx, (q.listen || {}).audio].join(' ')); return [JSON.stringify([words, (q.options || []).map(o => flat(o.t)).sort(), q.pairs, q.items, q.rows, q.answer, q.expr, q.accept, q.pts]), words]; };
+  /* a whole quiz: [{ u, k, q }], u the number of the unit in packs, k the letter of its plan. In a unit the questions come from different lessons where it has them; in the quiz none comes twice, and the same words only when nothing else is left.
+     there(q): has its recording come? With none left q is null, and the place counts as lost (PLACE-SOUND-01). mix(list): the list in a random order */
+  async function quizDraw(packs, english, mix, there = () => true) {
+    const slots = packs.map(p => quizSlots(p, english)), plan = quizPlan(slots, english, mix), seen = new Set();
+    const take = async list => { for (const fresh of [true, false]) for (const q of list) { const [all, words] = quizKey(q); if (seen.has(all) || fresh && seen.has(words)) continue; seen.add(all).add(words); if (await there(q)) return q; } return null; };
+    return (await Promise.all(packs.map(async (p, u) => {
+      const lesson = new Map(p.sections.flatMap((s, i) => (s.req || []).concat(s.prac || [], s.adv || [], room(s)).map(q => [q.id, i]))), met = new Set(), rows = [], far = q => !met.has(lesson.get(q.id)), wide = k => new Set(slots[u][k].map(q => lesson.get(q.id))).size;
+      for (const [k, i] of [...plan[u]].map((k, i) => [k, i]).sort((a, b) => wide(a[0]) - wide(b[0]))) {   // the kind that only one lesson has chooses first
+        const l = mix(slots[u][k]), q = await take(l.filter(far).concat(l.filter(x => !far(x)))); if (q) met.add(lesson.get(q.id)); rows[i] = { u, k, q }; }
+      return rows; }))).flat();
+  }
+  // rows: [{ n, t, k, s }], k the letter of the plan, s = right, wrong, blank (left open) or lost (a sound or a picture did not come, or it could not be marked: neither for nor against the learner).
   // A unit is judged by two questions or more, a quiz when half of its questions are answered (PLACE-MARK-01) and half of its units are judged (PLACE-COVER-01)
   function quizResult(rows) {
     const by = {}, count = s => rows.filter(r => r.s === s).length, blank = count('blank'), lost = count('lost'), valid = rows.length - lost;
     for (const r of rows) { const u = by[r.n] = by[r.n] || { n: r.n, t: r.t, right: 0, total: 0 }; if (r.s !== 'lost') u.total++; if (r.s === 'right') u.right++; }
     const all = Object.values(by).sort((a, b) => a.n - b.n), units = all.filter(u => u.total > 1); units.forEach(u => { u.pct = Math.round(u.right / u.total * 100); });
-    return { units, pct: valid ? Math.round(count('right') / valid * 100) : 0, blank, lost, unsure: all.filter(u => u.total < 2).map(u => ({ n: u.n, t: u.t })), enough: valid > 0 && (valid - blank) * 2 >= rows.length && units.length * 2 >= all.length };
+    // English, by skill; off: fewer than half of its questions could be shown and played, so nothing is known about it (PLACE-SKILL-02)
+    const skills = ['L', 'R', 'G'].map(k => { const l = rows.filter(r => r.k === k), total = l.filter(r => r.s !== 'lost').length, right = l.filter(r => r.s === 'right').length; return { k, right, total, pct: total ? Math.round(right / total * 100) : 0, off: total * 2 < l.length, n: l.length }; }).filter(x => x.n);
+    return { units, skills, pct: valid ? Math.round(count('right') / valid * 100) : 0, blank, lost, unsure: all.filter(u => u.total < 2).map(u => ({ n: u.n, t: u.t })), enough: valid > 0 && (valid - blank) * 2 >= rows.length && units.length * 2 >= all.length };
   }
-  return { GAP, DAILY, day, missed, strengths, targets, cards, dueToday, grade, today, addDay, run, freeze, together, filmPart, oneAnswer, quizAsk, quizSlots, quizPick, quizResult };
+  /* what a result says about the next Stage. back: below half; part: a skill could not be checked, so nobody is called ready; gaps: most units are open; more: some units, or a skill, need practice; rest: units that could not be checked; ready */
+  function quizSays(R) {
+    const weak = R.units.filter(u => u.pct < 60), S = R.skills || [], off = S.filter(s => s.off), low = S.filter(s => !s.off && s.pct < 60);
+    return { kind: R.pct < 50 ? 'back' : off.length ? 'part' : weak.length * 2 > R.units.length ? 'gaps' : weak.length || low.length ? 'more' : R.unsure.length ? 'rest' : 'ready', weak, low, off };
+  }
+  return { GAP, DAILY, day, missed, strengths, targets, cards, dueToday, grade, today, addDay, run, freeze, together, filmPart, oneAnswer, quizAsk, quizSlots, quizKey, quizDraw, quizResult, quizSays };
 });
