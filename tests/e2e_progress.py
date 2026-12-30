@@ -8,13 +8,29 @@ from _nostory import nostory, at
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1], flush=True)
 def go(pg, h, sel): pg.evaluate(f"location.hash='x';location.hash='{h}'"); pg.wait_for_selector(sel, timeout=15000)
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PID = 'sci7-zz-p1'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PID = 'sci7-zz-p1'; DOWN = []   # DOWN: the pictures of the paper do not come
 PAPER = json.loads(subprocess.run(['node', '-e', "process.stdout.write(JSON.stringify(require('./shared/paper-core.js').parse(require('fs').readFileSync('tests/fixtures/" + PID + ".paper.txt', 'utf8'))))"], cwd=ROOT, check=True, capture_output=True, text=True).stdout)
 CARD = {k: PAPER[k] for k in ('id', 'subject', 'level', 'stage', 'number', 'title', 'minutes', 'max')} | {'set_code': PAPER['set']}
 def papers(pg):
     pg.route('**/content/demo/papers/index.json', lambda r: r.fulfill(json=[CARD, CARD | {'id': 'sci7-zz-p9', 'set_code': 'F', 'level': 'hard'}]))   # a second, hard paper for the filter: it needs the course
     pg.route(f'**/content/demo/papers/{PID}.json', lambda r: r.fulfill(json=PAPER))
-    pg.route(f'**/media/papers/{PID}/*', lambda r: r.fulfill(content_type='image/svg+xml', body='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"><rect x="90" y="30" width="120" height="150" fill="#8CC5A0"/></svg>'))
+    pg.route(f'**/media/papers/{PID}/*', lambda r: r.abort() if DOWN else r.fulfill(content_type='image/svg+xml', body='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"><rect x="90" y="30" width="120" height="150" fill="#8CC5A0"/></svg>'))
+# what lies on the paper: the round button in any scroll position, an open tool that is not whole on the screen, a mark or an answer box that cannot be moved out from under it (TURN-COVER-01)
+COVER = """() => { const q = s => document.querySelector(s), R = e => e.getBoundingClientRect(), D = document.documentElement, W = D.clientWidth, H = innerHeight, max = Math.max(0, D.scrollHeight - H), bad = [], beside = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) < 1;
+  const bar = R(q('#sub')).height + parseFloat(getComputedStyle(q('#sub')).top), parts = [...document.querySelectorAll('#pcSheet :is(.pcmk,input,textarea)')].filter(x => x.checkVisibility()).map(R), T = ['#pcCalc', '#pcDrawer'].map(q).find(x => x && x.checkVisibility()), some = (lo, hi) => Math.max(0, lo) <= Math.min(max, hi) + 1;
+  if (!parts.length) bad.push('no question'); if (D.scrollWidth > W + 1) bad.push('the page is wider than the screen'); if (bar > 80) bad.push(`the bar is ${bar} px high`);
+  if (getComputedStyle(q('#pcDock')).position === 'fixed' && !parts.every(r => beside(r, R(q('#pcTools'))))) bad.push('the round button passes over marks and boxes');
+  if (T) { const t = R(T); if (t.left < 0 || t.top < 0 || t.right > W || t.bottom > H) bad.push(`${T.id} is not whole on the screen: ${[t.left, t.top, t.right, t.bottom].map(Math.round)}`); if (H < 500 && !beside(R(q('#pcSheet')), t)) bad.push(T.id + ' lies on the question');
+    if (W < 700) { const n = parts.filter(r => { const a = r.top + scrollY, b = r.bottom + scrollY; return !beside(r, t) && !some(b - t.top, a - bar) && !some(b - H, a - t.bottom); }).length; if (n) bad.push(`${n} marks or boxes stay under ${T.id}`); } }
+  return bad; }"""
+OUT = "() => [...document.querySelectorAll('.pcmenu .pcdbtn')].filter(x => { const r = x.getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !e || !x.contains(e); }).map(x => x.id + ' cannot be reached')"
+def turn(pg, w, h): pg.set_viewport_size({'width': w, 'height': h}); pg.wait_for_timeout(300)
+def tool(pg, t): pg.evaluate("t => { document.querySelector('#pcTools').click(); document.querySelector('#' + t).click(); }", t); pg.wait_for_timeout(150)
+def shut(pg): pg.evaluate("() => { const c = document.querySelector('#calcClose'), d = document.querySelector('#pcDrawer'); if (c) c.click(); d.hidden = true; }")
+def covered(pg, w, h, tools):
+    bad = pg.evaluate(COVER); pg.evaluate("document.querySelector('#pcTools').click()"); pg.wait_for_timeout(300); bad += pg.evaluate(OUT); pg.evaluate("document.querySelector('#pcTools').click()")
+    for t in tools: tool(pg, t); bad += pg.evaluate(COVER); shut(pg)
+    return [f'{w}x{h}: {x}' for x in bad]
 SIGNUP = """(async()=>{ await Backend.signUp({email:'pc1@example.com',password:'password123',name:'Pc Kid',birthYear:2013,grade:'Year 7',stage:7,country:'VN',schoolOther:'Camday'}); await Core.boot(Core.C); })()"""
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome')
@@ -29,7 +45,11 @@ with sync_playwright() as p:
         pg.click('.pctabs[aria-label="Paper level"] button:has-text("Hard")'); ok(not card.is_visible() and pg.locator('#pcList .pcc:visible').count() == 1, f'[{tag}] P2b The filter Hard leaves only the hard papers'); pg.click('.pctabs[aria-label="Paper level"] button:has-text("All papers")')
         ok(card.locator('.pccdl.off', has_text='Mark scheme').count() == 1 and card.locator(f'[href="#pcms-{PID}"]').count() == 0 and card.locator(f'[href="#pcd-{PID}"]').count() == 1, f'[{tag}] DL1 Each paper has Paper and Mark scheme downloads; the mark scheme is locked before the first hand-in')
         go(pg, f'pcms-{PID}', '#pcPrintNo'); ok('not open yet' in pg.inner_text('#pcPrintNo'), f'[{tag}] DL2 The mark scheme (with the keys) is not served before the paper has been sat')
-        go(pg, f'pcd-{PID}', '.pcprint'); ok(pg.locator('.pcprint .pcfront .pcfname').count() == 1 and pg.locator('.pcprint .pctotal').count() == 6 and pg.locator('.pcprint .pcmk').count() == 12 and pg.locator('.pcprint input, .pcprint textarea').count() == 0 and '[Total: ' in pg.inner_text('.pcprint'), f'[{tag}] DL3 The paper downloads as an exam paper: front page, answer lines, marks and [Total] per question')
+        DOWN.append(1); go(pg, f'pcd-{PID}', '.pcprint'); pic = "document.querySelector('.pcprint .pcfig img')"; pg.evaluate(pic + ".scrollIntoView()"); pg.wait_for_function(f"{pic}.complete && !{pic}.naturalWidth"); DOWN.clear()
+        try: pg.wait_for_function(f"{pic}.naturalWidth > 0", timeout=9000); back = True
+        except Exception: back = False
+        ok(back, f'[{tag}] DL2b A picture of a paper that did not come on a weak connection comes by itself when the connection is back (FIG-RETRY-03)')
+        ok(pg.locator('.pcprint .pcfront .pcfname').count() == 1 and pg.locator('.pcprint .pctotal').count() == 6 and pg.locator('.pcprint .pcmk').count() == 12 and pg.locator('.pcprint input, .pcprint textarea').count() == 0 and '[Total: ' in pg.inner_text('.pcprint'), f'[{tag}] DL3 The paper downloads as an exam paper: front page, answer lines, marks and [Total] per question')
         go(pg, 'pc', '#pcList')
         pg.click(f'[data-pc="{PID}"]'); pg.wait_for_selector('#startTest'); pg.click('#startTest'); pg.wait_for_selector('#pcSheet', timeout=15000); pg.wait_for_timeout(500)
         ok(pg.locator('.pcq').count() == 6 and pg.locator('.pcpart').count() == 12, f'[{tag}] P3 One sheet: 6 questions, 12 parts')

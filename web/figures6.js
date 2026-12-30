@@ -271,8 +271,10 @@
   const VF = {}, VT = {}, vget = (f, n) => fetch(`${VBASE}library/vfig/${f}.svg`).then(r => r.ok ? r.text() : Promise.reject(r.status)).catch(() => n ? new Promise(ok => setTimeout(ok, 1500)).then(() => vget(f, n - 1)) : ''),
     vload = f => VF[f] = VF[f] || vget(f, 3).then(t => { if (t) VT[f] = t; else delete VF[f]; return t; }),   // a weak connection: asked again, and never kept as an empty box (FIG-RETRY-01)
     vfill = n => { const f = n.getAttribute('data-f'); n.removeAttribute('data-f'); if (!/^sc\d\/[0-9a-f]{12}$/.test(f || '')) return;
-    vload(f).then(t => { if (t.startsWith('<svg')) n.innerHTML = t; else setTimeout(() => n.setAttribute('data-f', f), 5000); }); };   // still nothing: the next change on the page asks once more
-  if (typeof MutationObserver === 'function' && typeof document !== 'undefined') new MutationObserver(() => document.querySelectorAll('.vfig[data-f]').forEach(vfill)).observe(document.documentElement, { childList: true, subtree: true });
+    vload(f).then(t => { if (t.startsWith('<svg')) { n.innerHTML = t; return; }   // still nothing: it waits 5 s, or until the network is back
+      const again = () => { clearTimeout(w); removeEventListener('online', again); n.setAttribute('data-f', f); }, w = setTimeout(again, 5000); addEventListener('online', again); }); };
+  // the attribute is watched too: a picture that waited is asked for although nothing else on the page changes, and only while it is on the page (FIG-RETRY-02)
+  if (typeof MutationObserver === 'function' && typeof document !== 'undefined') new MutationObserver(() => document.querySelectorAll('.vfig[data-f]').forEach(vfill)).observe(document.documentElement, { childList: true, subtree: true, attributeFilter: ['data-f'] });
   F.vfig = (o = {}) => { const f = String(o.f || '').replace(/[^\w/]/g, ''), t = VT[f] || '';   // already loaded: drawn at once, so a printed page can measure it
     return { svg: t.startsWith('<svg') ? `<div class="vfig">${t}</div>` : `<div class="vfig" data-f="${f}"></div>`, a: {} }; };
   F.vfig.load = f => /^sc\d\/[0-9a-f]{12}$/.test(f || '') ? vload(f) : Promise.resolve('');

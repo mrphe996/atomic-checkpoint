@@ -3421,7 +3421,9 @@
     String(txt || '').split('\n').forEach(l => { if (/^\|/.test(l)) (rows = rows || []).push(l.replace(/^\||\|$/g, '').split('|').map(c => c.trim())); else if (/^>/.test(l)) { flush(); framed(l); } else { flush(); fr = para = null; if (l.trim()) box.append(el('p', {}, l)); } });
     flush(); return box;
   }
-  const pcImg = (P, q) => q.img ? el('figure', { class: 'pcfig' }, el('img', { src: `media/papers/${P.id}/${q.img}`, alt: q.cap || 'diagram', loading: 'lazy' })) : null;   // the caption is only alt text: it often holds the data the question asks the learner to read
+  // a picture that did not come on a weak connection is asked for again: after 5 s, later once a minute, at once when the network is back, and only while it is on the page (FIG-RETRY-03)
+  const comesBack = img => { let ms = 5000; img.addEventListener('error', () => { const go = () => { clearTimeout(w); removeEventListener('online', go); if (img.isConnected) img.src = img.src; }, w = setTimeout(go, ms); ms = Math.min(ms * 2, 60000); addEventListener('online', go); }); return img; };
+  const pcImg = (P, q) => q.img ? el('figure', { class: 'pcfig' }, comesBack(el('img', { src: `media/papers/${P.id}/${q.img}`, alt: q.cap || 'diagram', loading: 'lazy' }))) : null;   // the caption is only alt text: it often holds the data the question asks the learner to read
   // a paper one page at a time: a question with no text, recording or picture of its own stays with the one whose text it asks about; the heading of a section stands on each of its pages
   const pcPages = P => pcGroups(P.items).reduce((a, g) => { const f = g.parts[0], p = a[a.length - 1], h = p && p[0].parts[0]; if (h && f.sec && f.sec === h.sec && (h.lead || h.listen) && !(f.lead || f.listen || f.share || f.pics)) p.push(g); else a.push([g]); return a; }, []);
   const pageNo = pg => pg.length > 1 ? `${pg[0].qn}–${pg[pg.length - 1].qn}` : String(pg[0].qn);

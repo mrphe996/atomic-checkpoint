@@ -58,3 +58,18 @@ test('a library picture that did not come over a weak connection is asked for ag
   assert.match(F.vfig({ f }).svg, /<svg id="ok">/);
   asked = 0; bad = 1e9; assert.equal(await F.vfig.load('sc7/ffffffffffff'), ''); const n = asked; bad = 0; assert.equal(await F.vfig.load('sc7/ffffffffffff'), '<svg id="ok"></svg>'); assert.ok(n > 1 && n < 9 && asked === n + 1);
 });
+
+test('a picture that still did not come is asked for by itself although nothing else on the page changes: after a pause, at once when the network is back, and never again when it has left the page (FIG-RETRY-02)', async () => {
+  let asked = 0, down = true, look, watched; const waits = new Set(), online = new Set(), page = [], rest = () => new Promise(r => setImmediate(r));
+  const pic = () => { const a = { 'data-f': 'sc7/0123456789ab' }, told = k => page.includes(n) && (watched.attributeFilter || []).includes(k) && Promise.resolve().then(look);   // as in a browser: told only of what it watches, and only on the page
+    const n = { innerHTML: '', getAttribute: k => a[k] || null, setAttribute: (k, v) => { a[k] = v; told(k); }, removeAttribute: k => { delete a[k]; told(k); } }; page.push(n); return n; };
+  const g = vm.createContext({ console, setTimeout: f => { const w = { f }; waits.add(w); return w; }, clearTimeout: w => waits.delete(w), addEventListener: (k, f) => k === 'online' && online.add(f), removeEventListener: (k, f) => online.delete(f),
+    document: { documentElement: {}, querySelectorAll: () => page.filter(n => n.getAttribute('data-f')) }, MutationObserver: class { constructor(f) { look = f; } observe(n, o) { watched = o; } }, fetch: async () => { asked++; if (down) throw new TypeError('Failed to fetch'); return { ok: true, text: async () => '<svg id="ok"></svg>' }; } });
+  vm.runInContext('globalThis.window = globalThis', g); for (const f of ['figures', 'figures6']) vm.runInContext(fs.readFileSync(`web/${f}.js`, 'utf8'), g);
+  const pass = async n => { for (let i = 0; i < n; i++) { for (const w of [...waits]) { waits.delete(w); w.f(); } await rest(); } };
+  const a = pic(), b = pic(); look(); await rest(); await pass(3); assert.equal(asked, 4); assert.equal(waits.size, 2);   // every try is used up: both wait, one request serves both
+  await pass(1); assert.equal(asked, 5); await pass(8); assert.ok(asked > 8 && asked <= 13 && waits.size <= 2, `${asked} requests, ${waits.size} waits`);
+  while (waits.size !== 2) await pass(1);
+  down = false; [...online].forEach(f => f()); await rest(); assert.deepEqual([a.innerHTML, b.innerHTML], ['<svg id="ok"></svg>', '<svg id="ok"></svg>']); assert.deepEqual([waits.size, online.size], [0, 0]);
+  down = true; page.length = 0; const c = pic(); c.setAttribute('data-f', 'sc7/ffffffffffff'); look(); await rest(); await pass(3); page.length = 0; const n = asked; await pass(9); assert.equal(asked, n); assert.deepEqual([waits.size, online.size], [0, 0]);
+});
