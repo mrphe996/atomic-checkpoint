@@ -52,9 +52,9 @@
   const STRAND = { 1: 'Enquiry', 2: 'Enquiry', 3: 'Biology', 4: 'Biology', 5: 'Biology', 6: 'Chemistry', 7: 'Chemistry', 8: 'Chemistry', 9: 'Chemistry', 10: 'Physics', 11: 'Physics', 12: 'Physics', 13: 'Earth and Space', 14: 'Earth and Space' };
 
   /* ---------- small UI helpers ---------- */
-  function modal(title, body, buttons) {
+  function modal(title, body, buttons, gone) {   // gone: told when the window closes, whatever closed it
     const bg = el('div', { class: 'modal-bg', role: 'dialog', 'aria-modal': 'true', 'aria-label': title });
-    const close = () => bg.remove();
+    const close = () => { bg.remove(); if (gone) gone(); };
     const box = el('div', { class: 'modal' }, el('button', { type: 'button', class: 'mclose', 'aria-label': 'Close', onclick: close }, AtomicIcons.ic('x', { plain: true, size: 18 })), el('h3', {}, title), typeof body === 'string' ? el('p', {}, body) : body,
       el('div', { class: 'btnrow end' }, ...buttons.map(b => el('button', { class: 'btn small ' + (b.cls || ''), type: 'button', onclick: async ev => { const btn = ev.currentTarget; btn.disabled = true; let keep; try { keep = b.on && await b.on(); } finally { btn.disabled = false; } if (keep !== true) close(); } }, b.t))));
     bg.append(box); document.body.append(bg); const f = box.querySelector('button.primary') || box.querySelector('button'); f && f.focus({ preventScroll: true });   // a long window opens at its start, not at its last button

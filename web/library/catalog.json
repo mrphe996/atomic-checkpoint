@@ -28517,6 +28517,32 @@
    "use": "Art.svg('hose', size)"
   },
   {
+   "id": "art/stilthouse",
+   "kind": "asset",
+   "set": "art",
+   "name": "stilthouse",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('stilthouse', size)"
+  },
+  {
+   "id": "art/bigredcircle",
+   "kind": "asset",
+   "set": "art",
+   "name": "bigredcircle",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('bigredcircle', size)"
+  },
+  {
    "id": "art/one",
    "kind": "asset",
    "set": "art",

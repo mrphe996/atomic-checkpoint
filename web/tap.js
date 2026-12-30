@@ -5,7 +5,7 @@
   let at = 0; const stageNow = () => at || (window.Core && Core.STAGE) || 0;   // the course of the room: the learner's, or the one the home page shows (o.stage)
   const clips = () => 'media/practice/s' + (stageNow() === 22 ? 22 : 21) + '/';   // each stage's guide has its own voice; asked for each time, because the learner can change course on the same page
   const silent = () => { const g = stageNow(); return g > 0 && g < 20; };   // shortcut: Maths and Science rooms have no recorded guide clips yet, so nothing is said by itself; record clips per prompt to upgrade
-  let SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const slug = t => t.toLowerCase().replace(/[‘’“”]/g, '').replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
   let now = null;
   const hush = () => { if (now) { const f = now.onpause; now.onpause = now.onended = null; now.pause(); now = null; if (f) f(); } if (window.Primary) Primary.stop(); };
@@ -93,10 +93,10 @@
       if (t.part === 'speak') {
         H(`<div class="tp-q speak">${top}<div class="tp-say"><div class="tp-big">${pic(t.pic, 220)}</div><p class="tp-words${t.show.length > 22 ? ' long' : ''}">${t.show.split(/\s+/).map((w, i) => `<span data-w="${i}">${w}</span>`).join(' ')}</p>
           <div class="tp-acts">${btn('tp-mic', 'Say it', I.mic)}${btn('tp-me', 'Hear me', I.ear)}${btn('tp-star', 'I said it', I.star)}</div><p class="tp-state" role="status"></p></div></div>`);
-        host.querySelector('.tp-mic').onclick = () => SR ? readAloud() : record(); host.querySelector('.tp-me').onclick = () => mine && (hush(), (now = new Audio(mine)).play());
+        host.querySelector('.tp-mic').onclick = () => checks ? readAloud() : record(); host.querySelector('.tp-me').onclick = () => mine && (hush(), (now = new Audio(mine)).play());
         host.querySelector('.tp-star').onclick = () => right(host.querySelector('.tp-star'));
-        host.querySelector('.tp-me').hidden = true; host.querySelector('.tp-star').hidden = !!navigator.mediaDevices;   // no microphone: say it, then tap the star
-        if (!SR) host.querySelector('.tp-star').dataset.self = '1';
+        host.querySelector('.tp-me').hidden = true; host.querySelector('.tp-star').hidden = !!navigator.mediaDevices && !noMic;   // no microphone: say it, then tap the star
+        host.querySelector('.tp-star').dataset.self = '1';   // the child's own word, until the checker has heard the sentence (readAloud)
       } else if (t.part === 'spell') {   // Stage 2: tap the letters in order to spell the word under its picture
         const word = t.show.toLowerCase(), need = [...word].filter(c => c !== ' '), extra = 'aeiourstnlm'.split('').filter(c => !need.includes(c));
         const tiles = need.concat(extra.sort(() => Math.random() - .5).slice(0, 2)).sort(() => Math.random() - .5);
@@ -127,7 +127,7 @@
       }
       room().querySelector('.spk:not(.tv)').onclick = () => { if (busy) return; if (silent()) voiceQ(q); else prompt(['read', 'gram', 'look'].includes(t.part)); };   // these three say only what to do: without it the button was mute from the second question on (SPEAKER-MUTE-01)
       const tv = room().querySelector('.spk.tv'); if (tv) tv.onclick = () => watch();
-      const bk = room().querySelector('.bk'); if (bk) bk.onclick = () => { turn++; hush(); recording(q, host.querySelector('.tp-q')); };
+      const bk = room().querySelector('.bk'); if (bk) bk.onclick = () => { cut(); recording(q, host.querySelector('.tp-q')); };
       mine = null; prompt(first);
     }
     let mine = null, recr = null;
@@ -143,6 +143,9 @@
     // and the child reads again until every word is right. Browsers without a recogniser fall back to listen-back and the self star.
     // A phone or a tablet gives the microphone to one listener at a time: with the recorder for "Hear me" beside it the recogniser heard nothing, however well the child read (MIC-TWO-01)
     let noRecorder = /iP(hone|ad|od)|Android/.test(navigator.userAgent) || /Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1, deaf = 0, ear = false;
+    let checks = !!SR, noMic = false;   // of this room: no service here, or a no to the microphone. The next room tries again, and a no can be taken back at every card (MIC-ASK-01)
+    // whatever takes the card away while the room listens gives it back ready for the next try (MIC-CUT-01)
+    const cut = () => { turn++; hush(); if (!ear) return; ear = busy = false; Primary.hearStop('abort'); const b = host.querySelector('.tp-mic'); if (b) b.classList.remove('on'); state(); };
     const STOP = new Set(['a', 'an', 'the', 'is', 'it', 'to', 'in', 'on', 'at', 'my', 'and', 'of']);
     const clean = w => w.replace(/[^A-Za-z']/g, '').toLowerCase();
     // the words that were heard, in the order of the sentence and all in one reading (web/say.js)
@@ -151,20 +154,21 @@
     const heardLine = t => { const q = document.createElement('span'); q.lang = 'en'; q.dataset.notr = '1'; q.textContent = `“${t.trim()}”`; return ['I heard: ', q]; };
     // why nothing is checked, and the star of the child's own word, so that no lesson ends here
     const NO_EAR = { 'not-allowed': 'The microphone is switched off for this site.', 'audio-capture': 'No microphone was found.', network: 'Speech checking needs the internet.', timeout: 'Speech checking does not answer.' };
-    const ownWord = why => { state(why, ' ', 'Say it aloud, then tap the star.'); const sb = host.querySelector('.tp-star'); sb.hidden = false; sb.dataset.self = '1'; };
+    const ownWord = why => { state(why, ' ', 'Say it aloud, then tap the star.'); host.querySelector('.tp-star').hidden = false; };
     async function readAloud() {
       if (ear) { Primary.hearStop(); state('Checking…'); return; }   // the second tap: what was said so far counts
       if (busy) return; busy = ear = true; const b = host.querySelector('.tp-mic'), q = Q(), t = q.tap || {}, words = t.show.split(/\s+/), my = ++turn; hush(); state('Get ready');   // the browser may ask about the microphone first, and starts to listen a moment after the tap
-      let stream = null, chunks = [];
-      if (!noRecorder) try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); recr = new MediaRecorder(stream); recr.ondataavailable = e => chunks.push(e.data); recr.start(); } catch (e) { stream = null; }
-      const h = await Primary.hear(Math.max(4000, words.length * 900 + 2500), on => { if (!ear || my !== turn) return; b.classList.toggle('on', on); state(on ? 'Listening… say it, then tap again.' : 'Checking…'); }); ear = false; b.classList.remove('on');
-      if (stream) { if (recr.state === 'recording') recr.stop(); await new Promise(r => setTimeout(r, 150)); stream.getTracks().forEach(x => x.stop()); if (chunks.length) mine = URL.createObjectURL(new Blob(chunks, { type: recr.mimeType })); }
-      if (my !== turn) return; busy = false;
+      const yes = await CamMic.ask(); if (my !== turn) return; noMic = !yes;
+      let stream = null, own = null, chunks = [];
+      if (yes && !noRecorder) try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); own = recr = new MediaRecorder(stream); own.ondataavailable = e => chunks.push(e.data); own.start(); } catch (e) { stream = null; }
+      const h = !yes ? { alts: [], err: 'not-allowed' } : await Primary.hear(Math.max(4000, words.length * 900 + 2500), on => { if (!ear || my !== turn) return; b.classList.toggle('on', on); state(on ? 'Listening… say it, then tap again.' : 'Checking…'); });
+      if (stream) { if (own.state === 'recording') own.stop(); await new Promise(r => setTimeout(r, 150)); stream.getTracks().forEach(x => x.stop()); }
+      if (my !== turn) return; ear = busy = false; b.classList.remove('on'); if (chunks.length) mine = URL.createObjectURL(new Blob(chunks, { type: own.mimeType }));
       const me = host.querySelector('.tp-me'); if (me && mine) me.hidden = false;
       if (!h.alts.length) {
         if (stream) noRecorder = true;   // perhaps this device cannot record and listen at once either
-        if (['not-allowed', 'service-not-allowed', 'start'].includes(h.err)) SR = null;   // no checking here: the next sentences have the recorder and the star
-        if (SR && (!h.err || h.err === 'no-speech' || h.err === 'aborted')) {   // silence, or a word that did not arrive: after the second time the child may go on
+        if (h.err === 'not-allowed') noMic = true; if (['service-not-allowed', 'start'].includes(h.err)) checks = false;   // no checking here: the next sentences have the star at once, or the recorder and the star
+        if (!h.err || h.err === 'no-speech' || h.err === 'aborted') {   // silence, or a word that did not arrive: after the second time the child may go on
           if (++deaf > 1) ownWord('I can’t hear you.'); else state('I can’t hear you. Tap the microphone and say it again.');
           await say("I can't hear you. Tap the microphone, and say it."); return; }
         ownWord(NO_EAR[h.err] || 'Speech checking is not available here.'); return;
@@ -184,7 +188,7 @@
           const me = host.querySelector('.tp-me'), s = host.querySelector('.tp-star'); if (!me) return; me.hidden = false; s.hidden = false;
           (now = new Audio(mine)).play().catch(() => { }); };
         b.classList.add('on'); recr.start(); setTimeout(() => recr.state === 'recording' && recr.stop(), 4000);   // short phrases: 4 s is enough
-      } catch (e) { host.querySelector('.tp-star').hidden = false; }   // microphone blocked: saying it aloud still counts
+      } catch (e) { noMic = true; host.querySelector('.tp-star').hidden = false; }   // microphone blocked: saying it aloud still counts
     }
     function rec(q) { const r = o.rec(q); r.tries = r.tries || 0; return r; }
     // Maths and Science: after a wrong tap the explanation written for the question stands under it (first why this answer is wrong or the hint, then why the right one is right)
@@ -268,7 +272,7 @@
       await say(help.length && firstRound ? 'Well done! You did it! Let\'s play these again.' : 'Super! You found them all!');
       if (o.finished && host.querySelector('.tp-end')) setTimeout(() => host.querySelector('.tp-end') && o.finished(), 1200);   // a finished lesson: on to the map
     }
-    function stop() { turn++; hush(); dropHand(); at = 0; if (window.Primary) Primary.hearStop('abort'); if (recr && recr.state === 'recording') recr.stop(); }
+    function stop() { cut(); dropHand(); at = 0; if (recr && recr.state === 'recording') recr.stop(); }
     if (o.start === false) show();
     return { stop };
   }

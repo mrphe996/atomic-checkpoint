@@ -50,7 +50,8 @@
   // tell(true): it listens now; tell(false): nobody listens any more, the answer is on its way
   let ear = null;
   A.hear = (ms, tell = () => { }) => new Promise(res => {
-    const r = ear = new (SR())(); let alts = [], done = false, tm; const fin = x => { if (!done) { done = true; clearTimeout(tm); res(x || { alts }); } };
+    let r; try { r = ear = new (SR())(); } catch (e) { return res({ alts: [], err: 'start' }); }
+    let alts = [], done = false, tm; const fin = x => { if (!done) { done = true; clearTimeout(tm); res(x || { alts }); } };
     r.lang = 'en-GB'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = false;
     r.onresult = e => { const R0 = [...e.results]; alts = [0, 1, 2, 3, 4].map(k => R0.map(x => (x[k] || x[0]).transcript).join(' ')).filter(Boolean); };
     r.onstart = () => { limit(ms); tell(true); }; r.onaudioend = () => tell(false);
