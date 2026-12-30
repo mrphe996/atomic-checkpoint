@@ -13,8 +13,8 @@ const fileOf = id => { const m = /^(?:v2_)?(?:([a-z])(\d))?u(\d+)|^s(\d)\d\D/.ex
 const alone = q => { const s = String((q && q.prompt) || '').replace(/^\s*\*\s*Advanced\.\s*/i, '').replace(/<[^>]*>|\*\*|[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').replace(/“/g, '‘').replace(/”/g, '’').replace(/\s+/g, ' ').trim();
   return q && (q.type !== 'mcq' || /\?$/.test(s) && !/\bwhich\b/i.test(s)) && ['num', 'short', 'mcq', 'explain'].includes(q.type) && !q.fig && !q.audio && !q.listen && !q.pic && !q.passage && !q.ctx && !q.img && s.length > 7 && s.length <= 110 && !/[{}$\\]|\b(these|this|those|following|picture|photo|diagram|graph|chart|table|map|card|below|above|listen|recording|hear|tap|drag|match|choose|select|tick|gaps?|passage|story|text|sentences?)\b/i.test(s) ? s : null; };
 
-// events: [{ name, props }] in their order; states: { unit: progress.state }; papers: [{ n, t, pct, passed, code }] handed in that day; packs: { unit: lesson file }; passed: units whose test was ever passed
-export function dayFacts({ events, states, papers = [], packs, passed = [] }) {
+// events: [{ name, props }] in their order; states: { unit: progress.state }; papers: [{ n, t, pct, passed, code }] handed in that day; packs: { unit: lesson file }; passed: units whose test was ever passed; early: [{ q, ok, try }] how the required questions of the day were answered before
+export function dayFacts({ events, states, papers = [], packs, passed = [], early = [] }) {
   const Q = new Map(), L = new Map(), codes = new Map(), count = (c, k = 1) => codes.set(c, (codes.get(c) || 0) + k);
   const lesson = (unit, id) => { const k = `${unit} ${id}`; if (!L.has(k)) L.set(k, { unit, id, own: false, film: false, read: false, q: 0, wrong: [] }); return L.get(k); };   // own: something was done in its unit, not only a review card
   let last = null;
@@ -25,14 +25,14 @@ export function dayFacts({ events, states, papers = [], packs, passed = [] }) {
     if (l && at.unit === p.unit) l.own = true;
     if (film) { l[e.name === 'video_complete' ? 'film' : 'read'] = true; continue; }
     if (was) { was.ok = was.ok || !!p.ok; continue; }   // each question once, by its first answer of the day
-    const now = { first: !!p.ok && (p.try || 1) === 1, ok: !!p.ok, at }; Q.set(p.q, now);
+    const now = { first: !!p.ok && (p.try || 1) === 1, ok: !!p.ok, at, again: early.some(x => x.q === p.q && (x.ok || x.try > 1 && (p.try || 1) === 1)) }; Q.set(p.q, now);   // again: done before (right, or wrong twice and asked from its first try once more). That is practice, no lesson is finished by it (DAY-AGAIN-01)
     if (l) { l.q++; if (!now.first) l.wrong.push({ q: at.q, now }); }
   }
   papers.forEach(p => { if (!codes.has(p.code)) count(p.code); });
   const sec = (unit, id) => ((packs[unit] || {}).sections || []).find(s => s.id === id), left = (unit, s) => s.req.filter(q => !(((states[unit] || {}).items || {})[q.id] || {}).done).length, over = (unit, id) => !!(((states[unit] || {}).video || {})[id] || {}).completed;
   const all = [...L.values()].sort((a, b) => b.own - a.own || b.wrong.length - a.wrong.length), courses = [...codes].sort((a, b) => b[1] - a[1]).map(x => x[0]);
   const lessons = all.slice(0, 8).map(l => { const u = part(l.unit), s = sec(l.unit, l.id), open = s && states[l.unit] ? left(l.unit, s) : 0;
-    return { code: u.code, n: u.n, ut: ((packs[l.unit] || {}).unit || {}).title, id: l.id, t: s && s.title, film: l.film, read: l.read, done: !!s && !open && over(l.unit, l.id) && (l.film || l.read || l.own && s.req.some(q => Q.has(q.id))), left: open, q: l.q }; })
+    return { code: u.code, n: u.n, ut: ((packs[l.unit] || {}).unit || {}).title, id: l.id, t: s && s.title, film: l.film, read: l.read, done: !!s && !open && over(l.unit, l.id) && (l.film || l.read || l.own && s.req.some(q => Q.has(q.id) && !Q.get(q.id).again)), left: open, q: l.q }; })
     .sort((a, b) => courses.indexOf(a.code) - courses.indexOf(b.code) || a.id.localeCompare(b.id, 'en', { numeric: true }));
   const fixes = all.filter(l => l.wrong.length).sort((a, b) => b.wrong.length - a.wrong.length).slice(0, 3).map(l => { const s = sec(l.unit, l.id), goals = {}; l.wrong.forEach(w => { const o = w.q && w.q.obj; if (o) goals[o] = (goals[o] || 0) + 1; });
     const o = Object.keys(goals).sort((a, b) => goals[b] - goals[a])[0], g = (((packs[l.unit] || {}).objectives || {})[o] || {}).t;
@@ -58,8 +58,10 @@ export async function facts(m, rest, f) {
   const packs = {}, load = async units => { for (const u of units) if (part(u) && !(u in packs) && Object.keys(packs).length < 8) packs[u] = await pack(u); };
   await load(new Set(events.map(e => (e.props || {}).unit)));
   await load(new Set(events.filter(e => e.name === 'answer' && !find(packs[e.props.unit], e.props.q)).sort((a, b) => a.props.ok - b.props.ok).map(e => fileOf(e.props.q))));   // a review card or a gap practice: its lesson is in another unit; what went wrong first, because the letter names it
+  const asked = new Set(events.filter(e => e.name === 'answer').map(e => e.props.q)), need = Object.values(packs).flatMap(p => (p ? p.sections : []).flatMap(s => s.req.map(q => q.id))).filter(id => asked.has(id));
+  const early = need.length ? (await rest(`events?${mine}&at=lte.${enc(d.from)}&name=eq.answer&props->>q=in.(${need.map(enc).join(',')})&select=props`)).map(e => e.props) : [];
   const units = Object.keys(packs), states = units.length ? Object.fromEntries((await rest(`progress?${mine}&unit=in.(${units.join(',')})&select=unit,state`)).map(p => [p.unit, p.state])) : {};
   const ids = today.filter(a => /^pc-/.test(a.unit)).map(a => a.unit.slice(3)), titles = ids.length ? Object.fromEntries((await rest(`pc_papers?id=in.(${ids.join(',')})&select=id,title`)).map(p => [p.id, p.title])) : {};
   const papers = today.map(a => { const u = part(a.unit), name = PAPERS.find(p => p[0].test(a.unit)); return u ? { code: u.code, n: u.n, t: ((packs[a.unit] || {}).unit || {}).title, pct: Number(a.pct), passed: a.passed } : { code: codeOf(a.unit, d.stage), t: titles[a.unit.slice(3)] || (name ? name[d.lang === 'vi' ? 1 : 2] : 'Camday'), pct: Number(a.pct) }; });
-  return { ...d, ...dayFacts({ events, states, papers, packs, passed: sat.filter(a => a.passed).map(a => a.unit) }) };
+  return { ...d, ...dayFacts({ events, states, papers, packs, passed: sat.filter(a => a.passed).map(a => a.unit), early }) };
 }
