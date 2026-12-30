@@ -3490,9 +3490,9 @@
       el('button', { type: 'button', class: 'btn small ghost', id: 'calcMin', 'aria-label': 'Make the calculator small', onclick: () => { S.min = !S.min; box.classList.toggle('min', S.min); } }, '–'),
       el('button', { type: 'button', class: 'btn small ghost', id: 'calcClose', 'aria-label': 'Close the calculator', onclick: () => { S.open = false; box.remove(); } }, '✕'));
     const box = el('div', { class: 'calc' + (S.min ? ' min' : ''), id: 'pcCalc', role: 'dialog', 'aria-label': 'Scientific calculator', tabindex: '-1' }, head, el('div', { class: 'calcbody' }, scr, res, keys));
-    if (S.x != null) Object.assign(box.style, { left: S.x + 'px', top: S.y + 'px', right: 'auto', bottom: 'auto' });
+    const place = () => Object.assign(box.style, { left: `min(${S.x}px, 100vw - 300px)`, top: `min(${S.y}px, 100vh - 60px)`, right: 'auto', bottom: 'auto' }); if (S.x != null) place();   // min: still in reach when the screen has been turned
     head.addEventListener('pointerdown', ev => { if (ev.target.closest('button')) return; const r = box.getBoundingClientRect(), dx = ev.clientX - r.left, dy = ev.clientY - r.top; head.setPointerCapture(ev.pointerId);
-      const mv = e => { S.x = Math.max(0, Math.min(innerWidth - r.width, e.clientX - dx)); S.y = Math.max(0, Math.min(innerHeight - 40, e.clientY - dy)); Object.assign(box.style, { left: S.x + 'px', top: S.y + 'px', right: 'auto', bottom: 'auto' }); };
+      const mv = e => { S.x = Math.max(0, Math.min(innerWidth - r.width, e.clientX - dx)); S.y = Math.max(0, Math.min(innerHeight - 40, e.clientY - dy)); place(); };
       const up = () => { head.removeEventListener('pointermove', mv); head.removeEventListener('pointerup', up); }; head.addEventListener('pointermove', mv); head.addEventListener('pointerup', up); });
     box.addEventListener('keydown', e => { const m = { Enter: '=', '=': '=', Backspace: 'DEL', Escape: 'AC', '*': '×', '/': '÷', '^': '^' }[e.key] || (/^[\d.+\-()%]$/.test(e.key) ? e.key : null); if (!m || e.target.closest('input,textarea')) return; e.preventDefault(); put(m); });
     S.open = true; draw(); return box;
@@ -3540,7 +3540,7 @@
     const showWords = () => { const inp = el('input', { type: 'text', id: 'pcWordIn', placeholder: 'Type a word to learn', maxlength: '40' });
       openDrawer('My words', el('div', {}, el('form', { class: 'pcwordadd', onsubmit: ev => { ev.preventDefault(); if (addWord(inp.value)) { inp.value = ''; showWords(); } } }, inp, el('button', { class: 'btn small primary', type: 'submit' }, 'Save')), wordsList())); };
     const savedN = () => Object.values(N.qs).filter(x => x.paper === id).length;
-    // the dock: always on screen (right edge on a computer, bottom bar on a phone), so no tool needs scrolling to
+    // the dock: always on screen (beside the paper on a wide screen, else in the bar of the clock), so no tool needs scrolling to
     const dock = el('nav', { class: 'pcdock', id: 'pcDock', 'aria-label': 'Exam tools' });
     const answeredPart = q => { const r = draft.answers[q.id]; return r != null && r !== '' && !(Array.isArray(r) && !r.some(x => x != null && String(x).trim() !== '')); };
     const jump = q => { if (Q.show) Q.show(pageOf(q)); const t = document.getElementById('pcp-' + q.id); if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); const f = t.querySelector('input,textarea'); if (f) setTimeout(() => f.focus({ preventScroll: true }), 400); } if (window.innerWidth < 700) drawer.hidden = true; };
@@ -3596,6 +3596,7 @@
       if (UI.submitting) return; UI.submitting = true; reason = typeof reason === 'string' ? reason : 'student';
       draft.key = draft.key || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()); save();
       const wait = modal('Marking…', 'Please keep this page open.', []);
+    if (window.ResizeObserver) new ResizeObserver(() => { if (!pick.hidden) onSel(); }).observe(sheet);   // the phone is turned: the button follows its word
       try { clearInterval(timer); guardOff(); pick.remove(); if (window.Primary) Primary.stop(); await X.submit(draft.answers, draft.key, { leaves: draft.leaves || 0, auto: reason !== 'student', reason });
         UI.testOn = false; UI.examKey = null; wait(); X.done(); }
       catch (x) { wait(); guardOn(route, draft, save); Guard.submit = r => send(r); modal('Could not hand in', errText(x) + ' Your answers are saved on this device – try again.', [{ t: 'OK', cls: 'primary' }]); }
@@ -3610,8 +3611,8 @@
     const tick = () => { const left = draft.deadline - Date.now(); clock.textContent = '⏱ ' + mmss(left) + ' left'; clock.classList.toggle('warn', left < 5 * 60000); clock.classList.toggle('crit', left < 60000);
       if (left < 5 * 60000 && !warned) { warned = true; toast('5 minutes left – check your answers.'); } if (left <= 0 && !done) { done = true; clearInterval(timer); finish(true); } };
     clearInterval(timer); timer = setInterval(tick, 1000); tick(); drawProg();
-    document.querySelectorAll('.pcpick').forEach(x => x.remove()); document.body.append(pick); sheet.classList.toggle('pcbig', big); if (innerWidth <= 640) Q = sheetParts(sheet, pages, pages.map(p => [pageNo(p), tone(p)]), Math.max(0, pages.findIndex(p => !tone(p))));
-    if (innerWidth <= 640) document.querySelector('#sub .subbar-in').append(dock); else m.append(dock);   // on a phone the tools stand in the bar of the clock: a round button over the page covered marks and answer boxes (TOOLS-COVER-01)
+    document.querySelectorAll('.pcpick').forEach(x => x.remove()); document.body.append(pick); sheet.classList.toggle('pcbig', big); if (matchMedia('(max-width:640px),(max-width:960px) and (max-height:500px)').matches) Q = sheetParts(sheet, pages, pages.map(p => [pageNo(p), tone(p)]), Math.max(0, pages.findIndex(p => !tone(p))));
+    document.querySelector('#sub .subbar-in').append(dock);   // the tools belong to the bar of the clock: a round button over the page covered marks and answer boxes (TOOLS-COVER-01). Only the stylesheet makes it a round button, where the paper leaves a margin, so nothing has to follow when the screen is turned (TURN-COVER-01)
     m.append(prog, drawer, calcHost, Q[0] || '', sheet, Q[Q.length - 1] || '', el('div', { class: 'pcend' }, el('p', { class: 'muted' }, Q.show ? '' : el('span', {}, 'End of paper.'), ' ', saved), el('span', { class: 'btnrow', style: 'margin:0' }, X.quit ? el('button', { class: 'btn ghost', type: 'button', id: 'pcQuit', onclick: quit }, 'Leave the paper') : null, el('button', { class: 'btn primary big', type: 'button', id: 'submitTest', onclick: () => finish(false) }, 'Finish and hand in'))));
   }
   // printed graph part: an empty square grid with the axes and their numbers, to plot on by hand

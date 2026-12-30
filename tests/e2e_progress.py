@@ -1,7 +1,7 @@
 """Progress Check: a paper written in the Atomic Paper Format is listed in Tests & exams, sat on one page laid out like the
 Cambridge test (question numbers, parts, [marks]), handed in, marked, and shown back with the mark scheme. Server on :8765.
 The paper is tests/fixtures/sci7-zz-p1.paper.txt, given to the page by the test: no real paper and no private file is needed."""
-import json, os, subprocess, sys
+import json, os, re, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(__file__))
 from playwright.sync_api import sync_playwright
 from _nostory import nostory, at
@@ -38,6 +38,7 @@ with sync_playwright() as p:
         pg = b.new_page(viewport={'width': size[0], 'height': size[1]}); errs = []; tag = 'desktop' if size[0] > 500 else 'phone'
         pg.on('pageerror', lambda e: errs.append(str(e)))
         papers(pg); pg.goto(BASE + '?reset=1'); pg.wait_for_function('window.Backend && window.Core'); nostory(pg)
+        pg.evaluate("() => { const f = Backend.paper; Backend.paper = async (a, o) => { const x = await f.call(Backend, a, o); if (a === 'get') x.paper.calculator = true; return x; }; }")   # so that one paper has every tool
         pg.evaluate(SIGNUP); pg.wait_for_timeout(2000); pg.evaluate("Core.enrol(7, '0')"); pg.wait_for_timeout(1200)
         go(pg, 'tests', '#pcCard'); ok(True, f'[{tag}] P1 Tests & exams shows the Progress Check card')
         go(pg, 'pc', '#pcList'); card = pg.locator('#pcList .pcc').first; txt = card.inner_text()
@@ -67,7 +68,12 @@ with sync_playwright() as p:
         pg.click('#pcTools'); pg.click('#pcPeriodic'); pg.wait_for_selector('#pcDrawer .ptgrid'); pg.click('#pcDrawer .ptel[data-z="11"]'); ok(pg.locator('#pcDrawer .ptgrid .ptel[data-z]').count() == 118 and all(x in pg.inner_text('#pcDrawer .ptinfo') for x in ('Sodium', 'atomic number 11', 'Group 1')), f'[{tag}] T1 The Periodic Table opens beside the paper (118 elements); a tap shows the details of one')
         pg.click('#pcDrawer .pcdhead button'); pg.click('#pcTools'); pg.click('#pcWords'); pg.fill('#pcWordIn', 'dissolves'); pg.press('#pcWordIn', 'Enter'); pg.wait_for_timeout(200)
         at(pg, '#pcq5'); pg.evaluate("""(()=>{ const p=document.querySelector('#pcq5 .pclead p'); const t=p.firstChild; const i=t.textContent.indexOf('mixture'); const r=document.createRange(); r.setStart(t,i); r.setEnd(t,i+7); const s=getSelection(); s.removeAllRanges(); s.addRange(r); p.dispatchEvent(new MouseEvent('mouseup',{bubbles:true})); })()""")
-        pg.wait_for_selector('#pcPick:not([hidden])'); pg.click('#pcPick'); pg.wait_for_timeout(200)
+        pg.wait_for_selector('#pcPick:not([hidden])')
+        if tag == 'phone':
+            gaps = []
+            for w, h in ((844, 390), (390, 844)): turn(pg, w, h); gaps.append(pg.evaluate("() => { const a = document.querySelector('#pcPick').getBoundingClientRect(), s = getSelection().getRangeAt(0).getBoundingClientRect(); return [Math.round(a.top - s.bottom), document.documentElement.scrollWidth <= innerWidth + 1]; }"))
+            ok(gaps == [[6, True], [6, True]], f'[{tag}] D6a The phone is turned with a word selected: "Save word" stays under it {gaps}')
+        pg.click('#pcPick'); pg.wait_for_timeout(200)
         ok(pg.text_content('#pcWords em') == '2', f'[{tag}] T2 Words are saved by typing and by selecting them in the paper')
         at(pg, '[data-save="sci7-zz-p1-q2b"]').click(); pg.wait_for_timeout(200)
         ok(pg.text_content('#pcSavedN') == '1' and 'Saved for later' in pg.inner_text('[data-save="sci7-zz-p1-q2b"]'), f'[{tag}] T3 A question can be saved for later')
@@ -84,6 +90,14 @@ with sync_playwright() as p:
         if not pg.is_hidden('#pcDrawer'): pg.click('#pcDrawer .pcdhead button')
         pg.click('#pcTools'); pg.click('#pcNotes'); pg.fill('#pcNotesPad', '3 x 10 = 30'); pg.click('#pcDrawer .pcdhead button'); pg.click('#pcTools'); pg.click('#pcNotes'); ok(pg.input_value('#pcNotesPad') == '3 x 10 = 30', f'[{tag}] D4 Rough notes are kept during the paper'); pg.click('#pcDrawer .pcdhead button')
         pg.click('#pcTools'); pg.click('#pcBig'); ok(pg.evaluate("document.getElementById('pcSheet').classList.contains('pcbig')"), f'[{tag}] D5 Bigger text'); pg.click('#pcTools'); pg.click('#pcBig')
+        # the screen is turned while the paper is being done, with every tool open and shut (TURN-COVER-01)
+        at(pg, f'#pcp-{PID}-q3b input').click(); vals = "[...document.querySelectorAll('#pcSheet :is(input,textarea)')].map(x => x.value).join('|')"; left = lambda: (lambda m: int(m[1]) * 60 + int(m[2]))(re.search(r'(\d+):(\d\d)', pg.inner_text('#examClock'))); v0, c0, t0, bad = pg.evaluate(vals), left(), time.time(), []
+        for w, h in ((844, 390), (390, 844)) if tag == 'phone' else ((820, 1180), (1280, 900)): turn(pg, w, h); ok(pg.evaluate(f"document.activeElement === document.querySelector('#pcp-{PID}-q3b input')"), f'[{tag}] D6b Turned to {w}x{h}: the caret is still in its box')
+        for w, h in ((844, 390), (667, 331), (390, 844)) if tag == 'phone' else ((820, 1180), (1024, 768), (1280, 900)): turn(pg, w, h); bad += covered(pg, w, h, ('pcCalcBtn', 'pcPeriodic', 'pcNotes', 'pcNav') if tag == 'phone' else ('pcCalcBtn',))
+        ok(not bad, f'[{tag}] D6 However the screen is turned, the tools, the bar and an open tool cover no mark and no answer box {bad[:4]}')
+        tool(pg, 'pcCalcBtn'); pg.click('#pcCalc .ck[data-k="7"]'); r = pg.locator('#pcCalc .calchead').bounding_box(); pg.mouse.move(r['x'] + 40, r['y'] + 12); pg.mouse.down(); pg.mouse.move(r['x'] + 20, pg.viewport_size['height'] - 60, steps=4); pg.mouse.up()
+        turn(pg, *((844, 390) if tag == 'phone' else (1180, 700))); r = pg.locator('#pcCalc .calchead').bounding_box(); z = pg.viewport_size; ok(r['x'] >= 0 and r['y'] >= 0 and r['x'] + r['width'] <= z['width'] and r['y'] + r['height'] <= z['height'] and pg.inner_text('#pcCalc .calcexpr') == '7', f'[{tag}] D6c A calculator that was dragged to the lower edge is still in reach after a turn, with its working {r}'); shut(pg); pg.evaluate('AtomicApp.UI.calc = null'); turn(pg, *size)
+        ok(pg.evaluate(vals) == v0 and abs((c0 - left()) - (time.time() - t0)) < 2 and pg.locator('.leavewarn').count() == 0, f'[{tag}] D6d After all these turns the answers are the same, the clock went on without a jump ({c0 - left()} s in {time.time() - t0:.0f} s) and nobody "left the exam room"')
         pg.click('#submitTest'); pg.click('.modal .btn.primary'); pg.wait_for_selector('#pcScore', timeout=15000)
         ok('Question 2(b)' in pg.inner_text('#pcNotes') and 'dissolves' in pg.inner_text('#pcNotes') and 'mixture' in pg.inner_text('#pcNotes'), f'[{tag}] T4 After the paper: saved questions and words are listed')
         ok(pg.inner_text('#pcScore').startswith('6/20'), f'[{tag}] P8 Marked on hand-in: 6/20 ({pg.inner_text("#pcScore")})')
@@ -99,7 +113,11 @@ with sync_playwright() as p:
         ok(pg.evaluate('location.hash') == '#pc-7', f'[{tag}] Q4 Leaving goes back to the paper\'s own stage list ({pg.evaluate("location.hash")})')
         ok(not pg.evaluate("document.body.classList.contains('exam-mode')") and 'Sit again' in pg.inner_text('#pcList'), f'[{tag}] Q1 Leave the paper goes back to the list and the site opens again')
         pg.click(f'[data-pc="{PID}"]'); pg.wait_for_selector('#startTest'); ok(pg.query_selector('#draftNote') is None, f'[{tag}] Q2 After leaving, the paper starts again (not "already running")')
+        if tag == 'phone': pg.set_viewport_size({'width': 844, 'height': 390})   # opened with the phone on its side
         pg.click('#startTest'); pg.wait_for_selector('#pcSheet', timeout=15000); ok(pg.input_value(f'#pcp-{PID}-q2a input') == '' and '45:' in pg.inner_text('#examClock'), f'[{tag}] Q3 Answers are cleared and the full time is back')
+        if tag == 'phone':
+            one = [pg.locator('.pcq:visible').count()]; bad = covered(pg, 844, 390, ('pcCalcBtn', 'pcPeriodic')); turn(pg, *size); one.append(pg.locator('.pcq:visible').count()); bad += covered(pg, *size, ('pcCalcBtn', 'pcPeriodic'))
+            ok(one == [1, 1] and not bad, f'[{tag}] D7 A paper opened with the phone on its side: one question at a time, and nothing covers it, also when the phone is held upright then {one} {bad[:4]}')
         at(pg, f'#pcp-{PID}-q3a input').fill('friction'); pg.click('#submitTest'); pg.click('.modal .btn.primary'); pg.wait_for_selector('#pcScore', timeout=15000)
         pg.wait_for_selector('details.fold #pcBoard', state='attached'); OPEN = "document.querySelectorAll('details.fold').forEach(d => { d.open = true; })"; pg.evaluate(OPEN)   # on a phone they wait closed
         ok(pg.locator('#pcHistory .pchrow:not(.h)').count() == 2 and 'attempt 2' in pg.inner_text('#pcHistory'), f'[{tag}] H2 Results show every attempt at the paper')

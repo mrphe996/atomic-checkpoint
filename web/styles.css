@@ -791,8 +791,9 @@ body.exam-mode .top{display:flex}
 body.exam-mode .top-in{flex:1}
 /* the clock of an exam room stays in sight: its bar takes the place of the site's own bar; on a small screen the line with the title scrolls away (EXAM-CLOCK-01) */
 body.exam-mode .top{position:static}
-body.exam-mode #sub{position:sticky;top:0;z-index:40}
+body.exam-mode #sub{position:sticky;top:0;z-index:40}body.exam-mode #sub:has(.pcdock.open){z-index:63}   /* the open list of tools lies above an open tool */
 @media (max-width:980px){body.exam-mode #sub{top:-36px}body.exam-mode .subbar .ttl{order:-1;height:20px;line-height:20px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}}
+@media (min-width:981px){.exam-mode .subbar-in{flex-wrap:nowrap}.exam-mode .subbar .ttl{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.exam-mode .subbar .ttl~*{flex:none}}   /* a long title is cut: the bar stays one line high */
 .leavewarn{position:fixed;inset:0;z-index:200;background:rgba(14,27,61,.88);display:grid;place-items:center;padding:20px}
 .leavewarn .lwbox{background:#fff;border-radius:22px;border:2px solid #D64545;max-width:520px;padding:32px;display:flex;flex-direction:column;gap:12px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
 .leavewarn h2{margin:0;font-size:28px}
@@ -2806,7 +2807,6 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .ck.sd{grid-column:1/-1}.ck.sd[aria-pressed=true]{background:#E8F9E8;border-color:#287C34}
 .ck:focus-visible{outline:3px solid #222;outline-offset:1px}
 .pcdbtn:disabled{opacity:.55;cursor:not-allowed}.pcdbtn:disabled:hover{background:none}
-@media (max-width:700px){.calc{right:8px;bottom:84px;width:min(300px,calc(100vw - 16px))}}
 
 .pchist{display:flex;flex-direction:column;gap:6px}
 .pchrow{display:grid;grid-template-columns:2fr 1.3fr 1fr .7fr auto;gap:10px;align-items:center;padding:8px 10px;border:1.5px solid #E4E4E4;border-radius:12px}
@@ -2835,7 +2835,7 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .pcdbtn.t-leave .pcdi{color:#DD0035}.pcdbtn.t-leave:hover,.pcdbtn.t-leave:focus-visible{background:#FFF5F8}
 @media (prefers-reduced-motion:reduce){.pcfab{transition:none}.pcfab:hover,.pcfab:active{transform:none}.pcdock.open .pcmenu{animation:none}}
 .pcsheet.pcbig{font-size:1.18em}.pcsheet.pcbig input,.pcsheet.pcbig textarea{font-size:1.1em}
-#main:has(.pcdock) .pcend{margin-bottom:96px}
+.pcend{margin-bottom:96px}   /* the last line can be moved out from under the round button */
 .pcdrawer.pcdnav{width:min(340px,calc(100vw - 48px));padding:12px 14px}
 .pcnavsum{margin:0 0 10px;font-size:13px;color:#555}.pcnavsum b{font-size:15px;color:#222}
 .pcnavbar{display:block;height:6px;margin-top:6px;border-radius:3px;background:#E4E4E4;overflow:hidden}.pcnavbar i{display:block;height:100%;background:#287C34}
@@ -2850,9 +2850,14 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .pcnavkey i{position:relative;display:inline-block;width:12px;height:12px;border:1.5px solid #CACACA;border-radius:4px;background:#fff}.pcnavkey i.ans{background:#287C34;border-color:#287C34}
 .pcnavkey i.saved::after{content:"";position:absolute;top:-4px;right:-4px;width:7px;height:7px;border-radius:50%;background:#F08A4B}
 #pcNotesPad{width:100%;min-height:220px}
+/* no free margin beside the paper: the tools stand in the bar of the clock, not on marks and answer boxes, however the screen is turned (TOOLS-COVER-01, TURN-COVER-01) */
+@media (max-width:1179px){
+  .subbar .pcdock{position:static;flex:none}.subbar .pcfab,.subbar .pcfab:hover,.subbar .pcfab:active{height:44px;box-shadow:none;transform:none}.subbar .pcmenu{position:absolute;top:calc(100% + 6px);inset-inline-end:12px;transform-origin:top right}
+  .pcend{margin-bottom:30px}.calc{bottom:24px}.pcdrawer{max-height:calc(100vh - 164px)}
+}
 @media (max-width:700px){
-  .pcdock{right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}.pcfab{height:52px}.pcmenu{width:min(300px,calc(100vw - 28px))}
-  .pcdrawer{top:auto;bottom:calc(84px + env(safe-area-inset-bottom));right:6px;left:6px;width:auto;max-height:62vh}
+  .pcmenu{width:min(300px,calc(100vw - 28px))}.calc{right:8px;bottom:8px;width:min(300px,calc(100vw - 16px))}
+  .pcdrawer{top:auto;bottom:calc(8px + env(safe-area-inset-bottom));right:6px;left:6px;width:auto;max-height:62vh}
   .pcdrawer.pcdnav{width:auto}
 }
 /* ---- Progress Check: design system pass (Lexend, ink #222, yellow #FFE555, mint, cream, sky, orange, lines #E4E4E4) ---- */
@@ -2912,13 +2917,13 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 @media (max-width:700px){.pcrhero{grid-template-columns:auto 1fr}.pcstats{grid-column:1/-1;justify-content:space-between}.pcstat{flex:1;min-width:0}
   .pcsheet{padding:0 14px 8px}.pccover{margin:0 -14px 8px;padding:16px 14px}.pcq{grid-template-columns:40px 1fr}.pcpart{padding:10px 6px}}
 /* phones: a table to fill in uses the whole width of its part (under the letter and the mark) and small boxes, so no box is cut at the edge */
-@media (max-width:640px){.pcsheet .tablewrap{margin-right:-42px}.pcpart:not(:has(> .pcpbody:first-child)) .tablewrap{margin-left:-34px}
+@media (max-width:640px),(max-width:960px) and (max-height:500px){.pcsheet .tablewrap{margin-right:-42px}.pcpart:not(:has(> .pcpbody:first-child)) .tablewrap{margin-left:-34px}
   .pcsheet table.grid{min-width:0;width:100%}.pcsheet table.grid th,.pcsheet table.grid td{padding:6px;font-size:14px;overflow-wrap:break-word;hyphens:auto}.pcsheet table.grid th{font-size:12px;letter-spacing:0}
   .pcsheet .pcpbody input.cellin{width:100%;min-width:40px;max-width:140px;padding:8px 5px;border-radius:8px}
   .pcsheet .graph,.pcsheet .graph+.numrow{margin-left:-46px;margin-right:-42px}.pcsheet .graph{padding:4px}.pcpart:not(:has(> .pcpbody:first-child)) :is(.graph,.graph+.numrow){margin-left:-80px}.pcsheet .graph+.numrow{gap:8px}.pcsheet .graph+.numrow .numin{width:58px;padding:8px 6px}   /* a grid to plot on has the whole width of the sheet, too */
   .pcqbody>.pcfig:not(:first-child){margin-left:-46px}.pcsheet .pcfig img{padding:4px}   /* a picture may stand under the number of the question: its words stay readable (PHONE-PICTURE-01) */
   .pclead{overflow-x:auto}.pcsheet .pctable th,.pcsheet .pctable td{padding:5px 6px;font-size:13.5px}
-  .pcfab{width:52px;padding:0;justify-content:center}.pcfab>span:not(.pcdi){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+  .pcfab{width:44px;padding:0;justify-content:center}.pcfab>span:not(.pcdi){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 /* Progress Check: how you compare + leaderboard */
 .pcboard{background:#fff;border:2px solid #222;border-radius:22px;box-shadow:0 6px 0 #222;padding:20px 24px;margin-bottom:20px}
 .pcboard h2{margin:0 0 12px;font:700 20px Lexend,sans-serif}.pcboard h3{margin:20px 0 10px;font:700 16px Lexend,sans-serif}
@@ -3387,11 +3392,13 @@ nav.fqs .fq:has(small)::after{display:none}
   .where{grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:10px;padding:5px 6px 5px 12px}.where small,.wh-left{display:none!important}.where b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.where .btn{width:auto;max-width:54vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;line-height:40px;padding:0 12px}
   .rescard{grid-template-columns:76px minmax(0,1fr);gap:10px 12px;padding:12px}.rescard .ring{width:76px;height:76px}.rescard h2{font-size:22px}.rescard p{font-size:14px}.rescard .btnrow{gap:8px}.rescard .btn{flex:1 1 40%;padding:0 8px;font-size:14.5px}.rescard .btn:first-child{flex-basis:100%}
   .wrap.mine+.foot .in{padding:12px 16px 16px}.wrap.mine+.foot .fbrand{margin:4px 0 0}.weakcard{padding:12px}.wk{grid-template-columns:40px minmax(0,1fr) auto;font-size:14.5px}
-  .exam-mode .subbar-in{flex-wrap:nowrap;gap:10px}body.exam-mode #sub{top:0}.exam-mode .subbar .exam-badge{display:none}.exam-mode .subbar .ttl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.exam-mode .subbar .examclock{flex:none;padding:6px 10px;font-size:15px}.exam-mode .subbar-in{padding:6px 12px}
-  .subbar .pcdock{position:static;flex:none}.subbar .pcfab,.subbar .pcfab:hover,.subbar .pcfab:active{width:44px;height:44px;box-shadow:none;transform:none}.subbar .pcmenu{position:absolute;top:calc(100% + 6px);inset-inline-end:12px;transform-origin:top right}
-  .exprog{margin:0}.pcend{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin:0 0 calc(16px + env(safe-area-inset-bottom));padding:0}.pcend p{margin:0;font-size:13px;min-height:18px}.pcend .btnrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}.pcend .btn{margin:0;min-height:48px;padding:0 12px;font-size:15px}
   #forSchools{grid-template-columns:minmax(0,1fr);gap:10px}.schask{grid-area:auto}.schwhat{padding:2px 12px 10px}.schlist li{gap:0 10px;padding:9px 0}.schlist h3{font-size:15.5px}.schlist p{font-size:13.5px;line-height:1.4}#orgReqForm{padding:12px}
   .lstn .lpics{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.lstn .lpic{min-width:0;padding:4px}.lstn .lpic svg{max-width:100%;height:auto;max-height:76px}
+}
+/* the exam room of a phone, upright or on its side */
+@media (max-width:640px),(max-width:960px) and (max-height:500px){
+  .exam-mode .subbar-in{flex-wrap:nowrap;gap:10px}body.exam-mode #sub{top:0}.exam-mode .subbar .exam-badge{display:none}.exam-mode .subbar .ttl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.exam-mode .subbar .examclock{flex:none;padding:6px 10px;font-size:15px}.exam-mode .subbar-in{padding:6px 12px}
+  .exprog{margin:0}.pcend{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin:0 0 calc(16px + env(safe-area-inset-bottom));padding:0}.pcend p{margin:0;font-size:13px;min-height:18px}.pcend .btnrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}.pcend .btn{margin:0;min-height:48px;padding:0 12px;font-size:15px}
   /* a paper on a phone: the number and the letter stand beside the first line only, the rest has the whole width */
   .content>.pcsheet{margin:0;padding:0 12px 6px;border-radius:8px;box-shadow:none}.content>.pcsheet .pcsecname{margin:0 -12px;padding:8px 12px;font-size:15px}.content>.pcsheet .pcq{display:block;padding:12px 0}.content>.pcsheet .pcqn{display:flex;width:34px;height:34px;margin:0 0 -34px;font-size:16px}
   .content>.pcsheet .pcqbody>:first-child:not(.pclead,.pcpart,.pcsay),.content>.pcsheet .pclead:first-child>:first-child:not(p){margin-top:42px}.content>.pcsheet .pclead:first-child>p:first-child,.content>.pcsheet .pcpart:first-child>.pcpbody:first-child>.pcprompt{padding-inline-start:44px;min-height:34px}.content>.pcsheet .pcsay:first-child{margin-inline-start:44px}
@@ -3401,7 +3408,14 @@ nav.fqs .fq:has(small)::after{display:none}
   nav.fqs{margin-inline:-12px;padding-inline:12px;scrollbar-width:none}.fold>nav.fqs,.chsols>nav.fqs{margin-inline:0;padding-inline:12px}.rdparts .btn{flex:1 1 0;padding:0 8px}
 }
 @media (max-width:640px){.bd-links:has(>a:nth-of-type(4)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}}
-@media (max-width:700px){#main:has(>.pcdrawer:not([hidden])){padding-bottom:64vh}}   /* a tool covers the lower half: the question can be moved out from under it */
+@media (max-width:700px){#main:has(>.pcdrawer:not([hidden])),#main:has(.calc:not(.min)){padding-bottom:64vh}}   /* a tool covers the lower half: the question can be moved out from under it */
+/* a phone on its side has no lower half: a tool stands beside the question, which makes room for it; the list of tools has two columns, the calculator its digits beside its functions (TURN-COVER-01) */
+@media (min-width:541px) and (max-width:960px) and (max-height:500px){
+  body.exam-mode .top{display:none}nav.fqs{scroll-margin-top:62px}.subbar .pcmenu{grid-template-columns:repeat(2,minmax(0,1fr));width:min(540px,calc(100vw - 24px))}
+  #main:has(>.pcdrawer:not([hidden])),#main:has(.calc:not(.min)){padding:0 calc(min(420px,54vw) + 8px) 0 0}.pcdrawer:not(.ptfull),.calc{inset:62px 8px 8px auto!important;width:min(420px,54vw);max-height:none}.calc.min{bottom:auto!important}
+  .calc{display:flex;flex-direction:column}.calcbody{flex:1;min-height:0;display:grid;grid:auto minmax(0,1fr)/1fr 1fr;gap:4px;padding:4px 8px 8px}.calcexpr{align-self:center;text-align:start}.calcout{margin:0}.calckeys{grid-column:1/-1;grid-template:repeat(4,minmax(0,1fr))/repeat(8,minmax(0,1fr))}
+  .ck{height:auto}.ck:nth-child(n+11){grid-row:1}.ck:nth-child(n+16){grid-row:2}.ck:nth-child(n+21){grid-row:3}.ck:nth-child(n+26){grid-row:4}.ck.sd{grid-area:4/7/5/9;padding:0;font-size:12px;line-height:1.1}
+}
 @media (max-width:640px){.freenow .btn{padding:3px 8px;white-space:normal;line-height:1.2}}
 @media (max-width:400px){.freenow .btn{padding:3px 4px;font-size:13.5px}.dcont-act .btn{padding:0 6px;font-size:14px;line-height:1.2;white-space:normal}}
 @media (max-width:1000px){.dhero,.drow3.wide{grid-template-columns:minmax(0,1fr)}.dhero{row-gap:14px}}
