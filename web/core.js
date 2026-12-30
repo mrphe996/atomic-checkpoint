@@ -205,7 +205,9 @@
   window.addEventListener('pagehide', flush); document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });   // phones often never fire pagehide
 
   /* ---------- access ---------- */
-  const canOpen = secId => (S.guest ? FREE_SECTIONS.includes(secId) : freeMode() ? tryUnit(parseInt(secId)) : !!S.sub.active);   // a free account keeps what a visitor had (SIGNUP-CLOSES-02)
+  const canOpen = secId => (S.guest ? FREE_SECTIONS.includes(secId) : freeMode() ? FREE_SECTIONS.includes(secId) || tryUnit(parseInt(secId)) : !!S.sub.active);   // an account keeps what a visitor has, in every course (SIGNUP-CLOSES-02)
+  // the whole unit n: its Unit Test, its books and reading pack, its experiment. A lesson that is open to everybody does not open them, also where it is the only one of its unit (Mathematics 1 and 6, Unit 3)
+  const unitRight = n => !S.guest && (freeMode() ? tryUnit(n) : !!S.sub.active);
 
   /* ---------- progress rules ---------- */
   const secs = () => C.sections;
@@ -235,10 +237,12 @@
   // a Core question as learners see it: "Core question 3", or in the four-level courses "required question · Easy Q3" (its place in the Practice room)
   const reqName = (s, q) => { const P = window.PracticeLevels; if (!P || !P.applies(STAGE)) return `Core question ${s.req.indexOf(q) + 1}`; const l = P.levelOf(q, 'req'); return `required question · ${P.NAME[l]} Q${P.byLevel(s)[l].indexOf(q) + 1}`; };
   const secIndex = sid => C.sections.findIndex(s => s.id === sid);
+  const payLock = id => (S.guest ? { reason: `Without an account lessons ${PREVIEW.map(u => u + '.1').join(' and ')} are open. A free account opens Units ${PREVIEW.join(' and ')}, a plan opens every unit.`, what: freeUnit(parseInt(id)) ? 'a free account' : 'an account and a plan', route: 'signup', paywall: true, guest: true }
+    : freeMode() ? { reason: 'Opens with a plan.', what: `the Cambridge ${stageName(STAGE)} course`, route: 'plans', paywall: true }
+    : { reason: `This topic is part of the full Cambridge ${stageName(STAGE)} course.`, what: `the Cambridge ${stageName(STAGE)} course`, route: 'plans', paywall: true });
+  const unitLock = () => (unitRight(UNO) ? null : payLock(UNO));
   function secLock(st, s) {
-    if (!canOpen(s.id)) return S.guest ? { reason: `Without an account lessons ${PREVIEW.map(u => u + '.1').join(' and ')} are open. A free account opens Units ${PREVIEW.join(' and ')}, a plan opens every unit.`, what: freeUnit(parseInt(s.id)) ? 'a free account' : 'an account and a plan', route: 'signup', paywall: true, guest: true }
-      : freeMode() ? { reason: 'Opens with a plan.', what: `the Cambridge ${stageName(STAGE)} course`, route: 'plans', paywall: true }
-      : { reason: `This topic is part of the full Cambridge ${stageName(STAGE)} course.`, what: `the Cambridge ${stageName(STAGE)} course`, route: 'plans', paywall: true };
+    if (!canOpen(s.id)) return payLock(s.id);
     if (S.guest || freeMode() && FREE_SECTIONS.includes(s.id)) return null;   // ESL 1 and 2: a visitor opens 1.1 without 1.0, and signing up closes nothing that was open
     return seqLock(C, st, s, UNIT());
   }
@@ -281,8 +285,8 @@
   const orgStudent = () => { const st = cur(); return !!(st && st.learner && st.learner.org_id); };   // a school's student: no prices, no checkout
   const hasTutor = () => !!S.tester || (S.enrolments || []).some(e => (e.status || 'active') === 'active' && e.term === '12m' && (!e.expires_at || Date.parse(e.expires_at) > Date.now()));
   const expiredCourses = () => (S.enrolments || []).filter(e => e.status === 'expired').map(e => e.stage);
-  // the free units of a subject the learner has not bought are open to try, in the learner's own stage (the terms, "Try it free"; the server: mayTry in api/submit-test.js); a school's student has the subjects of the school only
-  const mayTry = g => !!(S.current && !S.guest && !orgStudent()) && STAGES.includes(g) && !stageLocked(g) && levelOf(g) === learnerStage();
+  // the free units of a subject the learner has not bought are open to try (the terms, "Try it free")
+  const mayTry = g => !!(S.current && !S.guest) && STAGES.includes(g) && !stageLocked(g) && TestRules.mayTry(cur().learner, g);
   // free plan: a signed-in learner studying a course they have not bought (staff and testers see everything)
   function freeMode() { return !!(S.current && !S.guest && !isAdminMe(S.me) && !S.tester && !myCourses().includes(STAGE)); }
   const enrolled = stage => stageLocked(stage) ? false : S.guest ? stage === 7 : isAdminMe(S.me) ? true : myCourses().includes(stage);   // admins can open every course
@@ -364,7 +368,7 @@
   const remLeft = (st, a) => (a.remed || []).filter(id => !((st.rem[remKey(a, id)] || {}).done));
   function testState(st, miss = missingForTest(st), n = UNO) {   // Tests & exams asks it for every unit n, with what is still to do there
     if (S.guest) return { state: 'guest' };
-    if (!S.sub.active || freeMode() && !tryUnit(n)) return { state: 'paywall', free: freeMode() };
+    if (!unitRight(n)) return { state: 'paywall', free: freeMode() };
     if (miss.length) return { state: 'locked', miss };
     const la = lastAttempt(st);
     if (passed(st)) return { state: 'passed', last: la };
@@ -486,7 +490,7 @@
     unitId, unitReady, switchUnit, loadIndex, peekUnit, cached, loadFinal, get FINAL() { return FINAL; },
     stopRec, openDrill, banked, xpNow, levelInfo, unitSeconds, totalSeconds, estMinutes, seqLock, unitOpen, learnerStage, enrolled, enrol, buy, refreshEnrolments: afterPurchase, freeMode, mayTry, freeUnit, freeStart, expiredCourses, hasTutor, orgStudent, MOVE_ON, levelOf, subjectKeys, myCourses, courseProgress, levelProgress, unitStars, canBuy, ensureOwnStage, startClock, refreshFinal, finalPassed, submitFinal, dropCache, withOv, activity,
     boot, selectLearner, leaveLearner, refreshAccount, cur, persist, flush, canOpen,
-    sec, secs, vstate, stopDone, stopsLeft, videoDone, isRead, reqLeft, reqDone, secDone, secLock, practiceOpen, firstMissingIn, missingForTest,
+    sec, secs, vstate, stopDone, stopsLeft, videoDone, isRead, reqLeft, reqDone, secDone, secLock, unitLock, practiceOpen, firstMissingIn, missingForTest,
     attempts, lastAttempt, passed, isPass, nextForm, remKey, remLeft, testState, submitTest, refreshAttempts, refreshResults,
     unitStatus, rankScore, xp, streak, stageComplete, startGuest, adoptGuest,
     may, refreshChoices, week, today, certificate, competitionRank, nextActivity, jpegPdf, saveFile

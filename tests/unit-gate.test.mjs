@@ -2,6 +2,7 @@
 // ESL 2 Unit 2 after lesson 2.2 got new questions (Codex L34, 24 Dec 2026): a new learner, one who finished with the old film, one without Practice, one with a single Core question left, one who did not finish the lesson.
 // Starting the clock (start-test) and handing in (submit-test) must give the same answer, and no clock is written for a paper that cannot be handed in (Codex, 25 Dec 2026).
 // Second half: the page (web/core.js), the preview server (web/backend.js) and that server code give one answer for every unit and every situation; the unit experiment of Science is part of it.
+// Third part: who may watch and sit what. The page, the film gate (supabase/functions/media) and both servers of the tests answer every kind of person by the owner's rule, for every lesson of every course (TRY-RIGHT-01).
 //   node tests/unit-gate.test.mjs          LIB=<folder of another version>/ node tests/unit-gate.test.mjs   shows what that version answers
 import fs from 'node:fs'; import path from 'node:path'; import assert from 'node:assert/strict'; import vm from 'node:vm'; import { pathToFileURL, fileURLToPath } from 'node:url';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), LIB = path.resolve(process.env.LIB || path.join(ROOT, 'supabase/functions/_shared'));
@@ -36,10 +37,10 @@ for (const old of [true, false]) { setUnits({ [U]: { content: slim(old), papers:
 
 /* ---------- the page, the preview server and the live server: one answer ---------- */
 const read = f => fs.readFileSync(path.join(ROOT, 'web', f), 'utf8'), json = f => JSON.parse(read(`content/${f}.json`)), SCI = 'stage8-unit01', OPEN = 'stage7-unit03';
-async function browser(D) {   // the page's own files without a screen; D = what the preview server has kept in this browser
+async function browser(D, got) {   // the page's own files without a screen; D = what the preview server has kept in this browser; got: lessons that were read before
   const kept = new Map(D ? [['atomic.v2', JSON.stringify(D)]] : []), none = () => { }, box = { getItem: k => (kept.has(k) ? kept.get(k) : null), setItem: (k, v) => kept.set(k, String(v)), removeItem: k => kept.delete(k) };
   const w = { console, crypto, TextEncoder, setTimeout: none, clearTimeout: none, setInterval: none, addEventListener: none, dispatchEvent: none, document: { addEventListener: none }, localStorage: box, sessionStorage: { getItem: () => null, setItem: none, removeItem: none },
-    QE: { TYPE_VI: {} }, fetch: async u => ({ ok: true, json: async () => (u.startsWith('content/demo/') ? { papers: { A: paper, B: paper } } : JSON.parse(read(u))) }) };
+    QE: { TYPE_VI: {} }, fetch: async u => ({ ok: true, json: async () => (u.startsWith('content/demo/') ? { papers: { A: paper, B: paper } } : !got ? JSON.parse(read(u)) : (got[u] = got[u] || JSON.parse(read(u)))) }) };
   w.window = w.self = w; vm.createContext(w); for (const f of ['shared/grade-core.js', 'shared/test-rules.js', 'backend.js', 'core.js', 'exp.js']) vm.runInContext(read(f), w, { filename: f });
   if (D) await w.Core.boot(); return Object.assign(w, { store: () => JSON.parse(kept.get('atomic.v2')) });
 }
@@ -101,5 +102,39 @@ for (const [who, state, prev, page, answer, form, course, stage, unit = 1] of [ 
   const w = await browser(D); await w.Core.switchStage(8); await w.Core.switchUnit(unit); const a = await answers(w, form, course, stage), good = same(a, page, answer);
   check(good, `${who}: ${line(a)}${good ? '' : ` · wanted ${page}, ${answer}`}`);
 }
+
+/* ---------- who may watch and sit what: the page, the film gate and the two servers of the tests ---------- */
+const { handle: film } = await import(pathToFileURL(path.join(ROOT, 'supabase/functions/media/media.js')).href), GOT = {}, FILMS = {}, D0 = (await learner()).store(), days = d => new Date(Date.now() + d * 864e5).toISOString();
+const plan = (g, status = 'active', d = 90) => [{ stage: g, status, term: '6m', method: 'bank', expires_at: days(d) }], off = g => g % 10 % 9 + 1, mate = g => (g + 10) % 30;   // off: another Stage; mate: another subject of the same Stage
+const FIRST = /^[13]\.1$/, FREE = /^[13]\./, ALL = /./;   // the owner's rule of 29 Dec 2026: the lessons that are open to a visitor, to the learner of the Stage who tries, and with a plan
+const PEOPLE = {   // the learner who stands before course g (none: a visitor), and the lessons that are open to them there
+  'a visitor': [() => null, FIRST],
+  'nothing bought, the own Stage': [g => ({ stage: g % 10 }), FREE],
+  'nothing bought, another Stage': [g => ({ stage: off(g) }), FIRST],
+  'this course bought': [g => ({ stage: g % 10, enrol: plan(g) }), ALL],
+  'this course bought, the learner has moved on to another Stage': [g => ({ stage: off(g), enrol: plan(g).concat(plan(off(g))) }), ALL],
+  'another subject of the Stage bought': [g => ({ stage: g % 10, enrol: plan(mate(g)) }), FREE],
+  'another Stage bought': [g => ({ stage: off(g), enrol: plan(off(g)) }), FIRST],
+  'the plan has run out': [g => ({ stage: g % 10, enrol: plan(g, 'expired', -3) }), FREE],
+  "a school's learner, a subject of the school": [g => ({ stage: g % 10, org_id: 5, enrol: plan(g) }), ALL],
+  "a school's learner, another subject": [g => ({ stage: g % 10, org_id: 5, enrol: plan(mate(g)) }), FIRST],
+  "a school's learner, the licence has ended": [g => ({ stage: g % 10, org_id: 5, enrol: plan(g, 'expired', -3) }), FIRST],
+  'a tester': [g => ({ stage: off(g), tester: true }), ALL]
+};
+const TOK = 'Bearer x.' + Buffer.from(JSON.stringify({ iss: vars.SUPABASE_URL + '/auth/v1' })).toString('base64url') + '.s';
+const net = who => async (url, { body } = {}) => { const [t, q = ''] = url.split('/').pop().split('?'), on = ((who || {}).enrol || []).filter(e => e.status === 'active'), give = x => ({ ok: true, json: async () => x, text: async () => JSON.stringify(x) });   // media_access: as in supabase/migrations/20261215000600_media_access.sql
+  return give({ user: () => ({ id: PARENT }), learners: () => [{ id: KID, stage: who.stage, org_id: who.org_id || null }], testers: () => (who.tester ? [{ learner_id: KID }] : []), enrolments: () => on.filter(e => q.includes(`&stage=eq.${e.stage}&`)), media_access: () => !!who.tester || on.some(e => e.stage === JSON.parse(body).p_stage), test_starts: () => [{ started_at: days(0) }] }[t]?.() || []); };
+for (const [name, [make, rule]] of Object.entries(PEOPLE)) { let lessons = 0, open = 0, tests = 0; const wrong = [];
+  for (const g of base.Core.STAGES) { const who = make(g), D = JSON.parse(JSON.stringify(D0)), l = Object.values(D.accounts)[0].learners[0], f = net(who);
+    if (who) { Object.assign(l, { stage: who.stage, org_id: who.org_id }); D.enrol = { [l.id]: who.enrol || [] }; D.admin = { testers: who.tester ? { [l.id]: true } : {} }; } else D.session = null;
+    const { Core } = await browser(D, GOT); await Core.switchStage(g);
+    for (const u of Core.INDEX.units) { await Core.switchUnit(u.n); if (!who) Core.startGuest(); const st = Core.cur(), unit = u.id, whole = Core.C.sections.every(s => rule.test(s.id)) && rule !== FIRST, key = `${'sce'[Math.floor(g / 10)]}${g % 10}u${unit.slice(-2)}`;
+      const may = async file => { const [s] = await film(who && TOK, { f: file }, k => vars[k], f); return s === 200 || ![401, 403].includes(s) && `answer ${s}`; }, say = (what, want, ...got) => { if (got.some(x => x !== want)) wrong.push(`course ${g} ${what}: ${got.join('/')}, wanted ${want}`); };
+      for (const s of Core.C.sections) { const files = FILMS[unit + s.id] = FILMS[unit + s.id] || [...new Set([...JSON.stringify(s).matchAll(/media\/mv\/([\w-]+\/[\w.-]+?\.mp4)/g)].map(m => m[1]))], want = rule.test(s.id); lessons++; open += want; say(`lesson ${s.id}`, want, !(Core.secLock(st, s) || {}).paywall, ...await Promise.all(files.map(may))); }
+      setUnits({ [unit]: { content: { sections: [{ id: '1', stops: [], req: [{ id: 'q' }], prac: [] }], paras: {} }, papers: { A: paper } } });
+      const [s, o] = await start({ method: 'POST', headers: { authorization: who ? 'Bearer x' : '' }, body: { learnerId: KID, unit, form: 'A' } }, f), demo = await code(Core.startClock(unit, 'A')), shut = ['not_enrolled', 'sign_in']; tests += whole;
+      say(`Unit Test ${u.n}`, whole, !['guest', 'paywall'].includes(Core.testState(st).state), s === 200 || !shut.includes(o.error), !shut.includes(demo));
+      say(`book ${u.n}`, whole, !Core.unitLock(), await may(`books/${key}.pdf`)); if (g < 10) say(`experiment film ${u.n}`, whole || u.n === 1, !Core.unitLock() || u.n === 1, await may(`xp/${key}-guide.mp4`)); } }   // the guide film of the first experiment is on the home page: everybody may see it
+  check(!wrong.length, `${name}: ${open} of ${lessons} lessons and ${tests} Unit Tests are open, the same on the page, at the film gate and at both servers; ${wrong.length} differ${wrong.length ? ' · ' + wrong.slice(0, 2).join(' · ') : ''}`); }
 console.log(`${n - bad}/${n} passed`);
 if (process.env.LIB) console.log(bad, 'answers differ from what this branch wants'); else assert.equal(bad, 0);

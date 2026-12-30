@@ -1039,6 +1039,7 @@
     document.querySelector('#sub .subbar-in').append(gchip);
     const bumpXp = () => { const e = document.getElementById('lessonXp'); if (e) e.textContent = Core.xp(st) - xp0; xpTick(); };
     st.last = { route: 'v-' + R(sid) }; Core.persist();
+    if (readLock()) s = Object.assign({}, s, { pdf: null });   // the lesson's document is a part of the unit's book: a visitor's lesson is its film, its reading and its practice (TRY-RIGHT-01)
     const vs = Core.vstate(st, sid); const review = () => Core.videoDone(st, s);
     const v = el('video', { playsinline: true, preload: 'auto', poster: s.video.poster || null, 'aria-label': `Lesson ${s.id} video` }); activeVideo = v;
     v.addEventListener('play', () => { if (!v._started) { v._started = true; Backend.track('video_start', { learner: st.id, unit: Core.UNIT, sec: sid }); } });
@@ -1269,7 +1270,7 @@
   async function readIndex() { if (!READIDX) { try { READIDX = await (await fetch('media/read/index.json')).json(); } catch (e) { READIDX = {}; } } return READIDX; }
   const hasNotes = () => !!(C && C.sections && C.sections.some(s => (s.lesson || []).length));
   // the unit's notes and PDF cover every topic: they open only when the whole unit is open (not for a visitor's preview or a locked unit)
-  const readLock = () => { for (const x of (C && C.sections) || []) { const l = Core.secLock(st, x); if (l && l.paywall) return l; } return null; };
+  const readLock = () => (C ? Core.unitLock() : null);
   const readGate = () => { const l = readLock(); if (!l) return false;
     modal(l.guest ? 'Create an account to read' : 'Part of the full course', el('p', {}, l.guest ? 'The lesson notes and the PDF are for Camday learners. Create a free account to keep going, and choose a plan to open every unit.' : l.reason),
       [{ t: 'Not now', cls: 'ghost' }, { t: l.guest ? 'Sign up free' : 'See plans', cls: 'primary', on: () => go(l.route) }]); return true; };
@@ -1930,6 +1931,7 @@
     const r = CamExp.room(Object.assign({ next: '#test' }, def), st.exp, rec => { st.exp = rec; Core.persist(); refreshToc(); });
     labStop = r.stop;
     m.append(el('section', { class: 'card xp-room' }, r));
+    if (readLock()) { m.append(guestWall('Opens with a plan')); return; }   // its guide film is closed at the gate too (TRY-RIGHT-01)
     const bk = (await bookIndex())[id.replace(/^stage(\d+)-unit/, 's$1u')], xs = bk && bk.secs && bk.secs.experiment;   // the same experiment as a worksheet in the unit's lesson PDF
     if (xs && bk.pdf) r.querySelector('.xp-head').append(el('a', { class: 'btn small', id: 'xpSheet', href: `${bk.pdf}#page=${xs[0]}`, target: '_blank', rel: 'noopener' }, '🖨 Worksheet to print (PDF)'));
   }

@@ -2,10 +2,10 @@
 // POST /functions/v1/media { f: "sc7/3-1-2.mp4" | "books/c7u03.pdf" | "books/c7u03/p0005.webp" | "read/m7u03.pdf" | "xp/s7u05-guide.mp4" },
 // with the learner's login token when signed in (either Camday project: production or staging). Answers { url } signed for 4 hours, or 401/403.
 // Who may watch what (the same rules as the app; open.js names the films, a file name alone does not say which lesson plays it):
-//   anyone, no account   videos: topic x.1 of Unit 1 and Unit 3 (the visitor preview and the home-page demo); documents: the Unit 1 experiment guide (home page)
-//   any account          all of Units 1 and 3 (the free plan)
+//   everybody            videos: lesson x.1 of Unit 1 and Unit 3 (a visitor's lessons; the home page plays 3.1); documents: the Unit 1 experiment guide (home page)
+//   a learner who tries  all of Units 1 and 3 of the own Stage; a school's student has the subjects of the school only (mayTry, the same rule as the page and the Unit Test)
 //   the course itself    an active, unexpired enrolment of one of the account's learners, a tester, admin, marker or school staff (public.media_access)
-import { UNITS, GUEST, FREE } from './open.js';
+import { UNITS, GUEST, FREE, mayTry } from './open.js';
 const PATH = /^((sc|s|e)([1-9])g?\/b?\d{1,2}-\d{1,2})(?:-\d{1,2})?\.mp4$/;
 const STAGING = { url: 'https://condufamthngjudcdtgs.supabase.co', key: 'sb_publishable_4qi61SaPrMO_cDsEWcfOag_QJac0izy' };   // public key
 
@@ -43,8 +43,11 @@ export async function handle(auth, body, env, f = fetch) {
     const h = { apikey: p.key, Authorization: `Bearer ${tok}`, 'Content-Type': 'application/json' };
     const u = await f(`${p.url}/auth/v1/user`, { headers: h });
     if (!u.ok) return [401, { error: 'sign_in' }];
-    if (freePlan(v)) ok = true;
-    else {
+    if (freePlan(v)) {   // free for the learners of the Stage (TRY-RIGHT-01); whose learners they are: ownsLearner in edge/supa.js
+      const { id } = await u.json(), l = await f(`${p.url}/rest/v1/learners?or=(parent_id.eq.${id},and(user_id.eq.${id},consent_status.neq.pending))&select=stage,org_id`, { headers: h });
+      ok = l.ok && (await l.json()).some(x => mayTry(x, v.stage));
+    }
+    if (!ok) {
       const r = await f(`${p.url}/rest/v1/rpc/media_access`, { method: 'POST', headers: h, body: JSON.stringify({ p_stage: v.stage }) });
       ok = r.ok && (await r.json()) === true;
     }

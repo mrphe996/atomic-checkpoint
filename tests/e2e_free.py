@@ -33,6 +33,9 @@ with sync_playwright() as p:
     ok(pg.query_selector('.lockcard') is None and pg.evaluate("Core.testState(Core.cur()).state") == 'ready', 'F26 With the lessons done the Unit Test is open')
     r = pg.evaluate("(async () => { const k = await fetch(`content/demo/${Core.UNIT}.tests.json`); await Core.startClock(Core.UNIT, 'A'); return k.ok ? (await Core.submitTest(Core.cur(), 'A', {}, 'try1')).attempt.status : 'started'; })().catch(e => e.code || String(e))"); ok(r in ('final', 'pending', 'started'), f'F27 It can be started and handed in ({r}; "started": this copy has no key file for the unit)')
     go(pg, 'eou'); ok(pg.query_selector('.lockcard') is None and pg.query_selector('#guestWall') is None, 'F28 The End of Unit Test of Unit 1 opens too')
+    x = []
+    for u in (1, 2): go(pg, f'u-{u}'); go(pg, 'xp'); pg.wait_for_selector('.xp-room, #guestWall'); x.append(pg.query_selector('.xp-room') is not None)
+    ok(x == [True, False] and pg.query_selector('#guestWall a[href="#plans"]') is not None, f'F34 The experiment belongs to its unit: that of Unit 1 opens, that of Unit 2 asks for a plan, as its film does at the gate (TRY-RIGHT-01) {x}')
     ok(closed(pg, 'u-2') is False and pg.query_selector('#tryNow a[href="#plans"]') is not None and pg.locator('.u4topic .btn', has_text='See plans').count() > 0, 'F29 Unit 2 shows its lessons and the way to pay')
     pg.click('#tryNow a[href="#plans"]'); pg.wait_for_selector('#wizNext'); pg.click('#wizNext'); pg.wait_for_selector('.wizsub.on[data-pick="4"]'); ok(pg.query_selector('#wizTry button') is not None, 'F30 Paying starts with this subject already chosen, and trying first is offered there too')
     for k, name in ((14, 'Mathematics'), (24, 'English')):

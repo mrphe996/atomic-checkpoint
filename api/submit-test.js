@@ -13,8 +13,8 @@ export async function hasStage(learner, unit, f) {
   const e = await db(`enrolments?learner_id=eq.${learner.id}&stage=eq.${s}&status=eq.active&select=stage`, {}, f);
   return !!(e && e.length);
 }
-// the free units of the learner's own stage may be tried without a plan, the Unit Test too (Core.mayTry on the page); a school's student has the subjects of the school only
-export const mayTry = (learner, unit) => Rules.isFreeUnit(unit) && stageOf(unit) % 10 === (learner.stage || 7) && !learner.org_id;
+// the free units of the learner's own stage may be tried without a plan, the Unit Test too
+export const mayTry = (learner, unit) => Rules.isFreeUnit(unit) && Rules.mayTry(learner, stageOf(unit));
 export async function learnerXp(learnerId, f) {
   const rows = await db(`progress?learner_id=eq.${learnerId}&select=unit,state`, {}, f);
   const passes = await db(`unit_results?learner_id=eq.${learnerId}&select=unit`, {}, f);
