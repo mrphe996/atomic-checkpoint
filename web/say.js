@@ -11,15 +11,22 @@
   const ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '), TENS = 'twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
   // 1920 is a year, nineteen twenty. shortcut: no thousands; add them when a sentence has one
   const spell = n => n < 20 ? ONES[n] : n < 100 ? TENS[Math.floor(n / 10) - 2] + (n % 10 ? ' ' + ONES[n % 10] : '') : n < 1000 ? ONES[Math.floor(n / 100)] + ' hundred' + (n % 100 ? ' and ' + spell(n % 100) : '') : spell(Math.floor(n / 100)) + ' ' + spell(n % 100);
-  const digits = t => t.replace(/\d+/g, d => ` ${spell(+d)} `);
+  const NTH = { one: 'first', two: 'second', three: 'third', five: 'fifth', eight: 'eighth', nine: 'ninth', twelve: 'twelfth' }, nth = n => spell(n).replace(/[a-z]+$/, w => NTH[w] || w.replace(/y$/, 'ie') + 'th');   // 3rd is third, 21st is twenty first
+  const digits = t => t.replace(/(\d+)(?:st|nd|rd|th)\b/gi, (_, d) => ` ${nth(+d)} `).replace(/\d+/g, d => ` ${spell(+d)} `);
+  const SOUND = 'to two too|for four|one won|eight ate|by bye buy|see sea|sun son|hear here|right write|blue blew|red read|bee be b|see c|you u|are r|i eye|no know|their there|meet meat|flower flour|hi high|grey gray|its itis'.split('|').map(x => x.split(' '));   // the browser hears a sound and picks one spelling
+  // a phone writes a date and a time its own way: "3 June", "June 3rd" for the third of June, "3:00" for three o'clock
+  const MON = '(January|February|March|April|May|June|July|August|September|October|November|December)';
+  const phone = t => t.replace(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?(?: of)? ${MON}\\b`, 'gi'), (_, d, m) => `the ${nth(+d)} of ${m}`).replace(new RegExp(`\\b${MON} (\\d{1,2})(?:st|nd|rd|th)?\\b`, 'gi'), (_, m, d) => `the ${nth(+d)} of ${m}`).replace(/\b(\d{1,2}):00\b/g, "$1 o'clock");
   // a browser writes "10" for "ten" and "I would" for "I'd", so the sentence and what was heard are both written out the long way: "I'd" → i, would
   const plain = w => digits(GradeCore.expand(w).replace(/'/g, '')).split(/[^a-z]+/).filter(Boolean);
   /* The numbers of the words that stand in what was heard, in the order of the sentence. The letters have to be the same, also when the browser writes two words as one ("sandhills") or one as two;
      a small slip is forgiven only in a word of eight letters or more, because in a short word one letter makes another word: light, right.
-     shortcut: words that only sound the same (whose, who's) count as different; add pairs here when learners meet one */
-  function clear(words, heard, typed) {
+     soft (the tap room of Stages 1–2): a missing or extra s and one letter in a word of five or more are forgiven too.
+     shortcut: words that only sound the same (whose, who's) count as different; add pairs to SOUND when learners meet one */
+  function clear(words, heard, typed, soft) {
+    if (!typed) heard = phone(soft ? heard.replace(/\d{3,}/g, d => [...d].join(' ')) : heard);   // soft: "2468" is two, four, six, eight
     const H = heard.split(/\s+/).flatMap(plain), W = words.map(w => [plain(w).join(''), bare(w).toLowerCase().replace(/[^a-z]/g, '')]), memo = {};   // "it's": itis, or its
-    const same = (w, h) => w === h || !typed && w.length > 7 && Primary.heardOk(w, [h]);
+    const same = (w, h) => w === h || !typed && (w.length > 7 || soft) && Primary.heardOk(w, [h]) || soft && SOUND.some(p => p.includes(w) && p.includes(h));
     const best = (i, j) => {
       if (i === W.length || j >= H.length) return []; const k = i + ' ' + j; if (memo[k]) return memo[k];
       const all = [best(i + 1, j), best(i, j + 1)];
@@ -90,7 +97,7 @@
       const h = await Promise.race([Primary.hear(20000).catch(() => ({ alts: [], err: 'start' })), new Promise(r => { giveUp = () => r({ alts: [] }); setTimeout(giveUp, 24000); })]);
       if (my !== turn) return; on = false; drawMic();
       if (h.alts.length) got(h.alts);
-      else if (!h.err || h.err === 'no-speech' || h.err === 'aborted') out.replaceChildren(el('p', {}, 'No words were heard. Tap the microphone and say it again, or type.'));
+      else if (!h.err || ['no-speech', 'aborted', 'timeout'].includes(h.err)) out.replaceChildren(el('p', {}, 'No words were heard. Tap the microphone and say it again, or type.'));
       else type(WHY[h.err] || 'Speech checking is not available here.');
     }
     const got = alts => { hush(); tries++; if (step === 2) answer(alts); else check(alts); drawMic(); };

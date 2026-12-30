@@ -22,6 +22,7 @@
 .tp-room .tp-say .tp-words{margin:0}
 .tp-room .tp-say .tp-words.long{font-size:clamp(28px,min(4.4vw,5vh),42px)}   /* a sentence of six words or more: the microphone stays on the screen of a tablet on its side */
 .tp-room .tp-acts{display:flex;gap:18px;align-items:center}
+.tp-room .tp-state{margin:0;min-height:1.4em;padding:0 12px;font-size:17px;line-height:1.4;text-align:center;color:#5B5345}
 .tp-room .tp-mic,.tp-room .tp-me{width:104px;height:104px;border-radius:50%;border:0;display:grid;place-items:center}
 .tp-room .tp-mic{background:#E5484D;box-shadow:0 7px 0 #A82F33}.tp-room .tp-mic.on{animation:ppGlow 1s infinite}
 .tp-room .tp-me{background:#3E7BD6;box-shadow:0 7px 0 #2A5AA3}
@@ -80,6 +81,7 @@
 .tp-room.tp-test{position:static;inset:auto;z-index:auto;background:transparent;display:flex;flex-direction:column;gap:14px;align-items:stretch}
 .tp-room.tp-test .bar{padding-right:0;justify-content:center}
 .tp-room.tp-test .tp-big{align-self:center}.tp-room.tp-test .tp-big svg{width:min(40vw,24vh,220px)}.tp-room.tp-test .tp-fig{margin-top:0}.tp-room.tp-test .tp-fig svg{max-height:30vh}
+.tp-room.tp-test .tp-big.two{display:flex;justify-content:center;gap:10px}.tp-room.tp-test .tp-big.two svg{width:min(19vw,17vh,130px)}
 .tp-room.tp-test .opts{flex:none;min-height:0;height:auto}
 .tp-room.tp-test .opt{aspect-ratio:1;min-height:150px}
 .tp-room.tp-test .opt.sel{border-color:#2EAD6B;box-shadow:0 0 0 6px #2EAD6B55,0 6px 0 #1E7A4A;transform:translateY(-3px)}
@@ -249,3 +251,6 @@
 @media (max-width:371px){.tp-inline .tp-nav{padding-left:4px;padding-right:4px;gap:4px}.tp-inline .tp-nav .qnav{width:40px}.tp-inline .tp-nav .qnums{gap:2px;padding-left:0;padding-right:0}.tp-inline .tp-nav .qn{width:26px;height:26px}}
 .tp-room.tp-inline .tp-fig>*{display:flex;justify-content:center;min-height:0;max-height:100%}.tp-room.tp-inline .tp-fig svg{min-height:0;max-height:min(150px,100%)}@media (max-width:600px){.tp-room.tp-inline .tp-fig svg{max-height:min(120px,100%)}}
 /* home:end */
+/* the quiz of the sign-up: question, sound and three pictures fit one phone screen */
+.pl-q .tp-room.tp-test{gap:12px}.pl-q .tp-room.tp-test .spk{width:64px;height:64px;box-shadow:0 5px 0 #2A5AA3}.kidq .pl-qn~.qp{font-size:24px!important}
+@media (max-width:600px){.pl-q{padding:0}.pl-q .tp-room.tp-test .opts:not(:has(.word)){grid-template-columns:repeat(min(var(--n),3),1fr);gap:8px}.pl-q .tp-room.tp-test .opt:not(.word){height:clamp(110px,19vh,170px);padding:6px}}

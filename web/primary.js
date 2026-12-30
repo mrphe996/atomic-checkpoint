@@ -43,14 +43,16 @@
   }
   A.heardOk = heardOk;
   const SR = () => window.SpeechRecognition || window.webkitSpeechRecognition;
-  // one listening turn with the browser's speech recogniser: up to five readings of what was said. hearStop() ends it early and keeps what was said, hearStop('abort') drops it
+  // one listening turn with the browser's speech recogniser: up to five readings of what was said. hearStop() ends it early and keeps what was said, hearStop('abort') drops it.
+  // What is heard so far is kept (interimResults), because Safari may end a turn without a last result; a recogniser that never answers is given up after its time (err: timeout) (HEAR-END-01)
   let ear = null;
-  A.hear = ms => new Promise(res => {
+  A.hear = (ms, wait) => new Promise(res => {
     const r = ear = new (SR())(); let alts = [], done = false; const fin = x => { if (!done) { done = true; clearTimeout(tm); res(x || { alts }); } };
-    r.lang = 'en-GB'; r.interimResults = false; r.maxAlternatives = 5; r.continuous = false;
+    r.lang = 'en-GB'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = false;
     r.onresult = e => { const R0 = [...e.results]; alts = [0, 1, 2, 3, 4].map(k => R0.map(x => (x[k] || x[0]).transcript).join(' ')).filter(Boolean); };
-    r.onerror = e => fin({ alts, err: e.error }); r.onend = () => fin({ alts });
-    const tm = setTimeout(() => { try { r.stop(); } catch (e) { } }, ms);
+    r.onaudioend = () => wait && wait();   // nobody listens any more, the answer is on its way
+    r.onerror = e => fin({ alts, err: e.error }); r.onend = () => setTimeout(() => fin({ alts }), alts.length ? 0 : 300);
+    const tm = setTimeout(() => { try { r.stop(); } catch (e) { } setTimeout(() => fin({ alts, err: 'timeout' }), 3000); }, ms);
     try { r.start(); } catch (e) { fin({ alts: [], err: 'start' }); }
   });
   A.hearStop = how => { try { ear[how || 'stop'](); } catch (e) { } };
