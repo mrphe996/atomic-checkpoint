@@ -982,3 +982,10 @@ Technical:
 - **CD-08** `e10e229a`: the tools stand in the bar of the clock, the stylesheet places them (TURN-COVER-01). Test: `tests/e2e_progress.py` D6 to D7.
 - **Server functions on the trial project** (from `b9f07e2d`): `api`, `paper`, `signup`, `mailer`, `media`. The trial site still asks the gate of production for films that are only stored there; those films follow the new rule when `media` on production has it.
 - **For the release:** `signup`, `api`, `paper`, `media` and `mailer` from `b9f07e2d` or later, together with the page. No new migration; `letters` of section 35 still comes first.
+
+## 40. Released on 30 Dec, 19:13 (+07): sections 34 (last two lines) to 39 (Claude, branch `day-29dec`)
+- **Production is eaf8d019** (tree of 8b3f7f3b) since 19:13, by the owner's yes of 10:55 and 18:18 (on a card: all six parts at once, now). Codex's own check of CD-01 to CD-08 comes after it: check `8b3f7f3b`; what is still open is repaired on staging first.
+- **Servers of production:** `signup` v11, `api` v22, `paper` v9, `mailer` v12, `media` v5, all from b9f07e2d; migrations `password_code` and `letters`; the 49 papers of `patch-1229`. Answer pack, films and books are the ones of 29 December (compared).
+- **Compared after it:** 441 papers row by row, the database (columns, rules, triggers, indexes, jobs, functions), 23 live files, 762 papers mark in full, 19 answers of the film gate for a trying account.
+- **Terms of 20 January 2027:** announced on the live site too (`tools/write-config.mjs`), letters sent on 30 December to the five accounts there. The next change of the terms needs a new version and a new letter.
+- **A database step that drops nothing asks nobody** (DROP-ASK-01, `standards/release-to-production.md`).
