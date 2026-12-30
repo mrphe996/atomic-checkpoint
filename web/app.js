@@ -520,12 +520,12 @@
       setTimeout(() => { if (document.getElementById('payWait')) payCheck(); }, 60000); }).catch(() => { }); };
     payCheck();
     // a plan about to end, or ended: say so on the home page (plans do not renew by themselves)
-    (() => { if (isGuest() || !st || location.hash !== '#home') return; const mm = $main(), now = Date.now(), en = Core.S.enrolments || [];
+    const planEnd = (() => { if (isGuest()) return; const now = Date.now(), en = Core.S.enrolments || [];
       const soon = en.filter(e => (e.status || 'active') === 'active' && e.expires_at && Date.parse(e.expires_at) - now < 14 * 864e5).sort((a, b) => Date.parse(a.expires_at) - Date.parse(b.expires_at))[0];
       const ended = en.some(e => e.status === 'expired');
-      if (!mm || mm.querySelector('#planEnd') || !(soon || ended) || Core.orgStudent()) return;   // a school renews for its students
-      mm.prepend(el('div', { class: 'banner info', id: 'planEnd', role: 'status' }, el('b', {}, soon ? T2('Gói học kết thúc ngày ', 'Your plan ends on ') + new Date(soon.expires_at).toLocaleDateString(LOC) + '. ' : T2('Gói học đã kết thúc. ', 'Your plan has ended. ')),
-        soon ? T2('Gói không tự gia hạn. Tiến độ được giữ nguyên và bạn chọn gói mới sau ngày đó. ', 'It does not renew by itself; your progress is kept, and you can choose a new plan then. ') : T2('Tiến độ của bạn được giữ nguyên. ', 'Your progress is kept. '), el('a', { href: '#plans' }, T2('Xem các gói', 'See the plans')))); })();
+      if (!(soon || ended) || Core.orgStudent()) return;   // a school renews for its students
+      return el('div', { class: 'banner info', id: 'planEnd', role: 'status' }, el('b', {}, soon ? T2('Gói học kết thúc ngày ', 'Your plan ends on ') + new Date(soon.expires_at).toLocaleDateString(LOC) + '. ' : T2('Gói học đã kết thúc. ', 'Your plan has ended. ')),
+        soon ? T2('Gói không tự gia hạn. Tiến độ được giữ nguyên và bạn chọn gói mới sau ngày đó. ', 'It does not renew by itself; your progress is kept, and you can choose a new plan then. ') : T2('Tiến độ của bạn được giữ nguyên. ', 'Your progress is kept. '), el('a', { href: '#plans' }, T2('Xem các gói', 'See the plans'))); })();
     const started = Object.keys(st.video).length || Object.keys(st.items).length;
     const nx = Core.nextActivity(st);
     const resume = () => {
@@ -539,77 +539,103 @@
     };
     // the topic in progress: first section not finished (or the last one)
     const cur = (isGuest() && Core.sec(Core.guestSec())) || C.sections.find(s => !Core.secDone(st, s) && !Core.secLock(st, s)) || C.sections.find(s => !Core.secDone(st, s)) || C.sections[C.sections.length - 1];
-    const vs = Core.vstate(st, cur.id), pausesDone = cur.stops.filter(t => (vs.stops[t.id] || {}).done).length, curLock = Core.secLock(st, cur), after = C.sections.every(s => Core.secDone(st, s)) ? nx.label : '';   // every lesson done: the card names what comes next (the unit experiment, the test, …)
-    const allQ = C.sections.reduce((a, s) => a + lp(s).total, 0), doneQ = C.sections.reduce((a, s) => a + lp(s).done, 0);
-    const pct = allQ ? Math.round(doneQ / allQ * 100) : 0, sk = Core.streak(st), hr = new Date().getHours();
-    const greet = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
-    const dateTxt = new Date().toLocaleDateString(DLOC, { weekday: 'long', day: 'numeric', month: 'long' });
-    m.append(band({ id: 'homeBand', small: isGuest() ? 'Learning as a guest' : dateTxt, title: isGuest() ? 'Welcome to Camday' : `${greet}, ${st.alias}`, mid: [nums([
-      statCard('🔥', `${sk} day${sk === 1 ? '' : 's'}`, 'learning streak', '#profile'), statCard('✏', `${doneQ} / ${allQ}`, `Unit ${Core.UNO} questions done`),
-      document.body.classList.contains('plain') ? null : statCard('⭐', `${Core.levelInfo().xp} XP`, `Level ${Core.levelInfo().level}`, '#profile'), statCard('⏱', hrs(Core.totalSeconds()), 'you have studied', `#stage-${Core.STAGE}`)])] }));
+    const vs = Core.vstate(st, cur.id), curLock = Core.secLock(st, cur), togo = C.sections.filter(s => !Core.secDone(st, s)).length, after = togo ? '' : nx.label, ts = Core.testState(st), U = Core.UNO;   // after: every lesson is done, the card names what comes next (the unit experiment, the test, …)
+    const hr = new Date().getHours(), greet = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening', W = window.Islands && Islands.world(Core.STAGE), T = W ? Islands.theme(W) : null, sea = rgbOf(T ? T.bg : '#EAF0FF');
+    const status = s => Core.secLock(st, s) ? ['todo', 'Locked'] : Core.secDone(st, s) ? ['done', 'Completed'] : (Core.videoDone(st, s) || Core.reqDone(st, s) > 0 || Object.keys(Core.vstate(st, s.id).stops).length) ? ['cur', 'In progress'] : ['todo', 'Not started'];
+    const frame = document.getElementById('wrap').style; frame.setProperty('--sea', sea); frame.setProperty('--tint', T ? sea.replace('rgb(', 'rgba(').replace(')', T.pat === 'stars' ? ',.16)' : ',.34)') : 'rgba(150,178,240,.26)');
+    /* the head: who, what now, and the way through the unit */
+    const line = isGuest() ? 'Watch a lesson, then try its questions. No account needed.' : ts.state === 'passed' ? `Unit ${U} is finished. Well done!` : after ? `Every lesson of Unit ${U} is done.` : togo === 1 ? `One more lesson before Unit Test ${U}.` : `${togo} more lessons before Unit Test ${U}.`;
+    const left = Core.reqLeft(st, cur).length, steps = [[Core.videoDone(st, cur), Core.isRead(cur) ? 'Read the lesson' : 'Watch the lesson'], [!left, left && left < cur.req.length ? (left === 1 ? `1 ${REQW()} question to go` : `${left} ${REQW()} questions to go`) : `${cur.req.length} ${REQW()} questions`]];
+    // each lesson has a picture: its island, or for Stages 7–9 one of its own questions (the films begin with words). Its place in the course gives it its island
+    const before = Core.INDEX.units.filter(u => u.n < U).reduce((a, u) => a + (u.sections || []).length, 0), R0 = (st.results || {})[Core.UNIT] || {}, isle = C.sections.map((s, i) => ({ id: s.id, title: s.title, unit: U, idx: before + i, vocab: s.vocab || [] }));
+    const cover = s => { const fs = [...s.req, ...(s.prac || []), ...(s.adv || [])].map(q => q.fig).filter(f => f && f.kind && f.kind !== 'vfig'), f = fs.find(f => f.kind === 'scene') || fs[0]; try { return f ? AtomicFig.get(f.kind, f).svg : ''; } catch (e) { return ''; } };
+    const pics = C.sections.map((s, i) => W ? Islands.thumb(W, isle[i]) : cover(s)), pic = after ? Art.svg(ts.state === 'passed' ? 'trophy' : 'ticket', 120) : pics[C.sections.indexOf(cur)];
+    const next = el('section', { class: 'dcont', 'aria-label': 'Continue learning', onclick: e => { if (e.target.closest('a,button')) return; resume(); } },
+      dpic('dthumb', pic || (cur.lv ? `<img src="${cur.lv.poster}" alt="">` : '')),
+      el('div', { class: 'dcont-txt' }, el('small', {}, after ? `Unit ${U}` : started ? 'Carry on with' : 'Start with'), el('h2', {}, after ? after : [el('b', {}, cur.id), ' ' + cur.title]),
+        after ? null : el('ol', { class: 'dsteps' }, ...steps.map(([d, t]) => el('li', { class: d ? 'ok' : null }, t))), curLock ? el('p', { class: 'dc-lock' }, '🔒 ' + curLock.reason) : null),
+      el('div', { class: 'dcont-act' }, el('button', { class: 'btn gold', type: 'button', id: 'resumeBtn', onclick: started ? resume : () => go('v-' + R(cur.id)) }, svgI(I.play, 16, '#222', 2.6), started ? (vs.pos > 1 && !cur.lesson && !Core.videoDone(st, cur) ? `Resume at ${fmt(vs.pos)}` : 'Continue learning') : 'Start learning'),
+        el('a', { class: 'btn', href: '#ex-' + R(cur.id) }, `Practice ${cur.id}`)));
+    const stops = C.sections.map((s, i) => { const lk = Core.secLock(st, s), dn = Core.secDone(st, s); return { id: s.id, name: s.title, say: `${s.id} ${s.title}: ${TR(status(s)[1])}`, pic: pics[i], img: (s.lv || {}).poster, state: lk ? 'shut' : dn ? 'done' : s === cur ? 'here' : 'open',
+      href: '#' + (lk ? 'u-' + U : (Core.videoDone(st, s) ? 'ex-' : 'v-') + R(s.id)), L: isle[i] }; })
+      .concat({ test: true, name: TR(`Unit Test ${U}`), sub: ts.state === 'passed' ? Math.round(R0.pct || 100) + '%' : TR(`${TestRules.UNIT_MINUTES} minutes`), say: TR(`Unit Test ${U}`), href: isGuest() ? '#signup' : ts.state === 'passed' ? '#result' : '#tests', state: ts.state === 'passed' ? 'done' : after ? 'here' : ts.state === 'guest' || ts.state === 'paywall' ? 'shut' : 'open' });
+    const way = el('div', { class: 'dh-way' }), lv = Core.levelOf(Core.STAGE), draw = () => { const w = way.clientWidth; if (!w || w === draw.w) return; draw.w = w; way.innerHTML = Islands.trail(Core.STAGE, stops, { W: w, cast: W ? '' : castOf(lv)[Core.STAGE >= 20 ? 2 : Core.STAGE >= 10 ? 1 : 0], ticket: Art.svg('ticket', 96) }); hero.classList.toggle('tall', way.offsetHeight > 270); };
+    const hero = el('section', { class: 'dhero' + (!T ? ' sq' : T.pat === 'stars' ? ' night' : ''), id: 'homeBand' }); if (T) hero.innerHTML = Islands.sea(Core.STAGE, 1240, 380); m.append(hero);
+    hero.append(el('div', { class: 'dh-l' }, el('small', {}, isGuest() ? 'Learning as a guest' : new Date().toLocaleDateString(DLOC, { weekday: 'long', day: 'numeric', month: 'long' })), el('h1', {}, isGuest() ? 'Welcome to Camday' : `${greet}, ${st.alias}`), el('p', {}, line), next),
+      el('div', { class: 'dh-r' }, el('div', { class: 'dh-h' }, el('h2', {}, `Unit ${U} · ${C.unit.title}`), el('a', { href: '#stage-' + Core.STAGE }, 'View all units')), way));
+    if (window.ResizeObserver) new ResizeObserver(draw).observe(way); draw();
+    /* what the learner has to know today */
+    if (planEnd) m.append(planEnd);
     if (UI.arrived) { m.append(el('div', { class: 'banner info', id: 'arrivedBanner', role: 'status' }, el('b', {}, `🎉 Congratulations – you have reached the Stage ${UI.arrived} islands! `), 'Your journey starts here. Follow your learning path one step at a time.')); UI.arrived = null; }
     if (isGuest()) m.append(el('div', { class: 'banner info', id: 'guestBanner' }, el('b', {}, 'You are learning as a guest. '), `Lessons ${GUEST_TWO} of every course are open, and your progress is kept on this device only. Sign up free to save it and open Units ${FREE_TWO}.`, el('a', { class: 'btn small gold', href: '#signup' }, 'Sign up free')));
     else if (Core.freeMode()) m.append(Core.expiredCourses().length ? el('div', { class: 'banner info', id: 'freeBanner' }, el('b', {}, 'Your course has expired. '), `The plan has ended, or nobody studied for a year. Renew it to carry on: your progress is kept, and Units ${FREE_TWO} stay open.`, payAll('btn small gold')) : tryNow('freeBanner'));
     if (Backend.mode === 'demo' && !isGuest()) m.append(el('div', { class: 'banner adv' }, el('b', {}, 'Trying the preview? '), 'Use the tester tools on the Progress page to unlock sections instantly.', el('a', { class: 'btn small', href: '#profile' }, 'Open tester tools')));
-    const left = el('div', { class: 'dmain' }), aside = el('aside', { class: 'daside' });
-    m.append(el('div', { class: 'dgrid' }, left, aside));
-    // continue card
-    const thumb = cur.lesson && !cur.lv ? el('div', { class: 'dthumb lessonthumb', 'aria-hidden': 'true' }, el('span', { class: 'lp-play pulse' }, '📖')) : el('div', { class: 'dthumb', style: `background-image:url(${(cur.lv || {}).poster || ''})` }, el('span', { class: 'lp-play pulse', 'aria-hidden': 'true' }, svgI(I.play, 28, '#1C2A3A', 2.6)));
-    left.append(el('section', { class: 'card lift dcont', 'aria-label': 'Continue learning', onclick: e => { if (e.target.closest('a,button')) return; resume(); } }, thumb,
-      el('div', { class: 'dcont-txt' }, el('small', {}, `Unit ${Core.UNO}${after ? '' : ' › ' + cur.id}`), el('h2', {}, after || cur.title),
-        el('p', { class: 'muted' }, after ? 'Every lesson of this unit is done.' : cur.objs.slice(0, 2).map(o => C.objectives[o].t).join(' ')),
-        after ? null : el('div', { class: 'dprog' }, el('div', { class: 'pbar' }, el('i', { style: `width:${cur.stops.length ? pausesDone / cur.stops.length * 100 : 0}%` })), el('small', {}, `${pausesDone} of ${cur.stops.length} ${cur.lesson ? 'check' : 'pause'} questions`)),
-        curLock ? el('p', { class: 'dc-lock' }, '🔒 ' + curLock.reason) : null),
-      el('div', { class: 'dcont-act' }, el('button', { class: 'btn gold', type: 'button', id: 'resumeBtn', onclick: started ? resume : () => go('v-' + R(cur.id)) }, svgI(I.play, 16, '#222', 2.6), started ? (vs.pos > 1 && !cur.lesson && !Core.videoDone(st, cur) ? `Resume at ${fmt(vs.pos)}` : 'Continue learning') : 'Start learning'),
-        el('a', { class: 'btn', href: '#ex-' + R(cur.id) }, `Practice ${cur.id}`))));
-    // unit table
-    const stCls = s => Core.secLock(st, s) ? ['todo', 'Locked'] : Core.secDone(st, s) ? ['done', 'Completed'] : (Core.videoDone(st, s) || Core.reqDone(st, s) > 0 || Object.keys(Core.vstate(st, s.id).stops).length) ? ['cur', 'In progress'] : ['todo', 'Not started'];
-    left.append(el('section', { class: 'card dtable' }, el('div', { class: 'dth' }, el('h2', {}, `Unit ${Core.UNO} · ${C.unit.title}`), el('a', { href: '#u-' + Core.UNO, class: 'ul' }, `Open Unit ${Core.UNO}`), el('a', { href: '#stage-' + Core.STAGE, class: 'ul' }, 'View all units')),
-      el('div', { class: 'tablewrap' }, el('div', { class: 'drows notex' }, el('div', { class: 'drow h' }, ...(FOUR() ? ['Topic', 'Lesson', 'Required', 'Practice', 'Correct', 'Status'] : ['Topic', 'Lesson', 'Core', 'Practice', 'Extension', 'Status']).map(t => el('span', {}, t))),
-        ...C.sections.map(s => { const v = Core.vstate(st, s.id), core = Core.reqDone(st, s), [c, t] = stCls(s), np = Object.values(v.stops).filter(x => x.done).length;
-          return el('a', { class: 'drow', href: Core.secLock(st, s) ? '#u-' + Core.UNO : (Core.videoDone(st, s) ? '#ex-' : '#v-') + R(s.id) }, el('span', {}, el('b', { style: 'color:var(--blue)' }, s.id), ' ' + s.title),
-            el('span', {}, Core.videoDone(st, s) ? (Core.isRead(s) ? 'Read' : 'Watched') : np ? `${np} of ${s.stops.length} ${Core.isRead(s) ? 'checks' : 'pauses'}` : '—'),
-            el('span', { class: 'dcore' }, el('span', { class: 'pbar' }, el('i', { style: `width:${core / s.req.length * 100}%` })), `${core}/${s.req.length}`),
-            ...(FOUR() ? (p => [el('span', { title: PracticeLevels.rule(p) }, `${p.done}/${p.total}`), el('span', {}, `${p.correct}/${p.total}`)])(lp(s))
-              : [s.prac, s.adv].map(l => el('span', {}, nOf(l.filter(q => (st.items[q.id] || {}).done).length, l.length)))),
-            el('span', {}, el('span', { class: 'status ' + c }, t))); })))));
-    const more = el('div', { class: 'dmore' }); m.append(more);
-    // suggested next
+    const phone = innerWidth < 641, plain = document.body.classList.contains('plain'), more = el('div', { class: 'dmore' }), row = (...kids) => el('div', { class: 'drow3' + (kids[0] && kids[0].className === 'dcol' ? ' wide' : '') }, ...kids.filter(Boolean));
+    /* the week: minutes of each day, the streak, the friends */
+    const wk = Core.week(st), sk = Core.streak(st), most = Math.max(600, ...wk.map(d => d.s)), all = wk.reduce((a, d) => a + d.s, 0);
+    const week = el('section', { class: 'card dbx', id: 'weekCard' }, dhead('🔥', 'This week', all >= 60 ? el('span', { class: 'tcount' }, hrs(all)) : null),
+      el('div', { class: 'wk-top' }, el('b', {}, String(sk)), el('span', {}, sk === 1 ? 'day in a row' : 'days in a row')),
+      el('div', { class: 'dweek', id: 'weekStrip' }, ...wk.map(d => { const min = Math.round(d.s / 60), day = LANG === 'en' ? d.label : new Date(d.d + 'T12:00').toLocaleDateString(LANG, { weekday: 'narrow' });
+        return el('div', { class: (d.met ? 'met' : '') + (d.frozen ? ' frozen' : '') + (d.today ? ' today' : ''), title: d.frozen ? 'Covered by a streak freeze' : min ? hrs(d.s) : null }, el('span', { class: 'wk-m' }, min ? el('i', {}, String(min)) : null, el('span', { style: `height:${d.met ? Math.max(8, Math.round(d.s / most * 100)) : 0}%` })), el('small', {}, d.frozen ? '❄' : day)); })),
+      el('small', { class: 'muted' }, all >= 60 ? 'Minutes of study each day. ' : '', sk ? 'Learn something every day to keep the streak.' : 'Learn something today to start a streak.'), isGuest() ? null : freezeRow());
+    /* the Unit Test: a ticket that says what is still missing */
+    const reqAll = C.sections.reduce((a, s) => a + s.req.length, 0), reqN = C.sections.reduce((a, s) => a + Core.reqDone(st, s), 0), seen = C.sections.filter(s => Core.videoDone(st, s)).length, nS = C.sections.length, rp = Math.round(C.sections.reduce((a, s) => a + secPct(s), 0) / nS);
+    const test = el('section', { class: 'dtest' }, el('div', { class: 'dtest-h' }, dpic('dt-i', Art.svg('ticket', 44)), el('div', {}, el('h2', {}, `Unit Test ${U}`), el('small', {}, `${TestRules.UNIT_MINUTES} minutes · pass above 70%`))),
+      el('div', { class: 'dt-mid' }, dring(ts.state === 'passed' ? Math.round(R0.pct || 100) : rp, ts.state === 'passed' ? 'score' : 'ready'),
+        ts.state === 'passed' ? el('p', {}, LEADERBOARD ? 'Passed — well done! Your first-pass score counts towards the leaderboard.' : 'Passed — well done!')
+          : el('ul', {}, el('li', { class: seen === nS ? 'ok' : null }, `Lessons: ${seen} of ${nS}`), el('li', { class: reqN === reqAll ? 'ok' : null }, `${FOUR() ? 'Required' : 'Core'} questions: ${reqN} of ${reqAll}`),
+            el('li', { class: 'say' }, ts.state === 'guest' || ts.state === 'paywall' ? 'Unit Tests open with a plan.' : testWait(ts) || (ts.state === 'ready' || Core.unitOpen(Core.UNIT) ? 'The exam room is open.' : 'Finish these two and the exam room opens.')))),
+      el('a', { class: 'btn gold', href: isGuest() ? '#signup' : ts.state === 'passed' ? '#result' : '#tests', id: 'dashTest' }, isGuest() ? 'Sign up to take the test' : ts.state === 'passed' ? 'See my result' : ts.state === 'ready' ? 'Start the test' : 'Preview the test', el('span', { class: 'arr' }, ' →')));
+    /* the lessons of the unit: one bar each, and in words what is left */
+    const todo = s => { const n = Core.reqLeft(st, s).length, p = lp(s), v = Core.vstate(st, s.id), np = Object.values(v.stops).filter(x => x.done).length, out = [];
+      if (!Core.videoDone(st, s)) out.push(np && s.stops.length ? `Lesson: ${np} of ${s.stops.length} questions` : Core.isRead(s) ? 'Read the lesson' : 'Watch the lesson');
+      if (n) out.push(n === 1 ? '1 question to go' : `${n} questions to go`);
+      return out.length ? out : p.done < p.total ? [`Extra practice: ${p.done} of ${p.total}`] : ['Everything done']; };
+    const lessons = el('section', { class: 'card dbx dtable' }, dhead('📘', `Lessons of Unit ${U}`, el('a', { href: '#u-' + U, class: 'ul' }, `Open Unit ${U}`)),
+      el('div', { class: 'drows' }, ...C.sections.map(s => { const [c, t] = status(s), p = Math.round(secPct(s));
+        return el('a', { class: 'drow ' + c, href: Core.secLock(st, s) ? '#u-' + U : (Core.videoDone(st, s) ? '#ex-' : '#v-') + R(s.id) }, el('b', { class: 'dr-n' }, s.id), el('span', { class: 'dr-t' }, el('b', {}, s.title), el('small', {}, ...todo(s).flatMap((x, i) => [i ? ' · ' : '', x]))),
+          el('span', { class: 'dr-p' }, el('span', { class: 'pbar', 'aria-hidden': 'true' }, el('i', { style: `width:${p}%` })), el('small', {}, p + '%')), el('span', { class: 'status ' + c }, t)); })));
+    /* the whole course: a passport with a stamp for each unit passed */
+    const US = Core.INDEX.units.filter(u => u.ready), res = u => (st.results || {})[u.id || Core.unitId(u.n)], got = US.filter(res).length, shut = u => (isGuest() || Core.freeMode()) && !Core.canOpen(`${u.n}.1`);
+    const pass = el('section', { class: 'card dbx dpass', id: 'passCard' }, dhead('🧭', Core.stageLabel(), el('span', { class: 'tcount' }, `${got} of ${US.length} units passed`)),
+      el('ol', { class: 'stamps', style: `--c:${Math.ceil(US.length / Math.ceil(US.length / 9))}` }, ...US.map(u => { const r = res(u), here = u.n === U, x = (Core.S.states || {})[u.id || Core.unitId(u.n)], go1 = !r && !here && x && Object.keys(x.items || {}).length, lk = !r && shut(u);
+        return el('li', { class: r ? 'won' : here ? 'here' : lk ? 'shut' : '' }, el('a', { href: '#u-' + u.n, title: u.t }, el('span', { class: 'st-i' }, unitIcon(u.n), lk ? el('i', { 'aria-hidden': 'true' }, '🔒') : null), r ? el('strong', {}, Math.round(r.pct) + '%') : null, el('b', {}, `Unit ${u.n}`), el('small', {}, u.t), el('em', {}, r ? 'Passed' : here ? 'You are here' : lk ? 'With a plan' : go1 ? 'In progress' : 'Not started'))); })));
+    /* level, badges, right first time */
+    const li = Core.levelInfo(), best = bestStreak(st.days), goal = [7, 30, 100].find(n => best < n) || 100, ans = Object.entries(statesNow()).filter(([k]) => k.startsWith(`stage${Core.STAGE}-`)).flatMap(([, x]) => Object.values((x && x.items) || {})).filter(r => r && r.done), first = ans.filter(r => r.ok && (r.tries || 1) === 1).length;
+    const mini = (pic, title, sub, pct) => el('div', { class: 'lb-row' }, dpic('lb-i', pic), el('span', {}, el('b', {}, title), el('span', { class: 'pbar', 'aria-hidden': 'true' }, el('i', { style: `width:${pct}%` })), el('small', {}, sub)));
+    const level = el('section', { class: 'card dbx', id: 'badgeCard' }, dhead('⭐', plain ? 'My results' : 'Level and badges', el('a', { class: 'ul', href: '#profile' }, 'My progress')),
+      plain ? null : el('div', { class: 'lb-now' }, el('span', { class: 'lvx-badge big', 'aria-hidden': 'true' }, el('i', {}, String(li.level))), el('span', {}, el('b', {}, `Level ${li.level}`), el('span', { class: 'pbar', 'aria-hidden': 'true' }, el('i', { style: `width:${li.pct}%` })), el('small', {}, `${li.to - li.xp} XP to level ${li.level + 1}`))),
+      ans.length ? mini(Art.svg('target', 40), `Right first time: ${Math.round(first / ans.length * 100)}%`, `${first} of ${ans.length} questions`, Math.round(first / ans.length * 100)) : null,
+      plain ? null : mini(Art.svg('fire', 40), `${goal}-day streak`, best >= goal ? `Best streak: ${best} days` : `${goal - best} days to go`, Math.min(100, Math.round(best / goal * 100))),
+      mini(W && !plain ? Islands.journeyBadge(W, got === US.length) : Art.svg('certificate', 40), W && !plain ? 'Stage badge' : 'Certificate', `${got} of ${US.length} Unit Tests passed`, Math.round(got / US.length * 100)));
+    /* what to practise again */
     const wl = wrongList();
-    // aside: unit test card
-    const ts = Core.testState(st), totalReq = C.sections.reduce((a, s) => a + Core.reqDone(st, s), 0);
-    aside.append(el('section', { class: 'dtest' }, el('div', { class: 'blob drift', 'aria-hidden': 'true' }),
-      el('div', { class: 'dtest-h' }, el('span', { class: 'wobble', html: AtomicIcons.html(ts.state === 'passed' ? 'check' : ts.state === 'ready' || Core.unitOpen(Core.UNIT) ? 'clock' : 'lock', { size: 26, color: '#E0A800' }) }), el('b', {}, `Unit Test ${Core.UNO}`)),
-      el('p', {}, ts.state === 'passed' ? (LEADERBOARD ? 'Passed — well done! Your first-pass score counts towards the leaderboard.' : 'Passed — well done!') : ts.state === 'guest' || ts.state === 'paywall' ? 'Unit Tests open with a plan.' : testWait(ts) ? testWait(ts) : ts.state === 'ready' || Core.unitOpen(Core.UNIT) ? `Open now · ${TestRules.UNIT_MINUTES} minutes in the exam room · pass above 70%.` : `Unlocks when you finish every ${C.sections[0] && C.sections[0].lesson ? 'lesson' : 'video'} and ${REQW()} question in this unit · ${TestRules.UNIT_MINUTES} minutes · pass above 70%.`),
-      el('div', { class: 'dsegs' }, ...C.sections.map(s => el('span', { class: Core.secDone(st, s) ? 'on' : (Core.reqDone(st, s)) ? 'half' : '' }))),
-      el('small', {}, `${FOUR() ? 'Required' : 'Core'} questions: ${totalReq} of ${C.sections.reduce((a, s) => a + s.req.length, 0)}`),
-      el('a', { class: 'btn gold', href: isGuest() ? '#signup' : ts.state === 'passed' ? '#result' : '#tests', id: 'dashTest' }, isGuest() ? 'Sign up to take the test' : ts.state === 'passed' ? 'See my result' : ts.state === 'ready' ? 'Start the test' : 'Preview the test', el('span', { class: 'arr' }, ' →'))));
-    if (!isGuest() && !Core.freeMode()) aside.prepend(todayCard());
-    // aside: leaderboard
-    const lb = el('section', { class: 'card dside' }, el('div', { class: 'dth' }, el('b', { class: 'lex' }, 'Leaderboard'), el('span', { class: 'bob', html: AtomicIcons.html('trophy', { size: 24, color: '#935A00' }) })));
-    const lbBody = el('div', { class: 'dlb' }, Loading.skeleton('lines')); lb.append(lbBody, el('a', { class: 'ul', href: '#board' }, 'Full leaderboard →'));
-    if (LEADERBOARD) more.append(lb);
-    if (!LEADERBOARD) { } else if (!isGuest()) Backend.leaderboard(Core.STAGE).then(rows => { rows = (rows || []).filter(r => r.score != null).map(r => ({ alias: r.nickname, score: Number(r.score), me: !!r.is_mine })); Core.competitionRank(rows); lbBody.innerHTML = '';
-      if (!rows.length) lbBody.append(el('p', { class: 'muted', style: 'margin:0' }, 'No ranked learners yet – pass a Unit Test to appear here.'));
-      rows.slice(0, 4).forEach((r, i) => lbBody.append(el('div', { class: 'lbmini' + (r.me ? ' me' : '') }, el('b', { class: 'rk' }, String(r.rank)), el('span', { class: 'a', style: `background:${['#0149AF', '#F08A4B', '#3FA34D', '#0B2545'][i % 4]}` }, r.alias.slice(0, 1).toUpperCase()), el('span', { class: 'n' }, r.me ? 'You' : r.alias), el('b', { class: 'sc' }, r.score.toFixed(1) + '%')))); }).catch(() => { lbBody.innerHTML = ''; });
-    else { lbBody.innerHTML = ''; lbBody.append(el('p', { class: 'muted', style: 'margin:0' }, 'Sign up free to join the leaderboard.')); }
-    // this week
-    more.append(el('section', { class: 'card dside', id: 'weekCard' }, el('b', { class: 'lex' }, 'This week'), el('div', { class: 'dweek', id: 'weekStrip' }, ...Core.week(st).map((d, i) => el('div', { class: 'rise', style: `animation-delay:${i * .06}s` }, el('span', { class: 'wd' + (d.met ? ' met' : '') + (d.frozen ? ' frozen' : '') + (d.today ? ' today' : ''), title: d.frozen ? 'Covered by a streak freeze' : null }, d.met ? '✓' : d.frozen ? '❄' : ''), el('small', {}, LANG === 'en' ? d.label : new Date(d.d + 'T12:00').toLocaleDateString(LANG, { weekday: 'narrow' }))))),
-      el('small', { class: 'muted' }, Core.streak(st) ? `${Core.streak(st)}-day streak – learn something every day to keep it going.` : 'Learn something today to start a streak.'),
-      isGuest() ? null : freezeRow(), isGuest() ? null : friendsBox()));
-    // aside: worth revising
     const objs = Object.entries(C.objectives).map(([k, o]) => { const qs = C.sections.flatMap(s => PracticeLevels.practiceList(s).map(x => x.q)).filter(q => q.obj === k); const tried = qs.filter(q => (st.items[q.id] || {}).done); const first = tried.filter(q => st.items[q.id].ok && (st.items[q.id].tries || 1) === 1).length;
       return { k, t: o.t, n: tried.length, pct: tried.length ? Math.round(first / tried.length * 100) : null }; }).filter(o => o.n >= 2 && o.pct < 80).sort((a, b) => a.pct - b.pct).slice(0, 3);
-    more.append(el('section', { class: 'card dside' }, el('b', { class: 'lex' }, 'Worth revising'),
-      ...(objs.length ? objs.map(o => el('div', { class: 'wrev' }, el('span', { class: 'wt' }, el('span', {}, o.t), el('b', {}, o.pct + '%')), el('div', { class: 'pbar warn' }, el('i', { style: `width:${o.pct}%` })))) : [el('p', { class: 'muted', style: 'margin:0' }, 'Answer a few more questions and we will show the ideas worth revising here.')]),
+    const revise = el('section', { class: 'card dbx' }, dhead('🎯', 'Worth revising'),
+      ...(objs.length ? objs.map(o => el('div', { class: 'wrev' }, el('span', { class: 'wt' }, el('span', {}, o.t), el('b', {}, o.pct + '%')), el('div', { class: 'pbar warn' }, el('i', { style: `width:${o.pct}%` })))) : [el('p', { class: 'muted' }, ans.length ? 'Nothing to repair in this unit so far. Keep going!' : 'Answer a few questions and we will show the ideas worth revising here.')]),
       el('button', { class: 'btn small', type: 'button', id: 'tileWrong', onclick: () => wl.length ? startDrill('Redo wrong answers', wl, 'wrong') : go('topic') }, wl.length ? `Redo ${wl.length} question${wl.length === 1 ? '' : 's'} you got wrong` : 'Revise by learning objective'),
-      el('a', { class: 'ul', href: '#profile' }, 'See full report →')));
-    if (!isGuest()) more.append(...[examCard(), gapCard(), Core.freeMode() ? todayCard() : null].filter(Boolean));
+      el('a', { class: 'ul', href: '#profile' }, 'See full report →'));
+    // the leaderboard, while it is switched on
+    const board = !LEADERBOARD ? null : (() => { const body = el('div', { class: 'dlb' }, Loading.skeleton('lines')), box = el('section', { class: 'card dbx' }, dhead('🏆', 'Leaderboard'), body, el('a', { class: 'ul', href: '#board' }, 'Full leaderboard →'));
+      if (isGuest()) body.replaceChildren(el('p', { class: 'muted' }, 'Sign up free to join the leaderboard.'));
+      else Backend.leaderboard(Core.STAGE).then(rows => { rows = (rows || []).filter(r => r.score != null).map(r => ({ alias: r.nickname, score: Number(r.score), me: !!r.is_mine })); Core.competitionRank(rows); body.innerHTML = '';
+        if (!rows.length) body.append(el('p', { class: 'muted' }, 'No ranked learners yet – pass a Unit Test to appear here.'));
+        rows.slice(0, 4).forEach((r, i) => body.append(el('div', { class: 'lbmini' + (r.me ? ' me' : '') }, el('b', { class: 'rk' }, String(r.rank)), el('span', { class: 'a', style: `background:${['#0149AF', '#F08A4B', '#3FA34D', '#0B2545'][i % 4]}` }, r.alias.slice(0, 1).toUpperCase()), el('span', { class: 'n' }, r.me ? 'You' : r.alias), el('b', { class: 'sc' }, r.score.toFixed(1) + '%')))); }).catch(() => { body.innerHTML = ''; });
+      return box; })();
+    const day = isGuest() ? null : todayCard(), friends = isGuest() ? null : friendsBox(), free = Core.freeMode();
+    if (phone) { m.append(...[free ? null : day, lessons, test, pass, more].filter(Boolean)); more.append(...[week, level, revise].filter(Boolean)); }
+    else { const few = nS < 4, col = (...kids) => el('div', { class: 'dcol' }, ...kids.filter(Boolean)); m.append(row(free ? null : day, week, test), row(col(lessons, few && revise), col(level, nS > 5 && friends)), pass, more); if (!few) more.append(revise); }   // two columns of about the same height, for a unit of two lessons and for one of nine
+    more.append(...[isGuest() ? null : examCard(), isGuest() ? null : gapCard(), friends && !friends.parentNode ? friends : null, free ? day : null, board].filter(Boolean));
+    const here = pass.querySelector('.here'), strip = here && here.parentNode; if (strip) requestAnimationFrame(() => { strip.scrollLeft = here.offsetLeft - strip.clientWidth / 2 + here.offsetWidth / 2; });
   }
+  // the head of a box on the home page, a drawing in its own colours, and a ring with a number
+  const dpic = (cls, svg) => Object.assign(el('span', { class: cls, 'aria-hidden': 'true' }), { innerHTML: svg });
+  const dhead = (icon, title, side) => el('div', { class: 'db-h' }, el('span', { class: 'db-i', 'aria-hidden': 'true' }, icon), el('h2', {}, title), side || null);
+  const dring = (pct, word) => el('div', { class: 'dring', style: `--p:${pct}` }, el('span', {}, el('b', {}, pct + '%'), el('small', {}, word)));
   // ---- exam estimate (Checkpoint at Stages 6 and 9, end-of-stage test otherwise) and a revision plan to the chosen sitting ----
   function examCard() {
-    const code = Core.STAGE, RC = window.ReportCore, box = el('section', { class: 'card dside', id: 'examCard' },
-      el('div', { class: 'dth' }, el('b', { class: 'lex' }, RC.isCheckpoint(code) ? 'Checkpoint estimate' : 'End-of-stage estimate')));
+    const code = Core.STAGE, RC = window.ReportCore, box = el('section', { class: 'card dbx', id: 'examCard' }, dhead('📅', RC.isCheckpoint(code) ? 'Checkpoint estimate' : 'End-of-stage estimate'));
     const body = el('div', {}, Loading.skeleton('lines')); box.append(body);
     Backend.bestScores(st.id).then(best => {
       body.innerHTML = '';
@@ -621,7 +647,7 @@
         planBox.append(el('small', { class: 'muted' }, `${w} week${w === 1 ? '' : 's'} to go`));
         if (Core.freeMode()) { planBox.append(el('p', { class: 'muted', style: 'margin:6px 0' }, 'Your week-by-week revision plan comes with the full course.'), el('a', { class: 'btn small gold', href: '#plans' }, 'See plans')); return; }
         if (!pl.todo.length) { planBox.append(el('p', { style: 'margin:6px 0' }, 'Every unit is at 80% or more – keep it fresh with mock papers.')); return; }
-        planBox.append(el('ol', { class: 'xplan', style: 'margin:6px 0 0;padding-left:20px' }, ...pl.weeks.slice(0, 4).map(x => el('li', {}, x.mock ? el('span', {}, `Week ${x.week}: mock papers and your weakest topics`)
+        planBox.append(el('ol', { class: 'xplan' }, ...pl.weeks.slice(0, 4).map(x => el('li', {}, x.mock ? el('span', {}, `Week ${x.week}: mock papers and your weakest topics`)
           : el('span', {}, `Week ${x.week}: `, ...x.units.flatMap((u, i) => [i ? ', ' : '', el('a', { href: '#u-' + u.n }, `Unit ${u.n}`)]))))),
           pl.weeks.length > 4 ? el('small', { class: 'muted' }, `…and ${pl.weeks.length - 4} more week${pl.weeks.length - 4 === 1 ? '' : 's'}`) : ''); };   // '' and not null: the browser's own append writes null as a word (HINT-NULL-01)
       pick.onchange = () => { (Core.S.states = Core.S.states || {}).plan = { exam: pick.value }; Backend.saveProgress(st.id, 'plan', { exam: pick.value }).catch(() => { }); drawPlan(pick.value); };
@@ -638,7 +664,7 @@
     const rows = Object.entries(P.results).flatMap(([code, r]) => (r.units || []).filter(u => u.pct < 60).map(u => ({ code: +code, ...u })));
     if (!rows.length) return null;
     const rep = P.repaired || {}, paid = !Core.freeMode();
-    return el('section', { class: 'card dside', id: 'gapCard' }, el('b', { class: 'lex' }, 'Fix the gaps'),
+    return el('section', { class: 'card dbx', id: 'gapCard' }, dhead('🔧', 'Fix the gaps'),
       el('small', { class: 'muted' }, `From your Stage ${P.quiz_stage} placement quiz – units below 60%.`),
       ...rows.map(u => { const k = `${u.code}-${u.n}`, done = (rep[k] || 0) >= 75;
         return el('div', { class: 'wrev', style: 'display:flex;gap:8px;align-items:center;justify-content:space-between' },
@@ -677,7 +703,7 @@
       el('span', {}, el('b', {}, have === 1 ? '1 streak freeze' : `${have} streak freezes`), el('small', {}, 'One for every 7 days in a row. It covers a day you miss.')));
   }
   function friendsBox() {
-    const box = el('div', { class: 'frbox', id: 'friendsBox' }), list = el('div', { class: 'frlist' }), form = el('div', { class: 'frform', hidden: true });
+    const box = el('section', { class: 'card dbx', id: 'friendsBox' }, dhead('🤝', 'Study friends')), list = el('div', { class: 'frlist' }), form = el('div', { class: 'frform', hidden: true });
     const T = Core.today(), mine = [...(st.days || []), ...(((Core.S.states || {}).streak || {}).used || [])];
     const draw = () => Backend.friendList(st.id).then(fs => { list.innerHTML = '';
       (fs || []).forEach((f, i) => { const n = window.StudyCore.together(mine, f.days || [], T);
@@ -694,7 +720,7 @@
         const r = await Backend.friendAdd(st.id, c).catch(() => 'error'); if (r === 'ok') { msg.textContent = 'Added!'; inp.value = ''; form.hidden = true; addB.hidden = false; draw(); } else msg.textContent = MSG[r] || 'Something went wrong. Please try again.'; } }, 'Add')), msg,
       el('small', { class: 'muted' }, 'Only your nickname and your days in a row are shared.'));
     const addB = el('button', { type: 'button', class: 'btn small ghost', id: 'friendOpen', onclick: () => { if (!Core.may('leaderboard')) { addB.replaceWith(el('p', { class: 'muted', id: 'friendAsk', 'data-notr': '1' }, ...Family.bi('Cha mẹ cần cho phép bạn khác thấy biệt danh trước: Cài đặt → Quyền dữ liệu của con.', 'A parent has to allow others to see the nickname first: Settings → Your child’s data choices.'))); return; } form.hidden = false; addB.hidden = true; Backend.friendCode(st.id).then(c => { codeB.textContent = c; }).catch(() => { }); inp.focus(); } }, 'Add a study friend');
-    box.append(el('b', { class: 'frh' }, 'Study friends'), list, addB, form); draw(); return box;
+    box.append(list, addB, form); draw(); return box;
   }
   // ---- study tools (paid course): strengths and weaknesses, Target practice, review cards and the Today list; the rules are in shared/study-core.js ----
   const SC = window.StudyCore;
@@ -716,8 +742,7 @@
   const ladder = (b, label) => el('div', { class: 'boxladder', role: 'img', 'aria-label': label },
     ...SC.GAP.slice(1).map((d, i) => el('span', { class: i + 1 < b ? 'past' : i + 1 === b ? 'on' : '' }, el('i'), el('small', {}, `${d}d`))));
   function todayCard() {
-    const box = el('section', { class: 'card dside today', id: 'todayCard' });
-    const head = el('div', { class: 'dth' }, el('b', { class: 'lex' }, 'Today'));
+    const box = el('section', { class: 'card dbx today', id: 'todayCard' }), head = dhead('✅', 'Today');
     box.append(head);
     if (Core.freeMode()) { box.append(el('p', { class: 'muted', style: 'margin:0' }, 'A short list of what to do each day comes with the full course.'), el('a', { class: 'btn small gold', href: '#plans' }, 'See plans')); return box; }
     const body = el('div', {}, Loading.skeleton('lines')); box.append(body);

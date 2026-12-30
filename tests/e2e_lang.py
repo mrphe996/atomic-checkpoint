@@ -57,10 +57,14 @@ def walk(b, L):
     pg = fresh(b, L); testkeys(pg, 'stage7-unit03')
     pg.evaluate("Backend.signUp({ name: 'An', email: 'an@example.com', password: 'password123', birthYear: 2010, stage: 7, tester: true })"); pg.goto(B + '#home'); pg.reload(); pg.wait_for_timeout(1500); pg.evaluate('Core.switchUnit(3)'); pg.wait_for_timeout(600)
     for r in 'u-3 v-3-1 ex-3-1 test pcx-sci7-a-p1 xp target gm-3-1 words chl eou'.split(): go(pg, L, r, 'learner ' + r)
+    pg.evaluate("(() => { const st = Core.cur(), s = Core.C.sections[0]; Core.vstate(st, s.id).stops[s.stops[0].id] = { done: true, ok: true, tries: 1 }; s.req.slice(0, 3).forEach((q, i) => { st.items[q.id] = { done: true, ok: i > 0, tries: i ? 1 : 2, score: i ? 1 : 0 }; }); st.time = 900; st.log = { [Core.today()]: [40, 900] }; Core.persist(); })()")
+    for r in ('home', 'profile'): go(pg, L, r, 'half-way ' + r)
     pg.evaluate("(() => { const st = Core.cur(); Core.C.sections.forEach(s => { const v = Core.vstate(st, s.id); v.completed = true; s.stops.forEach(x => { v.stops[x.id] = { done: true, ok: true, tries: 1 }; }); s.req.forEach(q => { st.items[q.id] = { done: true, ok: true, tries: 1, score: 1 }; }); }); st.exp = { done: true }; Core.persist(); })()")
     pg.evaluate("(async () => { await Core.startClock(Core.UNIT, 'A'); await Core.submitTest(Core.cur(), 'A', {}, 'try1'); })()"); pg.wait_for_timeout(600)
     for r in ('result', 'remedial', 'home', 'tests', 'notice'): go(pg, L, r, 'after a test ' + r)
     ok(not pg.errs, f'{L} no page errors {pg.errs[:2]}'); pg.context.close()
+    # a free account of a younger Stage
+    pg = fresh(b, L); pg.evaluate("Backend.signUp({ name: 'An', email: 'an@example.com', password: 'password123', birthYear: new Date().getFullYear() - 9, stage: 4 })"); pg.goto(B + '#home'); pg.reload(); pg.wait_for_timeout(1500); go(pg, L, 'home', 'free home'); pg.context.close()
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'])
     for L in sys.argv[1:] or ('en', 'vi'): seen.clear(); walk(b, L)

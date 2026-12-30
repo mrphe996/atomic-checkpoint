@@ -961,3 +961,12 @@ Technical:
 - **Never the answer:** a drawing of the right choice stands in a picture only when the question itself names it, or when the other choices stand beside it.
 - **Stills of films (`vfig`)** are asked for again on a weak connection (FIG-RETRY-01).
 - **For the release:** only the page changed (`main`); the server packs of the tests stay as they are.
+
+## 38. The home page of a learner, and pictures for Practice (Claude, 30 Dec 2026, branch `day-29dec`, on staging; production waits for the owner)
+- **Why:** the owner's words of 30 Dec, 10:55 (`experience/owner-feedback.md`).
+- **Home page (HOME-WAY-01):** `viewHome` in `web/app.js`, drawn way `Islands.trail` in `web/islands.js` (islands for Stages 1–6, pinned pictures of the lessons for 7–9), styles in the section "the home of a learner" of `web/styles.css`. New in the state of a learner: `st.log = {day: [XP, seconds]}`, 21 days, for the bars of the week; nothing old is changed. The visitor's home page did not change.
+- **Pictures (PIC-60-01):** every course of Science and Mathematics 3–9 now has a picture in at least 60 % of its Practice. The scenes stand in `content/authoring/science_figs/scenes.txt` (one line a question), the exact diagrams of Mathematics 7–9 in `content/authoring/maths_figs/practice79.json`. `python3 tools/publish_science_figs.py scenes` puts both in: it gives a question without any picture one, and replaces scenes, one-icon cards and wrong stills; nothing else is touched. Afterwards `python3 tools/build_qfigs.py <course>`, `node tools/build-library.mjs`, `python3 tools/build_stats.py`.
+- **Never the answer:** the guards refuse bars of repeated factors for an index and a place-value chart without room for the answer; four sample questions of the visitor's home page have no picture, so that the page stays as approved.
+- **New drawings** in `web/art-terms13.js`: compasses, protractor, set square, measuring cylinder, copper wire, fizz, heating beaker, melting ice, pylon, see-saw, ammeter, voltmeter, electromagnet, loudspeaker, nebula, galaxy, the sun, stars, crane, submarine, hot-air balloon, dropper, towel, kidneys, chromosome, foil, burning metal, fridge, gas cooker, washing machine, steel beam, trolley, crystal.
+- **Place of a picture (PIC-SIDE-01):** a `scene` stands beside the answers from a tablet on (`.qbody > .fig.scene`); other figures keep their size.
+- **For the release:** only the page changes (`main`); no database change, no server function.

@@ -172,11 +172,13 @@
 
   const cur = () => (S.current ? S.profiles[S.current] : null);
   let saveTimer = null, dirty = false;
+  // what each day brought: [XP, seconds]. Kept with the unit for three weeks; the home page adds the units up (DAY-LOG)
+  const dayLog = st => { const L = st.log = st.log || {}, d = today(); if (!L[d]) { Object.keys(L).sort().slice(0, -20).forEach(k => delete L[k]); L[d] = [0, 0]; } return L[d]; };
   function persist() {
     const st = cur(); if (!st) return;
     st.ts = Date.now(); const d = today(); st.days = st.days || []; if (!st.days.includes(d)) st.days.push(d);
     S.states[UNIT()] = strip(st);
-    const x = xpNow(); if (lastXp != null && x > lastXp) { const L0 = TestRules.levelOf(lastXp), L1 = TestRules.levelOf(x); try { window.dispatchEvent(new CustomEvent('atomic:xp', { detail: { gain: x - lastXp, xp: x, level: L1, levelUp: L1 > L0 } })); } catch (e) { } }
+    const x = xpNow(); if (lastXp != null && x > lastXp) { dayLog(st)[0] += x - lastXp; const L0 = TestRules.levelOf(lastXp), L1 = TestRules.levelOf(x); try { window.dispatchEvent(new CustomEvent('atomic:xp', { detail: { gain: x - lastXp, xp: x, level: L1, levelUp: L1 > L0 } })); } catch (e) { } }
     lastXp = x;
     dirty = true; clearTimeout(saveTimer); saveTimer = setTimeout(flush, 800);
   }
@@ -190,7 +192,7 @@
   const activity = () => { lastAct = Date.now(); };
   ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(e => window.addEventListener(e, activity, { passive: true }));
   setInterval(() => { const st = cur(); if (!st || document.hidden) return; const playing = !!document.querySelector('video') && [...document.querySelectorAll('video')].some(v => !v.paused);
-    if (playing || Date.now() - lastAct < 120000) { st.time = (st.time || 0) + 15; if ((st.time % 60) === 0) persist(); else S.states[UNIT()] = strip(st); } }, 15000);
+    if (playing || Date.now() - lastAct < 120000) { st.time = (st.time || 0) + 15; dayLog(st)[1] += 15; if ((st.time % 60) === 0) persist(); else S.states[UNIT()] = strip(st); } }, 15000);
   const unitSeconds = n => ((S.states[unitId(n)] || {}).time) || 0;
   const totalSeconds = () => Object.entries(S.states || {}).filter(([k]) => k.startsWith(`stage${STAGE}-`)).reduce((a, [, x]) => a + ((x && x.time) || 0), 0);
   const estMinutes = n => (((INDEX && INDEX.units.find(u => u.n === n)) || {}).est) || 0;
@@ -425,9 +427,10 @@
     while (days.has(dstr(d))) { n++; d.setDate(d.getDate() - 1); }
     return n;
   }
-  function week(st) {   // Monday→Sunday of this week: [{d, label, met, today}]
+  function week(st) {   // Monday→Sunday of this week: [{d, label, met, today, s: seconds studied, in every course}]
     const days = new Set(st.days || []), fz = new Set(frozen()), out = [], d = new Date(); const t = dstr(d); d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
-    for (let i = 0; i < 7; i++) { const k = dstr(d); out.push({ d: k, label: 'MTWTFSS'[i], met: days.has(k), frozen: !days.has(k) && fz.has(k), today: k === t }); d.setDate(d.getDate() + 1); }
+    const all = Object.values(Object.assign({}, S.states, { [UNIT()]: st }));
+    for (let i = 0; i < 7; i++) { const k = dstr(d); out.push({ d: k, s: all.reduce((a, x) => a + (((x && x.log) || {})[k] || [0, 0])[1], 0), label: 'MTWTFSS'[i], met: days.has(k), frozen: !days.has(k) && fz.has(k), today: k === t }); d.setDate(d.getDate() + 1); }
     return out;
   }
 

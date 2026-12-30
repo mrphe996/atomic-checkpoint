@@ -127,7 +127,7 @@ with sync_playwright() as p:
 
     # ---------- 2i. dashboard (Design 02) ----------
     go(pg, 'home'); t = txt(pg)
-    ok(pg.query_selector('#homeBand .bd-nums') and len(pg.query_selector_all('.drow')) == 5 and pg.query_selector('.dtest') and pg.query_selector('#weekStrip'), '2i Dashboard: the head with the guide and four figures, unit table, Unit Test card and this-week streak')
+    ok(len(pg.query_selector_all('#homeBand .trail .tr-stop')) == 5 and len(pg.query_selector_all('.drow')) == 4 and pg.query_selector('.dtest') and pg.query_selector('#weekStrip'), '2i Dashboard: the way through the unit with its four lessons and the test, the lessons, the Unit Test and this week')
     ok(pg.query_selector('#xpPill') is None and 'bolts' not in t.lower() and 'shop' not in t.lower(), '2j No bolts, shop or XP anywhere on the dashboard')
     ok(pg.evaluate('Core.streak(Core.cur())') >= 1 and pg.query_selector('.pill.streak') is not None, '2k Streak pill in the header')
     pg.screenshot(path=f'{SHOTS}/04_dashboard.png', full_page=True)

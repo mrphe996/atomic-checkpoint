@@ -71,7 +71,7 @@
     return wide(t);
   }
   function figureBox(name, opts, extra) {
-    const f = Fig.get(name, opts); const box = el('div', { class: 'fig' }); box.innerHTML = f.svg; if (extra) box.append(extra); return { box, f };
+    const f = Fig.get(name, opts); const box = el('div', { class: name === 'scene' ? 'fig scene' : 'fig' }); box.innerHTML = f.svg; if (extra) box.append(extra); return { box, f };
   }
   // what a question is about (text, picture, results table); in an exam it stands once above the parts that share it
   function contextBox(q) {

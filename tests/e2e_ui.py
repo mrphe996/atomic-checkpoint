@@ -101,5 +101,10 @@ with sync_playwright() as p:
     ok(got == ['PQR1'] * 6, f'answers that are letters of the picture stand in its order P, Q, R; the answer sent is still the place in the question (LETTER-ORDER-02) {got}')
     line = pg.evaluate("""()=>{ const d=document.createElement('div'); document.body.append(d); QE.renderBody({id:'o',type:'order',prompt:'Order',items:['a','b','c','d'],pts:1}, d, {seed:3,resp:['b','a','d','c'],onChange(){}});
       const L=()=>[...d.querySelectorAll('.order li')]; L()[2].querySelector('.mv').click(); const k=L().findIndex(x=>x.contains(document.activeElement)); d.remove(); return k; }"""); ok(line == 1, 'U32 "Put in order" by keys: the keys stay on the line that moved')
+    at = """()=>{ const h=document.createElement('div'); h.style.cssText='position:absolute;left:0;top:0;width:min(806px,100vw)'; document.body.append(h);
+      QE.renderBody({id:'pic1',type:'mcq',prompt:'Which?',options:['one','two','three','four'].map((t,i)=>({t,ok:!i})),fig:{kind:'scene',bg:'lab',of:['@testtube']}}, h, {seed:1});
+      const f=h.querySelector('.fig').getBoundingClientRect(), o=h.querySelector('.opt').getBoundingClientRect(); h.remove(); return [o.right <= f.left, o.top < f.bottom, Math.round(f.height), document.body.classList.contains('tiny')]; }"""
+    small = pg.evaluate(at); pg.set_viewport_size({'width': 1300, 'height': 900}); wide = pg.evaluate(at)
+    ok(wide[:2] == [True, True] and wide[2] <= 160 and small[:2] == [False, False] and small[2] <= 200 and not wide[3], f'U33 A scene stands beside the answers on a wide screen and is low on a phone (PIC-SIDE-01) {wide} {small}')
     ok(not errs, 'U22 No page errors ' + '; '.join(errs[:3])); b.close()
 f = [l for l in LOG if l.startswith('FAIL')]; print(f'{len(LOG)-len(f)}/{len(LOG)} passed'); sys.exit(1 if f else 0)

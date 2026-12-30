@@ -160,7 +160,6 @@ html.dark ::placeholder{color:#8F959E}
 html.dark .chft b{color:#ECEBE7}
 ${['.btn.gold:not(:disabled)', '.pcfab', '.toast', '.xptoast', '.gchip', '.avatar', '.lvx-badge', '.bigplay', '.lp-play', '.lstn-play', '.lstep.now button', '.wizbar li.on span', '.opentag', '.gtab', '.lp-picktag', '.pctag'].map(x => 'html.dark ' + x).join()}{--b-FFE555:#FFE555;--t-222222:#222222;--t-000000:#000000;color:#222222}   /* the yellow of Camday stays yellow */
 html.dark input[type=checkbox],html.dark input[type=radio]{accent-color:#9CC2FF}
-html.dark .drow b{color:#9CC2FF!important}
 html.dark .langpill select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23ECEBE7' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 html.dark .qbbar{background:rgba(31,35,41,.95)}
 .brand img{mix-blend-mode:multiply}
