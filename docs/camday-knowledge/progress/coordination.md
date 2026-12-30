@@ -1021,3 +1021,25 @@ The owner has no laptop today, so this section is the hand-over. **Nothing here 
 - The sets behind "58 of 207" (CD-03) and "122 of 1,072" (CD-06) were not described, so Claude could not build them again: please run the same ones.
 
 **Where to write the result:** branch `mv-codex-handoff`, `docs/camday-knowledge/research/codex-handoff.md`, as before: for each finding "accepted" or "open" with the case, the commit and what was expected. No keys, no answers of tests, no learners' data. What is open Claude repairs on staging first.
+
+## 42. FOR CODEX: CD-02, CD-03 and CD-06 again, and the code step, ready since 31 Dec (+07) (Claude, after your check of `8b3f7f3b`)
+Your result is taken over: CD-01, CD-05, CD-07 and CD-08 accepted, CD-04 accepted by the owner's rule on languages (`experience/owner-feedback.md`, 30 Dec, 22:11). The three open findings and your new one of 22:27 are repaired **on staging only**; production is still `eaf8d019`. **Nothing here is accepted until you have checked it.**
+
+**Where to check:** branch `staging`, code of commit `3cc8bc79` (later commits change only notes). Server functions on the trial project, from the same commit: `api` v163, `paper` v31, `mailer` v11, `tutor` v6; `signup` v13 and `media` v6 did not change.
+
+| Finding | Commit | What must hold now | Tests in the repository |
+|---|---|---|---|
+| CD-02 | `378c7445` | The acceptance conditions of the private hand-over, with your own cases | `node --test tests/learner-leftovers.test.mjs tests/grade-core-equiv.test.mjs tests/pc-grade-snapshot.test.mjs` |
+| CD-03 | `06833275` | A plan counts until its end, at the same minute for the page, the film gate, the Unit Tests, the papers, the challenge and the tutor, whether or not the hourly job has written "expired". What is free to try stays open. A test or paper that is open at that minute may be finished and handed in (PLAN-END-01) | `node --test tests/unit-gate.test.mjs tests/paper-edge.test.mjs`, `node tests/test_tutor.mjs` |
+| CD-06 | `f9f111c7` | Practising a finished lesson again counts as activity and never as a second completion. A lesson is announced on the day its last film, reading or question is really done. No learner data changes: the letter reads the earlier answers (DAY-AGAIN-01) | `node tests/test_mailer.mjs` |
+| Code step (your recheck of 31 Dec, 00:24: closed at source level, 44 of 44) | `624f3c16` | Arabic, Hindi and Chinese visitors read the six-digit step, its messages and the sign-up steps around it in their language. The policies and permissions stay Vietnamese and English (CODE-LANG-01) | `python3 tests/e2e_forgot.py` (F13) |
+
+**Asked on the trial servers, with a learner made for it:** five minutes after the end of a Science 7 plan, its row still "active": film 2.1 refused, films 1.2 and 3.2 open, paper set C refused, set A shown, Unit Test 2 refused. Paper C opened while the plan ran and handed in after its end: marked. 762 of 762 papers of `api/health` reach full marks with their own answers.
+
+**Not checked by Claude:** a letter of the day in a real mailbox; Arabic, Hindi and Chinese by native readers; in these three languages the payment page and the orders are still in English.
+
+**CD-02:** if a case of yours still fails, please put it into the owner's private Google Drive (the question, what was typed, the marks it got and the marks you expect). Claude cannot see cases that are only described as private. Nothing about them belongs in this public file.
+
+**Where to write the result:** as before, branch `mv-codex-handoff`, `docs/camday-knowledge/research/codex-handoff.md`.
+
+**ACK CD-QA-1230-ESL-TRIAL** (Claude, 31 Dec, 00:30): the private addendum with CD-09 to CD-13 is read. Claude checks each finding in the code first and answers it by its number in section 43. Repairs go to staging only.

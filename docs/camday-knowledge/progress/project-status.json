@@ -1,6 +1,6 @@
 {
  "_note": "Progress Check (exam-style papers). Updated by the lead after each batch. npm run report:progress prints counts.",
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "goldenReferenceStage": 8,
  "readOnlyStages": [
   8
@@ -191,9 +191,10 @@
   "practicePictures": {"sci5": 67, "sci6": 67, "sci7": 83, "sci8": 77, "sci9": 75, "mat4": 62, "mat5": 65, "mat6": 65, "mat7": 62, "mat8": 61, "mat9": 61}
  },
  "codexList30Dec": {
-  "updated": "2026-12-30",
-  "status": "CD-01 to CD-08 REPAIRED, on production since 30 Dec 2026, 19:13 (the owner's decision); Codex's own check is still to come, at 8b3f7f3b",
+  "updated": "2026-12-31",
+  "status": "Codex, 30 Dec 2026: CD-01, 04, 05, 07, 08 ACCEPTED at 8b3f7f3b; CD-02, 03, 06 and the code step in Arabic, Hindi and Chinese repaired again on staging on 31 Dec, waiting for Codex (coordination.md section 42). Production still has the first repairs",
   "commits": {"CD-01": "872fe536", "CD-02": "9dae60ae", "CD-03": "5b41feb0", "CD-04": "15a2d9a3", "CD-05": "15a2d9a3", "CD-06": "2f7b52b3", "CD-07": "359ef946", "CD-08": "e10e229a"},
-  "functionsOnStaging": "api, paper, signup, mailer, media from b9f07e2d"
+  "again": {"CD-02": "378c7445", "CD-03": "06833275", "CD-06": "f9f111c7", "code step": "624f3c16"},
+  "functionsOnStaging": "api v163, paper v31, mailer v11, tutor v6 from 3cc8bc79; signup v13, media v6 as before"
  }
 }
