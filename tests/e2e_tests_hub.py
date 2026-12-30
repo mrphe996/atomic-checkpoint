@@ -44,7 +44,7 @@ with sync_playwright() as p:
     pg.evaluate("location.hash='#x'"); pg.wait_for_timeout(150); pg.evaluate("location.hash='#home'"); pg.wait_for_selector('.dcont'); t = pg.inner_text('.dcont'); ok('experiment' in pg.inner_text('.dcont h2') and 'pause questions' not in t, 'H6j … and the card on the home page names it: ' + t.replace(chr(10), ' ')[:110])
     # an account without a plan: its finished unit promises no start
     pg.goto(BASE + '?reset=1#home'); pg.wait_for_timeout(800); pg.evaluate("(async()=>{ await Backend.signUp({email:'hub2@example.com',password:'password123',name:'Nora Hub',birthYear:2013,grade:'Year 8',stage:8,country:'VN',schoolOther:'Camday'}); await Core.boot(Core.C); await Core.switchStage(8); })()"); pg.wait_for_timeout(2000)
-    pg.evaluate(SAVE, [8, 3, 1, 1, 1]); lid = pg.evaluate('Core.cur().id'); rows = hub(8); ok(rows[2][1] != 'Start' and 'Ready' not in rows[2][0], f'H6f no plan: the finished unit does not say Start ({rows[2]})')
+    pg.evaluate(SAVE, [8, 2, 1, 1, 1]); pg.evaluate(SAVE, [8, 3, 1, 1, 1]); lid = pg.evaluate('Core.cur().id'); rows = hub(8); ok(rows[1][1] != 'Start' and 'Ready' not in rows[1][0] and rows[2][1] == 'Start', f'H6f no plan: a finished unit does not say Start, Units 1 and 3 do ({rows[1]}, {rows[2]})')
     # points: what the badge promises is what the learner gets
     src = open(os.path.join(os.path.dirname(__file__), '..', 'web/app.js'), encoding='utf-8').read(); calls = re.findall(r'QE\.practice\(.*', src)
     lost = [c[:70] for c in calls if (re.search(r'save: \(\) => \{ \}', c) or "'r' + a.n" in c) and 'free: true' not in c]

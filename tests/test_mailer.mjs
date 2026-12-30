@@ -1,33 +1,129 @@
-// node tests/test_mailer.mjs — the mailer with a fake database and a fake Resend
+// node tests/test_mailer.mjs — the mailer with a fake database, a fake site and a fake Resend
 import assert from 'node:assert';
-import { flush } from '../supabase/functions/mailer/mailer.js';
+import fs from 'node:fs';
+import { flush, view } from '../supabase/functions/mailer/mailer.js';
+import { dayFacts, facts } from '../supabase/functions/mailer/day.js';
 
-const rows = [{ id: 1, to_email: 'a@x.dev', subject: 'S1', body: 'B1', status: 'queued' }, { id: 2, to_email: 'bad', subject: 'S2', body: 'B2', status: 'queued' }];
-const mails = [];
+let rows, tables, packs, mails, resend, asked;
+const start = o => { rows = []; tables = { events: [], progress: [], attempts: [], pc_papers: [] }; packs = {}; mails = []; asked = []; resend = () => ({ status: 200 }); Object.assign(tables, o); };
+const reply = (j, status = 200, headers = {}) => ({ ok: status < 400, status, headers: { get: k => headers[k] ?? null }, json: async () => j, text: async () => JSON.stringify(j) });
 const fake = async (url, o = {}) => {
-  const ok = (j) => ({ ok: true, json: async () => j, text: async () => JSON.stringify(j) });
-  if (url.startsWith('https://api.resend.com')) { const m = JSON.parse(o.body); mails.push(m); return m.to[0] === 'bad' ? { ok: false, status: 422, text: async () => 'invalid to' } : ok({ id: 'r1' }); }
-  const id = Number((url.match(/id=eq\.(\d+)/) || [])[1]);
-  if (!o.method) return ok(rows.filter(r => r.status === 'queued'));
-  const r = rows.find(x => x.id === id);
-  if (url.includes('status=eq.queued') && r.status !== 'queued') return ok([]);
-  Object.assign(r, JSON.parse(o.body)); return ok([r]);
+  if (url.startsWith('https://api.resend.com')) { const m = JSON.parse(o.body), r = resend(m, mails.length); if (r.status < 400) mails.push(m); return reply(r.body || {}, r.status, r.headers); }
+  if (url.startsWith('https://x.dev/content/')) { const p = packs[url.slice(22, -5)]; return p ? reply(p) : reply({}, 404); }
+  const u = new URL(url), table = u.pathname.split('/').pop(); asked.push(table);
+  if (table !== 'email_outbox') return reply(tables[table]);
+  const id = Number((/^eq\.(\d+)/.exec(u.searchParams.get('id')) || [])[1]);
+  if (!o.method) return reply(rows.filter(r => r.status === 'queued').slice(0, 20));
+  const r = rows.find(x => x.id === id); if (u.searchParams.get('status') === 'eq.queued' && r.status !== 'queued') return reply([]);
+  Object.assign(r, JSON.parse(o.body)); return reply([r]);
 };
-const env = (v) => (k) => v[k] || '';
+const env = v => k => v[k] || '', on = env({ RESEND_API_KEY: 'k', MAIL_FROM: 'Camday <hi@camday.academy>', SUPABASE_URL: 'http://db' });
+const t = async (name, f) => { start(); await f(); console.log('ok ' + name); };
 
-assert.deepStrictEqual(await flush(env({}), fake), { skipped: 'no RESEND_API_KEY / MAIL_FROM' });
-assert.strictEqual(mails.length, 0);
-const out = await flush(env({ RESEND_API_KEY: 'k', MAIL_FROM: 'Camday <hi@camday.academy>', SUPABASE_URL: 'http://db' }), fake);
-assert.deepStrictEqual(out, { sent: 1, failed: 1 });
-assert.strictEqual(rows[0].status, 'sent'); assert.ok(rows[0].sent_at);
-assert.strictEqual(rows[1].status, 'failed'); assert.match(rows[1].error, /resend 422/);
-assert.deepStrictEqual(mails[0], { from: 'Camday <hi@camday.academy>', to: ['a@x.dev'], subject: 'S1', text: 'B1' });
-assert.deepStrictEqual(await flush(env({ RESEND_API_KEY: 'k', MAIL_FROM: 'x' }), fake), { sent: 0, failed: 0 });   // nothing sent twice
+await t('no key: nothing is sent, nothing is touched', async () => {
+  rows = [{ id: 1, to_email: 'a@x.dev', subject: 'S', body: 'B', status: 'queued' }];
+  assert.deepStrictEqual(await flush(env({}), fake), { skipped: 'no RESEND_API_KEY / MAIL_FROM' }); assert.strictEqual(mails.length, 0); assert.strictEqual(rows[0].status, 'queued');
+});
+await t('each letter once; one that is refused says why and holds up nobody', async () => {
+  rows = [{ id: 1, to_email: 'team@camday.academy', subject: 'S1', body: 'B1', status: 'queued' }, { id: 2, to_email: 'bad', subject: 'S2', body: 'B2', status: 'queued' }, { id: 3, to_email: 'c@x.dev', kind: 'note', subject: 'S3', body: 'Hello,\n\nB3', status: 'queued' }];
+  resend = m => (m.to[0] === 'bad' ? { status: 422, body: 'invalid to' } : { status: 200 });
+  assert.deepStrictEqual(await flush(on, fake), { sent: 2, failed: 1 });
+  assert.strictEqual(rows[0].status, 'sent'); assert.ok(rows[0].sent_at); assert.strictEqual(rows[1].status, 'failed'); assert.strictEqual(rows[1].sent_at, null); assert.match(rows[1].error, /resend 422/);
+  assert.deepStrictEqual(mails[0], { from: 'Camday <hi@camday.academy>', to: ['team@camday.academy'], reply_to: 'support@camday.academy', subject: 'S1', text: 'B1' });   // our own mailbox: plain text
+  assert.ok(mails[1].html.includes('B3') && mails[1].text.includes('B3') && mails[1].subject === 'S3');
+  assert.deepStrictEqual(await flush(on, fake), { sent: 0, failed: 0 });
+});
+await t('more than twenty in one evening all leave', async () => {
+  rows = Array.from({ length: 45 }, (_, i) => ({ id: i + 1, to_email: `p${i}@x.dev`, subject: 'S', body: 'B', status: 'queued' }));
+  assert.deepStrictEqual(await flush(on, fake), { sent: 45, failed: 0 });
+});
+await t('too many in one second: wait and try again; the quota of the day used up: said, not tried again', async () => {
+  rows = [{ id: 1, to_email: 'a@x.dev', subject: 'S', body: 'B', status: 'queued' }]; let n = 0;
+  resend = () => (n++ ? { status: 200 } : { status: 429, headers: { 'retry-after': '0' }, body: { name: 'rate_limit_exceeded' } });
+  assert.deepStrictEqual(await flush(on, fake), { sent: 1, failed: 0 });
+  rows = [{ id: 2, to_email: 'a@x.dev', subject: 'S', body: 'B', status: 'queued' }]; n = 0; resend = () => { n++; return { status: 429, body: { name: 'daily_quota_exceeded' } }; };
+  assert.deepStrictEqual(await flush(on, fake), { sent: 0, failed: 1 }); assert.strictEqual(n, 1); assert.match(rows[0].error, /daily_quota_exceeded/);
+});
+
+const Q = (id, o = {}) => ({ id, type: 'num', prompt: 'Work out ' + id + '.', obj: 'O2', ...o });
+const PACK = { unit: { n: 1, title: 'Numbers' }, objectives: { O1: { t: 'Count on.' }, O2: { t: 'Order negative numbers.' }, O3: { t: 'Place value.' } }, sections: [
+  { id: '1.1', title: 'Sequences', stops: [], req: [Q('m4u01s1r01', { obj: 'O1' })], prac: [], adv: [] },
+  { id: '1.2', title: 'Negative numbers', stops: [{ id: 'k', q: Q('m4u01s2k01') }], req: [Q('m4u01s2r01', { prompt: '* Advanced. Smaller: **−9** or −2?' }), Q('m4u01s2r02', { type: 'mcq', prompt: 'Which one is closest to −1?' }), Q('m4u01s2r03', { fig: {} })], prac: [Q('m4u01s2p01')], adv: [] },
+  { id: '1.3', title: 'Place value', stops: [], req: [Q('m4u01s3r01', { obj: 'O3' }), Q('m4u01s3r02', { obj: 'O3' })], prac: [], adv: [] }] };
+const ans = (q, ok, n = 1, unit = 'stage14-unit01') => ({ name: 'answer', props: { q, ok, try: n, unit } }), film = (sec, unit = 'stage14-unit01', name = 'video_complete') => ({ name, props: { sec, unit } });
+const done = (...q) => Object.fromEntries(q.map(x => [x, { done: true }]));
+
+await t('a day: each question once, by its first answer; the lesson that is complete; the mistakes under their goal', async () => {
+  const events = [film('1.2'), ans('m4u01s2k01', true), ans('m4u01s2r01', false), ans('m4u01s2r01', true, 2), ans('m4u01s2r02', false), ans('m4u01s2r02', false, 2), ans('m4u01s2r03', false), ans('m4u01s2p01', true), ans('m4u01s2p01', false), ans('m4u01s3r01', true)];
+  const d = dayFacts({ events, states: { 'stage14-unit01': { video: { 1.1: { completed: true }, 1.2: { completed: true } }, items: done('m4u01s1r01', 'm4u01s2r01', 'm4u01s2r02', 'm4u01s2r03', 'm4u01s3r01') } }, papers: [], packs: { 'stage14-unit01': PACK } });
+  assert.deepStrictEqual({ ...d, lessons: null, fixes: null }, { answered: 6, first: 3, later: 1, courses: [14], lessons: null, tests: [], fixes: null, next: { id: '1.3', t: 'Place value' } });
+  assert.deepStrictEqual(d.lessons, [{ code: 14, n: 1, ut: 'Numbers', id: '1.2', t: 'Negative numbers', film: true, read: false, done: true, left: 0, q: 5 }, { code: 14, n: 1, ut: 'Numbers', id: '1.3', t: 'Place value', film: false, read: false, done: false, left: 1, q: 1 }]);
+  assert.deepStrictEqual(d.fixes, [{ code: 14, id: '1.2', t: 'Negative numbers', goal: 'Order negative numbers.', wrong: 3, eg: ['Smaller: −9 or −2?'] }]);   // an example only where the words are enough without a picture or the choices
+});
+await t('more practice in a lesson finished last week does not finish it again; a finished unit points to its test, a passed one to nothing', async () => {
+  const all = { video: { 1.1: { completed: true }, 1.2: { completed: true }, 1.3: { completed: true } }, items: done('m4u01s1r01', 'm4u01s2r01', 'm4u01s2r02', 'm4u01s2r03', 'm4u01s3r01', 'm4u01s3r02') }, o = { events: [ans('m4u01s2p01', true)], states: { 'stage14-unit01': all }, packs: { 'stage14-unit01': PACK } };
+  const d = dayFacts({ ...o, papers: [] }); assert.strictEqual(d.lessons[0].done, false); assert.strictEqual(d.lessons[0].left, 0); assert.deepStrictEqual(d.next, { test: 1 });
+  assert.strictEqual(dayFacts({ ...o, papers: [], passed: ['stage14-unit01'] }).next, null);
+});
+await t('a question that no lesson file has is counted and names no lesson; a film names its own', async () => {
+  const day = packs => { const d = dayFacts({ events: [ans('m4u01s2r01', false), ans('bank-7', true), film('1.3')], states: {}, papers: [], packs }); return [d.answered, d.first, d.courses, d.lessons.map(l => l.id), d.fixes.map(f => f.id)]; };
+  assert.deepStrictEqual(day({}), [2, 1, [14], ['1.3'], []]);
+  assert.deepStrictEqual(day({ 'stage14-unit01': null, 'stage14-unit02': PACK }), [2, 1, [14], ['1.3'], []]);   // some films are used in two lessons: without the file of the open unit nobody knows which
+  assert.deepStrictEqual(day({ 'stage14-unit01': PACK }), [2, 1, [14], ['1.2', '1.3'], ['1.2']]);
+});
+await t('a review card of another unit, "Fix the gaps" of another Stage: their own subject, unit, lesson and goal; nothing is finished by them', async () => {
+  const OLD = { unit: { n: 2, title: 'Shapes' }, objectives: { O1: { t: 'Name the solids.' } }, sections: [{ id: '2.1', title: 'Solids', stops: [], req: [Q('m3u02s1r01', { obj: 'O1' })], prac: [], adv: [], rd: { title: 'T', paras: ['p'], first: Q('m3u02s1e01', { obj: 'O1' }), close: [], lang: [], write: Q('m3u02s1e08') } }] };
+  const all = { video: { 1.1: { completed: true } }, items: done('m4u01s1r01') }, packs = { 'stage14-unit02': { ...PACK, sections: [{ id: '2.1', title: 'Adding', stops: [], req: [Q('m4u02s1r01')], prac: [], adv: [] }] }, 'stage14-unit01': PACK, 'stage13-unit02': OLD }, open = 'stage14-unit02';
+  let d = dayFacts({ events: [ans('m4u01s1r01', true, 1, open)], states: { 'stage14-unit01': all, [open]: {} }, packs });
+  assert.deepStrictEqual([d.lessons.map(l => [l.code, l.n, l.id, l.done, l.q]), d.next], [[[14, 1, '1.1', false, 1]], { id: '2.1', t: 'Adding' }]);   // that lesson was finished weeks ago
+  d = dayFacts({ events: [ans('m3u02s1r01', false, 1, open)], states: { [open]: {} }, packs });
+  assert.deepStrictEqual([d.courses, d.lessons, d.fixes, d.next], [[13], [{ code: 13, n: 2, ut: 'Shapes', id: '2.1', t: 'Solids', film: false, read: false, done: false, left: 0, q: 1 }], [{ code: 13, id: '2.1', t: 'Solids', goal: 'Name the solids.', wrong: 1, eg: ['Work out m3u02s1r01.'] }], null]);
+  d = dayFacts({ events: [ans('m3u02s1e01', false, 1, 'stage13-unit02')], states: {}, packs }); assert.deepStrictEqual(d.fixes, [{ code: 13, id: '2.1', t: 'Solids', goal: 'Name the solids.', wrong: 1, eg: [] }]);   // a question about a text: its goal, not its words
+});
+await t('fifteen review cards do not push out the lesson that was finished, and the files of the wrong answers come first', async () => {
+  const U = n => `stage14-unit${String(n).padStart(2, '0')}`, P = n => ({ ...PACK, unit: { n, title: 'U' + n }, sections: [{ id: n + '.1', title: 'L' + n, stops: [], req: [Q(`m4u${String(n).padStart(2, '0')}s1r01`)], prac: [], adv: [] }] }), id = n => P(n).sections[0].req[0].id, units = Array.from({ length: 12 }, (_, i) => i + 1);
+  const events = [film('12.1', U(12)), ans(id(12), true, 1, U(12)), ...units.slice(0, 11).map(n => ans(id(n), n < 10, 1, U(12)))], progress = units.map(n => ({ unit: U(n), state: { video: { [n + '.1']: { completed: true } }, items: done(id(n)) } }));
+  const d = await facts({ kind: 'daily_report', learner_id: 'L', data: { site: 'https://x.dev' } }, async p => (p.startsWith('events') ? events : p.startsWith('progress') ? progress.filter(r => p.includes(r.unit)) : []), async u => reply(P(Number(u.slice(-7, -5)))));
+  assert.deepStrictEqual([d.answered, d.lessons.length, d.lessons.filter(l => l.done).map(l => l.id), d.fixes.map(f => [f.id, f.t])], [12, 8, ['12.1'], [['10.1', 'L10'], ['11.1', 'L11']]]);
+});
+await t('every question of every course, asked alone: its own subject, Stage, unit, lesson and goal, in its unit and away from it', async () => {   // red: a question stands in a unit that its number does not name, and fileOf (day.js) does not know it
+  const dir = new URL('../web/content/', import.meta.url), P = Object.fromEntries(fs.readdirSync(dir).filter(f => /^stage\d+-unit\d+\.json$/.test(f)).map(f => [f.slice(0, -5), JSON.parse(fs.readFileSync(new URL(f, dir)))])), lost = []; let n = 0;
+  for (const [unit, p] of Object.entries(P)) for (const s of p.sections) {
+    const code = Number(/\d+/.exec(unit)[0]), away = unit === 'stage14-unit01' ? 'stage7-unit01' : 'stage14-unit01', rd = s.rd ? [s.rd.first, ...s.rd.close, ...s.rd.lang, s.rd.write] : [];
+    const cards = ['req', 'prac', 'adv', 'more', 'ext', 'reserve'].flatMap(k => s[k] || []);   // review cards, target practice and "Fix the gaps" ask these, also while another unit is open
+    for (const [open, q] of [...[...cards, ...rd, ...(s.grq || []), ...(s.retired || []), ...s.stops.map(x => x.q)].map(q => [unit, q]), ...cards.map(q => [away, q])]) {
+      const d = await facts({ kind: 'daily_report', learner_id: 'L', data: { site: 'https://x.dev' } }, async x => (x.startsWith('events') ? [ans(q.id, false, 1, open)] : []), async u => reply(P[u.slice(22, -5)])), l = d.lessons[0] || {}, f = d.fixes[0] || {}; n++;
+      if (d.lessons.length !== 1 || l.code !== code || l.n !== p.unit.n || l.id !== s.id || l.t !== s.title || f.goal !== p.objectives[q.obj].t || String(d.courses) !== String(code)) lost.push(`${q.id} of ${unit} ${s.id}${open === unit ? '' : ', asked from another unit'}`);
+    }
+  }
+  assert.deepStrictEqual(lost.slice(0, 12), []); assert.ok(n > 90000, String(n));
+});
+await t('the letter of the day from the database to the mailbox', async () => {
+  const base = { lang: 'vi', name: 'An', to: 'Mai', stage: 4, site: 'https://x.dev', unsub: 'tok', trial: true };
+  start({ events: [film('1.2'), ans('m4u01s2r01', false), ans('m4u01s2r02', true), ans('m4u01s2r03', true)], progress: [{ unit: 'stage14-unit01', state: { video: { 1.2: { completed: true } }, items: done('m4u01s2r01', 'm4u01s2r02', 'm4u01s2r03') } }],
+    attempts: [{ unit: 'stage14-unit01', pct: 86.67, passed: true, finalised_at: '2026-12-29T10:00:00Z' }, { unit: 'stage14-unit09', pct: 50, passed: false, finalised_at: '2026-12-20T10:00:00Z' }, { unit: 'pc-mat4-c-p2', pct: 71, passed: true, finalised_at: '2026-12-29T11:00:00Z' }], pc_papers: [{ id: 'mat4-c-p2', title: 'Mathematics · Stage 4 · Set C · Paper 2' }] });
+  packs = { 'stage14-unit01': PACK };
+  rows = [{ id: 5, learner_id: 'L', to_email: 'mai@x.dev', kind: 'daily_report', subject: 'Camday: An', body: '', status: 'queued', data: { ...base, day: '2026-12-29', from: '2026-12-28T14:07:00Z', until: '2026-12-29T14:07:00Z', mins: 25 } }];
+  assert.deepStrictEqual(await flush(on, fake), { sent: 1, failed: 0 });
+  const m = mails[0]; assert.strictEqual(m.subject, 'An hôm nay: xong bài 1.2, 3 câu, 25 phút'); assert.strictEqual(rows[0].subject, m.subject);   // the outbox shows what was sent
+  for (const w of ['Kính gửi Quý phụ huynh Mai,', 'Bài kiểm tra Unit 1: 87%', 'Mathematics · Stage 4 · Set C · Paper 2: 71%', 'Ví dụ: “Smaller: −9 or −2?”', '#unsub-tok']) assert.ok(m.text.includes(w), w); assert.ok(!m.text.includes('Unit 9'));
+});
+await t('a day with nothing in it is not sent; a day that cannot be read is not sent half', async () => {
+  const d = { lang: 'vi', name: 'An', site: 'https://x.dev', unsub: 'tok', day: '2026-12-29', from: '2026-12-28T14:07:00Z', until: '2026-12-29T14:07:00Z' };
+  rows = [{ id: 1, learner_id: 'L', to_email: 'a@x.dev', kind: 'daily_report', subject: 's', body: '', status: 'queued', data: d }]; assert.deepStrictEqual(await flush(on, fake), { sent: 0, failed: 0 }); assert.strictEqual(rows[0].status, 'skipped');
+  rows = [{ id: 2, learner_id: 'L', to_email: 'a@x.dev', kind: 'daily_report', subject: 's', body: '', status: 'queued', data: d }]; const broken = (u, o) => (u.includes('/events') ? reply({}, 500) : fake(u, o));
+  assert.deepStrictEqual(await flush(on, broken), { sent: 0, failed: 1 }); assert.strictEqual(rows[0].status, 'failed'); assert.strictEqual(mails.length, 0);
+});
+await t('the goals of a finished unit by name; without the lesson file no word about them', async () => {
+  const row = () => [{ id: 1, learner_id: 'L', to_email: 'a@x.dev', kind: 'unit_complete', subject: 'old', body: 'old', status: 'queued', data: { lang: 'en', name: 'An', site: 'https://x.dev', unsub: 'tok', unit: 'stage14-unit01', n: 1, t: 'Numbers', pct: 80, weak: ['O2'] } }];
+  packs = { 'stage14-unit01': PACK }; rows = row(); await flush(on, fake); assert.ok(mails[0].text.includes('Order negative numbers.'));
+  packs = {}; rows = row(); await flush(on, fake); assert.ok(!/O2|Worth another look|Every goal/.test(mails[1].text));
+});
+await t('on the free plan of Resend the last letters of the day are kept for codes and payments', async () => {
+  tables.events = [ans('a', true)]; const d = { lang: 'vi', name: 'An', site: 'https://x.dev', unsub: 'tok', day: '2026-12-29', from: '2026-12-28T14:07:00Z', until: '2026-12-29T14:07:00Z' };
+  rows = [1, 2].map(id => ({ id, learner_id: 'L', to_email: 'a@x.dev', kind: 'daily_report', subject: 's', body: '', status: 'queued', data: d })).concat({ id: 3, to_email: 'b@x.dev', kind: 'code', subject: 's', body: 'b', status: 'queued', data: { code: '123456', use: 'any' } });
+  resend = () => ({ status: 200, headers: { 'x-resend-daily-quota': '80' } });
+  assert.deepStrictEqual(await flush(on, fake), { sent: 2, failed: 0 }); assert.deepStrictEqual(rows.map(r => r.status), ['sent', 'skipped', 'sent']);
+});
+assert.ok(view({ kind: 'weekly_report', to_email: 'a@x.dev', data: { lang: 'en', name: 'Ann', mins: 30, lessons: 1, questions: 5, tests: [], courses: [], unsub: 't', site: 'https://x.dev' } }).text.includes('https://x.dev/#unsub-t'));
 console.log('mailer ok');
-
-// templated rows: the weekly report is rendered as HTML + text from its data
-import { view } from '../supabase/functions/mailer/mailer.js';
-const v = view({ id: 9, kind: 'weekly_report', data: { lang: 'en', name: 'Ann', mins: 30, lessons: 1, questions: 5, tests: [], courses: [], unsub: 't', site: 'https://x.dev' } });
-assert.ok(v.html.includes('<html') && v.text.includes("Ann's week on Camday") && v.text.includes('https://x.dev/#unsub-t'));
-assert.deepStrictEqual(view({ id: 10, kind: 'unit_complete', data: null, body: 'B' }), {});
-console.log('mailer templates ok');

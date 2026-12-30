@@ -79,6 +79,8 @@ with sync_playwright() as p:
     m2.screenshot(path=f'{SHOTS}/calculator-desktop.png'); m2.set_viewport_size({'width': 820, 'height': 1180}); m2.wait_for_timeout(300); m2.screenshot(path=f'{SHOTS}/calculator-tablet.png'); m2.close()
     m1 = ctx.new_page(); m1.on('pageerror', lambda e: errs.append(str(e))); sit(m1, 'mat7-a-p1'); m1.click('#pcTools'); m1.wait_for_timeout(200)
     ok(m1.query_selector('#pcCalcBtn') is not None and not m1.is_enabled('#pcCalcBtn') and 'Not allowed' in m1.inner_text('#pcCalcBtn'), 'C6 Maths Paper 1: the Calculator is shown but disabled'); m1.close()
+    m3 = ctx.new_page(); m3.on('pageerror', lambda e: errs.append(str(e))); sit(m3, 'mat8-a-p2'); m3.click('#pcTools'); m3.wait_for_timeout(200)
+    ok(m3.query_selector('#pcCalcBtn') is not None and m3.is_enabled('#pcCalcBtn'), 'C7 A paper that calls its subject Maths has the calculator too (CALC-NAME-01)'); m3.close()
     s1 = ctx.new_page(); s1.on('pageerror', lambda e: errs.append(str(e))); sit(s1, 'sci7-a-p1')
     a = s1.locator('#pcSheet input[type=text], #pcSheet textarea').first; a.fill('chlorophyll'); t0 = s1.inner_text('#examClock')
     tool(s1, '#pcPeriodic')

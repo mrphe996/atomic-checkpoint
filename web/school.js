@@ -17,12 +17,12 @@
   const IDX = {}, unitsOf = course => IDX[course] = IDX[course] || fetch(`content/stage${course}.json`).then(r => r.json()).then(j => (j.units || []).filter(u => u.ready !== false)).catch(() => []);
   const courseName = c => (window.ReportCore ? ReportCore.courseName(c) : 'Stage ' + (c % 10));
   const isoDay = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
-  const day = t => (t ? new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
+  const day = t => (t ? new Date(t).toLocaleDateString(document.documentElement.lang === 'vi' ? 'vi-VN' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
   const csv = rows => rows.map(r => r.map(x => `"${String(x == null ? '' : x).replace(/"/g, '""')}"`).join(',')).join('\r\n');
   const download = (name, text) => { const a = el('a', { href: URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' })), download: name }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
   const table = (head, rows, id) => el('div', { class: 'tablewrap' }, el('table', { class: 'grid admintable', id: id || null }, el('tr', {}, ...head.map(h => el('th', { scope: 'col' }, h))), ...rows));
 
-  window.AtomicSchool = function ({ modal, toast, errText, $main, render }) {
+  window.AtomicSchool = function ({ modal, toast, errText, $main, render, band, fold }) {
     const S = { tab: 'classes', cls: null, made: null, madeFor: null };
     const msg = e => ERRS[e && e.code] || errText(e);
     const fail = (box, e) => { box.textContent = msg(e); box.hidden = false; };
@@ -130,7 +130,7 @@
           el('button', { class: 'btn', type: 'button', id: 'ctOpen', 'aria-expanded': 'false', onclick: ev => { const open = builder.hidden; builder.hidden = !open; ev.currentTarget.setAttribute('aria-expanded', String(open)); if (open) loadQs(); } }, 'Create a class test')));
       // class test builder: the unit's practice questions (Core, Practice, Challenge), tick up to 30, a title, the same due date
       const builder = el('div', { class: 'ctbuild', id: 'ctBuilder', hidden: true }), ctTitle = el('input', { type: 'text', id: 'ctTitle', maxlength: 80, 'aria-label': 'Class test title' }), ctErr = errEl();
-      const ctList = el('div', { class: 'ctlist', role: 'group', 'aria-label': 'Questions' }), ctCount = el('b', { 'aria-live': 'polite' }, '0');
+      const ctList = el('div', { class: 'ctlist', role: 'group', 'aria-label': 'List of questions' }), ctCount = el('b', { 'aria-live': 'polite' }, '0');
       const LVL = { req: 'Core', prac: 'Practice', adv: 'Challenge' };
       async function loadQs() {
         const k = Number(subj.value), n = Number(unit.value); ctTitle.value = ctTitle.value || `Unit ${n} class test`; ctList.replaceChildren(el('p', { class: 'muted' }, 'Loading the questions…'));
@@ -235,19 +235,19 @@
         try { await Backend.org.request({ org: org.value, kind: kind.value, name: name.value, email: email.value, phone: phone.value, seats: seats.value, message: note.value }); }
         catch (x) { send.disabled = false; fail(e, x); return; }
         form.hidden = true; done.hidden = false; done.focus({ preventScroll: true }); done.scrollIntoView({ block: 'center' }); } },   // the page is shorter without the form: the thank-you stood above the screen (THANKS-SEEN-01)
-        el('h2', { style: 'margin-top:0' }, 'Ask for a quote'), el('p', { class: 'muted' }, 'Fields with * are needed.'), el('div', { class: 'orgform' }, f('School or centre', org, v => v.length > 1, 'Write the name of the school or centre.'), f('Type', kind), f('Your name', name, v => v.length > 1, 'Write your name.'),
-          f('E-mail', email, v => /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v), 'Write your e-mail address, for example hoa@school.edu.vn.'), f('Phone (optional)', phone, v => !v || /^[+\d(][\d\s().-]{5,}$/.test(v), 'Write the phone number in digits.'), f('Number of students', seats, v => v >= 50, 'Camday for schools starts at 50 students.'),
+        el('h2', { style: 'margin-top:0' }, 'Ask for a quote'), el('p', { class: 'muted' }, 'Fields with * are needed.'), el('div', { class: 'orgform' }, f('School or centre', org, v => v.length > 1, 'Write the name of the school or centre.'), f('Type', kind), f('Number of students', seats, v => v >= 50, 'Camday for schools starts at 50 students.'), f('Your name', name, v => v.length > 1, 'Write your name.'),
+          f('Phone (optional)', phone, v => !v || /^[+\d(][\d\s().-]{5,}$/.test(v), 'Write the phone number in digits.'), f('E-mail', email, v => /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v), 'Write your e-mail address, for example hoa@school.edu.vn.'),
           f('Anything else (optional)', note)), e, send);
-      const next = el('section', { class: 'card', id: 'orgNext' }, el('h2', { style: 'margin-top:0' }, 'What happens next'), el('ol', {}, ...['Camday sends you a quote by e-mail.', 'After the payment Camday opens your school and gives the manager a login.', 'The manager makes the classes, adds the teachers and pastes the class lists. Every student then has a login.'].map(t => el('li', {}, t))));
-      const box = (icon, t, d) => el('div', { class: 'card lp-in' }, CamEmoji.el(icon, 30), el('h3', {}, t), el('p', {}, d));
-      m.append(el('section', { class: 'lp-sec', id: 'forSchools' }, el('span', { class: 'eyebrow' }, 'FOR SCHOOLS, CENTRES AND TEACHERS'), el('h1', {}, 'Camday for your students'),
-        el('p', { class: 'lead' }, 'Give every student the full course of their stage in the subjects you choose – lessons, practice, Unit Tests and exam papers – and follow the class from one place. From 50 student accounts.'),
-        el('div', { class: 'lp-ingrid' }, box('clipboard', 'Logins in one go', 'Paste the class list. Camday makes a login and a password for every student, with slips to print. No student e-mail needed.'),
-          box('target', 'See the whole class', 'Practice done, Unit Tests passed and the units the class finds hardest – for each class, with a CSV download.'),
-          box('pencil', 'Teachers and classes', 'Add your teachers and choose one for each class. They see only their own students, set units as homework and build class tests.'),
-          box('medal', 'The full course', 'Every lesson, the Unit Tests and the exam papers of the stage, an experiment for every Science unit, and lesson books from Stage 3 (English: from Stage 6). The 1-year licence adds Tutor Camday, where the parents agree to the AI.')),
-        el('p', {}, 'The logins of teachers and managers set work and show results; they do not open the lessons.'),
-        el('p', { class: 'muted' }, 'Prices depend on the number of students and the plan (6 months or 1 year). Payment by bank transfer against an invoice.'), form, done, next));
+      const next = fold('What happens next', null, el('ol', { id: 'orgNext' }, ...['Camday sends you a quote by e-mail.', 'After the payment Camday opens your school and gives the manager a login.', 'The manager makes the classes, adds the teachers and pastes the class lists. Every student then has a login.'].map(t => el('li', {}, t))));
+      const item = (icon, t, d) => el('li', {}, el('span', { class: 'sch-i', 'aria-hidden': 'true' }, CamEmoji.el(icon, 26)), el('div', {}, el('h3', {}, t), el('p', {}, d)));
+      m.append(el('section', { id: 'forSchools' },
+        band({ title: 'Camday for your students', sub: 'The full course of their stage for every student, and the whole class in one place. From 50 student accounts.', act: el('button', { type: 'button', class: 'btn gold', onclick: () => { form.scrollIntoView({ block: 'center' }); org.focus({ preventScroll: true }); } }, 'Ask for a quote') }),
+        el('div', { class: 'card schwhat' }, el('ul', { class: 'schlist' }, item('clipboard', 'Logins in one go', 'Paste the class list. Camday makes a login and a password for every student, with slips to print. No student e-mail needed.'),
+          item('target', 'See the whole class', 'Practice done, Unit Tests passed and the units the class finds hardest – for each class, with a CSV download.'),
+          item('pencil', 'Teachers and classes', 'Add your teachers and choose one for each class. They see only their own students, set units as homework and build class tests.'),
+          item('medal', 'The full course', 'Every lesson, the Unit Tests and the exam papers of the stage, an experiment for every Science unit, and lesson books from Stage 3 (English: from Stage 6). The 1-year licence adds Tutor Camday, where the parents agree to the AI.')),
+          el('p', { class: 'muted' }, el('span', {}, 'The logins of teachers and managers set work and show results; they do not open the lessons.'), ' ', el('span', {}, 'Prices depend on the number of students and the plan (6 months or 1 year). Payment by bank transfer against an invoice.'))),
+        el('div', { class: 'schask' }, form, done), next));
     }
 
     // admin console tab

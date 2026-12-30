@@ -66,7 +66,7 @@ export async function may(learnerId, kind, f) { return (await db('rpc/may', { me
 export async function ownsLearner(userId, learnerId, f) {
   if (!/^[0-9a-f-]{36}$/i.test(String(learnerId))) return null;
   // the parent, or the student themself once parental consent is settled
-  const rows = await db(`learners?id=eq.${learnerId}&or=(parent_id.eq.${userId},and(user_id.eq.${userId},consent_status.neq.pending))&select=id,nickname,certificate_name,stage`, {}, f);
+  const rows = await db(`learners?id=eq.${learnerId}&or=(parent_id.eq.${userId},and(user_id.eq.${userId},consent_status.neq.pending))&select=id,nickname,certificate_name,stage,org_id`, {}, f);
   return rows && rows[0] ? rows[0] : null;
 }
 export async function role(userId, f) {

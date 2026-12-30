@@ -12,7 +12,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e))); fakevideo(pg)
     pg.goto(BASE + '?reset=1'); pg.wait_for_function('window.Backend && window.Core'); nostory(pg)
-    pg.evaluate(SIGNUP); pg.wait_for_timeout(2000); pg.evaluate("Core.enrol(7, '0')"); pg.wait_for_timeout(1200)
+    pg.evaluate(SIGNUP); pg.wait_for_timeout(2000); pg.evaluate("Core.enrol(7, '0').then(() => Core.switchUnit(3))"); pg.wait_for_timeout(1500)   # Unit 3: open without its lessons done
 
     # 1. practice: an answer picked but not checked survives leaving the page
     sid, i, qid = pg.evaluate("(()=>{for(const s of Core.C.sections){const i=s.req.findIndex(q=>q.type==='mcq'); if(i>=0) return [s.id,i,s.req[i].id];} })()")

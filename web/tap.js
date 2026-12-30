@@ -67,7 +67,7 @@
     const tools = document.createElement('div'); tools.className = 'tp-tools';
     tools.innerHTML = btn('tp-x', 'Leave the lesson', I.x) + '<span></span><span class="tp-slot"></span>' + btn('tp-hint', 'Help me', I.hint) + (o.music ? btn('tp-music', window.Sfx ? 'Music and sound effects on or off' : 'Music on or off', '') : window.Sfx ? btn('tp-sfx', 'Sound effects on or off', '') : '');   // one sound button: the top row keeps its size on a phone
     host.before(tools);
-    const nav = document.createElement('nav'); nav.className = 'tp-nav'; nav.setAttribute('aria-label', 'Questions'); nav.hidden = true; host.after(nav);
+    const nav = document.createElement('nav'); nav.className = 'tp-nav'; nav.setAttribute('aria-label', 'List of questions'); nav.hidden = true; host.after(nav);
     tools.querySelector('.tp-x').onclick = () => { stop(); o.back(); };
     tools.querySelector('.tp-hint').onclick = () => giveHint();
     const mb = tools.querySelector('.tp-music');
@@ -81,7 +81,7 @@
     const intro = { listen: 'Listen, and tap the picture.', read: 'Read, and tap the picture.', speak: 'Listen, and say it.', spell: 'Listen, and spell the word.', gram: 'Look, and tap the word.', look: 'Look, and tap.' };
     const Q = () => items[list[qi]];
     const dots = () => `<button type="button" class="qnav" data-q="${qi - 1}" aria-label="Previous question"${qi ? '' : ' disabled'}>‹</button><span class="qnums">` + list.map((n, i) => `<button type="button" class="qn${((o.seen && o.seen(items[n])) || {}).done ? ' done' : ''}${i === qi ? ' on' : ''}" data-q="${i}" aria-label="Question ${i + 1}"${i === qi ? ' aria-current="step"' : ''}>${i + 1}</button>`).join('') + `</span><button type="button" class="qnav" data-q="${qi + 1}" aria-label="Next question"${qi < list.length - 1 ? '' : ' disabled'}>›</button>`;
-    H(`<div class="tp-start${o.gram ? ' gstart' : ''}">${o.gram ? `<div class="gvid"></div>${o.gram.rule ? `<div class="tp-rule"><b>${o.gram.rule}</b>${o.gram.ex ? `<span>${o.gram.ex}</span>` : ''}</div>` : ''}` : ''}<div class="tp-startbtns">${btn('tp-play', o.gram ? 'Play the grammar game' : 'Start', (window.CamEmoji && CamEmoji.el('play', 150) || { outerHTML: '<svg viewBox="0 0 48 48" width="120" height="120"><path d="M16 9v30l24-15z" fill="#fff"/></svg>' }).outerHTML)}${o.toGram ? btn('tp-gbtn', 'Grammar game', I.abc + '<span>Grammar</span>') : ''}</div></div>`);
+    H(`<div class="tp-start${o.gram ? ' gstart' : ''}">${o.gram ? `<div class="gvid"></div>${o.gram.rule ? `<div class="tp-rule" data-notr><b>${o.gram.rule}</b>${o.gram.ex ? `<span>${o.gram.ex}</span>` : ''}</div>` : ''}` : ''}<div class="tp-startbtns">${btn('tp-play', o.gram ? 'Play the grammar game' : 'Start', (window.CamEmoji && CamEmoji.el('play', 150) || { outerHTML: '<svg viewBox="0 0 48 48" width="120" height="120"><path d="M16 9v30l24-15z" fill="#fff"/></svg>' }).outerHTML)}${o.toGram ? btn('tp-gbtn', 'Grammar game', I.abc + '<span>Grammar</span>') : ''}</div></div>`);
     if (o.gram && o.gram.video) host.querySelector('.gvid').append(o.gram.video());
     if (o.gram) (o.gram.cards || []).forEach(c => { host.querySelector('.gvid').append(c()); host.querySelector('.tp-start').classList.add('cards'); });
     host.querySelector('.tp-play').onclick = () => { if (o.music && o.music.auto) { o.music.auto(); drawMusic(); } show(true); };
@@ -107,22 +107,22 @@
       } else if (t.part === 'gram' && o.gram) {   // the grammar game: the sentence is a little train, the gap is an empty wagon, the words are balloons
         const cars = t.show.split(/\s+/).map(w => `<span class="car${w.includes('___') ? ' gapcar' : ''}">${gap(w)}</span>`).join('');
         const opts = q.options.map((x, i) => `<button class="opt balloon b${i % 4}" type="button" data-i="${i}">${x.t}</button>`).join('');
-        H(`<div class="tp-q gram gplay">${top}<div class="gtrain"><span class="engine">${pic('train', 110)}</span>${cars}</div><div class="opts" style="--n:${q.options.length}">${opts}</div></div>`);
+        H(`<div class="tp-q gram gplay">${top}<div class="gtrain" data-notr><span class="engine">${pic('train', 110)}</span>${cars}</div><div class="opts" style="--n:${q.options.length}">${opts}</div></div>`);
         host.querySelectorAll('.opt').forEach(b => b.onclick = () => tap(+b.dataset.i, b));
       } else if (t.part === 'gram') {   // grammar (Use of English): the rule and an example above, then the sentence with a gap and word buttons
         const opts = q.options.map((x, i) => `<button class="opt word${q.options.some(y => /\w{10}/.test(y.t)) ? ' long' : ''}" type="button" data-i="${i}">${x.t}</button>`).join('');
-        H(`<div class="tp-q gram">${top}<div class="tp-rule"><b>${t.rule}</b>${t.ex ? `<span>${t.ex}</span>` : ''}</div><p class="tp-words">${gap(t.show)}</p><div class="opts" style="--n:${q.options.length}">${opts}</div></div>`);
+        H(`<div class="tp-q gram">${top}<div class="tp-rule" data-notr><b>${t.rule}</b>${t.ex ? `<span>${t.ex}</span>` : ''}</div><p class="tp-words" data-notr>${gap(t.show)}</p><div class="opts" style="--n:${q.options.length}">${opts}</div></div>`);
         host.querySelectorAll('.opt').forEach(b => b.onclick = () => tap(+b.dataset.i, b));
       } else if (t.part === 'look') {   // Maths and Science: the question in words, its figure or picture, then picture cards or word buttons
         const allPic = q.options.every(x => x.e);
         const opts = q.options.map((x, i) => allPic ? `<button class="opt${cap(x) ? ' cap' : ''}" type="button" data-i="${i}" aria-label="${x.t}">${pic(x.e)}${cap(x)}</button>` : `<button class="opt word${q.options.some(y => y.t.length > 14 || /\w{10}/.test(y.t)) ? ' long' : ''}" type="button" data-i="${i}">${x.t}</button>`).join('');
-        H(`<div class="tp-q look">${top}<p class="tp-words">${plain(t.show)}</p><div class="tp-fig"></div><div class="opts" style="--n:${q.options.length}">${opts}</div></div>`);
+        H(`<div class="tp-q look">${top}<p class="tp-words" data-notr>${plain(t.show)}</p><div class="tp-fig"></div><div class="opts" style="--n:${q.options.length}">${opts}</div></div>`);
         const fb = host.querySelector('.tp-fig');
         if (q.fig && window.QE && QE.figure) { fb.append(QE.figure(q.fig)); fit(fb); } else if (q.pic) { fb.innerHTML = `<div class="tp-big">${pic(q.pic, 180)}</div>`; keep(fb); } else fb.remove();
         host.querySelectorAll('.opt').forEach(b => b.onclick = () => tap(+b.dataset.i, b));
       } else {
         const opts = q.options.map((x, i) => `<button class="opt" type="button" data-i="${i}" aria-label="picture ${i + 1}">${pic(x.e)}</button>`).join('');
-        H(`<div class="tp-q ${t.part}">${top}${t.part === 'read' ? `<p class="tp-words">${t.show}</p>` : scene(t)}<div class="opts" style="--n:${q.options.length}">${opts}</div></div>`);
+        H(`<div class="tp-q ${t.part}">${top}${t.part === 'read' ? `<p class="tp-words" data-notr>${t.show}</p>` : scene(t)}<div class="opts" style="--n:${q.options.length}">${opts}</div></div>`);
         host.querySelectorAll('.opt').forEach(b => b.onclick = () => tap(+b.dataset.i, b));
       }
       room().querySelector('.spk:not(.tv)').onclick = () => { if (busy) return; if (silent()) voiceQ(q); else prompt(['read', 'gram', 'look'].includes(t.part)); };   // these three say only what to do: without it the button was mute from the second question on (SPEAKER-MUTE-01)
@@ -189,6 +189,7 @@
       if (busy) return; busy = true; const my = ++turn, q = Q(), t = q.tap || {}; hush(); dropHand(); el.classList.add('yes');
       if (t.part === 'gram') { const g = host.querySelector('.tp-gap'); if (g) { g.textContent = q.options.find(x => x.ok).t; g.classList.add('on'); } const tr = host.querySelector('.gtrain'); if (tr) tr.classList.add('go'); }
       const r = rec(q); if (!r.done) { r.tries = tries + 1; r.done = true; r.ok = true; r.score = tries === 0 && !hinted ? 1 : 0.5; r.hint = hinted; o.save(); }
+      if (o.answered) o.answered(q, tries + (hinted ? 2 : 1));
       if (window.Sfx) { await Sfx.cue(tries ? 'sua-dung' : 'dung'); if (my !== turn) return; }   // a different sound when the child put it right after a wrong try
       await say(t.part === 'speak' ? 'Well done!' : o.gram && t.full ? t.full : t.yes || 'Yes!'); if (my !== turn) return;
       const n = tries || hinted ? why(q.reason) : 0;   // put right after a mistake: time to read why
@@ -265,7 +266,7 @@
     if (over > 0) v.style.maxHeight = Math.max(innerHeight * .2, v.getBoundingClientRect().height - over) + 'px'; return over > 0; };
   const fit = fb => { const v = fb.querySelector('svg'); if (!v || !v.getBBox) return;
     // a library drawing counts as the square it is drawn in: getBBox would add the sky and ground cut away around it, and leave the picture small in an empty frame
-    const arts = [...v.querySelectorAll('svg.art')], box = () => { arts.forEach(x => { x.style.display = 'none'; }); const b = v.getBBox(); arts.forEach(x => { x.style.display = ''; });
+    const arts = [...v.querySelectorAll('svg.art')], off = [...arts, ...v.querySelectorAll('.scbg')], box = () => { off.forEach(x => { x.style.display = 'none'; }); const b = v.getBBox(); off.forEach(x => { x.style.display = ''; });
       const M = v.getScreenCTM(), P = b.width && b.height ? [[b.x, b.y], [b.x + b.width, b.y + b.height]] : [];
       if (M) arts.forEach(x => { const m = M.inverse().multiply(x.parentNode.getScreenCTM()), g = k => x[k].baseVal.value; for (const [i, j] of [[0, 0], [1, 1]]) { const X = g('x') + i * g('width'), Y = g('y') + j * g('height'); P.push([m.a * X + m.c * Y + m.e, m.b * X + m.d * Y + m.f]); } });
       const X = P.map(p => p[0]), Y = P.map(p => p[1]), x = Math.min(...X), y = Math.min(...Y); return P.length ? { x, y, width: Math.max(...X) - x, height: Math.max(...Y) - y } : b; };
@@ -284,7 +285,7 @@
   function testCard(q, resp, pick) {
     const t = q.tap || {}, box = document.createElement('div'); box.className = 'tp-room tp-test';
     const top = `<div class="bar">${btn('spk', 'Listen again', I.spk)}${q.audio ? btn('spk bk', 'Play the recording', I.book) : ''}</div>`;
-    const words = (t.part === 'read' || t.part === 'gram' || t.part === 'look' && t.show !== q.prompt) && t.show ? `<p class="tp-words">${t.part === 'gram' ? gap(t.show) : plain(t.show)}</p>` : '';
+    const words = (t.part === 'read' || t.part === 'gram' || t.part === 'look' && t.show !== q.prompt) && t.show ? `<p class="tp-words" data-notr>${t.part === 'gram' ? gap(t.show) : plain(t.show)}</p>` : '';
     const big = t.part === 'look' && q.pic ? `<div class="tp-big">${pic(q.pic, 220)}</div>` : '';
     const long = q.options.some(x => !x.e && x.t.length > (q.options.length > 3 ? 5 : 7)) ? ' long' : '';   // longer answers one under the other
     const opts = q.options.map((x, i) => x.e ? `<button class="opt${resp === i ? ' sel' : ''}${cap(x) ? ' cap' : ''}" type="button" data-i="${i}" aria-label="${cap(x) ? x.t : `picture ${i + 1}`}">${pic(x.e)}${cap(x)}</button>`

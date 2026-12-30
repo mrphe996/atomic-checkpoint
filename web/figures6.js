@@ -21,6 +21,9 @@
   const arrow = (x1, y1, x2, y2, c = INK, anim) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 8;
     return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.4"${anim ? ' class="sa a-flow"' : ''}/><path d="M${x2} ${y2} L${x2 - h * Math.cos(a - 0.45)} ${y2 - h * Math.sin(a - 0.45)} L${x2 - h * Math.cos(a + 0.45)} ${y2 - h * Math.sin(a + 0.45)}Z" fill="${c}"/>`; };
 
+  // a picture of one thing alone has the coloured ground of a scene (figures5.js), a printed sheet leaves it out
+  const alone = (s, name) => W(s).replace('<svg ', '<svg class="sc" ').replace(/<rect width="480" height="320"[^>]*>/, m => m + F.scene.ground(320, name));
+
   // small icons (centred on x, y, about 50 px)
   const ICON = {
     leaf: (x, y) => `<path d="M${x - 22} ${y + 20} C${x - 26} ${y - 14} ${x} ${y - 26} ${x + 24} ${y - 24} C${x + 24} ${y} ${x + 6} ${y + 24} ${x - 22} ${y + 20}Z" fill="${GREEN}" stroke="${DGREEN}" stroke-width="2"/><path d="M${x - 22} ${y + 20} L${x + 14} ${y - 14}" stroke="${DGREEN}" stroke-width="2"/>`,
@@ -265,10 +268,13 @@
   };
   // vfig: a still from a Science 7–9 lesson video (tools/video_figs.py), fetched once and drawn inline so it uses the page font
   const VSRC = (typeof document !== 'undefined' && document.currentScript && document.currentScript.src) || '', VBASE = /figures6\.js/.test(VSRC) ? VSRC.replace(/figures6\.js.*$/, '') : '';   // the site root, also from /library/
-  const VF = {}, VT = {}, vload = f => VF[f] = VF[f] || fetch(`${VBASE}library/vfig/${f}.svg`).then(r => r.ok ? r.text() : '').catch(() => '').then(t => (VT[f] = t)),
+  const VF = {}, VT = {}, vget = (f, n) => fetch(`${VBASE}library/vfig/${f}.svg`).then(r => r.ok ? r.text() : Promise.reject(r.status)).catch(() => n ? new Promise(ok => setTimeout(ok, 1500)).then(() => vget(f, n - 1)) : ''),
+    vload = f => VF[f] = VF[f] || vget(f, 3).then(t => { if (t) VT[f] = t; else delete VF[f]; return t; }),   // a weak connection: asked again, and never kept as an empty box (FIG-RETRY-01)
     vfill = n => { const f = n.getAttribute('data-f'); n.removeAttribute('data-f'); if (!/^sc\d\/[0-9a-f]{12}$/.test(f || '')) return;
-    vload(f).then(t => { if (t.startsWith('<svg')) n.innerHTML = t; }); };
-  if (typeof MutationObserver === 'function' && typeof document !== 'undefined') new MutationObserver(() => document.querySelectorAll('.vfig[data-f]').forEach(vfill)).observe(document.documentElement, { childList: true, subtree: true });
+    vload(f).then(t => { if (t.startsWith('<svg')) { n.innerHTML = t; return; }   // still nothing: it waits 5 s, or until the network is back
+      const again = () => { clearTimeout(w); removeEventListener('online', again); n.setAttribute('data-f', f); }, w = setTimeout(again, 5000); addEventListener('online', again); }); };
+  // the attribute is watched too: a picture that waited is asked for although nothing else on the page changes, and only while it is on the page (FIG-RETRY-02)
+  if (typeof MutationObserver === 'function' && typeof document !== 'undefined') new MutationObserver(() => document.querySelectorAll('.vfig[data-f]').forEach(vfill)).observe(document.documentElement, { childList: true, subtree: true, attributeFilter: ['data-f'] });
   F.vfig = (o = {}) => { const f = String(o.f || '').replace(/[^\w/]/g, ''), t = VT[f] || '';   // already loaded: drawn at once, so a printed page can measure it
     return { svg: t.startsWith('<svg') ? `<div class="vfig">${t}</div>` : `<div class="vfig" data-f="${f}"></div>`, a: {} }; };
   F.vfig.load = f => /^sc\d\/[0-9a-f]{12}$/.test(f || '') ? vload(f) : Promise.resolve('');
@@ -343,11 +349,11 @@
     health: ['Health hazard', (x, y) => `<circle cx="${x}" cy="${y - 14}" r="6" fill="${INK}"/><path d="M${x - 10} ${y + 20} V${y - 2} q10 -8 20 0 V${y + 20}Z" fill="${INK}"/><path d="M${x} ${y} l3 6 l6 -2 l-3 6 l5 4 l-7 1 l0 6 l-4 -5 l-4 5 l0 -6 l-7 -1 l5 -4 l-3 -6 l6 2Z" fill="#fff"/>`]
   };
   F.sciHazards = (o = {}) => {
-    const keys = o.only || Object.keys(HZ), n = keys.length, cols = Math.min(n, 3), rows = Math.ceil(n / cols);
+    const keys = o.only || Object.keys(HZ), n = keys.length, cols = Math.min(n, 3), rows = Math.ceil(n / cols), z = [0, 2, 1.7, 1.35][n] || 1;
     let s = '';
-    keys.forEach((k, i) => { const cw = 480 / cols, x = cw * (i % cols) + cw / 2, y = rows > 1 ? 78 + Math.floor(i / cols) * 150 : 140;
-      s += `<g class="${i === 0 ? '' : ''}"><path d="M${x} ${y - 46} L${x + 46} ${y} L${x} ${y + 46} L${x - 46} ${y}Z" fill="#fff" stroke="${RED}" stroke-width="6" stroke-linejoin="round"/></g>` + HZ[k][1](x, y) + T(x, y + 66, o.blank ? (n > 1 ? String.fromCharCode(65 + i) : "") : HZ[k][0], { size: 12.5, bold: true }); });   // o.blank: letters, not names
-    return { svg: W(s), a: {} };
+    keys.forEach((k, i) => { const cw = 480 / cols, x = cw * (i % cols) + cw / 2, y = rows > 1 ? 78 + Math.floor(i / cols) * 150 : n === 1 && o.blank ? 160 : 135;
+      s += `<g transform="translate(${x} ${y}) scale(${z}) translate(${-x} ${-y})"><path d="M${x} ${y - 46} L${x + 46} ${y} L${x} ${y + 46} L${x - 46} ${y}Z" fill="#fff" stroke="${RED}" stroke-width="6" stroke-linejoin="round"/>` + HZ[k][1](x, y) + lines(x, y + 66, o.blank ? (n > 1 ? String.fromCharCode(65 + i) : '') : HZ[k][0], 16, { size: 12.5, bold: true }) + '</g>'; });   // o.blank: letters, not names
+    return { svg: n > 3 ? W(s) : alone(s, keys[0]), a: {} };
   };
 
   // laboratory apparatus with names; the Bunsen flame flickers
@@ -819,12 +825,12 @@
   };
   F.sciLife = (o = {}) => {
     const it = o.items || [], n = it.length, cols = o.cols || (n <= 4 ? n : Math.ceil(n / 2)), rows = Math.ceil(n / cols), top = o.title ? 34 : 6;
-    const cw = 480 / cols, ch = (314 - top) / rows, k = Math.min(cw / 125, (ch - 26) / 92, 2.1);
+    const cw = 480 / cols, ch = (314 - top) / rows, one = n === 1 && !o.title, k = Math.min(cw / 125, (ch - 26) / 92, one ? 2.6 : 2.1);
     let s = o.title ? T(240, 24, o.title, { size: 15, bold: true }) : '';
     it.forEach((x, i) => { const cx = cw * (i % cols) + cw / 2, cy = top + ch * Math.floor(i / cols) + (ch - 22) / 2; const d = LIFE[x.a];
       s += d ? `<g transform="translate(${cx} ${cy}) scale(${k.toFixed(2)})">${d()}</g>` : T(cx, cy, '?', { size: 30, bold: true });
-      if (x.t) s += lines(cx, cy + 46 * k + 12, x.t, Math.max(10, Math.floor(cw / 7.5)), { size: 13, bold: true }); });
-    return { svg: W(s), a: {} };
+      if (x.t) s += lines(cx, cy + 46 * k + (one ? 18 : 12), x.t, Math.max(10, Math.floor(cw / 7.5)), { size: one ? 20 : 13, bold: true }); });
+    return { svg: one ? alone(s, it[0].a) : W(s), a: {} };
   };
 
   /* Food chains and webs with drawn organisms: o.nodes = [{a (LIFE name, optional), t (name), x, y}] with x, y from 0 to 1;
@@ -913,7 +919,7 @@
     const id = 'ch' + Math.random().toString(36).slice(2, 6); s += `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="context-stroke"/></marker></defs>`;
     if (o.down) { const L = 20 + (o.down.n || 3) * 16; s += `<line x1="${x + 60}" y1="${y}" x2="${x + 60}" y2="${y + L}" stroke="${RED}" stroke-width="4" marker-end="url(#${id})"/>` + T(x + 72, y + L / 2 + 4, o.down.t || '', { size: 13, bold: true, anchor: 'start', fill: RED }); }
     if (o.up) { const L = 20 + (o.up.n || 3) * 16; s += `<line x1="${x - 60}" y1="${y}" x2="${x - 60}" y2="${y - L}" stroke="${BLUE}" stroke-width="4" marker-end="url(#${id})"/>` + T(x - 72, y - L / 2 + 4, o.up.t || '', { size: 13, bold: true, anchor: 'end', fill: BLUE }); }
-    return { svg: W(s), a: {} };
+    return { svg: alone(o.open || o.up || o.down ? s : `<g transform="translate(240 160) scale(2.4) translate(-240 -148)">${s}</g>`), a: {} };
   };
 
   /* ---------------- Stage 7 Unit 11 Energy (Dec 2026) ---------------- */

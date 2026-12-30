@@ -18,6 +18,7 @@ with sync_playwright() as p:
     ok(pg.evaluate("Core.S.sub.status") == 'beta' and not pg.evaluate("Core.secLock(Core.cur(), Core.C.sections[1]) && Core.secLock(Core.cur(), Core.C.sections[1]).paywall"), 'B3 No paywall on any section')
     pg.evaluate("location.hash='home'"); pg.wait_for_timeout(400); ok(pg.query_selector('#freeBanner') is None, 'B4 No “free plan” upsell banner')
     pg.evaluate("location.hash='profile'"); pg.wait_for_timeout(400); pg.click('#simAll'); pg.wait_for_timeout(900)
+    pg.evaluate("Core.switchUnit(3)"); pg.wait_for_timeout(500)   # an account starts at Unit 1 now, whose test also asks for the experiment; Unit 3 is an open unit
     pg.evaluate("location.hash='test'"); pg.wait_for_timeout(500); ok(pg.query_selector('#startTest') is not None, 'B5 Unit Test opens without a plan')
     pg.evaluate("location.hash='settings'"); pg.wait_for_timeout(600)
     ok(pg.query_selector('#choicesCard') is not None and pg.query_selector('#billingCard') is None, 'B6 Settings show the data choices and no billing')

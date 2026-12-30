@@ -4,7 +4,7 @@ hands in, gets full marks, and the result and print pages show each answer type.
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from playwright.sync_api import sync_playwright
-from _nostory import nostory
+from _nostory import nostory, at
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []; PID = 'mat8-zz-p1'
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1], flush=True)
@@ -31,7 +31,9 @@ try:
         ph = b.new_page(viewport={'width': 360, 'height': 740}); ph.goto(BASE + '?reset=1'); ph.wait_for_function('window.Backend && window.Core'); nostory(ph); ph.evaluate(SIGNUP.replace('pct@', 'pcp@')); ph.wait_for_timeout(2000); ph.evaluate("Core.enrol(18, '0')"); ph.wait_for_timeout(1200)
         ph.evaluate(f"location.hash='x';location.hash='pcx-{PID}'"); ph.wait_for_selector('#startTest', timeout=15000); ph.click('#startTest'); ph.wait_for_selector('#pcSheet .graph', timeout=15000); ph.wait_for_timeout(500)
         z = ph.evaluate("(() => { const g = document.querySelector('#pcSheet .graph'), b = e => e.getBoundingClientRect(); return [b(g).width, Math.min(...[...g.querySelectorAll('.tk')].map(e => b(e).height)), Math.min(...[...g.querySelectorAll('.hitc')].map(e => b(e).width)), document.documentElement.scrollWidth]; })()")
-        ok(z[0] >= 280 and z[1] >= 10 and z[2] >= 10 and z[3] <= 361, f'T2b on a phone the grid has the width of the sheet and numbers that can be read ({z})'); ph.close()
+        ok(z[0] >= 280 and z[1] >= 10 and z[2] >= 10 and z[3] <= 361, f'T2b on a phone the grid has the width of the sheet and numbers that can be read ({z})')
+        at(ph, S + '.keepord').click(); ph.wait_for_timeout(200); o = ph.evaluate("() => { const k = Object.keys(localStorage).find(k => k.includes('mat8-zz-p1')); return (JSON.parse(localStorage.getItem(k)).answers['mat8-zz-p1-q2a'] || []).length; }")
+        ok(o == 4 and ph.locator(S + '.keepord').count() == 0, f'T2c the order on the page can be kept as it stands with one tap (ORDER-KEEP-01) ({o})'); ph.close()
         # order: move items until they match, using the up buttons
         want = ['−0.5', '−1/3', '0.2', '3/4']
         # a typeset fraction reads denominator first in the page text (−1/3 shows as "−31", the minus outside the fraction); map it back
@@ -40,6 +42,7 @@ try:
         for k, w in enumerate(want):
             items = pg.evaluate(READ); w = SHOWN[w]; i = items.index(w)
             for _ in range(i - k): pg.locator(S + 'ol.order li').nth(items.index(w)).locator('button[aria-label=Up]').click(); items = pg.evaluate(READ)
+        if pg.locator(S + '.keepord').count(): pg.click(S + '.keepord')   # the first order was the right one already
         got = pg.evaluate("() => { const k = Object.keys(localStorage).find(k => k.includes('mat8-zz-p1')); return JSON.parse(localStorage.getItem(k)).answers['mat8-zz-p1-q2a']; }")
         ok(got == want, f'T3 the numbers can be put in order ({got})')
         sb = pg.locator(S + '.stepsbox'); ok(sb.count() == 1, 'T4 the working box shows')

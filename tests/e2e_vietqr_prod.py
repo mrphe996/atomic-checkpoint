@@ -34,11 +34,11 @@ with sync_playwright() as p:
     # a transfer reported long ago with no money: the dashboard no longer says "1–2 minutes"
     pg.evaluate("Backend.report({ learnerId: Core.cur().id, kind: 'billing', message: 'VietQR: CAMDAY ABCDEF12 7 17 · 2.750.000đ' })"); pg.wait_for_timeout(300)
     pg.evaluate("location.hash='home'"); pg.wait_for_selector('#payWait')
-    ok('1–2 phút' in pg.inner_text('#payWait'), 'P9 Just reported: "being checked (1–2 minutes)"')
+    ok('1–2 minutes' in pg.inner_text('#payWait'), 'P9 Just reported: "being checked (1–2 minutes)"')
     pg.add_init_script("""(() => { for (const k of Object.keys(localStorage)) { const v = localStorage.getItem(k); if (v && v.includes('ABCDEF12')) { const d = JSON.parse(v); for (const a of Object.values(d.accounts || {})) for (const r of (a.reports || [])) if (String(r.message).includes('ABCDEF12')) r.created_at = new Date(Date.now() - 2 * 3600e3).toISOString(); localStorage.setItem(k, JSON.stringify(d)); } } })()""")   # before the page loads: the open page would save its own copy on leaving
     pg.goto(BASE + '?again=1#home'); pg.wait_for_selector('#payWait', timeout=10000)   # not reload: the first address carries ?reset=1
     t = pg.inner_text('#payWait')
-    ok('chưa nhận được thanh toán' in t and '1–2 phút' not in t and pg.query_selector('#payWait a[href="#plans"]') is not None, 'P10 Two hours later with no money: "Camday has not received your payment", with "Pay again"')
+    ok('has not received your payment' in t and '1–2 minutes' not in t and pg.query_selector('#payWait a[href="#plans"]') is not None, 'P10 Two hours later with no money: "Camday has not received your payment", with "Pay again"')
     ok(not pg.evaluate("Core.enrolled(17)"), 'P4 Nothing opens before the money is confirmed')
     ok(not errs, 'P5 No page errors ' + ' | '.join(errs[:3]))
     b.close()

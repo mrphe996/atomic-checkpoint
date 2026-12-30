@@ -18,6 +18,7 @@ def fresh(b, payos=False, **kw):
     ctx = b.new_context(viewport={'width': 390, 'height': 844} if os.environ.get('PHONE') else {'width': 1180, 'height': 900}, reduced_motion='reduce', **kw); pg = ctx.new_page(); pg.errs = []
     pg.on('pageerror', lambda e: pg.errs.append(str(e)))
     if payos: ctx.route('**/config.js', lambda r: r.fulfill(content_type='text/javascript', body=r.fetch().text() + "\nATOMIC_CONFIG.payos = true; ATOMIC_CONFIG.vietqr = Object.assign(ATOMIC_CONFIG.vietqr || {}, { course: 1250000, bundle: 2990000, vat: 10, off12: 30 });"))
+    pg.add_init_script("try { localStorage.setItem('camday.lang', 'vi') } catch (e) { }")   # the English page: tests/e2e_lang.py
     pg.goto(B + '?reset=1#signup'); return pg
 def signup(pg, email, years, *opts, who='parent', stage=7):
     account(pg, 'Trần Thị Mai' if who == 'parent' else 'Lê Minh Cam', email, who)
@@ -42,9 +43,14 @@ with sync_playwright() as p:
     pg.fill('#suChild', 'An'); pg.select_option('#suYear', str(Y - 16)); pg.select_option('#suGrade', index=6); pg.click('#suNext2'); ok('16 tuổi chưa' in pg.inner_text('.err'), 'year of 16: asks whether the birthday has passed')
     pg.select_option('#su16', 'yes'); pg.click('#suNext2'); ok('tự đăng ký' in pg.inner_text('.err'), 'already 16: the learner registers alone'); shot(pg, 'child')
     pg.select_option('#suYear', str(Y - 10)); pg.click('#suNext2'); pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.click('#plSkip'); pg.wait_for_selector('#suTerms')
-    ok(pg.evaluate("[...document.querySelectorAll('#agreeForm input')].every(x => !x.checked) && document.querySelectorAll('#agreeForm input').length === 8"), 'eight boxes, none ticked in advance'); shot(pg, 'permissions')
-    pg.click('#suNext4'); ok('Cần để học' in pg.inner_text('.signup > .err'), 'the three needed ones are asked for')
-    pg.check('#suOpt-ai_text'); pg.check('#suOpt-weekly_report'); permissions(pg); finish(pg)
+    NONE = "n => { const l = [...document.querySelectorAll('.agbox input')]; return l.length === n && l.every(x => !x.checked); }"; ok(pg.evaluate(NONE, 3), 'three boxes, none ticked in advance'); shot(pg, 'permissions')
+    pg.click('#suNext4'); ok('cần để học' in pg.inner_text('.signup > .err'), 'the three needed ones are asked for')
+    for i in ('#suGuardian', '#suTerms', '#suData'): pg.check(i)
+    pg.click('#suNext4'); pg.wait_for_selector('#suNext5'); ok(pg.evaluate(NONE, 5), 'then five choices, none switched on in advance'); shot(pg, 'choices')
+    WHY = "k => getComputedStyle(document.querySelector('#suOpt-' + k).closest('.agrow').querySelector('.why2')).display !== 'none'"; ok(not pg.evaluate(WHY, 'ai_text'), 'one line each'); pg.check('#suOpt-ai_text'); ok(pg.evaluate(WHY, 'ai_text') and 'Anthropic' in pg.inner_text('.agrow:has(#suOpt-ai_text)'), 'what it means, and who gets it, opens with the switch')
+    pg.click('.agrow:has(#suOpt-voice) .agmore'); ok(pg.evaluate(WHY, 'voice') and not pg.is_checked('#suOpt-voice'), 'and with the ? without switching it on')
+    pg.click('.gback'); pg.wait_for_selector('#suTerms'); ok(pg.is_checked('#suGuardian') and pg.is_checked('#suData'), 'back: the ticks are kept'); pg.click('#suNext4'); pg.wait_for_selector('#suNext5'); ok(pg.is_checked('#suOpt-ai_text') and not pg.is_checked('#suOpt-voice'), 'forward: the choices too')
+    pg.check('#suOpt-weekly_report'); pg.click('#suNext5'); pg.wait_for_selector('.su-plan'); finish(pg)
     # waiting for the child
     ok(learner(pg) == {'consent_status': 'pending', 'nickname': 'An', 'certificate_name': None, 'leaderboard_opt_in': False, 'report_weekly': True, 'parent_email': 'mai@example.com'}, 'the profile holds a nickname only and waits for the child')
     ok(pg.query_selector('#childGate') is not None, '10 years old: the child is asked first'); shot(pg, 'gate')
@@ -68,7 +74,7 @@ with sync_playwright() as p:
     pg.wait_for_selector('#ch-ai_text:checked'); pg.click('#ch-ai_text'); pg.wait_for_function("!Core.may('ai_text')"); ok(not pg.query_selector('.modal'), 'off at once, no code')
     pg.wait_for_selector('#ch-weekly_report:checked'); pg.click('#ch-weekly_report'); pg.wait_for_function("!Core.may('weekly_report')"); pg.wait_for_timeout(200); ok(learner(pg)['parent_email'] is None and not learner(pg)['report_weekly'], 'no reports: no address kept for them'); ok(pg.query_selector('#reportLink') is None and pg.evaluate("h => Backend.reportView(h.slice(8))", href) is None, 'and the link is dead'); p2.context.close()
     ok(pg.query_selector('#setBoard').is_disabled(), 'the child cannot show the nickname without the parent')
-    pg.click('#choiceLog summary'); log = pg.inner_text('#choiceLog'); ok('Learner · The child says yes: đồng ý / yes' in log and 'Parent · Study reports for the parent: đồng ý / yes' in log, 'the log says who chose what'); ok(pg.evaluate('ATOMIC_CONFIG.legalVersion') in log, 'and for which version')
+    pg.click('#choiceLog summary'); log = pg.inner_text('#choiceLog'); ok('Học sinh · Con đồng ý: đồng ý' in log and 'Cha mẹ · ' in log and 'yes' not in log, 'the log says who chose what'); ok(pg.evaluate('ATOMIC_CONFIG.legalVersion') in log, 'and for which version')
     ok(not pg.errs, 'no page errors ' + str(pg.errs[:2])); pg.context.close()
 
     # 6: the parent decides alone
@@ -100,10 +106,16 @@ with sync_playwright() as p:
     ok(U(1375000, '2027-01-01T10:00', '2027-07-02T10:00', '2027-03-02T23:59') == {'all': 182, 'left': 122, 'back': 922000}, 'unused part: the example of the policy'); ok(U(1375000, '2027-01-01', '2027-07-02', '2027-01-01T08:00')['back'] == 1375000 and U(1375000, '2027-01-01', '2027-07-02', '2027-09-01')['back'] == 0, 'first day: all of it; after the end: nothing')
     ok(not pg.errs, 'no page errors ' + str(pg.errs[:2])); pg.context.close()
 
-    # policy pages: Vietnamese first, English one press away; every inner link leads somewhere
+    # policy pages: on a Vietnamese page Vietnamese first, English one press away; every inner link leads somewhere
     pg = fresh(b)
     for r in ('terms', 'payment', 'refund', 'privacy', 'privacy-kids', 'cookies', 'contact'):
         go(pg, r); pg.wait_for_selector('#legalLang'); vi = pg.inner_text('h1'); shot(pg, 'legal-' + r); pg.click('#legalLang'); pg.wait_for_timeout(350); en = pg.inner_text('h1'); ok(vi != en and 'In force from' in pg.inner_text('#legalVer'), f'#{r}: {vi} / {en}'); pg.click('#legalLang'); pg.wait_for_timeout(250)
         for h in set(pg.evaluate("[...document.querySelectorAll('#main a[href^=\"#\"]')].map(a => a.getAttribute('href').slice(1))")): ok(h in ('terms', 'payment', 'refund', 'privacy', 'privacy-kids', 'contact', 'pricing', 'help', 'cookies'), f'link #{h}')
+    # a version to come: announced on the Terms page with what is new; the text in force stays until its day
+    nxt = pg.evaluate('ATOMIC_CONFIG.legalNext')
+    if nxt:
+        go(pg, 'terms'); box = pg.inner_text('#legalNext'); now = pg.inner_text('#legalVer'); ok('trò chơi ngữ pháp' in box and '/'.join(reversed(nxt.split('-'))) in box and box.split('. ')[1] not in now, 'the coming version is announced: ' + box[:80])
+        shot(pg, 'legal-next'); pg.click('#legalNext button'); pg.wait_for_timeout(350); ok('/'.join(reversed(nxt.split('-'))) in pg.inner_text('#legalVer') and pg.inner_text('.legal').count('trò chơi ngữ pháp') == 2, 'the whole new version can be read')
+        pg.click('#legalNext button'); pg.wait_for_timeout(350); ok(pg.inner_text('#legalVer') == now, 'and back to the one in force')
     ok(not pg.errs, 'no page errors ' + str(pg.errs[:2])); b.close()
 print(f'{n - len(bad)} of {n} passed'); sys.exit(1 if bad else 0)

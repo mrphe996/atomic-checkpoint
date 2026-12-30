@@ -91,7 +91,7 @@ with sync_playwright() as p:
     pg.evaluate("location.hash='v-2-1'"); pg.wait_for_selector('.lockcard'); ok('Sign up' in pg.inner_text('.lockcard'), 'L24 Every other topic shows locked, with the way in')
     pg.evaluate("location.hash='rd-1-1'"); pg.wait_for_selector('#guestWall'); ok(True, 'L25 Reading, worksheets and other rooms need an account')
     pg.evaluate("location.hash='u-1'"); pg.wait_for_selector('#readFirst')
-    ok(pg.query_selector('#readLocked') is not None and pg.query_selector('#readPdf') is None and pg.query_selector('#readSite') is None and 'open with a plan' in pg.inner_text('#readFirst') and pg.query_selector('#readLocked a[href="#signup"]') is not None, 'L26 Unit page: a visitor gets no "Read on screen" or "Download PDF", only what opens them and the way to sign up')
+    ok(pg.query_selector('#readLocked') is not None and pg.query_selector('#readPdf') is None and pg.query_selector('#readSite') is None and 'Create a free account' in pg.inner_text('#readFirst') and pg.query_selector('#readLocked a[href="#signup"]') is not None, 'L26 Unit page: a visitor gets no "Read on screen" or "Download PDF", only what opens them (at Unit 1 a free account) and the way to sign up')
     pg.goto(BASE + '?reset=1#welcome'); pg.wait_for_selector('#lpSel'); pg.evaluate("location.hash='stage-9'"); pg.wait_for_timeout(3500)
     ok('#stage-9' in pg.url and pg.query_selector('#guestWall') is None and 'Unit 1' in pg.inner_text('#main'), 'L27 A visitor opens a course page from the Stages menu without an account')
     for h in ('home', 'welcome', ''):   # three addresses, one page: the menu, the logo, the bare address

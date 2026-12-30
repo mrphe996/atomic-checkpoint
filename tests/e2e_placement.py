@@ -28,7 +28,7 @@ with sync_playwright() as p:
     ok(len(rows) == units and len(low) == units and '0%' in pg.inner_text('#plScore'), 'P3 No answers: 0%, a bar per unit, every unit marked not secure')
     ok('Stage 4 again' in pg.inner_text('#plAdvice') and 'primary' in pg.get_attribute('#plRedo', 'class'), 'P4 Below 50%: suggests studying Stage 4 again')
     pg.click('#plMore'); pg.wait_for_selector('#plSkip')
-    ok(pg.query_selector('[data-pl="14"].on') is not None and 'Done' in pg.inner_text('[data-pl="14"]') and 'Continue to Stage 5' in pg.inner_text('#plSkip'), 'P4a Back on the list: Maths shows its result, Skip becomes Continue')
+    ok(pg.query_selector('[data-pl="14"].on') is not None and '%' in pg.inner_text('[data-pl="14"]') and 'Continue to Stage 5' in pg.inner_text('#plSkip'), 'P4a Back on the list: Maths shows its result, Skip becomes Continue')
     run_quiz(pg, 4); ok(pg.inner_text('#plScore').startswith('Science'), 'P4b A second subject (Science) shows its own result straight away')
     pg.click('#plMore'); pg.wait_for_selector('#plSkip'); ok(len(pg.query_selector_all('[data-pl].on')) == 2, 'P4c Two quizzes done, both kept')
     pg.click('[data-pl="14"]'); pg.wait_for_selector('#plScore'); ok(pg.inner_text('#plScore').startswith('Mathematics'), 'P4d Tapping a done quiz shows its result again')

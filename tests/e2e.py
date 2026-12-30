@@ -75,8 +75,8 @@ with sync_playwright() as p:
         go(pg, r)
     go(pg, 'pricing'); t = txt(pg)
     ok('One payment' in t.replace('one payment', 'One payment') and 'US$49' in t and 'US$119' in t and 'VAT' in t and 'Dodo Payments' in t, '1c Pricing shows the 6-month and 1-year plans, VAT/GST note and Dodo Payments as reseller')
-    go(pg, 'privacy'); t = txt(pg)
-    ok('Trẻ em và sự đồng ý' in t and 'Anthropic' in t and 'Dữ liệu được giữ bao lâu' in t, '1d Privacy notice, Vietnamese first: consent for children, who receives data, how long it is kept')
+    go(pg, 'privacy'); en = txt(pg); pg.click('#legalLang'); pg.wait_for_timeout(300); t = txt(pg)
+    ok('Dữ liệu được giữ bao lâu' not in en and 'Anthropic' in en and 'Trẻ em và sự đồng ý' in t and 'Anthropic' in t and 'Dữ liệu được giữ bao lâu' in t, '1d Privacy notice in English, the Vietnamese one a press away: consent for children, who receives data, how long it is kept')
     pg.evaluate("location.hash='refund'"); pg.wait_for_timeout(500); t = pg.inner_text('#main')
     ok('Khi chỉ là đổi ý' in t and 'billing@camday.academy' in t and '7 ngày làm việc' in t and 'Đổi gói trong 7 ngày đầu' in t, '1d2 Refund and after-sales policy: change of plan, refund cases, change of mind, billing@ and 7 working days')
     pg.evaluate("location.hash='contact'"); pg.wait_for_timeout(500); t = pg.inner_text('#main')
@@ -127,7 +127,7 @@ with sync_playwright() as p:
 
     # ---------- 2i. dashboard (Design 02) ----------
     go(pg, 'home'); t = txt(pg)
-    ok(pg.query_selector('.dhero') and len(pg.query_selector_all('.drow')) == 5 and pg.query_selector('.dtest') and pg.query_selector('#weekStrip'), '2i Dashboard: dotted hero, unit table, Unit Test card and this-week streak')
+    ok(len(pg.query_selector_all('#homeBand .trail .tr-stop')) == 5 and len(pg.query_selector_all('.drow')) == 4 and pg.query_selector('.dtest') and pg.query_selector('#weekStrip'), '2i Dashboard: the way through the unit with its four lessons and the test, the lessons, the Unit Test and this week')
     ok(pg.query_selector('#xpPill') is None and 'bolts' not in t.lower() and 'shop' not in t.lower(), '2j No bolts, shop or XP anywhere on the dashboard')
     ok(pg.evaluate('Core.streak(Core.cur())') >= 1 and pg.query_selector('.pill.streak') is not None, '2k Streak pill in the header')
     pg.screenshot(path=f'{SHOTS}/04_dashboard.png', full_page=True)
@@ -137,8 +137,8 @@ with sync_playwright() as p:
     pg.evaluate(f"Backend.devIdle('{lid}', 400)"); pg.reload(); pg.wait_for_timeout(1500); go(pg, 'home')
     ok(pg.evaluate('Core.freeMode()') and pg.query_selector('#freeBanner') is not None and 'Your course has expired' in txt(pg), '3b A year without study: course expired, free-plan banner')
     pg.evaluate('Core.switchUnit(3)'); pg.wait_for_timeout(500)
-    ok(pg.evaluate("Core.C.sections.every(s => Core.canOpen(s.id) && s.req.length === 8 && s.prac.length === 0 && s.adv.length === 0)"), '3c Free plan: Unit 3 videos and the 8 Core questions only')
-    go(pg, 'test'); ok('needs the Cambridge Stage 7 course' in txt(pg), '3d Unit Test needs the course')
+    ok(pg.evaluate("Core.C.sections.every(s => Core.canOpen(s.id) && s.req.length === 8 && s.prac.length > 0)"), '3c Without a plan: Unit 3 with all its practice')
+    pg.evaluate('Core.switchUnit(2)'); pg.wait_for_timeout(500); go(pg, 'test'); ok('needs the Cambridge Stage 7 course' in txt(pg), '3d The Unit Test of Unit 2 needs the course'); pg.evaluate('Core.switchUnit(3)'); pg.wait_for_timeout(500)
     go(pg, 'plans'); pg.wait_for_selector('#wizNext'); pg.click('#wizNext'); pg.wait_for_selector('.wizsub[data-pick="7"]'); pg.click('.wizsub[data-pick="7"]'); pg.wait_for_selector('.wizsub.on[data-pick="7"]'); pg.click('#wizNext'); pg.wait_for_selector('.wizpay[data-pay="intl"]'); pg.click('.wizpay[data-pay="intl"]'); pg.wait_for_selector('.wizpay.on[data-pay="intl"]'); pg.click('#wizNext'); pg.wait_for_selector('#wizPay'); pg.click('#wizPay'); pg.wait_for_function("location.hash==='#home'"); pg.wait_for_timeout(600)
     ok(not pg.evaluate('Core.freeMode()') and pg.evaluate('Core.C.sections[0].prac.length') > 0, '3e Buying again opens everything')
     ok(not pg.evaluate("Core.secLock(Core.cur(), Core.sec('3.2')) && Core.secLock(Core.cur(), Core.sec('3.2')).paywall"), '3f No paywall on a bought course')
@@ -169,7 +169,7 @@ with sync_playwright() as p:
     pg.evaluate("Core.selectLearner(Core.S.learners[0].id)"); pg.wait_for_timeout(300)
     a = pg.evaluate('Core.lastAttempt(Core.cur())')
     ok(a['status'] == 'final' and not a['passed'], f"5h Attempt 1 final and not passed ({a['score']}/30)")
-    go(pg, 'result'); ok('NOT PASSED' in txt(pg) and pg.query_selector('#goRemedial') is not None, '5i Result page sends the learner to review questions')
+    go(pg, 'result'); ok('Not passed yet' in txt(pg) and pg.query_selector('#goRemedial') is not None, '5i Result page sends the learner to review questions')
     go(pg, 'test'); ok("can't retake yet" in txt(pg), '5j Retake blocked until review questions are done')
     rem = pg.evaluate("(()=>{const st=Core.cur(), a=Core.lastAttempt(st); a.remed.forEach(id=>st.rem[Core.remKey(a,id)]={done:true,ok:true,tries:1}); Core.persist(); Core.flush(); return a.remed.length})()")
     pg.wait_for_timeout(300)
@@ -241,7 +241,7 @@ with sync_playwright() as p:
     sw = mp.evaluate('document.documentElement.scrollWidth'); ok(sw <= 392, f'11b Mobile landing has no sideways scroll ({sw}px)')
     signup(mp, 'kim@example.com', 'Kim Lee', 'XX', school=False)
     langs = []
-    for r in ['home', 'unit3', 'v-3-1', 'ex-3-1', 'bank', 'profile', 'board', 'map', 'pricing', 'help']:   # Settings and the policies speak Vietnamese first, on purpose
+    for r in ['home', 'unit3', 'v-3-1', 'ex-3-1', 'bank', 'profile', 'board', 'map', 'pricing', 'help', 'settings', 'terms']:
         go(mp, r); langs.append((r, no_vi(mp)))
     ok(all(x for _, x in langs), '11c No Vietnamese text on any screen ' + str([r for r, x in langs if not x]))
     for r in ['home', 'profile', 'signup']:

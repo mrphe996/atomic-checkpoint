@@ -93,13 +93,13 @@ with sync_playwright() as p:
         intro = pg.inner_text('#main')
         ok('16 questions' in ' '.join(intro.split()) and '40' in intro and 'XP' not in intro and pg.query_selector('button:has-text("Start – the clock begins")') is not None, f'T1 {name}: the Unit Test opens without finishing the lessons; 16 questions, 40 marks, no XP')
         pg.click('button:has-text("Start – the clock begins")'); pg.wait_for_timeout(1500)
-        ok(pg.locator('.pcsecname').count() == 4 and pg.query_selector('.audiobar .listen') is not None, f'T2 {name}: four sections, Section A plays the recording')
+        ok(pg.eval_on_selector_all('.pcsecname', 'x => new Set(x.map(e => e.textContent)).size') == 4 and pg.query_selector('.audiobar .listen') is not None, f'T2 {name}: four sections, Section A plays the recording')
         pg.evaluate("""(() => { const st = Core.cur(), d = st.test.drafts.A; Core.C.tests.A.forEach(q => { d.answers[q.id] = q.type === 'mcq' ? 0 : q.type === 'cloze' ? ['x', 'x'] : q.type === 'para' ? 'My first term has gone well. At first I was nervous. I have joined the football team.' : 'x'; }); Core.persist(); })()""")
         pg.click('#submitTest'); pg.wait_for_timeout(400); pg.click('.modal-bg button:text-is("Hand in")'); pg.wait_for_timeout(3000)
         res = pg.inner_text('#main')
         ok('Listening:' in res and 'Reading:' in res and 'writing being marked' in res and 'went wrong' not in res, f'T3 {name}: results show marks per skill and the writing as pending')
         gr = pg.query_selector('#grammarResult')
-        ok(gr is not None and 'Practise this grammar' in gr.inner_text() and pg.query_selector('#grammarResult a[href^="#gr-"]') is not None, f'GR1 {name}: results show the grammar questions by lesson, with Practise this grammar')
+        ok(gr is not None and pg.query_selector('#grammarResult a[href^="#gr-"][title^="Practise this grammar"]') is not None, f'GR1 {name}: results show the grammar questions by lesson, with Practise this grammar')
         # --- Help on a grammar question opens the grammar part of the lesson video
         pred = "q => QE.grammarHelp(q) && !(Core.cur().items[q.id] || {}).done"
         if pg.evaluate(f"Core.sec('1.2').req.some({pred})"):

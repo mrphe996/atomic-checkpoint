@@ -46,7 +46,7 @@
     return null;
   }
   // Paper 2 of Mathematics allows a calculator; a paper's own `calculator` field wins
-  const calcAllowed = P => !!P && P.subject === 'Mathematics' && (P.calculator != null ? !!P.calculator : Number(P.number) === 2);
+  const calcAllowed = P => !!P && /^Math/.test(P.subject) && (P.calculator != null ? !!P.calculator : Number(P.number) === 2);
 
   /* ---- Periodic Table: 118 elements. Relative atomic masses: IUPAC abridged standard atomic weights (the values school
      tables print); [n] = mass number of the longest-lived isotope for elements with no stable isotope. */

@@ -20,14 +20,13 @@
   // ---------- arrows, signs and marks
   Object.assign(D, {
     arrowleft: arrow(180), arrowup: arrow(-90), arrowdown: arrow(90),
-    download: () => `<path d="M60 16v62M36 54l24 24 24-24" fill="none" ${L('#3E7BD6', 12)}/><path d="M18 84v18h84V84" fill="none" ${L('#222', 9)}/>`,
+    traydown: () => `<path d="M60 16v62M36 54l24 24 24-24" fill="none" ${L('#3E7BD6', 12)}/><path d="M18 84v18h84V84" fill="none" ${L('#222', 9)}/>`,
     play: () => `<circle cx="60" cy="60" r="48" fill="#2EAD6B" ${O}/><path d="M48 36v48l38-24z" fill="#fff" ${O}/>`,
     plus: () => `<path d="M60 20v80M20 60h80" ${L('#2EAD6B', 16)}/>`, minus: () => `<path d="M20 60h80" ${L('#E5484D', 16)}/>`,
     divide: () => `<path d="M20 60h80" ${L('#3E7BD6', 14)}/><circle cx="60" cy="30" r="10" fill="#3E7BD6"/><circle cx="60" cy="90" r="10" fill="#3E7BD6"/>`,
     equals: () => `<path d="M22 44h76M22 76h76" ${L('#8E5BD0', 14)}/>`,
     exclaim: () => `<circle cx="60" cy="60" r="48" fill="#F28C28" ${O}/><path d="M60 30v36" ${L('#fff', 13)}/><circle cx="60" cy="88" r="7" fill="#fff"/>`,
     warning: () => `<path d="M60 14l50 88H10z" fill="#FFD84D" ${O}/><path d="M60 46v28" ${L('#222', 10)}/><circle cx="60" cy="88" r="6" fill="#222"/>`,
-    ban: () => `<circle cx="60" cy="60" r="44" fill="#fff" stroke="#E5484D" stroke-width="12"/><path d="M29 29l62 62" stroke="#E5484D" stroke-width="12"/>`,
     nophone: () => `<rect x="40" y="18" width="40" height="84" rx="8" fill="#2B2F38" ${O}/><rect x="46" y="28" width="28" height="56" fill="#7FB0F2"/><circle cx="60" cy="60" r="48" fill="none" stroke="#E5484D" stroke-width="10"/><path d="M26 26l68 68" stroke="#E5484D" stroke-width="10"/>`,
     hundred: () => `<text x="60" y="76" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="50" fill="#E5484D">100</text><path d="M14 88h92M20 98h80" ${L('#E5484D', 6)}/>`,
     newsign: () => `<rect x="8" y="30" width="104" height="60" rx="12" fill="#3E7BD6" ${O}/><text x="60" y="71" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="30" fill="#fff">NEW</text>`,
@@ -43,13 +42,10 @@
     hide: () => `<path d="M10 60q50-56 100 0q-50 56-100 0z" fill="#fff" ${O}/><circle cx="60" cy="60" r="18" fill="#3E7BD6" ${O}/><path d="M20 100l80-80" ${L('#E5484D', 10)}/>`,
     move: () => `<path d="M60 14v92M14 60h92M60 14l-14 16M60 14l14 16M60 106l-14-16M60 106l14-16M14 60l16-14M14 60l16 14M106 60l-16-14M106 60l-16 14" fill="none" ${L('#222', 8)}/>`,
     flag: () => `<path d="M28 108V14" ${L('#222', 7)}/><path d="M30 18h62l-14 20 14 20H30z" fill="#E5484D" ${O}/>`,
-    percent: () => `<path d="M30 92l60-64" ${L('#222', 10)}/><circle cx="36" cy="36" r="14" fill="#F28C28" ${O}/><circle cx="84" cy="84" r="14" fill="#F28C28" ${O}/>`,
     angle: () => `<path d="M20 98h84M20 98L84 26" fill="none" ${L('#222', 8)}/><path d="M52 98a32 32 0 0 0-10-24" fill="none" ${L('#E5484D', 6)}/>`,
     graph: () => `<path d="M16 104V16M16 104h88" ${L('#222', 6)}/><path d="M18 96q30-6 44-36t42-44" fill="none" ${L('#3E7BD6', 7)}/>`,
     chartup: () => `<path d="M16 104V16M16 104h88" ${L('#222', 6)}/><path d="M24 90l24-24 18 14 34-40" fill="none" ${L('#2EAD6B', 9)}/><path d="M84 40h16v16" fill="none" ${L('#2EAD6B', 9)}/>`,
     chartdown: () => `<path d="M16 104V16M16 104h88" ${L('#222', 6)}/><path d="M24 30l24 24 18-14 34 40" fill="none" ${L('#E5484D', 9)}/><path d="M84 80h16V64" fill="none" ${L('#E5484D', 9)}/>`,
-    presentation: () => `<rect x="12" y="16" width="96" height="64" rx="6" fill="#fff" ${O}/><path d="M28 66l20-20 14 12 26-24" fill="none" ${L('#2EAD6B', 7)}/><path d="M60 80v14M40 108l20-14 20 14" fill="none" ${O}/>`,
-    network: () => `<path d="M60 26L24 88M60 26l36 62M24 88h72M60 26v34M24 88l36-28 36 28" fill="none" ${L('#222', 5)}/>${[[60, 26], [24, 88], [96, 88], [60, 60]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="12" fill="#3E7BD6" ${O}/>`).join('')}`,
     gauge: () => `<path d="M14 84a46 46 0 0 1 92 0z" fill="#fff" ${O}/><path d="M24 84a36 36 0 0 1 20-32" fill="none" ${L('#2EAD6B', 8)}/><path d="M60 84l22-30" ${L('#E5484D', 7)}/><circle cx="60" cy="84" r="7" fill="#222"/>`,
   });
 

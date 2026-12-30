@@ -3,6 +3,7 @@ nostory: the island map opens its story on the first visit to each world; tests 
 seen so the overlay does not cover the page.
 fakevideo: lesson videos live in the media bucket, not in git; when a lesson video file is missing on this machine the
 browser gets a silent 20-minute stand-in, so the player, pause questions and completion can still be tested.
+at: a set of questions, a marked paper, and on a phone every paper show one question at a time; turns to the one that holds this element.
 config: the page (or context) gets the config.js that tools/write-config.mjs writes with these settings; web/config.js is not touched.
 testkeys: the answers of a Unit Test are private; when they are not on this machine the preview gets made-up ones (tests/_standin_keys.mjs)."""
 import os, subprocess, tempfile
@@ -10,6 +11,12 @@ WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'web')
 JS = "(()=>{ const g = Storage.prototype.getItem; Storage.prototype.getItem = function (k) { return String(k).startsWith('camday.isleStory.') ? '1' : g.call(this, k); }; })()"
 FAKE = '/tmp/camday-fake-lesson.mp4'
 def nostory(pg): pg.add_init_script(JS); return pg
+def at(pg, sel):
+    what = (pg.locator(sel) if isinstance(sel, str) else sel).first
+    for k in range(pg.locator('nav.fqs .fq').count()):
+        if what.is_visible(): break
+        pg.locator('nav.fqs .fq').nth(k).click()
+    return what
 def config(pg, **env):
     with tempfile.TemporaryDirectory() as d:
         out = os.path.join(d, 'config.js'); subprocess.run(['node', os.path.join(WEB, '..', 'tools', 'write-config.mjs')], env={**os.environ, 'CONFIG_OUT': out, **env}, check=True, capture_output=True); body = open(out, encoding='utf-8').read()

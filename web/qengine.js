@@ -26,6 +26,8 @@
     }
     return e;
   }
+  // words of the course (a question, its table, its answers) stay English on a translated page; a word of the interface inside such a box carries data-tr (app.js, trDom)
+  const en = (tag, attrs, ...kids) => el(tag, { ...attrs, 'data-notr': '' }, ...kids);
   // picture emoji (question pictures, word cards) stay pictures; form controls cannot hold icons
   const NOICON_TAG = /^(option|optgroup|textarea|title|style|script|select)$/i;
   const NOICON_CLS = /(^|\s)(pe|we|qpic|sayemo|pt|ot|emo|noicon)(\s|$)/;
@@ -56,7 +58,7 @@
   // a table wider than the screen fades at its edge and says that it can be moved (TABLE-WIDE-01)
   function wide(t) {
     const w = el('div', { class: 'tablewrap' }, t), more = () => w.classList.toggle('more', w.scrollLeft + w.clientWidth < w.scrollWidth - 8);
-    requestAnimationFrame(() => { more(); if (w.classList.contains('more')) { w.before(el('p', { class: 'muted tabmove' }, 'Slide the table to see all of it.')); w.addEventListener('scroll', more); } }); return w;
+    let said = false; new ResizeObserver(() => { more(); if (!said && w.classList.contains('more')) { said = true; w.before(el('p', { class: 'muted tabmove' }, 'Slide the table to see all of it.')); w.addEventListener('scroll', more); } }).observe(w); return w;   // measured when it is seen: a question of a set is drawn before its turn
   }
   // a box to type in grows with its words, as far as its line goes; a box for a sentence grows down (BOX-GROW-01)
   function grows(i) {
@@ -65,17 +67,17 @@
   }
   const longest = lists => Math.max(0, ...lists.flat().map(String).filter(a => a[0] !== '/').map(a => a.length));   // letters in the longest accepted answer; "/…/" is a pattern
   function dataTable(d) {
-    const t = el('table', { class: 'grid data' }); if (d.caption) t.append(el('caption', {}, d.caption));
+    const t = en('table', { class: 'grid data' }); if (d.caption) t.append(el('caption', {}, d.caption));
     const rich = c => String(c).split(/(\*\*[^*]+\*\*)/).map(p => /^\*\*.*\*\*$/.test(p) ? el('b', {}, p.slice(2, -2)) : p);   // **bold** in cells, as in lesson text
     t.append(el('tr', {}, ...d.head.map(h => el('th', {}, ...rich(h))))); d.rows.forEach(r => t.append(el('tr', {}, ...r.map(c => el('td', {}, ...rich(c))))));
     return wide(t);
   }
-  function figureBox(name, opts, extra) {
-    const f = Fig.get(name, opts); const box = el('div', { class: 'fig' }); box.innerHTML = f.svg; if (extra) box.append(extra); return { box, f };
+  function figureBox(name, opts, extra) {   // "of": things standing in a place, without words or marks to read (PIC-SIDE-01)
+    const f = Fig.get(name, opts); const box = en('div', { class: name === 'scene' && opts.of ? 'fig scene' : 'fig' }); box.innerHTML = f.svg; if (extra) box.append(extra); return { box, f };
   }
   // what a question is about (text, picture, results table); in an exam it stands once above the parts that share it
   function contextBox(q) {
-    const cx = el('div', { class: 'qctx' }); if (q.ctx) String(q.ctx).split('\n').forEach(t => cx.append(el('p', {}, t)));
+    const cx = el('div', { class: 'qctx' }); if (q.ctx) String(q.ctx).split('\n').forEach(t => cx.append(en('p', {}, t)));
     if (q.fig && typeof q.fig === 'object' && q.type !== 'scale') cx.append(figureBox(q.fig.kind, q.fig).box);
     if (q.data) cx.append(dataTable(q.data)); return cx;
   }
@@ -131,7 +133,7 @@
         const row = signs(el('div', { class: 'numrow' }, inp), GC.numForm(q) === 'standard');
         const units = q.unit === '×' ? [] : shuffle(q.units, seed + 'u').filter(Boolean);   // units: [""] is a pure number: no menu with an empty line (UNIT-EMPTY-01)
         if (units.length) {
-          const sel = el('select', { 'aria-label': 'Unit' }, el('option', { value: '' }, '– unit –'), ...units.map(u => el('option', { value: u }, u)));
+          const sel = el('select', { 'aria-label': 'Unit' }, el('option', { value: '' }, '– unit –'), ...units.map(u => en('option', { value: u }, u)));
           sel.value = resp.u || ''; sel.onchange = () => { resp.u = sel.value; changed(); }; row.append(sel);
         } else if (q.unit === '×' && !q.bare) row.append(el('span', { class: 'unit' }, '× (no unit)'));
         W.append(row, npv); nshow(); break;
@@ -157,10 +159,10 @@
           g.addEventListener('click', act); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
           g.addEventListener('dragover', e => e.preventDefault()); g.addEventListener('drop', e => { e.preventDefault(); place(k, e.dataTransfer.getData('text/plain')); });
           svg.append(g);
-          selects[k] = el('select', { 'aria-label': 'Label for position ' + (i + 1) }, el('option', { value: '' }, '—'), ...labels.map(l => el('option', { value: l }, l)));
+          selects[k] = el('select', { 'aria-label': 'Label for position ' + (i + 1) }, el('option', { value: '' }, '—'), ...labels.map(l => en('option', { value: l }, l)));
           selects[k].onchange = () => place(k, selects[k].value);
         });
-        labels.forEach(l => { const c = el('button', { class: 'chip', type: 'button', draggable: 'true', 'data-l': l }, l); c.onclick = () => { picked = picked === l ? null : l; redraw(); }; c.ondragstart = e => e.dataTransfer.setData('text/plain', l); pool.append(c); });
+        labels.forEach(l => { const c = en('button', { class: 'chip', type: 'button', draggable: 'true', 'data-l': l }, l); c.onclick = () => { picked = picked === l ? null : l; redraw(); }; c.ondragstart = e => e.dataTransfer.setData('text/plain', l); pool.append(c); });
         W.append(el('p', { class: 'muted' }, 'Tap a label, then tap a number on the diagram (or drag and drop, or choose from the lists below).'), pool, box,
           el('div', { class: 'selgrid' }, ...keys.map((k, i) => el('label', {}, el('b', {}, (i + 1) + '. '), selects[k]))));
         api.markSpots = () => svg.querySelectorAll('.spot').forEach(g => g.classList.add(resp[g.dataset.k] === q.spots[g.dataset.k] ? 'ok' : 'bad'));
@@ -169,11 +171,13 @@
       case 'order': {
         if (!resp) { const fit = a => a.filter((x, k) => x === q.items[k]).length; let s = shuffle(q.items, seed); for (let t = 1; t < 40 && fit(s) > Math.floor(q.items.length / 3); t++) s = shuffle(q.items, seed + '#' + t); if (fit(s) > Math.floor(q.items.length / 3)) s = q.items.slice(1).concat(q.items[0]); resp = s; }   // start well away from the right order
         const ol = el('ol', { class: 'order' });
-        const draw = () => { ol.innerHTML = ''; resp.forEach((it, i) => ol.append(el('li', {}, el('span', {}, it),
-          el('span', { class: 'mvs' }, el('button', { class: 'mv', type: 'button', 'aria-label': 'Up', disabled: i === 0, onclick: () => { [resp[i - 1], resp[i]] = [resp[i], resp[i - 1]]; draw(); at(i - 1, 0); changed(); } }, '▲'),
-            el('button', { class: 'mv', type: 'button', 'aria-label': 'Down', disabled: i === resp.length - 1, onclick: () => { [resp[i + 1], resp[i]] = [resp[i], resp[i + 1]]; draw(); at(i + 1, 1); changed(); } }, '▼'))))); };
+        // in an exam the page does not know the key, so the first order can be the right one: a tap says so (ORDER-KEEP-01)
+        const keep = ctx.onChange && !ctx.live && !ctx.resp ? el('button', { type: 'button', class: 'btn small keepord', onclick: () => moved() }, 'Keep this order') : null, moved = () => { if (keep) keep.remove(); changed(); };
+        const draw = () => { ol.innerHTML = ''; resp.forEach((it, i) => ol.append(el('li', {}, en('span', {}, it),
+          el('span', { class: 'mvs' }, el('button', { class: 'mv', type: 'button', 'aria-label': 'Up', disabled: i === 0, onclick: () => { [resp[i - 1], resp[i]] = [resp[i], resp[i - 1]]; draw(); at(i - 1, 0); moved(); } }, '▲'),
+            el('button', { class: 'mv', type: 'button', 'aria-label': 'Down', disabled: i === resp.length - 1, onclick: () => { [resp[i + 1], resp[i]] = [resp[i], resp[i + 1]]; draw(); at(i + 1, 1); moved(); } }, '▼'))))); };
         const at = (i, k) => { const b = ol.children[i].querySelectorAll('.mv'); (b[k].disabled ? b[1 - k] : b[k]).focus({ preventScroll: true }); };   // the keys stay on the line that moved
-        draw(); W.append(ol); break;
+        draw(); W.append(ol, keep || ''); break;
       }
       case 'match': {
         // Unit Test papers reach the browser without their keys: they carry lefts / rights instead of pairs
@@ -182,9 +186,9 @@
         const tb = el('div', { class: 'match' });
         // two ways to match: choose from the list, or tap a left item and then its partner below (easier on a phone)
         let pick = null; const rows = []; const mark = () => rows.forEach(x => { x.b.classList.toggle('on', x.l === pick); x.b.setAttribute('aria-pressed', String(x.l === pick)); });
-        lefts.forEach(p => { const s = el('select', { 'aria-label': p.l }, el('option', { value: '' }, '— choose —'), ...rights.map(r => el('option', { value: r }, r))); s.value = resp[p.l] || ''; s.onchange = () => { resp[p.l] = s.value; changed(); };
-          const b = el('button', { type: 'button', class: 'mleft', 'aria-pressed': 'false', onclick: () => { pick = pick === p.l ? null : p.l; mark(); } }, p.l); rows.push({ l: p.l, b, s }); tb.append(el('div', { class: 'mrow' }, b, s)); });
-        const chips = el('div', { class: 'mchips', 'aria-label': 'Tap an item on the left, then its match here' }, ...rights.map(r => el('button', { type: 'button', class: 'mchip', onclick: () => {
+        lefts.forEach(p => { const s = en('select', { 'aria-label': p.l }, el('option', { value: '', 'data-tr': '' }, '— choose —'), ...rights.map(r => el('option', { value: r }, r))); s.value = resp[p.l] || ''; s.onchange = () => { resp[p.l] = s.value; changed(); };
+          const b = en('button', { type: 'button', class: 'mleft', 'aria-pressed': 'false', onclick: () => { pick = pick === p.l ? null : p.l; mark(); } }, p.l); rows.push({ l: p.l, b, s }); tb.append(el('div', { class: 'mrow' }, b, s)); });
+        const chips = el('div', { class: 'mchips', 'aria-label': 'Tap an item on the left, then its match here' }, ...rights.map(r => en('button', { type: 'button', class: 'mchip', onclick: () => {
           const R = rows.find(x => x.l === pick) || rows.find(x => !x.s.value); if (!R) return; R.s.value = r; resp[R.l] = r; pick = null; mark(); changed(); } }, r)));
         W.append(tb, el('p', { class: 'muted mhint' }, 'Tap an item on the left, then tap its match – or choose from the list.'), chips); break;
       }
@@ -215,8 +219,8 @@
           why.value = resp.why != null ? String(resp.why) : ''; why.onchange = () => { resp.why = why.value === '' ? undefined : Number(why.value); changed(); }; }
         draw();
         W.append(el('div', { class: 'stepsbox' }, el('b', { class: 'stepsh' }, 'Show your working'), el('small', { class: 'muted' }, 'One step on each line: the calculation or equation you use. You may solve it your own way.'), list, more,
-          why ? el('label', { class: 'stepr' }, el('b', {}, (q.why.prompt || 'Reason') + ': '), why) : null,
-          signs(el('label', { class: 'stepr' }, el('b', {}, 'Answer: '), fin, q.unit ? el('span', { class: 'unitlbl' }, q.unit) : null))));
+          why ? el('label', { class: 'stepr' }, (q.why.prompt ? en : el)('b', {}, (q.why.prompt || 'Reason') + ': '), why) : null,
+          signs(el('label', { class: 'stepr' }, el('b', {}, 'Answer: '), fin, q.unit ? en('span', { class: 'unitlbl' }, q.unit) : null))));
         const lk = api.lock; api.lock = () => { lk(); more.remove(); };
         break;
       }
@@ -229,13 +233,13 @@
         }
         const inp = el('input', { type: 'text', class: 'shortin mathin', 'aria-label': 'Your answer', autocomplete: 'off', spellcheck: 'false', placeholder: 'e.g. 3x^2 + 2x − 5', value: resp || '' });
         inp.oninput = () => { resp = inp.value; changed(); };
-        W.append(el('div', { class: 'shortrow' }, q.lhs ? el('b', { class: 'lhs' }, q.lhs + ' =') : null, inp)); break;
+        W.append(el('div', { class: 'shortrow' }, q.lhs ? en('b', { class: 'lhs' }, q.lhs + ' =') : null, inp)); break;
       }
       case 'cloze': {
         resp = Array.isArray(resp) ? resp : []; const p = el('p', { class: 'cloze' }); const n = q.blanks ? q.blanks.length : q.n;
         const most = ctx.live && q.blanks ? longest(q.blanks) : 0;   // Practice: every gap as wide as the longest answer, so the width tells nothing about one of them
         String(q.text).split(/(\{\d+\})/).forEach(part => { const m = part.match(/^\{(\d+)\}$/);
-          if (!m) { if (part) p.append(part); return; }
+          if (!m) { if (part) p.append(en('span', {}, part)); return; }
           const i = +m[1]; const inp = grows(el('input', { type: 'text', class: 'gap', style: most > 9 ? `width:${(most * .62 + 1.6).toFixed(1)}em` : null, 'aria-label': 'Gap ' + (i + 1), autocomplete: 'off', spellcheck: 'false', value: resp[i] || '' }));
           inp.oninput = () => { resp[i] = inp.value; for (let k = 0; k < n; k++) if (resp[k] == null) resp[k] = ''; changed(); }; p.append(inp); });
         W.append(p); break;
@@ -253,7 +257,7 @@
           cnt.textContent = `${st.words} word${st.words === 1 ? '' : 's'}${wMin ? ' / ' + wMin : ''} · ${st.sentences} sentence${st.sentences === 1 ? '' : 's'}${how ? ' / ' + how : ''}`; };
         ta.oninput = () => { resp = ta.value; upd(); changed(); };
         W.append(ta, cnt); upd();
-        if (q.frame) { const fr = el('p', { class: 'pframe', hidden: true }, el('b', {}, 'Writing frame: '), q.frame);
+        if (q.frame) { const fr = el('p', { class: 'pframe', hidden: true }, el('b', {}, 'Writing frame: '), en('span', {}, q.frame));
           W.append(el('button', { class: 'btn small ghost', type: 'button', onclick: e => { fr.hidden = !fr.hidden; e.target.textContent = fr.hidden ? 'Show a writing frame' : 'Hide the writing frame'; } }, 'Show a writing frame'), fr); }
         break;
       }
@@ -262,7 +266,7 @@
         // Practice, a table that asks for ticks and not for crosses: a box left empty is not ticked. "Tick the solids" (solid | not solid): a row left empty is the second one (TICK-ONLY-01)
         const only = ctx.live && tick && !/\bcross|✗/i.test(q.prompt), two = only && /\btick\b/i.test(q.prompt) && q.cols.length === 2 && q.rows.every(r => r.a.filter(a => a === '✓').length === 1);
         if (only) api.get = () => (resp.some(r => r.includes('✓')) ? resp.map(r => (two && !r.includes('✓') ? ['✗', '✓'] : r.map(v => v || '✗'))) : null);
-        const t = el('table', { class: 'grid' }); t.append(el('tr', {}, el('th', {}, ''), ...(tick ? q.cols : ['Choose']).map(c => el('th', {}, c))));
+        const t = en('table', { class: 'grid' }); t.append(el('tr', {}, el('th', {}, ''), ...(tick ? q.cols.map(c => el('th', {}, c)) : [el('th', { 'data-tr': '' }, 'Choose')])));
         q.rows.forEach((row, ri) => {
           const tr = el('tr', {}, el('th', { scope: 'row' }, row.l));
           if (tick) q.cols.forEach((c, ci) => { const b = el('button', { class: 'cell', type: 'button', 'aria-label': `${row.l} – ${c}` }, resp[ri][ci] || '·'); b.onclick = () => { const v = resp[ri][ci]; resp[ri][ci] = v === '✓' ? (only ? '' : '✗') : v === '' || only ? '✓' : ''; b.textContent = resp[ri][ci] || '·'; changed(); }; tr.append(el('td', {}, b)); });
@@ -273,13 +277,13 @@
         W.append(wide(t)); break;
       }
       case 'table': {
-        resp = resp || {}; const t = el('table', { class: 'grid' }); t.append(el('tr', {}, ...q.head.map(h => el('th', {}, h))));
+        resp = resp || {}; const t = en('table', { class: 'grid' }); t.append(el('tr', {}, ...q.head.map(h => el('th', {}, h))));
         q.rows.forEach((row, ri) => t.append(el('tr', {}, ...row.map((c, ci) => { if (c && typeof c === 'object') { const i = el('input', { type: 'text', inputmode: typeof c.ans === 'number' ? 'decimal' : 'text', class: 'cellin', 'aria-label': `${q.head[ci]} row ${ri + 1}`, value: (resp[ri] || {})[ci] || '' }); if (ctx.live) grows(i); i.oninput = () => { (resp[ri] = resp[ri] || {})[ci] = i.value; changed(); }; return el('td', {}, i); } return el('td', {}, c); }))));
         W.append(signs(wide(t))); break;
       }
       case 'graph': {
         resp = resp || { pts: [], f: null };
-        if (q.table_rows) { const t = el('table', { class: 'grid small' }); t.append(el('tr', {}, el('th', {}, q.x.label), el('th', {}, q.y.label))); q.table_rows.forEach(r => t.append(el('tr', {}, el('td', {}, r[0]), el('td', {}, r[1])))); W.append(t); }
+        if (q.table_rows) { const t = en('table', { class: 'grid small' }); t.append(el('tr', {}, el('th', {}, q.x.label), el('th', {}, q.y.label))); q.table_rows.forEach(r => t.append(el('tr', {}, el('td', {}, r[0]), el('td', {}, r[1])))); W.append(t); }
         const X0 = 60, Y0 = 280, Wd = 400, Ht = 250, nx = (q.x.max - q.x.min) / q.x.step, ny = (q.y.max - q.y.min) / q.y.step;
         const px = v => X0 + (v - q.x.min) / (q.x.max - q.x.min) * Wd, py = v => Y0 - (v - q.y.min) / (q.y.max - q.y.min) * Ht;
         const box = el('div', { class: 'fig graph' }); const NS = 'http://www.w3.org/2000/svg';
@@ -356,14 +360,14 @@
   // a worked solution shown as numbered steps when it has more than one sentence
   function steps(text) {
     const parts = sentences(text), [lead, own] = numbered(text); if (!parts.length) return null;
-    if (own.length < 2 || own.length > 8) return el('p', { class: 'reason' }, parts.join(' '));
-    const list = el('ol', { class: 'steps' }, ...own.map(p => el('li', {}, el('div', { class: 'stx' }, p))));   // one box per step: maths typeset inside it stays in the text
-    return lead.length ? el('div', {}, el('p', { class: 'reason' }, lead.join(' ')), list) : list;
+    if (own.length < 2 || own.length > 8) return en('p', { class: 'reason' }, parts.join(' '));
+    const list = en('ol', { class: 'steps' }, ...own.map(p => el('li', {}, el('div', { class: 'stx' }, p))));   // one box per step: maths typeset inside it stays in the text
+    return lead.length ? el('div', {}, en('p', { class: 'reason' }, lead.join(' ')), list) : list;
   }
   // the pictures a recording talks about (listen.pics / a part's pic): drawn scenes in photo frames, each with a short caption
   function picStrip(P) {
     if (!P || !P.length) return null;
-    return el('div', { class: 'lpics n' + P.length, role: 'group', 'aria-label': 'Pictures' }, ...P.map(p => el('figure', { class: 'lpic' }, Object.assign(artPic(p.e, true), { className: 'lpe' + (/^@/.test(p.e) ? ' drawn' : '') }), el('figcaption', {}, p.t))));
+    return el('div', { class: 'lpics n' + P.length, role: 'group', 'aria-label': 'Pictures' }, ...P.map(p => el('figure', { class: 'lpic' }, Object.assign(artPic(p.e, true), { className: 'lpe' + (/^@/.test(p.e) ? ' drawn' : '') }), en('figcaption', {}, p.t))));
   }
   // a listening panel (practice, tests, listen-and-repeat): the headphones, what the recording is about, the pictures it talks about, a big play button,
   // a slow button and a sound wave that moves while it plays; after a first try the words can be shown as a conversation
@@ -387,7 +391,7 @@
       document.addEventListener('cam-audio', h); new MutationObserver((_, ob) => { if (!root.isConnected) { document.removeEventListener('cam-audio', h); ob.disconnect(); } }).observe(document.body, { childList: true, subtree: true });
     }
     const head = el('div', { class: 'lstn-top' }, el('span', { class: 'lstn-art' }, pic('headphones', 72)),
-      el('div', { class: 'lstn-meta' }, el('span', { class: 'lstn-k' }, o.title ? 'Listening · ' + o.title : 'Listening'), o.set ? el('p', {}, o.set) : null,
+      el('div', { class: 'lstn-meta' }, el('span', { class: 'lstn-k' }, 'Listening', ...(o.part ? [' · ' + o.part] : o.title ? [' · ', en('span', {}, o.title)] : [])), o.set ? el('p', {}, o.set) : null,
         el('ol', { class: 'lstn-steps' }, ...[['eyes', o.pics && o.pics.length ? 'Look at the pictures' : 'Read the question'], ['headphones', 'Listen'], ['pencil', 'Answer']].map(([n, t]) => el('li', {}, pic(n, 22), t)))));
     root.append(head);
     if (o.pics && o.pics.length) root.append(el('p', { class: 'lstn-cap' }, 'In the recording'), picStrip(o.pics));
@@ -395,7 +399,7 @@
     root.append(deckRow, sorry);
     if (o.extra) deckRow.append(...[].concat(o.extra).filter(Boolean));
     if (o.note) root.append(el('p', { class: 'lstn-note' }, o.note));
-    const words = el('div', { class: 'lstn-words listenwords', hidden: true }); root.words = words;
+    const words = en('div', { class: 'lstn-words listenwords', hidden: true }); root.words = words;
     if (o.lines && o.lines.length) {   // the words, as a conversation (only after a first try)
       const who = [...new Set(o.lines.map(x => x[0]))], face = ['girl', 'boy', 'adult', 'teacher'], TYPE = { girl: 'girl', boy: 'boy', woman: 'mother', man: 'father', grandma: 'grandma', grandpa: 'grandpa', guide: 'microphone' };   // a line may say who speaks: [name, words, type]
       words.append(...o.lines.map(([w, t, k]) => el('div', { class: 'lstn-b s' + (who.indexOf(w) % 2) }, el('span', { class: 'lstn-who' }, pic(TYPE[k] || face[who.indexOf(w) % face.length], 40), el('b', {}, w)), el('p', {}, t))));
@@ -438,7 +442,7 @@
       const L = q.listen, who = [...new Set(L.lines.map(x => x[0]))];
       const say = rate => { if (L.audio && window.Primary) return window.Primary.play(L.audio, rate > 0.9 ? 1 : 0.8); speechSynthesis.cancel();
         return new Promise(res => L.lines.forEach(([w, t], i) => { const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = rate; u.pitch = 0.8 + 0.45 * (who.indexOf(w) % 3); if (i === L.lines.length - 1) u.onend = u.onerror = () => res('spoken-end'); speechSynthesis.speak(u); })); };
-      host.append(listenDeck({ key: L.audio, title: L.title, set: L.set, pics: L.pics, lines: L.lines, play: r => say(r > 0.9 ? 0.95 : 0.7), canShow: () => rec.done || rec.tries }));
+      host.append(listenDeck({ key: L.audio, title: L.title, set: L.set && en('span', {}, L.set), pics: L.pics, lines: L.lines, play: r => say(r > 0.9 ? 0.95 : 0.7), canShow: () => rec.done || rec.tries }));
     }
     // reflection (q.reflect): the learner's own earlier wrong answer comes back to be fixed before they write what they will check next time
     if (q.reflect && !o.nested) {
@@ -448,7 +452,7 @@
         box.append(el('p', {}, el('b', {}, 'Earlier you wrote: '), '“' + said + '”'), el('p', { class: 'muted' }, 'Fix it first:'));
         const fx = el('div'); box.append(fx); rec.fix = rec.fix || {}; practice(Object.assign({}, w.q, { id: w.q.id + '-fix' }), fx, { rec: rec.fix, seed: o.seed, nested: true, save: () => o.save && o.save(rec), onDone: () => o.save && o.save(rec) }); }
     }
-    if (q.src && q.src.url) host.append(el('p', { class: 'src' }, 'Source: ', el('a', { href: q.src.url, target: '_blank', rel: 'noopener' }, q.src.name)));
+    if (q.src && q.src.url) host.append(el('p', { class: 'src' }, 'Source: ', el('a', { href: q.src.url, target: '_blank', rel: 'noopener', 'data-notr': '' }, q.src.name)));
     const body = el('div'); host.append(body);
     const api = renderBody(q, body, { seed: o.seed, resp: rec.resp, live: true, onChange: r => { rec.resp = r; if (!rec.done && o.save) o.save(rec); } });   // an answer not yet checked is kept too, so leaving and coming back finds it   // live: practice, so right steps may be shown (never in tests)
     // a long reading text stands open the first time; under the next questions about it, it is closed (one press opens it)
@@ -461,8 +465,8 @@
     const gBtn = () => gHelp && el('button', { class: 'btn small ghost grhelp', type: 'button', onclick: () => gHelp.open() }, `▶ Watch the grammar: ${gHelp.name}`);
     // no hint of its own: the steps (Maths) or key points (Science) of the lesson it belongs to (set by the app: QE.lessonHelp)
     const LH = !q.hint && !gHelp && !o.nested && window.QE && window.QE.lessonHelp ? window.QE.lessonHelp(q) : null;
-    const lhBox = () => LH && el('div', { class: 'lhelp' }, el('b', {}, LH.t), el('ol', {}, ...LH.steps.map(t => el('li', {}, t))));
-    const hintBtn = (q.hint || gHelp || LH) && !rec.done ? el('button', { class: 'btn ghost hintbtn', type: 'button', onclick: () => { hintShown = true; rec.hinted = true; hintBox.hidden = false; hintBox.replaceChildren(...[el('b', {}, '💡 Hint'), q.hint ? el('p', {}, q.hint) : null, gBtn(), lhBox()].filter(Boolean)); hintBtn.remove(); } }, q.hint ? '💡 Hint' : '💡 Help me') : null;   // replaceChildren writes a null as the word "null" (HINT-NULL-01)
+    const lhBox = () => LH && el('div', { class: 'lhelp' }, el('b', {}, LH.t), en('ol', {}, ...LH.steps.map(t => el('li', {}, t))));
+    const hintBtn = (q.hint || gHelp || LH) && !rec.done ? el('button', { class: 'btn ghost hintbtn', type: 'button', onclick: () => { hintShown = true; rec.hinted = true; hintBox.hidden = false; hintBox.replaceChildren(...[el('b', {}, '💡 Hint'), q.hint ? en('p', {}, q.hint) : null, gBtn(), lhBox()].filter(Boolean)); hintBtn.remove(); } }, q.hint ? '💡 Hint' : '💡 Help me') : null;   // replaceChildren writes a null as the word "null" (HINT-NULL-01)
     actions.className = 'btnrow qacts'; actions.append(checkBtn); if (hintBtn) actions.append(hintBtn);
     // a photo of handwritten working, read by the server (1-year plan): calculations and written working only
     const camBtn = QE.working && QE.working.can() && /^(steps|num|expr|table|short|explain|scale|graph)$/.test(q.type) && !o.nested ? workingButton(q, host) : null;
@@ -475,8 +479,8 @@
     const same = v => JSON.stringify(Array.isArray(v) ? (q.type === 'multi' ? [...v].sort() : v) : v && v.pts ? [v.pts.map(String).sort(), v.f] : v && typeof v === 'object' ? Object.entries(v).sort() : typeof v === 'string' ? v.trim() : v);
     let lastBad = rec.tries === 1 && rec.firstWrong != null ? same(rec.firstWrong) : null; const given = () => picks ? JSON.stringify(picks.map(x => x.api.get())) : same(api.get());
     function askWhy(sure, kept) {
-      const F = q.follow, L = F.first && !sure ? [F.first, ...F.lines] : F.lines; api.lock(); whyBox.hidden = false; const lead = el('b', { tabindex: '-1' }, (L === F.lines ? F : F.first).ask); whyBox.append(lead);
-      picks = L.map((l, i) => { const p = { id: `${q.id}-why${i}`, type: 'mcq', prompt: l.t || F.ask, options: l.options, fixed: l === F.first }, box = el('div', { role: 'group', 'aria-label': l.t || F.ask }), k = kept ? l.options.findIndex(o => full(l, o) === kept[i]) : -1;
+      const F = q.follow, L = F.first && !sure ? [F.first, ...F.lines] : F.lines; api.lock(); whyBox.hidden = false; const lead = en('b', { tabindex: '-1' }, (L === F.lines ? F : F.first).ask); whyBox.append(lead);
+      picks = L.map((l, i) => { const p = { id: `${q.id}-why${i}`, type: 'mcq', prompt: l.t || F.ask, options: l.options, fixed: l === F.first }, box = en('div', { role: 'group', 'aria-label': l.t || F.ask }), k = kept ? l.options.findIndex(o => full(l, o) === kept[i]) : -1;
         whyBox.append(...(l.t ? [el('p', { class: 'qp' }, l.t)] : []), box); return { l, p, api: renderBody(p, box, { seed: o.seed, resp: k < 0 ? null : k, live: true, onChange() { } }) }; });
       fb.className = 'fb'; fb.innerHTML = ''; if (hintBtn) hintBtn.remove(); checkBtn.textContent = 'Check my reason'; if (kept) return; o.save && o.save(rec); lead.focus({ preventScroll: true }); whyBox.scrollIntoView({ block: 'nearest' });   // a screen reader hears what is asked now
     }
@@ -489,10 +493,12 @@
       return (q.type === 'cloze' ? q.blanks.map((b, i) => [(rec.resp || [])[i], b]) : [[rec.resp, q.accept]]).map(([v, list]) => { v = String(v || '').trim();
         if (!/[a-z]{4}/i.test(v) || window.GradeCore.typedOk(v, list, true)) return null;
         return (list || []).map(String).find(a => a[0] !== '/' && !/\d/.test(a) && window.GradeCore.typedOk(v, [a])) || null; }).filter(Boolean); };
+    // what the marker says of an answer: its own sentences are the interface, an explanation written in the question stays English
+    const says = t => (t !== 'Correct.' && !VAGUE.test(t) && JSON.stringify(q).includes(JSON.stringify(t)) ? en : el)('p', {}, t);
     function showSolved(g) {
       fb.className = 'fb ok'; fb.innerHTML = '';
-      add(fbHead('ok', rec.tries === 1 ? 'Spot on!' : 'Correct (attempt ' + rec.tries + ')', o.free ? null : document.body.classList.contains('plain') ? (rec.tries === 1 ? 'Right first time' : 'Right after a hint') : rec.tries === 1 ? 'Right first time · full XP' : 'Right on the second try · half XP'), g.answered !== false && g.fb.length && (q.type === 'mcq' || q.type === 'steps') ? el('p', {}, g.fb[0]) : null,
-        g.ok && spelt().length ? el('p', { class: 'spelt' }, 'Look at the spelling: ', el('b', {}, spelt().join(', '))) : null,
+      add(fbHead('ok', rec.tries === 1 ? 'Spot on!' : 'Correct (attempt ' + rec.tries + ')', o.free ? null : document.body.classList.contains('plain') ? (rec.tries === 1 ? 'Right first time' : 'Right after a hint') : rec.tries === 1 ? 'Right first time · full XP' : 'Right on the second try · half XP'), g.answered !== false && g.fb.length && (q.type === 'mcq' || q.type === 'steps') ? says(g.fb[0]) : null,
+        g.ok && spelt().length ? el('p', { class: 'spelt' }, 'Look at the spelling: ', en('b', {}, spelt().join(', '))) : null,
         q.reason ? el('div', { class: 'why' }, el('b', {}, 'Why it works'), steps(q.reason)) : null,
         (q.type === 'explain' || q.type === 'para') ? rubricView(q, g) : null);
       api.markOpts && api.markOpts(); api.markSpots && api.markSpots();
@@ -501,9 +507,9 @@
     function showReveal(g, quiet) {
       fb.className = 'fb guide'; fb.innerHTML = '';
       const said = quiet || !g ? [] : (g.fb || []).map(which).filter(t => !VAGUE.test(t));
-      if (said.length) add(el('div', { class: 'miscon' }, el('b', {}, '✗ Why that answer is not right'), ...said.slice(0, 3).map(t => el('p', {}, t))));
-      add(fbHead('guide', 'Let\'s reason it through step by step', q.twin ? 'Read each step, then try the similar question' : 'Read each step, then go on'), !q.reason && LH ? lhBox() : steps(q.reason || q.hint || 'Re-read the question, underline the key words and rule out the wrong answers.'),
-        el('div', { class: 'ansline' }, el('b', {}, 'Answer: '), answerText(q)), (q.type === 'explain' || q.type === 'para') ? rubricView(q, g) : null);
+      if (said.length) add(el('div', { class: 'miscon' }, el('b', {}, '✗ Why that answer is not right'), ...said.slice(0, 3).map(says)));
+      add(fbHead('guide', 'Let\'s reason it through step by step', q.twin ? 'Read each step, then try the similar question' : 'Read each step, then go on'), !q.reason && LH ? lhBox() : q.reason || q.hint ? steps(q.reason || q.hint) : el('p', { class: 'reason' }, 'Re-read the question, underline the key words and rule out the wrong answers.'),
+        el('div', { class: 'ansline' }, el('b', {}, 'Answer: '), en('span', {}, answerText(q))), (q.type === 'explain' || q.type === 'para') ? rubricView(q, g) : null);
       api.markOpts && api.markOpts(); api.markSpots && api.markSpots();
       if (quiet) return;
       if (q.twin) {
@@ -539,7 +545,7 @@
       rec.wrong = (rec.wrong || 0) + 1; rec.everWrong = true; if (rec.firstWrong == null) rec.firstWrong = JSON.parse(JSON.stringify(api.get())); fx('sai');
       if (rec.tries >= 2) { rec.score = 0; checkBtn.remove(); shut(); showReveal(g); o.save(rec); return; }
       fb.className = 'fb bad'; fb.innerHTML = '';
-      add(fbHead('bad', g.detail ? `Not all correct yet (${g.detail})` : 'Not quite', 'One more try – change your answer, then check again'), ...g.fb.slice(0, 4).map(which).map(t => el('p', {}, !VAGUE.test(t) || q.hint || LH ? t : o.film ? 'Watch this part again, then choose another answer.' : 'Read the question again, then choose another answer.')), q.hint && !hintShown ? el('p', { class: 'hint' }, '👉 Hint: ', q.hint) : null, !hintShown ? gBtn() : null, !hintShown ? lhBox() : null);
+      add(fbHead('bad', g.detail ? `Not all correct yet (${g.detail})` : 'Not quite', 'One more try – change your answer, then check again'), ...g.fb.slice(0, 4).map(which).map(t => says(!VAGUE.test(t) || q.hint || LH ? t : o.film ? 'Watch this part again, then choose another answer.' : 'Read the question again, then choose another answer.')), q.hint && !hintShown ? el('p', { class: 'hint' }, '👉 Hint: ', en('span', {}, q.hint)) : null, !hintShown ? gBtn() : null, !hintShown ? lhBox() : null);
       if (head.querySelector('.qxp')) head.querySelector('.qxp').textContent = `+${XP[1]} XP`;
       checkBtn.textContent = 'Check again'; lastBad = given(); o.save(rec);
     };
@@ -561,9 +567,9 @@
     const part = i => {
       const g = S[i], box = el('div', { class: 'lrseg on' }), fb = el('div', { class: 'fb', 'aria-live': 'polite' });
       let heard = !!rec.ans[i] || rec.comp[i] != null, tries = 0, url = null;
-      const words = el('p', { class: 'lrt', hidden: !heard }, '“' + g.text + '”');
+      const words = en('p', { class: 'lrt', hidden: !heard }, '“' + g.text + '”');
       const recArea = el('div', { class: 'btnrow', hidden: !heard });
-      const listen = listenDeck({ key: g.audio, title: `Part ${i + 1} of ${S.length}`, pics: g.pics, play: r => { const p = play(g.audio, g.text, r); if (!heard) { heard = true; words.hidden = false; recArea.hidden = false; } return p; } });
+      const listen = listenDeck({ key: g.audio, part: `Part ${i + 1} of ${S.length}`, pics: g.pics, play: r => { const p = play(g.audio, g.text, r); if (!heard) { heard = true; words.hidden = false; recArea.hidden = false; } return p; } });
       // recording: MediaRecorder when allowed; otherwise the learner says it aloud and taps "I said it"
       const mine = el('button', { type: 'button', class: 'btn small', hidden: true, onclick: () => { if (url) new Audio(url).play().catch(() => { }); } }, '▶ Hear yourself');
       const said = el('button', { type: 'button', class: 'btn small ghost', onclick: () => { rec.spoke[i] = rec.spoke[i] || 'said'; said.textContent = '✓ I said it'; o.save && o.save(rec); } }, '🗣 I said it aloud');
@@ -579,15 +585,15 @@
       if (canRec) recArea.append(recBtn, mine); else micMsg.textContent = 'No microphone on this device – say the words aloud, then tap “I said it aloud”.';
       recArea.append(said, micMsg);
       // understanding: a short typed answer, two tries, then the answer is shown
-      const inp = grows(el('input', { type: 'text', class: 'tin', 'aria-label': g.ask, autocomplete: 'off', spellcheck: 'false', value: rec.ans[i] || '' }));
+      const inp = grows(en('input', { type: 'text', class: 'tin', 'aria-label': g.ask, autocomplete: 'off', spellcheck: 'false', value: rec.ans[i] || '' }));
       const next = el('button', { type: 'button', class: 'btn primary', hidden: rec.comp[i] == null, onclick: () => { box.classList.replace('on', 'done'); next.remove(); if (i + 1 < S.length) { rec.seg = i + 1; o.save && o.save(rec); part(i + 1); } else done(); } }, i + 1 < S.length ? 'Next part →' : 'Finish');
       const chk = el('button', { type: 'button', class: 'btn', onclick: () => {
         if (!heard) { fb.className = 'fb warn'; fb.textContent = 'Listen first.'; return; }
         const v = inp.value; if (!v.trim()) { fb.className = 'fb warn'; fb.textContent = 'Type your answer in the box.'; return; }
         tries++; rec.ans[i] = v; const ok = typedOk(v, g.accept, true);
         if (window.Sfx) Sfx.play(ok ? (tries > 1 ? 'sua-dung' : 'dung') : 'sai');
-        if (ok || tries >= 2) { rec.comp[i] = ok; chk.remove(); inp.disabled = true; next.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'guide'); fb.replaceChildren(el('b', {}, ok ? (tries === 1 ? '✓ Right first time' : '✓ Right after a hint') : '💡 The answer: ' + g.accept.find(a => a[0] !== '/')), ...(g.why ? [el('p', {}, g.why)] : [])); }
-        else { fb.className = 'fb bad'; fb.replaceChildren(el('b', {}, 'Not quite – one more try.'), el('p', {}, g.hint || 'Listen again and look at the words.')); }
+        if (ok || tries >= 2) { rec.comp[i] = ok; chk.remove(); inp.disabled = true; next.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'guide'); fb.replaceChildren(el('b', {}, ok ? (tries === 1 ? '✓ Right first time' : '✓ Right after a hint') : '💡 The answer: ' + g.accept.find(a => a[0] !== '/')), ...(g.why ? [en('p', {}, g.why)] : [])); }
+        else { fb.className = 'fb bad'; fb.replaceChildren(el('b', {}, 'Not quite – one more try.'), (g.hint ? en : el)('p', {}, g.hint || 'Listen again and look at the words.')); }
         o.save && o.save(rec);
       } }, 'Check');
       if (rec.comp[i] != null) { chk.remove(); inp.disabled = true; }
@@ -599,11 +605,11 @@
     return rec;
   }
   // which reason the learner chose in the reason step, for a question that is opened again (app.js, the film, uses it too)
-  const chose = rec => rec.why ? el('p', { class: 'chose' }, rec.ok ? 'You chose the right reason: ' : 'The reason you chose was not right: ', el('b', {}, rec.why.join(' '))) : null;
+  const chose = rec => rec.why ? el('p', { class: 'chose' }, rec.ok ? 'You chose the right reason: ' : 'The reason you chose was not right: ', en('b', {}, rec.why.join(' '))) : null;
   function rubricView(q, g) {
     return el('div', { class: 'rubric' }, el('b', {}, 'Mark scheme (1 mark per point):'),
-      el('ul', {}, ...q.rubric.map((p, i) => el('li', { class: g.hits && g.hits[i] ? 'hit' : '' }, (g.hits && g.hits[i] ? '✓ ' : '○ ') + p.pt))),
-      el('p', {}, el('b', {}, 'Model answer: '), q.model));
+      en('ul', {}, ...q.rubric.map((p, i) => el('li', { class: g.hits && g.hits[i] ? 'hit' : '' }, (g.hits && g.hits[i] ? '✓ ' : '○ ') + p.pt))),
+      el('p', {}, el('b', {}, 'Model answer: '), en('span', {}, q.model)));
   }
 
   // read text aloud (British English voice, a little slower for young children)
@@ -634,5 +640,5 @@
       out.replaceChildren(el('img', { src: img, alt: 'Your working' }), el('div', {}, el('b', {}, 'Tutor Camday’s note'), el('p', {}, r && r.via === 'ai' ? r.feedback : WMSG[r && r.reason] || WMSG.busy))); };
     btn.extra = [pick, out]; return btn;
   }
-  window.QE = { figure: fig => figureBox(fig.kind, fig).box, contextBox, speak, showIds: false, aiMark: null, working: null, lastWrong: null, picStrip, listenDeck, el, setTxt, esc, grade, renderBody, practice, sentences, numbered, chose, answerText, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable };
+  window.QE = { figure: fig => figureBox(fig.kind, fig).box, contextBox, speak, showIds: false, aiMark: null, working: null, lastWrong: null, picStrip, listenDeck, el, en, setTxt, esc, grade, renderBody, practice, sentences, numbered, chose, answerText, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable };
 })();

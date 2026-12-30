@@ -1,7 +1,7 @@
 /* The introduction page (#welcome). A visitor says first which stage: the page then shows that stage only, one subject at a time: its numbers, Unit 3 to try, its units.
    A part that a course does not have is not on the page: experiments are Science, speaking is English, word games are Stages 1 to 5, Checkpoint* is Stages 6 and 9.
    Numbers and Unit 3 titles come from content/stats.json; questions, words and sentences to try from content/home-try.json (both made by tools/build_stats.py).
-   What a person may open is decided by the app (Core.PREVIEW, Core.FREE_UNIT, the film gate); this page only says it.
+   What a person may open is decided by the app (Core.PREVIEW, the film gate); this page only says it.
    AtomicHome(helpers of web/app.js) → { view } */
 window.AtomicHome = function ({ UI, go, $main, openPreview, videoUrl, gsrc, docUrl, gameCtx, noteBlock, unitIcon, faq, langPick, coverFilm, TR }) {
   const { el } = QE, emo = (n, size = 34) => (window.CamEmoji && CamEmoji.el(n, size)) || el('span', {});
@@ -191,7 +191,7 @@ window.AtomicHome = function ({ UI, go, $main, openPreview, videoUrl, gsrc, docU
   function howTo() {
     const step = (n, cls, t, d) => el('div', { class: 'card lift lp-how' }, el('span', { class: 'lp-num ' + cls }, String(n)), el('b', {}, t), el('p', { class: 'muted', style: 'margin:0' }, d));
     return el('section', { class: 'lp-hows', id: 'steps' }, head('HOW IT WORKS', 'Three steps to start'), el('div', { class: 'lp-hgrid' }, step(1, 'b', 'Try it now', 'Free, with no account: lessons 1.1 and 3.1 of every course, with their practice.'),
-        step(2, 'g', 'Create a free account', 'Free: every lesson of Unit 3 in all three subjects of your stage, and the first two sets of exam papers. A parent signs up for a child under 16.'), step(3, 'gr', 'Choose a plan', 'Every unit, all Unit Tests and all exam papers of your subjects, for 6 months or 1 year. Nothing renews by itself.')),
+        step(2, 'g', 'Create a free account', 'Free: the whole of Units 1 and 3 in all three subjects of your stage, and the first two sets of exam papers. A parent signs up for a child under 16.'), step(3, 'gr', 'Choose a plan', 'Every unit, all Unit Tests and all exam papers of your subjects, for 6 months or 1 year. Nothing renews by itself.')),
       el('div', { style: 'text-align:center' }, signup(), el('a', { class: 'lp-prices', id: 'lpPrices', href: '#pricing' }, 'See prices', arr())));
   }
   /* ---------- who uses Camday (checked against web/school.js and web/core.js) ---------- */

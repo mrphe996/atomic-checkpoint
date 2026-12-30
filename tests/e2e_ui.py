@@ -10,9 +10,9 @@ def signup(pg):
     account(pg, 'Uma Interface', 'ui@example.com'); pg.wait_for_selector('#suYear')
     pg.select_option('#suYear', index=3); pg.select_option('#suGrade', 'Year 7 / Grade 6'); pg.fill('#suSchool', 'Test School'); pg.click('#suNext2'); pg.wait_for_selector('.su-stage')
     pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,#suTerms'); (pg.click('#plSkip') if pg.query_selector('#plSkip') else None, permissions(pg)); pg.wait_for_selector('.su-plan'); pg.click('.su-plan[data-plan="7"]'); pg.click('.su-plan[data-plan="17"]')
-    ok(pg.inner_text('#suTotal').strip() == 'US$95' and pg.query_selector_all('#suBasket .su-chip').__len__() == 2, 'U27 Two subjects (Science + Mathematics, no ESL) cost US$95')
+    ok(pg.inner_text('#suTotal').strip() == 'US$95' and len(pg.query_selector_all('.su-plan.subj.on')) == 2, 'U27 Two subjects (Science + Mathematics, no ESL) cost US$95')
     pg.click('.su-plan[data-plan="27"]'); ok(pg.inner_text('#suTotal').strip() == 'US$119', 'U28 Ticking all three subjects gives the whole-stage price')
-    pg.click('#suBasket .su-chip[data-k="27"] .su-x'); ok(pg.inner_text('#suTotal').strip() == 'US$95', 'U30 Removing a subject from the plan updates the price')
+    pg.click('.su-plan[data-plan="27"]'); ok(pg.inner_text('#suTotal').strip() == 'US$95', 'U30 A second tap takes a subject out and the price follows')
     pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'")
     ok(pg.evaluate("Core.enrolled(7) && Core.enrolled(17) && !Core.enrolled(27)"), 'U29 Sign-up enrols in exactly the ticked subjects')
 with sync_playwright() as p:
@@ -101,5 +101,11 @@ with sync_playwright() as p:
     ok(got == ['PQR1'] * 6, f'answers that are letters of the picture stand in its order P, Q, R; the answer sent is still the place in the question (LETTER-ORDER-02) {got}')
     line = pg.evaluate("""()=>{ const d=document.createElement('div'); document.body.append(d); QE.renderBody({id:'o',type:'order',prompt:'Order',items:['a','b','c','d'],pts:1}, d, {seed:3,resp:['b','a','d','c'],onChange(){}});
       const L=()=>[...d.querySelectorAll('.order li')]; L()[2].querySelector('.mv').click(); const k=L().findIndex(x=>x.contains(document.activeElement)); d.remove(); return k; }"""); ok(line == 1, 'U32 "Put in order" by keys: the keys stay on the line that moved')
+    at = """()=>{ const h=document.createElement('div'); h.style.cssText='position:absolute;left:0;top:0;width:min(806px,100vw)'; document.body.append(h);
+      QE.renderBody({id:'pic1',type:'mcq',prompt:'Which?',options:['one','two','three','four'].map((t,i)=>({t,ok:!i})),fig:{kind:'scene',bg:'lab',of:['@testtube']}}, h, {seed:1});
+      const f=h.querySelector('.fig').getBoundingClientRect(), o=h.querySelector('.opt').getBoundingClientRect(); h.remove(); return [o.right <= f.left, o.top < f.bottom, Math.round(f.height), document.body.classList.contains('tiny')]; }"""
+    small = pg.evaluate(at); pg.set_viewport_size({'width': 1300, 'height': 900}); wide = pg.evaluate(at)
+    read = pg.evaluate(at.replace("bg:'lab',of:['@testtube']", "h:200,art:[['@testtube',240,90,130]],text:[['a test tube',240,180,18]]"))
+    ok(wide[:2] == [True, True] and wide[2] <= 160 and small[:2] == [False, False] and small[2] <= 200 and not wide[3] and read[0] is False, f'U33 A scene stands beside the answers on a wide screen and is low on a phone; a picture with words in it keeps its size (PIC-SIDE-01) {wide} {small} {read}')
     ok(not errs, 'U22 No page errors ' + '; '.join(errs[:3])); b.close()
 f = [l for l in LOG if l.startswith('FAIL')]; print(f'{len(LOG)-len(f)}/{len(LOG)} passed'); sys.exit(1 if f else 0)

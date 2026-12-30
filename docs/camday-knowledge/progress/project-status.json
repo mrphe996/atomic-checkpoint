@@ -1,6 +1,6 @@
 {
  "_note": "Progress Check (exam-style papers). Updated by the lead after each batch. npm run report:progress prints counts.",
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "goldenReferenceStage": 8,
  "readOnlyStages": [
   8
@@ -167,13 +167,33 @@
   "log": "progress/coordination.md section 27"
  },
  "checkpoint": {
-  "status": "ON PRODUCTION since 28 Dec 2026 08:02 (+07), main bd6efbeb, by the owner's yes of 07:54",
+  "status": "ON PRODUCTION: V3 and V4 since 29 Dec 2026 18:46 (+07), main 74de5466, by the owner's yes of 18:32 (the first seventy papers stood there from 28 Dec 08:02)",
   "papers": 70,
   "sets": "A-E for Stage 6 and Stage 9, Mathematics, Science, English",
   "standard": "standards/checkpoint.md",
-  "version4": "sixty papers of Codex (all but Mathematics 9, which is V3) brought in on 29 Dec 2026, branch day-29dec, on staging; production waits for the owner",
-  "log": "progress/coordination.md sections 28, 29, 31 and 33"
+  "version4": "sixty papers of Codex (all but Mathematics 9, which is V3) brought in on 29 Dec 2026, on production since the same evening",
+  "log": "progress/coordination.md sections 28, 29, 31, 33 and 34"
  },
-  "moveOn70": {"status": "on staging since 29 Dec 2026, branch day-29dec; production waits for the owner", "rule": "standards/practice-levels.md; shared/practice-levels.js counts and countDone; public.may_open_level", "open": "one sentence of the terms", "log": "progress/coordination.md section 32"},
-  "homePage": {"status": "ON PRODUCTION since 29 Dec 2026, 07:00 (+07), main 553249a8", "form": "stage first, like the page before it, only the parts that a course has (owner, 28 Dec 21:08)", "code": "web/home.js, tools/build_stats.py, tools/i18n/app_home.py", "log": "progress/coordination.md section 30"}
+  "moveOn70": {"status": "ON PRODUCTION since 29 Dec 2026, 18:46 (+07), main 74de5466", "rule": "standards/practice-levels.md; shared/practice-levels.js counts and countDone; public.may_open_level", "open": "the terms name it from 20 Jan 2027 on (web/legal/2027-01-20.*, standards/family-law.md); the letter to the families waits for the owner", "log": "progress/coordination.md section 32"},
+  "familyFlow": {
+  "forgottenPassword": "on staging 29 Dec: six digits by e-mail, a new password, logged in",
+  "tryBeforePaying": "on staging 29 Dec: Units 1 and 3 of the own Stage with everything in them; the rest asks for a plan",
+  "letters": "on staging 29 Dec: one design for every letter, and the result of each day at 21:07",
+  "waitsFor": "the owner's yes for production"
+ },
+ "learnerPages": {"status": "on staging 30 Dec 2026; production waits for the owner", "what": "new look of every page of a learner, the exam room and the results; one part or one question at a time; exam words in four languages; shorter letters", "code": "web/app.js (band, fold, inParts, oneByOne, sheetParts), the end of web/styles.css, web/islands.js, tools/i18n/app_exam.py, shared/mail-core.js", "log": "progress/coordination.md section 36"},
+ "oneLanguageAndPictures": {"status": "on staging 30 Dec 2026; production waits for the owner", "what": "every page in one language (Vietnamese or English), 2,285 questions with a real picture in the place of one icon or an unfitting still", "code": "tools/i18n/vi_app.py, tests/e2e_lang.py, content/authoring/science_figs/scenes.txt, F.scene in web/figures5.js", "log": "progress/coordination.md section 37"},
+ "homePage": {"status": "ON PRODUCTION since 29 Dec 2026, 07:00 (+07), main 553249a8", "form": "stage first, like the page before it, only the parts that a course has (owner, 28 Dec 21:08)", "code": "web/home.js, tools/build_stats.py, tools/i18n/app_home.py", "log": "progress/coordination.md section 30"},
+ "homeOfALearnerAndPractice": {
+  "updated": "2026-12-30",
+  "status": "ON STAGING, production waits for the owner",
+  "home": "one stage with the next step and the way through the unit; week with minutes; test, lessons, badges, passport",
+  "practicePictures": {"sci5": 67, "sci6": 67, "sci7": 83, "sci8": 77, "sci9": 75, "mat4": 62, "mat5": 65, "mat6": 65, "mat7": 62, "mat8": 61, "mat9": 61}
+ },
+ "codexList30Dec": {
+  "updated": "2026-12-30",
+  "status": "CD-01 to CD-08 REPAIRED ON STAGING, waiting for Codex's own check; production waits for the owner",
+  "commits": {"CD-01": "872fe536", "CD-02": "9dae60ae", "CD-03": "5b41feb0", "CD-04": "15a2d9a3", "CD-05": "15a2d9a3", "CD-06": "2f7b52b3", "CD-07": "359ef946", "CD-08": "e10e229a"},
+  "functionsOnStaging": "api, paper, signup, mailer, media from b9f07e2d"
+ }
 }

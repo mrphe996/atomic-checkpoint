@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28",
+ "generated": "2026-12-30",
  "layers": [
   "bg",
   "char",
@@ -25095,6 +25095,435 @@
    "use": "Art.svg('secretly', size)"
   },
   {
+   "id": "art/compasses",
+   "kind": "asset",
+   "set": "art",
+   "name": "compasses",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('compasses', size)"
+  },
+  {
+   "id": "art/protractor",
+   "kind": "asset",
+   "set": "art",
+   "name": "protractor",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('protractor', size)"
+  },
+  {
+   "id": "art/setsquare",
+   "kind": "asset",
+   "set": "art",
+   "name": "setsquare",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('setsquare', size)"
+  },
+  {
+   "id": "art/measuringcylinder",
+   "kind": "asset",
+   "set": "art",
+   "name": "measuringcylinder",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('measuringcylinder', size)"
+  },
+  {
+   "id": "art/copperwire",
+   "kind": "asset",
+   "set": "art",
+   "name": "copperwire",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('copperwire', size)"
+  },
+  {
+   "id": "art/fizz",
+   "kind": "asset",
+   "set": "art",
+   "name": "fizz",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('fizz', size)"
+  },
+  {
+   "id": "art/heatingbeaker",
+   "kind": "asset",
+   "set": "art",
+   "name": "heatingbeaker",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('heatingbeaker', size)"
+  },
+  {
+   "id": "art/meltingice",
+   "kind": "asset",
+   "set": "art",
+   "name": "meltingice",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('meltingice', size)"
+  },
+  {
+   "id": "art/pylon",
+   "kind": "asset",
+   "set": "art",
+   "name": "pylon",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('pylon', size)"
+  },
+  {
+   "id": "art/seesaw",
+   "kind": "asset",
+   "set": "art",
+   "name": "seesaw",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('seesaw', size)"
+  },
+  {
+   "id": "art/ammeter",
+   "kind": "asset",
+   "set": "art",
+   "name": "ammeter",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('ammeter', size)"
+  },
+  {
+   "id": "art/voltmeter",
+   "kind": "asset",
+   "set": "art",
+   "name": "voltmeter",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('voltmeter', size)"
+  },
+  {
+   "id": "art/electromagnet",
+   "kind": "asset",
+   "set": "art",
+   "name": "electromagnet",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('electromagnet', size)"
+  },
+  {
+   "id": "art/loudspeaker",
+   "kind": "asset",
+   "set": "art",
+   "name": "loudspeaker",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('loudspeaker', size)"
+  },
+  {
+   "id": "art/nebula",
+   "kind": "asset",
+   "set": "art",
+   "name": "nebula",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('nebula', size)"
+  },
+  {
+   "id": "art/galaxy",
+   "kind": "asset",
+   "set": "art",
+   "name": "galaxy",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('galaxy', size)"
+  },
+  {
+   "id": "art/thesun",
+   "kind": "asset",
+   "set": "art",
+   "name": "thesun",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('thesun', size)"
+  },
+  {
+   "id": "art/starfield",
+   "kind": "asset",
+   "set": "art",
+   "name": "starfield",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('starfield', size)"
+  },
+  {
+   "id": "art/crane",
+   "kind": "asset",
+   "set": "art",
+   "name": "crane",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('crane', size)"
+  },
+  {
+   "id": "art/submarine",
+   "kind": "asset",
+   "set": "art",
+   "name": "submarine",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('submarine', size)"
+  },
+  {
+   "id": "art/hotairballoon",
+   "kind": "asset",
+   "set": "art",
+   "name": "hotairballoon",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('hotairballoon', size)"
+  },
+  {
+   "id": "art/dropper",
+   "kind": "asset",
+   "set": "art",
+   "name": "dropper",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('dropper', size)"
+  },
+  {
+   "id": "art/towel",
+   "kind": "asset",
+   "set": "art",
+   "name": "towel",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('towel', size)"
+  },
+  {
+   "id": "art/kidneys",
+   "kind": "asset",
+   "set": "art",
+   "name": "kidneys",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('kidneys', size)"
+  },
+  {
+   "id": "art/chromosome",
+   "kind": "asset",
+   "set": "art",
+   "name": "chromosome",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('chromosome', size)"
+  },
+  {
+   "id": "art/foilroll",
+   "kind": "asset",
+   "set": "art",
+   "name": "foilroll",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('foilroll', size)"
+  },
+  {
+   "id": "art/burningmetal",
+   "kind": "asset",
+   "set": "art",
+   "name": "burningmetal",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('burningmetal', size)"
+  },
+  {
+   "id": "art/fridge",
+   "kind": "asset",
+   "set": "art",
+   "name": "fridge",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('fridge', size)"
+  },
+  {
+   "id": "art/gascooker",
+   "kind": "asset",
+   "set": "art",
+   "name": "gascooker",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('gascooker', size)"
+  },
+  {
+   "id": "art/washingmachine",
+   "kind": "asset",
+   "set": "art",
+   "name": "washingmachine",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('washingmachine', size)"
+  },
+  {
+   "id": "art/steelbeam",
+   "kind": "asset",
+   "set": "art",
+   "name": "steelbeam",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('steelbeam', size)"
+  },
+  {
+   "id": "art/crystal",
+   "kind": "asset",
+   "set": "art",
+   "name": "crystal",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('crystal', size)"
+  },
+  {
+   "id": "art/labtrolley",
+   "kind": "asset",
+   "set": "art",
+   "name": "labtrolley",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('labtrolley', size)"
+  },
+  {
    "id": "art/benwave",
    "kind": "asset",
    "set": "art",
@@ -31271,6 +31700,266 @@
    "use": "Art.svg('mathlonger', size)"
   },
   {
+   "id": "art/earth",
+   "kind": "asset",
+   "set": "art",
+   "name": "earth",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('earth', size)"
+  },
+  {
+   "id": "art/heartorgan",
+   "kind": "asset",
+   "set": "art",
+   "name": "heartorgan",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('heartorgan', size)"
+  },
+  {
+   "id": "art/plantwhole",
+   "kind": "asset",
+   "set": "art",
+   "name": "plantwhole",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('plantwhole', size)"
+  },
+  {
+   "id": "art/beaker",
+   "kind": "asset",
+   "set": "art",
+   "name": "beaker",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('beaker', size)"
+  },
+  {
+   "id": "art/flask",
+   "kind": "asset",
+   "set": "art",
+   "name": "flask",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('flask', size)"
+  },
+  {
+   "id": "art/bunsen",
+   "kind": "asset",
+   "set": "art",
+   "name": "bunsen",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('bunsen', size)"
+  },
+  {
+   "id": "art/kettle",
+   "kind": "asset",
+   "set": "art",
+   "name": "kettle",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('kettle', size)"
+  },
+  {
+   "id": "art/wateringcan",
+   "kind": "asset",
+   "set": "art",
+   "name": "wateringcan",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('wateringcan', size)"
+  },
+  {
+   "id": "art/ramp",
+   "kind": "asset",
+   "set": "art",
+   "name": "ramp",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('ramp', size)"
+  },
+  {
+   "id": "art/sack",
+   "kind": "asset",
+   "set": "art",
+   "name": "sack",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('sack', size)"
+  },
+  {
+   "id": "art/zipbag",
+   "kind": "asset",
+   "set": "art",
+   "name": "zipbag",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('zipbag', size)"
+  },
+  {
+   "id": "art/matchstick",
+   "kind": "asset",
+   "set": "art",
+   "name": "matchstick",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('matchstick', size)"
+  },
+  {
+   "id": "art/pendulum",
+   "kind": "asset",
+   "set": "art",
+   "name": "pendulum",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('pendulum', size)"
+  },
+  {
+   "id": "art/spinner",
+   "kind": "asset",
+   "set": "art",
+   "name": "spinner",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('spinner', size)"
+  },
+  {
+   "id": "art/pine",
+   "kind": "asset",
+   "set": "art",
+   "name": "pine",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('pine', size)"
+  },
+  {
+   "id": "art/pumpkin",
+   "kind": "asset",
+   "set": "art",
+   "name": "pumpkin",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('pumpkin', size)"
+  },
+  {
+   "id": "art/flute",
+   "kind": "asset",
+   "set": "art",
+   "name": "flute",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('flute', size)"
+  },
+  {
+   "id": "art/periscope",
+   "kind": "asset",
+   "set": "art",
+   "name": "periscope",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('periscope', size)"
+  },
+  {
+   "id": "art/asteroid",
+   "kind": "asset",
+   "set": "art",
+   "name": "asteroid",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('asteroid', size)"
+  },
+  {
+   "id": "art/holecard",
+   "kind": "asset",
+   "set": "art",
+   "name": "holecard",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('holecard', size)"
+  },
+  {
    "id": "art/arrowleft",
    "kind": "asset",
    "set": "art",
@@ -31308,6 +31997,19 @@
    ],
    "animated": true,
    "use": "Art.svg('arrowdown', size)"
+  },
+  {
+   "id": "art/traydown",
+   "kind": "asset",
+   "set": "art",
+   "name": "traydown",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('traydown', size)"
   },
   {
    "id": "art/play",

@@ -119,3 +119,47 @@ test('no comment swallows the code behind it on the same line (COMMENT-GUARD-01)
     if (l.length < 6000 && /(?<![:'"`/\\])\/\/(?!\/).*\breturn\b[^.]*;\s*$/.test(l)) bad.push(`${f}:${i + 1}`); });
   assert.deepEqual(bad, []);
 });
+
+test('ANSWER-UNIT-01: the shown answer carries its unit, written as people write it', () => {
+  const a = (answer, unit, more = {}) => G.answerText({ type: 'num', prompt: 'Work it out.', answer, unit, bare: true, ...more }).replace(/\u00a0/g, ' ');
+  assert.deepEqual([[60, '$'], [-9, '$'], [2.5, '$'], [45, '°'], [40, '%'], [24, 'cm²'], [-3, '°C'], [1, 'litres'], [24, 'units²'], [8, '×'], [8, undefined]].map(([n, u]) => a(n, u)),
+    ['$60', '−$9', '$2.50', '45°', '40%', '24 cm²', '−3 °C', '1 litre', '24 square units', '8', '8']);
+  assert.equal(G.answerText({ type: 'steps', answer: 12, unit: 'cm' }), '12 cm');
+  for (const [v, unit, n] of [['1 unit', 'units', 1], ['22 pupil', 'pupils', 22], ['5 mile', 'miles', 5], ['5 mi', 'miles', 5], ['3 tins', 'tins', 3], ['4 food chain', 'food chains', 4], ['5 kms', 'km', 5], ['24 units²', 'square units', 24]]) assert.equal(G.grade({ type: 'num', prompt: 'How many?', answer: n, unit, units: [unit] }, { v, u: '' }).frac, 1, v);
+  assert.equal(G.grade({ type: 'num', prompt: 'How long?', answer: 5, unit: 'm', units: ['m'] }, { v: '5 ms', u: '' }).frac, 0.5);
+  const M = all.filter(q => q.st >= 17 && q.type === 'num' && q.unit && q.unit !== '×'); assert.ok(M.length > 1300);
+  assert.deepEqual(M.filter(q => !/[^\d.,\s−\/×^]/.test(G.answerText(q))).map(q => q.id), [], 'an answer with a unit shows it');
+  assert.deepEqual(M.filter(q => !G.grade(q, { v: G.answerText(q), u: '' }).ok).map(q => q.id + ' ' + G.answerText(q)).slice(0, 8), [], 'and typed as it is shown it is right');
+});
+
+test('ECHO-01: the words of the question alone are no answer to it', () => {
+  const q = { id: 'x1', type: 'explain', need: 2, prompt: 'Explain why the metal spoon feels colder than the wooden spoon.', rubric: [{ pt: 'metal is a good conductor', kw: ['metal|conduct'] }, { pt: 'it takes heat from the hand', kw: ['cold|heat'] }] };
+  for (const brief of [false, true]) { const m = t => G.grade({ ...q, brief }, t, brief).frac;
+    for (const t of [q.prompt, 'the metal spoon feels colder than the wooden spoon', 'Because the metal spoon feels colder than the wooden spoon.', 'Yes. I think the metal spoon feels colder than the wooden spoon!']) assert.equal(m(t), 0, t);
+    for (const t of ['The metal spoon feels colder than the wooden spoon because metal conducts heat.', 'the metal takes the heat out of her hand', 'The metal spoon feels colder than the wooden spoon. Heat goes into it.']) assert.equal(m(t), 1, t); }
+  const c = { ...q, brief: true, need: 1, prompt: 'Is it better to test each lamp three times or to test three lamps once? Explain.', rubric: [{ pt: 'each lamp three times', kw: ['each lamp three'] }] };
+  assert.equal(G.grade(c, 'to test each lamp three times', true).frac, 1, 'a choice out of the question is an answer');
+  assert.equal(G.grade({ ...c, prompt: 'Which lamp is the best one? Say why.', rubric: [{ pt: 'lamp', kw: ['lamp'] }] }, 'the best lamp', true).frac, 1);
+  const e = { ...q, need: 1, prompt: 'Ali says −2(x − 3) = −2x − 6. Explain his mistake and write the correct expansion.', rubric: [{ pt: '−2x + 6', kw: ['2x\\s*\\+\\s*6'] }] };
+  for (const brief of [false, true]) assert.equal(G.grade({ ...e, brief }, '−2(x − 3) = −2x + 6', true).hits[0], true, 'a sign makes another sum');
+  assert.equal(G.grade({ ...e, brief: true, prompt: 'Mai says 6 × 8 = 48. Is she right?', rubric: [{ pt: '48', kw: ['48'] }] }, '6 × 8 = 48', true).frac, 1, 'a sum is an answer');
+  const free = all.filter(x => x.type === 'explain' && !x.says && G.grade(x, x.prompt).frac > 0); assert.ok(free.length < 5, free.map(x => x.id).join(' '));
+});
+
+test('ECHO-02: an answer made only of the words of the question earns nothing; a right answer that begins with the words of the question keeps its marks', () => {
+  const q = (prompt, rubric, more = {}) => ({ id: 'x2', type: 'explain', need: rubric.length, brief: true, prompt, model: '', rubric: rubric.map(([pt, kw]) => ({ pt, kw: [kw] })), ...more });
+  const m = (x, t) => G.grade(x, t, true).frac, none = (x, ...T) => T.forEach(t => assert.equal(m(x, t), 0, t)), full = (x, ...T) => T.forEach(t => assert.equal(m(x, t), 1, t));
+  const cups = q('Two cups of tea stand on a table. One cup has a lid. Explain why the tea in the cup with the lid cools more slowly than the tea in the open cup.', [['the lid', 'lid'], ['less heat leaves', 'slow|heat|warm']]);
+  none(cups, cups.prompt.toLowerCase(), cups.prompt + ' ' + cups.prompt, 'Because the tea in the cup with a lid cools more slowly than the tea in an open cup.', 'I think it is because the cup with the lid is cooling more slowly than the open cup of tea.',
+    'the tea in the open cup, the tea in the cup with the lid cools more slowly', 'The teas in the cups with the lids cooled more slowly than the tea in the open cups because the tea in the cup with the lid cools more slowly.', 'One cup has a lid so the tea in the cup with the lid really cools more slowly than the tea in the open cup.', cups.prompt.split(' ').reverse().join(' '));
+  full(cups, 'The tea in the cup with the lid cools more slowly than the tea in the open cup because the lid keeps the heat in.', 'The lid stops warm air from leaving.', 'Two cups of tea stand on a table. One cup has a lid. The lid traps the heat.');
+  const sum = q('Explain why 612 > 587.', [['hundreds', '6']]); none(sum, '612 > 587', 'Because 612 > 587.', '612 > 587 because 612 > 587'); full(sum, '6 hundreds is more than 5 hundreds', '612 > 587 because 600 > 500');
+  const slip = q('Omar writes 3x + 4 = 21 for "add 4, then multiply by 3". Explain his mistake and write the correct equation.', [['brackets', '3']]); none(slip, '3x + 4 = 21', 'Omar writes 3x + 4 = 21'); full(slip, '3(x + 4) = 21', 'Omar writes 3x + 4 = 21 but it is 3(x + 4) = 21');
+  const less = q('Pia says 0.7 is less than 5/9, because 7 is less than 9. Explain why she is wrong.', [['5/9 is less', '5/9']], { model: '5/9 = 0.555…, so 5/9 is less than 0.7.' }); none(less, 'Pia says 0.7 is less than 5/9'); full(less, 'so 5/9 is less than 0.7');
+  const which = q('A bag of sand and a bag of feathers have the same mass. Which bag is bigger: the bag of sand or the bag of feathers? Is the big bag heavier? Explain.', [['feathers', 'feathers']]); none(which, 'the bag of sand or the bag of feathers'); full(which, 'the bag of feathers', 'The bag of feathers is bigger.', which.prompt + ' The bag of feathers is bigger, not heavier.');
+  const right = q('Tom says a triangle can have two right angles. Is he right? Explain.', [['no', '\\bno|not|wrong']]); none(right, 'Tom says a triangle can have two right angles. Is he right?'); full(right, 'He is not right.', 'Is he right? No.');
+  const deed = q('Lea says all metals are magnetic. Is she right?', [['verdict', 'right']]); none(deed, 'is she right'); full(deed, 'she is right', 'Is she right? She is right.');
+  const lists = q('Which of these dissolve in water: salt, sand, sugar, chalk?', [['salt', 'salt'], ['sugar', 'sugar']]); full(lists, 'salt and sugar', 'Salt and sugar dissolve in water.');
+  const all1 = all.filter(x => x.type === 'explain' && !x.says), again = x => [x.prompt + ' ' + x.prompt, `I think it is because ${x.prompt.toLowerCase()} So it is.`, `Well, ${x.prompt.toLowerCase()} and that is the reason.`]; assert.ok(all1.length > 1500, all1.length);
+  assert.ok(all1.filter(x => again(x).some(t => G.grade(x, t).frac > 0)).length < 5); assert.deepEqual(all1.filter(x => [x.model, `${x.prompt} ${x.model}`, `${x.model} ${x.prompt}`].some(t => G.grade(x, t).echo)).map(x => x.id), []);
+});

@@ -33,19 +33,19 @@
     const rec = Object.assign({ done: false, tries: 0, missions: {} }, saved || {});
     const wrap = H('div', { class: 'xp' });
     const list = H('ol', { class: 'xp-missions' }), msg = H('p', { class: 'xp-msg', role: 'status', 'aria-live': 'polite' });
-    const bench = H('div', { class: 'xp-bench' }), side = H('div', { class: 'xp-side' }), passBox = H('div', { class: 'xp-pass' });
+    const bench = H('div', { class: 'xp-bench', 'data-notr': '' }), side = H('div', { class: 'xp-side', 'data-notr': '' }), passBox = H('div', { class: 'xp-pass' });
     let now = {}, inst = null, slips = 0, busyHint = false;
     const showMe = H('button', { type: 'button', class: 'btn small ghost', onclick: () => hint(true) }, '👆 Show me');
     const restart = H('button', { type: 'button', class: 'btn small', onclick: () => { if (Object.keys(now).length && !confirm('Start the experiment again from the beginning? The bench is cleared and the amounts change.')) return; setup(); } }, '↺ Start again');
     const briefBtn = H('button', { type: 'button', class: 'btn small ghost', onclick: () => intro() }, '📋 Task and guide video');
-    const head = H('div', { class: 'xp-head' }, H('div', {}, H('p', { class: 'eyebrow', style: 'margin:0' }, 'Unit experiment'), H('h2', { style: 'margin:2px 0 4px' }, def.title), H('p', { class: 'muted', style: 'margin:0' }, def.aim)), H('div', { class: 'xp-tools' }, briefBtn, showMe, restart));
+    const head = H('div', { class: 'xp-head' }, H('div', {}, H('p', { class: 'eyebrow', style: 'margin:0' }, 'Unit experiment'), H('h2', { style: 'margin:2px 0 4px', 'data-notr': '' }, def.title), H('p', { class: 'muted', style: 'margin:0', 'data-notr': '' }, def.aim)), H('div', { class: 'xp-tools' }, briefBtn, showMe, restart));
     const play = H('div', { class: 'xp-play' }, list, H('p', { class: 'xp-turn' }, 'Turn your phone sideways for a bigger bench.'), H('div', { class: 'xp-grid' }, bench, msg, side), passBox);   // the message right under the bench: on a phone it was up to 550 px further down, under the results
     const introBox = H('div', { class: 'xp-intro' });
     wrap.append(head, introBox, play);
 
     function drawList() {
       list.innerHTML = ''; const c = cur();
-      def.missions.forEach((m, i) => list.append(H('li', { class: now[m.id] ? 'ok' : m === c ? 'cur' : '' }, H('span', { class: 'xp-dot', 'aria-hidden': 'true' }, now[m.id] ? '✓' : i + 1), H('div', {}, H('b', {}, m.t), m === c ? H('div', { class: 'xp-how' }, m.how) : null))));
+      def.missions.forEach((m, i) => list.append(H('li', { class: now[m.id] ? 'ok' : m === c ? 'cur' : '' }, H('span', { class: 'xp-dot', 'aria-hidden': 'true' }, now[m.id] ? '✓' : i + 1), H('div', { 'data-notr': '' }, H('b', {}, m.t), m === c ? H('div', { class: 'xp-how' }, m.how) : null))));
       passBox.innerHTML = '';
       if (rec.done && !api.demoing) passBox.append(H('div', { class: 'xp-done' }, H('b', {}, '✓ Experiment passed'), H('span', {}, def.missions.every(m => now[m.id]) ? ' You reached every goal. Start again to try for a better result, or go on to the Unit Test.' : ' You have passed this experiment before. Try it again any time.'), def.next ? H('a', { class: 'btn primary small', href: def.next }, 'Go to the Unit Test →') : null));
     }
@@ -56,10 +56,10 @@
       sfx('xong-practice-lon'); const old = bench.querySelector('.xp-cheer'); if (old) old.remove();
       const conf = H('div', { class: 'xp-confetti', 'aria-hidden': 'true' }, ...Array.from({ length: 36 }, (_, k) => H('i', { style: `left:${(k * 37) % 100}%;background:${['#F3BF69', '#3FAE49', '#2363AE', '#E2231A', '#8E6CC9'][k % 5]};animation-delay:${(k % 9) * .12}s;animation-duration:${1.8 + (k % 5) * .3}s` })));
       const lines = (inst && inst.report ? inst.report() : []).map(t => H('li', {}, t));
-      const box = H('div', { class: 'xp-cheer', role: 'dialog', 'aria-label': 'Experiment complete' }, conf,
+      const box = H('div', { class: 'xp-cheer', 'data-tr': '', role: 'dialog', 'aria-label': 'Experiment complete' }, conf,
         H('div', { class: 'xp-cheercard' }, H('div', { class: 'xp-badge', 'aria-hidden': 'true' }, '★'), H('h3', {}, PRAISE[Math.floor(Math.random() * PRAISE.length)]),
           H('p', {}, 'You reached every goal and passed the experiment. You are ready for the Unit Test – go and show what you know!'),
-          lines.length ? H('ul', {}, lines) : null,
+          lines.length ? H('ul', { 'data-notr': '' }, lines) : null,
           H('div', { class: 'xp-cheerbtns' }, def.next ? H('a', { class: 'btn primary', href: def.next }, 'Go to the Unit Test →') : null, H('button', { type: 'button', class: 'btn', onclick: () => box.remove() }, 'Look at my bench'))));
       bench.append(box); bench.scrollIntoView({ block: 'center', behavior: 'smooth' }); const a = box.querySelector('a, button'); if (a) a.focus({ preventScroll: true });
     }
@@ -70,8 +70,9 @@
       try { if (h.from) for (let k = 0; k < 2; k++) await api.hand(h.from, h.to); } finally { busyHint = false; }
     }
     const api = {
-      say(t, kind) { msg.textContent = t; msg.className = 'xp-msg' + (kind ? ' ' + kind : ''); },
-      slip(t) { api.say(t, 'warn'); sfx('sai-nho'); slips++; if (slips >= 3 && !api.demoing) { slips = 0; setTimeout(() => hint(false), 700); } },
+      tell(t, kind) { msg.textContent = t; msg.className = 'xp-msg' + (kind ? ' ' + kind : ''); msg.removeAttribute('data-notr'); },   // a sentence of the room itself: it has a translation
+      say(t, kind) { api.tell(t, kind); msg.setAttribute('data-notr', ''); },   // a sentence of the experiment: English, like every text of the course
+      slip(t, room) { (room ? api.tell : api.say)(t, 'warn'); sfx('sai-nho'); slips++; if (slips >= 3 && !api.demoing) { slips = 0; setTimeout(() => hint(false), 700); } },
       done(id, note) {
         if (now[id]) return; now[id] = true; slips = 0;
         const m = def.missions.find(x => x.id === id); api.say('Goal reached: ' + m.t + '.' + (note ? ' ' + note : ''), 'ok');
@@ -83,7 +84,7 @@
     function setup(demo) {
       if (inst && inst.stop) try { inst.stop(); } catch (e) { }
       now = {}; slips = 0; api.demoing = !!demo; if (!demo) { rec.tries = (rec.tries || 0) + 1; onSave(rec); }
-      bench.innerHTML = ''; side.innerHTML = ''; api.say(def.start || 'Read the first goal, then try things on the bench.');
+      bench.innerHTML = ''; side.innerHTML = ''; if (def.start) api.say(def.start); else api.tell('Read the first goal, then try things on the bench.');
       inst = def.build(bench, api) || {}; drawList();
     }
     function intro() {   // the task, what to do and not do, and the guide video – first time in, and any time from the button
@@ -94,9 +95,9 @@
       if (vid) vid.addEventListener('error', () => { vid.replaceWith(H('p', { class: 'muted' }, 'The video could not load. Press "Play the guide" to see the steps on the bench.')); guideBtn.hidden = false; });
       const guideBtn = H('button', { type: 'button', class: 'btn small', onclick: () => demo() }, '▶ Play the guide on the bench'); guideBtn.hidden = !!vid;
       introBox.append(H('div', { class: 'xp-brief' },
-        H('div', {}, H('h3', { style: 'margin:0 0 6px' }, 'Your task'), H('p', { style: 'margin:0 0 10px' }, b.task || def.aim),
-          H('div', { class: 'xp-dodont' }, H('div', { class: 'xp-do' }, H('b', {}, '✓ You need to'), H('ol', {}, (b.todo || def.missions.map(m => m.t)).map(t => H('li', {}, t)))),
-            H('div', { class: 'xp-dont' }, H('b', {}, '✗ You do not need to'), H('ul', {}, (b.nottodo || []).map(t => H('li', {}, t))))),
+        H('div', {}, H('h3', { style: 'margin:0 0 6px' }, 'Your task'), H('p', { style: 'margin:0 0 10px', 'data-notr': '' }, b.task || def.aim),
+          H('div', { class: 'xp-dodont' }, H('div', { class: 'xp-do' }, H('b', {}, '✓ You need to'), H('ol', { 'data-notr': '' }, (b.todo || def.missions.map(m => m.t)).map(t => H('li', {}, t)))),
+            H('div', { class: 'xp-dont' }, H('b', {}, '✗ You do not need to'), H('ul', { 'data-notr': '' }, (b.nottodo || []).map(t => H('li', {}, t))))),
           H('p', { class: 'muted', style: 'margin:10px 0 0;font-size:14px' }, 'Drag a thing to its place, or tap it and then tap the place. Slipped three times on a step? A hand will show you the next move. You can also press 👆 Show me at any time.')),
         H('div', { class: 'xp-vidbox' }, H('b', {}, '▶ Guide video'), vid,
           H('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;margin-top:8px' }, guideBtn,
@@ -107,7 +108,7 @@
       if (!inst.demo) return;
       try { await inst.demo(api); } catch (e) { console.error(e); }
       if (opts.keep) { wrap.dataset.demoDone = '1'; return; }
-      api.say('That is how it works. Now it is your turn.', 'ok'); await wait(1800); setup();
+      api.tell('That is how it works. Now it is your turn.', 'ok'); await wait(1800); setup();
     }
     // the pointing hand: moves to `from`, presses, carries to `to` (a drag, with the piece `it` when given) or taps, then lets go
     api.hand = async (from, to, it) => {
@@ -194,10 +195,10 @@
     function rest(it) { const t = hit(it.x, it.y, it); if (t) dropOn(it, t); else it.back(); }   // let go where it is
     function letGo() { const it = free(); if (!it) return; it.place(...it.from); if (it.pick) rest(it); }   // put down where it was picked up; pick() may have taken it out of a place, so it goes back in
     function choose(it, key) {
-      if (held === it) { if (it.x !== it.from[0] || it.y !== it.from[1]) return rest(free()); letGo(); return api.say(`You put it down: ${it.label}.`); }
+      if (held === it) { if (it.x !== it.from[0] || it.y !== it.from[1]) return rest(free()); letGo(); return api.tell(`You put it down: ${it.label}.`); }
       letGo(); held = it; it.from = it.run ? it.run.to : [it.x, it.y]; it.g.classList.add('xp-hold'); it.g.style.filter = 'url(#xpGlow)';
       targets.forEach(t => { if (takes(t, it)) ((t.at && t.at(it)) || [[t.label, t.box]]).forEach(([label, box]) => spots.push(spot(t, label, box))); }); it.g.after(...spots);
-      api.say(`You are holding: ${it.label}. ${key ? 'Press Tab to go to a place and Enter to put it there. The arrow keys move it.' : 'Now tap where it goes, or drag it there.'}`);
+      api.tell(`You are holding: ${it.label}. ${key ? 'Press Tab to go to a place and Enter to put it there. The arrow keys move it.' : 'Now tap where it goes, or drag it there.'}`);
     }
     function spot(t, label, [x, y, width, height]) {   // a place while something is held: all of it, outlined and see-through, takes a tap, Enter or a screen reader
       const mid = [x + width / 2, y + height / 2], a = S('rect', { class: 'xp-spot', style: 'filter:url(#xpHalo)', x, y, width, height, rx: 12, tabindex: 0, role: 'button', 'aria-label': label });
@@ -211,7 +212,7 @@
     }
     function target(el, box, o) {   // el: the drawn place, or null; o: { label, accept(item), take(item) → true when used, at(item) → [[label, box], …] when it holds several places }
       const t = Object.assign({ el, box }, o); targets.push(t);
-      if (el) { el.classList.add('xp-target'); el.addEventListener('click', () => { if (!held || api.demoing) return; const it = held; if (takes(t, it)) { free(); dropOn(it, t); } else { letGo(); api.slip(`The ${it.label} does not go there.`); } }); }
+      if (el) { el.classList.add('xp-target'); el.addEventListener('click', () => { if (!held || api.demoing) return; const it = held; if (takes(t, it)) { free(); dropOn(it, t); } else { letGo(); api.slip(`The ${it.label} does not go there.`, true); } }); }
       return t;
     }
     async function dropOn(it, t) { let used; it.busy = true; try { used = await t.take(it); } finally { it.busy = false; } if (!used) it.back(); }   // busy: nobody picks up a jug while it pours
@@ -245,7 +246,7 @@
     let on = false;
     const t = K.target(sci, [x - 10, y, 150, 160], { label: 'the scientist', accept: it => it.kind === 'goggles', take: async it => { await K.tween(it, face, 250); it.lock = true; on = true; lbl.remove(); tone('clink'); sci.querySelector('.xp-mouth').setAttribute('d', 'M56 92q14 14 28 0'); api.done('safe', 'Now you can start.'); return true; } });
     return {
-      safe() { if (on) return true; api.slip('Stop! Put on the safety goggles first – this experiment uses chemicals or heat.'); return false; },
+      safe() { if (on) return true; api.slip('Stop! Put on the safety goggles first – this experiment uses chemicals or heat.', true); return false; },
       hint: { from: [home[0] + 42, home[1] + 18], to: [x + 52, y + 76], say: 'Drag the goggles onto the scientist’s eyes.' },
       async demo(a) { await a.hand([home[0] + 42, home[1] + 18], [x + 52, y + 76]); await t.take(gog); }
     };

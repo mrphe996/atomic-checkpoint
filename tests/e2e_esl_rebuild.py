@@ -11,6 +11,7 @@ with sync_playwright() as p:
         pg.evaluate("""(async()=>{ await Backend.signUp({email:'esl6@example.com',password:'password123',name:'Eli English',birthYear:2014,grade:'Year 5',country:'VN',schoolOther:'Camday',tester:true}); await Core.boot(Core.C); await Core.switchStage(26); await Core.switchUnit(1); location.hash='v-1-1'; })()""")
         pg.wait_for_timeout(3000)
         txt = pg.inner_text('#main')
+        while pg.query_selector('#nextPart:not([disabled])'): pg.click('#nextPart'); pg.wait_for_timeout(150); txt += pg.inner_text('#main')   # the reading comes one part at a time (READ-LONG-01)
         ok('New words' in txt and 'The Connections game' in txt and 'Listening' in txt, f'R0 {name}: with no video yet, the lesson opens as a reading lesson (words, grammar, text, listening note)')
         pg.evaluate("location.hash='profile'"); pg.wait_for_timeout(1500); pg.click('#simAll'); pg.wait_for_timeout(800)
         pg.evaluate("location.hash='ex-1-1'"); pg.wait_for_timeout(1800)

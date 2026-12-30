@@ -180,11 +180,11 @@ with sync_playwright() as p:
     ok(pg.query_selector('nav a[href="#words"]') is not None, 'P44 Primary learners have “📒 My words” in the menu')
     pg.evaluate("location.hash='u-2'"); pg.wait_for_timeout(900); pg.evaluate("location.hash='words'"); pg.wait_for_timeout(900)
     ok(w0 in pg.inner_text('.wlist'), 'P45 My word book shows saved words from every unit (saved in Unit 1, opened from Unit 2)')
-    pg.fill('.wentry textarea', 'yellow flowers make seeds'); pg.wait_for_timeout(900)
+    pg.fill('.wtext textarea', 'yellow flowers make seeds'); pg.wait_for_timeout(900)
     ok(pg.evaluate(f"Words.list().find(x => x.w === {w0!r}).note") == 'yellow flowers make seeds', 'P46 A note can be written for a saved word')
     pg.fill('.waddform input >> nth=0', 'buzz'); pg.fill('.waddform input >> nth=1', 'the sound a bee makes'); pg.click('.waddform .wpic >> nth=4'); pg.click('.waddform .btn.primary'); pg.wait_for_timeout(700)
     ok(pg.evaluate("!!Words.list().find(x => x.w === 'buzz' && x.custom && x.emoji === '🐞')") and 'buzz' in pg.inner_text('.wlist'), 'P47 Learners can add their own word with a note and a picture')
-    pg.click('.wtools .btn.gold'); pg.wait_for_timeout(700)
+    pg.click('#wordsPlay'); pg.wait_for_timeout(700)
     ok(len(pg.query_selector_all('.wgame .pcard')) >= 2 and pg.query_selector('.wgame input') is None, 'P48 The word game uses picture cards to tap (no typing)')
     for _ in range(2):
         if pg.query_selector('.wgame.done'): break

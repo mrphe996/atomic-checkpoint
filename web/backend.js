@@ -30,8 +30,8 @@
     const need = () => { const a = acct(); if (!a) throw err('sign_in'); return a; };
     const ownerOf = lid => Object.values(D.accounts).find(a => a.learners.some(l => l.id === lid));
     const mine = lid => { const a = need(); const l = a.learners.find(x => x.id === lid); if (!l) throw err('not_your_learner'); return l; };
-    // the course of this paper is bought, or a tester or an admin is looking at it (hasStage, isTester and isStaff of api/submit-test.js)
-    const courseOpen = (l, unit) => { const stage = Number((unit.match(/^stage(\d+)/) || [0, 0])[1]); if (stage && stage !== (l.stage || 7) && !(((D.enrol || {})[l.id]) || []).some(e => e.stage === stage) && !((D.admin || {}).testers || {})[l.id] && need().profile.role !== 'admin') throw err('not_enrolled'); };
+    // the course of this paper is bought, the unit is free to try, or a tester or an admin is looking at it (hasStage, mayTry, isTester and isStaff of api/submit-test.js)
+    const courseOpen = (l, unit) => { const stage = Number((unit.match(/^stage(\d+)/) || [0, 0])[1]); if (stage && !(TestRules.isFreeUnit(unit) && TestRules.mayTry(l, stage)) && !(((D.enrol || {})[l.id]) || []).some(e => e.stage === stage && (e.status || 'active') === 'active') && !((D.admin || {}).testers || {})[l.id] && need().profile.role !== 'admin') throw err('not_enrolled'); };
     async function unitGate(learnerId, unit, form, list) {   // may this Unit Test be started or handed in now (the rules of api/submit-test.js)
       const content = await loadPublic(unit);
       const state = ((D.progress[learnerId] || {})[unit]) || {};
@@ -212,7 +212,8 @@
       // one device at a time (preview): each tab is a "device"; the store keeps the newest one per account (read fresh: another tab may have saved)
       async claimDevice() { const a = acct(); if (!a || a.profile.role !== 'student') return; D.dev = D.dev || {}; D.dev[a.email] = demoDevice(); save(); },
       async deviceOk() { const a = acct(); let d = null; try { d = (JSON.parse(localStorage.getItem(KEY)) || {}).dev; } catch (e) { } return !a || !d || !d[a.email] || d[a.email] === demoDevice(); },
-      async resetPassword(email) { return { sent: true, demo: true, email }; },
+      resetCode(email) { return this.signupCode(email); },
+      async resetSave({ email, ticket, password }) { const a = D.accounts[String(email).trim().toLowerCase()]; if (String(password || '').length < 8) throw err('weak_password'); if (ticket !== 'demo') throw err('code_first'); if (!a) throw err('no_account'); a.pw = await sha(password); save(); return { changed: true }; },
       async verifyPassword(password) { const a = need(); return a.pw === await sha(password); },
       async updateProfile(patch) { const a = need(); const allowed = ['display_name', 'country', 'weekly_report', 'marketing_opt_in', 'product_analytics'];
         for (const k of allowed) if (k in patch) a.profile[k] = patch[k];
@@ -586,7 +587,7 @@
       async me() { if (!S) return null; try { await token(); const p = await rest(`profiles?id=eq.${uid()}`); profileCache = p[0]; const md = S.user.user_metadata || {}; return { user: { id: uid(), email: S.user.email, name: md.full_name || md.name || '' }, profile: p[0] }; } catch (e) { return null; } },
       // sign-up and the family's permissions (api/signup.js); reading them and switching one off go straight to the database
       signupCode: email => family({ action: 'code', email }),
-      signupCheck: (email, code) => family({ action: 'check', email, code }),
+      signupCheck: (email, code, use) => family({ action: 'check', email, code, use }),   // use: 'reset' for a forgotten password
       familyConfirm: f => family({ action: 'confirm', version: LEGAL, ...f }, true),
       askChoice: (lid, kind, code) => family({ action: 'choose', learner: lid, kind, code, version: LEGAL }, true),
       async choices(lid) { return rest(`consents?learner_id=eq.${lid}&order=id.desc&select=id,kind,given,actor,who,method,version,at`); },
@@ -605,7 +606,8 @@
       async claimDevice() { try { await rpc('claim_device'); } catch (e) { } },
       async deviceOk() { if (!S) return true; try { return (await rpc('device_ok')) !== false; } catch (e) { return !(e && e.code === 'sign_in'); } },
       async signOut() { try { await fetch(`${URL_}/auth/v1/logout`, { method: 'POST', headers: { apikey: ANON, Authorization: `Bearer ${S && S.access_token}` } }); } catch (e) { } keep(null); },
-      async resetPassword(email) { await auth('recover', { email }); return { sent: true }; },
+      resetCode: email => family({ action: 'reset', email }),   // forgotten password: the six digits, then a new password (api/signup.js)
+      resetSave: f => family({ action: 'newpass', ...f }),
       async verifyPassword(password) { try { await auth('token?grant_type=password', { email: S.user.email, password }); return true; } catch (e) { return false; } },
       async updateProfile(patch) { const r = await rest(`profiles?id=eq.${uid()}`, { method: 'PATCH', prefer: 'return=representation', body: patch });
         return r[0]; },
@@ -636,7 +638,7 @@
       async startTest(b) { return api('start-test', { method: 'POST', body: b }); },
       async bestScores(lid) { const out = {}; for (const a of await rest(`attempts?learner_id=eq.${lid}&status=eq.final&select=unit,pct`)) if (a.pct != null) out[a.unit] = Math.max(out[a.unit] || 0, Number(a.pct)); return out; },
       // the links of the letters work without signing in
-      async reportUnsubscribe(token) { return anonRpc('report_unsubscribe', { p_token: token }); },
+      async reportUnsubscribe(token, daily) { return anonRpc(daily ? 'report_daily_off' : 'report_unsubscribe', { p_token: token }); },
       async reportView(token) { return anonRpc('report_view', { p_token: token }); },
       async saveProgress(lid, unit, state) { await rest('progress?on_conflict=learner_id,unit', { method: 'POST', prefer: 'resolution=merge-duplicates', body: { learner_id: lid, unit, state, updated_at: new Date().toISOString() } }); },
       async allAttempts(lid) { return rest(`attempts?learner_id=eq.${lid}&select=unit,n,form,status,passed,remed&order=n.asc`); },

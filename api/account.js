@@ -5,7 +5,7 @@
 import { send, readJson, getUser, db, env } from './_lib/supa.js';
 
 const TABLES = [['profiles', 'id'], ['consents', 'parent_id'], ['learners', 'parent_id'], ['subscriptions', 'parent_id'], ['reports', 'reporter_id'], ['notifications', 'parent_id'], ['ai_marks', 'user_id'], ['paper_attempts', 'user_id']];
-const BY_LEARNER = ['progress', 'attempts', 'unit_results', 'certificates', 'events', 'enrolments', 'bank_txns', 'challenge_practice', 'test_starts', 'weekly_snapshots', 'email_outbox', 'push_subs'];
+const BY_LEARNER = ['progress', 'attempts', 'unit_results', 'certificates', 'events', 'enrolments', 'bank_txns', 'challenge_practice', 'test_starts', 'weekly_snapshots', 'report_days', 'email_outbox', 'push_subs'];
 
 export async function handle(req, f = fetch) {
   const user = await getUser(req, f); if (!user) return [401, { error: 'sign_in' }];

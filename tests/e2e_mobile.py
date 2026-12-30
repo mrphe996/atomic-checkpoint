@@ -12,10 +12,10 @@ CHECK = r"""
 (() => {
   const vw = document.documentElement.clientWidth, bad = [];
   if (innerWidth > vw + 1 || document.documentElement.scrollWidth > vw + 1) bad.push('page is ' + document.documentElement.scrollWidth + 'px wide');
-  const vis = e => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && +s.opacity > 0.2; };
-  const name = e => (e.id ? '#' + e.id : e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/)[0] : '')) + ' «' + (e.innerText || e.getAttribute('aria-label') || '').trim().slice(0, 24) + '»';
+  const vis = e => { if (!e.checkVisibility()) return false; const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && +s.opacity > 0.2; };
+  const name = e => (e.id ? '#' + e.id : e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/)[0] : '')) + ' «' + (e.innerText || e.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 24) + '»';
   const scroller = e => { for (let n = e.parentElement; n && n !== document.body; n = n.parentElement) if (/(auto|scroll)/.test(getComputedStyle(n).overflowX)) return n; return null; };
-  const ctl = [...document.querySelectorAll('a.btn,button,.btn,input,select,header a,header button')].filter(e => vis(e) && !e.closest('.confetti,.toast,.xptoast,.lvtoast,.fig,.player,.a4'));
+  const ctl = [...document.querySelectorAll('a.btn,button,.btn,input,select,header a,header button')].filter(e => vis(e) && !e.closest('.confetti,.toast,.xptoast,.lvtoast,.fig,.player,.a4,.geye'));   // .geye: the eye stands inside the field of the password
   for (const e of ctl) {
     const r = e.getBoundingClientRect();
     if (r.right > vw + 1 && !scroller(e)) bad.push(name(e) + ' runs off the screen');
@@ -23,12 +23,22 @@ CHECK = r"""
     if (/^(A|BUTTON)$/.test(e.tagName) && (e.innerText || '').trim() && e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).overflowX !== 'visible') bad.push(name(e) + ' text is cut off');
   }
   const fixed = e => { for (let n = e; n && n !== document.body; n = n.parentElement) if (/fixed|sticky/.test(getComputedStyle(n).position)) return true; return false; };
-  const solid = ctl.filter(e => /^(A|BUTTON|INPUT|SELECT)$/.test(e.tagName) && !fixed(e) && getComputedStyle(e).display !== 'inline').map(e => [e, e.getBoundingClientRect()]);
+  const seen = e => { const q = e.getBoundingClientRect(), b = { left: q.left, right: q.right, top: q.top, bottom: q.bottom }; for (let n = e.parentElement; n && n !== document.body; n = n.parentElement) if (getComputedStyle(n).overflowY !== 'visible') { const c = n.getBoundingClientRect(); b.top = Math.max(b.top, c.top); b.bottom = Math.min(b.bottom, c.bottom); } return b; };   // a list with its own scrolling hides the rows above and below its window
+  const solid = ctl.filter(e => /^(A|BUTTON|INPUT|SELECT)$/.test(e.tagName) && !fixed(e) && getComputedStyle(e).display !== 'inline').map(e => [e, seen(e)]);
   for (let i = 0; i < solid.length; i++) for (let j = i + 1; j < solid.length; j++) {
     const [a, ra] = solid[i], [b, rb] = solid[j]; if (a.contains(b) || b.contains(a)) continue;
     const ox = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), oy = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
     if (ox > 4 && oy > 4) bad.push(name(a) + ' overlaps ' + name(b));
   }
+  // small things that make a page look unfinished (NEAT-01): a button on the border of its box, uneven buttons side by side, a squeezed tick box
+  const px = (c, k) => parseFloat(c[k]) || 0, boxed = e => { for (let n = e.parentElement; n && n.id !== 'main' && n !== document.body; n = n.parentElement) { const c = getComputedStyle(n); if (['Top', 'Right', 'Bottom', 'Left'].every(k => px(c, `border${k}Width`) >= 1)) return n; } return null; };
+  for (const [e, r] of solid.filter(([e]) => e.matches('#main .btn') && (px(getComputedStyle(e), 'borderTopWidth') || getComputedStyle(e).backgroundColor !== 'rgba(0, 0, 0, 0)'))) {
+    const n = boxed(e), c = n && getComputedStyle(n), q = n && n.getBoundingClientRect();
+    if (n && Math.min(r.left - q.left - px(c, 'borderLeftWidth'), q.right - r.right - px(c, 'borderRightWidth'), r.top - q.top - px(c, 'borderTopWidth'), q.bottom - r.bottom - px(c, 'borderBottomWidth')) < 3) bad.push(name(e) + ' touches the border of its box');
+    const next = e.nextElementSibling, t = next && next.matches('.btn') && vis(next) && next.getBoundingClientRect();
+    if (t && Math.min(r.bottom, t.bottom) - Math.max(r.top, t.top) > 10 && Math.abs(r.bottom - r.top - t.height) > 3) bad.push(name(e) + ' and ' + name(next) + ' stand side by side with different heights');
+  }
+  for (const e of document.querySelectorAll('#main input[type=checkbox], #main input[type=radio]')) { const r = e.getBoundingClientRect(); if (vis(e) && Math.abs(r.width - r.height) > 2) bad.push(name(e) + ` is a squeezed tick box: ${Math.round(r.width)} × ${Math.round(r.height)}`); }
   return [...new Set(bad)].slice(0, 6);
 })()
 """
@@ -44,6 +54,7 @@ def unlock(pg):
 
 GUEST = ['home', 'signin', 'signup', 'pricing', 'help', 'courses', 'stage-7', 'u-1', 'v-1-1', 'tests', 'bank', 'board']
 LEARN = ['home', 'u-1', 'v-1-1', 'ex-1-1', 'ws-1-1', 'tests', 'test', 'final', 'checkpoint', 'map', 'profile', 'bank', 'board', 'cert', 'settings', 'words']
+SCREENS = {'home': 4.5, 'u-1': 3, 'ws-1-1': 3, 'tests': 3, 'test': 2, 'final': 3, 'checkpoint': 3, 'bank': 3, 'settings': 2, 'cert': 2.5, 'profile': 5}   # how long a page may be on a phone; the owner had to scroll 9 to 41 screens (29 Dec 2026)
 PRIM = ['home', 'u-1', 'v-1-1', 'ex-1-1', 'words', 'tests']
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); errs = []
@@ -56,7 +67,10 @@ with sync_playwright() as p:
             for r in routes:
                 pg.evaluate(f"location.hash='{r}'"); pg.wait_for_timeout(700)
                 if pg.query_selector('#leaveAnyway'): pg.click('#leaveAnyway'); pg.wait_for_timeout(500); pg.evaluate(f"location.hash='{r}'"); pg.wait_for_timeout(700)
-                bad = pg.evaluate(CHECK); ok(not bad, f'M {w}px {"dark" if dark else "light"} {tag} #{r} fits the phone' + (': ' + '; '.join(bad) if bad else ''))
+                bad = pg.evaluate(CHECK); LONG = pg.evaluate("document.querySelector('.foot').getBoundingClientRect().top + scrollY")
+                if r == 'settings': pg.evaluate("document.querySelectorAll('#main details').forEach(d => { d.open = true; })"); bad += pg.evaluate(CHECK)   # what the closed parts hold
+                ok(not bad, f'M {w}px {"dark" if dark else "light"} {tag} #{r} fits the phone' + (': ' + '; '.join(bad) if bad else ''))
+                if w == 390 and (tag, r) != ('guest', 'home'): n = round(LONG / 760, 1); ok(n <= SCREENS.get(r, 4), f'M {tag} #{r} is {n} screens long, at most {SCREENS.get(r, 4)} (ONE-SCREEN-01)')
         run('guest', GUEST)
         ok(pg.is_visible('#signUpLink') and pg.evaluate("document.querySelector('#signUpLink').getBoundingClientRect().right <= document.documentElement.clientWidth"), f'M {w}px Guest header shows Log in and Sign up in full')
         if dark: pg.evaluate("AtomicTheme.setMode('dark')")
@@ -92,7 +106,7 @@ with sync_playwright() as p:
         ctx = b.new_context(viewport={'width': 1366, 'height': 768}); pg = ctx.new_page(); pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#lpSel')
         pg.evaluate(f"localStorage.setItem('camday.lang', '{lang}')"); pg.goto(BASE + '#u-1'); pg.reload(); pg.wait_for_selector('#signUpLink'); pg.wait_for_timeout(900)
         for w in (1024, 1080, 1180, 1280, 1366, 1440, 1536):
-            pg.set_viewport_size({'width': w, 'height': 768}); pg.wait_for_timeout(120)
+            pg.set_viewport_size({'width': 400, 'height': 768}); pg.wait_for_timeout(120); pg.set_viewport_size({'width': w, 'height': 768}); pg.wait_for_timeout(400)   # from the width of a phone: the long logo comes a moment after the window has grown (LOGO-LATE-01)
             r = pg.evaluate("[document.querySelector('#signUpLink').getBoundingClientRect().right, document.documentElement.scrollWidth, ['.mainnav', '.menu-btn'].filter(q => document.querySelector(q).offsetWidth).length]")
             ok(r[0] <= w and r[1] <= w and r[2] == 1, f'T {w}px {lang}: Sign up is in full and the menu or its button shows ({r})')
         ctx.close()

@@ -470,21 +470,24 @@ const voice = (world, kind, i) => `media/isles/s${world.key}/${kind}-${i}.mp3`;
         : `<path ${I} fill="#D99A3D" d="M-46-56C-46-90 46-90 46-56z"/><rect ${I} fill="#FFE555" x="-10" y="-48" width="20" height="20" rx="3"/>`}</g>
     ${spark(-60, -86)}${spark(66, -96, 'd2')}`);
   const wrap = (t, n) => { const out = []; let line = ''; String(t).split(/\s+/).forEach(w => { if ((line + ' ' + w).trim().length > n) { out.push(line.trim()); line = w; } else line += ' ' + w; }); if (line.trim()) out.push(line.trim()); return out; };
-  /* the map runs top to bottom: each group opens with Captain Shelly's introduction, then its islands in a zigzag, then the expedition ship; the treasure waits at the end */
-  function geometry(units, narrow, intro) {
-    const W = narrow ? 460 : 900, X = narrow ? [120, 340] : [190, 450, 710, 450], STEP = narrow ? 190 : 170;
-    let y = 40, k = 0; const isl = [], exp = [], clusters = [];
-    units.forEach(u => { const y0 = y, lines = intro(u).length; y += 222 + lines * 22;   // the first island with its flag stands clear of the card above it (MAP-COVER-01)
-      u.lessons.forEach(l => { isl.push({ ...l, unit: u.n, x: X[k % X.length], y }); y += STEP; k++; });
-      exp.push({ unit: u.n, x: W / 2, y: y + 40 }); y += 180; clusters.push({ n: u.n, y0, y1: y - 30 }); y += 30; });
-    return { W, isl, exp, clusters, tr: { x: W / 2, y: y + 90 }, H: y + 270 };
+  /* the map runs top to bottom; the treasure waits at the end.
+     per = 0: one long way, each group opens with the card of its guide (the landing page shows its beginning).
+     per = 2, 4 or 6 islands to a row: the course page. The rows of a group turn like a snake, the expedition ship is the last stop, and win holds the part of the picture with that group, [top, height]: the page looks at one group at a time (MAP-LONG-01) */
+  function geometry(units, narrow, intro, per) {
+    const X = narrow ? [120, 340] : [190, 450, 710, 450], STEP = narrow ? 190 : 170, ROW = 222, DIP = 36, W = per ? 235 * per : narrow ? 460 : 900, isl = [], exp = [], clusters = [], win = {}; let y = 40, k = 0;
+    units.forEach(u => {
+      const y0 = y, n = u.lessons.length, top = y + (per ? 130 : 222 + intro(u).length * 22), rows = per ? Math.ceil((n + 1) / per) : 0, cols = per && Math.ceil((n + 1) / rows), off = (per - cols) / 2;   // the first island with its flag stands clear of the card above it (MAP-COVER-01); rows of one length, in the middle
+      const stop = j => { const r = Math.floor(j / cols), c = j % cols, col = r % 2 ? cols - 1 - c : c; return { x: W / per * (col + off + .5), y: top + r * ROW + (col % 2 ? DIP : 0) }; };
+      u.lessons.forEach((l, j) => isl.push({ ...l, unit: u.n, ...(per ? stop(j) : { x: X[k++ % X.length], y: top + j * STEP }) })); exp.push({ unit: u.n, ...(per ? stop(n) : { x: W / 2, y: top + n * STEP + 40 }) });
+      y = per ? top + (rows - 1) * ROW + DIP + 126 : top + n * STEP + 180; win[u.n] = [top - 120, y - top + 120]; clusters.push({ n: u.n, y0, y1: y - 30 }); y += 30; });
+    win.end = [y - 20, 270]; return { W, isl, exp, clusters, win, tr: { x: W / 2, y: y + 90 }, H: y + 270 };
   }
   // units: [{n, title, blurb, lessons:[{id, title, idx, stars, mission, done, here, q, obj}], testDone}]; treasure: {claimed}
-  function map(world, units, narrow, treasure = {}, tr = t => t) {   // tr: the words of the page in the language of the visitor; names of units and lessons stay English
+  function map(world, units, narrow, treasure = {}, tr = t => t, per = 0) {   // tr: the words of the page in the language of the visitor; names of units and lessons stay English
     const chars = narrow ? 34 : 62, intro = u => wrap(talkOf(world, u), chars);
-    const G = geometry(units, narrow, intro), W = G.W, H = G.H, T = themeOf(world); Music.use(world.level || world.key);
-    let s = `<svg class="isle-map" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="${esc(world.title)}">${backdrop(T, W, H)}`, cards = '';
-    G.clusters.forEach((c, i) => { const u = units.find(x => x.n === c.n), lines = intro(u), got = u.lessons.reduce((a, l) => a + l.stars, 0), bw = W - 80, bh = 78 + lines.length * 22;
+    const EXP = per ? 76 : 38, half = per ? 108 : 128, G = geometry(units, narrow, intro, per), W = G.W, H = G.H, T = themeOf(world); Music.use(world.level || world.key);
+    let s = `<svg class="isle-map" viewBox="0 0 ${W} ${H}" data-win='${JSON.stringify(G.win)}' xmlns="http://www.w3.org/2000/svg" role="group" aria-label="${esc(world.title)}">${backdrop(per ? { ...T, bg: 'none' } : T, W, H)}`, cards = '';
+    if (!per) G.clusters.forEach((c, i) => { const u = units.find(x => x.n === c.n), lines = intro(u), got = u.lessons.reduce((a, l) => a + l.stars, 0), bw = W - 80, bh = 78 + lines.length * 22;
       s += `<rect x="16" y="${c.y0}" width="${W - 32}" height="${c.y1 - c.y0}" rx="40" fill="#FFFFFF" opacity="${i % 2 ? .14 : .22}"/>`;
       cards += `<g id="clu-${c.n}" class="clu" data-unit="${c.n}" tabindex="0" role="button" aria-label="Hear ${esc(T.guide)} introduce Unit ${c.n} ${esc(u.title)}" transform="translate(40 ${c.y0 + 18})"><rect width="${bw}" height="${bh}" rx="18" fill="#FFFFFF" ${I2}/><text class="isle-sub" x="${bw - 18}" y="${bh - 14}" text-anchor="end">🔊 ${esc(tr('Tap to listen'))}</text>
         <text class="isle-clu" x="${narrow ? 18 : 120}" y="32">Unit ${c.n} · ${esc(u.title)}</text><text class="isle-sub" x="${bw - 18}" y="32" text-anchor="end">★ ${got}/${u.lessons.length * 3}</text>
@@ -498,20 +501,81 @@ const voice = (world, kind, i) => `media/isles/s${world.key}/${kind}-${i}.mp3`;
       s += `<g class="isle${p.stars >= 3 ? ' won' : ''}${p.mission && p.done ? ' on' : ''}" id="isle-${p.id.replace('.', '-')}" transform="translate(${p.x} ${p.y})">
         <g class="isle-pic" data-sid="${p.id}" tabindex="0" role="button" aria-label="Start lesson ${p.id} ${esc(p.title)}, ${p.stars} of 3 stars"><title>${esc(p.id + ' ' + p.title + ' – ' + f.q)}</title>
         <g class="isle-body">${base(T, bs)}${art}${p.stars >= 3 && !p.mission ? `<g transform="translate(70 -8)"><path ${I} fill="none" d="M0 10V-36"/><path ${I} fill="#FFE555" d="M0-36l22 7-22 7z"/></g>` : ''}</g>
-        ${p.free || p.mission ? `<g transform="translate(-86 -96)"><rect x="-4" y="-14" width="74" height="22" rx="11" fill="#222"/><text class="isle-tag" x="33" y="2" text-anchor="middle">${esc(tr(p.free || 'Mission'))}</text></g>` : ''}
+        ${(p.free || '').trim() || p.mission ? `<g transform="translate(-86 -96)"><rect x="-4" y="-14" width="74" height="22" rx="11" fill="#222"/><text class="isle-tag" x="33" y="2" text-anchor="middle">${esc(tr((p.free || '').trim() || 'Mission'))}</text></g>` : ''}
         ${star(-26, p.stars > 0)}${star(0, p.stars > 1)}${star(26, p.stars > 2)}</g>
         <g class="isle-peek" data-peek="${p.id}" tabindex="0" role="button" aria-label="Peek inside lesson ${p.id}: summary and words"><rect x="-96" y="76" width="192" height="30" rx="8" fill="#FFFFFF" ${I2}/>
           <text x="-8" y="96" text-anchor="middle" class="isle-name"${(p.id + f.label).length > 17 ? ' textLength="146" lengthAdjust="spacingAndGlyphs"' : ''}>${p.id} ${esc(f.label)}</text><circle cx="80" cy="91" r="10" fill="#FFE555" ${I2}/><text x="80" y="96" text-anchor="middle" class="isle-i">i</text></g>
         ${p.here ? `<g class="herechar" transform="translate(0 -40)"><g class="is-bob">${guide(T, 1.25)}</g></g>` : ''}</g>`; });
-    G.exp.forEach(e => { const u = units.find(x => x.n === e.unit);
+    G.exp.forEach(e => { const u = units.find(x => x.n === e.unit), t = `${u.testDone ? '✓ ' : ''}${tr(`Unit ${e.unit} expedition · Unit Test`)}`;
       s += `<g class="isle exp" id="exp-${e.unit}" data-test="${e.unit}" tabindex="0" role="button" aria-label="Unit ${e.unit} expedition: Unit Test${u.testDone ? ', done' : ''}" transform="translate(${e.x} ${e.y})">${vehicle(T)}
-        <rect x="-128" y="38" width="256" height="30" rx="8" fill="${u.testDone ? '#FFE555' : '#FFFFFF'}" ${I2}/><text x="0" y="58" text-anchor="middle" class="isle-name">${u.testDone ? '✓ ' : ''}${esc(tr(`Unit ${e.unit} expedition · Unit Test`))}</text>
-</g>`; });
+        <rect x="${-half}" y="${EXP}" width="${half * 2}" height="30" rx="8" fill="${u.testDone ? '#FFE555' : '#FFFFFF'}" ${I2}/><text x="0" y="${EXP + 20}" text-anchor="middle" class="isle-name">${esc(t)}</text></g>`; });
     const got = units.filter(u => u.testDone).length;
     s += `<g class="isle treasure${treasure.claimed ? ' claimed' : ''}" id="treasure" data-treasure="1" tabindex="0" role="button" aria-label="The treasure: ${treasure.claimed ? 'found' : 'pass every Unit Test to claim it'}" transform="translate(${G.tr.x} ${G.tr.y})">${treasureArt(treasure.claimed, T)}
       <rect x="-150" y="70" width="300" height="56" rx="12" fill="#FFE555" ${I2}/><text x="0" y="94" text-anchor="middle" class="isle-name">${esc(tr(treasure.claimed ? 'Treasure found!' : profOf(world)[1] + '\'s Treasure'))}</text>
       <text x="0" y="116" text-anchor="middle" class="isle-sub">${esc(tr(`${got} of ${units.length} expeditions done`))}</text></g>`;
     return s + '</svg>';
+  }
+  /* ---------- one guide at home, 220 × 130: the picture at the head of every page of a learner. cast: the guide of a course of Stages 7–9 (a library drawing, 96 px); the squared paper is the page's ---------- */
+  function scene(k, cast = '') {
+    const w = world(k), T = w ? themeOf(w) : PAPER;
+    return `<svg viewBox="0 0 220 130" preserveAspectRatio="xMidY${w ? 'Mid slice' : 'Max meet'}" xmlns="http://www.w3.org/2000/svg">${w ? backdrop(T, 220, 130) + `<g transform="translate(110 86)">${base(T, 'long')}${prop(T, -76, .42)}${prop(T, 78, .36)}</g>` : `<ellipse cx="110" cy="116" rx="74" ry="9" fill="rgb(201,215,246)"/>`}<g transform="translate(110 ${w ? 74 : 116})"><g class="is-bob">${w ? guide(T, 1.3) : `<g transform="scale(1.2) translate(-48 -88)">${cast}</g>`}</g></g></svg>`;
+  }
+  /* ---------- the way into Camday (log in, sign up): five places of one world joined by the path of the map, the guide stands at the step on the screen ---------- */
+  // lv 1–6: the world of that stage, 7–9: squared paper, the way is a curve with its points. at: the place of the guide (1–5), 0 = no steps, the three guides together.
+  // W, H: the box in pixels (over 320 high = the tall picture with a name under each place). cast: the guides of Stages 7–9 (library drawings, 96 px). The guides of the subjects come in the order Science, Maths, English
+  const PAPER = { bg: '#EAF0FF', pat: 'paper' }, paper = (W, H) => `<rect width="${W}" height="${H}" fill="${PAPER.bg}"/><path d="${Array.from({ length: Math.ceil(W / 24) }, (_, i) => `M${i * 24 + 12} 0V${H}`).join('')}${Array.from({ length: Math.ceil(H / 24) }, (_, i) => `M0 ${i * 24 + 12}H${W}`).join('')}" stroke="rgb(201,215,246)" stroke-width="1.5"/>`;
+  function way({ lv = 4, at = 0, W, H, cast, names = [], who = [0, 1, 2] }) {
+    const w = world(lv), T = w ? themeOf(w) : PAPER, tall = H > 320, dark = T.pat === 'stars', line = w ? '#FFFFFF' : 'rgb(59,111,208)';
+    const man = (i, s) => w ? guide(themeOf(world(lv + i * 10)), s) : `<g transform="scale(${s * .8}) translate(-48 -86)">${(cast || [])[i] || ''}</g>`;
+    let bg = w ? backdrop(T, W, H) : paper(W, H);
+    const sun = (x, y, r) => (dark || !w ? '' : `<circle ${I} fill="rgb(255,229,85)" cx="${x}" cy="${y}" r="${r}"/>`), put = (x, y, s, g) => `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;
+    const land = (x, y, s, b, more = '') => put(x, y, s, w ? base(T, b) + more : `<ellipse cx="0" cy="24" rx="104" ry="14" fill="rgb(201,215,246)"/>`);
+    let g = '';
+    if (!at) {   // log in: the guides of the three subjects wait on one shore
+      const s = tall ? Math.min(W / 460, H / 460, 1.9) : Math.min(W / 330, H / 120) * .92, x = W / 2, y = tall ? H * .56 : H - 30 * s;
+      g += sun(W - 60 * s, 46 * s, 22 * s) + land(x, y, s * 1.55, 'long', prop(T.pat === 'paper' ? THEMES[6] : T, -78, .42) + prop(T.pat === 'paper' ? THEMES[6] : T, 80, .36));
+      if (tall && w) g += put(W * .2, H * .86, s * .8, vehicle(T)) + put(W * .8, H * .24, s * .5, base(T, 'round') + prop(T, 0, .7));
+      [[-88, 0, 1], [88, 0, 2], [0, 8, 0]].forEach(([dx, dy, i]) => { g += put(x + dx * s, y + dy * s, s, `<g class="is-bob">${man(i, i ? 1.05 : 1.2)}</g>`); });
+    } else {
+      const low = H - 84, high = 190, k = tall ? Math.min(W / 560, (low - high) / 400, 1.5) : 1, L = Math.min(W - 100, 560), P = tall   // the tall picture keeps its upper edge free for the words
+        ? (w ? [150, 412, 160, 418, 292] : [56, 148, 240, 332, 424]).map((x, i) => [W / 2 + (x - 280) * k, low - (low - high) * (w ? i / 4 : [.02, .2, .46, .72, .94][i])])
+        : [0, 1, 2, 3, 4].map(i => [(W - L) / 2 + L * i / 4, (H - 14) * (i % 2 ? .62 : .84)]);
+      const d = P.slice(1).reduce((a, [x1, y1], i) => { const [x0, y0] = P[i]; return a + (!w ? ` L${x1} ${y1}` : tall ? ` C${x0} ${(y0 + y1) / 2} ${x1} ${(y0 + y1) / 2} ${x1} ${y1}` : ` C${(x0 + x1) / 2} ${y0} ${(x0 + x1) / 2} ${y1} ${x1} ${y1}`); }, `M${P[0][0]} ${P[0][1]}`);
+      if (tall) g += sun(W - 70, 74, 32) + (w ? put(W / 2 + 206 * k, H - 40, .66 * k, vehicle(T)) : `<path d="M${W / 2 - 244 * k} ${high - 10}V${low + 44}H${W / 2 + 244 * k}" fill="none" ${I}/>`);
+      g += `<path d="${d}" fill="none" stroke="${line}" stroke-width="${tall ? 6 : 4}" stroke-dasharray="${w ? (tall ? '2 15' : '1 10') : 'none'}" stroke-linecap="round"/>`;
+      const kinds = ['round', 'rock', 'long', 'twin', 'round'], s = tall ? .72 * k : .25;
+      P.forEach(([x, y], i) => { const n = i + 1, done = n < at, here = n === at;
+        g += w ? land(x, y, s, kinds[i], tall ? prop(T, 74, .5) + (done ? `<path ${I} fill="none" d="M-52 6V-44"/><path ${I} fill="rgb(255,229,85)" d="M-52-44l26 8-26 8z"/>` : '') : '') : tall ? `<circle cx="${x}" cy="${y}" r="9" fill="${done || here ? 'rgb(255,229,85)' : '#FFFFFF'}" ${I}/>` : '';
+        if (!tall && !here) g += `<circle cx="${x}" cy="${y - 7}" r="11" fill="${done ? 'rgb(255,229,85)' : '#FFFFFF'}" ${I2}/>` + (done ? `<path d="M${x - 5} ${y - 7}l4 4 7-8" fill="none" ${I2}/>` : `<text class="way-n" x="${x}" y="${y - 2.5}" text-anchor="middle">${n}</text>`);
+        if (tall && names[i]) { const tw = names[i].length * 9.4 + 58; g += `<g transform="translate(${w ? x : x + tw / 2 + 8} ${w ? y + 40 * k : y + 14})"><rect x="${-tw / 2}" y="0" width="${tw}" height="32" rx="6" fill="${here ? 'rgb(255,229,85)' : '#FFFFFF'}" ${I2}/><circle cx="${-tw / 2 + 18}" cy="16" r="10" fill="${done || here ? '#222222' : '#FFFFFF'}" stroke="#222222" stroke-width="2"/>${done ? `<path d="M${-tw / 2 + 13.5} 16l3.5 3.5 6-7" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>` : `<text class="way-n${here ? ' on' : ''}" x="${-tw / 2 + 18}" y="20.5" text-anchor="middle">${n}</text>`}<text class="way-t" x="${-tw / 2 + 36}" y="21">${esc(names[i])}</text></g>`; }
+      });
+      const [x, y] = P[at - 1], team = tall ? who : who.slice(0, 1), n = team.length;   // the strip has room for one of them
+      team.forEach((i, j) => { g += put(x + (j - (n - 1) / 2) * 74 * k, y - (tall ? 4 * k : 6), 1, `<g class="is-bob">${man(i, tall ? (n > 1 ? 1.15 : 1.6) * k : Math.min(.82, (H - 14) / 88))}</g>`); });
+    }
+    return `<svg class="way" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${bg}${g}</svg>`;
+  }
+  /* ---------- the way through one unit, on the home page of a learner: its lessons are places of the world (Stages 7–9: pictures pinned on squared paper), the Unit Test waits at the end, the guide stands at the lesson on hand ---------- */
+  const sea = (k, W, H) => { const w = world(k); return w ? `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${backdrop(themeOf(w), W, H)}</svg>` : ''; };
+  // list: [{id, name, href, say, state: 'done' | 'here' | 'open' | 'shut', L: the lesson for info(), pic: its drawing, or img: the still of its film}], the last one {test: true, sub}. W: the room in pixels, so that the words keep their size on every screen
+  function trail(k, list, { W, cast = '', ticket = '' }) {
+    const w = world(k), T = w ? themeOf(w) : PAPER, small = W < 480, n = list.length, fit = Math.max(1, Math.floor(W / (small ? 64 : 116))), rows = Math.ceil(n / fit), cols = Math.ceil(n / rows);
+    const cw = Math.min(W / cols, small ? 104 : 236), k1 = cw / 226, top = w ? 12 + 134 * k1 : small ? 44 : 74, RH = small ? 92 : 164, dip = small ? 10 : rows > 1 ? 18 : 40, pw = cw - (small ? 12 : 26), ph = pw * .5625, foot = (w ? 40 * k1 : ph / 2) + 4, bh = small ? 24 : 44, H = Math.ceil(top + (rows - 1) * RH + dip + foot + bh + 3), x0 = (W - cw * cols) / 2;
+    const P = list.map((_, i) => { const r = Math.floor(i / cols), c = i % cols, col = r % 2 ? cols - 1 - c : c; return [x0 + cw * (col + .5), top + r * RH + (col % 2 ? dip : 0)]; });
+    const line = P.slice(1).reduce((d, [x, y], i) => { const [a, b] = P[i], m = (a + x) / 2, side = a > W / 2 ? cw * .55 : -cw * .55; return d + (Math.abs(b - y) < RH / 2 ? ` C${m} ${b + 8} ${m} ${y + 8} ${x} ${y + 8}` : ` C${a + side} ${b + 8} ${x + side} ${y + 8} ${x} ${y + 8}`); }, `M${P[0][0]} ${P[0][1] + 8}`);
+    let g = `<path d="${line}" fill="none" stroke="${w ? '#FFFFFF' : 'rgb(59,111,208)'}" stroke-width="${small ? 4 : 5}" stroke-dasharray="${w ? '1 11' : 'none'}" stroke-linecap="round"/>`;
+    // the name of a lesson in two lines beside its number
+    const words = (o, max) => { const out = [o.id, '']; let i = 0; if (o.test) return [o.name, o.sub]; o.name.split(' ').forEach(t => { if (!i && (out[0] + ' ' + t).length > max) i = 1; out[i] = (out[i] + ' ' + t).trim(); }); if (out[1].length > max) out[1] = out[1].slice(0, max - 1).trim() + '…'; return [out[0].slice(o.id.length), out[1]]; };
+    list.forEach((o, i) => { const [x, y] = P[i], shut = o.state === 'shut', here = o.state === 'here', by = y + foot;
+      let pic = w ? (o.test ? `<g transform="scale(${k1 * 1.15})">${vehicle(T)}</g>` : `<g transform="scale(${k1})">${(f => base(T, f[0]) + f[1])(info(w, o.L).art)}</g>`)
+        : o.test ? `<g transform="scale(${ph / 88}) translate(-48 -52)">${ticket}</g>` : `<g transform="rotate(${[-2.2, 1.8, -1.2, 2.4][i % 4]})"><rect x="${-pw / 2}" y="${-ph / 2}" width="${pw}" height="${ph}" rx="4" fill="#FFFFFF" ${I}/>${(at => o.pic ? o.pic.replace('<svg ', `<svg ${at} `) : `<image href="${esc(o.img || '')}" ${at}/>`)(`x="${-pw / 2 + 5}" y="${-ph / 2 + 5}" width="${pw - 10}" height="${ph - 10}" preserveAspectRatio="xMidYMid ${o.pic && !/class="sc"/.test(o.pic) ? 'meet' : 'slice'}"`)}<circle cx="0" cy="${-ph / 2}" r="${small ? 4 : 6}" fill="#E5484D" ${I2}/></g>`;
+      if (here) pic += w ? `<g transform="scale(${k1}) translate(0 -36)"><g class="is-bob">${guide(T, small ? 1.5 : 1.3)}</g></g>` : `<g transform="translate(${-pw / 2 - (small ? 2 : 8)} ${ph / 2 + 2}) scale(${small ? .42 : .7}) translate(-34 -92)"><g class="is-bob">${cast}</g></g>`;
+      const bw = small ? (o.test ? 40 : 44) : cw - 12, [a, b] = words(o, Math.floor((bw - 16) / 6.9)), ink = o.test && !here ? '#FFFFFF' : '#222222';
+      const mark = (mx, my) => o.state === 'done' ? `<circle cx="${mx}" cy="${my}" r="9" fill="rgb(40,124,52)" stroke="#222222" stroke-width="1.5"/><path d="M${mx - 4} ${my}l3 3 5.5-6" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>` : shut ? `<g transform="translate(${mx - 6} ${my - 8})"><path d="M2 7V4.500a4 4 0 0 1 8 0V7" fill="none" stroke="${ink}" stroke-width="2"/><rect y="7" width="12" height="9" rx="2" fill="${ink}"/></g>` : '';
+      g += `<a class="tr-stop ${o.state}${o.test ? ' test' : ''}" href="${esc(o.href)}" aria-label="${esc(o.say)}"><title>${esc(o.say)}</title><g class="tr-pic" transform="translate(${x} ${y})">${pic}</g>
+        <g transform="translate(${x} ${by})"><rect class="tr-box" x="${-bw / 2}" y="0" width="${bw}" height="${bh}" rx="7" fill="${here ? 'rgb(255,229,85)' : o.test ? '#222222' : '#FFFFFF'}" ${I2}/>${small
+        ? (o.test ? (o.state === 'done' ? '' : `<path d="M-5 5v15M-5 6h12l-4 4 4 4h-12" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`) : `<text class="tr-n" x="0" y="17" text-anchor="middle" fill="${ink}">${esc(o.id)}</text>`) + mark(o.test && o.state === 'done' ? 0 : bw / 2, o.test && o.state === 'done' ? 12 : 1)
+        : `<text class="tr-t" x="${-bw / 2 + 9}" y="18" fill="${ink}"><tspan class="tr-n">${esc(o.test ? a : o.id)}</tspan>${esc(o.test ? '' : a)}</text><text class="tr-t" x="${-bw / 2 + 9}" y="35" fill="${ink}">${esc(b)}</text>${mark(bw / 2 - 4, 2)}`}</g></a>`; });
+    return `<svg class="trail" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="group">${g}</svg>`;
   }
   /* ---------- the stage badge: one per subject and stage, won with every Unit Test of the journey ---------- */
   const burst = (r, n, k) => { let d = ''; for (let i = 0; i < n * 2; i++) { const a = Math.PI * i / n - Math.PI / 2, rr = i % 2 ? r * k : r; d += (i ? 'L' : 'M') + (Math.cos(a) * rr).toFixed(1) + ' ' + (Math.sin(a) * rr).toFixed(1); } return d + 'Z'; };
@@ -737,5 +801,5 @@ const voice = (world, kind, i) => `media/isles/s${world.key}/${kind}-${i}.mp3`;
       host.append(track, h('p', { class: 'mintro' }, M.intro), body); };
     draw(); return true;
   }
-  return { prof: w => profOf(w)[1], world, map, mission, reporter, voice, journeyBadge, subjName, review, finaleText, winText, placeName, treasure: (claimed, k) => treasureArt(claimed, themeOf(world(k))), theme: themeOf, info, talk: talkOf, story, storyScene, turtle: (s, w) => guide(themeOf(w), s), music: Music, STAR_NAMES, thumb: (w, L, px) => { const a = info(w, L).art; return `<svg viewBox="-110 -110 220 160" width="${px || 120}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${base(themeOf(w), a[0])}${a[1]}</svg>`; } };
+  return { prof: w => profOf(w)[1], world, map, way, trail, sea, scene, mission, reporter, voice, journeyBadge, subjName, review, finaleText, winText, placeName, treasure: (claimed, k) => treasureArt(claimed, themeOf(world(k))), theme: themeOf, info, talk: talkOf, story, storyScene, turtle: (s, w) => guide(themeOf(w), s), music: Music, STAR_NAMES, thumb: (w, L, px) => { const a = info(w, L).art; return `<svg viewBox="-110 -110 220 160" width="${px || 120}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${base(themeOf(w), a[0])}${a[1]}</svg>`; } };
 })();

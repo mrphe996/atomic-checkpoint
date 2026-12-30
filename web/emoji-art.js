@@ -99,7 +99,7 @@
     "⚫":"dotblack","⚪":"dotwhite","🟤":"dotbrown","⭕":"ring","🔘":"dotwhite","🟦":"sqblue","🟥":"sqred","🟩":"sqgreen","🟨":"sqyellow","🟧":"sqorange",
     "🟪":"sqpurple","⬛":"sqblack","⬜":"sqwhite","🔲":"sqblack","🔳":"sqwhite","🔺":"trired","🔻":"trireddown","🔷":"diamondblue","🔶":"diamondorange","🔹":"diamondblue",
     "🔸":"diamondorange","💠":"diamond","🔁":"cyclearrows","🔄":"cyclearrows","🔃":"cyclearrows","🔀":"swap","➰":"rubberband","➿":"rubberband","🀄":"dragon","🃏":"games",
-    "♟":"chessrook","⬆":"arrowup","⬇":"download","➡":"symarrow","⬅":"arrowleft","🔽":"arrowdown","🔼":"arrowup","⏫":"arrowup","🇨🇴":"flagcolombia",
+    "♟":"chessrook","⬆":"arrowup","⬇":"traydown","➡":"symarrow","⬅":"arrowleft","🔽":"arrowdown","🔼":"arrowup","⏫":"arrowup","🇨🇴":"flagcolombia",
     "🇮🇳":"flagindia","🇪🇸":"flagspain","🇦🇺":"flagaustralia","🇳🇿":"flagnewzealand","🇲🇦":"flagmorocco","🇨🇺":"flagcuba","🇨🇳":"flagchina","🇲🇾":"flagmalaysia",
     "🇲🇽":"flagmexico","🇨🇦":"flagcanada","🇹🇭":"flagthailand","🇵🇬":"flagpng","🛒":"trolley","🎚":"level","🛝":"slide","♨":"hotsprings","💥":"crash","👯":"dance",
     "🪥":"toothbrush","🎣":"fish","🙃":"happy","⛱":"umbrella","🛢":"oil","🛞":"wheel",
@@ -111,7 +111,7 @@
     "brain":"brain","bug":"bug","building-bank":"museum","bulb":"bulb","calculator":"calculator","cell":"cell","chart-bar":"data","chart-line":"chartup",
     "check":"symtick","chevron-down":"arrowdown","chevron-right":"symarrow","chevron-up":"arrowup","circle":"ring","circle-check":"symtick",
     "circuit-battery":"battery","circuit-bulb":"bulb","clock":"clock","cloud-rain":"rainy","compass":"compass","confetti":"celebrate","crown":"crown",
-    "cube":"cube","device-gamepad-2":"videogame","dice":"dice","divide":"divide","dna-2":"dna","download":"download","droplet":"water",
+    "cube":"cube","device-gamepad-2":"videogame","dice":"dice","divide":"divide","dna-2":"dna","download":"traydown","droplet":"water",
     "droplet-half":"water","ear":"ears","equal":"equals","eye":"eyes","eye-off":"hide","file-text":"paper","fish":"fish","flag":"flag",
     "flag-3":"finishline","flame":"fire","flask":"testtube","flower":"flower","folders":"folder","gauge":"gauge","grain":"wheat",
     "hand-finger-right":"sympoint","headphones":"headphones","heart":"heart","heartbeat":"heartrate","help-circle":"symask","hierarchy-2":"foodchain",
@@ -132,10 +132,10 @@
   // an emoji, then its variation selector / skin tone / gender sign if any
   const RE = new RegExp('(' + keys.map(esc).join('|') + ')(?:\uFE0F|[\u{1F3FB}-\u{1F3FF}])*(?:\u200D[\u2640\u2642]\uFE0F?)?', 'gu');
   // arrows and marks are typography inside sentences and sums, but icons on buttons, chips and menus: drawn there only
-  const U = { '→': 'symarrow', '←': 'arrowleft', '↑': 'arrowup', '↓': 'arrowdown', '✕': 'symcross', '☰': 'menubars', '▶': 'play', '◀': 'arrowleft', '⬇': 'download', '↻': 'cyclearrows', '↺': 'cyclearrows', '⛶': 'fullscreen' };
+  const U = { '→': 'symarrow', '←': 'arrowleft', '↑': 'arrowup', '↓': 'arrowdown', '✕': 'symcross', '☰': 'menubars', '▶': 'play', '◀': 'arrowleft', '⬇': 'traydown', '↻': 'cyclearrows', '↺': 'cyclearrows', '⛶': 'fullscreen' };
   const URE = /[→←↑↓✕☰▶◀⬇↻↺⛶]\uFE0F?/gu, UI = 'button,a.btn,.btn,.chip,.qkind,[role="button"],[role="tab"],nav,.tab,.pill';
   const name = e => E[e.replace(/\uFE0F/g, '')] || U[e.replace(/\uFE0F/g, '')] || null;
-  const SAY = { cyclearrows: 'arrows in a circle', gradcap: 'graduation cap', magnifier: 'magnifying glass', hotdrink: 'hot drink', strawcup: 'cup with a straw', cricketbat: 'cricket bat', housefly: 'fly', computermouse: 'computer mouse', panbalance: 'balance', potplant: 'plant in a pot', sprig: 'plant', trireddown: 'red triangle' };
+  const SAY = { cyclearrows: 'arrows in a circle', gradcap: 'graduation cap', magnifier: 'magnifying glass', hotdrink: 'hot drink', strawcup: 'cup with a straw', cricketbat: 'cricket bat', housefly: 'fly', computermouse: 'computer mouse', panbalance: 'balance', potplant: 'plant in a pot', sprig: 'plant', trireddown: 'red triangle', traydown: 'download' };
   const say = n => SAY[n] || n.replace(/^sym/, '').replace(/^flag(.+)/, 'flag of $1').replace(/^sq/, 'square ').replace(/^dot/, 'dot ').replace(/^(heart|diamond)(?!empty)(.+)/, '$2 $1');   // what a screen reader says
   const has = s => typeof s === 'string' && (RE.lastIndex = 0, RE.test(s));
   const hasU = s => typeof s === 'string' && (URE.lastIndex = 0, URE.test(s));

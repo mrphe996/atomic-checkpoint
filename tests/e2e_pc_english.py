@@ -44,7 +44,7 @@ try:
         gaps = tick('#pcq2 .pcgaps > span'); ok(gaps == ['ok 1. lived', 'no 2. then', 'ok 3. are'], f'N11 every gap has its tick {gaps}')
         pts = tick('#pcq3 .pcpoints > li'); ok([x[:2] for x in pts] == ['ok', 'ok', 'no', 'ok', 'ok'], f'N12 every point of the writing has its tick {pts}')
         pg.locator('#pcq1 .lstn-show').click(); ok('tent by the lake' in pg.locator('#pcq1 .lstn-words').inner_text(), 'N13 the words of the recording are shown after handing in'); shot('result')
-        areas = pg.locator('.pcarea b').all_inner_texts(); ok(areas == ['Listening', 'Reading', 'Writing'], f'N14 marks by area {areas}')
+        areas = pg.locator('#pcAreas .wk span').all_inner_texts(); ok(areas == ['Listening', 'Reading', 'Writing'], f'N14 marks by area {areas}')
         for page, want in (('pcd', ['The Listening section (2 marks) is not on this paper', 'sections on this paper is 8', 'Section B · Reading']), ('pcms', ['Maximum mark: 8', 'One mark for each point', 'Let\'s meet at the station at ten'])):
             pg.evaluate(f"location.hash='{page}-{PID}'"); pg.wait_for_selector('.pcprint', timeout=15000); pg.wait_for_timeout(900); body = pg.inner_text('.pcprint').replace('\u2019', "'")
             ok(all(w in body for w in want), f'N15 {page}: ' + ', '.join(w for w in want if w not in body) if not all(w in body for w in want) else f'N15 {page}: everything is on the printed page'); shot(page)
