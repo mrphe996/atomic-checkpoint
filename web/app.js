@@ -526,8 +526,8 @@
     payCheck();
     // a plan about to end, or ended: say so on the home page (plans do not renew by themselves)
     const planEnd = (() => { if (isGuest()) return; const now = Date.now(), en = Core.S.enrolments || [];
-      const soon = en.filter(e => (e.status || 'active') === 'active' && e.expires_at && Date.parse(e.expires_at) - now < 14 * 864e5).sort((a, b) => Date.parse(a.expires_at) - Date.parse(b.expires_at))[0];
-      const ended = en.some(e => e.status === 'expired');
+      const soon = en.filter(e => TestRules.running(e) && e.expires_at && Date.parse(e.expires_at) - now < 14 * 864e5).sort((a, b) => Date.parse(a.expires_at) - Date.parse(b.expires_at))[0];
+      const ended = Core.expiredCourses().length;
       if (!(soon || ended) || Core.orgStudent()) return;   // a school renews for its students
       return el('div', { class: 'banner info', id: 'planEnd', role: 'status' }, el('b', {}, soon ? T2('Gói học kết thúc ngày ', 'Your plan ends on ') + new Date(soon.expires_at).toLocaleDateString(LOC) + '. ' : T2('Gói học đã kết thúc. ', 'Your plan has ended. ')),
         soon ? T2('Gói không tự gia hạn. Tiến độ được giữ nguyên và bạn chọn gói mới sau ngày đó. ', 'It does not renew by itself; your progress is kept, and you can choose a new plan then. ') : T2('Tiến độ của bạn được giữ nguyên. ', 'Your progress is kept. '), el('a', { href: '#plans' }, T2('Xem các gói', 'See the plans'))); })();
@@ -4981,7 +4981,7 @@
       if (p.order && !back && s !== 'PAID') return;   // an order nobody has paid: looked at again on the next visit
       if (back && !i && (!p.order || s === 'PAID')) toast('Payment received – opening your course…');
       const rows = await Backend.enrolments(p.lid).catch(() => null);
-      if (rows && p.stages.every(k => rows.some(r => String(r.stage) === String(k) && (r.status || 'active') === 'active'))) { Backend.cardPending(null); return welcomePaid(p.stages, p.term, rows); }
+      if (rows && p.stages.every(k => rows.some(r => String(r.stage) === String(k) && TestRules.running(r)))) { Backend.cardPending(null); return welcomePaid(p.stages, p.term, rows); }
       await new Promise(r => setTimeout(r, 5000)); }
   }
   // one device at a time (learner accounts): a log-in elsewhere removes this device's session; notice it within ~20 s, on coming back to the tab,

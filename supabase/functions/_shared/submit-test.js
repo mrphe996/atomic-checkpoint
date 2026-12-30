@@ -10,8 +10,7 @@ const stageOf = unit => Number((String(unit).match(/^stage(\d+)/) || [0, 0])[1])
 export async function hasStage(learner, unit, f) {
   const s = stageOf(unit); if (!s) return true;   // one stage per learner: only the courses they bought (sign-up no longer opens a course for free)
   try { await db('rpc/expire_if_idle', { method: 'POST', body: { p_learner: learner.id } }, f); } catch (e) { }   // a year without study closes bought courses
-  const e = await db(`enrolments?learner_id=eq.${learner.id}&stage=eq.${s}&status=eq.active&select=stage`, {}, f);
-  return !!(e && e.length);
+  return (await db(`enrolments?learner_id=eq.${learner.id}&stage=eq.${s}&select=status,expires_at`, {}, f) || []).some(Rules.running);
 }
 // the free units of the learner's own stage may be tried without a plan, the Unit Test too
 export const mayTry = (learner, unit) => Rules.isFreeUnit(unit) && Rules.mayTry(learner, stageOf(unit));
@@ -34,8 +33,9 @@ export async function isTester(learnerId, f) {
 // sent: the same answers sent twice are answered before the rules of a new sitting.
 export async function gate(user, learner, learnerId, unit, form, pack, f, sent = () => null) {
   const tester = await isTester(learnerId, f), no = (error, more) => ({ no: [409, { error, ...more }] });
-  // courses are bought once (no subscription): access is the learner's active enrolment
-  if (!mayTry(learner, unit) && !(await hasStage(learner, unit, f)) && !tester && !(await isStaff(user.id, f))) return { no: [402, { error: 'not_enrolled' }] };
+  // courses are bought once (no subscription): access is the learner's active enrolment. A plan that ends in the middle of a test does not take the answers away: the paper that is open may go on and be handed in
+  const open = async () => { const r = await db(`test_starts?learner_id=eq.${learnerId}&unit=eq.${unit}&form=eq.${encodeURIComponent(form)}&select=started_at`, {}, f); return !!(r && r[0]) && Date.now() - Date.parse(r[0].started_at) < ((pack.final ? pack.minutes : Rules.UNIT_MINUTES) * 60 + Rules.GRACE_S) * 1000; };
+  if (!mayTry(learner, unit) && !(await hasStage(learner, unit, f)) && !tester && !(await isStaff(user.id, f)) && !(await open())) return { no: [402, { error: 'not_enrolled' }] };
   // Maths Challenge: a paper practised question by question (solutions seen) cannot then be sat as a timed paper
   if (isChallenge(unit) && pack.papers[form] && await practised(learnerId, unit, form, f)) return no('practised');
   const prev = await db(`attempts?learner_id=eq.${learnerId}&unit=eq.${unit}&order=n.asc`, {}, f), last = prev[prev.length - 1];

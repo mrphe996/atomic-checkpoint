@@ -18,6 +18,8 @@
   const FREE_UNITS = [1, 3], isFreeUnit = unit => FREE_UNITS.includes(Number((/^stage\d+-unit(\d+)$/.exec(String(unit || '')) || [])[1]));
   // course: 7 Science, 17 Mathematics, 27 English. Only the learner's own Stage; a school's student has the subjects of the school only
   const mayTry = (learner, course) => course % 10 === (learner.stage || 7) && !learner.org_id;
+  // a plan runs until its end and not until the row says "expired": the job that writes this comes once an hour (PLAN-END-01). The page and the servers of the tests and papers ask here, the film gate asks public.media_access, which says the same
+  const running = e => (e.status || 'active') === 'active' && !(Date.parse(e.expires_at) <= Date.now());
 
   // another Stage opens with 70 % of the practice and of the Unit Tests (api: have >= ceil(need * 0.7)): counted, never compared as a rounded percentage; pct is only for the page (MOVE-ON-01)
   const MOVE_ON = 70, moveOn = (done, total) => ({ ok: total > 0 && done * 100 >= total * MOVE_ON, left: Math.max(0, Math.ceil(total * MOVE_ON / 100) - done), pct: total ? Math.min(100, Math.floor(done * 100 / total)) : 0 });
@@ -104,5 +106,5 @@
   }
   const isFinal = unit => /-(final|cp)$|^ch-/.test(String(unit));   // ch-*: Maths Challenge papers
 
-  return { paperMax, bySection, PASS, MAX, UNIT_MINUTES, GRACE_S, OPEN_UNITS, isOpen, FREE_UNITS, isFreeUnit, mayTry, FINAL_LEVEL, isPass, MOVE_ON, moveOn, missingForTest, pickRemediation, finalize, finalizeFinal, isFinal, mark, solutions, nextForm, pts, xpOfState, xpTotal, xpForLevel, levelOf };
+  return { paperMax, bySection, PASS, MAX, UNIT_MINUTES, GRACE_S, OPEN_UNITS, isOpen, FREE_UNITS, isFreeUnit, mayTry, running, FINAL_LEVEL, isPass, MOVE_ON, moveOn, missingForTest, pickRemediation, finalize, finalizeFinal, isFinal, mark, solutions, nextForm, pts, xpOfState, xpTotal, xpForLevel, levelOf };
 });

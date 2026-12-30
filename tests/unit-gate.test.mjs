@@ -116,14 +116,19 @@ const PEOPLE = {   // the learner who stands before course g (none: a visitor), 
   'another subject of the Stage bought': [g => ({ stage: g % 10, enrol: plan(mate(g)) }), FREE],
   'another Stage bought': [g => ({ stage: off(g), enrol: plan(off(g)) }), FIRST],
   'the plan has run out': [g => ({ stage: g % 10, enrol: plan(g, 'expired', -3) }), FREE],
+  // the job that writes "expired" into the row comes once an hour (PLAN-END-01)
+  'the plan ended five minutes ago': [g => ({ stage: g % 10, enrol: plan(g, 'active', -5 / 1440) }), FREE],
+  'the plan ended five minutes ago, another subject still runs': [g => ({ stage: g % 10, enrol: plan(g, 'active', -5 / 1440).concat(plan(mate(g))) }), FREE],
+  'a plan without an end': [g => ({ stage: g % 10, enrol: [{ stage: g, status: 'active', method: 'admin' }] }), ALL],
   "a school's learner, a subject of the school": [g => ({ stage: g % 10, org_id: 5, enrol: plan(g) }), ALL],
   "a school's learner, another subject": [g => ({ stage: g % 10, org_id: 5, enrol: plan(mate(g)) }), FIRST],
   "a school's learner, the licence has ended": [g => ({ stage: g % 10, org_id: 5, enrol: plan(g, 'expired', -3) }), FIRST],
+  "a school's learner, the licence ended five minutes ago": [g => ({ stage: g % 10, org_id: 5, enrol: plan(g, 'active', -5 / 1440) }), FIRST],
   'a tester': [g => ({ stage: off(g), tester: true }), ALL]
 };
 const TOK = 'Bearer x.' + Buffer.from(JSON.stringify({ iss: vars.SUPABASE_URL + '/auth/v1' })).toString('base64url') + '.s';
-const net = who => async (url, { body } = {}) => { const [t, q = ''] = url.split('/').pop().split('?'), on = ((who || {}).enrol || []).filter(e => e.status === 'active'), give = x => ({ ok: true, json: async () => x, text: async () => JSON.stringify(x) });   // media_access: as in supabase/migrations/20261215000600_media_access.sql
-  return give({ user: () => ({ id: PARENT }), learners: () => [{ id: KID, stage: who.stage, org_id: who.org_id || null }], testers: () => (who.tester ? [{ learner_id: KID }] : []), enrolments: () => on.filter(e => q.includes(`&stage=eq.${e.stage}&`)), media_access: () => !!who.tester || on.some(e => e.stage === JSON.parse(body).p_stage), test_starts: () => [{ started_at: days(0) }] }[t]?.() || []); };
+const net = (who, clocks = []) => async (url, { method, body } = {}) => { const [t, q = ''] = url.split('/').pop().split('?'); if (t === 'test_starts' && method === 'POST') clocks.push({ started_at: days(0), ...JSON.parse(body) }); const on = ((who || {}).enrol || []).filter(e => e.status === 'active'), give = x => ({ ok: true, json: async () => x, text: async () => JSON.stringify(x) });   // media_access: as in supabase/migrations/20261215000600_media_access.sql
+  return give({ user: () => ({ id: PARENT }), learners: () => [{ id: KID, stage: who.stage, org_id: who.org_id || null }], testers: () => (who.tester ? [{ learner_id: KID }] : []), enrolments: () => (who.enrol || []).filter(e => q.includes(`&stage=eq.${e.stage}&`)), media_access: () => !!who.tester || on.some(e => e.stage === JSON.parse(body).p_stage && !(Date.parse(e.expires_at) <= Date.now())), test_starts: () => clocks.filter(c => q.includes(`unit=eq.${c.unit}&`)) }[t]?.() || []); };
 for (const [name, [make, rule]] of Object.entries(PEOPLE)) { let lessons = 0, open = 0, tests = 0; const wrong = [];
   for (const g of base.Core.STAGES) { const who = make(g), D = JSON.parse(JSON.stringify(D0)), l = Object.values(D.accounts)[0].learners[0], f = net(who);
     if (who) { Object.assign(l, { stage: who.stage, org_id: who.org_id }); D.enrol = { [l.id]: who.enrol || [] }; D.admin = { testers: who.tester ? { [l.id]: true } : {} }; } else D.session = null;
@@ -136,5 +141,10 @@ for (const [name, [make, rule]] of Object.entries(PEOPLE)) { let lessons = 0, op
       say(`Unit Test ${u.n}`, whole, !['guest', 'paywall'].includes(Core.testState(st).state), s === 200 || !shut.includes(o.error), !shut.includes(demo));
       say(`book ${u.n}`, whole, !Core.unitLock(), await may(`books/${key}.pdf`)); if (g < 10) say(`experiment film ${u.n}`, whole || u.n === 1, !Core.unitLock() || u.n === 1, await may(`xp/${key}-guide.mp4`)); } }   // the guide film of the first experiment is on the home page: everybody may see it
   check(!wrong.length, `${name}: ${open} of ${lessons} lessons and ${tests} Unit Tests are open, the same on the page, at the film gate and at both servers; ${wrong.length} differ${wrong.length ? ' · ' + wrong.slice(0, 2).join(' · ') : ''}`); }
+// the plan ends in the middle of a test: the paper that is open goes on after a reload and is handed in, no other one starts (PLAN-END-01)
+{ const D = { stage: 8, enrol: plan(18, 'active', -5 / 1440) }, unit = 'stage18-unit02', clock = min => [{ started_at: days(-min / 1440), unit, form: 'A' }], req = body => ({ method: 'POST', headers: { authorization: 'Bearer x' }, body: { learnerId: KID, unit, form: 'A', ...body } });
+  setUnits({ [unit]: { content: { sections: [], paras: {} }, papers: { A: paper } } });
+  const tries = async clocks => { const f = net(D, clocks), g = async (u, o = {}) => (u.endsWith('/attempts') && o.method === 'POST' ? { ok: true, text: async () => JSON.stringify([{ id: 'a1', created_at: days(0), ...JSON.parse(o.body) }]) } : f(u, o)); const [a] = await start(req({}), g), [b, o] = await handle(req({ answers: { t1: 0 }, clientKey: 'k' }), g); return `${a} ${b}${o.error ? ' ' + o.error : ''}`; };
+  const got = [await tries(clock(10)), await tries(clock(60)), await tries([])]; check(got.join(' · ') === '200 201 · 402 402 not_enrolled · 402 402 not_enrolled', `a plan that ends in the middle of a test: opened 10 minutes ago ${got[0]}, an hour ago ${got[1]}, never opened ${got[2]}`); }
 console.log(`${n - bad}/${n} passed`);
 if (process.env.LIB) console.log(bad, 'answers differ from what this branch wants'); else assert.equal(bad, 0);

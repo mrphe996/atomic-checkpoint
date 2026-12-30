@@ -280,11 +280,11 @@
   const levelOf = g => g % 10;
   const subjectKeys = lv => [lv, 10 + lv, 20 + lv].filter(k => STAGES.includes(k));
   const learnerStage = () => { const st = cur(); return (st && st.learner && st.learner.stage) || 7; };
-  const myCourses = () => (S.enrolments || []).filter(e => (e.status || 'active') === 'active').map(e => e.stage);   // bought and still open (not expired / refunded)
+  const myCourses = () => (S.enrolments || []).filter(TestRules.running).map(e => e.stage);   // bought and still open (not expired / refunded)
   // the 1-year plan opens Tutor Camday and speaking with the Tutor (server: has_tutor)
   const orgStudent = () => { const st = cur(); return !!(st && st.learner && st.learner.org_id); };   // a school's student: no prices, no checkout
-  const hasTutor = () => !!S.tester || (S.enrolments || []).some(e => (e.status || 'active') === 'active' && e.term === '12m' && (!e.expires_at || Date.parse(e.expires_at) > Date.now()));
-  const expiredCourses = () => (S.enrolments || []).filter(e => e.status === 'expired').map(e => e.stage);
+  const hasTutor = () => !!S.tester || (S.enrolments || []).some(e => TestRules.running(e) && e.term === '12m');
+  const expiredCourses = () => (S.enrolments || []).filter(e => e.status !== 'refunded' && !TestRules.running(e)).map(e => e.stage);
   // the free units of a subject the learner has not bought are open to try (the terms, "Try it free")
   const mayTry = g => !!(S.current && !S.guest) && STAGES.includes(g) && !stageLocked(g) && TestRules.mayTry(cur().learner, g);
   // free plan: a signed-in learner studying a course they have not bought (staff and testers see everything)

@@ -9,6 +9,7 @@ const SUBJECT = g => (g >= 21 ? 'English as a second language (Cambridge Primary
 const LEVEL = n => (n <= 3 ? 'a child aged about 6 to 8: use very short, simple sentences'
   : n <= 6 ? 'a child aged about 9 to 11: use short, simple sentences' : 'a student aged about 12 to 14: use clear, short paragraphs');
 const TEST_HOURS = 3;   // a test started within this many hours and not handed in keeps the tutor closed
+const runs = e => !e.expires_at || Date.parse(e.expires_at) > Date.now();   // the row says "active" until the hourly job has passed (PLAN-END-01)
 
 export async function handle(auth, body, env, f = fetch) {
   const key = env('ANTHROPIC_API_KEY'); if (!key) return [200, { via: 'none', reason: 'off' }];
@@ -31,9 +32,9 @@ export async function handle(auth, body, env, f = fetch) {
   if (!(await may(db, lid, 'ai_text'))) return [200, { via: 'none', reason: 'consent' }];
   const [en, tester] = await Promise.all([db(`enrolments?learner_id=eq.${lid}&status=eq.active&select=stage,term,expires_at`), db(`testers?learner_id=eq.${lid}&select=learner_id`)]);
   if (!tester.length) {
-    if (!en.some(x => x.stage === stage)) return [200, { via: 'none', reason: 'not_enrolled' }];
+    if (!en.some(x => x.stage === stage && runs(x))) return [200, { via: 'none', reason: 'not_enrolled' }];
     // Tutor Camday belongs to the 1-year plan (any of the learner's courses), not to the 6-month one
-    if (!en.some(x => x.term === '12m' && (!x.expires_at || Date.parse(x.expires_at) > Date.now()))) return [200, { via: 'none', reason: 'plan' }];
+    if (!en.some(x => x.term === '12m' && runs(x))) return [200, { via: 'none', reason: 'plan' }];
   }
 
   const since = new Date(Date.now() - TEST_HOURS * 36e5).toISOString();
@@ -119,7 +120,7 @@ async function working(user, b, env, db, key, f) {
   if (!mine.length) return [403, { error: 'not_your_learner' }];
   if (!(await may(db, lid, 'ai_photo'))) return [200, { via: 'none', reason: 'consent' }];
   const [en, tester] = await Promise.all([db(`enrolments?learner_id=eq.${lid}&status=eq.active&select=stage,term,expires_at`), db(`testers?learner_id=eq.${lid}&select=learner_id`)]);
-  if (!tester.length && !en.some(x => x.term === '12m' && (!x.expires_at || Date.parse(x.expires_at) > Date.now()))) return [200, { via: 'none', reason: 'plan' }];
+  if (!tester.length && !en.some(x => x.term === '12m' && runs(x))) return [200, { via: 'none', reason: 'plan' }];
   const q = await publicQ(b.unit, String(b.qid || ''), env, f); if (!q) return [404, { error: 'unknown_question' }];
   if ((await daily(db, user, 'photo:*')) >= Number(env('WORKING_DAILY') || 15)) return [200, { via: 'none', reason: 'limit' }];
   const system = 'You are a kind, exact maths and science teacher for learners aged 9–14 (Cambridge Primary / Lower Secondary). ' +
