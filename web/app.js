@@ -4454,8 +4454,8 @@
           el('button', { class: 'btn ghost', type: 'button', id: 'plBack', onclick: i ? go(() => P.i--) : closeQuiz }, '← Back'),
           el('button', { class: 'btn primary', type: 'button', id: 'plNext', onclick: go(() => { if (last) mark(); else P.i++; }) }, last ? 'See my results' : 'Next question', el('span', { class: 'arr' }, ' →'))));
       } else if (P.phase === 'few') {
-        const R = P.res, open1 = P.qs.findIndex(x => x.s === 'blank');
-        T.append(el('h1', { id: 'plFew' }, `${SUBJ_NAME(P.k)}: no result yet`), el('p', {}, `You answered ${P.qs.length - R.blank - R.lost} of ${P.qs.length} questions. Half of them are needed for a result.`), ...plNotes(R),
+        const R = P.res, open1 = P.qs.findIndex(x => x.s === 'blank'), n = P.qs.length, said = n - R.blank - R.lost;
+        T.append(el('h1', { id: 'plFew' }, `${SUBJ_NAME(P.k)}: no result yet`), el('p', {}, said * 2 < n ? `You answered ${said} of ${n} questions. Half of them are needed for a result.` : `Only ${R.units.length} of ${R.units.length + R.unsure.length} units could be checked. Half of them are needed for a result.`), ...plNotes(R),
           el('div', { class: 'btnrow between' }, el('button', { class: 'btn ghost', type: 'button', id: 'plGo', onclick: () => done(lv) }, again ? 'Back to the dashboard' : `Choose my Stage ${lv} plan`),
             open1 >= 0 ? el('button', { class: 'btn primary', type: 'button', id: 'plOn', onclick: () => { P.i = open1; P.phase = 'test'; draw(); } }, 'Go on with the open questions') : el('button', { class: 'btn primary', type: 'button', id: 'plAgain', onclick: () => start(P.k) }, 'Take the quiz again')));
       } else if (P.phase === 'result') {

@@ -143,5 +143,12 @@ with sync_playwright() as p:
             pg.evaluate('__ans(true)'); pg.evaluate(GONE) if i in lost else pg.click('#plNext')
         pg.wait_for_selector('#plScore'); say.append((pg.inner_text('#plAdvice'), pg.inner_text('.plbox-body'))); pg.click('#plAgain'); pg.wait_for_selector('#plNext', timeout=30000)
     ok(all('that was checked is secure' in a and 'Every Stage' not in a and 'Not checked this time: Unit 1.' in t for a, t in say[:2]), f'Q24 Two or all questions of Unit 1 lost, the rest right: no word that every unit is secure ({say[0][0]})')
-    ok('Every Stage 8 unit is secure' in say[2][0] and 'Not checked' not in say[2][1], f'Q25 Every question shown and right: every unit is secure ({say[2][0]})'); ok(not errs, 'Q26 No page errors ' + '; '.join(errs[:3])); b.close()
+    ok('Every Stage 8 unit is secure' in say[2][0] and 'Not checked' not in say[2][1], f'Q25 Every question shown and right: every unit is secure ({say[2][0]})'); 
+    pg.click('#plClose'); pg.wait_for_timeout(300); pg.click('.modal button.primary') if pg.query_selector('.modal') else None
+    pg.wait_for_selector('#plSkip'); pg.evaluate("(() => { const P = StudyCore.quizPick; StudyCore.quizPick = (...a) => P(...a).map(l => l.filter(q => ['mcq', 'num'].includes(q.type)).concat(l)); })()")   # questions the test can answer come first
+    n = start_quiz(pg, 18)
+    for i in range(n): pg.evaluate('__ans(true)'); pg.evaluate(GONE) if i % 2 == 0 else pg.click('#plNext')
+    pg.wait_for_selector('#plScore,#plFew'); t = pg.inner_text('.plbox-body')
+    ok(pg.query_selector('#plFew') is not None and pg.query_selector('#plAdvice') is None and f'Only 0 of {n // 2} units could be checked' in t and pg.query_selector('#plAgain') is not None, f'Q26 One question lost in every unit of Maths 8, the other answered ({n // 2} of {n}): no unit is judged, so there is no result and no advice')
+    ok(not errs, 'Q27 No page errors ' + '; '.join(errs[:3])); b.close()
 f = [l for l in LOG if l.startswith('FAIL')]; print(f'{len(LOG)-len(f)}/{len(LOG)} passed'); sys.exit(1 if f else 0)

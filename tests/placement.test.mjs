@@ -47,6 +47,7 @@ test('PLACE-MARK-01: only a wrong or an open answer counts against a learner, ne
   assert.deepEqual(R('bbb', 'rbb'), [17, false, '1:0/3=0 2:1/3=33', 5, 0, []], 'one answer in six is no result');
   assert.deepEqual(R('rrr', 'bbb'), [50, true, '1:3/3=100 2:0/3=0', 3, 0, []], 'half of the questions answered');
   assert.deepEqual(R('xxx', 'xxx'), [0, false, '', 0, 6, [1, 2]]);
+  assert.deepEqual([R('rx', 'rx')[1], R('rr', 'rx', 'rx')[1], R('rr', 'rx')[1], R('rr', 'rr', 'rx', 'xx')[1]], [false, false, true, true], 'half of the units have to be judged, too (PLACE-COVER-01)');
   assert.deepEqual(R('rrrww'), [60, true, '1:3/5=60', 0, 0, []], '60 % is secure');
   const half = n => SC.quizResult(rows(...Array.from({ length: 9 }, (_, i) => [0, 1, 2].map(j => (i * 3 + j < n ? 'r' : 'w')).join('')))).pct;
   assert.deepEqual([half(13), half(14)], [48, 52], 'the two sides of 50 %');

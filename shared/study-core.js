@@ -104,12 +104,12 @@
     return slots.map(l => { const m = mix(l), k = m.findIndex(q => !met.has(lesson(q))); if (k > 0) m.unshift(...m.splice(k, 1)); met.add(lesson(m[0])); return m; });
   }
   // rows: [{ n, t, s }], s = right, wrong, blank (left open) or lost (a sound or a picture did not come, or it could not be marked: neither for nor against the learner).
-  // A unit is judged by two questions or more, a quiz when half of its questions are answered (PLACE-MARK-01)
+  // A unit is judged by two questions or more, a quiz when half of its questions are answered (PLACE-MARK-01) and half of its units are judged (PLACE-COVER-01)
   function quizResult(rows) {
     const by = {}, count = s => rows.filter(r => r.s === s).length, blank = count('blank'), lost = count('lost'), valid = rows.length - lost;
     for (const r of rows) { const u = by[r.n] = by[r.n] || { n: r.n, t: r.t, right: 0, total: 0 }; if (r.s !== 'lost') u.total++; if (r.s === 'right') u.right++; }
     const all = Object.values(by).sort((a, b) => a.n - b.n), units = all.filter(u => u.total > 1); units.forEach(u => { u.pct = Math.round(u.right / u.total * 100); });
-    return { units, pct: valid ? Math.round(count('right') / valid * 100) : 0, blank, lost, unsure: all.filter(u => u.total < 2).map(u => ({ n: u.n, t: u.t })), enough: (valid - blank) * 2 >= rows.length && valid > 0 };
+    return { units, pct: valid ? Math.round(count('right') / valid * 100) : 0, blank, lost, unsure: all.filter(u => u.total < 2).map(u => ({ n: u.n, t: u.t })), enough: valid > 0 && (valid - blank) * 2 >= rows.length && units.length * 2 >= all.length };
   }
   return { GAP, DAILY, day, missed, strengths, targets, cards, dueToday, grade, today, addDay, run, freeze, together, filmPart, oneAnswer, quizAsk, quizSlots, quizPick, quizResult };
 });
