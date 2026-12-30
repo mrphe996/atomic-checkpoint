@@ -1,7 +1,7 @@
 /* Camday — Science Stage 7. Views and routing (v3: student accounts, guest mode, server marking).
    Visual language: Camday Cambridge Science Design System v3. */
 (function () {
-  const { el, esc } = QE;
+  const { el, en, esc } = QE;   // en: words of the course, which stay English on a translated page
   let C, st;
   // The leaderboard is switched off (the user asked to remove it). Set to true to bring back the page, nav link, dashboard card and settings switch.
   const LEADERBOARD = false;
@@ -69,22 +69,27 @@
   const LANG = (() => { let l = ''; try { l = localStorage.getItem('camday.lang') || ''; } catch (e) { } return LANGS[l] ? l : 'en'; })();   // English unless the visitor picked another language (the browser language is not used)
   const T2 = (vi, en) => (LANG === 'vi' ? vi : en), LOC = LANG === 'vi' ? 'vi-VN' : 'en-GB', DLOC = LANG === 'en' ? 'en-GB' : LANG === 'vi' ? 'vi-VN' : LANG;   // one language on a screen: Vietnamese where the page is Vietnamese, English everywhere else (ONE-LANG-01)
   let DICT = null, PATS = [], trBusy = false; const TRC = new Map();
-  const SKIP = '.a4, .qp, .opt, .opts, .why > :not(b), .lsteps .why, .stepwhy, .notes, .reader, .tmsg, .cap span, .trans, [data-notr], script, style, svg, textarea, input, code, .katex';
+  const SKIP = 'script, style, svg, textarea, input, code, .katex';
+  // the words of the course stay English: what QE.en draws (data-notr) and these older classes; data-tr is a word of the interface inside such a box. The nearest mark counts (COURSE-EN-01)
+  const OWN = '.a4, .qp, .opt, .opts, .why > :not(b), .lsteps .why, .stepwhy, .notes, .reader, .tmsg, .cap span, .trans, [data-notr]';
+  const own = e => { const x = e.closest('[data-tr], ' + OWN); return x && !x.matches('[data-tr]'); };
+  const named = t => ((Core.INDEX || {}).units || []).some(u => u.t === t || (u.sections || []).some(x => x.t === t));   // the name of a unit or lesson, inside a sentence of the interface too: "Lesson 2.6 · Time"
+  const byPart = s => (/ [·›] /.test(s) ? s.split(/( [·›] )/).map((x, i) => (i % 2 || named(x) ? x : trText(x) || x)).join('') : s);   // "Section 3.1 · Video", "Unit 3 › 3.1 › Practice": each part has a row of its own
   function trText(raw) {
     if (TRC.has(raw)) return TRC.get(raw);
     let v = DICT.t[raw] || null;
-    if (!v) for (const [re, tr] of PATS) { const m = re.exec(raw); if (m) { let i = 0; v = tr.replace(/\{(\d?)\}/g, (_, k) => { const x = m[(k === '' ? i++ : +k) + 1] || ''; return DICT.t[x] || (/^(Cambridge |Science |Mathematics |English )*(\(ESL\) |as a Second Language )?Stage \d/.test(x) && trText(x)) || x; }); break; } }   // a name inside a sentence is translated too when it has a row
-    if (!v && / [·›] /.test(raw)) { const p = raw.split(/( [·›] )/), t = p.map((x, i) => (i % 2 ? null : trText(x))); if (t.some(Boolean)) v = p.map((x, i) => t[i] || x).join(''); }   // "Section 3.1 · Video", "Unit 3 › 3.1 › Practice": each part has a row of its own
+    if (!v) for (const [re, tr] of PATS) { const m = re.exec(raw); if (m) { let i = 0; v = tr.replace(/\{(\d?)\}/g, (_, k) => { const x = m[(k === '' ? i++ : +k) + 1] || ''; return named(x) ? x : DICT.t[x] || (/^(Cambridge |Science |Mathematics |English )*(\(ESL\) |as a Second Language )?Stage \d|^Unit \d+$/.test(x) && trText(x)) || byPart(x); }); break; } }   // a name inside a sentence is translated too when it has a row
+    if (!v && byPart(raw) !== raw) v = byPart(raw);
     if (!v) { const m = /^([^\p{L}\p{N}“"(]+ )?(.+?)( [^\p{L}\p{N}”")]+)?$/u.exec(raw), x = m && (m[1] || m[3]) && trText(m[2]); if (x) v = (m[1] || '') + x + (m[3] || ''); }   // "▶ Watch", "Try it at home →": a sign in front or behind is not part of the row
-    TRC.set(raw, v); return v;
+    TRC.set(raw, v); if (v) TRC.set(v, v); return v;   // a translation is not translated again
   }
   const TR = t => (DICT && trText(t)) || t;
   function trDom() {
     trBusy = false; if (!DICT || /^(admin|staff|teacher)/.test(location.hash.slice(1))) return;
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
-    while ((n = w.nextNode())) { const p = n.parentElement; const raw = n.nodeValue.trim(); if (!raw || raw.length < 2 || !/[A-Za-z]/.test(raw) || !p || p.closest(SKIP)) continue;
-      const v = trText(raw.replace(/\s+/g, ' ')); if (v) { n.nodeValue = n.nodeValue.replace(raw, v); p.dir = 'auto'; } }
-    document.querySelectorAll('[placeholder], [aria-label], [title]').forEach(e => ['placeholder', 'aria-label', 'title'].forEach(at => { const o = e.getAttribute(at); const v = o && /[A-Za-z]/.test(o) && trText(o); if (v) e.setAttribute(at, v); }));
+    while ((n = w.nextNode())) { const p = n.parentElement; const raw = n.nodeValue.trim(); if (!raw || raw.length < 2 || !/[A-Za-z]/.test(raw) || !p || p.closest(SKIP) || own(p)) continue;
+      const v = trText(raw.replace(/\s+/g, ' ')); if (v && v !== raw) { n.nodeValue = n.nodeValue.replace(raw, v); p.dir = 'auto'; } }
+    document.querySelectorAll('[placeholder], [aria-label], [title]').forEach(e => ['placeholder', 'aria-label', 'title'].forEach(at => { const o = e.getAttribute(at); const v = o && /[A-Za-z]/.test(o) && trText(o); if (v && v !== o && !own(e)) e.setAttribute(at, v); }));   // the same value written again wakes the observer again, without end (TR-LOOP-01)
   }
   async function loadLang() {
     if (LANG === 'en') return;
@@ -93,7 +98,7 @@
       new MutationObserver(() => { if (!trBusy) { trBusy = true; requestAnimationFrame(trDom); } }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['placeholder', 'aria-label', 'title'] }); } catch (e) { DICT = null; }
   }
   // small: a flag and two letters, for a visitor in the header, in the phone menu and on the home page; the list it opens has the full names. The one with the id stands in the footer
-  const langPick = small => { const sel = el('select', { id: small ? null : 'langPick', 'aria-label': 'Language', onchange: () => { try { localStorage.setItem('camday.lang', sel.value); } catch (e) { } location.reload(); } },
+  const langPick = small => { const sel = el('select', { id: small ? null : 'langPick', 'aria-label': TR('Language'), onchange: () => { try { localStorage.setItem('camday.lang', sel.value); } catch (e) { } location.reload(); } },
     ...Object.entries(LANGS).map(([k, v]) => el('option', { value: k, lang: k }, flag(k) + v))); sel.value = LANG;
     return el('label', { class: 'langpill' + (small ? ' small' : ''), 'data-notr': '' }, small ? el('b', { 'aria-hidden': 'true' }, flag(LANG) + LANG.toUpperCase()) : null, sel); };
   /* light / dark switch (new design only): the choice is remembered on this device */
@@ -282,10 +287,10 @@
     content.sections.forEach(s => {
       const lock = here ? Core.secLock(st, s) : Core.seqLock(content, ss, s, Core.unitId(n)), done = Core.secDone(ss, s), vd = Core.videoDone(ss, s), rl = Core.reqLeft(ss, s).length;
       sn.append(el('div', { class: 'sh' + (lock ? ' locked' : '') }, lock ? '🔒 ' : done ? '✓ ' : '', `${s.id} ${s.title}`));
-      const link = (r, label, ok) => el('a', { href: '#' + r, class: route === r ? 'on' : '' }, el('span', { class: 'st' + (ok ? ' ok' : '') }, ok ? '✓' : ''), label);
+      const link = (r, label, ok) => el('a', { href: '#' + r, class: route === r ? 'on' : '' }, el('span', { class: 'st' + (ok ? ' ok' : '') }, ok ? '✓' : ''), ...[].concat(label));
       if (lock && lock.paywall) sn.append(el('div', { class: 'why' }, lock.reason));
       else if (lock) sn.append(el('div', { class: 'why' }, lock.reason), Core.TAP ? '' : link('ws-' + R(s.id), 'Worksheet', (ss.ws || []).includes(s.id)));
-      else sn.append(...[link('v-' + R(s.id), Core.isRead(s) ? 'Read' : 'Watch', vd), link('ex-' + R(s.id), 'Practice', rl === 0), (g => g ? link('gr-' + R(s.id), `Grammar · ${g.name}`, g.qs.every(q => ((ss.items || {})[q.id] || {}).done)) : null)(gramOf(s)), s.lab ? link('lab-' + R(s.id), '🧪 Experiment', !!((ss.labs || {})[s.id] || {}).v && !!(((ss.labs || {})[s.id] || {}).v || {}).done) : null, secGameWords(s).length ? link('gm-' + R(s.id), '🎮 Word games', !!((ss.games || {})[s.id])) : null, Core.TAP ? null : link('ws-' + R(s.id), 'Worksheet', (ss.ws || []).includes(s.id))].filter(Boolean));   // no worksheets in ESL Stage 1
+      else sn.append(...[link('v-' + R(s.id), Core.isRead(s) ? 'Read' : 'Watch', vd), link('ex-' + R(s.id), 'Practice', rl === 0), (g => g ? link('gr-' + R(s.id), ['Grammar · ', en('span', {}, g.name)], g.qs.every(q => ((ss.items || {})[q.id] || {}).done)) : null)(gramOf(s)), s.lab ? link('lab-' + R(s.id), '🧪 Experiment', !!((ss.labs || {})[s.id] || {}).v && !!(((ss.labs || {})[s.id] || {}).v || {}).done) : null, secGameWords(s).length ? link('gm-' + R(s.id), '🎮 Word games', !!((ss.games || {})[s.id])) : null, Core.TAP ? null : link('ws-' + R(s.id), 'Worksheet', (ss.ws || []).includes(s.id))].filter(Boolean));   // no worksheets in ESL Stage 1
     });
     const passed = !!(st.results || {})[Core.unitId(n)], xp = window.CamExp && CamExp.get(Core.unitId(n));
     if (xp) sn.append(el('a', { href: here ? '#xp' : '#u-' + n, class: route === 'xp' && here ? 'on' : '', onclick: here ? null : e => { e.preventDefault(); Core.switchUnit(n).then(() => go('xp')); } }, el('span', { class: 'st' + ((ss.exp || {}).done ? ' ok' : '') }, (ss.exp || {}).done ? '✓' : '🧪'), 'Unit experiment'));
@@ -314,7 +319,7 @@
       out.innerHTML = ''; const q = norm(inp.value.trim()); if (q.length < 2) return;
       const hits = items().filter(it => norm(it.t + ' ' + it.sub).includes(q)).slice(0, 8);
       if (!hits.length) { out.append(el('p', { class: 'muted tsnone' }, 'Nothing found. Try another word.')); return; }
-      hits.forEach(it => out.append(el('button', { type: 'button', class: 'tsit', role: 'option', onclick: () => open(it) }, el('span', { class: 'tsk' }, { unit: '📘', lesson: '▶', word: '🔤' }[it.k]), el('span', {}, el('b', {}, it.t), el('small', {}, it.sub)))));
+      hits.forEach(it => out.append(el('button', { type: 'button', class: 'tsit', role: 'option', onclick: () => open(it) }, el('span', { class: 'tsk' }, { unit: '📘', lesson: '▶', word: '🔤' }[it.k]), el('span', {}, en('b', {}, it.t), el('small', {}, it.sub)))));
     });
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') { const b = out.querySelector('.tsit'); if (b) b.click(); } if (e.key === 'Escape') { inp.value = ''; out.innerHTML = ''; } });
     box.append(inp, out); return box;
@@ -484,7 +489,7 @@
           el('button', { class: 'btn small primary', type: 'button', onclick: () => goNext(m) }, !buy ? 'Go there' : m.route === 'plans' ? 'See the plans' : 'Sign up free', el('span', { class: 'arr' }, ' →'))); })));
   }
   function subbar(cls, ...kids) { const s = document.getElementById('sub'); s.className = 'subbar ' + (cls || ''); s.append(el('div', { class: 'subbar-in' }, ...kids)); }
-  const roomBar = (title, ...more) => subbar('', el('a', { class: 'back', href: '#u-' + Core.UNO, title: C.unit.title }, `← Unit ${Core.UNO}`), el('span', { class: 'ttl' }, title), ...more);
+  const roomBar = (title, ...more) => subbar('', el('a', { class: 'back', href: '#u-' + Core.UNO, title: C.unit.title, 'data-notr': '' }, '←', el('span', { 'data-tr': '' }, `Unit ${Core.UNO}`)), el('span', { class: 'ttl' }, title), ...more);
   const secPct = s => { const n = s.req.length || 1; return ((Core.videoDone(st, s) ? 1 : 0) * 0.3 + (n - Math.min(n, Core.reqLeft(st, s).length)) / n * 0.7) * 100; };   // Core has 8–15 questions by stage
   const unitPct = () => { const p = C.sections.reduce((a, s) => a + secPct(s), 0) / C.sections.length; return Math.round(Core.passed(st) ? 100 : p * 0.9); };
   // Practice counts on every screen: PracticeLevels.progress (required = Core, the completion and unlock rule; the rest optional)
@@ -552,14 +557,14 @@
     const pics = C.sections.map((s, i) => W ? Islands.thumb(W, isle[i]) : cover(s)), pic = after ? Art.svg(ts.state === 'passed' ? 'trophy' : 'ticket', 120) : pics[C.sections.indexOf(cur)];
     const next = el('section', { class: 'dcont', 'aria-label': 'Continue learning', onclick: e => { if (e.target.closest('a,button')) return; resume(); } },
       dpic('dthumb', pic || (cur.lv ? `<img src="${cur.lv.poster}" alt="">` : '')),
-      el('div', { class: 'dcont-txt' }, el('small', {}, after ? `Unit ${U}` : started ? 'Carry on with' : 'Start with'), el('h2', {}, after ? after : [el('b', {}, cur.id), ' ' + cur.title]),
+      el('div', { class: 'dcont-txt' }, el('small', {}, after ? `Unit ${U}` : started ? 'Carry on with' : 'Start with'), el('h2', {}, after ? after : [el('b', {}, cur.id), ' ', en('span', {}, cur.title)]),
         after ? null : el('ol', { class: 'dsteps' }, ...steps.map(([d, t]) => el('li', { class: d ? 'ok' : null }, t))), curLock ? el('p', { class: 'dc-lock' }, '🔒 ' + curLock.reason) : null),
       el('div', { class: 'dcont-act' }, el('button', { class: 'btn gold', type: 'button', id: 'resumeBtn', onclick: started ? resume : () => go('v-' + R(cur.id)) }, svgI(I.play, 16, '#222', 2.6), started ? (vs.pos > 1 && !cur.lesson && !Core.videoDone(st, cur) ? `Resume at ${fmt(vs.pos)}` : 'Continue learning') : 'Start learning'),
         el('a', { class: 'btn', href: '#ex-' + R(cur.id) }, `Practice ${cur.id}`)));
     const stops = C.sections.map((s, i) => { const lk = Core.secLock(st, s), dn = Core.secDone(st, s); return { id: s.id, name: s.title, say: `${s.id} ${s.title}: ${TR(status(s)[1])}`, pic: pics[i], img: (s.lv || {}).poster, state: lk ? 'shut' : dn ? 'done' : s === cur ? 'here' : 'open',
       href: '#' + (lk ? 'u-' + U : (Core.videoDone(st, s) ? 'ex-' : 'v-') + R(s.id)), L: isle[i] }; })
       .concat({ test: true, name: TR(`Unit Test ${U}`), sub: ts.state === 'passed' ? Math.round(R0.pct || 100) + '%' : TR(`${TestRules.UNIT_MINUTES} minutes`), say: TR(`Unit Test ${U}`), href: isGuest() ? '#signup' : ts.state === 'passed' ? '#result' : '#tests', state: ts.state === 'passed' ? 'done' : after ? 'here' : ts.state === 'guest' || ts.state === 'paywall' ? 'shut' : 'open' });
-    const way = el('div', { class: 'dh-way' }), lv = Core.levelOf(Core.STAGE), draw = () => { const w = way.clientWidth; if (!w || w === draw.w) return; draw.w = w; way.innerHTML = Islands.trail(Core.STAGE, stops, { W: w, cast: W ? '' : castOf(lv)[Core.STAGE >= 20 ? 2 : Core.STAGE >= 10 ? 1 : 0], ticket: Art.svg('ticket', 96) }); hero.classList.toggle('tall', way.offsetHeight > 270); };
+    const way = en('div', { class: 'dh-way' }), lv = Core.levelOf(Core.STAGE), draw = () => { const w = way.clientWidth; if (!w || w === draw.w) return; draw.w = w; way.innerHTML = Islands.trail(Core.STAGE, stops, { W: w, cast: W ? '' : castOf(lv)[Core.STAGE >= 20 ? 2 : Core.STAGE >= 10 ? 1 : 0], ticket: Art.svg('ticket', 96) }); hero.classList.toggle('tall', way.offsetHeight > 270); };
     const hero = el('section', { class: 'dhero' + (!T ? ' sq' : T.pat === 'stars' ? ' night' : ''), id: 'homeBand' }); if (T) hero.innerHTML = Islands.sea(Core.STAGE, 1240, 380); m.append(hero);
     hero.append(el('div', { class: 'dh-l' }, el('small', {}, isGuest() ? 'Learning as a guest' : new Date().toLocaleDateString(DLOC, { weekday: 'long', day: 'numeric', month: 'long' })), el('h1', {}, isGuest() ? 'Welcome to Camday' : `${greet}, ${st.alias}`), el('p', {}, line), next),
       el('div', { class: 'dh-r' }, el('div', { class: 'dh-h' }, el('h2', {}, `Unit ${U} · ${C.unit.title}`), el('a', { href: '#stage-' + Core.STAGE }, 'View all units')), way));
@@ -593,13 +598,13 @@
       return out.length ? out : p.done < p.total ? [`Extra practice: ${p.done} of ${p.total}`] : ['Everything done']; };
     const lessons = el('section', { class: 'card dbx dtable' }, dhead('📘', `Lessons of Unit ${U}`, el('a', { href: '#u-' + U, class: 'ul' }, `Open Unit ${U}`)),
       el('div', { class: 'drows' }, ...C.sections.map(s => { const [c, t] = status(s), p = Math.round(secPct(s));
-        return el('a', { class: 'drow ' + c, href: Core.secLock(st, s) ? '#u-' + U : (Core.videoDone(st, s) ? '#ex-' : '#v-') + R(s.id) }, el('b', { class: 'dr-n' }, s.id), el('span', { class: 'dr-t' }, el('b', {}, s.title), el('small', {}, ...todo(s).flatMap((x, i) => [i ? ' · ' : '', x]))),
+        return el('a', { class: 'drow ' + c, href: Core.secLock(st, s) ? '#u-' + U : (Core.videoDone(st, s) ? '#ex-' : '#v-') + R(s.id) }, el('b', { class: 'dr-n' }, s.id), el('span', { class: 'dr-t' }, en('b', {}, s.title), el('small', {}, ...todo(s).flatMap((x, i) => [i ? ' · ' : '', x]))),
           el('span', { class: 'dr-p' }, el('span', { class: 'pbar', 'aria-hidden': 'true' }, el('i', { style: `width:${p}%` })), el('small', {}, p + '%')), el('span', { class: 'status ' + c }, t)); })));
     /* the whole course: a passport with a stamp for each unit passed */
     const US = Core.INDEX.units.filter(u => u.ready), res = u => (st.results || {})[u.id || Core.unitId(u.n)], got = US.filter(res).length, shut = u => (isGuest() || Core.freeMode()) && !Core.canOpen(`${u.n}.1`);
     const pass = el('section', { class: 'card dbx dpass', id: 'passCard' }, dhead('🧭', Core.stageLabel(), el('span', { class: 'tcount' }, `${got} of ${US.length} units passed`)),
       el('ol', { class: 'stamps', style: `--c:${Math.ceil(US.length / Math.ceil(US.length / 9))}` }, ...US.map(u => { const r = res(u), here = u.n === U, x = (Core.S.states || {})[u.id || Core.unitId(u.n)], go1 = !r && !here && x && Object.keys(x.items || {}).length, lk = !r && shut(u);
-        return el('li', { class: r ? 'won' : here ? 'here' : lk ? 'shut' : '' }, el('a', { href: '#u-' + u.n, title: u.t }, el('span', { class: 'st-i' }, unitIcon(u.n), lk ? el('i', { 'aria-hidden': 'true' }, '🔒') : null), r ? el('strong', {}, Math.round(r.pct) + '%') : null, el('b', {}, `Unit ${u.n}`), el('small', {}, u.t), el('em', {}, r ? 'Passed' : here ? 'You are here' : lk ? 'With a plan' : go1 ? 'In progress' : 'Not started'))); })));
+        return el('li', { class: r ? 'won' : here ? 'here' : lk ? 'shut' : '' }, el('a', { href: '#u-' + u.n }, el('span', { class: 'st-i' }, unitIcon(u.n), lk ? el('i', { 'aria-hidden': 'true' }, '🔒') : null), r ? el('strong', {}, Math.round(r.pct) + '%') : null, el('b', {}, `Unit ${u.n}`), en('small', { title: u.t }, u.t), el('em', {}, r ? 'Passed' : here ? 'You are here' : lk ? 'With a plan' : go1 ? 'In progress' : 'Not started'))); })));
     /* level, badges, right first time */
     const li = Core.levelInfo(), best = bestStreak(st.days), goal = [7, 30, 100].find(n => best < n) || 100, ans = Object.entries(statesNow()).filter(([k]) => k.startsWith(`stage${Core.STAGE}-`)).flatMap(([, x]) => Object.values((x && x.items) || {})).filter(r => r && r.done), first = ans.filter(r => r.ok && (r.tries || 1) === 1).length;
     const mini = (pic, title, sub, pct) => el('div', { class: 'lb-row' }, dpic('lb-i', pic), el('span', {}, el('b', {}, title), el('span', { class: 'pbar', 'aria-hidden': 'true' }, el('i', { style: `width:${pct}%` })), el('small', {}, sub)));
@@ -613,7 +618,7 @@
     const objs = Object.entries(C.objectives).map(([k, o]) => { const qs = C.sections.flatMap(s => PracticeLevels.practiceList(s).map(x => x.q)).filter(q => q.obj === k); const tried = qs.filter(q => (st.items[q.id] || {}).done); const first = tried.filter(q => st.items[q.id].ok && (st.items[q.id].tries || 1) === 1).length;
       return { k, t: o.t, n: tried.length, pct: tried.length ? Math.round(first / tried.length * 100) : null }; }).filter(o => o.n >= 2 && o.pct < 80).sort((a, b) => a.pct - b.pct).slice(0, 3);
     const revise = el('section', { class: 'card dbx' }, dhead('🎯', 'Worth revising'),
-      ...(objs.length ? objs.map(o => el('div', { class: 'wrev' }, el('span', { class: 'wt' }, el('span', {}, o.t), el('b', {}, o.pct + '%')), el('div', { class: 'pbar warn' }, el('i', { style: `width:${o.pct}%` })))) : [el('p', { class: 'muted' }, ans.length ? 'Nothing to repair in this unit so far. Keep going!' : 'Answer a few questions and we will show the ideas worth revising here.')]),
+      ...(objs.length ? objs.map(o => el('div', { class: 'wrev' }, el('span', { class: 'wt' }, en('span', {}, o.t), el('b', {}, o.pct + '%')), el('div', { class: 'pbar warn' }, el('i', { style: `width:${o.pct}%` })))) : [el('p', { class: 'muted' }, ans.length ? 'Nothing to repair in this unit so far. Keep going!' : 'Answer a few questions and we will show the ideas worth revising here.')]),
       el('button', { class: 'btn small', type: 'button', id: 'tileWrong', onclick: () => wl.length ? startDrill('Redo wrong answers', wl, 'wrong') : go('topic') }, wl.length ? `Redo ${wl.length} question${wl.length === 1 ? '' : 's'} you got wrong` : 'Revise by learning objective'),
       el('a', { class: 'ul', href: '#profile' }, 'See full report →'));
     // the leaderboard, while it is switched on
@@ -630,7 +635,7 @@
     const here = pass.querySelector('.here'), strip = here && here.parentNode; if (strip) requestAnimationFrame(() => { strip.scrollLeft = here.offsetLeft - strip.clientWidth / 2 + here.offsetWidth / 2; });
   }
   // the head of a box on the home page, a drawing in its own colours, and a ring with a number
-  const dpic = (cls, svg) => Object.assign(el('span', { class: cls, 'aria-hidden': 'true' }), { innerHTML: svg });
+  const dpic = (cls, svg) => Object.assign(en('span', { class: cls, 'aria-hidden': 'true' }), { innerHTML: svg });
   const dhead = (icon, title, side) => el('div', { class: 'db-h' }, el('span', { class: 'db-i', 'aria-hidden': 'true' }, icon), el('h2', {}, title), side || null);
   const dring = (pct, word) => el('div', { class: 'dring', style: `--p:${pct}` }, el('span', {}, el('b', {}, pct + '%'), el('small', {}, word)));
   // ---- exam estimate (Checkpoint at Stages 6 and 9, end-of-stage test otherwise) and a revision plan to the chosen sitting ----
@@ -773,7 +778,7 @@
               el('small', {}, t.done ? 'Unit Test passed' : late ? el('b', {}, `Was due ${fmt(h.due)}`) : `Pass the Unit Test by ${fmt(h.due)}`, h.note ? ` · ${h.note}` : '')),
             el('span', { class: 'tgo', 'aria-hidden': 'true' }, t.done ? '✓' : '›'))); }
         const [href, icon, c, title, sub] = t.k === 'review' ? ['#review', 'repeat', 3, 'Review cards', t.done ? 'Done for today' : t.n === 1 ? '1 card' : `${t.n} cards`]
-          : t.k === 'unit' ? ['#u-' + t.u.n, null, 0, `Study Unit ${t.u.n}`, t.u.t]
+          : t.k === 'unit' ? ['#u-' + t.u.n, null, 0, `Study Unit ${t.u.n}`, en('span', {}, t.u.t)]
           : ['#target', 'target-arrow', 1, 'Target practice', t.done ? 'Done for today' : `10 questions · ${tg.map(u => `Unit ${u.n}`).join(', ')}`];
         return el('li', { class: t.done ? 'done' : '', style: `--d:${ti}` }, el('a', { href, class: 'trow' }, icon ? icTile(icon, c) : unitIcon(t.u.n),
           el('span', { class: 'tt' }, el('b', {}, title), el('small', {}, sub)),
@@ -800,13 +805,13 @@
     for (const [k, t, rng] of BANDS) { const g = rows.filter(r => r.band === k); if (!g.length) continue;
       list.append(el('section', { class: 'card swgroup ' + k }, el('div', { class: 'swgh' }, el('h2', {}, t), el('small', { class: 'muted' }, rng)),
         ...g.map((r, j) => el('a', { href: '#u-' + r.n, class: 'swrow ' + r.band, style: `--d:${j}` }, unitIcon(r.n),
-          el('span', { class: 'swname' }, el('span', {}, el('b', {}, `Unit ${r.n}`), ' ', r.t),
+          el('span', { class: 'swname' }, el('span', {}, el('b', {}, `Unit ${r.n}`), ' ', en('span', {}, r.t)),
             el('small', { class: 'muted' }, r.test != null ? `Unit Test ${r.test}%` : '', r.test != null && r.done ? ' · ' : '', r.done ? `${r.done} practice questions` : '')),
           el('span', { class: 'swbar', 'aria-hidden': 'true' }, el('i', { style: `width:${r.score}%` })),
           el('b', { class: 'swpct' }, `${r.score}%`))))); }
     const none = rows.filter(r => r.band === 'none');
     if (none.length) list.append(fold('Not started yet', 'Practise 5 questions or take the Unit Test to get a score',
-      el('div', { class: 'swnone' }, ...none.map(r => el('a', { href: '#u-' + r.n }, unitIcon(r.n), el('span', {}, el('b', {}, `Unit ${r.n}`), ' ', r.t))))));
+      el('div', { class: 'swnone' }, ...none.map(r => el('a', { href: '#u-' + r.n }, unitIcon(r.n), el('span', {}, el('b', {}, `Unit ${r.n}`), ' ', en('span', {}, r.t)))))));
   }
   async function viewTarget() {
     const m = $main(); if (Core.freeMode()) { m.append(guestWall('Target practice comes with the full course')); return; }
@@ -883,7 +888,7 @@
       let q = null; try { q = qIn(await packOf(a), b); } catch (e) { }
       if (!q || !markable(q)) { rev[k] = { b: 6, d: 0 }; saveRev(rev); return next(); }   // the question was changed or cannot be marked here: the card retires
       const u = unitOf(a) || {}, rec = { tries: 0 }, qhost = el('div', { class: 'qcard revq' });
-      const sh = shell(el('span', { class: 'revsrc' }, u.n ? unitIcon(u.n) : null, u.n ? `Unit ${u.n}` : '', ' ', el('small', {}, u.t || '')), box0, qhost); host.append(sh);
+      const sh = shell(el('span', { class: 'revsrc' }, u.n ? unitIcon(u.n) : null, u.n ? `Unit ${u.n}` : '', ' ', en('small', {}, u.t || '')), box0, qhost); host.append(sh);
       QE.practice(q, qhost, { rec, free: true, seed: st.id + 'rev', onCheck: onCheck(sh.firstChild, q, rec), save: () => { }, onDone: () => { if (rec.graded) return; rec.graded = true; const c = save(k, !!rec.ok && rec.tries === 1);
         sh.firstChild.append(el('div', { class: 'revfoot' }, after(c), el('button', { type: 'button', class: 'btn primary', id: 'revNext', onclick: leave }, i >= keys.length ? 'Finish' : 'Next card'))); } });
     };
@@ -939,7 +944,7 @@
   function gramVideo(s, g) {
     const V = g.v || s.lv; st.grpos = st.grpos || {};
     const v = el('video', { controls: true, playsinline: true, preload: 'metadata', poster: V.poster || null, 'aria-label': g.label || `Grammar video: ${g.name}`, style: 'width:100%;border-radius:12px;background:#000' });
-    const cap = el('p', { class: 'cap', style: 'margin:6px 0 0', hidden: !!V.burned }); let last = 0;
+    const cap = en('p', { class: 'cap', style: 'margin:6px 0 0', hidden: !!V.burned }); let last = 0;
     const load = () => setVideo(v, V, `#t=${g.from},${g.to}`), gone = pageRetry(v, load, 'film'); load();
     v.addEventListener('loadedmetadata', () => { const p = st.grpos[s.id]; v.currentTime = p > g.from && p < g.to - 1 ? p : g.from; });
     v.addEventListener('timeupdate', () => { const t = v.currentTime;
@@ -950,10 +955,10 @@
     return el('div', { class: 'grvid' }, box, gone, cap, g.kid ? null : el('small', { class: 'muted' }, `From the lesson ${s.id} video · ${fmt(g.from)}–${fmt(g.to)}`));
   }
   function gramPanel(s, g, open) {
-    return el('details', { class: 'card rdbox grbox', id: 'grPanel', open: open ? '' : null }, el('summary', {}, el('b', {}, `Grammar · ${g.name}`)),
+    return el('details', { class: 'card rdbox grbox', id: 'grPanel', open: open ? '' : null }, el('summary', {}, el('b', {}, 'Grammar · ', en('span', {}, g.name))),
       g.from != null ? gramVideo(s, g) : null,
-      g.rule ? el('p', { style: 'font-size:17px;margin:10px 0 6px' }, g.rule) : null,
-      g.ex.length ? el('ul', { style: 'margin:0 0 6px;padding-left:20px' }, ...g.ex.map(x => el('li', {}, x))) : null);
+      g.rule ? en('p', { style: 'font-size:17px;margin:10px 0 6px' }, g.rule) : null,
+      g.ex.length ? en('ul', { style: 'margin:0 0 6px;padding-left:20px' }, ...g.ex.map(x => el('li', {}, x))) : null);
   }
   function learningPath() {
     const box = el('div', { class: 'path4' }), next = C.sections.find(s => !Core.secLock(st, s) && !Core.secDone(st, s));
@@ -969,7 +974,7 @@
       const tiles = el('div', { class: 'u4tiles' },
         tile(vd ? 'ok' : ansStops ? 'go' : '', Core.isRead(s) ? '📖' : '▶', Core.isRead(s) ? 'Read the lesson' : 'Watch', vd ? vlen + ' ✓' : ansStops ? `${ansStops} of ${s.stops.length} pauses · ${fmt(vs.pos || 0)}` : vlen, '#v-' + R(s.id), !!lock),
         tile(reqDone === s.req.length ? 'ok' : reqDone || pracDone ? 'go' : '', reqDone === s.req.length ? '✓' : s.vocab ? (C.unit.young ? '🎧' : '🎤') : '✎', s.vocab ? (C.unit.young ? 'Listen & practise' : 'Listen, say & practise') : 'Practice', C.freeTaster ? `${reqDone}/${s.req.length} ${REQW()}` : FOUR() ? `${pracDone}/${P4.total} in 4 levels · ${reqDone}/${s.req.length} required` : `${s.prac.filter(q => (st.items[q.id] || {}).done).length}/${s.prac.length} · ${reqDone}/${s.req.length} Core`, '#ex-' + R(s.id), !!lock || !Core.practiceOpen(st, s), reqDone && reqDone < s.req.length ? el('span', { class: 'u4mini' }, el('i', { style: `width:${reqDone / s.req.length * 100}%` })) : null),
-        (() => { const g = gramOf(s); if (!g) return null; const d = g.qs.filter(q => (st.items[q.id] || {}).done).length; return tile(d === g.qs.length ? 'ok' : d ? 'go' : '', '🔤', 'Grammar', `${g.name} · ${d}/${g.qs.length}${PracticeLevels.counts(g.qs[0].id) ? '' : ' · optional'}`, '#gr-' + R(s.id), !!lock); })(),
+        (() => { const g = gramOf(s); if (!g) return null; const d = g.qs.filter(q => (st.items[q.id] || {}).done).length; return tile(d === g.qs.length ? 'ok' : d ? 'go' : '', '🔤', 'Grammar', [en('span', {}, g.name), ` · ${d}/${g.qs.length}${PracticeLevels.counts(g.qs[0].id) ? '' : ' · optional'}`], '#gr-' + R(s.id), !!lock); })(),
         s.lab ? (() => { const L = (st.labs || {})[s.id] || {}; const vdn = !!(L.v || {}).done, hdn = !!(L.h || {}).done; return tile(vdn && hdn ? 'ok' : vdn || hdn ? 'go' : '', '🧪', 'Experiment', vdn && hdn ? 'Lab + home ✓' : vdn ? 'Lab ✓ · try it at home' : 'Virtual lab + at home', '#lab-' + R(s.id), !!lock); })()
           : Core.TAP ? null : tile(st.ws.includes(s.id) ? 'ok' : '', '🖨', 'Worksheet', st.ws.includes(s.id) ? 'Printed' : 'Print only', '#ws-' + R(s.id), !!lock),
         Core.IS_ESL ? (() => { const sp = (st.speak || {})[s.id]; return tile(sp ? 'ok' : '', '🎤', 'Speaking', sp ? `${sp.n} talk${sp.n === 1 ? '' : 's'} · best ${'★'.repeat(sp.best)}` : 'Talk with the tutor', '#sp-' + R(s.id), !!lock); })() : null,
@@ -978,7 +983,7 @@
       box.append(el('article', { class: 'u4topic' + (state === 'done' ? ' done' : state === 'go' ? ' cur' : ''), id: 'topic-' + R(s.id) },
         el('div', { class: 'u4num', 'aria-hidden': 'true' }, done ? '✓' : s.id),
         el('div', { class: 'u4tt' }, el('h3', { 'data-notr': '' }, el('span', { class: 'sr-only' }, s.id + ' '), s.title), el('span', { class: 'u4st ' + pill[0] }, pill[1])),
-        lock && !lock.paywall ? el('p', { class: 'd' }, '🔒 ' + lock.reason) : s === next ? el('p', { class: 'd' }, s.objs.map(o => C.objectives[o].t).join(' ')) : null,
+        lock && !lock.paywall ? el('p', { class: 'd' }, '🔒 ' + lock.reason) : s === next ? en('p', { class: 'd' }, s.objs.map(o => C.objectives[o].t).join(' ')) : null,
         lock ? lock.paywall && s === C.sections.find(x => (Core.secLock(st, x) || {}).paywall) ? el('div', { class: 'u4foot' }, el('span', {}, lock.reason), el('a', { class: 'btn small gold', href: '#' + lock.route }, lock.guest ? 'Sign up free' : 'See plans')) : null : tiles));
     });
     return box;
@@ -1007,7 +1012,7 @@
     const nobj = Object.keys(C.objectives).length, sec = Object.keys(C.objectives).filter(objSecure).length, pct = unitPct();
     const studied = Core.unitSeconds(Core.UNO);
     const UW = window.Islands && Islands.world(Core.STAGE), step = (href, id, t) => el('a', { href, id }, t);
-    m.append(band({ id: 'unitBand', small: `Cambridge ${Core.stageName(Core.STAGE)}, Unit ${Core.UNO} of ${Core.unitCount()}`, title: el('span', { 'data-notr': '' }, C.unit.title), sub: C.unit.blurb || '',
+    m.append(band({ id: 'unitBand', small: `Cambridge ${Core.stageName(Core.STAGE)}, Unit ${Core.UNO} of ${Core.unitCount()}`, title: el('span', { 'data-notr': '' }, C.unit.title), sub: C.unit.blurb ? en('span', {}, C.unit.blurb) : '',
       mid: [nums([statCard('📚', `≈ ${estH(C.est || Core.estMinutes(Core.UNO))}`, 'estimated time'), statCard('⏱', hrs(studied), Core.passed(st) ? 'completed in' : 'studied so far'), statCard('🎯', `${sec} / ${nobj}`, 'objectives secure')]),
         el('div', { class: 'bd-prog' }, el('div', { class: 'pbar' + (pct === 100 ? ' ok' : ''), role: 'img', 'aria-label': `Unit progress ${pct}%` }, el('i', { style: `width:${pct}%` })), el('b', {}, pct + '%'))],
       act: el('button', { class: 'btn gold', type: 'button', id: 'unitNext', onclick: () => goNext(nx) }, nx.label),
@@ -1020,7 +1025,7 @@
           : el('div', { class: 'btnrow', style: 'margin:0' }, hasNotes() ? el('button', { class: 'btn primary small', type: 'button', id: 'readSite', onclick: () => openReader(C.sections[0].id) }, '📖 Read on screen') : null,
           el('a', { class: 'btn small', id: 'readPdf', href: C.unit.read, target: '_blank', rel: 'noopener', download: '', onclick: () => Backend.track('read_pdf', { learner: st.id, unit: Core.UNIT }) }, '⬇ Download PDF'))) : null,
       Core.IS_MATHS ? challengeCard() : null].filter(Boolean));
-    m.append(fold('What you will learn', `${sec} of ${nobj} secure`, el('ul', { class: 'u4objs objs' }, ...Object.entries(C.objectives).map(([k, o]) => el('li', { class: objSecure(k) ? 'ok' : '' }, o.t)))));
+    m.append(fold('What you will learn', `${sec} of ${nobj} secure`, el('ul', { class: 'u4objs objs' }, ...Object.entries(C.objectives).map(([k, o]) => en('li', { class: objSecure(k) ? 'ok' : '' }, o.t)))));
   }
   /* ---------- lesson: video with pause questions ---------- */
   let activeVideo = null;
@@ -1035,11 +1040,11 @@
     const lock = Core.secLock(st, s);
     roomBar(`Lesson ${s.id} · ${s.title}`, tocBtn('☰'));
     if (lock) { m.append(lockScreen(`Section ${s.id} is locked`, lock.reason, [lock])); return; }
+    if (readLock()) s = Object.assign({}, s, { pdf: null });   // the lesson's document is a part of the unit's book: a visitor's lesson is its film, its reading and its practice (TRY-RIGHT-01)
     const xp0 = Core.xp(st); const gchip = el('span', { class: 'gchip', html: FLAME + ` ${Core.streak(st)}-day streak` });
     document.querySelector('#sub .subbar-in').append(gchip);
     const bumpXp = () => { const e = document.getElementById('lessonXp'); if (e) e.textContent = Core.xp(st) - xp0; xpTick(); };
     st.last = { route: 'v-' + R(sid) }; Core.persist();
-    if (readLock()) s = Object.assign({}, s, { pdf: null });   // the lesson's document is a part of the unit's book: a visitor's lesson is its film, its reading and its practice (TRY-RIGHT-01)
     const vs = Core.vstate(st, sid); const review = () => Core.videoDone(st, s);
     const v = el('video', { playsinline: true, preload: 'auto', poster: s.video.poster || null, 'aria-label': `Lesson ${s.id} video` }); activeVideo = v;
     v.addEventListener('play', () => { if (!v._started) { v._started = true; Backend.track('video_start', { learner: st.id, unit: Core.UNIT, sec: sid }); } });
@@ -1064,7 +1069,7 @@
     const mind = () => { clearTimeout(clock); slow = false; if (!lost && (ask || (!v.paused && !live))) clock = setTimeout(() => { slow = true; syncUi(); }, 12000); };
     const seekTo = (t, step) => { if (!has()) return; if (!step) seg = null; v.currentTime = t; };   // another place ends the part that is being watched again; five seconds with an arrow key do not
     // words on the picture for a few seconds: a line of the reading that a pause question needs
-    const fnotes = s.fnotes || [], fnote = el('div', { class: 'fnote', role: 'status', hidden: true }); player.append(fnote);
+    const fnotes = s.fnotes || [], fnote = en('div', { class: 'fnote', role: 'status', hidden: true }); player.append(fnote);
     const vfile = () => String(s.lv ? s.lv.src : s.video.src).split('?')[0].replace('media/mv/', '');
     // what the learner reads: only a missing answer is about the internet; a visitor cannot be asked to log in for a lesson that is open to visitors
     const faultOf = why => why === 'no answer' ? ['The film did not load.', 'Check the internet, then try again.'] : why === 'gate 401' && !isGuest() ? ['Please log in again.', 'Your login has ended. Your place in the lesson is saved.', 'Log in', async () => { if (await deviceCheck()) toLogin(); }]
@@ -1088,7 +1093,7 @@
     const src0 = s.video.src;
     let openStop = null, lastSave = 0, seg = null, triedBlob = false, renewed = false, on = false;   // seg: the part being watched again, { to, x } – x: the question to come back to. on: play was pressed; the browser itself stops a film whose link has run out
     player.append(qlayer);
-    const wrap = el('div', { class: 'pwrap' }, cut ? el('p', { class: 'curles' }, el('b', {}, `Current lesson ${s.id}`), ` · ${s.title}`, cut.of ? el('small', {}, cut.gram ? `This film is about “${cut.of}”. Its grammar belongs to this lesson too: ${cut.gram}. The new words of lesson ${s.id} are on the card before the film; its reading is under the film.` : `This film is about “${cut.of}”: more English for Stage ${Core.STAGE % 10}. The new words of lesson ${s.id} are on the card before the film; its reading and grammar are under the film.`) : null) : null, player, ctrl);
+    const wrap = el('div', { class: 'pwrap' }, cut ? el('p', { class: 'curles' }, el('b', {}, `Current lesson ${s.id}`), ' · ', en('span', {}, s.title), cut.of ? el('small', {}, cut.gram ? `This film is about “${cut.of}”. Its grammar belongs to this lesson too: ${cut.gram}. The new words of lesson ${s.id} are on the card before the film; its reading is under the film.` : `This film is about “${cut.of}”: more English for Stage ${Core.STAGE % 10}. The new words of lesson ${s.id} are on the card before the film; its reading and grammar are under the film.`) : null) : null, player, ctrl);
     const lessonMain = el('section', { class: 'main' }, wrap, panel, capP);
     // on a normal page the player grows so the whole question fits without scrolling inside the video
     let qro = null; const fitQ = () => { const b = qlayer.firstChild; player.style.minHeight = ''; if (!b || isFs()) return; const need = b.scrollHeight + 46; if (need > player.clientHeight) player.style.minHeight = need + 'px'; };
@@ -1105,7 +1110,7 @@
     const tabsBox = el('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Lesson panel' });
     const sideBody = el('div', { class: 'card vside' });
     const side = el('aside', { class: 'side' }, tabsBox, sideBody,
-      fold('This lesson\'s objectives', null, el('ul', { style: 'padding-left:18px;font-size:15px' }, ...s.objs.map(o => el('li', {}, C.objectives[o].t)))),
+      fold('This lesson\'s objectives', null, el('ul', { style: 'padding-left:18px;font-size:15px' }, ...s.objs.map(o => en('li', {}, C.objectives[o].t)))),
       el('div', { class: 'btnrow' }, hasMap(C) ? el('a', { class: 'btn small', href: '#map' }, '🧠 Mind map') : null, Core.TAP ? null : el('a', { class: 'btn small', href: '#ws-' + R(sid) }, '📄 Worksheet'), s.read && hasNotes() && !Core.sec(sid).read ? el('button', { class: 'btn small', type: 'button', id: 'readNotes', onclick: () => openReader(sid) }, '📖 Unit notes') : null));
     m.append(el('div', { class: 'lesson' }, lessonMain, side));
     if (Core.IS_ESL && !Core.TAP && (s.vocab || []).length) { const w = fold('Practise the new words', `${s.vocab.length} words`, wordPractice(s, st)); w.open = innerWidth > 900; m.append(w); }   // English (not Stage 1, which practices in the tap room): write, use and ask with the lesson's new words
@@ -1119,7 +1124,7 @@
         const items = s.chapters.map(c => ({ t: c[0], label: c[1], kind: 'ch' })).concat(s.stops.map((x, i) => ({ t: x.t, label: x.kind === 'say' ? `🎤 Say “${x.q.word}”` : `Pause question ${i + 1}`, kind: 'stop', x }))).sort((a, b) => a.t - b.t);
         items.forEach((c, i) => { const nextT = (items[i + 1] || { t: s.video.dur }).t; const done = c.kind === 'stop' ? Core.stopDone(st, sid, c.x) : t >= nextT - 0.2 || review(); const cur = !done && t >= c.t - 0.2;
           sideBody.append(el('button', { type: 'button', class: 'chap' + (done ? ' done' : '') + (cur ? ' cur' : '') + (c.kind === 'stop' ? ' stopq' : ''), onclick: () => seekTo(c.t + (c.kind === 'stop' ? 0 : 0.01)) },
-            el('span', { class: 'dt' }, done ? '✓' : c.kind === 'stop' ? '?' : String(s.chapters.findIndex(h => h[0] === c.t) + 1)), el('b', {}, c.label), el('small', {}, fmt(c.t)))); });
+            el('span', { class: 'dt' }, done ? '✓' : c.kind === 'stop' ? '?' : String(s.chapters.findIndex(h => h[0] === c.t) + 1)), (c.kind === 'ch' && c.label !== 'Pause question' ? en : el)('b', {}, c.label), el('small', {}, fmt(c.t)))); });
       } else if (UI.side === 'transcript') {
         // the first time through, the words stop at the next pause question, or at a question that may be skipped (c.was) until it is answered or passed: the line after it is often its answer
         const nx = review() ? null : next(), card = !review() && (s.cards || []).find(c => c.was && !(vs.stops[c.was] || {}).done && t <= c.t + 1 && (!seen.has(c) || c === cardOn)), end = Math.min(nx ? nx.t : Infinity, card ? card.t : Infinity);
@@ -1127,8 +1132,8 @@
         const box = el('div', { class: 'trans' }); lines.forEach((c, i) => { if (c[0] > end) return; const nt = (lines[i + 1] || [s.video.dur])[0]; const at = () => seekTo(c[0]); box.append(el('p', { class: t >= c[0] && t < nt ? 'cur' : '', role: 'button', tabindex: '0', onclick: at, onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); at(); } } }, el('code', {}, fmt(c[0])), ' ' + c[1])); }); sideBody.append(box, end < Infinity ? el('p', { class: 'muted', style: 'margin:8px 0 0;font-size:14px' }, 'More words open after the next ' + (card && end === card.t ? 'question: answer it or skip it.' : 'pause question.')) : '');
       } else if (UI.side === 'words') {
         sideBody.append(el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:14px' }, 'Tap ☆ to keep a word in My word book, so you can practise it later.'));
-        const lw = el('div', { class: 'wside' }); (s.vocab || []).forEach(vv => lw.append(el('div', { class: 'wsrow' }, el('button', { type: 'button', class: 'wsplay', 'aria-label': 'Listen: ' + vv.w, onclick: () => Words.say(vv) }, el('span', { class: 'we' }, vv.emoji || '🔤'), el('b', {}, vv.w)), Words.star(vv, sid))));
-        Words.list().filter(x => x.custom && x.sec === sid).forEach(x => lw.append(el('div', { class: 'wsrow' }, el('span', { class: 'wsplay' }, el('span', { class: 'we' }, x.emoji || '📝'), el('b', {}, x.w)), el('span', { class: 'muted' }, 'my word'))));
+        const lw = el('div', { class: 'wside' }); (s.vocab || []).forEach(vv => lw.append(el('div', { class: 'wsrow' }, el('button', { type: 'button', class: 'wsplay', 'aria-label': 'Listen: ' + vv.w, onclick: () => Words.say(vv) }, el('span', { class: 'we' }, vv.emoji || '🔤'), en('b', {}, vv.w)), Words.star(vv, sid))));
+        Words.list().filter(x => x.custom && x.sec === sid).forEach(x => lw.append(el('div', { class: 'wsrow' }, el('span', { class: 'wsplay' }, el('span', { class: 'we' }, x.emoji || '📝'), en('b', {}, x.w)), el('span', { class: 'muted' }, 'my word'))));
         sideBody.append(lw, Words.addForm(sid, () => drawSide()), el('a', { class: 'btn small', href: '#words', style: 'margin-top:8px' }, `📒 Open My word book (${Words.count()})`));
       } else {
         st.notes = st.notes || {}; const ta = el('textarea', { rows: 8, 'aria-label': 'My notes', placeholder: 'e.g. Root hair cell – long extension → bigger surface area → absorbs water faster.' }); ta.value = st.notes[sid] || '';
@@ -1281,7 +1286,7 @@
   const LB_ICON = { idea: '💡', example: '✏️', tip: '✅', mistake: '⚠️', method: '🧭', hook: '🚀', recall: '🔁', try: '🖊️', error: '🔍', summary: '📌', ext: '🎓' };
   // a block's label; extension blocks (k "ext", beyond the stage: owner brief §2) are optional and never count for completion (only check questions do)
   const lbLabel = b => b.k === 'ext' ? `${/^\s*preparing for igcse/i.test(b.t || '') ? 'Preparing for IGCSE' : LB_KIND.ext} · optional` : LB_KIND[b.k || 'idea'] || 'Key idea';
-  const rich = t => String(t).split(/(\*\*[^*]+\*\*)/).map(part => /^\*\*.*\*\*$/.test(part) ? el('b', {}, part.slice(2, -2)) : part);
+  const rich = t => [en('span', {}, ...String(t).split(/(\*\*[^*]+\*\*)/).map(part => /^\*\*.*\*\*$/.test(part) ? el('b', {}, part.slice(2, -2)) : part))];
   const figEl = f => { const g = f && window.AtomicFig && window.AtomicFig.get ? window.AtomicFig.get(f.kind, f) : null; return !g ? null : f.kind === 'scene' ? Object.assign(el('div', { class: 'qfig' }), { innerHTML: g.svg }) : el('div', { class: 'qfig', html: g.svg }); };   // html takes the colours of the theme; in a scene the colour is the meaning (blue water, a brown stick) (SCENE-COLOUR-01)
   // the "Spot the mistake" question: which line is the first wrong one?
   const errQ = (b, id) => ({ id, type: 'mcq', fixed: true, prompt: 'Which line is the first one that is wrong?', hint: b.hint || 'Check each line in turn. Does it follow from the line before it?',
@@ -1308,7 +1313,7 @@
     }
     if (b.qq) {
       if (live) { const host = el('div', { class: 'ltry' }); card.append(host); live(b.qq, host); }
-      else card.append(tryIt(b.qq, el('details', {}, el('summary', {}, 'Answer'), el('p', {}, QE.answerText ? QE.answerText(b.qq) : ''), b.qq.reason ? el('p', { class: 'muted' }, QE.sentences(b.qq.reason).join(' ')) : null)));
+      else card.append(tryIt(b.qq, el('details', {}, el('summary', {}, 'Answer'), en('p', {}, QE.answerText ? QE.answerText(b.qq) : ''), b.qq.reason ? en('p', { class: 'muted' }, QE.sentences(b.qq.reason).join(' ')) : null)));
     }
     return card;
   }
@@ -1400,7 +1405,7 @@
     const next = i => { if (c.qs[i + 1] && !step.children[1]) step.append(el('div', { class: 'controw' }, el('button', { class: 'btn gold big', type: 'button', onclick: () => ask(i + 1) }, 'Next question ▶'))); };
     // q.do: the learner says or writes it alone; only then come the words of q.model, or the next question with its answers
     const alone = (q, h, i) => h.append(el('p', { class: 'qp' }, q.prompt), ...(document.body.classList.contains('tiny') && ('speechSynthesis' in window) ? [el('button', { class: 'btn small ghost readq', type: 'button', onclick: () => QE.speak([q.prompt]) }, '🔊 Read to me')] : []), ...(q.fig ? [figEl(q.fig)] : []),
-      el('div', { class: 'btnrow' }, el('button', { class: 'btn primary big', type: 'button', onclick: e => { if (!q.model) return ask(i + 1); const words = el('div', { class: 'fb ok model' }, ...q.model.map((t, k) => el('p', {}, k ? t : el('b', {}, t)))); e.currentTarget.parentNode.replaceWith(words); landOn(words); next(i); } }, q.do)));
+      el('div', { class: 'btnrow' }, el('button', { class: 'btn primary big', type: 'button', onclick: e => { if (!q.model) return ask(i + 1); const words = en('div', { class: 'fb ok model' }, ...q.model.map((t, k) => el('p', {}, k ? t : el('b', {}, t)))); e.currentTarget.parentNode.replaceWith(words); landOn(words); next(i); } }, q.do)));
     // q.flash: the picture shows for so many seconds only, so the learner guesses and does not count
     const peek = (h, sec) => { const f = h.querySelector('.fig'); f.classList.add('hid'); f.before(el('div', { class: 'btnrow' }, el('button', { class: 'btn gold', type: 'button', onclick: e => { const b = e.currentTarget; f.classList.remove('hid'); b.disabled = true; setTimeout(() => { f.classList.add('hid'); b.disabled = false; b.textContent = 'Look again'; }, sec * 1000); } }, 'Show the picture'))); };
     const ask = i => { const q = c.qs[i], h = el('div'), more = step.children.length; step.replaceChildren(h); if (q.do) alone(q, h, i); else live(q, h, () => next(i)); if (q.flash) peek(h, q.flash);
@@ -1411,12 +1416,12 @@
   }
   // the words of the lesson before a film that was made for another one: a tap says the word
   const wordsCard = s => el('section', { class: 'card stop' + (Core.IS_PRIMARY ? ' kid' : ''), id: 'wordsFirst' }, el('div', { class: 'stopbar' }, el('span', { class: 'eyebrow' }, `LESSON ${s.id} · NEW WORDS`)), el('p', { class: 'qp' }, 'Learn these words first. Tap a word to hear it.'),
-    el('div', { class: 'wtiles' }, ...(s.vocab || []).map(w => el('button', { type: 'button', class: 'wtile', onclick: () => Words.say(w) }, el('span', { class: 'we', 'aria-hidden': 'true' }, w.emoji || '🔤'), el('b', {}, w.w), el('small', {}, w.def)))));
+    el('div', { class: 'wtiles' }, ...(s.vocab || []).map(w => en('button', { type: 'button', class: 'wtile', onclick: () => Words.say(w) }, el('span', { class: 'we', 'aria-hidden': 'true' }, w.emoji || '🔤'), el('b', {}, w.w), el('small', {}, w.def)))));
   // a look before a question: a picture, a short text, and model words or sentences to hear and say; the letters in [ ] are coloured (LOOK-FIRST-01)
   // or, without a picture, one or two paragraphs of the lesson's reading (READ-FIRST-01)
   function lookFirst(c, host, then) {
-    const say = t => el('button', { class: 'btn look', type: 'button', onclick: () => CamTap.say(t.replace(/[[\]]/g, '')) }, el('span', { 'aria-hidden': 'true' }, '🔊 '), el('span', {}, ...t.split(/\[(\w+)\]/).map((p, i) => (i % 2 ? el('b', { class: 'snd' }, p) : p))));
-    host.replaceChildren(...(c.fig ? [el('p', { class: 'qp' }, c.t), figEl(c.fig), el('div', { class: 'looks' + ((c.say || []).every(t => t.length < 12) ? ' words' : '') }, ...(c.say || []).map(say))] : [el('div', { class: 'readit' }, el('h3', {}, 'Read this first'), ...c.t.split('\n').map(t => el('p', {}, t)))]),
+    const say = t => en('button', { class: 'btn look', type: 'button', onclick: () => CamTap.say(t.replace(/[[\]]/g, '')) }, el('span', { 'aria-hidden': 'true' }, '🔊 '), el('span', {}, ...t.split(/\[(\w+)\]/).map((p, i) => (i % 2 ? el('b', { class: 'snd' }, p) : p))));
+    host.replaceChildren(...(c.fig ? [el('p', { class: 'qp' }, c.t), figEl(c.fig), el('div', { class: 'looks' + ((c.say || []).every(t => t.length < 12) ? ' words' : '') }, ...(c.say || []).map(say))] : [el('div', { class: 'readit' }, el('h3', {}, 'Read this first'), ...c.t.split('\n').map(t => en('p', {}, t)))]),
       el('div', { class: 'controw' }, el('button', { class: 'btn gold big', type: 'button', id: 'lookGo', onclick: () => { then(); landOn(host.querySelector('.qp')); } }, c.do || 'Now try it ▶')));
   }
   // a few seconds of another lesson's film, then the question; when that film does not come, straight to the question
@@ -1449,18 +1454,18 @@
       // 1. write the word from its meaning
       const w1 = field('Type the word', 'Type the word'), f1 = el('ul', { style: 'margin:6px 0 0;padding-left:18px' }); let tries = 0;
       const s1 = el('div', { style: 'margin-top:14px' }, el('b', {}, '1. Which word means this? Listen, then write it.'),
-        el('p', { style: 'margin:6px 0;font-size:18px' }, el('span', { style: 'font-size:30px;margin-right:8px' }, v.emoji || '📝'), '“' + v.def + '”',
+        el('p', { style: 'margin:6px 0;font-size:18px' }, el('span', { style: 'font-size:30px;margin-right:8px' }, v.emoji || '📝'), en('span', {}, '“' + v.def + '”'),
           el('button', { type: 'button', class: 'btn small ghost', style: 'margin-left:8px', onclick: () => Words.say(v) }, '🔊 Listen')), w1,
         el('button', { type: 'button', class: 'btn small primary', style: 'margin-top:8px', onclick: () => { tries++; f1.innerHTML = '';
           const ok = low(w1.value) === low(v.w); f1.append(mark(ok, ok ? 'Correct spelling!' : tries < 2 ? 'Not yet – listen again and check each letter.' : `It starts with “${v.w[0]}” and has ${v.w.length} letters.`));
-          if (!ok && tries >= 3) f1.append(el('li', {}, 'The word is: ', el('b', {}, v.w), '. Type it once more to remember it.')); } }, 'Check'), f1);
+          if (!ok && tries >= 3) f1.append(el('li', {}, 'The word is: ', en('b', {}, v.w), '. Type it once more to remember it.')); } }, 'Check'), f1);
       box.append(s1);
       // 2. the word in a sentence from the lesson
       const ex = v.ex || inText(v.w), own = inText(v.w), gs = [own, v.ask].find(x => x && x !== v.ex && rx(v.w).test(x)) || (v.ex ? null : ex);   // the gap sentence is never the example just shown
       if (v.ex && v.scene) box.append(wordScene(v));   // the example as a small animated picture story
       if (gs) { const form = gs.match(rx(v.w))[0], gap = gs.replace(form, '_____');
         const w2 = field('Missing word', 'Missing word'), f2 = el('ul', { style: 'margin:6px 0 0;padding-left:18px' });
-        box.append(el('div', { style: 'margin-top:16px' }, el('b', {}, '2. Write the missing word.'), el('p', { style: 'margin:6px 0;font-size:17px' }, gap), w2,
+        box.append(el('div', { style: 'margin-top:16px' }, el('b', {}, '2. Write the missing word.'), en('p', { style: 'margin:6px 0;font-size:17px' }, gap), w2,
           el('button', { type: 'button', class: 'btn small primary', style: 'margin-top:8px', onclick: () => { f2.innerHTML = ''; const ok = low(w2.value) === low(form); f2.append(mark(ok, ok ? 'Yes! ' + gs : low(w2.value).startsWith(stem(v.w)) ? `Right word – now check its ending: the sentence needs “${form.slice(0, stem(v.w).length)}…”.` : 'Read the sentence again. Which new word fits?')); } }, 'Check'), f2)); }
       // 3. your own sentence and your own question
       const w3 = field(`Write a sentence with “${v.w}”`, 'My sentence'), w4 = field(`Write a question with “${v.w}”`, 'My question'), f3 = el('ul', { style: 'margin:6px 0 0;padding-left:18px' });
@@ -1478,7 +1483,7 @@
             mark(okQ[0], okQ[0] ? `Content: you used “${v.w}”.` : `Content: use the word “${v.w}”.`), mark(okQ[3], okQ[3] ? 'Grammar: it starts like a question.' : 'Grammar: start with a question word (What, Where, How …) or a helping verb (Do, Is, Can …).'),
             mark(okQ[2], okQ[2] ? 'Punctuation: capital letter and question mark.' : 'Punctuation: start with a capital letter and end with “?”.'));
           if (okA.every(Boolean) && okQ.every(Boolean)) { done.add(v.w); st.wp[s.id] = [...done]; Core.persist(); f3.append(el('li', { style: 'list-style:none;margin-left:-18px;color:#1F9D61;font-weight:800;margin-top:6px' }, '⭐ Great work! This word is done.')); }
-          if (ex) f3.append(el('li', { style: 'list-style:none;margin-left:-18px;margin-top:6px' }, el('span', { class: 'muted' }, 'Examples: '), ex, v.ask ? el('br') : null, v.ask || ''));
+          if (ex) f3.append(el('li', { style: 'list-style:none;margin-left:-18px;margin-top:6px' }, el('span', { class: 'muted' }, 'Examples: '), en('span', {}, ex, v.ask ? el('br') : null, v.ask || '')));
         } }, 'Check my sentences'), f3));
       box.append(el('div', { class: 'btnrow', style: 'margin-top:14px' },
         i > 0 ? el('button', { type: 'button', class: 'btn small', onclick: () => { i--; draw(); } }, '← Previous word') : null,
@@ -1503,7 +1508,7 @@
     const low = x => String(x).toLowerCase(), stem = low(v.w).slice(0, Math.max(3, v.w.length - 2));
     const box = el('div', { class: 'wscene' });
     const play = () => {
-      box.innerHTML = ''; const pics = el('div', { class: 'pics', 'aria-hidden': 'true' }); const sent = el('p', { class: 'sent' });
+      box.innerHTML = ''; const pics = el('div', { class: 'pics', 'aria-hidden': 'true' }); const sent = en('p', { class: 'sent' });
       [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(v.scene)].map(x => x.segment).filter(x => x.trim()).forEach((e, i) => pics.append(el('span', { style: `animation-delay:${i * 0.35}s, ${i * 0.35 + 0.7}s` }, e)));
       const words = v.ex.split(' '), first = words.findIndex(w => low(w).startsWith(stem)), n = low(v.w).split(' ').length;
       words.forEach((w, i) => sent.append(el('span', { class: i >= first && i < first + n && first >= 0 ? 'nw' : '', style: `animation-delay:${1 + i * 0.18}s${i >= first && i < first + n && first >= 0 ? `, ${1.4 + i * 0.18}s` : ''}` }, w), ' '));
@@ -1517,7 +1522,7 @@
     vs.tries = vs.tries || {}; const live = liveTry(vs);
     return el('div', { class: 'lessonbody v4 sciread', id: 'sciRead' }, el('h2', { class: 'lex' }, '📘 Read the lesson'),
       ...inParts(s.read.map((b, bi) => { const kind = b.k || 'idea';
-        return fillBlock(el('section', { class: 'card lblock lb-' + kind, id: 'lb-' + bi }, el('div', { class: 'lbtop' }, el('span', { class: 'lbkind' }, lbLabel(b)), el('span', { class: 'lbcount' }, `Part ${bi + 1} of ${s.read.length}`)), el('h2', {}, b.t)), b, live); })),
+        return fillBlock(el('section', { class: 'card lblock lb-' + kind, id: 'lb-' + bi }, el('div', { class: 'lbtop' }, el('span', { class: 'lbkind' }, lbLabel(b)), el('span', { class: 'lbcount' }, `Part ${bi + 1} of ${s.read.length}`)), en('h2', {}, b.t)), b, live); })),
       s.pdf && s.pdf.length ? fold('Lesson document (PDF)', s.pdf[0].label, docPanel(s)) : null);
   }
   // a long text one part at a time, with the way to the next part under it (READ-LONG-01: the reading under a film was eight phone screens).
@@ -1540,7 +1545,7 @@
   const setEnd = (box, ...kids) => { box.replaceChildren(...kids); box.scrollIntoView({ block: 'center' }); };   // the end of a set stands above its questions: a learner on the last one must see it
   function noteBlock(b) {
     const kind = b.k || 'idea';
-    const card = el('div', { class: 'lblock lb-' + kind }, el('h3', {}, el('span', { class: 'lbi', 'aria-hidden': 'true' }, LB_ICON[kind] || '💡'), ' ', (['example', 'mistake', 'method', 'tip', 'hook', 'recall', 'try', 'error', 'summary'].includes(kind) ? LB_KIND[kind] + ': ' : '') + b.t));
+    const card = el('div', { class: 'lblock lb-' + kind }, el('h3', {}, el('span', { class: 'lbi', 'aria-hidden': 'true' }, LB_ICON[kind] || '💡'), ' ', (['example', 'mistake', 'method', 'tip', 'hook', 'recall', 'try', 'error', 'summary'].includes(kind) ? LB_KIND[kind] + ': ' : ''), en('span', {}, b.t)));
     return fillBlock(card, b);
   }
   async function openReader(sid) {
@@ -1562,7 +1567,7 @@
       el('span', { class: 'rdz' }, el('button', { type: 'button', class: 'btn small ghost', 'aria-label': 'Smaller', id: 'readerSmall', onclick: () => setZoom(zoom - 0.15) }, 'A−'), el('button', { type: 'button', class: 'btn small ghost', 'aria-label': 'Bigger', id: 'readerBig', onclick: () => setZoom(zoom + 0.15) }, 'A+')),
       ov.requestFullscreen && el('button', { type: 'button', class: 'btn small ghost', id: 'readerFull', onclick: () => { try { document.fullscreenElement ? document.exitFullscreen() : ov.requestFullscreen(); } catch (e) { } } }, '⛶ Full screen'),
       C.unit.read ? dl : null, el('button', { type: 'button', class: 'btn small primary', id: 'readerClose', onclick: close }, '✕ Close'));
-    body.append(el('header', { class: 'rdhead' }, el('p', { class: 'eyebrow' }, `${Core.stageLabel()} · Unit ${Core.UNO}`), el('h1', { 'data-notr': '' }, C.unit.title), C.unit.blurb ? el('p', { class: 'muted' }, C.unit.blurb) : null));
+    body.append(el('header', { class: 'rdhead' }, el('p', { class: 'eyebrow' }, `${Core.stageLabel()} · Unit ${Core.UNO}`), el('h1', { 'data-notr': '' }, C.unit.title), C.unit.blurb ? en('p', { class: 'muted' }, C.unit.blurb) : null));
     C.sections.forEach(s => {
       const sec = el('section', { class: 'rdsec', id: 'rd-' + R(s.id), 'data-sid': s.id }, el('h2', {}, `${s.id} ${s.title}`, pages[s.id] ? el('small', { class: 'rdpg' }, `PDF pages ${pages[s.id][0]}–${pages[s.id][1]}`) : null));
       (s.stops || []).filter(x => x.after === -1).forEach(x => sec.append(tryIt(x.q)));
@@ -1595,7 +1600,7 @@
         el('div', { class: 'pbar' + (fin || !left ? ' ok' : '') }, el('i', { style: `width:${s.stops.length && !fin ? Math.round(got / s.stops.length * 100) : 100}%` }))); };
     const head = el('section', { class: 'card lessonhead' }, el('p', { class: 'eyebrow', style: 'margin:0' }, `${Core.stageLabel()} · Unit ${Core.UNO} · Lesson ${s.id}`), el('h1', { style: 'margin:4px 0 10px', 'data-notr': '' }, s.title),
       el('div', { class: 'lmeta' }, el('span', {}, `About ${mins} minutes`), el('span', {}, `${nIdeas} part${nIdeas === 1 ? '' : 's'}`), el('span', {}, `${s.stops.length} check question${s.stops.length === 1 ? '' : 's'}`)),
-      el('div', { class: 'lgoalbox' }, el('span', { class: 'hl' }, 'In this lesson you will learn to'), el('ul', { class: 'lgoals' }, ...s.objs.map(o => el('li', {}, (C.objectives[o] || {}).t || o)))), lprog);
+      el('div', { class: 'lgoalbox' }, el('span', { class: 'hl' }, 'In this lesson you will learn to'), el('ul', { class: 'lgoals' }, ...s.objs.map(o => en('li', {}, (C.objectives[o] || {}).t || o)))), lprog);
     m.append(head);
     const v4 = s.notes === 'v4';
     if (s.lv) m.append(el('a', { class: 'card lvideo', href: '#vw-' + R(sid), id: 'lessonVideo' }, el('span', { class: 'lvthumb', style: `background-image:url(${s.lv.poster})` }, el('span', { class: 'lp-play pulse', 'aria-hidden': 'true' }, svgI(I.play, 28, '#1C2A3A', 2.6))),
@@ -1630,7 +1635,7 @@
     const live = liveTry(vs);
     s.lesson.forEach((b, bi) => {
       const kind = b.k || 'idea';
-      const card = el('section', { class: 'card lblock lb-' + kind, id: 'lb-' + bi }, el('div', { class: 'lbtop' }, el('span', { class: 'lbkind' }, lbLabel(b)), el('span', { class: 'lbcount' }, `Part ${bi + 1} of ${s.lesson.length}`)), el('h2', {}, b.t));
+      const card = el('section', { class: 'card lblock lb-' + kind, id: 'lb-' + bi }, el('div', { class: 'lbtop' }, el('span', { class: 'lbkind' }, lbLabel(b)), el('span', { class: 'lbcount' }, `Part ${bi + 1} of ${s.lesson.length}`)), en('h2', {}, b.t));
       if (C.unit.tiny && ('speechSynthesis' in window)) card.append(el('button', { type: 'button', class: 'btn small ghost readq', onclick: () => QE.speak([b.t].concat(b.p || [], b.q ? [b.q] : [], b.a ? [b.a] : []).join('. ')) }, '🔊 Read to me'));
       fillBlock(card, b, live);
       body.append(card);
@@ -1639,7 +1644,7 @@
     if (s.pdf && s.pdf.length) body.append(pdfCard(s));   // at the end: back to the document, then Start practice
     drawStatus();
     // an older film kept beside a lesson that no longer uses it: plays without pause questions and does not count
-    if (s.xv) m.append(el('section', { class: 'card', id: 'extraFilm' }, el('p', { class: 'eyebrow', style: 'margin:0' }, 'Extra film'), el('h2', { style: 'margin:4px 0 6px' }, s.xv.title), el('p', { class: 'muted', style: 'margin:0 0 12px' }, 'You do not need this film to finish the lesson.'), gramVideo(s, { name: s.xv.title, v: s.xv, from: 0, to: s.xv.dur, kid: true, label: 'Extra film: ' + s.xv.title })));
+    if (s.xv) m.append(el('section', { class: 'card', id: 'extraFilm' }, el('p', { class: 'eyebrow', style: 'margin:0' }, 'Extra film'), en('h2', { style: 'margin:4px 0 6px' }, s.xv.title), el('p', { class: 'muted', style: 'margin:0 0 12px' }, 'You do not need this film to finish the lesson.'), gramVideo(s, { name: s.xv.title, v: s.xv, from: 0, to: s.xv.dur, kid: true, label: 'Extra film: ' + s.xv.title })));
   }
 
   /* ---------- Speaking room (ESL): a spoken conversation about the lesson topic ----------
@@ -1673,7 +1678,7 @@
       return null; };
 
     const wordsBox = el('div', { class: 'spwords' }), turnsBox = el('span', { class: 'spturn', id: 'spTurn' });
-    const drawHead = () => { wordsBox.textContent = ''; words.forEach(w => wordsBox.append(el('span', { class: 'spw' + (T.used[w] ? ' on' : '') }, T.used[w] ? '✓ ' : '', w))); turnsBox.textContent = T.over ? 'Finished' : `Turn ${Math.min(T.n + 1, SPEAK_TURNS)} of ${SPEAK_TURNS}`; };
+    const drawHead = () => { wordsBox.textContent = ''; words.forEach(w => wordsBox.append(el('span', { class: 'spw' + (T.used[w] ? ' on' : '') }, T.used[w] ? '✓ ' : '', en('span', {}, w)))); turnsBox.textContent = T.over ? 'Finished' : `Turn ${Math.min(T.n + 1, SPEAK_TURNS)} of ${SPEAK_TURNS}`; };
     m.append(el('section', { class: 'card sphead' }, el('p', { class: 'eyebrow', style: 'margin:0' }, `${Core.stageLabel()} · Unit ${Core.UNO} · Speaking ${s.id}`), el('h1', { style: 'margin:4px 0 10px' }, `Talk about: ${s.title}`),
       el('div', { class: 'lmeta' }, el('span', {}, `${SPEAK_TURNS} turns`), el('span', {}, 'About 5 minutes'), turnsBox),
       el('div', { class: 'lgoalbox' }, el('span', { class: 'hl' }, 'Try to use these words'), words.length ? wordsBox : el('p', { class: 'muted', style: 'margin:4px 0 0', 'data-notr': '' }, goal))));
@@ -1688,7 +1693,7 @@
     m.append(room);
     const bubble = (who, text, fix) => { const b = el('div', { class: 'spb ' + who }, el('small', {}, who === 'a' ? partner() : st.alias || 'You'), el('p', { 'data-notr': '' }, text),
       who === 'a' ? el('button', { type: 'button', class: 'sphear', 'aria-label': 'Hear it again', onclick: () => QE.speak(text) }, 'Hear again') : null);
-      chat.append(b); if (fix) chat.append(el('div', { class: 'spfix' }, el('b', {}, 'A better way to say it: '), fix.better)); chat.scrollTop = chat.scrollHeight; return b; };
+      chat.append(b); if (fix) chat.append(el('div', { class: 'spfix' }, el('b', {}, 'A better way to say it: '), en('span', {}, fix.better))); chat.scrollTop = chat.scrollHeight; return b; };
     const typing = () => { const t = el('div', { class: 'spb a wait' }, el('small', {}, partner()), el('p', {}, '…')); chat.append(t); chat.scrollTop = chat.scrollHeight; return t; };
     const setBusy = on => { T.busy = on; send.disabled = on; input.disabled = on; if (mic) mic.disabled = on; };
     const tutorSay = (r) => { T.hist.push({ r: 'a', t: r.reply }); bubble('a', r.reply); try { QE.speak(r.reply); } catch (e) { } };
@@ -1703,7 +1708,7 @@
       room.append(el('div', { class: 'spsum', id: 'spSummary' }, el('span', { class: 'hl' }, 'Conversation finished'), el('h2', {}, el('span', { role: 'img', 'aria-label': `${stars} of 3 stars` }, '★'.repeat(stars) + '☆'.repeat(3 - stars)), ' ', el('span', {}, stars === 3 ? 'Excellent speaking' : stars === 2 ? 'Good speaking' : 'A good start')),
         el('p', {}, r && r.summary ? r.summary : `You answered ${T.lens.length} times and used ${usedN} of the ${words.length} lesson words.`),
         (r && r.good && r.good.length) ? el('ul', { class: 'spgood' }, ...r.good.map(x => el('li', {}, x))) : null,
-        fixes.length ? el('div', { class: 'spfixes' }, el('b', {}, 'Say it better next time'), ...fixes.map(x => el('p', {}, el('s', {}, x.said), ' → ', el('b', {}, x.better)))) : null,
+        fixes.length ? el('div', { class: 'spfixes' }, el('b', {}, 'Say it better next time'), ...fixes.map(x => en('p', {}, el('s', {}, x.said), ' → ', el('b', {}, x.better)))) : null,
         left().length ? el('p', { class: 'muted' }, 'Words to try next time: ' + left().join(', ')) : null,
         el('div', { class: 'btnrow' }, el('button', { class: 'btn primary', type: 'button', id: 'spAgain', onclick: () => render() }, 'Talk again'), el('a', { class: 'btn', href: '#u-' + Core.UNO }, 'Back to the unit'))));
       confetti && stars === 3 && confetti();
@@ -1714,7 +1719,7 @@
       const mine = bubble('u', text); T.hist.push({ r: 'u', t: text }); drawHead();
       if (T.n >= SPEAK_TURNS) { setBusy(false); return finish(); }
       const w = typing(); const r = (await ask(false)) || script(text); w.remove();
-      if (r.fix) { T.fixes.push(r.fix); mine.after(el('div', { class: 'spfix' }, el('b', {}, 'A better way to say it: '), r.fix.better)); }
+      if (r.fix) { T.fixes.push(r.fix); mine.after(el('div', { class: 'spfix' }, el('b', {}, 'A better way to say it: '), en('span', {}, r.fix.better))); }
       tutorSay(r); setBusy(false); input.focus();
     }
     send.addEventListener('click', () => say(input.value)); input.addEventListener('keydown', e => { if (e.key === 'Enter') say(input.value); });
@@ -1870,12 +1875,12 @@
       let mark = () => {};
       if (P.tab === 'grq') { const g = gramOf(s); if (g) F.body.append(gramPanel(s, g, P.i === 0)); }
       if (P.tab === 'rdq') {   // the text stays above every reading question; the evidence paragraph lights up after an answer
-        const X = s.rd, paras = el('ol', { class: 'rdtext' }, ...X.paras.map((p, i) => el('li', { 'data-n': i + 1 }, p)));
+        const X = s.rd, paras = en('ol', { class: 'rdtext' }, ...X.paras.map((p, i) => el('li', { 'data-n': i + 1 }, p)));
         mark = n => paras.querySelectorAll('li').forEach(li => li.classList.toggle('ev', +li.dataset.n === n));
         const nx = s.rdq.find(x => notDone(x) && x.ev);
-        F.body.append(el('details', { class: 'card rdbox', id: 'rdText', open: '' }, el('summary', {}, el('b', {}, `📖 ${X.title}`), el('span', { class: 'muted' }, ` · ${X.genre}`)),
-          P.i === 0 ? el('div', { class: 'rdbefore' }, el('p', {}, X.before.intro), el('ul', { class: 'rdwords' }, ...X.before.words.map(([w, d]) => el('li', {}, el('b', {}, w), ' – ' + d))), el('p', { class: 'rdq' }, '❓ ' + X.before.question)) : null,
-          paras, el('p', { class: 'muted small' }, X.source),
+        F.body.append(el('details', { class: 'card rdbox', id: 'rdText', open: '' }, el('summary', {}, en('b', {}, `📖 ${X.title}`), en('span', { class: 'muted' }, ` · ${X.genre}`)),
+          P.i === 0 ? en('div', { class: 'rdbefore' }, el('p', {}, X.before.intro), el('ul', { class: 'rdwords' }, ...X.before.words.map(([w, d]) => el('li', {}, el('b', {}, w), ' – ' + d))), el('p', { class: 'rdq' }, '❓ ' + X.before.question)) : null,
+          paras, en('p', { class: 'muted small' }, X.source),
           el('p', { class: 'rdstat', role: 'status' }, `Done ${s.rdq.length - s.rdq.filter(notDone).length}/${s.rdq.length} reading tasks` + (nx ? ` · continue from paragraph ${nx.ev}` : ''))));
         if (q.ev && rec.done) mark(q.ev);
       }
@@ -1927,11 +1932,11 @@
     if (isGuest()) { m.append(guestWall('The experiment opens with an account')); return; }
     if (labStop) { try { labStop(); } catch (e) { } labStop = null; }
     roomBar('Unit experiment', tocBtn('☰'));
+    if (readLock()) { m.append(guestWall('Opens with a plan')); return; }   // its guide film is closed at the gate too (TRY-RIGHT-01)
     st.last = { route: 'xp' }; Core.persist();
     const r = CamExp.room(Object.assign({ next: '#test' }, def), st.exp, rec => { st.exp = rec; Core.persist(); refreshToc(); });
     labStop = r.stop;
     m.append(el('section', { class: 'card xp-room' }, r));
-    if (readLock()) { m.append(guestWall('Opens with a plan')); return; }   // its guide film is closed at the gate too (TRY-RIGHT-01)
     const bk = (await bookIndex())[id.replace(/^stage(\d+)-unit/, 's$1u')], xs = bk && bk.secs && bk.secs.experiment;   // the same experiment as a worksheet in the unit's lesson PDF
     if (xs && bk.pdf) r.querySelector('.xp-head').append(el('a', { class: 'btn small', id: 'xpSheet', href: `${bk.pdf}#page=${xs[0]}`, target: '_blank', rel: 'noopener' }, '🖨 Worksheet to print (PDF)'));
   }
@@ -1944,10 +1949,10 @@
     st.last = { route: 'gr-' + R(sid) }; Core.persist();
     const d = g.qs.filter(q => (st.items[q.id] || {}).done).length;
     m.append(el('section', { class: 'card', id: 'grammarCard', style: 'padding:22px 24px;max-width:860px;margin:0 auto' },
-      el('p', { class: 'eyebrow', style: 'margin:0' }, `Grammar · Lesson ${s.id}`), el('h2', { style: 'margin:4px 0 12px' }, g.name),
+      el('p', { class: 'eyebrow', style: 'margin:0' }, `Grammar · Lesson ${s.id}`), en('h2', { style: 'margin:4px 0 12px' }, g.name),
       g.from != null ? gramVideo(s, g) : el('p', { class: 'muted' }, 'The video for this lesson is being made. Read the rule and try the questions.'),
-      g.rule ? el('p', { style: 'font-size:17px;margin:14px 0 10px' }, g.rule) : null,
-      g.ex.length ? el('ul', { style: 'margin:0 0 14px;padding-left:20px;font-size:16px' }, ...g.ex.map(x => el('li', {}, x))) : null,
+      g.rule ? en('p', { style: 'font-size:17px;margin:14px 0 10px' }, g.rule) : null,
+      g.ex.length ? en('ul', { style: 'margin:0 0 14px;padding-left:20px;font-size:16px' }, ...g.ex.map(x => el('li', {}, x))) : null,
       el('div', { class: 'btnrow' }, el('button', { class: 'btn big primary shine', type: 'button', id: 'practiceGrammar', onclick: () => { UI.grTab = sid; go('ex-' + R(sid)); } },
         d ? `Continue practice · ${d}/${g.qs.length}` : `Practise this grammar · ${g.qs.length} questions`, el('span', { class: 'arr' }, ' →')))));
   }
@@ -2193,7 +2198,7 @@
     Object.keys(C.objectives).forEach(o => {
       const qs = allQs(true).filter(q => q.obj === o); const tried = qs.filter(q => st.items[q.id] && st.items[q.id].done); const okc = tried.filter(q => st.items[q.id].ok).length;
       const sg = C.segments[o], s = Core.sec(sg[0]);
-      m.append(el('section', { class: 'card topic' }, el('span', { class: 'u4num' }, s.id), el('div', {}, el('b', {}, C.objectives[o].t), el('small', {}, `${qs.length} questions · ${tried.length} done · ${okc} correct`)),
+      m.append(el('section', { class: 'card topic' }, el('span', { class: 'u4num' }, s.id), el('div', {}, en('b', {}, C.objectives[o].t), el('small', {}, `${qs.length} questions · ${tried.length} done · ${okc} correct`)),
         el('div', { class: 'btnrow' }, el('button', { class: 'btn small', type: 'button', onclick: () => go('v-' + R(s.id), { seek: { sec: s.id, from: sg[1], to: sg[2] } }) }, `▶ Video ${fullT(s, sg[1])}–${fullT(s, sg[2])}`), el('button', { class: 'btn small primary', type: 'button', onclick: () => startDrill(`Revise topic ${o}`, qs.filter(q => !q.adv).slice(0, 10), 'topic' + o) }, 'Practise 10 questions'))));
     });
   }
@@ -3001,7 +3006,7 @@
       cb.addEventListener('change', () => { F.sel[q.id] = cb.checked; line.classList.toggle('picked', cb.checked); bar(); });
       const mk = el('button', { type: 'button', class: 'chip' + (st.marks[q.id] ? ' on' : ''), 'aria-pressed': String(!!st.marks[q.id]), 'aria-label': 'Bookmark question ' + q.id, onclick: e => { e.stopPropagation(); st.marks[q.id] = !st.marks[q.id]; Core.persist(); mk.classList.toggle('on'); mk.setAttribute('aria-pressed', String(!!st.marks[q.id])); } },AtomicIcons.ic('star'));
       line.append(el('span', {}, cb), el('span', { class: 'c-id qbnum', title: q.id }, String(ALL.indexOf(q) + 1)),
-        el('span', { style: 'min-width:0' }, el('span', { class: 'qbq' }, q.prompt.replace(/^\* Advanced\.\s*/, '')), el('small', { class: 'qbmeta' }, el('span', {}, `Topic ${SEC[q.id]}`), el('span', { class: 'qblv' }, r.done ? '✓ ' : '', four ? PracticeLevels.NAME[LVL[q.id]] : QE.DIFF[q.diff] || ''), el('span', {}, QE.TYPE_VI[q.type]), four && t === 'req' ? el('span', {}, 'required') : null, four ? null : el('span', { class: 'qbdots' }, dots(q.diff), ` ${QE.DIFF[q.diff] || ''}`))),
+        el('span', { style: 'min-width:0' }, en('span', { class: 'qbq' }, q.prompt.replace(/^\* Advanced\.\s*/, '')), el('small', { class: 'qbmeta' }, el('span', {}, `Topic ${SEC[q.id]}`), el('span', { class: 'qblv' }, r.done ? '✓ ' : '', four ? PracticeLevels.NAME[LVL[q.id]] : QE.DIFF[q.diff] || ''), el('span', {}, QE.TYPE_VI[q.type]), four && t === 'req' ? el('span', {}, 'required') : null, four ? null : el('span', { class: 'qbdots' }, dots(q.diff), ` ${QE.DIFF[q.diff] || ''}`))),
         el('span', { class: 'c-set' }, four ? el('span', { class: 'tag ' + ({ E: 'okt', M: 'd-M', H: 'd-H', C: 'adv' })[LVL[q.id]], title: t === 'req' ? 'Required for the lesson' : '' }, PracticeLevels.NAME[LVL[q.id]])
           : el('span', { class: 'tag ' + (t === 'adv' ? 'adv' : t === 'req' ? 'd-M' : '') }, t === 'req' ? 'Core' : t === 'adv' ? '* Advanced' : t === 'ext' ? 'Extreme' : 'Practice')),
         el('span', { class: 'c-st' }, r.done ? el('span', { class: 'status done' }, r.ok ? (r.tries === 1 ? 'Right 1st try' : 'Correct') : 'Completed') : r.tries ? el('span', { class: 'tag d-VH' }, 'In progress') : el('span', { class: 'status todo' }, 'Not done')),
@@ -3021,7 +3026,7 @@
     function update() {
       // each option shows how many questions it would leave, given the other filters
       DIMS.forEach(d => { const sel = selects[d.k], base = ALL.filter(q => okExcept(q, d.k)); sel.textContent = '';
-        d.opts.forEach(([v, t]) => { const n = v === 'all' ? base.length : base.filter(q => d.test(q, v)).length; sel.append(el('option', { value: v, selected: F[d.k] === v, disabled: !n && F[d.k] !== v && v !== 'all' }, `${t} (${n})`)); });
+        d.opts.forEach(([v, t]) => { const n = v === 'all' ? base.length : base.filter(q => d.test(q, v)).length; sel.append((d.k === 'obj' && v !== 'all' ? en : el)('option', { value: v, selected: F[d.k] === v, disabled: !n && F[d.k] !== v && v !== 'all' }, `${t} (${n})`)); });
         sel.value = F[d.k]; sel.closest('.qbsel').classList.toggle('set', F[d.k] !== 'all'); });
       tabs.querySelectorAll('.qbtabs').forEach(g => g.querySelectorAll('.chip').forEach(c => { const onn = F[g.dataset.k] === c.dataset.v; c.classList.toggle('on', onn); c.setAttribute('aria-pressed', String(onn)); }));
       sumBox.querySelectorAll('[data-v]').forEach(b => { const onn = F.status === b.dataset.v; b.classList.toggle('on', onn); b.setAttribute('aria-pressed', String(onn)); });
@@ -3141,7 +3146,7 @@
     if (window.Primary && Primary.current() && Primary.current() !== (q.listen && q.listen.audio)) Primary.stop();   // another recording, or none, on this question
     if (q.listen && q.listen.audio) {   // exam listening: one recording shared by a group of questions, played at most twice (counted per recording)
       const L = q.listen, grp = qs.map((x, k) => [x, k]).filter(([x]) => x.listen && x.listen.audio === L.audio).map(([, k]) => k + 1);
-      card.append(examDeck(L, L.audio, draft, X.save, `${L.set || ''} Read questions ${grp[0]}–${grp[grp.length - 1]} before you play it.`));
+      card.append(examDeck(L, L.audio, draft, X.save, [L.set && en('span', {}, L.set + ' '), `Read questions ${grp[0]}–${grp[grp.length - 1]} before you play it.`]));
     }
     const onAns = r => { draft.answers[q.id] = r; draft.ts = Date.now(); X.save(); saved.textContent = 'Saved at ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); drawNav(); };
     if (Core.TAP && q.tap && window.CamTap) {   // ESL Stage 1: big pictures, the guide reads it, one tap; the next question follows by itself
@@ -3415,7 +3420,7 @@
 
   // lead-in text: plain lines; lines starting with | are a table (first row = heading), lines starting with > a framed reading text ("> # …" its heading, a bare ">" a new paragraph)
   function pcLead(txt) {
-    const box = el('div', { class: 'pclead' }); let rows = null, fr = null, para = null;
+    const box = en('div', { class: 'pclead' }); let rows = null, fr = null, para = null;
     const framed = l => { if (!fr) box.append(fr = el('div', { class: 'pctext' })); const t = l.replace(/^>\s?/, ''); if (!t) para = null; else if (/^# /.test(t)) { para = null; fr.append(el('h4', {}, t.slice(2))); } else if (para) para.append(el('br'), ...rich(t)); else fr.append(para = el('p', {}, ...rich(t))); };
     const flush = () => { if (!rows) return; const [h, ...b] = rows; box.append(el('table', { class: 'pctable' }, el('thead', {}, el('tr', {}, ...h.map(c => el('th', {}, c)))), el('tbody', {}, ...b.map(r => el('tr', {}, ...r.map(c => el('td', {}, ...rich(c)))))))); rows = null; };
     String(txt || '').split('\n').forEach(l => { if (/^\|/.test(l)) (rows = rows || []).push(l.replace(/^\||\|$/g, '').split('|').map(c => c.trim())); else if (/^>/.test(l)) { flush(); framed(l); } else { flush(); fr = para = null; if (l.trim()) box.append(el('p', {}, l)); } });
@@ -3437,9 +3442,9 @@
   function pcSheet(P, partBody, deck) {   // the paper: cover line, then each question with its parts and marks; deck(first part): what stands for its recording
     const sheet = el('article', { class: 'pcsheet' + (pcEng(P) ? ' eng' : '') + (isCp(P.id) ? ' cp' : ''), id: 'pcSheet', 'data-maths': pcMaths(P) }, el('header', { class: 'pccover' }, el('div', {}, el('span', { class: 'pctag ' + String(P.subject).toLowerCase().slice(0, 3) }, P.tag || pcKind(P).toUpperCase()), el('b', {}, P.subject), el('span', {}, P.line || [`Stage ${Core.stageNo(P.stage)}`, pcName(P), isCp(P.id) && cpWhat(P)].filter(Boolean).join(' · '))), el('div', { class: 'pccover-r' }, P.tag || isCp(P.id) ? null : pcLevel(P.level), el('span', { class: 'pcchip' }, svgI('clock', 16), `${P.minutes} minutes`), el('span', { class: 'pcchip' }, svgI('star', 16), `${P.max} marks`))));
     let sec = ''; pcGroups(P.items).forEach(g => { const first = g.parts[0]; if (first.sec && first.sec !== sec) sheet.append(el('h3', { class: 'pcsecname' }, 'Section ' + (sec = first.sec)));
-      const qe = el('section', { class: 'pcq', id: 'pcq' + g.qn }, el('span', { class: 'pcqn' }, String(g.qn)), el('div', { class: 'pcqbody' }, first.say ? el('button', { type: 'button', class: 'btn small ghost pcsay noprint', title: first.say.t, onclick: () => Primary.play(pcAudio(P, first.say), 1, first.say.t) }, '🔊 Read it to me') : null, first.lead ? pcLead(first.lead) : null, first.share ? QE.contextBox(first.share) : null, first.pics ? QE.picStrip(first.pics) : null, pcImg(P, first), first.listen && deck ? deck(first) : null));
+      const qe = el('section', { class: 'pcq', id: 'pcq' + g.qn }, el('span', { class: 'pcqn' }, String(g.qn)), el('div', { class: 'pcqbody' }, first.say ? el('button', { type: 'button', class: 'btn small ghost pcsay noprint', title: first.say.t, 'data-notr': '', onclick: () => Primary.play(pcAudio(P, first.say), 1, first.say.t) }, el('span', { 'data-tr': '' }, '🔊 Read it to me')) : null, first.lead ? pcLead(first.lead) : null, first.share ? QE.contextBox(first.share) : null, first.pics ? QE.picStrip(first.pics) : null, pcImg(P, first), first.listen && deck ? deck(first) : null));
       g.parts.forEach((q, k) => { const solo = g.parts.length === 1;
-        const pe = el('div', { class: 'pcpart', id: 'pcp-' + q.id }, solo ? null : el('span', { class: 'pcpl' }, `(${q.part})`), el('div', { class: 'pcpbody' }, k > 0 ? pcImg(P, q) : null, el('p', { class: 'pcprompt' }, String(q.prompt || '').replace(/ _(?= |$)/g, '\u00a0_'))), el('span', { class: 'pcmk', title: `${q.pts} mark${q.pts > 1 ? 's' : ''}` }, `[${q.pts}]`));
+        const pe = el('div', { class: 'pcpart', id: 'pcp-' + q.id }, solo ? null : el('span', { class: 'pcpl' }, `(${q.part})`), el('div', { class: 'pcpbody' }, k > 0 ? pcImg(P, q) : null, en('p', { class: 'pcprompt' }, String(q.prompt || '').replace(/ _(?= |$)/g, '\u00a0_'))), el('span', { class: 'pcmk', title: `${q.pts} mark${q.pts > 1 ? 's' : ''}` }, `[${q.pts}]`));
         partBody(q, pe.querySelector('.pcpbody')); qe.querySelector('.pcqbody').append(pe); });
       if (deck && first.pics && g.parts.every(q => q.type === 'short' && !/ _/.test(q.prompt))) {   // the answer is the letter of a picture: a tap on the picture writes it (small children need no keyboard)
         let last = null; const boxes = () => [...qe.querySelectorAll('.pcpart input')]; qe.addEventListener('focusin', e => { if (boxes().includes(e.target)) last = e.target; });
@@ -3533,7 +3538,7 @@
     const drawProg = () => { const n = P.items.filter(answered).length; prog.firstChild.style.width = (n / P.items.length * 100) + '%'; prog.lastChild.textContent = `${n} of ${P.items.length} parts answered`; prog.setAttribute('aria-valuenow', String(n)); };
     const N = pcNotes(), drawer = el('aside', { class: 'pcdrawer', id: 'pcDrawer', hidden: true, 'aria-live': 'polite' });
     const openDrawer = (title, body, cls) => { drawer.className = 'pcdrawer' + (cls ? ' ' + cls : ''); drawer.innerHTML = ''; drawer.append(el('div', { class: 'pcdhead' }, el('b', {}, title), el('button', { class: 'btn small ghost', type: 'button', 'aria-label': 'Close', onclick: () => { drawer.hidden = true; } }, 'Close')), body); drawer.hidden = false; };
-    const wordsList = () => { const mine = N.words.filter(w => w.paper === id); return mine.length ? el('ul', { class: 'pcwords' }, ...mine.map(w => el('li', {}, el('b', {}, w.w), w.ctx ? el('small', {}, w.ctx) : null,
+    const wordsList = () => { const mine = N.words.filter(w => w.paper === id); return mine.length ? el('ul', { class: 'pcwords' }, ...mine.map(w => el('li', {}, en('b', {}, w.w), w.ctx ? en('small', {}, w.ctx) : null,
       el('button', { class: 'btn small ghost', type: 'button', 'aria-label': 'Remove ' + w.w, onclick: () => { N.words.splice(N.words.indexOf(w), 1); pcNotesSave(N); drawTools(); showWords(); } }, 'Remove')))) : el('p', { class: 'muted' }, 'No words yet. Select a word in the paper and press "Save word", or type it here.'); };
     const addWord = (w, ctx) => { w = String(w || '').trim().replace(/^[^\w]+|[^\w]+$/g, '').slice(0, 40); if (!w || N.words.some(x => x.paper === id && x.w.toLowerCase() === w.toLowerCase())) return false;
       N.words.push({ w, ctx: String(ctx || '').trim().slice(0, 160), paper: id, at: Date.now() }); pcNotesSave(N); drawTools(); return true; };
@@ -3584,7 +3589,7 @@
       const on = () => !!N.qs[q.id], b = el('button', { class: 'pcsave' + (on() ? ' on' : ''), type: 'button', 'data-save': q.id, 'aria-pressed': String(on()) });
       const draw = () => { b.className = 'pcsave' + (on() ? ' on' : ''); b.setAttribute('aria-pressed', String(on())); b.textContent = on() ? '★ Saved for later' : '☆ Save for later'; }; draw();
       b.onclick = () => { if (on()) delete N.qs[q.id]; else N.qs[q.id] = { paper: id, at: Date.now() }; pcNotesSave(N); draw(); drawTools(); }; host.append(b); },
-      q => examDeck(q.listen, pcAudio(P, q.listen), draft, save, `${q.listen.set ? q.listen.set + ' ' : ''}Read the questions before you play the recording.`));
+      q => examDeck(q.listen, pcAudio(P, q.listen), draft, save, [q.listen.set && en('span', {}, q.listen.set + ' '), 'Read the questions before you play the recording.']));
     // select a word in the paper → "Save word"
     const pick = el('button', { class: 'btn small primary pcpick', id: 'pcPick', type: 'button', hidden: true }, 'Save word');
     const onSel = () => setTimeout(() => { const sel = window.getSelection(), w = sel ? String(sel).trim() : '';
@@ -3592,11 +3597,11 @@
       const r = sel.getRangeAt(0).getBoundingClientRect(); pick.style.left = Math.max(8, r.left + window.scrollX) + 'px'; pick.style.top = (r.bottom + window.scrollY + 6) + 'px'; pick.hidden = false;
       pick.onclick = () => { const ctx = sel.anchorNode && sel.anchorNode.parentElement ? sel.anchorNode.parentElement.textContent : ''; if (addWord(w, ctx)) toast(`“${w}” saved to My words`); pick.hidden = true; sel.removeAllRanges(); }; }, 0);
     sheet.addEventListener('mouseup', onSel); sheet.addEventListener('touchend', () => setTimeout(onSel, 350));   // phones: the selection settles after the long press
+    if (window.ResizeObserver) new ResizeObserver(() => { if (!pick.hidden) onSel(); }).observe(sheet);   // the phone is turned: the button follows its word
     async function send(reason) {
       if (UI.submitting) return; UI.submitting = true; reason = typeof reason === 'string' ? reason : 'student';
       draft.key = draft.key || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()); save();
       const wait = modal('Marking…', 'Please keep this page open.', []);
-    if (window.ResizeObserver) new ResizeObserver(() => { if (!pick.hidden) onSel(); }).observe(sheet);   // the phone is turned: the button follows its word
       try { clearInterval(timer); guardOff(); pick.remove(); if (window.Primary) Primary.stop(); await X.submit(draft.answers, draft.key, { leaves: draft.leaves || 0, auto: reason !== 'student', reason });
         UI.testOn = false; UI.examKey = null; wait(); X.done(); }
       catch (x) { wait(); guardOn(route, draft, save); Guard.submit = r => send(r); modal('Could not hand in', errText(x) + ' Your answers are saved on this device – try again.', [{ t: 'OK', cls: 'primary' }]); }
@@ -3698,7 +3703,7 @@
     // the faint brand mark and the two side lines on every printed sheet (fixed elements repeat on each sheet only straight under <body>)
     document.querySelectorAll('body > .pcsec').forEach(x => x.remove()); document.body.append(el('div', { class: 'pcsec', html: Paper.watermark() + Paper.edges(info.code) }));
     if (young && !ms) front.append(foot);   // the front page has room; alone after the last question it would cost a sheet
-    body = el('div', { class: 'pcprint' + (ms ? ' ms' : '') + (!ut && pcEng(P) ? ' eng' : '') + (young ? ' young' + (Core.levelOf(pcp ? P.course : P.stage) === 1 ? ' s1' : '') : '') }, front, body, young && !ms ? null : foot);
+    body = en('div', { class: 'pcprint' + (ms ? ' ms' : '') + (!ut && pcEng(P) ? ' eng' : '') + (young ? ' young' + (Core.levelOf(pcp ? P.course : P.stage) === 1 ? ' s1' : '') : '') }, front, body, young && !ms ? null : foot);
     Paper.guard(body, () => document.getElementById('pcPrintGo').click());
     // every printed page: the document line and the code at the foot, page x of y (CSS page margin boxes, set for this copy)
     const q = t => '"' + String(t).replace(/["\\]/g, '') + '"', pageCss = el('style', { id: 'pcPageCss' });
@@ -3729,15 +3734,15 @@
     if (savedQs.length || words.length) m.append(el('section', { class: 'card', id: 'pcNotes' },
       savedQs.length ? el('div', {}, el('h2', { style: 'margin:0 0 6px' }, 'Questions you saved for later'), el('div', { class: 'btnrow', style: 'flex-wrap:wrap' }, ...savedQs.map(q => { const p = res.per[q.id] || {};
         return el('a', { class: 'chip', href: '#pcr-' + id, onclick: ev => { ev.preventDefault(); if (Q.show) Q.show(pages.findIndex(p => p.some(g => g.qn === q.qn))); const t = document.getElementById('pcp-' + q.id); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, `Question ${q.qn}${q.part ? '(' + q.part + ')' : ''} · ${+(p.pts || 0).toFixed(1)}/${q.pts}`); }))) : null,
-      words.length ? el('div', {}, el('h2', { style: 'margin:12px 0 6px' }, 'My words from this paper'), el('ul', { class: 'pcwords' }, ...words.map(w => el('li', {}, el('b', {}, w.w), w.ctx ? el('small', {}, w.ctx) : null)))) : null));
+      words.length ? el('div', {}, el('h2', { style: 'margin:12px 0 6px' }, 'My words from this paper'), el('ul', { class: 'pcwords' }, ...words.map(w => en('li', {}, el('b', {}, w.w), w.ctx ? el('small', {}, w.ctx) : null)))) : null));
     const sheet = pcSheet(P, (q, host) => { const p = res.per[q.id] || { pts: 0, max: q.pts }, s = res.scheme[q.id] || {}, full = p.pts >= p.max, none = !p.pts;
       const typed = q.type === 'cloze' && s.hits ? GradeCore.gapsTyped(q, R.answers[q.id]) : null;   // each gap with its own tick
-      host.append(el('div', { class: 'pcmark ' + (full ? 'ok' : none ? 'no' : 'part') }, el('div', {}, el('small', {}, 'Your answer'), typed ? el('p', { class: 'pcgaps' }, ...s.hits.map((h, i) => el('span', { class: h ? 'ok' : 'no' }, `${i + 1}. ${typed[i] || '…'} ${h ? '✓' : '✗'}`))) : el('p', { class: q.type === 'para' ? 'pcwrote' : null }, pcSaid(q, R.answers[q.id]))),
+      host.append(el('div', { class: 'pcmark ' + (full ? 'ok' : none ? 'no' : 'part') }, el('div', {}, el('small', {}, 'Your answer'), typed ? en('p', { class: 'pcgaps' }, ...s.hits.map((h, i) => el('span', { class: h ? 'ok' : 'no' }, `${i + 1}. ${typed[i] || '…'} ${h ? '✓' : '✗'}`))) : en('p', { class: q.type === 'para' ? 'pcwrote' : null }, pcSaid(q, R.answers[q.id]))),
         el('b', { class: 'pcgot' }, `${+(p.pts || 0).toFixed(2)}/${p.max}`)),
         N.qs[q.id] ? el('span', { class: 'pcsave on' }, '★ Saved for later') : '',
-        q.type === 'para' && s.hits ? el('div', { class: 'pcms' }, el('small', {}, s.off ? 'This writing is not about the task, so it gets no marks. Read the task again: what must you write about?' : 'One mark for each point'), el('ul', { class: 'pcpoints' }, ...s.hits.map(([t, h]) => el('li', { class: h ? 'ok' : 'no' }, `${h ? '✓' : '✗'} ${t}`))),
-          el('small', {}, 'A model answer'), el('p', { class: 'pcwrote' }, s.model), s.reason ? el('p', { class: 'muted pcguide' }, s.reason) : null)
-        : el('div', { class: 'pcms' }, el('small', {}, 'Mark scheme'), el('p', {}, s.answer || s.model || ''), pcSol(s), s.answer && s.model && s.model !== s.answer ? el('p', { class: 'muted' }, s.model) : null, s.reason ? el('p', { class: 'muted pcguide' }, s.reason) : null)); },
+        q.type === 'para' && s.hits ? el('div', { class: 'pcms' }, el('small', {}, s.off ? 'This writing is not about the task, so it gets no marks. Read the task again: what must you write about?' : 'One mark for each point'), en('ul', { class: 'pcpoints' }, ...s.hits.map(([t, h]) => el('li', { class: h ? 'ok' : 'no' }, `${h ? '✓' : '✗'} ${t}`))),
+          el('small', {}, 'A model answer'), en('p', { class: 'pcwrote' }, s.model), s.reason ? en('p', { class: 'muted pcguide' }, s.reason) : null)
+        : el('div', { class: 'pcms' }, el('small', {}, 'Mark scheme'), en('p', {}, s.answer || s.model || ''), pcSol(s), s.answer && s.model && s.model !== s.answer ? en('p', { class: 'muted' }, s.model) : null, s.reason ? en('p', { class: 'muted pcguide' }, s.reason) : null)); },
       q => QE.listenDeck({ key: pcAudio(P, q.listen), title: q.listen.title, noSlow: true, lines: (res.scheme[q.id] || {}).lines, canShow: () => true, play: () => Primary.play(pcAudio(P, q.listen)), set: 'Listen again and read the words.' }));
     const part = pg => pg.reduce((t, g) => g.parts.reduce(([a, b], q) => [a + ((res.per[q.id] || {}).pts || 0), b + q.pts], t), [0, 0]), got = pages.map(part);
     sheet.classList.add('marked'); Q = sheetParts(sheet, pages, pages.map((pg, k) => [[el('b', {}, 'Q' + pageNo(pg)), el('small', {}, `${+got[k][0].toFixed(1)}/${got[k][1]}`)], got[k][0] >= got[k][1] ? 'ok' : got[k][0] > 0 ? 'half' : 'bad']), Math.max(0, got.findIndex(([a, b]) => a < b)));
@@ -3881,7 +3886,7 @@
     const qq = q.type === 'mcq' && sol ? { ...q, options: q.options.map(o => ({ ...o, ok: o.t === sol.answer })) } : q;
     const api = QE.renderBody(qq, body, { seed: 'rev', resp: your }); api.lock(); if (api.markOpts && sol) api.markOpts();
     if (sol) card.append(el('div', { class: 'chsol' }, el('p', { style: 'margin:0 0 4px' }, el('b', {}, 'Answer: '), q.type === 'mcq' ? `${String.fromCharCode(65 + q.options.findIndex(o => o.t === sol.answer))}  ${sol.answer}` : sol.answer, q.type !== 'mcq' && your != null ? el('span', { class: 'muted' }, ` · you wrote ${chYour(q, your)}`) : null),
-      el('p', { style: 'margin:0' }, el('b', {}, 'Solution: '), sol.reason || '—')));
+      el('p', { style: 'margin:0' }, el('b', {}, 'Solution: '), en('span', {}, sol.reason || '—'))));
     return card;
   }
   async function viewChResult(id, k) {
@@ -3921,7 +3926,7 @@
       fbBox.innerHTML = '';
       fbBox.append(el('div', { class: 'chfb ' + (ok ? 'ok' : 'no'), id: 'chFb' }, el('b', {}, ok ? '✓ Right!' : '✗ Not quite.'),
         el('p', { style: 'margin:6px 0 0' }, el('b', {}, 'Answer: '), q.type === 'mcq' ? `${String.fromCharCode(65 + q.options.findIndex(o => o.t === sol.answer))}  ${sol.answer}` : sol.answer, !ok && your != null ? el('span', { class: 'muted' }, ` · you answered ${chYour(q, your)}`) : null),
-        el('p', { style: 'margin:6px 0 0' }, el('b', {}, 'Solution: '), sol.reason)));
+        el('p', { style: 'margin:6px 0 0' }, el('b', {}, 'Solution: '), en('span', {}, sol.reason))));
     };
     const qq = got && sols[q.id] && q.type === 'mcq' ? { ...q, options: q.options.map(o => ({ ...o, ok: o.t === sols[q.id].answer })) } : q;
     const api = QE.renderBody(qq, card, { seed: st.id + 'P' + id + k, resp, onChange: r => { resp = r; } });
@@ -4023,7 +4028,7 @@
       const s = C.sections.find(x => (gramOf(x) || {}).name === q.skill) || Core.sec((C.segments[q.obj] || [])[0]); const g = s && gramOf(s); if (!g) continue;
       const r = rows[s.id] = rows[s.id] || { s, g, got: 0, max: 0 }; r.got += p.pts; r.max += q.pts; }
     const list = Object.values(rows); if (!list.length) return null;
-    return marksCard('Grammar in this Unit Test', list.map(r => markRow(r.got, r.max, r.got >= r.max, r.g.name, r.got < r.max ? el('a', { class: 'btn small', href: '#gr-' + R(r.s.id), title: `Practise this grammar (lesson ${r.s.id})` }, 'Practise') : el('span', { class: 'tag d-E' }, '✓ All right'))), 'grammarResult');
+    return marksCard('Grammar in this Unit Test', list.map(r => markRow(r.got, r.max, r.got >= r.max, en('span', {}, r.g.name), r.got < r.max ? el('a', { class: 'btn small', href: '#gr-' + R(r.s.id), title: `Practise this grammar (lesson ${r.s.id})` }, 'Practise') : el('span', { class: 'tag d-E' }, '✓ All right'))), 'grammarResult');
   }
   /* for reflection questions: the most recent typed answer this learner got wrong in this unit (grammar first) */
   QE.lastWrong = () => { let out = null; C.sections.forEach(s => ['req', 'prac', 'adv', 'more'].forEach(k => (s[k] || []).forEach(q => { const r = st.items[q.id];
@@ -4051,7 +4056,7 @@
     if (a.passed && a.status !== 'pending') journeyResult(m);
     else if (a.status !== 'pending' && a.weak.length) {   // a paper waiting for a marker has no weak objectives yet
       const rows = a.weak.map((o, i) => { const sg = C.segments[o], s = Core.sec(sg[0]), b = a.byObj[o], t = `Rewatch lesson ${s.id}: ${sg[3]} (${fullT(s, sg[1])}–${fullT(s, sg[2])})`;
-        const row = markRow(b.got, b.max, false, objT(o), el('button', { class: 'btn small', type: 'button', title: t, 'aria-label': t, onclick: () => go('v-' + R(s.id), { seek: { sec: s.id, from: sg[1], to: sg[2] } }) }, svgI(I.play, 15), s.id)); row.hidden = i > 3; return row; });
+        const row = markRow(b.got, b.max, false, en('span', {}, objT(o)), el('button', { class: 'btn small', type: 'button', title: t, 'aria-label': t, onclick: () => go('v-' + R(s.id), { seek: { sec: s.id, from: sg[1], to: sg[2] } }) }, svgI(I.play, 15), s.id)); row.hidden = i > 3; return row; });
       const all = rows.length > 4 ? el('button', { type: 'button', class: 'btn small', id: 'weakAll', onclick: () => { rows.forEach(x => { x.hidden = false; }); all.remove(); } }, `Show all ${rows.length}`) : null;
       const box = marksCard('Where you lost marks', rows); if (all) box.append(all); m.append(box);
     }
@@ -4065,8 +4070,8 @@
           const card = el('div', { class: 'sol chrev ' + (p.pts == null ? '' : lost(q) ? 'no' : 'ok'), 'data-id': q.id }, el('div', { class: 'chrevh' }, el('b', {}, `Question ${no[i]}`), el('span', { class: 'chmark' }, p.pts == null ? 'awaiting marking' : `${lost(q) ? '✗' : '✓'} ${+p.pts.toFixed(2)}/${p.max} mark${p.max > 1 ? 's' : ''}`)), el('p', { class: 'qp' }, q.prompt));
           const body = el('div'), qq = q.type === 'mcq' && sol.answer ? { ...q, options: q.options.map(o => ({ ...o, ok: o.t === sol.answer })) } : q; card.append(body);
           try { const api = QE.renderBody(qq, body, { seed: 'rev' + x.n, resp: said }); api.lock(); if (api.markOpts && q.type === 'mcq' && sol.answer) api.markOpts(); } catch (e) { body.textContent = ''; }   // a question that cannot be drawn still shows its answers
-          card.append(...[x.answers ? el('p', { class: 'pcsaid' }, 'Your answer: ', el('b', {}, pcSaid(q, said))) : null, el('p', {}, el('b', {}, 'Answer: '), sol.answer || 'shown on the device that submitted this attempt'),
-            sol.reason ? el('p', { class: 'pcwhy' }, el('b', {}, 'Worked solution: '), QE.sentences(sol.reason).join(' ')) : null].filter(Boolean)); return card; }),
+          card.append(...[x.answers ? el('p', { class: 'pcsaid' }, 'Your answer: ', en('b', {}, pcSaid(q, said))) : null, el('p', {}, el('b', {}, 'Answer: '), sol.answer ? en('span', {}, sol.answer) : 'shown on the device that submitted this attempt'),
+            sol.reason ? el('p', { class: 'pcwhy' }, el('b', {}, 'Worked solution: '), en('span', {}, QE.sentences(sol.reason).join(' '))) : null].filter(Boolean)); return card; }),
           qs.map((q, i) => [no[i], (x.per[q.id] || {}).pts == null ? '' : lost(q) ? 'bad' : 'ok']), Math.max(0, qs.findIndex(lost)))); };
       det.addEventListener('toggle', () => { if (det.open) draw(); }); if (x === a && miss) { det.open = true; draw(); }
       m.append(det);
@@ -4097,7 +4102,7 @@
       let yy = n.y + (n.k === 'root' ? 30 : 24); n.title.forEach(l => { t += `<text x="${n.x}" y="${yy}" text-anchor="middle" class="tt">${esc(l)}</text>`; yy += n.k === 'root' ? 24 : 19; });
       if (n.det.length) { yy += 4; n.det.forEach(l => { t += `<text x="${x + 12}" y="${yy}" class="dd">${esc(l)}</text>`; yy += 17; }); }
       t += `<text x="${x + n.w - 10}" y="${n.y + 14}" text-anchor="end" class="sec">${n.s}</text></g>`; svg += t; });
-    const box = el('div', { class: 'mmbox cmbox', html: svg + '</svg>' }); box._L = L; return box;
+    const box = en('div', { class: 'mmbox cmbox', html: svg + '</svg>' }); box._L = L; return box;
   }
   function mindmapSvg(interactive) {   // used on the unit page (static preview → opens the full map)
     if (!C.cmap) return el('p', { class: 'muted' }, 'Concept map coming soon.');
@@ -4123,9 +4128,9 @@
     const list = el('div', { class: 'wlist' });
     m.append(tools, gameHost, list);
     if (tricky.length) m.append(el('section', { class: 'card wtricky' }, el('b', { class: 'lex' }, `💡 Words you found tricky in Unit ${Core.UNO}`), el('p', { class: 'muted', style: 'margin:4px 0 10px' }, 'Save them so you can practise them again.'),
-      el('div', { class: 'wbgrid' }, ...tricky.map(t => el('div', { class: 'wcard' }, el('button', { type: 'button', class: 'wplay', onclick: () => Words.say(t.v) }, el('span', { class: 'we' }, t.v.emoji || '🔤'), el('b', {}, t.v.w), el('small', {}, t.v.def)), Words.star(t.v, t.sec, () => setTimeout(render, 400)))))));
+      el('div', { class: 'wbgrid' }, ...tricky.map(t => el('div', { class: 'wcard' }, el('button', { type: 'button', class: 'wplay', onclick: () => Words.say(t.v) }, el('span', { class: 'we' }, t.v.emoji || '🔤'), en('b', {}, t.v.w), en('small', {}, t.v.def)), Words.star(t.v, t.sec, () => setTimeout(render, 400)))))));
     m.append(Words.addForm(null, () => render()));
-    if (C.sections && C.sections.some(s => (s.vocab || []).length)) m.append(...C.sections.filter(s => (s.vocab || []).length).map(s => fold(el('span', { 'data-notr': '' }, `${s.id} ${s.title}`), `${s.vocab.length} words`, el('div', { class: 'wbgrid' }, ...s.vocab.map(v => el('div', { class: 'wcard' }, el('button', { type: 'button', class: 'wplay', onclick: () => Words.say(v) }, el('span', { class: 'we' }, v.emoji || '🔤'), el('b', {}, v.w), el('small', {}, v.def)), Words.star(v, s.id, () => draw())))))));
+    if (C.sections && C.sections.some(s => (s.vocab || []).length)) m.append(...C.sections.filter(s => (s.vocab || []).length).map(s => fold(el('span', { 'data-notr': '' }, `${s.id} ${s.title}`), `${s.vocab.length} words`, el('div', { class: 'wbgrid' }, ...s.vocab.map(v => el('div', { class: 'wcard' }, el('button', { type: 'button', class: 'wplay', onclick: () => Words.say(v) }, el('span', { class: 'we' }, v.emoji || '🔤'), en('b', {}, v.w), en('small', {}, v.def)), Words.star(v, s.id, () => draw())))))));
     function draw() {
       list.innerHTML = ''; const ws = all().filter(x => filt === 'all' || (filt === 'learn' ? !x.known : x.known));
       if (!ws.length) { list.append(el('div', { class: 'card wempty' }, el('div', { class: 'big' }, '⭐'), el('p', {}, all().length ? 'No words here yet.' : 'Your word book is empty. Tap ☆ Save on a word in a lesson, or add your own word below.'))); return; }
@@ -4135,7 +4140,7 @@
         const note = el('textarea', { rows: 2, maxlength: 300, placeholder: 'My note…', 'aria-label': 'My note for ' + x.w }); note.value = x.note || ''; let tm = null; note.oninput = () => { clearTimeout(tm); tm = setTimeout(() => Words.update(x.w, { note: note.value }), 400); };
         list.append(el('div', { class: 'card wentry' + (x.known ? ' known' : '') },
           el('button', { type: 'button', class: 'wbig', 'aria-label': 'Listen: ' + x.w, onclick: () => Words.say(x) }, el('span', { class: 'we' }, x.emoji || '🔤'), el('span', { class: 'wp' }, '🔊')),
-          el('div', { class: 'wtext' }, el('b', {}, x.w), x.def ? el('p', {}, x.def) : null, x.sec ? el('small', { class: 'muted' }, 'Lesson ' + x.sec) : null, note),
+          el('div', { class: 'wtext' }, en('b', {}, x.w), x.def ? en('p', {}, x.def) : null, x.sec ? el('small', { class: 'muted' }, 'Lesson ' + x.sec) : null, note),
           el('div', { class: 'wacts' }, el('button', { type: 'button', class: 'btn small' + (x.known ? ' ok' : ''), 'aria-pressed': String(!!x.known), onclick: () => { Words.update(x.w, { known: !x.known }); render(); } }, x.known ? '✓ I know it' : 'I know it'),
             el('button', { type: 'button', class: 'btn small ghost', 'aria-label': 'Remove ' + x.w, onclick: () => { Words.remove(x.w); render(); } }, '🗑'))));
       });
@@ -4158,9 +4163,9 @@
     const pick = id => {
       const n = L.by[id]; if (!n) return; const g = box.querySelector(`.cmn[data-id="${id}"]`); box.querySelectorAll('.cmn').forEach(x => x.classList.toggle('on', x === g));
       const s = Core.sec(n.s); const lock = st ? Core.secLock(st, s) : null; drawer.hidden = false; drawer.scrollTop = 0;
-      detail.innerHTML = ''; detail.append(el('span', { class: 'eyebrow' }, `TOPIC ${s.id} · ${s.title.toUpperCase()}`), el('h3', { style: 'margin:2px 0 6px;font-size:24px' }, n.t), ...(n.d || []).map(x => el('p', { style: 'margin:0 0 4px' }, '• ' + x)));
+      detail.innerHTML = ''; detail.append(el('span', { class: 'eyebrow' }, `TOPIC ${s.id} · ${s.title.toUpperCase()}`), en('h3', { style: 'margin:2px 0 6px;font-size:24px' }, n.t), ...(n.d || []).map(x => en('p', { style: 'margin:0 0 4px' }, '• ' + x)));
       if (lock && lock.paywall) { detail.append(el('p', { class: 'muted' }, '🔒 ' + lock.reason), el('a', { class: 'btn small gold', href: '#' + lock.route }, lock.guest ? 'Sign up free' : 'See plans')); return; }
-      if (s.lesson) { const idea = (s.lesson || []).find(b => b.k === 'idea'); detail.append(...(idea ? [el('div', { class: 'lblock lb-idea', style: 'margin:8px 0' }, el('b', {}, idea.t), ...idea.p.slice(0, 2).map(t => el('p', { style: 'margin:4px 0' }, ...String(t).split(/(\*\*[^*]+\*\*)/).map(part => /^\*\*.*\*\*$/.test(part) ? el('b', {}, part.slice(2, -2)) : part))))] : []),
+      if (s.lesson) { const idea = (s.lesson || []).find(b => b.k === 'idea'); detail.append(...(idea ? [en('div', { class: 'lblock lb-idea', style: 'margin:8px 0' }, el('b', {}, idea.t), ...idea.p.slice(0, 2).map(t => el('p', { style: 'margin:4px 0' }, ...String(t).split(/(\*\*[^*]+\*\*)/).map(part => /^\*\*.*\*\*$/.test(part) ? el('b', {}, part.slice(2, -2)) : part))))] : []),
         el('div', { class: 'btnrow' }, el('a', { class: 'btn primary small', href: '#v-' + R(s.id) }, `📖 Lesson ${s.id} with check questions`), el('a', { class: 'btn small', href: '#ex-' + R(s.id) }, `All questions for ${s.id}`))); }
       else { const vid = el('video', { class: 'cmvideo', controls: true, preload: 'metadata', playsinline: true, src: null, poster: (s.lv || {}).poster || null }), load = () => { if (s.lv) setVideo(vid, s.lv); }, gone = pageRetry(vid, load, 'film'); load();
       detail.append(el('div', { class: 'cmvid' }, vid, gone), el('div', { class: 'btnrow' }, el('a', { class: 'btn primary small', href: '#v-' + R(s.id) }, svgI(I.play, 14, '#fff', 2.6), `Full lesson ${s.id} with pause questions`), el('a', { class: 'btn small', href: '#ex-' + R(s.id) }, `All questions for ${s.id}`))); }

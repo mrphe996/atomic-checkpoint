@@ -1,6 +1,7 @@
 """One language on a screen (ONE-LANG-01): the English page shows no Vietnamese, the Vietnamese page shows no English of the interface. Questions, lessons, names of units and experiments are taught in English and are left out
-(whatever stands in the loaded course is not counted). python3 tests/e2e_lang.py [en|vi]  (needs `node tools/dev-server.mjs`)"""
-import os, re, sys, datetime
+(whatever stands in the loaded course is not counted). The other way round (COURSE-EN-01): a lesson, a question and a paper whose words are also words of the interface stay English on a translated page, and a page nobody touches is not
+translated again and again (TR-LOOP-01). python3 tests/e2e_lang.py [en|vi|ar]  (needs `node tools/dev-server.mjs`; ar: only these last two)"""
+import json, os, re, sys, datetime
 sys.path.insert(0, os.path.dirname(__file__))
 from playwright.sync_api import sync_playwright
 from family_help import account, permissions, child_yes
@@ -65,8 +66,45 @@ def walk(b, L):
     ok(not pg.errs, f'{L} no page errors {pg.errs[:2]}'); pg.context.close()
     # a free account of a younger Stage
     pg = fresh(b, L); pg.evaluate("Backend.signUp({ name: 'An', email: 'an@example.com', password: 'password123', birthYear: new Date().getFullYear() - 9, stage: 4 })"); pg.goto(B + '#home'); pg.reload(); pg.wait_for_timeout(1500); go(pg, L, 'home', 'free home'); pg.context.close()
+# words of the interface (each has a row in every dictionary) put into a unit of the course: a table, menus, matching, sorting, gaps, hints, explanations, notes, word cards, names
+WORD = ['Time', 'Total', 'Yes', 'Score', 'Question', 'Science', 'Practice', 'Level']
+def planted(n=3, stage=7):
+    W = lambda p: json.load(open(os.path.join(os.path.dirname(__file__), '..', 'web', 'content', p), encoding='utf-8')); d, x = W(f'stage{stage}-unit{n:02d}.json'), W(f'stage{stage}.json'); s = d['sections'][0]
+    data = {'caption': 'Total', 'head': ['Time', 'Score'], 'rows': [['Yes', 'Level'], ['Question', '5 minutes']]}
+    base = lambda i, **k: {'id': f'plant{i}', 'obj': s['objs'][0], 'diff': 'M', 'lvl': 'E', 'hint': 'Practice', 'reason': 'Total.', 'prompt': 'Time', **k}
+    s['req'] = [base(1, type='mcq', data=data, options=[{'t': 'Time', 'ok': True}, {'t': 'Total', 'fb': 'Science'}, {'t': 'Score', 'fb': 'Level'}], fixed=True), base(2, type='num', answer=5, tol=0, unit='Level', units=['Level', 'Score']),
+                base(3, type='match', pairs=[{'l': 'Time', 'r': 'Total'}, {'l': 'Score', 'r': 'Level'}]), base(4, type='grid', cols=['Time', 'Total'], mode='classify', rows=[{'l': 'Science', 'a': ['Time']}, {'l': 'Yes', 'a': ['Total']}]),
+                base(5, type='order', items=['Time', 'Total', 'Score', 'Level']), base(6, type='table', head=['Time', 'Total'], rows=[['Score', {'ans': 5}]]), base(7, type='cloze', text='Time {0} Total', blanks=[['x']])]
+    for q in d['tests']['A'][:9] + d['tests']['B'][:9]: q.pop('fig', None); q['ctx'] = 'Science'; q['data'] = data
+    s['read'] = [{'k': 'idea', 't': 'Time', 'p': ['Total', '**Score** 5'], 'table': data}, {'k': 'summary', 't': 'Practice', 'p': ['Level']}]; s['vocab'] = [{'w': 'Time', 'def': 'Total', 'emoji': '⏱'}]
+    d['unit']['title'] = x['units'][n - 1]['t'] = 'Science'; d['unit']['blurb'] = 'Level'; s['title'] = x['units'][n - 1]['sections'][0]['t'] = 'Time'; d['objectives'][s['objs'][0]]['t'] = 'Practice'; return d, x
+# what stands on the page under these selectors, letters only
+SAY = "q => [...document.querySelectorAll(q)].filter(e => e.offsetParent || e.tagName === 'OPTION').map(e => (e.textContent || e.getAttribute('aria-label') || '').trim()).filter(t => /\\p{L}/u.test(t))"
+def course(b, L):
+    d, x = planted(); pg = b.new_context(viewport={'width': 1280, 'height': 900}, reduced_motion='reduce').new_page(); pg.errs = []; pg.on('pageerror', lambda e: pg.errs.append(str(e))); testkeys(pg, 'stage7-unit03')
+    pg.route('**/content/stage7-unit03.json*', lambda r: r.fulfill(json=d)); pg.route('**/content/stage7.json*', lambda r: r.fulfill(json=x)); pg.add_init_script(f"localStorage.setItem('camday.lang', '{L}'); const raf = requestAnimationFrame; window.rounds = 0; window.requestAnimationFrame = f => {{ if (f.name === 'trDom') window.rounds++; return raf.call(window, f); }}")
+    D = json.load(open(os.path.join(os.path.dirname(__file__), '..', 'web', 'i18n', L + '.json'), encoding='utf-8'))['t']; bad_ = {D[w] for w in WORD}   # the words in the other language: none may stand where the course is drawn
+    pg.goto(B + '?reset=1#home'); pg.wait_for_selector('#main'); pg.evaluate("Backend.signUp({ name: 'An', email: 'an@example.com', password: 'password123', birthYear: 2010, stage: 7, tester: true })"); pg.goto(B + '#home'); pg.reload(); pg.wait_for_timeout(1500); pg.evaluate('Core.switchUnit(3)'); pg.wait_for_timeout(600)
+    def rest(name): pg.wait_for_timeout(1500); pg.evaluate('window.rounds = 0'); pg.wait_for_timeout(2000); n = pg.evaluate('window.rounds'); ok(n <= 2, f'{L} nobody touches {name}: it is not translated again (rounds in 2 s: {n})')
+    def english(sel, name): t = pg.evaluate(SAY, sel); hit = [a for a in t if any(z in a for z in bad_)]; ok(t and not hit, f'{L} {name} stays English: {(hit or t)[:5]}')
+    def open_(r, sel): pg.evaluate(f"location.hash = '{r}'"); pg.wait_for_selector(sel); pg.wait_for_timeout(700)
+    open_('v-3-1', '#sciRead'); english('#sciRead h2:not(.lex), #sciRead .lp, #sciRead table, .side .fold li', 'a lesson to read, with its table and its objectives'); head = pg.inner_text('.subbar .ttl'); ok('Time' in head and 'Lesson' not in head, f'{L} the bar over the lesson: the words are translated, the name of the lesson is not: {head}'); rest('a lesson')
+    open_('ex-3-1', '.fcard'); check = pg.inner_text('.fcard .qacts .btn.primary'); ok(check == D['Check answer'], f'{L} the button of a question is translated: {check}')
+    english('.fcard .qctx table caption, .fcard .qctx th, .fcard .qctx td', 'Practice: a table whose headings are words of the interface'); rest('a Practice question')
+    pg.click('.fcard .hintbtn'); pg.click('.fcard .opt:nth-child(2)'); pg.click('.fcard .qacts .btn.primary'); pg.wait_for_timeout(400); english('.fcard .hintbox p, .fcard .fb p', 'the hint and what is said of a wrong answer'); pg.click('.fcard .opt:nth-child(3)'); pg.click('.fcard .qacts .btn.primary'); pg.wait_for_timeout(400); english('.fcard .ansline span, .fcard .reason, .fcard .steps', 'the right answer and its explanation')
+    for i, sel in ((1, 'select option:not([value=""])'), (2, '.mleft, .mchip, .mrow option:not([value=""])'), (3, 'table.grid th[scope=row], table.grid option:not([value=""])'), (4, '.order li > span:first-child'), (5, 'table.grid th, table.grid td'), (6, '.cloze')):
+        pg.locator('.fstrip .fq').nth(i).click(); pg.wait_for_timeout(500); english(f'.fcard :is({sel})', f'question {i + 1}')
+    label = pg.evaluate("(() => { document.querySelectorAll('.fstrip .fq')[2].click(); return new Promise(r => setTimeout(() => r([document.querySelector('.fcard .mrow select').getAttribute('aria-label'), document.querySelector('.fcard .mrow option').textContent]), 500)); })()"); ok(label[0] in WORD and label[1] == D['— choose —'], f'{L} a menu: its name is a word of the question, "choose" is translated: {label}')
+    pg.evaluate("(() => { const st = Core.cur(); Core.C.sections.forEach(s => { const v = Core.vstate(st, s.id); v.completed = true; s.stops.forEach(x => { v.stops[x.id] = { done: true, ok: true, tries: 1 }; }); s.req.forEach(q => { st.items[q.id] = { done: true, ok: true, tries: 1, score: 1 }; }); }); st.exp = { done: true }; Core.persist(); })()")
+    open_('home', '#leaveAnyway, #homeBand'); pg.query_selector('#leaveAnyway') and pg.click('#leaveAnyway'); pg.wait_for_selector('#homeBand'); english('.dr-t > b, .stamps .here small', 'the name of a lesson and of a unit on the home page'); rest('the home page')
+    open_('test', '#startTest'); pg.click('#startTest'); pg.wait_for_selector('#pcSheet'); pg.wait_for_timeout(700); english('#pcSheet .qctx p, #pcSheet table.data caption, #pcSheet table.data th, #pcSheet table.data td', 'Unit Test: a table whose headings are words of the interface')
+    pg.evaluate('window.rounds = 0'); pg.wait_for_timeout(3000); n = pg.evaluate('window.rounds'); ok(n <= 6, f'{L} in the exam room only the clock moves: {n} rounds in 3 s')
+    ok(not pg.errs, f'{L} no page errors {pg.errs[:2]}'); pg.context.close()
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'])
-    for L in sys.argv[1:] or ('en', 'vi'): seen.clear(); walk(b, L)
+    for L in sys.argv[1:] or ('en', 'vi', 'ar'):
+        seen.clear()
+        if L != 'ar': walk(b, L)
+        if L != 'en': course(b, L)
     b.close()
 print(f'{n - len(bad)} of {n} passed'); sys.exit(1 if bad else 0)

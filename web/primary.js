@@ -2,7 +2,7 @@
    Written by the Camday teaching team. */
 (function () {
   'use strict';
-  const el = (...a) => window.QE.el(...a);
+  const el = (...a) => window.QE.el(...a), en = (...a) => window.QE.en(...a);   // en: words of the course, English on a translated page too
   const A = {};
   /* ---------------- audio ---------------- */
   // one recording at a time; stop() silences it (and the browser voice) when the learner leaves the page, the question or the tab
@@ -60,7 +60,7 @@
     rec.heard = rec.heard || []; const MAX = 3;
     const head = el('div', { class: 'qhead' }, el('span', { class: 'tag t-say' }, '🎤 Say the word'), el('span', { class: 'tag d-' + q.diff }, window.QE.DIFF[q.diff] || q.diff), !o.nested && window.QE.showIds ? el('code', {}, q.id + ' · ' + q.obj) : null);   // codes only when the author's view asks for them, as in qengine.js
     host.append(head, el('p', { class: 'qp' }, q.prompt));
-    const card = el('div', { class: 'saycard' }, el('span', { class: 'sayemo', 'aria-hidden': 'true' }, q.emoji || '🔤'), el('b', { class: 'sayword' }, q.word), q.meaning ? el('span', { class: 'muted' }, q.meaning) : null);
+    const card = en('div', { class: 'saycard' }, el('span', { class: 'sayemo', 'aria-hidden': 'true' }, q.emoji || '🔤'), el('b', { class: 'sayword' }, q.word), q.meaning ? el('span', { class: 'muted' }, q.meaning) : null);
     const hear = el('div', { class: 'audiobar' }, el('button', { type: 'button', class: 'btn small listen', onclick: () => play(q.audio, 1, q.word) }, '🔊 Hear it'), el('button', { type: 'button', class: 'btn small ghost', onclick: () => play(q.audio, 0.75, q.word) }, '🐢 Slowly'));
     const mic = el('button', { type: 'button', class: 'micbtn', 'aria-label': 'Tap and say the word' }, el('span', { class: 'mi', 'aria-hidden': 'true' }, '🎤'), el('span', { class: 'ml' }, 'Tap, then say the word'));
     const tries = el('div', { class: 'saytries', 'aria-hidden': 'true' });
@@ -115,7 +115,7 @@
     if (!s.vocab || !s.vocab.length) return null;
     return el('section', { class: 'card wordbank', id: 'wordBank' }, el('div', { class: 'wbhead' }, el('b', { class: 'lex' }, `📚 Words for ${s.id}`), el('span', { class: 'muted' }, 'Tap a card to hear the word. Tap ☆ Save to keep a word in My word book.')),
       el('div', { class: 'wbgrid' }, ...s.vocab.map(v => el('div', { class: 'wcard' }, el('button', { type: 'button', class: 'wplay', onclick: () => play(v.audio, 0.9, v.w) },
-        el('span', { class: 'we', 'aria-hidden': 'true' }, v.emoji || '🔤'), el('b', {}, v.w), el('small', {}, v.def), el('span', { class: 'wp', 'aria-hidden': 'true' }, '🔊')), window.Words ? window.Words.star(v, s.id) : null))));
+        el('span', { class: 'we', 'aria-hidden': 'true' }, v.emoji || '🔤'), en('b', {}, v.w), en('small', {}, v.def), el('span', { class: 'wp', 'aria-hidden': 'true' }, '🔊')), window.Words ? window.Words.star(v, s.id) : null))));
   };
 
   /* ---------------- experiment room ---------------- */
@@ -130,19 +130,19 @@
     state.rows = state.rows || {}; const acts = L.acts; let timer = null;
     const svg = svgEl('svg', { viewBox: '0 0 120 120', width: 150, height: 150, class: 'labheart' }); const hp = svgEl('path', { d: heartPath, fill: '#E0444B', stroke: '#0E1B3D', 'stroke-width': 4 }); svg.append(hp);
     const pick = el('div', { class: 'btnrow' }); const stage = el('div', { class: 'labstage' }); const out = el('div'); const tbl = el('div');
-    box.append(el('p', {}, L.intro), pick, el('div', { class: 'labrow' }, el('div', { class: 'labvis' }, svg, el('span', { class: 'muted', id: 'labAct' }, 'Choose an activity')), stage), out, tbl);
+    box.append(en('p', {}, L.intro), pick, el('div', { class: 'labrow' }, el('div', { class: 'labvis' }, svg, el('span', { class: 'muted', id: 'labAct' }, 'Choose an activity')), stage), out, tbl);
     let cur = null, beatT = null;
     const beatAt = bpm => { clearInterval(beatT); beatT = setInterval(() => { hp.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.16)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'ease-out' }); }, 60000 / bpm); };
     hp.style.transformOrigin = '60px 60px'; hp.style.transformBox = 'fill-box';
     const drawTable = () => { tbl.innerHTML = '';
       const t = el('table', { class: 'grid data labtable' }, el('tr', {}, el('th', {}, 'Activity'), el('th', {}, 'Beats in 15 s'), el('th', {}, 'Pulse rate (beats per minute)')));
-      acts.forEach(a => { const r = state.rows[a.k]; t.append(el('tr', {}, el('td', {}, a.t), el('td', {}, r ? String(r.n) : '–'), el('td', {}, r && r.bpm ? String(r.bpm) : '–'))); });
+      acts.forEach(a => { const r = state.rows[a.k]; t.append(el('tr', {}, en('td', {}, a.t), el('td', {}, r ? String(r.n) : '–'), el('td', {}, r && r.bpm ? String(r.bpm) : '–'))); });
       tbl.append(el('div', { class: 'tablewrap' }, t));
       if (acts.every(a => state.rows[a.k] && state.rows[a.k].bpm)) { const mx = Math.max(...acts.map(a => state.rows[a.k].bpm));
-        tbl.append(el('div', { class: 'labbars', 'aria-label': 'Bar chart of your results' }, ...acts.map(a => el('div', { class: 'lb' }, el('i', { style: `height:${Math.round(state.rows[a.k].bpm / mx * 140)}px` }), el('b', {}, String(state.rows[a.k].bpm)), el('small', {}, a.t)))));
+        tbl.append(el('div', { class: 'labbars', 'aria-label': 'Bar chart of your results' }, ...acts.map(a => el('div', { class: 'lb' }, el('i', { style: `height:${Math.round(state.rows[a.k].bpm / mx * 140)}px` }), el('b', {}, String(state.rows[a.k].bpm)), en('small', {}, a.t)))));
         done(); }
     };
-    acts.forEach(a => pick.append(el('button', { type: 'button', class: 'chip' + (state.rows[a.k] ? ' on' : ''), onclick: () => start(a) }, (state.rows[a.k] ? '✓ ' : '') + a.t)));
+    acts.forEach(a => pick.append(en('button', { type: 'button', class: 'chip' + (state.rows[a.k] ? ' on' : ''), onclick: () => start(a) }, (state.rows[a.k] ? '✓ ' : '') + a.t)));
     function start(a) {
       cur = a; clearInterval(timer); beatAt(a.bpm); document.getElementById('labAct').textContent = a.t + ' – watch the heart';
       stage.innerHTML = ''; out.innerHTML = ''; let n = 0, left = 15, on = false;
@@ -177,7 +177,7 @@
     const set = () => { const f = range.value / 100; sheet.setAttribute('d', `M60 230 Q150 ${230 + 80 * f} 240 230`); bal.setAttribute('rx', (26 + 30 * f).toFixed(1)); bal.setAttribute('ry', (30 + 30 * f).toFixed(1));
       QE.setTxt(air, f > 0.6 ? '↓ air in' : f < 0.2 && seen.down ? '↑ air out' : ''); if (f > 0.8) seen.down = true; if (seen.down && f < 0.1) seen.up = true; state.seen = seen; save(); if (seen.down && seen.up) done(); };
     range.addEventListener('input', set);
-    box.append(el('p', {}, L.intro), el('div', { class: 'labrow' }, el('div', { class: 'labvis' }, svg), el('div', { class: 'labstage' }, el('p', {}, el('b', {}, 'Pull the rubber sheet: '), 'drag the slider down to pull, then back up to let go.'), range, el('p', { class: 'muted' }, 'The bottle is the chest, the balloon is a lung, the straw is the windpipe and the rubber sheet is the diaphragm.'))));
+    box.append(en('p', {}, L.intro), el('div', { class: 'labrow' }, el('div', { class: 'labvis' }, svg), el('div', { class: 'labstage' }, el('p', {}, el('b', {}, 'Pull the rubber sheet: '), 'drag the slider down to pull, then back up to let go.'), range, el('p', { class: 'muted' }, 'The bottle is the chest, the balloon is a lung, the straw is the windpipe and the rubber sheet is the diaphragm.'))));
     set();
   };
 
@@ -192,7 +192,7 @@
     people.forEach((p, i) => { const inp = el('input', { type: 'text', inputmode: 'numeric', class: 'numin s', value: state.read[i] || '', 'aria-label': `Height of ${p.n} in cm` });
       inp.addEventListener('change', () => { state.read[i] = inp.value; save(); check(); }); rows.append(el('label', {}, p.n + ': ', inp, ' cm')); });
     function check() { const ok = people.every((p, i) => Math.abs(Number(state.read[i]) - p.h) <= 5); msg.className = ok ? 'fb ok' : 'muted'; QE.setTxt(msg, ok ? '✓ Good reading! Now answer the questions.' : 'Read each height from the ruler (to the nearest 5 cm).'); if (ok) done(); }
-    box.append(el('p', {}, L.intro), wrap, rows, msg); check();
+    box.append(en('p', {}, L.intro), wrap, rows, msg); check();
   };
 
   // 1.4 glitter germs: wash hands in different ways and count the glitter left
@@ -202,8 +202,8 @@
     const dots = []; for (let i = 0; i < 60; i++) { const d = svgEl('circle', { cx: 62 + (i * 37) % 96, cy: 70 + (i * 53) % 130, r: 3, fill: ['#F3BF69', '#E86A8E', '#2F6FD6'][i % 3] }); dots.push(d); svg.append(d); }
     const btns = el('div', { class: 'btnrow' }); const out = el('div'); const tbl = el('div');
     const draw = () => { tbl.innerHTML = ''; const t = el('table', { class: 'grid data labtable' }, el('tr', {}, el('th', {}, 'How I washed'), el('th', {}, 'Glitter pieces left')));
-      M.forEach(m => t.append(el('tr', {}, el('td', {}, m.t), el('td', {}, state.rows[m.k] != null ? String(state.rows[m.k]) : '–')))); tbl.append(el('div', { class: 'tablewrap' }, t)); if (M.every(m => state.rows[m.k] != null)) done(); };
-    M.forEach(m => btns.append(el('button', { type: 'button', class: 'chip', onclick: () => wash(m) }, m.t)));
+      M.forEach(m => t.append(el('tr', {}, en('td', {}, m.t), el('td', {}, state.rows[m.k] != null ? String(state.rows[m.k]) : '–')))); tbl.append(el('div', { class: 'tablewrap' }, t)); if (M.every(m => state.rows[m.k] != null)) done(); };
+    M.forEach(m => btns.append(en('button', { type: 'button', class: 'chip', onclick: () => wash(m) }, m.t)));
     function wash(m) {
       out.innerHTML = ''; dots.forEach(d => d.setAttribute('opacity', 1)); const keep = Math.round(60 * m.left); let i = 60;
       const tmr = setInterval(() => { i -= 3; dots.forEach((d, k) => d.setAttribute('opacity', k < Math.max(keep, i) ? 1 : 0)); if (i <= keep) { clearInterval(tmr); count(m, keep * 4); } }, 60);
@@ -211,7 +211,7 @@
     function count(m, n) { const inp = el('input', { type: 'text', inputmode: 'numeric', class: 'numin s', 'aria-label': 'Glitter left' }); const ok = el('button', { type: 'button', class: 'btn primary small' }, 'Record'); const msg = el('p', { class: 'muted' });
       ok.onclick = () => { if (Number(inp.value) !== n) { msg.className = 'fb bad'; msg.textContent = 'Read the counter again carefully.'; return; } state.rows[m.k] = n; save(); out.innerHTML = ''; out.append(el('div', { class: 'banner ok' }, `✓ Recorded: ${m.t} – ${n} pieces left.`)); draw(); };
       out.append(el('div', { class: 'card', style: 'padding:14px 18px' }, el('p', {}, `The magnifier counted `, el('b', { class: 'labcount' }, String(n)), ' pieces of glitter still on the hand.'), el('div', { class: 'numrow' }, el('span', {}, 'Type the number:'), inp, ok), msg)); }
-    box.append(el('p', {}, L.intro), el('div', { class: 'labrow' }, el('div', { class: 'labvis' }, svg), el('div', { class: 'labstage' }, el('p', {}, el('b', {}, 'Change one thing: '), 'how you wash. Keep the same amount of glitter each time.'), btns, out)), tbl);
+    box.append(en('p', {}, L.intro), el('div', { class: 'labrow' }, el('div', { class: 'labvis' }, svg), el('div', { class: 'labstage' }, el('p', {}, el('b', {}, 'Change one thing: '), 'how you wash. Keep the same amount of glitter each time.'), btns, out)), tbl);
     draw();
   };
   // a fair test: choose each condition, watch the instrument, read the scale and record the result
@@ -224,18 +224,18 @@
     const big = el('div', { class: 'labbig', 'aria-hidden': 'true' }, L.instr || '🔬'); const cap = el('span', { class: 'muted' }, 'Choose a test');
     const btns = el('div', { class: 'btnrow' }); const out = el('div'); const tbl = el('div');
     const draw = () => { tbl.innerHTML = '';
-      const t = el('table', { class: 'grid data labtable' }, el('tr', {}, el('th', {}, L.change), el('th', {}, `${L.measure} (${L.unit})`)));
-      C.forEach(c => t.append(el('tr', {}, el('td', { class: 'emo' }, (c.emoji ? c.emoji + ' ' : '') + c.t), el('td', {}, state.rows[c.k] != null ? String(state.rows[c.k]) : '–'))));
+      const t = el('table', { class: 'grid data labtable' }, en('tr', {}, el('th', {}, L.change), el('th', {}, `${L.measure} (${L.unit})`)));
+      C.forEach(c => t.append(el('tr', {}, en('td', { class: 'emo' }, (c.emoji ? c.emoji + ' ' : '') + c.t), el('td', {}, state.rows[c.k] != null ? String(state.rows[c.k]) : '–'))));
       tbl.append(el('div', { class: 'tablewrap' }, t));
       if (C.every(c => state.rows[c.k] != null)) { const mx = Math.max(...C.map(c => Number(state.rows[c.k]))) || 1;
-        tbl.append(el('div', { class: 'labbars', 'aria-label': 'Bar chart of your results' }, ...C.map(c => el('div', { class: 'lb' }, el('i', { style: `height:${Math.round(Number(state.rows[c.k]) / mx * 140)}px` }), el('b', {}, String(state.rows[c.k])), el('small', {}, c.t)))));
+        tbl.append(el('div', { class: 'labbars', 'aria-label': 'Bar chart of your results' }, ...C.map(c => el('div', { class: 'lb' }, el('i', { style: `height:${Math.round(Number(state.rows[c.k]) / mx * 140)}px` }), el('b', {}, String(state.rows[c.k])), en('small', {}, c.t)))));
         done(); }
       btns.querySelectorAll('.chip').forEach((b, i) => { const on = state.rows[C[i].k] != null; b.classList.toggle('on', on); QE.setTxt(b, (on ? '✓ ' : '') + C[i].t); });
     };
-    C.forEach(c => btns.append(el('button', { type: 'button', class: 'chip', onclick: () => run(c) }, c.t)));
+    C.forEach(c => btns.append(en('button', { type: 'button', class: 'chip', onclick: () => run(c) }, c.t)));
     let tmr = null;
     function run(c) {
-      clearInterval(tmr); out.innerHTML = ''; big.textContent = c.emoji || L.instr || '🔬'; cap.textContent = c.t; fill.style.height = '0px';
+      clearInterval(tmr); out.innerHTML = ''; big.textContent = c.emoji || L.instr || '🔬'; cap.replaceChildren(en('span', {}, c.t)); fill.style.height = '0px';
       let f = 0; tmr = setInterval(() => { f = Math.min(1, f + 0.04); fill.style.height = (c.val / max * H * f) + 'px'; if (f >= 1) { clearInterval(tmr); ask(c); } }, 40);
     }
     function ask(c) {
@@ -252,9 +252,9 @@
         if (Math.abs(v - c.val) > tol + 1e-9) { msg.className = 'fb bad'; msg.textContent = `Not quite. Look where the top of the coloured bar is against the scale. Each line is ${step} ${L.unit}.`; return; }
         state.rows[c.k] = c.val; save(); out.innerHTML = ''; out.append(el('div', { class: 'banner ok' }, `✓ Recorded: ${c.t} – ${c.val} ${L.unit}.`)); draw(); };
       inp.addEventListener('keydown', e => { if (e.key === 'Enter') ok.click(); });
-      out.append(el('div', { class: 'card', style: 'padding:14px 18px' }, el('p', {}, el('b', {}, 'Read the scale. '), `What is the ${L.measure.toLowerCase()}?`), el('div', { class: 'numrow' }, inp, el('span', {}, L.unit), ok), msg));
+      out.append(el('div', { class: 'card', style: 'padding:14px 18px' }, el('p', {}, el('b', {}, 'Read the scale. '), `What is the ${L.measure.toLowerCase()}?`), el('div', { class: 'numrow' }, inp, en('span', {}, L.unit), ok), msg));
     }
-    box.append(el('p', {}, L.intro), el('div', { class: 'labrow' }, el('div', { class: 'labvis' }, big, cap), el('div', { class: 'labvis' }, scale), el('div', { class: 'labstage' }, el('p', {}, el('b', {}, 'Change one thing: '), L.change.toLowerCase() + '. Keep everything else the same.'), btns, out)), tbl);
+    box.append(en('p', {}, L.intro), el('div', { class: 'labrow' }, el('div', { class: 'labvis' }, big, cap), el('div', { class: 'labvis' }, scale), el('div', { class: 'labstage' }, el('p', {}, el('b', {}, 'Change one thing: '), L.change.toLowerCase() + '. Keep everything else the same.'), btns, out)), tbl);
     draw(); return () => clearInterval(tmr);
   };
 
@@ -262,12 +262,12 @@
   LABS.sort = function (box, L, state, save, done) {
     state.put = state.put || {}; const G = L.groups, I = L.items; let sel = null;
     const pool = el('div', { class: 'sortpool' }); const bins = el('div', { class: 'sortbins' }); const msg = el('p', { class: 'muted' });
-    const card = (it, i) => el('button', { type: 'button', class: 'sortcard' + (sel === i ? ' on' : ''), 'aria-pressed': String(sel === i), onclick: () => { sel = sel === i ? null : i; draw(); } }, el('span', { class: 'emo', 'aria-hidden': 'true' }, it.emoji || ''), ' ', it.t);
+    const card = (it, i) => en('button', { type: 'button', class: 'sortcard' + (sel === i ? ' on' : ''), 'aria-pressed': String(sel === i), onclick: () => { sel = sel === i ? null : i; draw(); } }, el('span', { class: 'emo', 'aria-hidden': 'true' }, it.emoji || ''), ' ', it.t);
     function draw() {
       pool.innerHTML = ''; bins.innerHTML = '';
       I.forEach((it, i) => { if (state.put[i] == null) pool.append(card(it, i)); });
-      G.forEach((g, gi) => { const b = el('div', { class: 'sortbin' + (sel != null ? ' ready' : ''), role: 'button', tabindex: 0, 'aria-label': 'Put in ' + g, onclick: () => drop(gi), onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); drop(gi); } } }, el('b', {}, g));
-        I.forEach((it, i) => { if (state.put[i] === gi) b.append(el('span', { class: 'sortcard placed' }, el('span', { class: 'emo', 'aria-hidden': 'true' }, it.emoji || ''), ' ', it.t)); }); bins.append(b); });
+      G.forEach((g, gi) => { const b = el('div', { class: 'sortbin' + (sel != null ? ' ready' : ''), role: 'button', tabindex: 0, 'aria-label': 'Put in ' + g, onclick: () => drop(gi), onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); drop(gi); } } }, en('b', {}, g));
+        I.forEach((it, i) => { if (state.put[i] === gi) b.append(en('span', { class: 'sortcard placed' }, el('span', { class: 'emo', 'aria-hidden': 'true' }, it.emoji || ''), ' ', it.t)); }); bins.append(b); });
       const n = Object.keys(state.put).length;
       if (n === I.length) { msg.className = 'fb ok'; QE.setTxt(msg, '✓ All sorted correctly!'); done(); }
       else if (!msg.classList.contains('bad')) { msg.className = 'muted'; msg.textContent = sel == null ? `Tap a card, then tap its group. ${I.length - n} left.` : 'Now tap the group it belongs in.'; }
@@ -277,7 +277,7 @@
       if (it.g !== gi) { msg.className = 'fb bad'; msg.textContent = `Not “${G[gi]}”. ${it.why || 'Think again.'}`; sel = null; draw(); return; }
       state.put[sel] = gi; sel = null; save(); msg.className = 'muted'; draw();
     }
-    box.append(el('p', {}, L.intro), pool, bins, msg); draw();
+    box.append(en('p', {}, L.intro), pool, bins, msg); draw();
   };
   A.LABS = LABS;
 
@@ -292,7 +292,7 @@
       qs.forEach((q, i) => { const c = el('section', { class: 'card qcard' }); wrap.append(c); window.QE.practice(q, c, { rec: recs[i], seed: st.id, save: () => ctx.persist(), onDone: () => { recs[i].done = true; ctx.persist(); if (recs.every(r => r.done)) after(); } }); });
       if (recs.every(r => r.done)) setTimeout(after, 0); return wrap; };
     if (tab === 'v') {
-      const V = L.v; const card = el('section', { class: 'card labcard' }, el('span', { class: 'eyebrow' }, 'VIRTUAL LAB'), el('h2', { style: 'margin:2px 0 8px' }, V.title));
+      const V = L.v; const card = el('section', { class: 'card labcard' }, el('span', { class: 'eyebrow' }, 'VIRTUAL LAB'), en('h2', { style: 'margin:2px 0 8px' }, V.title));
       root.append(card); const qs = el('div'); const status = el('div');
       const finished = () => { if (!LS.v.done) { LS.v.done = true; ctx.persist(); ctx.toast && ctx.toast('Experiment complete – well done, scientist!'); } status.innerHTML = ''; status.append(el('div', { class: 'banner ok' }, el('b', {}, '✓ Virtual lab complete. '), 'Now try the experiment at home.', el('button', { type: 'button', class: 'btn small', onclick: () => ctx.setTab('h') }, 'Try it at home →'))); };
       const labDone = () => { if (!qs.childNodes.length) qs.append(el('h3', { style: 'margin:16px 0 6px' }, 'What did you find out?'), qBlock(V.qs || [], finished)); };
@@ -301,9 +301,9 @@
       root.append(qs, status);
     } else {
       const Hm = L.h; LS.h.vals = LS.h.vals || {};
-      const card = el('section', { class: 'card labcard' }, el('span', { class: 'eyebrow' }, 'TRY IT AT HOME'), el('h2', { style: 'margin:2px 0 8px' }, Hm.title), el('p', {}, Hm.intro));
-      card.append(el('div', { class: 'labhome' }, el('div', {}, el('b', {}, 'You will need'), el('ul', {}, ...Hm.need.map(x => el('li', {}, x)))),
-        el('div', { class: 'safety' }, el('b', {}, '⚠️ Stay safe'), el('ul', {}, ...Hm.safety.map(x => el('li', {}, x))))));
+      const card = el('section', { class: 'card labcard' }, el('span', { class: 'eyebrow' }, 'TRY IT AT HOME'), en('h2', { style: 'margin:2px 0 8px' }, Hm.title), en('p', {}, Hm.intro));
+      card.append(el('div', { class: 'labhome' }, el('div', {}, el('b', {}, 'You will need'), en('ul', {}, ...Hm.need.map(x => el('li', {}, x)))),
+        el('div', { class: 'safety' }, el('b', {}, '⚠️ Stay safe'), en('ul', {}, ...Hm.safety.map(x => el('li', {}, x))))));
       card.append(el('b', {}, 'What to do'), el('ol', { class: 'labsteps' }, ...Hm.steps.map(x => el('li', {}, x))));
       const R = Hm.record; const msg = el('p', { class: 'muted' });
       const t = el('table', { class: 'grid data labtable' }, el('tr', {}, ...R.head.map(h => el('th', {}, h))));

@@ -215,7 +215,7 @@ window.Games = (function () {
     function showPrompt(r) {   // what to look for: picture + meaning, meaning only, or the word read aloud
       promptBox.innerHTML = ''; const w = r.t;
       if (r.mode === 'hear') { promptBox.append(h('button', { type: 'button', class: 'hear', id: 'gHear', onclick: () => { const v = Snd.voice; Snd.voice = true; say(w.w, w.audio); Snd.voice = v; } }, '🔊 Listen'), h('span', {}, 'Find the word you hear')); const v = Snd.voice; Snd.voice = true; say(w.w, w.audio); Snd.voice = v; }
-      else { if (r.mode === 'pic') promptBox.append(h('span', { class: 'ge', 'aria-hidden': 'true' }, w.emoji)); promptBox.append(h('span', {}, w.def)); if (Snd.voice) speak(w.def); }
+      else { if (r.mode === 'pic') promptBox.append(h('span', { class: 'ge', 'aria-hidden': 'true' }, w.emoji)); promptBox.append(h('span', { 'data-notr': '' }, w.def)); if (Snd.voice) speak(w.def); }
     }
     function float(text, x, y) { const f = h('div', { class: 'float', style: `left:${x}px;top:${y}px` }, text); arena.append(f); setTimeout(() => f.remove(), 950); }
     function mark(w, ok) { const m = (S.words = S.words || {}); const r = m[w.id] || [0, 0, 0]; r[0]++; if (ok) r[1]++; r[2] = Date.now(); m[w.id] = r; st.seen.push(w); if (!ok && !st.missed.some(x => x.id === w.id)) st.missed.push(w); }
@@ -237,7 +237,7 @@ window.Games = (function () {
         h('p', { style: 'margin:8px 0 2px;font-weight:800;color:#C48A2C', id: 'gXp' }, `+${gain} XP`),
         h('div', { class: 'gxp' }, h('i', { id: 'gXpBar', style: `width:${after.level > before.level ? 0 : Math.round(before.into / before.need * 100)}%` })),
         h('small', { class: 'muted' }, `Level ${after.level}: ${after.into}/${after.need} XP to level ${after.level + 1}`),
-        st.missed.length ? h('div', {}, h('p', { style: 'margin:12px 0 0;font-weight:700' }, 'Words to practice – tap to hear them:'), h('div', { class: 'gwl' }, ...st.missed.slice(0, 12).map(w => h('button', { type: 'button', title: w.def, onclick: () => { const v = Snd.voice; Snd.voice = true; say(w.w, w.audio); Snd.voice = v; } }, `${w.emoji} ${w.w}`)))) : null,
+        st.missed.length ? h('div', {}, h('p', { style: 'margin:12px 0 0;font-weight:700' }, 'Words to practice – tap to hear them:'), h('div', { class: 'gwl' }, ...st.missed.slice(0, 12).map(w => h('button', { type: 'button', title: w.def, 'data-notr': '', onclick: () => { const v = Snd.voice; Snd.voice = true; say(w.w, w.audio); Snd.voice = v; } }, `${w.emoji} ${w.w}`)))) : null,
         h('div', { style: 'display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px' },
           ctx.cont ? h('button', { type: 'button', class: 'gbtn on', id: 'gCont', onclick: () => { stop(); ctx.cont.fn(); } }, ctx.cont.label) : null,
           h('button', { type: 'button', class: 'gbtn' + (ctx.cont ? '' : ' on'), id: 'gAgain', onclick: () => play(host, ctx, id) }, '↻ Play again'),
@@ -324,7 +324,7 @@ window.Games = (function () {
       if (A.st.done) return; if (n >= total) { A.finish(); return; }
       sky.innerHTML = ''; bs = []; over = false; R = round(A.S, A.P, A.T(), new Set(A.st.seen.slice(-6).map(w => w.id))); A.showPrompt(R); A.progress(n, total); n++;
       const W = sky.clientWidth || 560, k = R.opts.length, slot = (W - 20) / k;
-      R.opts.forEach((w, i) => { const b = h('button', { type: 'button', class: 'gbal', 'aria-label': w.w, 'data-w': w.id }, h('span', { style: `background:${COL[(i + n) % COL.length]}` }, w.w));
+      R.opts.forEach((w, i) => { const b = h('button', { type: 'button', class: 'gbal', 'aria-label': w.w, 'data-notr': '', 'data-w': w.id }, h('span', { style: `background:${COL[(i + n) % COL.length]}` }, w.w));
         const o = { el: b, w, x: 10 + slot * i + (slot - 118) / 2 + (Math.random() - 0.5) * 10, y: 330 + Math.random() * 110, v: (38 + 9 * A.L) * (0.8 + Math.random() * 0.4), ph: Math.random() * 6, gone: false };
         b.addEventListener('pointerdown', e => { e.preventDefault(); hit(o); }); sky.append(b); bs.push(o); fitText(b.firstChild, 16); });
     }
@@ -355,7 +355,7 @@ window.Games = (function () {
     const prompt = () => { const p = document.getElementById('gPrompt'); if (p) { p.innerHTML = ''; p.append(h('span', {}, `Match each word with its meaning · ⏱ ${left}s`)); } };
     prompt(); A.progress(0, pairs);
     cards.forEach((cd, i) => { const b = h('button', { type: 'button', class: 'gmc', id: 'gCard' + i, 'aria-label': 'Card ' + (i + 1), 'data-w': cd.w.id, 'data-side': cd.side },
-      h('div', { class: 'in' }, h('div', { class: 'fa' }, '★'), h('div', { class: 'fb' }, cd.side === 'word' ? h('b', {}, cd.w.w) : [showPic ? h('b', {}, cd.w.emoji) : null, h('small', {}, cd.w.def)])));
+      h('div', { class: 'in' }, h('div', { class: 'fa' }, '★'), h('div', { class: 'fb', 'data-notr': '' }, cd.side === 'word' ? h('b', {}, cd.w.w) : [showPic ? h('b', {}, cd.w.emoji) : null, h('small', {}, cd.w.def)])));
       b.addEventListener('click', () => flip(b, cd)); grid.append(b); });
     requestAnimationFrame(() => grid.querySelectorAll('.fb').forEach(f => fitText(f.lastChild, f.lastChild.tagName === 'B' ? 18 : 12, f)));   // when the drawings stand in the place of the emoji
     function flip(b, cd) {
@@ -405,7 +405,7 @@ window.Games = (function () {
   /* ===== 5. Word Whack ===== */
   function whack(A) {
     const T = A.T(); const holes = []; const field = h('div', { class: 'gholes' }); A.arena.append(field);
-    for (let i = 0; i < 9; i++) { const b = h('button', { type: 'button', class: 'ghole', 'aria-label': 'Hole ' + (i + 1) }, h('div', { class: 'gmole' }, h('b', {}, ''))); b.addEventListener('pointerdown', e => { e.preventDefault(); hit(i); }); field.append(b); holes.push({ el: b, w: null }); }
+    for (let i = 0; i < 9; i++) { const b = h('button', { type: 'button', class: 'ghole', 'aria-label': 'Hole ' + (i + 1) }, h('div', { class: 'gmole' }, h('b', { 'data-notr': '' }, ''))); b.addEventListener('pointerdown', e => { e.preventDefault(); hit(i); }); field.append(b); holes.push({ el: b, w: null }); }
     const total = T.rounds; let n = 0, R = null, timers = [], over = false;
     const name = o => { const b = o.el.querySelector('b'); b.textContent = o.w.w; fitText(b, 14); };
     const clear = () => { timers.forEach(clearTimeout); timers = []; holes.forEach(o => { o.el.classList.remove('up', 'hit', 'bad'); o.w = null; }); };

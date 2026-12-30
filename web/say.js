@@ -42,7 +42,7 @@
 
     const hush = () => { turn++; Primary.stop(); if (on) { on = false; Primary.hearStop('abort'); drawMic(); } };
     const play = async rate => { hush(); const my = turn; if (!(it.audio && await Primary.play(it.audio, rate)) && my === turn) QE.speak(it.text); };   // no recording: the voice of the device
-    const hearWord = (cls, w) => el('button', { type: 'button', class: cls, 'aria-label': `${bare(w)}: hear this word slowly`, onclick: () => { hush(); QE.speak(bare(w)); } }, w);
+    const hearWord = (cls, w) => el('button', { type: 'button', class: cls, 'aria-label': `${bare(w)}: hear this word slowly`, 'data-tr': '', onclick: () => { hush(); QE.speak(bare(w)); } }, el('span', english, w));
     const heard = t => el('p', {}, 'Your browser heard: ', el('span', english, `“${t.trim()}”`));
     const main = (text, f) => foot.replaceChildren(button('btn gold', text, f));
     const next = () => { at++; if (at < items.length) { show(); (typing ? hearB : line).focus({ preventScroll: true }); root.firstChild.scrollIntoView({ block: 'nearest' }); } else end(); };
