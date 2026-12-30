@@ -189,5 +189,11 @@
   "status": "ON STAGING, production waits for the owner",
   "home": "one stage with the next step and the way through the unit; week with minutes; test, lessons, badges, passport",
   "practicePictures": {"sci5": 67, "sci6": 67, "sci7": 83, "sci8": 77, "sci9": 75, "mat4": 62, "mat5": 65, "mat6": 65, "mat7": 62, "mat8": 61, "mat9": 61}
+ },
+ "codexList30Dec": {
+  "updated": "2026-12-30",
+  "status": "CD-01 to CD-08 REPAIRED ON STAGING, waiting for Codex's own check; production waits for the owner",
+  "commits": {"CD-01": "872fe536", "CD-02": "9dae60ae", "CD-03": "5b41feb0", "CD-04": "15a2d9a3", "CD-05": "15a2d9a3", "CD-06": "2f7b52b3", "CD-07": "359ef946", "CD-08": "e10e229a"},
+  "functionsOnStaging": "api, paper, signup, mailer, media from b9f07e2d"
  }
 }

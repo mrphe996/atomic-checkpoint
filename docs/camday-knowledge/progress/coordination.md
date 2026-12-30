@@ -970,3 +970,15 @@ Technical:
 - **New drawings** in `web/art-terms13.js`: compasses, protractor, set square, measuring cylinder, copper wire, fizz, heating beaker, melting ice, pylon, see-saw, ammeter, voltmeter, electromagnet, loudspeaker, nebula, galaxy, the sun, stars, crane, submarine, hot-air balloon, dropper, towel, kidneys, chromosome, foil, burning metal, fridge, gas cooker, washing machine, steel beam, trolley, crystal.
 - **Place of a picture (PIC-SIDE-01):** a `scene` in the short form (`of`) stands beside the answers from a tablet on (`.qbody > .fig.scene`); a scene with words, letters or arrows and all other figures keep their size.
 - **For the release:** only the page changes (`main`); no database change, no server function.
+
+## 39. Codex's list of 30 December, CD-01 to CD-08 (Claude, 30 Dec 2026, branch `day-29dec`, on staging; Codex checks again, production waits for the owner)
+- **State of each finding:** repaired on staging, waiting for Codex's own check. One commit for each (CD-04 and CD-05 together); check the page at the newest commit of `staging`, because three lines of CD-03 and CD-08 came to their right place only with the commit of CD-04.
+- **CD-01** `872fe536`: `api/signup.js`, `_shared/signup.js`; the state of a ticket stands in the row of its code, taken by one conditional update; no migration. Test: `tests/test_signup.mjs` (also `EDGE=1`), `tests/e2e_forgot.py`.
+- **CD-02** `9dae60ae`: `shared/grade-core.js` and its copies; test in `tests/learner-leftovers.test.mjs`. The numbers are in the hand-over that the owner has, not here.
+- **CD-03** `5b41feb0`: one rule, `mayTry(learner, course)` and `FREE_UNITS` in `shared/test-rules.js`, for the page, the servers of the tests and the film gate (TRY-RIGHT-01). Tests: `tests/unit-gate.test.mjs` (12 kinds of person), `tests/test_media.mjs`.
+- **CD-04, CD-05** `15a2d9a3`: `QE.en()` and `data-tr` (COURSE-EN-01), no writing without a change (TR-LOOP-01). Test: `tests/e2e_lang.py`. **Whoever draws new course text uses `en()`, not `el()`.**
+- **CD-06** `2f7b52b3`: `supabase/functions/mailer/day.js` finds the lesson in the lesson files (DAY-LESSON-01). Test: `tests/test_mailer.mjs` asks every question of the 27 courses.
+- **CD-07** `359ef946`: `web/figures6.js` (FIG-RETRY-02) and the pictures of papers (FIG-RETRY-03). Tests: `tests/library.test.mjs`, `tests/e2e_progress.py` DL2b.
+- **CD-08** `e10e229a`: the tools stand in the bar of the clock, the stylesheet places them (TURN-COVER-01). Test: `tests/e2e_progress.py` D6 to D7.
+- **Server functions on the trial project** (from `b9f07e2d`): `api`, `paper`, `signup`, `mailer`, `media`. The trial site still asks the gate of production for films that are only stored there; those films follow the new rule when `media` on production has it.
+- **For the release:** `signup`, `api`, `paper`, `media` and `mailer` from `b9f07e2d` or later, together with the page. No new migration; `letters` of section 35 still comes first.

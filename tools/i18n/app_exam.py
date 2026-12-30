@@ -158,4 +158,24 @@ ROWS = [
     # the page for schools
     ("The full course of their stage for every student, and the whole class in one place. From 50 student accounts.", "Mỗi học sinh có trọn khoá học của Stage mình, và bạn theo dõi cả lớp ở một nơi. Từ 50 tài khoản học sinh.", "المقرر الكامل للمرحلة لكل طالب، والصف كله في مكان واحد. ابتداءً من 50 حسابًا.", "हर विद्यार्थी के लिए उसकी स्टेज का पूरा कोर्स, और पूरी कक्षा एक ही जगह। 50 खातों से शुरू।", "每个学生都有本年级的完整课程，整个班级集中管理。50 个学生账户起。"),
     ("Scientific calculator", "Máy tính", "آلة حاسبة علمية", "वैज्ञानिक कैलकुलेटर", "科学计算器"),   # "Calculator" alone names the kind of paper: calculator allowed
+    # small words around a question that had no row of their own (ONE-LANG-02)
+    ("Apply", "Vận dụng", "تطبيق", "प्रयोग करें", "应用"),
+    ("Optional", "Tự chọn", "اختياري", "वैकल्पिक", "选做"),
+    ("value", "giá trị", "القيمة", "मान", "数值"),
+    ("Value", "Giá trị", "القيمة", "मान", "数值"),
+    ("Paper A", "Đề A", "الورقة A", "पेपर A", "A 卷"),
+    ("Paper B", "Đề B", "الورقة B", "पेपर B", "B 卷"),
+    ("Tap a cell to change it: ·", "Chạm vào ô để đổi: ·", "اضغط على خلية لتغييرها: ·", "बदलने के लिए किसी खाने पर टैप करें: ·", "点按格子来更改：·"),
+    ("(present)", "(có)", "(موجود)", "(है)", "（有）"),
+    ("(absent).", "(không có).", "(غير موجود).", "(नहीं है)।", "（没有）。"),
+    ("Write in English: {t} full sentence, at least {} words.", "Viết bằng tiếng Anh: {} câu đầy đủ, ít nhất {} từ.", "اكتب بالإنجليزية: {} جملة كاملة، {} كلمات على الأقل.", "अंग्रेज़ी में लिखें: {} पूरा वाक्य, कम से कम {} शब्द।", "用英语写：{} 个完整的句子，至少 {} 个词。"),
+    ("Write in English: {t} full sentences, at least {} words.", "Viết bằng tiếng Anh: {} câu đầy đủ, ít nhất {} từ.", "اكتب بالإنجليزية: {} جمل كاملة، {} كلمة على الأقل.", "अंग्रेज़ी में लिखें: {} पूरे वाक्य, कम से कम {} शब्द।", "用英语写：{} 个完整的句子，至少 {} 个词。"),
+    ("Write in English: {t} full sentence.", "Viết bằng tiếng Anh: {} câu đầy đủ.", "اكتب بالإنجليزية: {} جملة كاملة.", "अंग्रेज़ी में लिखें: {} पूरा वाक्य।", "用英语写：{} 个完整的句子。"),
+    ("Write in English: {t} full sentences.", "Viết bằng tiếng Anh: {} câu đầy đủ.", "اكتب بالإنجليزية: {} جمل كاملة.", "अंग्रेज़ी में लिखें: {} पूरे वाक्य।", "用英语写：{} 个完整的句子。"),
+    ("Write in English.", "Viết bằng tiếng Anh.", "اكتب بالإنجليزية.", "अंग्रेज़ी में लिखें।", "用英语写。"),
+    ("Up", "Lên", "أعلى", "ऊपर", "上移"),
+    ("Down", "Xuống", "أسفل", "नीचे", "下移"),
+    ("Start lesson {t}, {} of 3 stars", "Vào bài {}, {}/3 sao", "ابدأ الدرس {}، {} من 3 نجوم", "पाठ {} शुरू करें, 3 में से {} सितारे", "开始第 {} 课，{}/3 颗星"),
+    ("Peek inside lesson {t}: summary and words", "Xem trước bài {}: tóm tắt và từ vựng", "ألقِ نظرة على الدرس {}: الملخص والكلمات", "पाठ {} की झलक: सारांश और शब्द", "先看第 {} 课：小结和单词"),
+    ("The treasure: pass every Unit Test to claim it", "Kho báu: đạt mọi bài kiểm tra Unit để nhận", "الكنز: اجتز كل اختبارات الوحدات لتحصل عليه", "ख़ज़ाना: इसे पाने के लिए हर यूनिट टेस्ट पास करें", "宝藏：通过所有单元测试即可领取"),
 ]
