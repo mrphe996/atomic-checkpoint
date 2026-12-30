@@ -295,7 +295,13 @@
         const yName = small ? `<text x="4" y="15" class="al">${esc(q.y.label)}</text>` : `<text transform="translate(16 ${Y0 - Ht / 2}) rotate(-90)" text-anchor="middle" class="al">${esc(q.y.label)}</text>`;
         box.innerHTML = `<svg viewBox="0 0 480 ${small ? 340 : 330}" xmlns="${NS}">${g}<line x1="${X0}" y1="${Y0}" x2="${X0 + Wd}" y2="${Y0}" class="ax"/><line x1="${X0}" y1="${Y0}" x2="${X0}" y2="${Y0 - Ht}" class="ax"/><text x="${X0 + Wd / 2}" y="${Y0 + (small ? 48 : 42)}" text-anchor="middle" class="al">${esc(q.x.label)}</text>${yName}<g class="plotted"></g><g class="hit"></g></svg>`;
         const svg = box.querySelector('svg'), plotted = svg.querySelector('.plotted'), hit = svg.querySelector('.hit');
-        const draw = () => { plotted.innerHTML = resp.pts.map(p => `<circle cx="${px(p[0])}" cy="${py(p[1])}" r="7" class="pt"/>`).join('') + (resp.pts.length > 1 ? `<polyline points="${resp.pts.slice().sort((a, b) => a[0] - b[0]).map(p => px(p[0]) + ',' + py(p[1])).join(' ')}" class="pl"/>` : ''); };
+        // a value between the lines: the point goes to the nearest crossing, and two buttons move it from there. A finger cannot tap a line that is not drawn, nor one of a hundred (GRAPH-FINE-01)
+        const move = GC.between(q).map((d, k) => d || ([Wd / nx, Ht / ny][k] < 18 ? [q.x, q.y][k].step : 0)), bar = move.some(Boolean) ? el('div', { class: 'ptmove', role: 'group', 'aria-label': 'Move the last point' }) : null; let last = resp.pts[resp.pts.length - 1] || null;
+        const home = p => [q.x, q.y].map((a, k) => +(a.min + Math.round((p[k] - a.min) / a.step) * a.step).toFixed(6)).join(',');
+        const shift = (k, d) => { const a = [q.x, q.y][k], v = +(last[k] + d).toFixed(6), to = last.slice(); to[k] = v; if (v < a.min || v > a.max || resp.pts.some(p => p !== last && p.join(',') === to.join(','))) return; last[k] = v; draw(); changed(); };
+        const moves = () => { if (!bar) return; bar.replaceChildren(el('span', {}, last ? `Last point: (${last.join(', ')})` : 'A value between the lines: tap the nearest crossing, then move the point.'),
+          ...(last ? move.flatMap((d, k) => (d ? [-1, 1].map(s => el('button', { type: 'button', class: 'btn small ghost', 'data-move': 'xy'[k] + (s < 0 ? '-' : '+'), 'data-step': d, onclick: () => shift(k, s * d) }, `${'xy'[k]} ${s < 0 ? '−' : '+'} ${d}`)) : [])) : [])); };
+        const draw = () => { moves(); plotted.innerHTML = resp.pts.map(p => `<circle cx="${px(p[0])}" cy="${py(p[1])}" r="7" class="pt${bar && p === last ? ' last' : ''}"/>`).join('') + (resp.pts.length > 1 ? `<polyline points="${resp.pts.slice().sort((a, b) => a[0] - b[0]).map(p => px(p[0]) + ',' + py(p[1])).join(' ')}" class="pl"/>` : ''); };
         const fineY = q.fineGrid && Ht / ny < 18;
         for (let i = 0; i <= nx; i++) for (let j = 0; j <= ny; j++) {
           const xv = +(q.x.min + i * q.x.step).toFixed(6), yv = +(q.y.min + j * q.y.step).toFixed(6);
@@ -303,14 +309,14 @@
           const c = document.createElementNS(NS, fineY ? 'ellipse' : 'circle'); c.setAttribute('cx', px(xv)); c.setAttribute('cy', py(yv));
           if (fineY) { c.setAttribute('rx', 9); c.setAttribute('ry', Ht / (2 * ny)); } else c.setAttribute('r', small ? Math.max(9, Math.min(Wd / nx, Ht / ny) / 2) : 9);
           c.setAttribute('class', 'hitc'); c.setAttribute('data-p', xv + ',' + yv);
-          c.addEventListener('click', () => { const k = xv + ',' + yv; const i2 = resp.pts.findIndex(p => p.join(',') === k); if (i2 >= 0) resp.pts.splice(i2, 1); else resp.pts.push([xv, yv]); draw(); changed(); });
+          c.addEventListener('click', () => { const k = xv + ',' + yv; const i2 = resp.pts.findIndex(p => home(p) === k); if (i2 >= 0) { resp.pts.splice(i2, 1); last = resp.pts[resp.pts.length - 1] || null; } else resp.pts.push(last = [xv, yv]); draw(); changed(); });
           hit.append(c);
         }
         // keyboard alternative
         const kx = el('input', { type: 'text', inputmode: 'decimal', class: 'numin s', 'aria-label': 'x' }), ky = el('input', { type: 'text', inputmode: 'decimal', class: 'numin s', 'aria-label': 'y' });
-        const add = el('button', { class: 'btn small', type: 'button', onclick: () => { const a = parseNum(kx.value), b = parseNum(ky.value); if (a == null || b == null) return; const k = a + ',' + b; if (!resp.pts.some(p => p.join(',') === k)) resp.pts.push([a, b]); draw(); changed(); kx.value = ky.value = ''; } }, 'Add point');
-        const clr = el('button', { class: 'btn small ghost', type: 'button', onclick: () => { resp.pts = []; draw(); changed(); } }, 'Clear all');
-        W.append(box, signs(el('div', { class: 'numrow' }, el('span', {}, 'Or type: x ='), kx, el('span', {}, 'y ='), ky, add, clr)));
+        const add = el('button', { class: 'btn small', type: 'button', onclick: () => { const a = parseNum(kx.value), b = parseNum(ky.value); if (a == null || b == null) return; const k = a + ',' + b; if (!resp.pts.some(p => p.join(',') === k)) resp.pts.push(last = [a, b]); draw(); changed(); kx.value = ky.value = ''; } }, 'Add point');
+        const clr = el('button', { class: 'btn small ghost', type: 'button', onclick: () => { resp.pts = []; last = null; draw(); changed(); } }, 'Clear all');
+        W.append(box, bar || '', signs(el('div', { class: 'numrow' }, el('span', {}, 'Or type: x ='), kx, el('span', {}, 'y ='), ky, add, clr)));
         draw();
         if (q.follow) {
           const f = q.follow, fl = el('div', { class: 'opts' }); W.append(el('p', { class: 'qp' }, f.prompt), fl);

@@ -279,6 +279,7 @@ table.grid.small{font-size:14px}
 .graph .tk{font-size:12px;fill:var(--t-575757,#575757)}.graph .al{font-size:13px;font-weight:700;fill:var(--t-222222,#222222)}
 @media (max-width:640px){.graph .tk{font-size:19px}.graph .al{font-size:19px}}   /* the drawing is small there, its numbers are not (PHONE-GRID-01) */
 .graph .hitc{fill:transparent;cursor:crosshair}.graph .hitc:hover{fill:rgba(243,191,105,.5)}
+.graph .pt.last{stroke:#E0663A;stroke-width:4}.ptmove{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;min-height:48px;margin:6px 0}.qcard .ptmove .btn,.ptmove .btn.btn.small{min-width:72px;min-height:46px}
 .graph .pt{fill:var(--t-222222,#222222);pointer-events:none}.graph .pl{fill:none;stroke:var(--t-575757,#575757);stroke-width:2;stroke-dasharray:5 4;pointer-events:none}
 .scope{width:min(320px,100%);margin:8px 0}.scope svg{display:block;width:100%;border-radius:50%;box-shadow:0 0 0 transparent}
 .simsteps>li{margin-bottom:16px}

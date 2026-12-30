@@ -32,7 +32,7 @@
   const minus = s => String(s == null ? '' : s).replace(/(^|=|[a-z]\s)\s*(?:minus|negative|[-−–])\s*(?=[$£€¥₹]?\s?\.?\d)/gi, '$1-'), minusWord = s => { const m = /^\s*(?:minus|negative)\s+(\D+)$/i.exec(s); return m && wordNum(m[1]) >= 0 ? -wordNum(m[1]) : null; };
   const parseNum = (s, old) => { if (s == null) return null;   // old: the Check Progress papers keep the reading they were reviewed with
     const wd = wordNum(s); if (wd >= 0) return wd; if (minusWord(s) != null) return minusWord(s);
-    let t = approx(fracs(s)).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^' + m.split('').map(c => SUP[c]).join('')).replace(/[−–]/g, '-').trim().replace(/^[a-z]\s*=\s*/i, '').replace(/^-\s+/, '-').replace(/^(-?)\s*[$£€]\s*/, '$1').replace(/\s*(dollars?|cents?)$/i, '').replace(/^(\d+)\s*(st|nd|rd|th)(\s+(term|place|position|one))?$/i, '$1');   // "20th", "3rd term"
+    let t = approx(fracs(s)).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^' + m.split('').map(c => SUP[c]).join('')).replace(/[−–]/g, '-').trim().replace(/^[a-z]\s*=\s*/i, '').replace(/^-\s+/, '-').replace(/^(-?)\s*[$£€]\s*/, '$1').replace(/\s*((?:US )?dollars?|cents?)$/i, '').replace(/^(\d+)\s*(st|nd|rd|th)(\s+(term|place|position|one))?$/i, '$1');   // "20th", "3rd term"
     let m = t.match(/^(-?\d+(?:[.,]\d+)?)\s*(?:[×x*]|\\times)\s*10\s*\^\s*\(?\s*(-?\d+)\s*\)?$/i); if (m) return Number(m[1].replace(',', '.')) * Math.pow(10, Number(m[2]));
     m = t.match(/^(-?)(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)$/); if (m) { const v = (m[2] ? Number(m[2]) : 0) + Number(m[3]) / Number(m[4]); return Number(m[4]) ? (m[1] ? -v : v) : null; }
     if ((old ? /^-?\d{1,3}(,\d{3})+(\.\d+)?$/ : /^-?[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/).test(t)) t = t.replace(/,/g, '');   // 16,000 and 12,345.6 use commas for thousands; 1,25 and 0,625 stay a decimal comma (MARKER-COMMA-01)
@@ -75,7 +75,7 @@
   const UNITW = { hectare: 'ha', hectares: 'ha', mi: 'mile', 'n m': 'nm', 'newton metres': 'nm', 'newton metre': 'nm', 'newton meters': 'nm', 'n·m': 'nm', tonne: 't', tonnes: 't', ton: 't', tons: 't', 'km per hour': 'km/h', 'kilometres per hour': 'km/h', kmh: 'km/h', kph: 'km/h', 'km/hr': 'km/h', 'm per s': 'm/s', 'metres per second': 'm/s', deg: '°', degree: '°', degrees: '°', litre: 'l', litres: 'l', liter: 'l', liters: 'l', mins: 'min', minute: 'min', minutes: 'min', hr: 'h', hrs: 'h', hour: 'h', hours: 'h', sec: 's', secs: 's', second: 's', seconds: 's', metres: 'm', metre: 'm', meters: 'm', meter: 'm', grams: 'g', gram: 'g', kilograms: 'kg', kilogram: 'kg', milligrams: 'mg', milligram: 'mg',
     centimetres: 'cm', centimetre: 'cm', centimeters: 'cm', centimeter: 'cm', millimetres: 'mm', millimetre: 'mm', millimeters: 'mm', millimeter: 'mm', kilometres: 'km', kilometre: 'km', kilometers: 'km', kilometer: 'km',
     millilitres: 'ml', millilitre: 'ml', milliliters: 'ml', milliliter: 'ml', degrees: '°', degree: '°', 'degrees c': '°c', 'degree c': '°c', 'degrees celsius': '°c', '° c': '°c', 'degrees per minute': '°c/min', 'degrees each minute': '°c/min',
-    newton: 'n', newtons: 'n', joule: 'j', joules: 'j', kilojoules: 'kj', watt: 'w', watts: 'w', kilowatts: 'kw', amp: 'a', amps: 'a', ampere: 'a', amperes: 'a', milliamps: 'ma', volt: 'v', volts: 'v', ohm: 'ω', ohms: 'ω', hertz: 'hz', decibels: 'db', pascals: 'pa', percent: '%', 'per cent': '%', days: 'day', weeks: 'week', months: 'month', years: 'year' };   // spelled-out units (QA-B2-UNITW: "14.3 centimetres", "8.8 degrees" got half)
+    newton: 'n', newtons: 'n', joule: 'j', joules: 'j', kilojoules: 'kj', watt: 'w', watts: 'w', kilowatts: 'kw', amp: 'a', amps: 'a', ampere: 'a', amperes: 'a', milliamps: 'ma', volt: 'v', volts: 'v', ohm: 'ω', ohms: 'ω', hertz: 'hz', decibels: 'db', pascals: 'pa', percent: '%', 'per cent': '%', bpm: 'beat/min', days: 'day', weeks: 'week', months: 'month', years: 'year' };   // spelled-out units (QA-B2-UNITW: "14.3 centimetres", "8.8 degrees" got half)
   const unitKey = s => { const k = String(s || '').trim().replace(/\s+/g, ' ').replace(/\^?2$/, '²').replace(/\^?3$/, '³').toLowerCase(), r = k.match(/^(.+?)(?: ?\/ ?| (?:per|each|every) )(.+)$/), p = k.match(/^(square|sq\.?|cubic) (.+)$/) || k.match(/^(?=.* (squared|cubed)$)(.+) /);
     return UNITW[k] || (r ? unitKey(r[1]) + '/' + unitKey(r[2]) : p ? unitKey(p[2]) + (p[1][0] === 'c' ? '³' : '²') : k.replace(/^([a-z][a-z ]*[a-rt-z])s(?=²?$)/, '$1')); };   // "22 pupil" = "22 pupils", "units²" = "square units"; "cm3" = "cm^3" = "cm³" = "cubic centimetres", "Litres" = "l", "g per cm³" = "g/cm³" (MARKER-PER-01)
   const family = (a, b) => CONV.find(f => a in f && b in f);
@@ -86,11 +86,14 @@
   function promptUnits(p) {
     if (/temperature|°\s?C\b/i.test(p)) p = p.replace(/\bdegrees?\b(?: Celsius)?/gi, '°C');   // "By how many degrees does its temperature rise?": 20 °C is right (MARKER-DEGREE-01)
     const take = (re, bare) => { const o = new Set(); for (const m of p.matchAll(re)) { const u = m[1], k = physKey(u); if (k && !(bare && u.length === 1) && (u.length > 1 || !'anjwv'.includes(u))) o.add(k); } return o; };   // "a" is a word; one letter is a unit only after a number or "in"
-    const asked = new Set([...take(new RegExp('\\b(?:in|to|into)\\s+(?:the nearest\\s+)?' + UTOK, 'gi')), ...take(new RegExp('\\bhow many\\s+(?:more |extra |whole |full |fewer )?' + UTOK, 'gi')), ...take(new RegExp('\\(' + UTOK + '\\)\\s*\\?', 'gi'))]);
+    const asked = new Set([...take(new RegExp('\\b(?:in|to|into)\\s+(?:the nearest\\s+)?' + UTOK + '(?!\\s*\\d)', 'gi')), ...take(new RegExp('\\bhow many\\s+(?:more |extra |whole |full |fewer )?' + UTOK, 'gi')), ...take(new RegExp('\\(' + UTOK + '\\)\\s*\\?', 'gi'))]);
     const hm = [...p.matchAll(/\bhow many\s+([^?.]*)/gi)].pop();   // "How many fewer bubbles …?" counts things: no unit fits, also when the question gives a length
     const count = !!hm && !asked.size && !hm[1].split(/\s(?:per|each|every|in|of|at|for|from|to|is|are|was|were|can|does?|did|has|have)\b/i)[0].split(/\s+/).slice(0, 4).some(w => /^degrees?\b/i.test(w) || physKey(w.replace(/[^a-zµ°²³]/gi, '')) && w.length > 1) && /^[^?]*\?\s*(?:\([^)]*\))?\s*$/.test(p.slice(hm.index));
     return { asked, count, used: new Set([...asked, ...take(new RegExp('\\d\\s*' + UTOK, 'gi')), ...take(new RegExp('\\(' + UTOK + '\\)', 'gi')), ...take(new RegExp('(?:^|[^a-z°])' + UTOK, 'gi'), true)]) };
   }
+  // the units that the worked solution itself writes behind the answer: "= 43 cm", "90°", "85 beats per minute" (OWN-UNIT-01)
+  const ownUnits = (q, v) => new Set([...String(q.reason || '').replace(/−/g, '-').matchAll(/(^|[^\d.,/-])(-?\d+(?:[ ,]\d{3})*(?:\.\d+)?) ?(°\s?C|[°%]|[a-zµ]+[²³]?(?:\/[a-z]+[²³]?)?)((?: [a-z]+[²³]?){0,2})(?![\w²³/])/gi)]
+    .filter(m => near(Number(m[2].replace(/[ ,]/g, '')), v, 1e-9)).flatMap(m => [m[3], ...m[4].split(' ').slice(1).map((w, i, W) => `${m[3]} ${W.slice(0, i + 1).join(' ')}`)].map(unitKey))), ownUnit = (q, v, u) => ownUnits(q, v).has(unitKey(u));
   /* °C the way learners type it: "20 C", "20 ºC", "20 ℃", "20oC", "20 degrees C" (many keyboards have no ° key). Only where the question is about °C: "20 c" can be cents (MARKER-CELSIUS-01) */
   const aboutC = q => q.unit === '°C' || (/°\s*C\b|\bcelsius\b|\btemperatures?\b/i.test(q.prompt || '') && !/kelvin|\bangles?\b/i.test(q.prompt || ''));
   const signs = s => lead0(fracs(s)).replace(/℃/g, '°C').replace(/[º˚ᵒ]/g, '°').replace(/°\s+(?=C\b)/g, '°').replace(/\u2126/g, 'Ω').replace(/μ/g, 'µ');   // keyboards have more than one sign for the degree, the ohm and the micro (OHM); ½ and .48 (SHORT-NUMBER-01)
@@ -386,6 +389,8 @@
     if (m && !(/(?:^|[ '-])[a-z]$/i.test(m[1]) && (q.accept || []).some(a => /(?:^|[^a-z])[a-z]\s*=/i.test(a))) && m[1].toLowerCase().split(/[ '-]+/).every(w => w.length < 2 || FILL.includes(w) || P.includes(w) && !NOT1.test(w))) t = m[2];   // "y = 4" is not the line x = 4
     return t.replace(/^at (?=[^a-z\d]?\d)/i, '');
   }
+  // a short answer that is a number may have its unit, too: "85 bpm" (OWN-UNIT-01)
+  const inUnit = (q, t) => { const m = /^(-?\d+(?:\.\d+)?) ?([a-zµ°%][^\d]*)$/i.exec(minus(t).trim()); return !!m && (q.accept || []).some(a => NUMONLY.test(String(a)) && near(parseNum(String(a)), Number(m[1]), 1e-9)) && ownUnit(q, Number(m[1]), m[2]); };
   const core = (t, fits) => { const lead = t.split(/\b(?:because|since|as|so)\b/i)[0]; return fits(lead) ? lead : t; };   // a right answer without the reason behind it
   function takenBack(q, t, fits, txt) {
     const A = (q.accept || []).map(String), open = Object.assign({}, q, { accept: A.filter(a => a[0] === '/' || !NOT1.test(a)) }); if (A.some(a => normText(a) === normText(t))) return false;   // word for word
@@ -535,12 +540,16 @@
         if (noUnit && !inTest) { out.fb.push('Now choose a unit as well.'); out.answered = false; break; }
         const uk = unitKey(u), qk = unitKey(q.unit), fam = uk !== qk && family(uk, qk);
         let vInQ = v, unitOk = !noUnit && (u === q.unit || uk === qk || (uk === '°' && qk === '°c'));   // "8.8 degrees" for °C
-        // a bare-number answer ("×"): a unit or count word the question itself uses is fine ("60 km/h", "22 pupils")
-        if (!old && q.unit === '×' && /^\s*c\s*$/i.test(u) && /\bcents?\b/i.test(q.prompt || '')) u = 'cents';
-        const pk = q.qn == null && q.unit === '×' && u && u !== '×' ? physKey(u) : null;
-        if (pk) { const pu = promptUnits(String(q.prompt || '')), low = String(q.prompt || '').toLowerCase(), w = String(u).trim().toLowerCase(); unitOk = pu.count ? false : pu.asked.size ? pu.asked.has(pk) : pu.used.has(pk) || (w.length > 2 && low.includes(w)) || (pk === '°c' && inC && !/°\s*F\b/.test(q.prompt)); }
-        else if (!unitOk && q.unit === '×' && u && u !== '×' && !(q.qn == null && String(u).trim().length < 2 && /[a-z]/i.test(u))) { const w = String(u).trim().toLowerCase(), pr = String(q.prompt || '').toLowerCase(); unitOk = pr.includes(w) || (inC && w === '°') || (w === '¢' && /\bcents?\b/.test(pr)) || (w.endsWith('s') && new RegExp('\\b' + esc(w.slice(0, -1)) + '(?![a-z])').test(pr)) || (/^(°|degrees?)$/.test(w) && /\bangles?\b|\bdegrees?\b|°|\bbearing|\bturn/.test(pr)); }
+        // a bare-number answer ("×", or no unit at all): a unit or count word the question itself uses is fine ("60 km/h", "22 pupils")
+        const free = q.unit === '×' || !old && !q.unit;
+        if (!old && free && /^\s*c\s*$/i.test(u) && /\bcents?\b/i.test(q.prompt || '')) u = 'cents';
+        const pk = q.qn == null && free && u && u !== '×' ? physKey(u) : null;
+        if (pk) { const pu = promptUnits(String(q.prompt || '')), low = String(q.prompt || '').toLowerCase(), w = String(u).trim().toLowerCase(); own = [...ownUnits(q, v)].filter(x => PHYS.has(x)); unitOk = pu.count ? false : pu.asked.size ? pu.asked.has(pk) : own.length ? own.includes(pk) : pu.used.has(pk) || (w.length > 2 && low.includes(w)) || (pk === '°c' && inC && !/°\s*F\b/.test(q.prompt)); }
+        else if (!unitOk && free && u && u !== '×' && !(q.qn == null && String(u).trim().length < 2 && /[a-z]/i.test(u))) { const w = String(u).trim().toLowerCase(), pr = String(q.prompt || '').toLowerCase(); unitOk = pr.includes(w) || q.qn == null && ownUnit(q, v, u) || (w === '%' && /\bper ?cent/.test(pr)) || (inC && w === '°') || (w === '¢' && /\bcents?\b/.test(pr)) || (w.endsWith('s') && new RegExp('\\b' + esc(w.slice(0, -1)) + '(?![a-z])').test(pr)) || (/^(°|degrees?)$/.test(w) && /\bangles?\b|\bdegrees?\b|°|\bbearing|\bturn/.test(pr)); }
         if (!unitOk && !old && u && u !== '×') { const k = rateKey(u, inC); unitOk = !!k && ratesAsked(q).has(k); }
+        // things that are counted, with more or fewer of their words ("6 oxygen atoms" for "atoms"), and a unit as the solution writes it out ("11 percentage points", "4.8 mm per day"). Never one physical unit for another: "28 N" is no moment (OWN-UNIT-01)
+        if (!unitOk && !old && !free && u) { const w = String(u).trim().toLowerCase(), Q = String(q.unit).toLowerCase(), things = !PHYS.has(uk) && !PHYS.has(qk);
+          unitOk = things && (w.endsWith(' ' + Q) || Q.endsWith(' ' + w)) && w.split(' ').every(x => Q.includes(x) || String(q.prompt || '').toLowerCase().includes(x)) || (things || uk.startsWith(qk + '/')) && ownUnit(q, v, u); }
         // another unit of the same quantity is converted (µm/mm/cm always; others unless the question asks for its unit or a conversion)
         const conv = !unitOk && ((LEN[u] && LEN[q.unit]) || (fam && !/\bconvert|\bchange\b/i.test(q.prompt) && !new RegExp('\\bin\\s+' + esc(String(q.unit)) + '(?![a-z])', 'i').test(q.prompt)));
         if (conv) vInQ = LEN[u] && LEN[q.unit] ? v * LEN[u] / LEN[q.unit] : v * fam[uk] / fam[qk];
@@ -654,7 +663,7 @@
       case 'short': {
         const txt = String(r || ''); if (!txt.trim()) { out.answered = false; out.fb.push('Type your answer in the box.'); break; }
         const said = q.says && saysOnly(q.says, txt); out.ok = said ? said.ok : typedOk(txt, q.accept, q.strict, ms(q)) && slipWords(q, txt, q.accept) || shortEq(q, txt) || /^e\d/.test(q.id) && typedOk(noName(q, txt), q.accept, q.strict, ms(q)) || eng(q) && (typedOk(mend(q, txt), q.accept, true) || typedOk(txt.replace(/\bcan['’]t\b/gi, 'can not').replace(/\bwon['’]t\b/gi, 'will not').replace(/n['’]t\b/gi, ' not'), q.accept, true) || within(q, txt) || within(q, mend(q, txt))); if (out.ok && other(q, normText(txt)) && !typedOk(txt, q.accept, true)) out.ok = false;
-        const mine = ms(q) && !said, own = mine ? bare(q, txt) : txt, fits = (t, x = q) => typedOk(t, x.accept, x.strict, true) || shortEq(x, t), back = mine && (out.ok = out.ok || fits(own)) && takenBack(q, own, fits, txt); if (back) out.ok = false;
+        const mine = ms(q) && !said, own = mine ? bare(q, txt) : txt, fits = (t, x = q) => typedOk(t, x.accept, x.strict, true) || shortEq(x, t) || inUnit(x, t), back = mine && (out.ok = out.ok || fits(own)) && takenBack(q, own, fits, txt); if (back) out.ok = false;
         // two answers that shut each other out ("O positive is O negative", "steel and aluminium"): Practice and films ask which one is meant, and no try is used (TWO-ANSWERS-01). q.one: lists of patterns, an answer holds one of each list (the letters, the signs
         // of blood groups); in an answer that is right so far, what is denied and the reason behind it do not count
         const seen = out.ok ? core(txt, fits).replace(CUT, ' ') : txt;
@@ -851,6 +860,11 @@
   /* An answer that is only a pattern ("/^\\+?\\s*4\\s*x$/"), written as a person writes it ("4x"); '' when that cannot be done */
   const literal = a => { const t = String(a).replace(/^\/\^?|\$?\/[a-z]*$/g, '').replace(/\\s[*?]/g, '').replace(/\\s\+?/g, ' ').replace(/(\\.|[^\\])\?/g, '').replace(/\\(.)/g, '$1').replace(/\s+/g, ' ').trim(); return /[()[\]|{}*?^$\\]/.test(t) ? '' : t; };
   /* A copy of a question safe to show before submission: no keys, no feedback, no model answers. */
+  /* a graph on a small screen: how far one press moves a point that lies between the lines, along x and along y. It is the widest step that reaches every value of the task; 0: all of them lie on crossings (GRAPH-FINE-01) */
+  function between(q) {
+    if (q.move) return q.move; const P = [q.plot, q.pts].find(Array.isArray) || [];
+    return [q.x, q.y].map((a, k) => { const at = P.map(p => (p[k] - a.min) / a.step), d = [1, 2, 4, 5, 10, 20, 40, 50].find(n => at.every(v => Math.abs(v * n - Math.round(v * n)) < 1e-6)) || 100; return d > 1 ? a.step / d : 0; });
+  }
   function stripKeys(q) {
     const s = { id: q.id, type: q.type, prompt: q.prompt, diff: q.diff, obj: q.obj, skill: q.skill };
     if (q.pts != null) s.pts = q.pts; if (q.teacher) s.teacher = true; if (q.fig) s.fig = q.fig; if (q.ctx) s.ctx = q.ctx; if (q.fixed) s.fixed = true; if (q.data) s.data = q.data; if (q.sec) s.sec = q.sec; if (q.listen && q.listen.audio) s.listen = { title: q.listen.title, set: q.listen.set, audio: q.listen.audio, pics: q.listen.pics };   // the recording, never its words
@@ -866,7 +880,7 @@
       case 'table': s.head = q.head; s.rows = q.rows.map(r => r.map(c => c && typeof c === 'object' ? { blank: true } : c)); break;
       case 'explain': break;
       case 'para': if (q.sentences) s.sentences = q.sentences; if (q.minWords) s.minWords = q.minWords; if (q.frame) s.frame = q.frame; break;
-      case 'graph': s.x = q.x; s.y = q.y; if (q.table_rows) s.table_rows = q.table_rows; if (q.follow) s.follow = { prompt: q.follow.prompt, options: q.follow.options.map(o => ({ t: o.t })) }; break;
+      case 'graph': s.x = q.x; s.y = q.y; if (between(q).some(Boolean)) s.move = between(q); if (q.table_rows) s.table_rows = q.table_rows; if (q.follow) s.follow = { prompt: q.follow.prompt, options: q.follow.options.map(o => ({ t: o.t })) }; break;
       case 'sim': s.sim = q.sim; break;
       case 'short': if (q.width) s.width = q.width; if (q.lines) s.lines = q.lines; break;
       case 'expr': if (q.lhs) s.lhs = q.lhs; if (q.vars) s.vars = q.vars; break;
@@ -895,5 +909,5 @@
   }
   // graph axes: show every k-th tick label so neighbours do not touch (labels ~0.6 em wide per character; vertical labels need a line height)
   const tickEvery = (stepPx, labels, font = 11, vertical = false) => Math.max(1, Math.ceil((vertical ? font + 3 : Math.max(...labels.map(v => String(+(+v).toFixed(3)).length)) * font * 0.6 + 4) / stepPx));
-  return { tickEvery, tableText, literal, applyOverrides, paraStats, gapsTyped, keyWords, lev, numShow, grade, answerText, scoreTest, stripKeys, isTick, shuffle, rng, parseNum, near, typedOk, normText, expand, exprFn, exprSame, accuracy, numForm, exprForms, TYPE_VI, DIFF, SCOPE_COUNT };
+  return { between, tickEvery, tableText, literal, applyOverrides, paraStats, gapsTyped, keyWords, lev, numShow, grade, answerText, scoreTest, stripKeys, isTick, shuffle, rng, parseNum, near, typedOk, normText, expand, exprFn, exprSame, accuracy, numForm, exprForms, TYPE_VI, DIFF, SCOPE_COUNT };
 });
