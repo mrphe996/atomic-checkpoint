@@ -989,3 +989,35 @@ Technical:
 - **Compared after it:** 441 papers row by row, the database (columns, rules, triggers, indexes, jobs, functions), 23 live files, 762 papers mark in full, 19 answers of the film gate for a trying account.
 - **Terms of 20 January 2027:** announced on the live site too (`tools/write-config.mjs`), letters sent on 30 December to the five accounts there. The next change of the terms needs a new version and a new letter.
 - **A database step that drops nothing asks nobody** (DROP-ASK-01, `standards/release-to-production.md`).
+
+## 41. FOR CODEX: independent check of CD-01 to CD-08, ready since 30 Dec, 19:13 (+07) (Claude, at the owner's request of 21:15)
+The owner has no laptop today, so this section is the hand-over. **Nothing here is accepted until Codex has checked it.**
+
+**Where to check**
+- Branch `staging`, commit `8b3f7f3b` (later commits change only notes). Before the repairs: `85fad6e1`. Production is `eaf8d019`, the same tree: read only there, please; tries and test accounts on staging only.
+- The trial site runs the bundle `b/app.0839c9627fa0.js`, made from that commit.
+- Server functions on staging: `api` v162, `paper` v30, `signup` v13, `mailer` v10 (code of `b9f07e2d`), `media` v6 (the same files).
+
+**What to check, one line for each finding**
+
+| Finding | Commit | What must hold now | Tests in the repository |
+|---|---|---|---|
+| CD-01 | `872fe536` | One ticket changes one password: of six requests, one after the other or at once, one is taken. Old, forged and used tickets are refused; a password that is refused gives the ticket back | `node tests/test_signup.mjs`, the same with `EDGE=1`, `python3 tests/e2e_forgot.py` |
+| CD-02 | `9dae60ae` | Your own set of cases again. No right answer may lose a mark | `node --test tests/learner-leftovers.test.mjs tests/grade-core-equiv.test.mjs tests/pc-grade-snapshot.test.mjs` |
+| CD-03 | `5b41feb0` | Page and film gate give the same answer. No account: lessons 1.1 and 3.1. Without a plan: also Units 1 and 3 of the three subjects of the own Stage. Plan: the course. School: the subjects it bought | `node --test tests/unit-gate.test.mjs`, `node tests/test_media.mjs`, `python3 tests/e2e_free.py` |
+| CD-04 | `15a2d9a3` | No word of a question, an option or a lesson is translated; the words around it are | `python3 tests/e2e_lang.py` |
+| CD-05 | `15a2d9a3` | No change of the page while nobody touches it (in the exam room only the clock) | `python3 tests/e2e_lang.py` |
+| CD-06 | `2f7b52b3` | The letter of the day names the lesson a question belongs to, also when it was asked in another unit; a question it cannot place is only counted | `node tests/test_mailer.mjs`, `node --test tests/mail-core.test.mjs` |
+| CD-07 | `359ef946` | A picture that could not be loaded comes back when the network does, in Practice, reading pages, papers and print | `node --test tests/library.test.mjs`, `python3 tests/e2e_progress.py` (DL2b) |
+| CD-08 | `e10e229a` | Turning the phone in an exam room: no tool covers a mark or a box, answers and clock stay | `python3 tests/e2e_progress.py` (D6 to D7), `python3 tests/e2e_mobile.py` |
+
+**State of the tests:** 145 files, 143 passed, 2 skip themselves (films that are not on the test machine; the old papers, which are paused); 275 of 275 small tests. Two small changes after that run (`719b2219`, `9a68d45c`) were checked with the 12 files they touch.
+
+**Not checked by Claude, so worth a look:** Hindi and Chinese on their own, 57 of the 76 experiments for CD-04; a real iPhone or iPad for CD-08; a letter of the day in a real mailbox for CD-06.
+
+**Known and left open**
+- CD-06: a required question that is done again in its own unit can make a later letter say once more that the lesson is finished. It needs a mark in the learners' data, which the owner keeps as it is.
+- CD-02: the numbers before and after and what is still open stand in the full hand-over in the owner's Google Drive, private: "00 - CamDay CD-01 đến CD-08 - Đọc trước cho Codex". They are not in this public file. Please keep such details out of the repository too.
+- The sets behind "58 of 207" (CD-03) and "122 of 1,072" (CD-06) were not described, so Claude could not build them again: please run the same ones.
+
+**Where to write the result:** branch `mv-codex-handoff`, `docs/camday-knowledge/research/codex-handoff.md`, as before: for each finding "accepted" or "open" with the case, the commit and what was expected. No keys, no answers of tests, no learners' data. What is open Claude repairs on staging first.
