@@ -4623,7 +4623,7 @@
     }
     function fresh() {
       const e = errBox(), inp = el('input', { type: 'password', id: 'fpPw', autocomplete: 'new-password' }), b = el('button', { class: 'btn primary', type: 'button', id: 'fpSave' }, 'Save and log in');
-      b.onclick = press(b, e, async () => { if (inp.value.length < 8) throw { code: 'weak_password' }; await Backend.resetSave({ email: F.email, ticket: F.ticket, password: inp.value }); await Backend.signIn({ email: F.email, password: inp.value }); await Core.boot(C); st = Core.cur(); toast('Your new password is saved.'); go('home'); }); enter(inp, b);
+      b.onclick = press(b, e, async () => { if (inp.value.length < 8) throw { code: 'weak_password' }; if (F.saved !== inp.value) { await Backend.resetSave({ email: F.email, ticket: F.ticket, password: inp.value }); F.saved = inp.value; } await Backend.signIn({ email: F.email, password: inp.value }); await Core.boot(C); st = Core.cur(); toast('Your new password is saved.'); go('home'); }); enter(inp, b);
       step('Choose a new password', 'Every device that was logged in with the old password is logged out.', el('div', { class: 'form' }, el('input', { type: 'text', autocomplete: 'username', value: F.email, hidden: true }), eyeField('New password', inp, 'At least 8 characters.'), e, b));
       inp.focus({ preventScroll: true });
     }

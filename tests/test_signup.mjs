@@ -13,10 +13,11 @@ const f = async (url, o = {}) => {
   if (m === 'PUT' && p.startsWith('/auth/v1/admin/users/')) { if (body.password === 'leaked-pass') return res(422, { code: 'weak_password', msg: 'Password is known to be weak', weak_password: { reasons: ['pwned'] } }); T.users.find(x => p.endsWith(x.id)).password = body.password; return res(200, {}); }
   if (p.startsWith('/auth/v1/admin/users/')) { T.users = T.users.filter(x => !p.endsWith(x.id)); return res(200, {}); }
   if (p === '/rest/v1/rpc/code_new') { if (T.codes[body.p_email] && T.codes[body.p_email].fresh) return res(200, 'wait'); T.codes[body.p_email] = { h: body.p_hash, fresh: true }; return res(200, 'ok'); }
-  if (p === '/rest/v1/rpc/code_check') { const c = T.codes[body.p_email], ok = !!c && c.h === body.p_hash; if (ok) c.h = null; return res(200, ok); }
+  if (p === '/rest/v1/rpc/code_check') { const c = T.codes[body.p_email], ok = !!c && !c.over && c.h === body.p_hash; if (ok) c.over = true; return res(200, ok); }
   if (p === '/rest/v1/rpc/email_account') { const x = T.users.find(v => v.email === body.p_email); return res(200, x ? { id: x.id, at: x.at || new Date().toISOString() } : null); }
   if (p === '/rest/v1/rpc/email_used') return res(200, T.users.some(x => x.email === body.p_email));
   const t = p.replace('/rest/v1/', '');
+  if (t === 'email_codes' && m === 'PATCH') { const c = T.codes[q('email')], hit = !!c && c.h === q('code_hash'); if (hit) c.h = body.code_hash; return res(200, hit ? [{ email: q('email') }] : []); }   // one statement, as in the database
   if (m === 'POST') { if (broken && t === 'consents' || noMail && t === 'email_outbox' && body.kind === 'welcome') return res(500, 'x'); const rows = [].concat(body).map((r, i) => ({ id: t === 'learners' ? `10000000-0000-4000-8000-${String(T[t].length + 1 + i).padStart(12, '0')}` : T[t].length + 1 + i, ...r })); T[t].push(...rows); return res(201, rows); }
   let rows = T[t].filter(r => (!u.searchParams.has('id') || r.id === q('id')) && (!u.searchParams.has('learner_id') || r.learner_id === q('learner_id')) && (!u.searchParams.has('kind') || r.kind === q('kind')) && (!u.searchParams.has('or') || u.searchParams.get('or').includes(r.user_id)));
   if (m === 'PATCH') { rows.forEach(r => Object.assign(r, body)); return res(204, null); }
@@ -115,7 +116,15 @@ const np = more => ({ action: 'newpass', email: 'dad7@x.vn', ticket: T1.ticket, 
 assert.equal(await err(np({ password: 'short' })), 'weak_password'); assert.equal(await err(np({ password: 'leaked-pass' })), 'pwned_password'); assert.equal(await err(np({ ticket: undefined })), 'code_first');
 assert.equal(await err(np({ email: 'mum@x.vn' })), 'code_first', 'the ticket opens one address only'); assert.equal(U.password, 'old-password', 'no refusal changed anything');
 assert.deepEqual((await call(np()))[1], { changed: true }); assert.equal(U.password, 'new-password');
-assert.equal((await handle({ method: 'POST', headers: {}, body: np() }, f, Date.now() + 73e5))[1].error, 'code_first', 'two hours');
+// TICKET-ONCE-01: a ticket sets one password. Used, too old, forged, or overtaken by a newer code: refused, and the password stays
+assert.equal(await err(np({ password: 'second-password' })), 'code_first', 'used'); assert.equal(U.password, 'new-password');
+const again = async () => { const c = await reset('dad7@x.vn'); return (await call({ action: 'check', email: 'dad7@x.vn', code: c.echo, use: 'reset' }))[1].ticket; };
+let tk = await again(); assert.equal((await handle({ method: 'POST', headers: {}, body: np({ ticket: tk }) }, f, Date.now() + 73e5))[1].error, 'code_first', 'two hours');
+assert.equal(await err(np({ ticket: tk.replace(/.$/, x => (x === '0' ? '1' : '0')) })), 'code_first', 'forged'); assert.equal(U.password, 'new-password');
+assert.equal(await err(np({ ticket: tk, password: 'leaked-pass' })), 'pwned_password'); const six = await Promise.all([1, 2, 3, 4, 5, 6].map(i => call(np({ ticket: tk, password: 'at-once-' + i + i }))));
+assert.deepEqual(six.map(([s]) => s).sort(), [200, 403, 403, 403, 403, 403], 'six at the same moment: one sets the password'); assert.match(U.password, /^at-once-/);
+tk = await again(); await reset('dad7@x.vn'); assert.equal(await err(np({ ticket: tk })), 'code_first', 'a newer code ends the older ticket');
+const c3 = await reset('dad7@x.vn'), both = await Promise.all([1, 2].map(() => call({ action: 'check', email: 'dad7@x.vn', code: c3.echo, use: 'reset' }))); assert.deepEqual(both.map(([s]) => s).sort(), [200, 400], 'one code, one ticket');
 delete T.codes['dad7@x.vn']; const [, c2] = await call({ action: 'code', email: 'dad7@x.vn' }); assert.equal(await err({ action: 'check', email: 'dad7@x.vn', code: c2.echo, use: 'reset' }), 'bad_code', 'a code whose letter speaks of signing up');
 const s2 = (await call({ action: 'check', email: 'dad7@x.vn', code: c2.echo }))[1]; assert.equal(await err(np({ ticket: s2.ticket })), 'code_first', '… and its ticket change no password');
 const users = T.users; T.users = users.filter(u => u !== U); assert.equal(await err(np({})), 'no_account'); T.users = users;

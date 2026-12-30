@@ -2,7 +2,7 @@
 //   { action: 'code', email }                 six digits go to that address (public.code_new: 10 minutes, five guesses, six letters a day)
 //   { action: 'check', email, code }          → { ticket, taken }: this browser reads that mailbox (good for 2 hours)
 //   { action: 'reset', email }                forgotten password: the code goes out only if the address has an account, and the answer is the same either way
-//   { action: 'newpass', email, ticket, password }   the ticket of `check` stands for the code; the old password and every open session end
+//   { action: 'newpass', email, ticket, password }   the ticket of `check` stands for the code and sets one password (TICKET-ONCE-01); the old password and every open session end
 //   { who: 'parent' | 'self', ticket, name, email, password, child, birthYear, turned16, grade, stage, schoolOther, parentEmail, agree, version }
 //       parent: an adult registers a child under 16 with the adult's own name and address; from 7 the child says yes on the first visit ('pending' until then)
 //       self:   someone of 16 or over
@@ -38,6 +38,10 @@ async function sendCode(email, f, { use = 'any', letter = true, echo = true } = 
 const goodCode = async (email, code, f, use) => /^\d{6}$/.test(String(code || '')) && rpc('code_check', { p_email: email, p_hash: await hmac(`${email}|${code}${purpose(use)}`) }, f);
 const ticketFor = async (email, now, use) => { const exp = now + 72e5; return `${exp}.${await hmac(`ticket|${email}|${exp}${purpose(use)}`)}`; };
 const goodTicket = async (email, ticket, now, use) => { const [exp, sig] = String(ticket || '').split('.'); return Number(exp) > now && sig === await hmac(`ticket|${email}|${exp}${purpose(use)}`); };
+
+// A ticket for a new password is good once. Its mark stands in the row of the code; taking it is one conditional update, so of many requests at the same moment one gets it, and a newer code ends it (TICKET-ONCE-01).
+const mark = ticket => hmac(`once|${ticket}`);
+const swap = async (email, from, to, f) => ((await db(`email_codes?email=eq.${encodeURIComponent(email)}&code_hash=eq.${encodeURIComponent(from)}`, { method: 'PATCH', prefer: 'return=representation', body: { code_hash: to } }, f)) || []).length === 1;
 
 const consents = (uid, lid, base, agree, by) => base.map(kind => [kind, true]).concat(OPTIONAL.map(k => [k, agree[k] === true])).map(([kind, given]) => ({ parent_id: uid, learner_id: lid, kind, given, ...by }));
 const agreed = (b, parent) => { const a = b.agree && typeof b.agree === 'object' ? b.agree : {}; return a.terms === true && a.data === true && (!parent || a.parent === true) ? a : null; };
@@ -83,13 +87,17 @@ export async function handle(req, f = fetch, now = Date.now()) {
   }
   if (b.action === 'check') {
     if (!(await goodCode(e, b.code, f, b.use))) return [400, { error: 'bad_code' }];
-    return [200, { ticket: await ticketFor(e, now, b.use), taken: await rpc('email_used', { p_email: e }, f) === true }];
+    const ticket = await ticketFor(e, now, b.use);
+    if (b.use === 'reset' && !(await swap(e, await hmac(`${e}|${b.code}${purpose(b.use)}`), await mark(ticket), f))) return [400, { error: 'bad_code' }];
+    return [200, { ticket, taken: await rpc('email_used', { p_email: e }, f) === true }];
   }
   if (b.action === 'newpass') {
     if (!goodPassword(b.password)) return [400, { error: 'weak_password' }];
     if (!(await goodTicket(e, b.ticket, now, 'reset'))) return [403, { error: 'code_first' }];
     const a = await rpc('email_account', { p_email: e }, f); if (!a) return [404, { error: 'no_account' }];
+    const m = await mark(b.ticket); if (!(await swap(e, m, `taken|${m}`, f))) return [403, { error: 'code_first' }];
     const r = await admin('/' + a.id, 'PUT', { password: b.password }, f); if (r.ok) return [200, { changed: true }];
+    if (r.status < 500) await swap(e, `taken|${m}`, m, f);   // refused, nothing has changed: the ticket may bring a better password
     const bad = passwordError(await r.json().catch(() => ({}))); return bad ? [400, { error: bad }] : [502, { error: 'server' }];
   }
   const name = person(b.name); if (!name) return [400, { error: 'bad_name' }];
