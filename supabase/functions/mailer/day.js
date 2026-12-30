@@ -14,6 +14,9 @@ const alone = q => { const s = String((q && q.prompt) || '').replace(/^\s*\*\s*A
   return q && (q.type !== 'mcq' || /\?$/.test(s) && !/\bwhich\b/i.test(s)) && ['num', 'short', 'mcq', 'explain'].includes(q.type) && !q.fig && !q.audio && !q.listen && !q.pic && !q.passage && !q.ctx && !q.img && s.length > 7 && s.length <= 110 && !/[{}$\\]|\b(these|this|those|following|picture|photo|diagram|graph|chart|table|map|card|below|above|listen|recording|hear|tap|drag|match|choose|select|tick|gaps?|passage|story|text|sentences?)\b/i.test(s) ? s : null; };
 
 // events: [{ name, props }] in their order; states: { unit: progress.state }; papers: [{ n, t, pct, passed, code }] handed in that day; packs: { unit: lesson file }; passed: units whose test was ever passed; early: [{ q, ok, try }] how the required questions of the day were answered before
+// answered outside its lesson, on a review card, in Target practice or in "Fix the gaps": the lesson does not know about it, so it finishes nothing and takes no completion away (DAY-APART-01)
+// shortcut: such an answer from before 31 December 2026 carries no mark (apart); in its own unit it still counts as one of the lesson
+const outside = (p, unit) => !!p.apart || p.unit !== unit;
 export function dayFacts({ events, states, papers = [], packs, passed = [], early = [] }) {
   const Q = new Map(), L = new Map(), codes = new Map(), count = (c, k = 1) => codes.set(c, (codes.get(c) || 0) + k);
   const lesson = (unit, id) => { const k = `${unit} ${id}`; if (!L.has(k)) L.set(k, { unit, id, own: false, film: false, read: false, q: 0, wrong: [] }); return L.get(k); };   // own: something was done in its unit, not only a review card
@@ -24,8 +27,10 @@ export function dayFacts({ events, states, papers = [], packs, passed = [], earl
     count(code); if (code === u.code) last = p.unit;   // the course of the question: "Fix the gaps" asks about another Stage than the one that is open
     if (l && at.unit === p.unit) l.own = true;
     if (film) { l[e.name === 'video_complete' ? 'film' : 'read'] = true; continue; }
-    if (was) { was.ok = was.ok || !!p.ok; continue; }   // each question once, by its first answer of the day
-    const now = { first: !!p.ok && (p.try || 1) === 1, ok: !!p.ok, at, again: early.some(x => x.q === p.q && (x.ok || x.try > 1 && (p.try || 1) === 1)) }; Q.set(p.q, now);   // again: done before (right, or wrong twice and asked from its first try once more). That is practice, no lesson is finished by it (DAY-AGAIN-01)
+    // again: done before (right, or wrong twice and asked from its first try once more). That is practice, no lesson is finished by it (DAY-AGAIN-01)
+    const again = !!at && (outside(p, at.unit) || early.some(x => x.q === p.q && !outside(x, at.unit) && (x.ok || x.try > 1 && (p.try || 1) === 1)));
+    if (was) { was.ok = was.ok || !!p.ok; was.again = was.again && again; continue; }   // each question once, by its first answer of the day
+    const now = { first: !!p.ok && (p.try || 1) === 1, ok: !!p.ok, at, again }; Q.set(p.q, now);
     if (l) { l.q++; if (!now.first) l.wrong.push({ q: at.q, now }); }
   }
   papers.forEach(p => { if (!codes.has(p.code)) count(p.code); });

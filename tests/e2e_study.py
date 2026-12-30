@@ -27,7 +27,14 @@ with sync_playwright() as p:
     go(pg, 'strengths', '#swList'); first = pg.inner_text('#swList .swgroup')
     ok(first.startswith('Needs work') and '33%' in first and pg.query_selector('#targetBtn') and len(pg.query_selector_all('.swsq')) >= 10, f'S8 Strengths: map of units, the open unit under Needs work at 33% ({first[:60]!r})')
     go(pg, 'target', '.qcard'); pg.wait_for_timeout(500); ok(len(pg.query_selector_all('.qcard')) >= 6, f"S9 Target practice builds a set ({len(pg.query_selector_all('.qcard'))} questions)")
+    # the log of the day tells a review from the work in the lesson (DAY-APART-01)
+    pg.evaluate("window.__log = []; const t = Backend.track; Backend.track = function (n, p) { if (n === 'answer') __log.push(p); return t.apply(this, arguments); }")
+    TRY = "(() => { for (const c of document.querySelectorAll('.qcard')) { const o = c.querySelector('.opt'), b = [...c.querySelectorAll('button')].find(x => /^Check/.test(x.textContent)); if (o && b) { o.click(); b.click(); return 1; } } return 0; })()"
+    one = pg.evaluate(TRY); pg.wait_for_timeout(300)
     go(pg, 'review', '#revHost .qcard'); ok('Card 1 of 4' in pg.inner_text('#revCount'), 'S10 Missed questions are review cards')
+    pg.evaluate("(() => { const s = Core.C.sections[0], st = Core.cur(); st.video[s.id] = { pos: 0, stops: {}, completed: true }; s.req.forEach(q => { st.items[q.id] = { done: true, ok: true, tries: 1 }; }); delete st.items[s.req.find(q => q.type === 'mcq').id]; })()")   # one question of the lesson is left
+    go(pg, 'ex-1-1', '.qcard .opt'); pg.wait_for_timeout(500); two = pg.evaluate(TRY); pg.wait_for_timeout(300); L = pg.evaluate('__log')
+    ok(one and two and len(L) == 2 and L[0].get('apart') == 1 and 'apart' not in L[1], f"S12 An answer in Target practice is marked as a review, one in the lesson is not {[(x['q'], x.get('apart')) for x in L]}")
     ok(not errs, f'S11 No page errors {errs[:2]}')
     b.close()
 print(f"{sum(l.startswith('PASS') for l in LOG)}/{len(LOG)} passed"); sys.exit(0 if all(l.startswith('PASS') for l in LOG) else 1)

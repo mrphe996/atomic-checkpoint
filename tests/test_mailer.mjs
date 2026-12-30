@@ -68,7 +68,7 @@ await t('more practice in a lesson finished last week does not finish it again; 
 await t('a required question done again in its own unit on a later day is practice: the lesson is not finished a second time', async () => {   // Codex, 30 Dec 2026 (DAY-AGAIN-01)
   const U = 'stage14-unit01', state = { video: { 1.1: { completed: true }, 1.2: { completed: true } }, items: done('m4u01s1r01', 'm4u01s2r01', 'm4u01s2r02', 'm4u01s2r03') }, from = '2026-12-28T14:07:00Z', asks = [];
   const day = (before, today, lang = 'en') => facts({ kind: 'daily_report', learner_id: 'L', data: { lang, name: 'An', site: 'https://x.dev', unsub: 'tok', day: '2026-12-29', from, until: '2026-12-29T14:07:00Z' } },
-    async p => { if (p.startsWith('events')) asks.push(decodeURIComponent(p)); return p.startsWith('events') ? (p.includes('at=gt.') ? today : before) : p.startsWith('progress') ? [{ unit: U, state }] : []; }, async () => reply(PACK));
+    async p => { if (p.startsWith('events')) asks.push(decodeURIComponent(p)); return p.startsWith('events') ? (p.includes('at=gt.') ? today : before) : p.startsWith('progress') ? [{ unit: U, state }] : []; }, async u => reply(u.includes('unit02') ? { ...PACK, sections: [] } : PACK));
   const is = async (before, today) => (await day(before, today)).lessons.map(l => [l.id, l.done, l.left, l.q]);
   assert.deepStrictEqual(await is([ans('m4u01s1r01', true)], [ans('m4u01s1r01', true)]), [['1.1', false, 0, 1]]);   // right last week, right again today
   assert.deepStrictEqual(await is([ans('m4u01s1r01', false), ans('m4u01s1r01', false, 2)], [ans('m4u01s1r01', true)]), [['1.1', false, 0, 1]]);   // wrong twice, read the solution and went on; today from the first try again
@@ -77,6 +77,10 @@ await t('a required question done again in its own unit on a later day is practi
   assert.deepStrictEqual(await is([], [ans('m4u01s1r01', true)]), [['1.1', true, 0, 1]]);
   assert.deepStrictEqual(await is([ans('m4u01s2r01', true), ans('m4u01s2r02', true)], [ans('m4u01s2r01', true), ans('m4u01s2r03', true)]), [['1.2', true, 0, 2]]);   // one again, and the last one for the first time
   assert.ok(asks.some(x => x.includes(`at=lte.${from}`) && x.includes('props->>q=in.(m4u01s1r01)')), asks.join('\n'));   // only the required questions of today are looked up
+  // answered outside its lesson: a review card, Target practice, "Fix the gaps". The lesson does not know about it: it finishes nothing, and it takes no completion away (Codex, 31 Dec 2026, DAY-APART-01)
+  const apart = (...a) => { const e = ans(...a); e.props.apart = 1; return e; }, X = 'm4u01s1r01', other = ans(X, true, 1, 'stage14-unit02');
+  for (const [before, today, finished] of [[[other], [ans(X, true)], true], [[apart(X, true)], [ans(X, true)], true], [[], [apart(X, true)], false], [[], [apart(X, true), ans(X, true)], true], [[ans(X, true)], [apart(X, true), ans(X, true)], false], [[other, ans(X, true)], [ans(X, true)], false], [[], [other], false], [[], [other, ans(X, true)], true]])
+    assert.deepStrictEqual(await is(before, today), [['1.1', finished, 0, 1]], JSON.stringify([before, today]));
   for (const [lang, again] of [['en', /finish|complete/i], ['vi', /xong bài|hoàn thành bài/i]]) { const words = async before => { const m = view({ kind: 'daily_report', to_email: 'a@x.dev', data: await day(before, [ans('m4u01s1r01', true)], lang) }); return m.subject + '\n' + m.text; };
     assert.match(await words([]), again); assert.doesNotMatch(await words([ans('m4u01s1r01', true)]), again); }
 });

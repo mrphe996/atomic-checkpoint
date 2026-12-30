@@ -172,7 +172,7 @@
   const onCheck = (card, q, rec) => (g) => { if (g.ok) burst(card); else { card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); } setTimeout(xpTick, 50);
     setTimeout(() => { const f = card.querySelector('.fb'); if (f) f.scrollIntoView({ block: 'nearest' }); }, 80);   // on a phone the words after a check lay under the bar with Back and Next (WORDS-HIDDEN-01)
     if (!g.ok && q && rec && rec.tries >= 2) tutorNudge(q);
-    if (q && st) Backend.track('answer', { learner: st.id, unit: Core.UNIT, q: q.id, ok: !!g.ok, try: (rec && rec.tries) || 1 }); };
+    if (q && st) Backend.track('answer', { learner: st.id, unit: Core.UNIT, q: q.id, ok: !!g.ok, try: (rec && rec.tries) || 1, ...(rec === st.items[q.id] ? {} : { apart: 1 }) }); };   // apart: a review with a record of its own, not the one of the lesson; the letter of the day tells them apart
 
   // wrong twice on a practice question: Tutor Camday offers a hint (only where the Tutor is open to this learner), once per question
   function tutorNudge(q) {
