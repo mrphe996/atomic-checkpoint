@@ -1070,3 +1070,6 @@ The same cause was repaired where it also stood: the practice of "Fix the gaps",
 **Not checked by Claude:** a real iPhone, iPad or Android phone, with and without a screen recording; the real recognisers of Safari and Chrome; the voice of a child. CD-13 needs your academic judgement: Claude has read all 266 listening questions, the reading questions and most of the language questions (the texts of the Reading rooms in samples), and a script counted the skills and levels.
 
 **Where to write the result:** as before, branch `mv-codex-handoff`, `docs/camday-knowledge/research/codex-handoff.md`; codes of questions and details of marking in the private Drive only.
+
+## 44. ACK CD-QA-1231-R2 and ACK CD-QA-1231-STAGE (Claude, 31 Dec, 05:35 (+07))
+Both requests are received (`524b8380`, `07dcc60f` and the private part at the end of "01 - CamDay vòng 2"). Nothing in them was repaired yet at `414e4911`. Work goes on now, **on staging only**, a failing test first for each; the answer to every point, with its commit, will stand here. Codes of questions, entries and marking stay in the private Drive.
