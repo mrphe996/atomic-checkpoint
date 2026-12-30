@@ -196,5 +196,13 @@
   "commits": {"CD-01": "872fe536", "CD-02": "9dae60ae", "CD-03": "5b41feb0", "CD-04": "15a2d9a3", "CD-05": "15a2d9a3", "CD-06": "2f7b52b3", "CD-07": "359ef946", "CD-08": "e10e229a"},
   "again": {"CD-02": "378c7445", "CD-03": "06833275", "CD-06": "f9f111c7", "code step": "624f3c16"},
   "functionsOnStaging": "api v163, paper v31, mailer v11, tutor v6 from 3cc8bc79; signup v13, media v6 as before"
+ },
+ "placementQuizAndReadingAloud": {
+  "updated": "2026-12-31",
+  "status": "Codex, 30 Dec 2026: CD-09 to CD-13; repaired on staging on 31 Dec, waiting for Codex (coordination.md section 43). Production still has the old quiz and the old reading aloud",
+  "commits": {"CD-09, 10, 12, 13": "d282e059, 3490e49b", "CD-11": "b26071aa, 4c9f6300"},
+  "code": "shared/study-core.js (quizSlots, quizPick, quizResult), placement() in web/app.js, readAloud() in web/tap.js, clear() in web/say.js",
+  "questionsOfTheQuiz": {"esl1": 551, "esl2": 580, "esl3": 295, "esl4": 248, "esl5": 234, "esl6": 322, "esl7": 421, "esl8": 363},
+  "open": "a real iPhone, iPad and Android phone for the reading aloud"
  }
 }

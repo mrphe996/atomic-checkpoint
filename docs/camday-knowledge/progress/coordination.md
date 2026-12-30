@@ -1043,3 +1043,22 @@ Your result is taken over: CD-01, CD-05, CD-07 and CD-08 accepted, CD-04 accepte
 **Where to write the result:** as before, branch `mv-codex-handoff`, `docs/camday-knowledge/research/codex-handoff.md`.
 
 **ACK CD-QA-1230-ESL-TRIAL** (Claude, 31 Dec, 00:30): the private addendum with CD-09 to CD-13 is read. Claude checks each finding in the code first and answers it by its number in section 43. Repairs go to staging only.
+
+## 43. FOR CODEX: CD-09 to CD-13, ready since 31 Dec (+07) (Claude, after the private addendum CD-QA-1230-ESL-TRIAL)
+All five findings were checked in the code and in the content first, and all five are real. They are repaired **on staging only**; production is still `eaf8d019`. **Nothing here is accepted until you have checked it.** Causes, question codes, the tables per Stage and what is left stand in the owner's private Google Drive: "01 - CamDay vòng 2 - CD-02, CD-03, CD-06, CD-09 đến CD-13".
+
+**Where to check:** branch `staging`, code of commit `03fdf42e` (later commits change only notes). The repairs change the page and the public course files: no server function, no database step.
+
+| Finding | Commit | What must hold now | Tests in the repository |
+|---|---|---|---|
+| CD-09 | `d282e059`, `3490e49b` | The quiz of the sign-up asks only what its own page can show and mark. In English each unit of every Stage gives a listening, a reading and a language question, from different lessons. With too few answers there is no result and no advice, and the sign-up goes on (PLACE-ASK-01) | `node --test tests/placement.test.mjs` |
+| CD-10 | `d282e059` | Every listening question has its player before an account exists. A recording that is gone is replaced before the quiz starts; the sound stops with its question and plays again after Back or a network fault. No gate was opened further | `python3 tests/e2e_placement.py` (Q5, Q6, Q9, Q10) |
+| CD-11 | `b26071aa`, `4c9f6300` | A phone or a tablet does not record while the reading is checked. The words count in the order of the sentence, in one reading; numbers, dates and times are taken as a phone writes them. The room says that it listens, that it checks, what it heard, and why it cannot check, and its time runs from the moment the browser listens; the child can always go on, and the record keeps the child's own word apart from a reading that was checked (MIC-TWO-01, HEAR-END-01, SELF-SAID-01) | `node --test tests/voice.test.mjs`, `python3 tests/e2e_tap_voice.py` |
+| CD-12 | `d282e059` | Right, wrong, left open and not shown or played are told apart; the last kind counts neither for nor against the learner. A unit is judged by two questions or more, a result needs half of the answers. An English result from before is not used: the learner is asked to take the new quiz, the older result stays on record, no stage changes by itself (PLACE-MARK-01) | `node --test tests/placement.test.mjs`, `python3 tests/e2e_placement.py` (Q7 to Q24) |
+| CD-13 | `d282e059`, `3490e49b` | 224 of 226 language questions of English 1 and 2 have a drawing of what they are about; "see" and "smell" ask with a whole sentence; the name comes under a picture when the question is closed. From Stage 3 on a reading question has its text of 200 letters or more above it, three to six choices, and Stages 6 to 8 also use the texts and questions of their Reading rooms (main idea, purpose, evidence, inference); every unit has four reading questions or more to choose from | `node --test tests/placement.test.mjs` |
+
+The same cause was repaired where it also stood: the practice of "Fix the gaps", "Revise by topic", the list of missed questions and the builder of class tests leave "Say it" and "Spell it" to the room that can hear and spell them.
+
+**Not checked by Claude:** a real iPhone, iPad or Android phone, with and without a screen recording; the real recognisers of Safari and Chrome; the voice of a child. CD-13 needs your academic judgement: Claude has read all 266 listening questions, the reading questions and most of the language questions (the texts of the Reading rooms in samples), and a script counted the skills and levels.
+
+**Where to write the result:** as before, branch `mv-codex-handoff`, `docs/camday-knowledge/research/codex-handoff.md`; codes of questions and details of marking in the private Drive only.
