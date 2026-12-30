@@ -233,7 +233,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* figures and interactive parts */
 .fig{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:8px;margin:8px 0;max-width:580px;box-shadow:0 3px 0 var(--line)}
 .fig svg{display:block;width:100%;height:auto}
-/* a scene sets the stage of a question, nothing is read off it: from a tablet on it stands beside the answers, so that they are seen without scrolling (PIC-SIDE-01) */
+/* a scene of things in a place sets the stage of a question, nothing is read off it (a scene with words or marks has no class of its own): from a tablet on it stands beside the answers, so that they are seen without scrolling (PIC-SIDE-01) */
 @media screen and (min-width:760px){body:not(.tiny) .qbody{display:flow-root}body:not(.tiny) .qbody>.fig.scene{float:right;width:36%;max-width:300px;margin:0 0 12px 24px}}
 @media screen and (min-width:760px) and (max-width:999px){body:not(.tiny) .qbody:has(>.tablewrap)>.fig.scene{float:none;width:auto;max-width:360px;margin:8px 0}}   /* a table needs the width of a tablet */
 .vfig text{font-weight:700}.vfig:empty{aspect-ratio:3/2;border-radius:12px;background:#E9EFF6;animation:pulse 1.6s ease-in-out infinite}

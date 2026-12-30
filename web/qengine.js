@@ -70,8 +70,8 @@
     t.append(el('tr', {}, ...d.head.map(h => el('th', {}, ...rich(h))))); d.rows.forEach(r => t.append(el('tr', {}, ...r.map(c => el('td', {}, ...rich(c))))));
     return wide(t);
   }
-  function figureBox(name, opts, extra) {
-    const f = Fig.get(name, opts); const box = el('div', { class: name === 'scene' ? 'fig scene' : 'fig' }); box.innerHTML = f.svg; if (extra) box.append(extra); return { box, f };
+  function figureBox(name, opts, extra) {   // "of": things standing in a place, without words or marks to read (PIC-SIDE-01)
+    const f = Fig.get(name, opts); const box = el('div', { class: name === 'scene' && opts.of ? 'fig scene' : 'fig' }); box.innerHTML = f.svg; if (extra) box.append(extra); return { box, f };
   }
   // what a question is about (text, picture, results table); in an exam it stands once above the parts that share it
   function contextBox(q) {
