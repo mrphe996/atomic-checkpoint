@@ -1,7 +1,8 @@
 // node tests/test_mailer.mjs — the mailer with a fake database, a fake site and a fake Resend
 import assert from 'node:assert';
+import fs from 'node:fs';
 import { flush, view } from '../supabase/functions/mailer/mailer.js';
-import { dayFacts } from '../supabase/functions/mailer/day.js';
+import { dayFacts, facts } from '../supabase/functions/mailer/day.js';
 
 let rows, tables, packs, mails, resend, asked;
 const start = o => { rows = []; tables = { events: [], progress: [], attempts: [], pc_papers: [] }; packs = {}; mails = []; asked = []; resend = () => ({ status: 200 }); Object.assign(tables, o); };
@@ -64,9 +65,38 @@ await t('more practice in a lesson finished last week does not finish it again; 
   const d = dayFacts({ ...o, papers: [] }); assert.strictEqual(d.lessons[0].done, false); assert.strictEqual(d.lessons[0].left, 0); assert.deepStrictEqual(d.next, { test: 1 });
   assert.strictEqual(dayFacts({ ...o, papers: [], passed: ['stage14-unit01'] }).next, null);
 });
-await t('without the lesson files the numbers stay and the lessons keep their numbers', async () => {
-  const d = dayFacts({ events: [ans('m4u01s2r01', false), ans('bank-7', true), film('1.3')], states: {}, papers: [], packs: {} });
-  assert.deepStrictEqual([d.answered, d.first, d.lessons.map(l => l.id), d.fixes.map(f => [f.id, f.wrong, f.eg.length]), d.next], [2, 1, ['1.2', '1.3'], [['1.2', 1, 0]], null]);
+await t('a question that no lesson file has is counted and names no lesson; a film names its own', async () => {
+  const day = packs => { const d = dayFacts({ events: [ans('m4u01s2r01', false), ans('bank-7', true), film('1.3')], states: {}, papers: [], packs }); return [d.answered, d.first, d.courses, d.lessons.map(l => l.id), d.fixes.map(f => f.id)]; };
+  assert.deepStrictEqual(day({}), [2, 1, [14], ['1.3'], []]);
+  assert.deepStrictEqual(day({ 'stage14-unit01': null, 'stage14-unit02': PACK }), [2, 1, [14], ['1.3'], []]);   // some films are used in two lessons: without the file of the open unit nobody knows which
+  assert.deepStrictEqual(day({ 'stage14-unit01': PACK }), [2, 1, [14], ['1.2', '1.3'], ['1.2']]);
+});
+await t('a review card of another unit, "Fix the gaps" of another Stage: their own subject, unit, lesson and goal; nothing is finished by them', async () => {
+  const OLD = { unit: { n: 2, title: 'Shapes' }, objectives: { O1: { t: 'Name the solids.' } }, sections: [{ id: '2.1', title: 'Solids', stops: [], req: [Q('m3u02s1r01', { obj: 'O1' })], prac: [], adv: [], rd: { title: 'T', paras: ['p'], first: Q('m3u02s1e01', { obj: 'O1' }), close: [], lang: [], write: Q('m3u02s1e08') } }] };
+  const all = { video: { 1.1: { completed: true } }, items: done('m4u01s1r01') }, packs = { 'stage14-unit02': { ...PACK, sections: [{ id: '2.1', title: 'Adding', stops: [], req: [Q('m4u02s1r01')], prac: [], adv: [] }] }, 'stage14-unit01': PACK, 'stage13-unit02': OLD }, open = 'stage14-unit02';
+  let d = dayFacts({ events: [ans('m4u01s1r01', true, 1, open)], states: { 'stage14-unit01': all, [open]: {} }, packs });
+  assert.deepStrictEqual([d.lessons.map(l => [l.code, l.n, l.id, l.done, l.q]), d.next], [[[14, 1, '1.1', false, 1]], { id: '2.1', t: 'Adding' }]);   // that lesson was finished weeks ago
+  d = dayFacts({ events: [ans('m3u02s1r01', false, 1, open)], states: { [open]: {} }, packs });
+  assert.deepStrictEqual([d.courses, d.lessons, d.fixes, d.next], [[13], [{ code: 13, n: 2, ut: 'Shapes', id: '2.1', t: 'Solids', film: false, read: false, done: false, left: 0, q: 1 }], [{ code: 13, id: '2.1', t: 'Solids', goal: 'Name the solids.', wrong: 1, eg: ['Work out m3u02s1r01.'] }], null]);
+  d = dayFacts({ events: [ans('m3u02s1e01', false, 1, 'stage13-unit02')], states: {}, packs }); assert.deepStrictEqual(d.fixes, [{ code: 13, id: '2.1', t: 'Solids', goal: 'Name the solids.', wrong: 1, eg: [] }]);   // a question about a text: its goal, not its words
+});
+await t('fifteen review cards do not push out the lesson that was finished, and the files of the wrong answers come first', async () => {
+  const U = n => `stage14-unit${String(n).padStart(2, '0')}`, P = n => ({ ...PACK, unit: { n, title: 'U' + n }, sections: [{ id: n + '.1', title: 'L' + n, stops: [], req: [Q(`m4u${String(n).padStart(2, '0')}s1r01`)], prac: [], adv: [] }] }), id = n => P(n).sections[0].req[0].id, units = Array.from({ length: 12 }, (_, i) => i + 1);
+  const events = [film('12.1', U(12)), ans(id(12), true, 1, U(12)), ...units.slice(0, 11).map(n => ans(id(n), n < 10, 1, U(12)))], progress = units.map(n => ({ unit: U(n), state: { video: { [n + '.1']: { completed: true } }, items: done(id(n)) } }));
+  const d = await facts({ kind: 'daily_report', learner_id: 'L', data: { site: 'https://x.dev' } }, async p => (p.startsWith('events') ? events : p.startsWith('progress') ? progress.filter(r => p.includes(r.unit)) : []), async u => reply(P(Number(u.slice(-7, -5)))));
+  assert.deepStrictEqual([d.answered, d.lessons.length, d.lessons.filter(l => l.done).map(l => l.id), d.fixes.map(f => [f.id, f.t])], [12, 8, ['12.1'], [['10.1', 'L10'], ['11.1', 'L11']]]);
+});
+await t('every question of every course, asked alone: its own subject, Stage, unit, lesson and goal, in its unit and away from it', async () => {   // red: a question stands in a unit that its number does not name, and fileOf (day.js) does not know it
+  const dir = new URL('../web/content/', import.meta.url), P = Object.fromEntries(fs.readdirSync(dir).filter(f => /^stage\d+-unit\d+\.json$/.test(f)).map(f => [f.slice(0, -5), JSON.parse(fs.readFileSync(new URL(f, dir)))])), lost = []; let n = 0;
+  for (const [unit, p] of Object.entries(P)) for (const s of p.sections) {
+    const code = Number(/\d+/.exec(unit)[0]), away = unit === 'stage14-unit01' ? 'stage7-unit01' : 'stage14-unit01', rd = s.rd ? [s.rd.first, ...s.rd.close, ...s.rd.lang, s.rd.write] : [];
+    const cards = ['req', 'prac', 'adv', 'more', 'ext', 'reserve'].flatMap(k => s[k] || []);   // review cards, target practice and "Fix the gaps" ask these, also while another unit is open
+    for (const [open, q] of [...[...cards, ...rd, ...(s.grq || []), ...(s.retired || []), ...s.stops.map(x => x.q)].map(q => [unit, q]), ...cards.map(q => [away, q])]) {
+      const d = await facts({ kind: 'daily_report', learner_id: 'L', data: { site: 'https://x.dev' } }, async x => (x.startsWith('events') ? [ans(q.id, false, 1, open)] : []), async u => reply(P[u.slice(22, -5)])), l = d.lessons[0] || {}, f = d.fixes[0] || {}; n++;
+      if (d.lessons.length !== 1 || l.code !== code || l.n !== p.unit.n || l.id !== s.id || l.t !== s.title || f.goal !== p.objectives[q.obj].t || String(d.courses) !== String(code)) lost.push(`${q.id} of ${unit} ${s.id}${open === unit ? '' : ', asked from another unit'}`);
+    }
+  }
+  assert.deepStrictEqual(lost.slice(0, 12), []); assert.ok(n > 90000, String(n));
 });
 await t('the letter of the day from the database to the mailbox', async () => {
   const base = { lang: 'vi', name: 'An', to: 'Mai', stage: 4, site: 'https://x.dev', unsub: 'tok', trial: true };

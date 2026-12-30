@@ -2,33 +2,38 @@
 // here the answers of that day (table events) become lessons, numbers and mistakes, with the names and goals of the public lesson files of the site.
 const UNIT = /^stage(\d+)-unit(\d+)$/, part = u => { const m = UNIT.exec(String(u || '')); return m && { code: +m[1], n: +m[2] }; };
 
-// the lesson a question stands in: by the lesson file, else by its number (m4u01s2r05: Mathematics 4, Unit 1, lesson 2; without a letter: Science 7)
-const find = (pack, id) => { for (const s of (pack && pack.sections) || []) for (const v of Object.values(s)) if (Array.isArray(v)) for (const x of v) { const q = x && (x.prompt ? x : x.q); if (q && q.id === id) return { sid: s.id, q }; } return null; };
-const byNumber = id => { const m = /^(?:([empsy])(\d))?u0*(\d+)s0*(\d+)[a-z]/.exec(String(id)); return m && { unit: `stage${{ e: 2, m: 1 }[m[1]] || ''}${m[2] || 7}-unit${m[3].padStart(2, '0')}`, sid: `${m[3]}.${m[4]}` }; };
-const where = (packs, unit, id) => { let x = find(packs[unit], id); if (x) return { unit, ...x }; const n = byNumber(id); x = n && find(packs[n.unit], id); return x ? { unit: n.unit, ...x } : n; };
+// a question in a lesson file; what asks about a text (the reading room s.rd, a film that stops with one: look) is marked, its words alone say too little
+const find = (pack, id) => { for (const s of (pack && pack.sections) || []) for (const v of [...Object.values(s), Object.values(s.rd || {}).flat().map(q => ({ q, look: 1 }))]) if (Array.isArray(v)) for (const x of v) { const q = x && (x.prompt ? x : x.q); if (q && q.id === id) return { sid: s.id, q: x.look ? { ...q, passage: 1 } : q }; } return null; };
+// the lesson it stands in: by the file of the open unit, else (a review card, "Fix the gaps") by another one. In no file, or without the file of the open unit (some films stand in two lessons): nobody knows, and the letter names no lesson
+const where = (packs, unit, id) => { for (const u of packs[unit] ? [unit, ...Object.keys(packs)] : []) { const x = find(packs[u], id); if (x) return { unit: u, ...x }; } return null; };
+// which file to open for a question of another unit, by its number (m4u01s2r05: Mathematics 4, Unit 1; v2_s9u01_1_1_01; without a letter Science 7: u4s1r5, s31n04). Only where to look, never the answer
+const fileOf = id => { const m = /^(?:v2_)?(?:([a-z])(\d))?u(\d+)|^s(\d)\d\D/.exec(String(id)); return m && `stage${{ e: 2, m: 1, k: 1 }[m[1]] || ''}${m[2] || 7}-unit${(m[3] || m[4]).padStart(2, '0')}`; };
 
 // the words of a question, if they are enough without its picture, its recording, its text or its choices
 const alone = q => { const s = String((q && q.prompt) || '').replace(/^\s*\*\s*Advanced\.\s*/i, '').replace(/<[^>]*>|\*\*|[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').replace(/“/g, '‘').replace(/”/g, '’').replace(/\s+/g, ' ').trim();
-  return q && (q.type !== 'mcq' || /\?$/.test(s) && !/\bwhich\b/i.test(s)) && ['num', 'short', 'mcq', 'explain'].includes(q.type) && !q.fig && !q.audio && !q.listen && !q.pic && !q.passage && !q.img && s.length > 7 && s.length <= 110 && !/[{}$\\]|\b(these|this|those|following|picture|photo|diagram|graph|chart|table|map|card|below|above|listen|recording|hear|tap|drag|match|choose|select|tick|gaps?|passage|story|text|sentences?)\b/i.test(s) ? s : null; };
+  return q && (q.type !== 'mcq' || /\?$/.test(s) && !/\bwhich\b/i.test(s)) && ['num', 'short', 'mcq', 'explain'].includes(q.type) && !q.fig && !q.audio && !q.listen && !q.pic && !q.passage && !q.ctx && !q.img && s.length > 7 && s.length <= 110 && !/[{}$\\]|\b(these|this|those|following|picture|photo|diagram|graph|chart|table|map|card|below|above|listen|recording|hear|tap|drag|match|choose|select|tick|gaps?|passage|story|text|sentences?)\b/i.test(s) ? s : null; };
 
 // events: [{ name, props }] in their order; states: { unit: progress.state }; papers: [{ n, t, pct, passed, code }] handed in that day; packs: { unit: lesson file }; passed: units whose test was ever passed
 export function dayFacts({ events, states, papers = [], packs, passed = [] }) {
   const Q = new Map(), L = new Map(), codes = new Map(), count = (c, k = 1) => codes.set(c, (codes.get(c) || 0) + k);
-  const lesson = (unit, id) => { const k = `${unit} ${id}`; if (!L.has(k)) L.set(k, { unit, id, film: false, read: false, q: 0, wrong: [] }); return L.get(k); };
+  const lesson = (unit, id) => { const k = `${unit} ${id}`; if (!L.has(k)) L.set(k, { unit, id, own: false, film: false, read: false, q: 0, wrong: [] }); return L.get(k); };   // own: something was done in its unit, not only a review card
   let last = null;
   for (const e of events) {
-    const p = e.props || {}, u = part(p.unit); if (!u) continue; count(u.code); last = p.unit;
-    if (e.name !== 'answer') { lesson(p.unit, p.sec)[e.name === 'video_complete' ? 'film' : 'read'] = true; continue; }
-    const was = Q.get(p.q); if (was) { was.ok = was.ok || !!p.ok; continue; }   // each question once, by its first answer of the day
-    const now = { first: !!p.ok && (p.try || 1) === 1, ok: !!p.ok }, at = where(packs, p.unit, p.q); Q.set(p.q, now);
-    if (at) { const l = lesson(at.unit, at.sid); l.q++; if (!now.first) l.wrong.push({ q: at.q, now }); }
+    const p = e.props || {}, u = part(p.unit); if (!u) continue;
+    const film = e.name !== 'answer', was = Q.get(p.q), at = film ? { unit: p.unit, sid: p.sec } : was ? was.at : where(packs, p.unit, p.q), l = at && lesson(at.unit, at.sid), code = at ? part(at.unit).code : u.code;
+    count(code); if (code === u.code) last = p.unit;   // the course of the question: "Fix the gaps" asks about another Stage than the one that is open
+    if (l && at.unit === p.unit) l.own = true;
+    if (film) { l[e.name === 'video_complete' ? 'film' : 'read'] = true; continue; }
+    if (was) { was.ok = was.ok || !!p.ok; continue; }   // each question once, by its first answer of the day
+    const now = { first: !!p.ok && (p.try || 1) === 1, ok: !!p.ok, at }; Q.set(p.q, now);
+    if (l) { l.q++; if (!now.first) l.wrong.push({ q: at.q, now }); }
   }
   papers.forEach(p => { if (!codes.has(p.code)) count(p.code); });
   const sec = (unit, id) => ((packs[unit] || {}).sections || []).find(s => s.id === id), left = (unit, s) => s.req.filter(q => !(((states[unit] || {}).items || {})[q.id] || {}).done).length, over = (unit, id) => !!(((states[unit] || {}).video || {})[id] || {}).completed;
-  const all = [...L.values()], courses = [...codes].sort((a, b) => b[1] - a[1]).map(x => x[0]);
-  const lessons = all.map(l => { const u = part(l.unit), s = sec(l.unit, l.id), open = s ? left(l.unit, s) : 0;
-    return { code: u.code, n: u.n, ut: ((packs[l.unit] || {}).unit || {}).title, id: l.id, t: s && s.title, film: l.film, read: l.read, done: !!s && !open && over(l.unit, l.id) && (l.film || l.read || s.req.some(q => Q.has(q.id))), left: open, q: l.q }; })
-    .sort((a, b) => courses.indexOf(a.code) - courses.indexOf(b.code) || a.id.localeCompare(b.id, 'en', { numeric: true })).slice(0, 8);
+  const all = [...L.values()].sort((a, b) => b.own - a.own || b.wrong.length - a.wrong.length), courses = [...codes].sort((a, b) => b[1] - a[1]).map(x => x[0]);
+  const lessons = all.slice(0, 8).map(l => { const u = part(l.unit), s = sec(l.unit, l.id), open = s && states[l.unit] ? left(l.unit, s) : 0;
+    return { code: u.code, n: u.n, ut: ((packs[l.unit] || {}).unit || {}).title, id: l.id, t: s && s.title, film: l.film, read: l.read, done: !!s && !open && over(l.unit, l.id) && (l.film || l.read || l.own && s.req.some(q => Q.has(q.id))), left: open, q: l.q }; })
+    .sort((a, b) => courses.indexOf(a.code) - courses.indexOf(b.code) || a.id.localeCompare(b.id, 'en', { numeric: true }));
   const fixes = all.filter(l => l.wrong.length).sort((a, b) => b.wrong.length - a.wrong.length).slice(0, 3).map(l => { const s = sec(l.unit, l.id), goals = {}; l.wrong.forEach(w => { const o = w.q && w.q.obj; if (o) goals[o] = (goals[o] || 0) + 1; });
     const o = Object.keys(goals).sort((a, b) => goals[b] - goals[a])[0], g = (((packs[l.unit] || {}).objectives || {})[o] || {}).t;
     return { code: part(l.unit).code, id: l.id, t: s && s.title, goal: g, wrong: l.wrong.length, eg: [...l.wrong].sort((a, b) => a.now.ok - b.now.ok).map(w => alone(w.q)).filter(Boolean).slice(0, 2) }; });
@@ -52,7 +57,7 @@ export async function facts(m, rest, f) {
   if (!events.length && !today.length) return null;
   const packs = {}, load = async units => { for (const u of units) if (part(u) && !(u in packs) && Object.keys(packs).length < 8) packs[u] = await pack(u); };
   await load(new Set(events.map(e => (e.props || {}).unit)));
-  await load(new Set(events.filter(e => e.name === 'answer' && !find(packs[e.props.unit], e.props.q)).map(e => (byNumber(e.props.q) || {}).unit)));   // a review card or a gap practice: its lesson is in another unit
+  await load(new Set(events.filter(e => e.name === 'answer' && !find(packs[e.props.unit], e.props.q)).sort((a, b) => a.props.ok - b.props.ok).map(e => fileOf(e.props.q))));   // a review card or a gap practice: its lesson is in another unit; what went wrong first, because the letter names it
   const units = Object.keys(packs), states = units.length ? Object.fromEntries((await rest(`progress?${mine}&unit=in.(${units.join(',')})&select=unit,state`)).map(p => [p.unit, p.state])) : {};
   const ids = today.filter(a => /^pc-/.test(a.unit)).map(a => a.unit.slice(3)), titles = ids.length ? Object.fromEntries((await rest(`pc_papers?id=in.(${ids.join(',')})&select=id,title`)).map(p => [p.id, p.title])) : {};
   const papers = today.map(a => { const u = part(a.unit), name = PAPERS.find(p => p[0].test(a.unit)); return u ? { code: u.code, n: u.n, t: ((packs[a.unit] || {}).unit || {}).title, pct: Number(a.pct), passed: a.passed } : { code: codeOf(a.unit, d.stage), t: titles[a.unit.slice(3)] || (name ? name[d.lang === 'vi' ? 1 : 2] : 'Camday'), pct: Number(a.pct) }; });
