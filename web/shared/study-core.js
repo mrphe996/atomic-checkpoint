@@ -1,6 +1,6 @@
 /* Camday — study tools (browser + Node): strengths and weaknesses per unit, the review cards' spaced-repetition
-   schedule (Leitner boxes) and the "Today" list. Pure functions; the page (web/app.js) fetches and saves.
-   Used by: web/app.js, tests/study-core.test.mjs. */
+   schedule (Leitner boxes), the "Today" list and the placement quiz. Pure functions; the page (web/app.js) fetches and saves.
+   Used by: web/app.js, tests/study-core.test.mjs, tests/placement.test.mjs. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.StudyCore = factory();
@@ -76,5 +76,36 @@
     const ch = (lv.chapters || []).find(c => c[0] > before && c[0] < t - 12 && !/^(pause question|today.s lesson|why do we learn)/i.test(c[1]));
     return [ch ? ch[0] : before, t];
   }
-  return { GAP, DAILY, day, missed, strengths, targets, cards, dueToday, grade, today, addDay, run, freeze, together, filmPart };
+  // ---------- the placement quiz of the sign-up: questions of the Stage before, asked while there is no account yet ----------
+  // "Say it" and "Spell it" of Stages 1–2 belong to the tap room, which hears or spells them
+  const oneAnswer = q => !!q.options && q.options.length < 2;
+  // what the quiz can show and mark by itself: no speaking or writing, no recording that needs an account (cup:), nothing that leans on a lesson or a text that does not stand there (PLACE-ASK-01)
+  const leans = q => { const own = q.prompt.replace(/“[^”]*”/g, ''); return /\bthe (lesson|video)\b/i.test(own) || !q.ctx && !q.listen && /^Read .*\b(again|once more)\b|\bin the poem\b/i.test(own); };
+  const askable = q => !['say', 'explain', 'para', 'repeat'].includes(q.type) && !oneAnswer(q) && !q.audio && !q.teacher && !(q.listen && !/^media\//.test(q.listen.audio || '')) && !leans(q);
+  const skillOf = q => { const part = (q.tap || {}).part; return q.listen || part === 'listen' ? 'L' : part === 'read' || (q.ctx || '').length >= 200 ? 'R' : 'G'; };
+  // a question asked alone does not say "again"
+  const quizAsk = q => q.prompt.replace(/^Listen again\b/, 'Listen to the recording').replace(/^(Read (?:“[^”]*”|[^“.:])*?) again(?=[.:,])/, '$1');
+  // the questions of a unit in groups, one question is asked from each: English by skill (listening, reading a text, language; a choice, no typing), the other subjects by lesson.
+  // Core questions; Practice where Core has fewer than two, and for language, so that not every question asks why a sentence is right
+  function quizSlots(pack, english) {
+    const S = pack.sections, can = l => (l || []).filter(q => askable(q) && (!english || q.type === 'mcq'));
+    const most = (of, all) => { const a = of('req'); return a.length > 1 && !all ? a : a.concat(of('prac')); };
+    return (english ? ['L', 'R', 'G'].map(k => most(p => S.flatMap(s => can(s[p])).filter(q => skillOf(q) === k), k === 'G')) : S.map(s => most(p => can(s[p])))).filter(l => l.length);
+  }
+  // per groups, each in the order to try (the first may have lost its recording), from different lessons where the unit has them; too few groups: the last one is asked twice.
+  // mix(list): the list in a random order
+  function quizPick(pack, per, english, mix) {
+    const all = quizSlots(pack, english), slots = (english ? all : mix(all)).slice(0, per), met = new Set(), lesson = q => pack.sections.findIndex(s => (s.req || []).concat(s.prac || []).includes(q));
+    while (slots.length && slots.length < per) slots.push(slots[slots.length - 1]);
+    return slots.map(l => { const m = mix(l), k = m.findIndex(q => !met.has(lesson(q))); if (k > 0) m.unshift(...m.splice(k, 1)); met.add(lesson(m[0])); return m; });
+  }
+  // rows: [{ n, t, s }], s = right, wrong, blank (left open) or lost (a sound or a picture did not come, or it could not be marked: neither for nor against the learner).
+  // A unit is judged by two questions or more, a quiz when half of its questions are answered (PLACE-MARK-01)
+  function quizResult(rows) {
+    const by = {}, count = s => rows.filter(r => r.s === s).length, blank = count('blank'), lost = count('lost'), valid = rows.length - lost;
+    for (const r of rows) { const u = by[r.n] = by[r.n] || { n: r.n, t: r.t, right: 0, total: 0 }; if (r.s !== 'lost') u.total++; if (r.s === 'right') u.right++; }
+    const all = Object.values(by).sort((a, b) => a.n - b.n), units = all.filter(u => u.total > 1); units.forEach(u => { u.pct = Math.round(u.right / u.total * 100); });
+    return { units, pct: valid ? Math.round(count('right') / valid * 100) : 0, blank, lost, unsure: all.filter(u => u.total < 2).map(u => ({ n: u.n, t: u.t })), enough: (valid - blank) * 2 >= rows.length && valid > 0 };
+  }
+  return { GAP, DAILY, day, missed, strengths, targets, cards, dueToday, grade, today, addDay, run, freeze, together, filmPart, oneAnswer, quizAsk, quizSlots, quizPick, quizResult };
 });

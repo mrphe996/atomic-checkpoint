@@ -2158,6 +2158,8 @@ body:has(.isle-sea){overflow-x:hidden}
 .pl-row.low b{color:#B4471F}
 .pl-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 6px;vertical-align:middle}
 .pl-q{margin:8px 0 16px}
+.plbox-body .pl-qn{display:inline;font-size:17px}.plbox-body .pl-un{display:inline;margin-left:8px}.plbox-body .pl-qn~.qp{margin:14px 0 8px}
+.plbox-body .btnrow{flex-wrap:wrap}
 .pl-lowp{color:#B4471F}
 /* show your working (steps questions) */
 .stepsbox{display:grid;gap:8px;margin-top:10px;padding:12px 14px;border:1.5px solid #D5DEEA;border-radius:12px;background:#FAFCFF}

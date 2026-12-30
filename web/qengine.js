@@ -87,7 +87,7 @@
     // practice only: a click when a pair (label on a diagram, match) is put right, a longer one for the last pair
     const pairSound = n => { let had = n(); return () => { const now = n(), all = now === pairAll(); if (now > had && window.Sfx) Sfx.play(all ? 'ghep-xong' : 'ghep'); had = now; }; };
     let pairAll = () => 0;
-    const api = { get: () => resp, lock() { host.classList.add('locked'); host.querySelectorAll('input,select,textarea,button.opt,button.chip,button.mv,button.cell').forEach(x => x.disabled = true); } };
+    const api = { get: () => resp, lock() { host.classList.add('locked'); host.querySelectorAll('input,select,textarea,button.opt,button.chip,button.mv,button.cell').forEach(x => x.disabled = true); host.querySelectorAll('.pcard .pt[hidden]').forEach(x => { x.hidden = false; x.parentNode.setAttribute('aria-label', x.textContent); }); } };
     const W = el('div', { class: 'qbody' }); host.append(W);
     // shared context of a multi-part question (investigation text, diagram, results table) – shown above the question
     if (q.ctx || q.data) {
@@ -102,10 +102,11 @@
         if (multi) resp = resp || [];
         // picture questions (Primary): a big picture above, and picture cards to tap when every option has one
         const pics = q.options.every(o => o.e), own = ctx.live && letters;   // own: the answers are letters of the picture (P, Q, R), so no A, B, C stands beside them (TWO-LETTERS-01)
+        const hid = /^(read|listen|hear)$/.test((q.tap || {}).part);   // English Stages 1–2: the name comes under a picture when the question is closed (PIC-NAME-01)
         const list = el('div', { class: 'opts' + (pics ? ' pics n' + q.options.length : ''), role: multi ? 'group' : 'radiogroup' });
         order.forEach((oi, k) => {
-          const b = pics ? el('button', { class: 'opt pcard', type: 'button', 'aria-pressed': 'false', 'data-oi': oi, 'aria-label': q.options[oi].t },
-            artPic(q.options[oi].e), el('span', { class: 'pt' }, q.options[oi].t))
+          const b = pics ? el('button', { class: 'opt pcard', type: 'button', 'aria-pressed': 'false', 'data-oi': oi, 'aria-label': hid ? `picture ${k + 1}` : q.options[oi].t },
+            artPic(q.options[oi].e), el('span', { class: 'pt', hidden: hid }, q.options[oi].t))
             : el('button', { class: 'opt', type: 'button', 'aria-pressed': 'false', 'data-oi': oi },
             el('span', { class: 'key' }, own ? q.options[oi].t : String.fromCharCode(65 + k)), own || q.options[oi].t === String.fromCharCode(65 + k) ? null : el('span', { class: 'ot' }, q.options[oi].t));   // "A" for a picture called A is said once
           const sync = () => { const on = multi ? resp.includes(oi) : resp === oi; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); };

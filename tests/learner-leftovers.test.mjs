@@ -15,10 +15,10 @@ test('a wrong option says what is wrong with it, never only "No." or "Not quite"
 test('gap practice and target practice take a question out of the reserve only when it can say why an answer is wrong (GAP-WHY-01)', () => {
   const app = fs.readFileSync(path.join(ROOT, 'web/app.js'), 'utf8'), part = re => app.match(re)?.[1];
   assert.equal(app.split("pool === 'prac'").length, 2, 'the reserve is read in one place');
-  const pool = new Function(`const markable = ${part(/const markable = (.*?);/)}; return ${part(/const gapPool = (.*?);   \/\//)}`)();
+  const SC = createRequire(import.meta.url)('../shared/study-core.js'), pool = new Function('SC', `const markable = ${part(/const markable = (.*?);/)}; return ${part(/const gapPool = (.*?);   \/\//)}`)(SC);
   for (const f of fs.readdirSync(path.join(ROOT, 'web/content')).filter(x => /^stage\d+-unit\d+\.json$/.test(x))) {
     const pack = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/content', f), 'utf8')), kept = new Set(pack.sections.flatMap(s => s.reserve || []).map(q => q.id)), qs = pool(pack);
-    assert.deepEqual(qs.filter(q => kept.has(q.id) && !has(q.reason)).map(q => q.id), [], f); assert.ok(qs.length >= 10, `${f}: ${qs.length} questions left`); }
+    assert.deepEqual(qs.filter(q => kept.has(q.id) && !has(q.reason) || SC.oneAnswer(q)).map(q => q.id), [], f); assert.ok(qs.length >= 10, `${f}: ${qs.length} questions left`); }
 });
 test('a calculation of Maths 3 to 6 has a hint about its own numbers', () => {
   const old = /^(Use the link between multiplication and division|Use the decimal point or the ones column as a starting point|Split the first factor into tens and ones)\.$/;
