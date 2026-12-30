@@ -163,3 +163,21 @@ test('ECHO-02: an answer made only of the words of the question earns nothing; a
   const all1 = all.filter(x => x.type === 'explain' && !x.says), again = x => [x.prompt + ' ' + x.prompt, `I think it is because ${x.prompt.toLowerCase()} So it is.`, `Well, ${x.prompt.toLowerCase()} and that is the reason.`]; assert.ok(all1.length > 1500, all1.length);
   assert.ok(all1.filter(x => again(x).some(t => G.grade(x, t).frac > 0)).length < 5); assert.deepEqual(all1.filter(x => [x.model, `${x.prompt} ${x.model}`, `${x.model} ${x.prompt}`].some(t => G.grade(x, t).echo)).map(x => x.id), []);
 });
+
+test('ECHO-03: a decision without a reason is one point at most; a shortened copy, the text above or a word that says nothing adds none', () => {
+  const q = (prompt, rubric, more = {}) => ({ id: 'x3', type: 'explain', need: rubric.length, brief: true, prompt, model: '', rubric: rubric.map(([pt, kw]) => ({ pt, kw: [kw] })), ...more });
+  const is = (x, want, ...T) => T.forEach(t => assert.equal(G.grade(x, t, true).frac, want, t));
+  const ten = q('Is every multiple of 10 also a multiple of 5? Explain.', [['yes', '\\byes\\b'], ['10 = 2 × 5', '5']]);
+  is(ten, 0, 'every multiple of 10 also a multiple of 5', 'I think is every multiple of 10 also a multiple of 5.', 'No, every multiple of 10 is a multiple of 5.');
+  is(ten, 0.5, 'Yes', 'Yes, every multiple of 10 is also a multiple of 5.', 'Every multiple of 10 is a multiple of 5.', 'Is every multiple of 10 also a multiple of 5? Yes.'); is(ten, 1, 'Yes, 10 = 2 × 5.', 'Every multiple of 10 is a multiple of 5, yes, because 10 is 5 + 5.');
+  const less = q('Is 8 × ¾ more or less than 8? Explain.', [['less', 'less'], ['¾ is a part of 1', '¾|part']]);
+  is(less, 0, '8 × ¾ is more or less than 8', '8 × ¾ more or less than 8, that is why'); is(less, 0.5, '8 × ¾ is less than 8', 'Is 8 × ¾ more or less than 8? Less.'); is(less, 1, 'Less than 8, because ¾ is only part of 1.');
+  const jar = q('A sealed jar of damp soil stands in the sun. After an hour drops of water appear on the inside of the lid. Explain where the drops come from.', [['evaporates', 'evaporat|damp|sun'], ['condenses', 'condens|drops']]);
+  is(jar, 0, 'sealed jar damp soil stands sun, after hour drops water appear inside lid', 'drops of water appear on the inside of the lid because drops of water appear on the inside of the lid', jar.prompt + ' banana', jar.prompt + ' It is good and true.', jar.prompt + ' I do not know the answer sorry.', 'The reason is that ' + jar.prompt);
+  is(jar, 1, 'The damp soil gives off water, which turns back into drops.', jar.prompt + ' Water evaporates from the soil and condenses on the lid.', 'It evaporates and condenses.');
+  const kite = q('Which kite flies higher? Explain with the table.', [['kite B', '\\bB\\b'], ['longer string', 'long|40']], { lead: 'Two children fly kites on the same beach.\n| Kite | String (m) |\n| A | 25 |\n| B | 40 |' });
+  is(kite, 0, kite.lead, kite.lead + '\n' + kite.prompt, kite.prompt + ' ' + kite.lead.replace(/\n/g, ' ')); is(kite, 1, 'Kite B, because its string is 40 m.', 'B has the longer string.');
+  const test = q('Lin tests a cleaner with litmus. Explain what her test shows and what it cannot show.', [['an alkali', 'alkali'], ['not how strong', 'strong|cannot']]); is(test, 0.5, 'It cannot show how strong it is.', 'The cleaner is an alkali.');
+  const x2 = q('Pia says, "3x + 2x = 5x²." Is Pia right? Explain.', [['5x', '5x(?!²)'], ['like terms', 'like terms|add']]); is(x2, 0.5, '3x + 2x = 5x'); is(x2, 0, '3x + 2x = 5x²');
+  const all1 = all.filter(x => x.type === 'explain' && !x.says), some = f => all1.filter(x => G.grade(x, f(x)).frac > 0).length; assert.deepEqual(['', ' banana', ' I do not know the answer sorry.'].map(w => some(x => x.prompt + w)).filter(n => n > 4), []);
+});

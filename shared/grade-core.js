@@ -209,32 +209,73 @@
     return txts.some(t => { const u = notOut(t); if (u === t) return on(t);
       return on(u) || on(t) && toRe(refusals(s), 'i').test(u); }); });
   /* the question said again is no answer to it: every sentence stands word for word in the question (behind "because", "I think", "yes"). A choice out of the question ("a or b") is an answer, and so are a sum and four words or fewer (ECHO-01).
-     Said in another order or form it is no answer either: see again (ECHO-02) */
-  const parted = t => String(t || '').split(/[!?;:\n]|\.(?!\d)/).map(s => lower(s).replace(/^ (?:(?:yes|no|so|and|because|i think|it is|this is|that is why|that) )+/, ' ')).filter(s => s.trim()), letters = S => S.join(' ').match(/[a-z]{2,}/g) || [];
-  const lower = t => ' ' + (String(t || '').toLowerCase().replace(/[‘’]/g, "'").replace(/[−–]/g, '-').match(/[a-z\d']+(?:\.\d+)?|[^\s\w.,!?;:"“”'()]/g) || []).join(' ') + ' ';
-  const echoes = (q, t) => { t = String(t || '').slice(0, 4000); const Q = lower(q.prompt), S = parted(t), at = S.map(s => Q.indexOf(s)), chosen = S.some((s, k) => at[k] >= 0 && (Q.slice(0, at[k] + 1).endsWith(' or ') || Q.slice(at[k] + s.length - 1).startsWith(' or ')));
-    if (lower(t) === Q || bag(t) === bag(q.prompt) || !chosen && letters(S).length > 4 && at.every(i => i >= 0)) return true; if (chosen) return false;
-    const same = (p, s) => marks(p).join().replace(/#/g, '') === marks(s).join().replace(/#/g, '') || !/\d/.test(s) && !YESNO.test(p) && sense(p).every(w => !NAMES.test(w) || sense(s).includes(w)) && (row(p).replace(' a#', '') === row(s).replace(' a#', '') || (asks(p) || p === lines(q.prompt).pop()) && sense(s).every(w => sense(p).includes(w))), own = lines(t).filter(s => sense(s).length && !lines(q.prompt).some(p => same(p, s))).join('. ') || t; return again(q, own, letters(parted(own)).filter(w => !/^(?:the|an)$/.test(w)).length < 5); };   // own: behind sentences of the question the learner's begin
+     Said in another order or form it is no answer either (again, ECHO-02), nor with some words left out, nor with the text above it (thinned); a decision without a reason is one point at most (repeats, ECHO-03) */
+  const stripped = t => String(t || '').replace(/\W*\b(?:and )?(?:that is (?:the reason )?why|so it is)(?: it is(?: like that)?)?\W*$/i, '').replace(/^\W*(?:(?:yes|no|so|and|because|i think|it is|this is|that is why|the reason is|that)\b[^\w(−-]*)+/i, '');   // without "I think", "because", "…, that is why"
+  const parted = t => String(t || '').split(/[!?;:\n]|\.(?!\d)|\b(?:because|so)\b/i).map(s => lower(stripped(s))).filter(s => s.trim()), letters = S => S.join(' ').match(/[a-z]{2,}/g) || [];
+  const lower = t => ' ' + (String(t || '').toLowerCase().replace(/[‘’]/g, "'").replace(/(^|[^a-z\d])'|'(?![a-z\d])/g, '$1 ').replace(/[−–]/g, '-').match(/[a-z\d']+(?:\.\d+)?|[^\s\w.,!?;:"“”'()]/g) || []).join(' ') + ' ';
+  const option = (q, s) => !s.includes(' or ') && [' or' + s, s + 'or '].some(x => lower(q.prompt).includes(x));   // one side of "a or b"
+  const echoes = (q, t) => { const Q = lower(q.prompt), S = parted(t), at = S.map(s => Q.indexOf(s)), chosen = S.some(s => option(q, s));
+    if (lower(t) === Q || bag(t) === bag(q.prompt) || row(t) === row(q.prompt) || thinned(q, t) || !chosen && (S.length && (letters(S).length > 4 || marks(stripped(t)).length > 5 && ` ${marks(q.prompt).join(' ')} `.includes(` ${marks(stripped(t)).join(' ')} `) && !lines(q.prompt).some(s => sense(s).some(w => NAMES.test(w)))) && at.every(i => i >= 0) || S.length && S.every(s => /\S \S/.test(s) && /[a-z]{2}|\S \S+ \S+ \S/.test(s) && tasks(q).some(p => p.includes(s))))) return true; if (chosen) return false;
+    const P = lines(q.prompt), T = lines([q.lead, q.ctx].join('\n')), L = lines(t).filter(s => sense(s).length), task = p => asks(p) || YESNO.test(p) || TASK.test(p) || p === P[P.length - 1];
+    const same = (p, s) => alike(q, p, s), text = L.filter(s => T.some(p => same(p, s)));
+    // every sentence is one of the question's, or of the text above it: with the sentence that asks, or most of the text
+    if (L.length && L.every(s => text.includes(s) || P.some(p => same(p, s))) && (P.some(p => task(p) && L.some(s => same(p, s))) || L.length - text.length > 1 || text.length > 1 && text.length >= 0.6 * T.length)) return true;
+    const mine = L.filter(s => !P.some(p => same(p, s) || !/\d/.test(s) && !YESNO.test(p) && sense(p).every(w => !NAMES.test(w) || sense(s).includes(w)) && (asks(p) || p === P[P.length - 1]) && sense(s).every(w => sense(p).includes(w))));
+    const own = mine.join('. ') || t; return again(q, own, letters(parted(own)).filter(w => !/^(?:the|an)$/.test(w)).length < 5, mine.length < L.length); };   // own: behind sentences of the question the learner's begin
   /* again: whole sentences of the question, or pieces of the sentence that asks, in any order. Compared are the words that carry a meaning, without their endings. What the learner adds is the answer: a word, a number, another sum, a choice,
      a decision ("she is right"), or what the model answer says with words of the question. short: a few words or a sum, where only the thing asked about is looked for */
   const ASKS = 'why|how|what|which|who|whose|whether', YESNO = /^\W*(?:and )?(?:is|are|was|were|do|does|did|can|could|will|would|should|has|have|must)\b/i, NAMES = /^(?:or|which|who|whose|whether)$/, HALVES = `,(?!\\s*[\\d(])|\\b(?=(?:because|so|but|when|if|while|although|that|where|${ASKS}|and (?:${ASKS}|say|explain|give|describe|write|link|name|use))\\b)`;
   const FILLER = new Set('and so but if when while then than what why how where since also just very really well like think believe guess say says said mean means answer reason explain'.split(' '));
   const root = w => w.replace(/^([a-z]{2,}?)(?:ies|ied|ing|es|ed|s|d|e|y){1,3}$/, '$1').replace(/([b-df-hj-np-tv-z])\1$/, '$1');   // "carries", "carried", "carry"; "stopped", "stop"
-  const marks = t => ` ${t || ''}`.replace(/\b(?!(?:[Bb]ecause|[Ss]o|[Yy]es|[Nn]o|think|that|is)\b)([A-Za-z]+) A\b/g, '$1 a#').toLowerCase().replace(/ a(?= (?:is|are|was|were|has|will|can|and|or|because)\b|[\s.,!?]*$)/g, ' a#').replace(/[‘’]/g, "'").replace(/[−–]/g, '-').replace(/'s\b/g, '').replace(/(^|[^a-z])'|'(?![a-z])/g, '$1 ').match(/a#|[a-z']+|\d+|[^\s\w.,!?;:"“”'$£€]/g) || [], tokens = t => marks(t).filter(w => !/[()]/.test(w));   // a#: "taxi A", a name
-  const sense = t => tokens(t).filter(w => !SMALL.has(w) && !FILLER.has(w) && !(/ing$/.test(w) && [root(w), root(w) + 'e'].some(x => SMALL.has(x)))).map(w => (NAMES.test(w) ? w : root(w))), row = t => ` ${sense(t).join(' ')} `, plainRow = t => ` ${tokens(t).join(' ')} `, plainWords = t => tokens(t).filter(w => !FILLER.has(w)).map(w => w.replace('#', '')), bag = t => plainWords(t).sort().join(' ');
-  const lines = t => String(t || '').split(/[!?;\n]|:(?!\s*\d)|\.(?!\d)/).filter(s => /\w/.test(s)), pieces = s => s.split(new RegExp(HALVES, 'i')), sums = T => T.map((w, i) => T.slice(i, i + 3)).filter(g => g.length === 3 && g.every(w => /^(?:\d+|[^a-z]|[b-hj-z])$/.test(w))).map(g => ` ${g.join(' ')} `);
+  const memo = (f, seen = new Map()) => t => { if (!seen.has(t)) { if (seen.size > 999) seen.clear(); seen.set(t, f(t)); } return seen.get(t); };   // the same few sentences are read again and again; nobody changes the lists
+  const marks = memo(t => ` ${t || ''}`.replace(/\b(?!(?:[Bb]ecause|[Ss]o|[Yy]es|[Nn]o|think|that|is)\b)([A-Za-z]+) A\b/g, '$1 a#').toLowerCase().replace(/ a(?= (?:is|are|was|were|has|will|can|and|or|because)\b|[\s.,!?]*$)/g, ' a#').replace(/[‘’]/g, "'").replace(/[−–]/g, '-').replace(/'s\b/g, '').replace(/(^|[^a-z])'|'(?![a-z])/g, '$1 ').match(/a#|[a-z']+[²³⁰¹⁴-⁹]*|\d+[²³⁰¹⁴-⁹]*|[^\s\w.,!?;:"“”'$£€]/g) || []), tokens = memo(t => marks(t).filter(w => !/[()]/.test(w)));   // a#: "taxi A", a name
+  const slight = w => [w, w.length > 4 ? w.replace(/s$/, '') : w].some(x => SMALL.has(x) || FILLER.has(x)), sense = memo(t => tokens(t).filter(w => !slight(w) && !(/ing$/.test(w) && [root(w), root(w) + 'e'].some(x => SMALL.has(x)))).map(w => (NAMES.test(w) ? w : root(w)))), row = memo(t => ` ${sense(t).join(' ')} `), plainRow = t => ` ${tokens(t).join(' ')} `, stems = t => ` ${tokens(t).map(root).join(' ')} `, plainWords = t => tokens(t).filter(w => !FILLER.has(w)).map(w => w.replace('#', '')), bag = t => plainWords(t).sort().join(' ');
+  const lines = t => String(t || '').split(/[!?;\n]|:(?!\s*\d)|\.(?!\d)/).filter(s => /\w/.test(s)), pieces = s => s.split(new RegExp(HALVES, 'i')), sums = T => T.map((w, i) => T.slice(i, i + 3)).filter(g => g.length === 3 && g.every(w => /^(?:\d+|[^a-z]|[b-hj-z])$/.test(w))).map(g => ` ${g.join(' ')} `).filter(g => /[=+\-×÷*/<>≤≥:^%°]|\( \S+ \S+|\d+ \d+ \)/.test(g));
   const asks = s => new RegExp(`\\b(?:${ASKS})\\b`, 'i').test(s), equations = t => lines(t).flatMap(s => s.split(/,\s|\b[a-z]{2,}\b/i)).map(s => marks(s).join(' ')).filter(s => /[=<>≤≥]/.test(s) && s.split(' ').length > 3);
-  function again(q, t, short) {
+  // the same sentence, small words aside; "x = 3 is the solution" is not "Is x = 3 the solution?"
+  const alike = (q, p, s) => { const [x, y] = [p, s].map(z => marks(z).join().replace(/#/g, '')), [a, b] = [p, s].map(z => row(z).replace(' a#', '')); return x === y || a === b && !/^(?:said|not)$/.test(states(q, s)); };
+  // a sum that does not stand in the question
+  const newSum = (q, t) => [marks, tokens].some(f => sums(f(t)).some(s => (f === tokens || /[()]/.test(s)) && !` ${f(q.prompt).join(' ')} `.includes(s)));
+  // words of the question put together as the model answer has them, and the question does not
+  const modelled = (q, t) => { const at = (X, s) => X.flatMap(lines).some(m => row(m).includes(s)); return lines(t).flatMap(s => [s, ...pieces(s)]).map(row).some(s => s.split(' ').length > 3 && at([q.model, ...q.rubric.map(p => p.pt)], s) && !at([q.prompt], s)); };
+  // most of the question in its own order, some words left out, or all of it in any order; with the text above it, too. A "not" left out of a short one says something else
+  function thinned(q, t) {
+    const A = sense(t), text = [q.lead, q.ctx].join('\n'), Q = sense(q.prompt), T = sense(text), nots = x => (String(x || '').match(/\b(?:not|no|never|cannot)\b|n['’]t\b/gi) || []).length;
+    // the answer runs through these words, one text after the other, and has most of W
+    const runs = (W, ...order) => { let i = 0, had = 0; for (const X of order) for (const w of X) if (w === A[i]) { i++; if (X === W) had++; } return i === A.length && had >= 0.6 * W.length; };
+    if (A.length < 3 || !A.some(w => /[a-z]{3}/.test(w)) || A.length < 10 && nots(q.prompt) !== nots(t) || Q.some((w, i) => w === 'or' && A.includes(Q[i - 1]) !== A.includes(Q[i + 1])) || modelled(q, t)) return false;   // one side of an "or" is a choice
+    return runs(Q, Q) || Q.length > 7 && A.length <= Q.length && !newSum(q, t) && A.every(w => Q.includes(w)) && Q.filter(w => A.includes(w)).length >= 0.9 * Q.length || lines(text).length > 1 && (runs(T, T, Q) || runs(T, Q, T));
+  }
+  const TASK = /\b(?:why|how|explain|show|describe)\b|^\W*(?:evaluate|give|write|use|using|plan|suggest|predict|state|say|find|compare|identify|decide|design|make|choose|draw|work|calculate|name|link|justify|discuss|tell)\b/i, tasks = q => lines(q.prompt).filter(s => TASK.test(s) && !YESNO.test(s) && !sense(s).some(w => NAMES.test(w))).map(lower);   // the lines that say what to do or explain
+  const AUX = 'is|are|was|were|do|does|did|can|could|will|would|should|has|have|had|must', either = (q, t) => sense(q.prompt).some((w, i, W) => w === 'or' && i && row(t).includes(` ${W.slice(i - 1, i + 2).join(' ')} `));   // "more or less" said again is no choice
+  // the yes/no questions of a prompt, without the rest of their sentence: "After paying in $40, is it positive?"
+  const yesno = q => [...String(q.prompt || '').matchAll(new RegExp(`(?:^|[.!?;:,\\n"”’)]\\s*)((?:${AUX})\\b(?:[^.?\\n]|\\.\\d)*)(?=\\?)`, 'gi'))].map(m => m[1]);
+  // said: the yes/no question as a statement ("4 hundreds is the same as 40 tens"); echo: all its words and no verb
+  function states(q, t) {
+    const the = w => !/^(?:an?|the)$/.test(w), T = tokens(stripped(t)).filter(the), no = T.some(w => /^(?:not|never|cannot|.*n't)$/.test(w)), A = [...new Set(sense(t))].filter(w => !/^(?:not|never|cannot|.*n't)$/.test(w) && (w !== 'a#' || marks(q.prompt).includes(w))); if (!A.length) return '';
+    for (const c of yesno(q)) { const C = tokens(c).filter(the), W = [...new Set(sense(c))], aux = C[0]; if (!A.every(w => W.includes(w))) continue;
+      if (` ${T.join(' ')} `.includes(` ${C.slice(0, C.findIndex((w, i) => i && !slight(w)) + 1).join(' ')} `) || either(q, t)) return 'echo'; if (/^do|^did/.test(aux) || T.some(w => w === aux || /n't$|^cannot$|^(?:is|are|was|were|can|will)$/.test(w) || /^[a-z]{3,}$/.test(w) && !C.includes(w) && C.some(x => root(x) === root(w)))) return no ? 'not' : 'said'; if (A.length > 1 && A.length >= 0.9 * W.length) return 'echo'; }
+    return '';
+  }
+  /* 'echo': nothing but the question. 'said': nothing but a decision on it, with or without the question around it: one point at most, the reason is missing (ECHO-03) */
+  function repeats(q, r) {
+    const t = String(r || '').slice(0, 4000).replace(/^((?:\W*(?:yes|no|so|because|i think|it is)\b)*\W*)(\w[\s\S]{7,}?)(?:\W+(?:because|so|and|that is why)\W+\2)+\W*$/i, '$1$2'), y = /^\W*(yes|no)\b[\s.,:;!–-]*/i.exec(t) || /[\s.,:;!?]+(?:(?:so|because)\s+)?(yes|no)\W*$/i.exec(t), rest = y ? t.replace(y[0], ' ') : t;   // in front, or behind the question
+    if (!/\w/.test(rest)) return '';
+    const own = lines(rest).filter(s => !lines(q.prompt).some(p => alike(q, p, s))).join('. '), as = states(q, own || rest) || (echoes(q, rest) ? 'echo' : own && own.length < rest.trim().length - 9 && parted(own).every(s => option(q, s)) ? 'said' : '');   // or the question and one of its choices behind it
+    return y && as && as !== { yes: 'said', no: 'not' }[y[1].toLowerCase()] ? y[1].toLowerCase() : as;   // "No, it is" says no
+  }
+  function again(q, t, short, behind) {
     const A = new Set(sense(t)), said = plainRow(t), P = lines(q.prompt), named = s => sense(s).some(w => NAMES.test(w)), choice = P.some((s, i) => (asks(s) || YESNO.test(s) || i === P.length - 1) && named(s));
-    const text = new Set(sense([q.lead, q.ctx, q.prompt].join('. '))); if (!A.size || [...A].filter(w => !text.has(w) && !NAMES.test(w)).length > 2) return false;
+    const text = new Set(sense([q.lead, q.ctx, q.prompt].join('. '))); if (!A.size) return false;
     const right = [q.model, ...q.rubric.map(p => p.pt)], key = new Set([...right, ...q.rubric.flatMap(p => p.kw || []).map(k => k.replace(/\\[a-z]/gi, ' '))].flatMap(sense));
     if (short && !choice && !P.some(s => YESNO.test(s)) && equations(t).length && equations(t).every(s => equations(q.prompt).includes(s)) && lines(t).every(s => ` ${plainWords(q.prompt).join(' ')} `.includes(` ${plainWords(s).join(' ')} `))) return true;
+    const known = w => key.has(w) || w.length > 3 && [...key].some(k => k.length > 3 && (w.startsWith(k) || k.startsWith(w)));   // "quieter", "quiet"
     const back = new Set([q.prompt, ...P.flatMap(s => (asks(s) ? [s, ...pieces(s).filter(p => /^\W*(?:why|how)\b/i.test(p) || !named(s) && sense(p).length > 1)] : !short || YESNO.test(s) || s === P[P.length - 1] || (!choice || named(s)) && said.includes(plainRow(s)) ? [s] : []))].flatMap(s => { const w = [...new Set(sense(s))], m = w.filter(x => !NAMES.test(x));
-      return m.filter(x => A.has(x)).length < 0.8 * m.length || w.some(x => NAMES.test(x) && !A.has(x) && (/^(?:or|whether)$/.test(x) || [...A].some(y => text.has(y) && !w.includes(y)))) || YESNO.test(s) && !said.includes(` ${tokens(s).filter(x => x !== 'and').slice(0, 2).join(' ')} `) ? [] : m; }));
-    const added = [...A].filter(w => !back.has(w) && !NAMES.test(w)), odd = added.filter(w => /^[a-z]/.test(w) && !text.has(w) && !key.has(w) && !/^(?:not|never|without|cannot|.*n't)$/.test(w));   // odd: neither the question nor the mark scheme knows the word
-    if (added.length > odd.length || A.size < 3 * odd.length || [marks, tokens].some(f => sums(f(t)).some(s => (f === tokens || /[()]/.test(s)) && !` ${f(q.prompt).join(' ')} `.includes(s)))) return false;
-    if ([...said.matchAll(/ (?:is|are|was|were)(?: not)?(?: an?| the)? (\S+)(?= )/g)].some(m => (/\d/.test(m[1]) || P.some(s => YESNO.test(s) && sense(s).includes(root(m[1])))) && !plainRow(q.prompt).includes(m[0] + ' '))) return false;   // "the answer is 7", "she is right"
-    return !lines(t).flatMap(s => [s, ...pieces(s)]).map(row).some(s => s.split(' ').length > 3 && right.flatMap(lines).some(m => row(m).includes(s)) && !P.some(m => row(m).includes(s)));
+      return m.filter(x => A.has(x)).length < 0.8 * m.length || !either(q, t) && (w.some(x => NAMES.test(x) && !A.has(x) && (/^(?:or|whether)$/.test(x) || [...A].some(y => text.has(y) && !w.includes(y)))) || YESNO.test(s) && !said.includes(` ${tokens(s).filter(x => x !== 'and').slice(0, 2).join(' ')} `)) ? [] : m; }));
+    const added = [...A].filter(w => !back.has(w) && !NAMES.test(w)), odd = added.filter(w => /^[a-z]/.test(w) && !text.has(w) && !known(w) && !/^(?:not|never|without|cannot|.*n't)$/.test(w));   // odd: neither the question nor the mark scheme knows the word
+    const says = [...said.matchAll(/ (?:is|are|was|were)(?: not)?(?: an?| the)? (\S+)(?= )/g)].some(m => (/\d/.test(m[1]) || P.some(s => YESNO.test(s) && sense(s).includes(root(m[1])))) && !stems(q.prompt).includes(stems(m[0])))   // "the answer is 7", "she is right"
+      || newSum(q, t) || modelled(q, t);
+    return !says && added.length <= odd.length && (behind || added.length < A.size);
   }
   /* "write 5 numbers with …": the numbers are checked, not the words (MARKER-LIST-01). A list: { n, max, mode, median, mean, distinct }. Pairs: { pair: '+' | '-' | '×', v, count, digits, not, exchange, squares } */
   function numsOk(c, text) {
@@ -543,11 +584,15 @@
       }
       case 'explain': {
         const now = ms(q), txt = told(q, now ? String(r || '').replace(UNSURE, ' ') : String(r || '')), txt2 = mend(q, txt.replace(/[−–]/g, '-').replace(/(\d)\.(?=\s|$)/g, '$1')), listed = p => !!p.nums && numsOk(p.nums, txt);
-        const said = q.says && saysOnly(q.says, String(r || '')), echo = !said && echoes(q, r), hits = said ? said.hits : q.rubric.map(p => !echo && listed(p) || !echo && (p.kw || []).some(k => kwSaid(q, k, [txt, txt2], now && p)));   // txt2: typed minus as -, a sentence's full stop after a number dropped
-        const n = hits.filter(Boolean).length; out.hits = hits; out.frac = Math.min(1, n / q.need); out.ok = said ? said.ok : n >= q.need;
+        const said = q.says && saysOnly(q.says, String(r || '')), as = said ? '' : repeats(q, String(r || '').replace(UNSURE, ' ')), echo = as === 'echo', all = said ? said.hits : q.rubric.map(p => !echo && listed(p) || !echo && (p.kw || []).some(k => kwSaid(q, k, [txt, txt2], now && p))),
+          // a decision alone: the point it decides. Without such a point (or with a choice, or two decisions) the first one it meets, if there are more to earn
+          by = w => q.rubric.findIndex(p => (p.kw || []).some(k => kwSaid(q, k, [w, w], now && p))), one = !as || echo ? -1 : by({ said: 'yes', not: 'no' }[as] || as), open = () => (q.need > 1 || !/\b(?:explain|why|how|reason|show)\b/i.test(q.prompt)) && /^(?:said|not)$/.test(as) && (yesno(q).length > 1 || yesno(q).some(c => /\bor\b/i.test(c)) || by('yes') < 0 && by('no') < 0),
+          hits = !as || echo ? all : all.map((h, i) => i === (one < 0 && open() ? all.indexOf(true) : one));   // txt2: typed minus as -, a sentence's full stop after a number dropped
+        const n = hits.filter(Boolean).length; out.hits = hits; if (as) out.echo = true;   // read once: written with other signs these would no longer be the words of the question
+        out.frac = Math.min(1, n / q.need); out.ok = said ? said.ok : n >= q.need;
         if (said && !out.ok && !said.wrong) out.ask = true;
         else if (said && said.wrong && said.fb.length) out.fb.push(...said.fb);
-        else if (echo) { out.echo = true; out.fb.push('These are the words of the question. Now say why, in your own words.'); }
+        else if (echo) { out.fb.push('These are the words of the question. Now say why, in your own words.'); }
         else if (!said && !q.brief && !q.rubric.some(listed) && String(r || '').trim().split(/\s+/).length < 6) {   // brief: an exam part marked point by point (a few words can score)
          out.ok = false; out.frac = 0; out.fb.push('Your answer is too short – write full sentences using “because” or “so”.'); }
         else if (!out.ok) out.fb.push(`You have ${n} of the ${q.need} points needed. Missing point: ` + q.rubric.filter((p, i) => !hits[i]).map(p => p.pt).slice(0, 1).join(' '));
