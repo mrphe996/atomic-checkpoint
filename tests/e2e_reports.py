@@ -13,7 +13,9 @@ with sync_playwright() as p:
     pg.click('.su-stage[data-stage="5"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip')
     pg.click('[data-pl="4"]'); pg.wait_for_selector('#plNext', timeout=20000)
     n = int(pg.inner_text('.plbox h1').split(' of ')[1])
-    for _ in range(n): pg.click('#plNext')   # no answers: every unit below 60%
+    pg.evaluate("(async () => { window.__Q = {}; for (const u of (await (await fetch('content/stage4.json')).json()).units) StudyCore.quizSlots(await (await fetch(`content/${u.id}.json`)).json()).flat().forEach(q => { __Q[q.id] = q; }); })()")
+    for _ in range(n):   # wrong answers: every unit below 60%
+        pg.evaluate("(() => { const h = document.querySelector('.pl-q'), q = __Q[h.dataset.qid], i = (q.options || []).findIndex(o => !o.ok), x = h.querySelector('.numin'); if (q.type === 'mcq') h.querySelector(`.opt[data-oi=\"${i}\"]`).click(); else if (x) { x.value = '987654'; x.dispatchEvent(new Event('input', { bubbles: true })); } })()"); pg.click('#plNext')
     pg.wait_for_selector('#plScore'); pg.click('#plGo'); permissions(pg)
     pg.click('.su-plan[data-plan="5"]'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'"); child_yes(pg); pg.wait_for_timeout(1200)
     out = pg.evaluate("JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k=>/^atomic\\.v2$/.test(k)))||'{}').outbox||[]")
