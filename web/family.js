@@ -101,7 +101,7 @@
       const again = el('button', { class: 'btn small ghost', type: 'button', id: 'suCodeAgain' }, ...bi('Gửi lại mã', 'Send again')), ok = el('button', { class: 'btn primary', type: 'button', id: 'suCodeOk' }, ...bi('Xác nhận', 'Confirm'));
       again.onclick = busy(again, fire); ok.onclick = busy(ok, async () => { if (!/^\d{6}$/.test(inp.value.trim())) throw { code: 'bad_code' }; await check(inp.value.trim()); });
       inp.onkeydown = ev => { if (ev.key === 'Enter') ok.click(); };
-      const node = nt('div', { class: 'form codebox' }, sent, test, inp, e, ok, el('div', { class: 'btnrow between' }, back ? el('button', { class: 'btn small ghost', type: 'button', onclick: back }, ...bi('← Quay lại', 'Back')) : el('span'), again));
+      const node = el('div', { class: 'form codebox notex', 'data-tr': '1' }, sent, test, inp, e, ok, el('div', { class: 'btnrow between' }, back ? el('button', { class: 'btn small ghost', type: 'button', onclick: back }, ...bi('← Quay lại', 'Back')) : el('span'), again));
       busy(ok, fire)(); return node;
     }
 

@@ -4481,8 +4481,8 @@
       card.innerHTML = ''; card.classList.remove('su-form4'); m.querySelectorAll('.plbox').forEach(b => b.remove()); G.set({ at: F.step, lv: F.stage, stage: F.stage, names: PLACES(), who: [0] });
       if (F.step === 3 && F.pl) placement();
       else if (F.step === 1 && F.who && F.asking) {
-        card.append(dots(), nt('h1', {}, ...bi('Xác nhận email', 'Confirm your email address')), Family.codeBox({ to: F.email, back: () => { F.asking = false; draw(); }, send: () => Backend.signupCode(F.email),
-          check: async code => { const r = await Backend.signupCheck(F.email, code); if (r.taken) { F.asking = false; draw(); const t = nt('p', { class: 'banner adv', id: 'suTaken' }, ...bi('Email này đã có tài khoản Camday. ', 'This address already has a Camday account. '), el('a', { href: '#signin' }, t2('Đăng nhập', 'Log in')), ' · ', el('a', { href: '#forgot' }, t2('Quên mật khẩu', 'Forgotten password'))); card.append(t); t.scrollIntoView({ block: 'nearest' }); return; }
+        card.append(dots(), el('h1', {}, ...bi('Xác nhận email', 'Confirm your email address')), Family.codeBox({ to: F.email, back: () => { F.asking = false; draw(); }, send: () => Backend.signupCode(F.email),
+          check: async code => { const r = await Backend.signupCheck(F.email, code); if (r.taken) { F.asking = false; draw(); const t = el('p', { class: 'banner adv', id: 'suTaken' }, ...bi('Email này đã có tài khoản Camday. ', 'This address already has a Camday account. '), el('a', { href: '#signin' }, t2('Đăng nhập', 'Log in')), ' · ', el('a', { href: '#forgot' }, t2('Quên mật khẩu', 'Forgotten password'))); card.append(t); t.scrollIntoView({ block: 'nearest' }); return; }
             Object.assign(F, { ticket: r.ticket, ticketFor: F.email, asking: false }); next(); } }));
       } else if (F.step === 1) {
         // who is opening the account comes first: a child under 16 is told to fetch a parent and nothing at all is kept
@@ -4492,7 +4492,7 @@
           who('parent', 'whoParent', 'family', 'Parent or guardian', 'For a child under 16', 'Parent'), who('self', 'whoSelf', 'backpack', 'Learner of 16 or over', 'For myself', '16 or over'), who('child', 'whoChild', 'boy', 'Learner under 16', 'Ask a parent', 'Under 16')));
         if (F.who === 'child') {
           const link = location.origin + location.pathname + '#signup', ok = el('span', { class: 'muted', 'aria-live': 'polite' });
-          card.append(nt('div', { class: 'form', id: 'askParent' }, el('p', {}, ...bi('Con dưới 16 tuổi thì cha, mẹ hoặc người giám hộ mở tài khoản cho con. Con đưa máy cho cha mẹ, hoặc gửi đường dẫn này. Camday không lưu gì về con ở bước này.', 'If you are under 16, a parent or guardian opens the account. Hand them this device, or send them this link. Camday keeps nothing about you here.')),
+          card.append(el('div', { class: 'form', id: 'askParent' }, el('p', {}, ...bi('Con dưới 16 tuổi thì cha, mẹ hoặc người giám hộ mở tài khoản cho con. Con đưa máy cho cha mẹ, hoặc gửi đường dẫn này. Camday không lưu gì về con ở bước này.', 'If you are under 16, a parent or guardian opens the account. Hand them this device, or send them this link. Camday keeps nothing about you here.')),
             el('div', { class: 'btnrow' }, el('button', { class: 'btn primary', type: 'button', id: 'askCopy', onclick: async () => { try { if (navigator.share) await navigator.share({ title: 'Camday', url: link }); else { await navigator.clipboard.writeText(link); ok.textContent = t2('Đã chép đường dẫn.', 'Link copied.'); } } catch (x) { ok.textContent = link; } } }, ...bi('Gửi đường dẫn cho cha mẹ', 'Send the link to a parent')), ok),
             el('p', {}, el('a', { href: '#home' }, ...bi('Trong lúc chờ, con xem thử một bài', 'While you wait, try one lesson')))));
         } else if (F.who) {
@@ -4514,7 +4514,7 @@
         const mum = el('input', { type: 'email', id: 'suParent', autocomplete: 'off', value: F.parentEmail || '' });
         by.value = F.birthYear || ''; gr.value = F.grade || '';
         // only the year is asked; in the year of the 16th birthday one more question settles who decides
-        const s16 = el('select', { id: 'su16' }, el('option', { value: '' }, t2('Chọn…', 'Choose…')), el('option', { value: 'no' }, t2('Chưa', 'Not yet')), el('option', { value: 'yes' }, t2('Rồi, đã đủ 16', 'Yes, already 16'))), box16 = nt('div', {}, field(t2('Đã qua sinh nhật 16 tuổi chưa?', 'Has the 16th birthday passed?'), s16));
+        const s16 = el('select', { id: 'su16' }, el('option', { value: '' }, t2('Chọn…', 'Choose…')), el('option', { value: 'no' }, t2('Chưa', 'Not yet')), el('option', { value: 'yes' }, t2('Rồi, đã đủ 16', 'Yes, already 16'))), box16 = el('div', {}, field(t2('Đã qua sinh nhật 16 tuổi chưa?', 'Has the 16th birthday passed?'), s16));
         const show16 = () => { box16.hidden = Number(by.value) !== now - 16; }; by.onchange = show16; show16();
         card.append(dots(), el('h1', {}, parent ? 'About your child' : 'About you'), el('p', { class: 'muted' }, 'Camday only asks what it needs to choose suitable work. Nobody else sees it.'),
           el('div', { class: 'form gtwo' }, parent ? field('What to call your child', child, 'a nickname is fine') : null, field('Year of birth', by), field('School year', gr), box16, field('School', school, 'optional'),
@@ -4590,7 +4590,7 @@
         };
         const b = el('button', { class: 'btn gold', type: 'button', id: 'suBtn', onclick: () => create(b) }, 'Pay now'), bf = el('button', { class: 'btn', type: 'button', id: 'suFree', onclick: () => create(bf, true) }, 'I have not paid yet and want to try more');
         card.classList.add('su-form4'); card.append(dots(), el('h1', {}, `Choose your Stage ${lv} subjects`), el('p', { class: 'muted', id: 'suLead' }, `Try Units ${FREE_TWO} free first, or pay now.`), opts, terms,
-          later ? el('p', { class: 'muted', id: 'suBank', 'data-notr': '1' }, t2('Bạn thanh toán bằng chuyển khoản, quét mã VietQR ở bước sau.', 'You pay by bank transfer in the next step.')) : CARD ? null : el('p', { class: 'muted' }, 'This is the test server: no money is taken.'), sum, e,
+          later ? el('p', { class: 'muted', id: 'suBank' }, t2('Bạn thanh toán bằng chuyển khoản, quét mã VietQR ở bước sau.', 'You pay by bank transfer in the next step.')) : CARD ? null : el('p', { class: 'muted' }, 'This is the test server: no money is taken.'), sum, e,
           el('div', { class: 'btnrow between gatebar su-end' }, el('div', { class: 'su-total' }, el('span', {}, totalNote, until), total), el('button', { class: 'btn ghost gback', type: 'button', 'aria-label': 'Back', onclick: back }, '←'),
             b, bf));
         refresh();

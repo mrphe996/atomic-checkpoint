@@ -175,4 +175,6 @@ PATTERNS += [
     ("Stage {} Science · {}%", "Khoa học Stage {} · {}%", "علوم المرحلة {} · {}%", "स्टेज {} विज्ञान · {}%", "{}年级科学 · {}%"),
     ("Stage {} Mathematics · {}%", "Toán Stage {} · {}%", "رياضيات المرحلة {} · {}%", "स्टेज {} गणित · {}%", "{}年级数学 · {}%"),
     ("Stage {} English (ESL) · {}%", "Tiếng Anh (ESL) Stage {} · {}%", "الإنجليزية (ESL) المرحلة {} · {}%", "स्टेज {} अंग्रेज़ी (ESL) · {}%", "{}年级英语（ESL）· {}%"),
+    ("Camday sent a six-digit code to {t}. It works for 10 minutes. If you cannot see it, look in spam.", "Camday đã gửi mã 6 số tới {}. Mã dùng được trong 10 phút. Không thấy thư thì xem mục thư rác.", "أرسل Camday رمزًا من ستة أرقام إلى {}. الرمز صالح لمدة 10 دقائق. إذا لم تجده فابحث في البريد غير المرغوب فيه.", "Camday ने {} पर छह अंकों का कोड भेजा है। यह 10 मिनट तक चलेगा। न दिखे तो स्पैम में देखें।", "Camday 已向 {} 发送六位验证码，10 分钟内有效。如果没看到，请查看垃圾邮件。"),
+    ("Test site, no real letter. The code is {}.", "Bản thử, không gửi thư thật. Mã là {}.", "موقع تجريبي، لا تُرسل رسالة حقيقية. الرمز هو {}.", "परीक्षण साइट, असली ईमेल नहीं भेजा गया। कोड है {}।", "测试站点，不发送真实邮件。验证码是 {}。"),
 ]

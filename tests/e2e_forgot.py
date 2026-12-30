@@ -33,5 +33,14 @@ with sync_playwright() as p:
     pg.evaluate("Backend.signOut()"); pg.set_viewport_size({'width': 360, 'height': 740}); pg.evaluate("localStorage.setItem('camday.lang','vi')"); pg.goto(BASE + '#forgot'); pg.reload(); pg.wait_for_selector('#fpEmail'); pg.wait_for_timeout(600)
     txt = pg.inner_text('#forgotCard'); ok('mã 6 số' in txt and 'Gửi mã cho tôi' in txt and pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), 'F11 Phone, in Vietnamese: all texts translated, nothing runs over'); shot(pg, 'forgot-vi-1')
     pg.fill('#fpEmail', 'linh@example.com'); pg.click('#fpSend'); pg.wait_for_selector('#suCode'); pg.wait_for_timeout(300); shot(pg, 'forgot-vi-2'); pg.fill('#suCode', '123456'); pg.click('#suCodeOk'); pg.wait_for_selector('#fpPw'); pg.wait_for_timeout(300); shot(pg, 'forgot-vi-3')
+    # the code step in every language, for a forgotten password and at sign-up: no English sentence is left, the address and the digits stay as they are (CODE-LANG-01)
+    left = "s => (t => [document.querySelector(s).innerText, ...[...document.querySelectorAll(s + ' [aria-label]')].map(e => e.getAttribute('aria-label'))].join('\\n').match(t))(/(?!Camday|VietQR)\\b[A-Za-z]{3,}(?: [A-Za-z]{2,})+/g) || []"
+    for L in ('ar', 'hi', 'zh', 'vi'):
+        for r, card in (('forgot', '#forgotCard'), ('signup', '.gatecard, .suwizard, .authcard')):
+            pg.evaluate("l => localStorage.setItem('camday.lang', l)", L); pg.goto(BASE + '#' + r); pg.reload()
+            if r == 'forgot': pg.wait_for_selector('#fpEmail'); pg.fill('#fpEmail', 'linh@example.com'); pg.click('#fpSend')
+            else: pg.wait_for_selector('#whoParent'); pg.click('#whoParent'); pg.fill('#suName', 'Linh'); pg.fill('#suEmail', 'new@example.com'); pg.fill('#suPw', 'new-password'); pg.click('#suNext1')
+            pg.wait_for_selector('#suCode'); pg.fill('#suCode', '111111'); pg.click('#suCodeOk'); pg.wait_for_function("document.querySelector('.codebox .err').textContent"); pg.wait_for_timeout(500); shot(pg, f'code-{r}-{L}')
+            got = pg.evaluate(left, '.codebox') if L != 'vi' else ([] if 'mã 6 số' in pg.inner_text('.codebox') else ['no Vietnamese']); ok(not got and 'example.com' in pg.inner_text('#codeSent'), f'F13 The code step at {r}, {L}: ' + '; '.join(got[:4]))
     ok(not errs, 'F12 No page errors ' + '; '.join(errs[:3])); b.close()
 bad = [x for x in LOG if x.startswith('FAIL')]; print(f'{len(LOG) - len(bad)}/{len(LOG)} passed'); sys.exit(1 if bad else 0)
