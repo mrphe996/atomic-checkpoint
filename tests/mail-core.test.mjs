@@ -54,6 +54,7 @@ t('the week: numbers, tests, weak units, estimate, next steps and the links, in 
 t('placement, payment, end of a plan, a pause, welcome', () => {
   let r = M.render('placement_result', { ...base, lang: 'en', name: 'Lan', chose_stage: 7, quiz_stage: 6, results: { 6: { pct: 55, units: [{ n: 1, t: 'Cells', pct: 80 }, { n: 2, t: 'Rocks', pct: 33 }] }, 16: { pct: 40, units: [{ n: 1, t: 'Number', pct: 40 }] } } }); sane(r);
   has(r, 'Science Stage 6: 55%', 'Unit 2: Rocks: 33%', 'We suggest studying Stage 6 first', 'gap-repair', '#plans'); assert.ok(r.subject.includes('Lan'));
+  assert.ok(!r.text.includes('Not checked')); has(M.render('placement_result', { ...base, lang: 'en', name: 'Lan', chose_stage: 7, quiz_stage: 6, results: { 6: { pct: 100, units: [{ n: 2, t: 'Rocks', pct: 100 }], unsure: [{ n: 1, t: 'Cells' }, { n: 5, t: 'Light' }] } } }), 'Not checked this time: Unit 1, Unit 5.');   // a unit without enough answers is named (PLACE-MARK-01)
   r = M.render('payment_confirmed', { ...base, stages: [14, 4], term: '12m', ends: '2027-12-29T17:00:00Z', amount: '2.300.000đ' }); sane(r); has(r, 'Toán Stage 4 và Khoa học Stage 4', '1 năm, có Tutor Camday', '2.300.000đ', '30/12/2027');
   r = M.render('plan_ending', { ...base, stages: [14], ends: '2027-01-12', left: 3 }); sane(r); has(r, 'còn 3 ngày', '12/1/2027', 'Unit 1 và Unit 3');
   r = M.render('study_nudge', { ...base, last: '2026-12-25T12:00:00Z', days: 4, current: { unit: 'stage14-unit02', n: 2, t: 'Addition' } }); sane(r); has(r, '25/12/2026', 'Toán Stage 4 · Unit 2: Addition');

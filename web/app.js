@@ -4468,7 +4468,8 @@
           el('div', { class: 'banner ' + (back ? 'adv' : 'info'), id: 'plAdvice' }, back
             ? [el('b', {}, `We suggest studying Stage ${pv} again first. `), `Your score is below 50%, so Stage ${lv} may feel hard. Stage ${pv} will build what you need.`]
             : weak.length ? [el('b', {}, `You can start Stage ${lv}. `), `Practise these Stage ${pv} units a little more: ${weak.map(u => 'Unit ' + u.n).join(', ')}.${again ? '' : ` You can also choose to study Stage ${pv} again.`}`]
-              : [el('b', {}, `Well done – you are ready for Stage ${lv}! `), `Every Stage ${pv} unit is secure.`]),
+              : R.unsure.length ? [el('b', {}, `You can start Stage ${lv}. `), 'Every unit that was checked is secure. Take this quiz again to check the others.']
+                : [el('b', {}, `Well done – you are ready for Stage ${lv}! `), `Every Stage ${pv} unit is secure.`]),
           el('div', { class: 'btnrow' }, left.length && !again ? el('button', { class: 'btn', type: 'button', id: 'plMore', onclick: () => { P.phase = 'offer'; draw(); } }, 'Take another quiz') : '', el('button', { class: 'btn ghost', type: 'button', id: 'plAgain', onclick: () => start(P.k) }, 'Take this quiz again')),
           el('div', { class: 'btnrow between' },
             again ? '' : el('button', { class: 'btn ' + (back ? 'primary' : 'ghost'), type: 'button', id: 'plRedo', onclick: () => { P.phase = 'confirm'; draw(); } }, `Study Stage ${pv} again`),

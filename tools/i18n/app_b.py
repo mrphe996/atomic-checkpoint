@@ -850,6 +850,7 @@ ROWS += [
     ("You can start Stage {}.", "Bạn có thể bắt đầu Stage {}.", "يمكنك بدء المرحلة {}.", "आप स्टेज {} शुरू कर सकते हैं।", "你可以开始 {} 年级。"),
     ("Practise these Stage {} units a little more: {t}. You can also choose to study Stage {} again.", "Hãy luyện thêm các unit này của Stage {}: {t}. Bạn cũng có thể chọn học lại Stage {}.", "تدرّب أكثر على هذه الوحدات من المرحلة {}: {t}. يمكنك أيضًا اختيار إعادة دراسة المرحلة {}.", "स्टेज {} की इन यूनिट का थोड़ा और अभ्यास करें: {t}। आप स्टेज {} फिर से पढ़ना भी चुन सकते हैं।", "请再多练习 {} 年级的这些单元：{t}。你也可以选择重新学习 {} 年级。"),
     ("Well done – you are ready for Stage {}!", "Giỏi lắm! Bạn đã sẵn sàng cho Stage {}.", "أحسنت! أنت جاهز للمرحلة {}.", "शाबाश! आप स्टेज {} के लिए तैयार हैं।", "很棒！你可以学习 {} 年级了。"),
+    ("Every unit that was checked is secure. Take this quiz again to check the others.", "Mọi unit đã được kiểm tra đều vững. Hãy làm lại bài này để kiểm tra các unit còn lại.", "كل وحدة جرى فحصها متقَنة. أعد هذا الاختبار لفحص الوحدات الباقية.", "जिन यूनिट की जाँच हुई वे सब पक्की हैं। बाकी यूनिट की जाँच के लिए यह क्विज़ फिर से दें।", "已检查的单元都掌握得很好。请重新做这门小测，检查其余单元。"),
     ("Every Stage {} unit is secure.", "Mọi unit của Stage {} đều đã vững.", "كل وحدات المرحلة {} متقَنة.", "स्टेज {} की हर यूनिट पक्की है।", "{} 年级的每个单元都已掌握。"),
     ("Science: no result yet", "Khoa học: chưa có kết quả", "العلوم: لا نتيجة بعد", "विज्ञान: अभी कोई नतीजा नहीं", "科学：还没有结果"),
     ("Mathematics: no result yet", "Toán: chưa có kết quả", "الرياضيات: لا نتيجة بعد", "गणित: अभी कोई नतीजा नहीं", "数学：还没有结果"),

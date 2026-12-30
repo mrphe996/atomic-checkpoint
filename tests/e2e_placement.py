@@ -133,5 +133,15 @@ with sync_playwright() as p:
     pg.click('#plGo'); pg.wait_for_function("location.hash==='#home'"); pg.wait_for_timeout(900); P = pg.evaluate("JSON.parse(JSON.stringify(Core.S.states.placement))")
     ok(P['v'] == 2 and P['results']['28']['pct'] == 89 and P['results']['8']['pct'] == 40 and json.dumps(P['before'], sort_keys=True) == json.dumps(json.loads(was), sort_keys=True) and P['repaired'] == {'8-2': 90} and pg.evaluate("Core.STAGE") == stage, 'Q21 The new result counts, the old one stays on record, the other subjects and the stage are as they were')
     ok(pg.query_selector('#gapAgain') is None and any('English' in x.inner_text() for x in pg.query_selector_all('#gapCard .wrev b')), 'Q22 The dashboard shows the units of the new result'); pg.evaluate("location.hash='quiz-28'"); pg.wait_for_function("location.hash==='#home'")
-    ok(pg.query_selector('.plbox') is None, 'Q23 The way there is closed again'); ok(not errs, 'Q24 No page errors ' + '; '.join(errs[:3])); b.close()
+    ok(pg.query_selector('.plbox') is None, 'Q23 The way there is closed again')
+
+    # a unit that could not be checked is never called secure (Codex, 31 Dec 2026)
+    to_stage(pg, 'pl8@example.com', 9, 1024); GONE = "(document.querySelector('.pl-q').insertAdjacentHTML('beforeend', '<span class=\"vfig\" data-f=\"x\"></span>'), document.querySelector('#plNext').click())"   # a picture that has not come when the learner goes on
+    n = start_quiz(pg, 28); say = []
+    for lost in ([0, 1], [0, 1, 2], []):   # three questions a unit: one left, none left, all there
+        for i in range(n):
+            pg.evaluate('__ans(true)'); pg.evaluate(GONE) if i in lost else pg.click('#plNext')
+        pg.wait_for_selector('#plScore'); say.append((pg.inner_text('#plAdvice'), pg.inner_text('.plbox-body'))); pg.click('#plAgain'); pg.wait_for_selector('#plNext', timeout=30000)
+    ok(all('that was checked is secure' in a and 'Every Stage' not in a and 'Not checked this time: Unit 1.' in t for a, t in say[:2]), f'Q24 Two or all questions of Unit 1 lost, the rest right: no word that every unit is secure ({say[0][0]})')
+    ok('Every Stage 8 unit is secure' in say[2][0] and 'Not checked' not in say[2][1], f'Q25 Every question shown and right: every unit is secure ({say[2][0]})'); ok(not errs, 'Q26 No page errors ' + '; '.join(errs[:3])); b.close()
 f = [l for l in LOG if l.startswith('FAIL')]; print(f'{len(LOG)-len(f)}/{len(LOG)} passed'); sys.exit(1 if f else 0)
