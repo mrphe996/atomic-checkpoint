@@ -127,7 +127,7 @@ window.AtomicPapers = function (H) {
       window.addEventListener('hashchange', leave);
     }
     const qs = p.questions || [];
-    const jump = qs.length ? el('nav', { class: 'pp-qs', 'aria-label': 'Questions' }, ...qs.map(q => el('button', { class: 'ppq', type: 'button', title: `Question ${q.n} · ${q.max} marks`, onclick: () => host.querySelector(`#pp-p${q.page}`).scrollIntoView({ behavior: 'smooth' }) }, String(q.n)))) : null;
+    const jump = qs.length ? el('nav', { class: 'pp-qs', 'aria-label': 'List of questions' }, ...qs.map(q => el('button', { class: 'ppq', type: 'button', title: `Question ${q.n} · ${q.max} marks`, onclick: () => host.querySelector(`#pp-p${q.page}`).scrollIntoView({ behavior: 'smooth' }) }, String(q.n)))) : null;
     const result = att.status === 'marked' ? el('section', { class: 'card', id: 'ppResult' }, el('h3', { style: 'margin-top:0' }, `Your mark: ${+att.score}${p.total ? ' / ' + p.total : ''}`),
       qs.length ? el('div', { class: 'adchips' }, ...qs.map(q => el('span', { class: 'tag' }, `Q${q.n}: ${(att.marks || {})[q.n] ?? '–'}/${q.max}`))) : null, att.feedback ? el('p', {}, att.feedback) : null)
       : !live ? el('p', { class: 'banner', id: 'ppWaiting' }, 'Handed in – a teacher will mark it.') : null;

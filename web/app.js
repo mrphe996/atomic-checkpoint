@@ -221,7 +221,7 @@
         right.append(s, lv, bell(), el('span', { class: 'userwrap' }, av, menu));
       }
       nav = [navLink('home', 'Dashboard', area === 'home'), navLink(window.Islands && Islands.world(Core.STAGE) ? 'stage-' + Core.STAGE : 'u-' + Core.UNO, 'Course', area === 'course'), navLink('bank', 'Question Bank', area === 'bank'), navLink('tests', 'Tests & exams', area === 'test'), navLink('pc-' + Core.STAGE, 'Progress Check', /^pc(-\d+)?$|^pc(x|r|d|ms)-(?!cp\d)/.test(r)), navLink('checkpoint', 'Checkpoint', /^checkpoint(-\d+)?$|^pc(x|r|d|ms)-cp\d/.test(r)), LEADERBOARD ? navLink('board', 'Leaderboard', area === 'board') : null].filter(Boolean);
-      if (Core.IS_PRIMARY) { nav.splice(2, 0, navLink('words', '📒 My words', area === 'words')); nav[3].textContent = 'Questions'; nav[4].textContent = 'Tests'; }
+      if (Core.IS_PRIMARY) { nav.splice(2, 0, navLink('words', '📒 My words', area === 'words')); nav[3].textContent = DICT ? 'Question Bank' : 'Questions'; nav[4].textContent = 'Tests'; }   // the row of "Questions" says "frequent questions", the heading of faq()
     } else if (me) {
       right.append(modeBtn(), bell(), el('button', { class: 'btn small', type: 'button', id: 'signOut', onclick: async () => { await Backend.signOut(); await Core.boot(C); go('welcome'); } }, 'Sign out'));
       nav = [navLink('home', 'Home', area === 'home'), navLink('help', 'Help', area === 'help')];
@@ -238,7 +238,7 @@
     nav.push(navMode()); if (me) nav.push(el('div', { class: 'navlang' }, 'Language', langPick(true)));   // phones: the header has no room for it
     const header = el('header', { class: 'top' + (me ? '' : ' guest') }, el('div', { class: 'top-in' },
       el('button', { class: 'menu-btn', type: 'button', 'aria-label': 'Menu', onclick: () => document.body.classList.toggle('menu-open') }, '☰'),
-      el('a', { href: me && !isGuest() ? '#home' : '#welcome', class: 'brand' }, el('picture', {}, el('source', { media: '(max-width: 480px)', srcset: 'camday_icon.svg' }), el('img', { src: 'camday_logo.svg', width: 162, height: 38, alt: 'Camday — home' }))),   // phones: the square icon (Safari squashes a cropped logo)   // signed out: the logo opens the introduction, not the dashboard
+      el('a', { href: me && !isGuest() ? '#home' : '#welcome', class: 'brand' }, el('picture', {}, el('source', { media: '(max-width: 480px)', srcset: 'camday_icon.svg' }), el('img', { src: 'camday_logo.svg', width: 162, height: 38, alt: 'Camday — home', onload: fitTop }))),   // phones: the square icon (Safari squashes a cropped logo); a window made wider gets the long logo a moment later, and the line is measured again   // signed out: the logo opens the introduction, not the dashboard
       el('nav', { class: 'mainnav', 'aria-label': 'Main' }, ...nav), right));
     const ENV = (window.ATOMIC_CONFIG || {}).env;
     const demoBar = Backend.mode === 'demo' ? el('div', { class: 'demobar', role: 'note' }, 'Preview mode: accounts, payments and marking are simulated and stored only in this browser.')
@@ -1530,7 +1530,7 @@
   function inParts(parts, marks, at = 0) {
     if (parts.length < 2) return parts;
     const way = (d, t) => el('button', { type: 'button', class: 'btn' + (d > 0 ? ' primary' : ''), id: d > 0 ? 'nextPart' : 'prevPart', onclick: () => show(at + d, true) }, t), back = way(-1, marks ? '← Previous question' : '← Previous part'), next = way(1, marks ? 'Next question →' : 'Next part →');
-    const strip = marks ? el('nav', { class: 'fqs', 'aria-label': 'Questions' }, ...marks.map(([t, c], k) => el('button', { type: 'button', class: 'fq ' + c, onclick: () => show(k, true) }, ...[].concat(t)))) : null;
+    const strip = marks ? el('nav', { class: 'fqs', 'aria-label': 'List of questions' }, ...marks.map(([t, c], k) => el('button', { type: 'button', class: 'fq ' + c, onclick: () => show(k, true) }, ...[].concat(t)))) : null;
     const first = k => [].concat(parts[k])[0];   // a part can be several elements
     const show = (n, moved) => { at = n; parts.forEach((p, k) => [].concat(p).forEach(x => { x.hidden = k !== n; })); back.disabled = !n; next.disabled = n === parts.length - 1;
       if (strip) { [...strip.children].forEach((b, k) => { b.classList.toggle('cur', k === n); b.setAttribute('aria-current', String(k === n)); }); const b = strip.children[n]; strip.scrollLeft = b.offsetLeft - strip.offsetLeft - strip.clientWidth / 2 + 24; }
@@ -3946,7 +3946,7 @@
     const drawNav = () => { nav.innerHTML = ''; qs.forEach((x, j) => nav.append(el('button', { type: 'button', class: (done[x.id] ? (done[x.id].ok ? 'okq' : 'noq') : '') + (j === i ? ' on' : ''), 'aria-label': `Question ${j + 1}${done[x.id] ? (done[x.id].ok ? ', right' : ', not right') : ''}`, onclick: () => { UI.chIdx = j; render(); } }, String(j + 1)))); };
     drawNav();
     m.append(el('div', { style: 'display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start' }, card,
-      el('aside', { class: 'card', style: 'flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:14px' }, el('b', { class: 'lex' }, 'Questions'), nav,
+      el('aside', { class: 'card', style: 'flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:14px' }, el('b', { class: 'lex' }, DICT ? 'List of questions' : 'Questions'), nav,
         el('div', { class: 'legend' }, el('span', {}, el('i', { style: 'background:#1E8E4E' }), 'Right'), el('span', {}, el('i', { style: 'background:#C93A3A' }), 'Not right'), el('span', {}, el('i', { style: 'border:2px solid #D3E0F4' }), 'Not tried')),
         el('p', { class: 'muted', style: 'margin:0', id: 'chTally' }, `${Object.keys(done).length} of ${qs.length} tried · ${nOk} right`),
         sat ? el('p', { class: 'muted', style: 'margin:0;font-size:13px' }, 'You have sat this paper; practice here does not change your award.') : el('p', { class: 'muted', style: 'margin:0;font-size:13px' }, 'Your first answer to each question is the one that counts. Rough paper helps!'))));

@@ -67,7 +67,7 @@
     const tools = document.createElement('div'); tools.className = 'tp-tools';
     tools.innerHTML = btn('tp-x', 'Leave the lesson', I.x) + '<span></span><span class="tp-slot"></span>' + btn('tp-hint', 'Help me', I.hint) + (o.music ? btn('tp-music', window.Sfx ? 'Music and sound effects on or off' : 'Music on or off', '') : window.Sfx ? btn('tp-sfx', 'Sound effects on or off', '') : '');   // one sound button: the top row keeps its size on a phone
     host.before(tools);
-    const nav = document.createElement('nav'); nav.className = 'tp-nav'; nav.setAttribute('aria-label', 'Questions'); nav.hidden = true; host.after(nav);
+    const nav = document.createElement('nav'); nav.className = 'tp-nav'; nav.setAttribute('aria-label', 'List of questions'); nav.hidden = true; host.after(nav);
     tools.querySelector('.tp-x').onclick = () => { stop(); o.back(); };
     tools.querySelector('.tp-hint').onclick = () => giveHint();
     const mb = tools.querySelector('.tp-music');

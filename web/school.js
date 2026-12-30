@@ -130,7 +130,7 @@
           el('button', { class: 'btn', type: 'button', id: 'ctOpen', 'aria-expanded': 'false', onclick: ev => { const open = builder.hidden; builder.hidden = !open; ev.currentTarget.setAttribute('aria-expanded', String(open)); if (open) loadQs(); } }, 'Create a class test')));
       // class test builder: the unit's practice questions (Core, Practice, Challenge), tick up to 30, a title, the same due date
       const builder = el('div', { class: 'ctbuild', id: 'ctBuilder', hidden: true }), ctTitle = el('input', { type: 'text', id: 'ctTitle', maxlength: 80, 'aria-label': 'Class test title' }), ctErr = errEl();
-      const ctList = el('div', { class: 'ctlist', role: 'group', 'aria-label': 'Questions' }), ctCount = el('b', { 'aria-live': 'polite' }, '0');
+      const ctList = el('div', { class: 'ctlist', role: 'group', 'aria-label': 'List of questions' }), ctCount = el('b', { 'aria-live': 'polite' }, '0');
       const LVL = { req: 'Core', prac: 'Practice', adv: 'Challenge' };
       async function loadQs() {
         const k = Number(subj.value), n = Number(unit.value); ctTitle.value = ctTitle.value || `Unit ${n} class test`; ctList.replaceChildren(el('p', { class: 'muted' }, 'Loading the questions…'));

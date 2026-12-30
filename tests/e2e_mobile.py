@@ -106,7 +106,7 @@ with sync_playwright() as p:
         ctx = b.new_context(viewport={'width': 1366, 'height': 768}); pg = ctx.new_page(); pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#lpSel')
         pg.evaluate(f"localStorage.setItem('camday.lang', '{lang}')"); pg.goto(BASE + '#u-1'); pg.reload(); pg.wait_for_selector('#signUpLink'); pg.wait_for_timeout(900)
         for w in (1024, 1080, 1180, 1280, 1366, 1440, 1536):
-            pg.set_viewport_size({'width': w, 'height': 768}); pg.wait_for_timeout(120)
+            pg.set_viewport_size({'width': 400, 'height': 768}); pg.wait_for_timeout(120); pg.set_viewport_size({'width': w, 'height': 768}); pg.wait_for_timeout(400)   # from the width of a phone: the long logo comes a moment after the window has grown (LOGO-LATE-01)
             r = pg.evaluate("[document.querySelector('#signUpLink').getBoundingClientRect().right, document.documentElement.scrollWidth, ['.mainnav', '.menu-btn'].filter(q => document.querySelector(q).offsetWidth).length]")
             ok(r[0] <= w and r[1] <= w and r[2] == 1, f'T {w}px {lang}: Sign up is in full and the menu or its button shows ({r})')
         ctx.close()
