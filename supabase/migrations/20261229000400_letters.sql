@@ -63,8 +63,7 @@ exception when others then
   return new;   -- a letter without its facts keeps its plain words; what the letter is about (a payment, a test) must not fail for it
 end $$;
 revoke all on function public.email_outbox_facts() from public, anon, authenticated;
-drop trigger if exists email_outbox_facts on public.email_outbox;
-create trigger email_outbox_facts before insert on public.email_outbox for each row execute function public.email_outbox_facts();
+create or replace trigger email_outbox_facts before insert on public.email_outbox for each row execute function public.email_outbox_facts();
 
 -- ---------- 3. the facts of each letter: only the insert of these functions changes, the rest of them stays as it is ----------
 do $do$

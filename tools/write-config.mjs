@@ -29,8 +29,8 @@ const cfg = {
   // daily study reminders (Web Push): the VAPID public key; empty = the reminder switch is hidden
   vapidPublicKey: e('VAPID_PUBLIC_KEY'),
   supportEmail: e('SUPPORT_EMAIL', 'support@camday.academy'), legalVersion: '2026-12-27',   // web/legal/<version>.<language>.json
-  // the version to come: the Terms page announces it, and on its day (Vietnam) it counts by itself. On production only after the letter to the families, sent 15 days or more before (family-law.md)
-  legalNext: process.env.VERCEL_ENV === 'production' ? '' : '2027-01-20',
+  // the version to come: the Terms page announces it, and on its day (Vietnam) it counts by itself. On production together with the letter to the families, sent 15 days or more before (family-law.md): this one on 30 Dec 2026
+  legalNext: '2027-01-20',
   // accounts of learners under 16 made before the family rules: until this date a reminder, from this date closed until a parent confirms (empty = reminder only)
   familyBy: e('FAMILY_BY'),
   release: (process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7)
