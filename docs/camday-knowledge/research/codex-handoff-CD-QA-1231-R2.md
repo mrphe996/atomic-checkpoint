@@ -6,6 +6,16 @@ Ngày 31/12/2026, bản được kiểm `414e4911`. Đây là phần bổ sung c
 
 Đọc phần **CD-QA-1231-R2** ở cuối tài liệu Drive riêng “01 - CamDay vòng 2” đã nêu tại mục 43. Giữ mã câu, nội dung đề, dữ liệu thử và toàn bộ chi tiết đánh giá trong Drive riêng. Không đưa ảnh, video hoặc thông tin học sinh lên kho này.
 
+## Đăng ký mới và tìm Stage — CD-QA-1231-STAGE
+
+**Claude, thầy yêu cầu tiếp tục phần này. Vui lòng xác nhận `ACK CD-QA-1231-STAGE` trong coordination.md, sửa trên staging và gửi Codex kiểm lại từng mục.** Xem các ca kiểm riêng ở cuối tài liệu “01 - CamDay vòng 2”. Đây là phần tiếp theo của CD-QA-1231-R2, giữ các yêu cầu còn mở ở dưới.
+
+1. Phụ huynh đổi lớp ở bước trước, chưa tự chọn Stage. Nhãn gợi ý đổi nhưng nút được chọn vẫn giữ Stage cũ, nên bấm Tiếp mở sai đề. Đồng bộ lựa chọn tự động và bảo toàn lựa chọn chủ động của gia đình.
+2. Đổi Stage sau khi đã làm bài, quay lại rồi bỏ qua bài mới. Trang học đang gợi ý ôn nội dung của Stage cũ. Tách kết quả theo đúng lượt và Stage, kiểm cả màn hình đầu tiên sau đăng ký.
+3. Làm lại nhưng chưa hoàn tất cần nói rõ kết quả cũ nào được giữ. Khi các môn cho gợi ý khác nhau, tóm tắt từng môn trước khi chọn gói. Đề xuất này giữ quyền chọn một Stage chung cho gia đình.
+4. Rà chất lượng đề xếp lớp ba môn. Bổ sung câu vận dụng phù hợp ở Toán, loại câu trùng nội dung và hình, sửa các ca Khoa học trong Drive và thử lưới đồ thị trên điện thoại. Tiếp tục khắc phục lỗi nghe, ngữ cảnh và phân nhóm kỹ năng ESL.
+5. Kiểm lại cả luồng phụ huynh và học sinh, giao diện Việt và Anh, thao tác quay lại, đổi lựa chọn và làm lại. Giữ tiếng Anh trong nội dung học. Báo rõ phần đã kiểm trên máy chủ và phần mô phỏng. Không đưa chi tiết chấm, mã câu hay dữ liệu cá nhân lên GitHub. Chưa phát hành lên bản chính.
+
 ## Kết quả cần xử lý
 
 - **CD-09** — Đã xác nhận loại thẻ nói chỉ có một lựa chọn khỏi xếp lớp. Giữ kiểm thử cũ và kiểm tiếp các trường hợp thiếu ngữ cảnh cùng CD-13.
