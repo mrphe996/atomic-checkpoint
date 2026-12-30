@@ -128,7 +128,7 @@
 
   // picture counting for young learners: o.groups [[emoji, count], …] drawn in rows of up to o.per (default 5); o.ten → ten frames
   F.emojis = (o) => {
-    const gs = o.groups || [], per = o.per || 5, sz = o.size || 40; let s = '', y = 20;
+    const gs = o.groups || [], per = o.per || 5, sz = Math.max(o.size || 40, Math.min(84, Math.floor(440 / Math.max(1, ...gs.map(g => Math.min(g[1], per)))) - 8, Math.floor(230 / gs.reduce((a, g) => a + Math.ceil(g[1] / per), 0)) - 8)); let s = '', y = 20;   // few things are drawn large (EMPTY-PIC-01)
     gs.forEach(([e, n], gi) => {
       if (gi && o.plus) { s += T(240, y + 4, '+', { size: 28, bold: true }); y += 30; }
       for (let i = 0; i < n; i++) { const r = Math.floor(i / per), c = i % per, rowN = Math.min(per, n - r * per);
@@ -137,23 +137,63 @@
       y += Math.ceil(n / per) * (sz + 8) + 10;
     });
     const H = Math.max(80, y + 10);
-    return { svg: W(s).replace('viewBox="0 0 480 320"', `viewBox="0 0 480 ${H}"`), a: {} };
+    return { svg: W(`<g class="scbg"><rect x="-480" y="${-H}" width="1440" height="${3 * H}" fill="${TINTS[tintOf((gs[0] || [''])[0])][0]}"/></g>` + s).replace('viewBox="0 0 480 320"', `class="sc" viewBox="0 0 480 ${H}"`), a: {} };
   };
-  // a little scene of CamDay drawings for one-tap questions (Stages 1–2), on a canvas 480 wide and o.h high (default 280), drawn in this order:
+  // the place a scene happens in (o.bg), 480 wide and h high, things stand on y = floor. A printed sheet leaves it out (.a4 .scbg), so nothing a question asks about may be drawn here
+  const TINTS = [['#E1EFFF', '#F5FAFF'], ['#E0F4E6', '#F4FBF6'], ['#FFEFD8', '#FFFAF0'], ['#EFE8FF', '#FAF7FF'], ['#FFE8EA', '#FFF7F8'], ['#DDF4F4', '#F3FBFB']], tintOf = name => [...String(name)].reduce((a, c) => a + c.charCodeAt(0), 0) % TINTS.length;
+  const PLACES = (() => {
+    const R = (x, y, w, k, f, r) => `<rect x="${x}" y="${y}" width="${w}" height="${k}" fill="${f}"${r ? ` rx="${r}"` : ''}/>`, C = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`, P = (d, f) => `<path d="${d}" fill="${f}"/>`, L = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+    const cloud = (x, y, k = 1, f = '#fff') => `<g fill="${f}"><ellipse cx="${x}" cy="${y}" rx="${34 * k}" ry="${13 * k}"/><circle cx="${x - 12 * k}" cy="${y - 9 * k}" r="${13 * k}"/><circle cx="${x + 9 * k}" cy="${y - 12 * k}" r="${16 * k}"/></g>`;
+    const hills = (h, a, b) => P(`M0 ${h * .62}Q110 ${h * .46} 240 ${h * .6}T480 ${h * .54}V${h}H0Z`, a) + P(`M0 ${h * .76}Q150 ${h * .66} 300 ${h * .75}T480 ${h * .72}V${h}H0Z`, b);
+    const town = (y, f) => [[0, 46, 60], [52, 38, 96], [96, 52, 72], [156, 34, 118], [200, 60, 84], [268, 40, 108], [314, 56, 66], [376, 36, 122], [418, 62, 80]].map(([x, w, k]) => R(x, y - k, w, k, f)).join(''), stars = (h, f) => [[40, .2], [96, .5], [150, .14], [214, .34], [286, .12], [338, .44], [396, .2], [446, .56], [66, .78], [420, .84]].map(([x, y], i) => C(x, y * h, i % 3 ? 2 : 3.2, f)).join('');
+    const sky = (h, f = '#DDF0FE') => R(0, 0, 480, h, f);
+    return {
+      field: h => sky(h) + C(424, 44, 24, '#FFD769') + cloud(92, 46) + cloud(300, 34, .7) + hills(h, '#C8E8AE', '#AEDC8F'),
+      farm: h => sky(h) + C(56, 44, 22, '#FFD769') + cloud(380, 42) + P(`M0 ${h * .6}H480V${h}H0Z`, '#D9B98C') + [0, 1, 2, 3, 4, 5, 6].map(i => L(`M${240 + (i - 3) * 26} ${h * .6}L${240 + (i - 3) * 110} ${h}`, '#C39F6E', 5)).join('') + R(0, h * .6 - 6, 480, 8, '#A9D98A'),
+      forest: h => sky(h, '#E4F5E4') + [[30, 1], [100, .8], [172, 1.05], [318, .85], [392, 1.05], [454, .85]].map(([x, k]) => R(x - 5, h * .5, 10, h * .28, '#C2A27C') + P(`M${x} ${h * .72 - 150 * k}L${x + 40 * k} ${h * .68}H${x - 40 * k}Z`, '#B4DDA4')).join('') + P(`M0 ${h * .7}Q240 ${h * .62} 480 ${h * .7}V${h}H0Z`, '#A6D68C'),
+      soil: h => sky(h) + cloud(90, 26, .7) + R(0, h * .26, 480, h, '#CDA277') + R(0, h * .26 - 5, 480, 13, '#9FD07F') + [[50, .5], [128, .86], [212, .94], [300, .9], [404, .62], [446, .88], [356, .4], [84, .7]].map(([x, y]) => `<ellipse cx="${x}" cy="${y * h}" rx="11" ry="7" fill="#B88B5F"/>`).join(''),
+      rock: h => R(0, 0, 480, h, '#F2E6D2') + [['.34', '#E6D3B4'], ['.52', '#DABF98'], ['.72', '#CBAA7E']].map(([y, f], i) => P(`M0 ${h * y}Q120 ${h * y - 14 + i * 6} 240 ${h * y}T480 ${h * y - 4}V${h}H0Z`, f)).join(''),
+      desert: h => sky(h, '#FFF1D2') + C(410, 46, 26, '#FFC94D') + P(`M0 ${h * .64}Q130 ${h * .46} 270 ${h * .64}T480 ${h * .56}V${h}H0Z`, '#F6DA9C') + P(`M0 ${h * .8}Q180 ${h * .66} 330 ${h * .78}T480 ${h * .74}V${h}H0Z`, '#EFC97E'),
+      snow: h => sky(h, '#DCEBFA') + P(`M20 ${h * .7}L130 ${h * .24}L240 ${h * .7}Z`, '#C5DCF2') + P(`M210 ${h * .7}L350 ${h * .18}L480 ${h * .7}Z`, '#CFE3F6') + P(`M104 ${h * .35}L130 ${h * .24}L156 ${h * .35}L130 ${h * .4}ZM322 ${h * .28}L350 ${h * .18}L375 ${h * .28}L350 ${h * .34}Z`, '#fff') + P(`M0 ${h * .7}Q240 ${h * .6} 480 ${h * .7}V${h}H0Z`, '#FAFDFF'),
+      sea: h => sky(h) + C(420, 40, 22, '#FFD769') + cloud(110, 40) + R(0, h * .46, 480, h, '#A9DCF2') + [.56, .66, .76].map((y, i) => L(`M${30 + i * 30} ${h * y}q14 -9 28 0t28 0M${250 + i * 40} ${h * y}q14 -9 28 0t28 0`, '#fff', 3)).join('') + P(`M0 ${h * .9}Q240 ${h * .8} 480 ${h * .9}V${h}H0Z`, '#F7E3B0'),
+      under: h => sky(h, '#C9EAF7') + R(0, h * .5, 480, h, '#B4E0F2') + P(`M0 ${h * .88}Q200 ${h * .8} 480 ${h * .9}V${h}H0Z`, '#F3DFA9') + [[36, 1], [58, .7], [436, .9], [458, .6]].map(([x, k]) => L(`M${x} ${h * .92}q-12 -${22 * k} 0 -${44 * k}t0 -${44 * k}`, '#8CCB9B', 7)).join('') + [[90, .3, 7], [104, .2, 4], [396, .36, 6], [384, .24, 4], [250, .1, 5]].map(([x, y, r]) => `<circle cx="${x}" cy="${y * h}" r="${r}" fill="none" stroke="#fff" stroke-width="2.5"/>`).join(''),
+      storm: h => sky(h, '#CBD5E3') + cloud(110, 48, 1.5, '#A7B4C8') + cloud(340, 42, 1.7, '#B4C0D2') + [40, 90, 140, 210, 280, 330, 390, 440].map((x, i) => L(`M${x} ${h * (.36 + i % 3 * .08)}l-9 24`, '#8FA6C4', 3)).join('') + P(`M0 ${h * .78}Q240 ${h * .7} 480 ${h * .78}V${h}H0Z`, '#A9C79A'),
+      night: h => sky(h, '#A9B5E3') + stars(h * .7, '#FFF8D6') + P(`M0 ${h * .76}Q170 ${h * .64} 330 ${h * .76}T480 ${h * .72}V${h}H0Z`, '#8391CB'),
+      space: h => sky(h, '#97A3D9') + `<circle cx="240" cy="${h / 2}" r="${h * .47}" fill="#AEB8E6"/>` + stars(h, '#FFF8D6'),
+      road: h => sky(h) + cloud(80, 38, .8) + town(h * .62, '#C5D6E8') + R(0, h * .62, 480, h, '#BFD9A8') + R(0, h * .7, 480, h * .3, '#A3ADBA') + [20, 120, 220, 320, 420].map(x => R(x, h * .93, 50, 5, '#fff', 2)).join(''),
+      city: h => sky(h, '#E6EEF8') + town(h * .8, '#C3D2E6') + town(h * .8 + 26, '#D5E0EE') + R(0, h * .8, 480, h, '#CBD3DC'),
+      room: h => R(0, 0, 480, h, '#FFF3E0') + R(34, 30, 92, h * .34, '#CFE8FA', 6) + L(`M80 30v${h * .34}M34 ${30 + h * .17}h92`, '#fff', 5) + R(372, 34, 70, h * .24, '#F7D9B4', 6) + R(0, h * .76, 480, h, '#E9CDA1') + R(0, h * .76, 480, 5, '#D9B780'),
+      kitchen: h => R(0, 0, 480, h, '#F1F8F3') + [1, 2, 3, 4, 5, 6, 7].map(i => L(`M${i * 60} 0V${h * .7}`, '#DDEBE2', 2)).join('') + [.2, .45].map(y => L(`M0 ${h * y}H480`, '#DDEBE2', 2)).join('') + R(0, h * .72, 480, h, '#E7C9A0') + R(0, h * .72, 480, 9, '#C99F6B'),
+      lab: h => R(0, 0, 480, h, '#E3F2F6') + R(330, 62, 128, 7, '#A9C6D2', 3) + [[344, 26, '#BFE3C4'], [372, 32, '#F6D9A8'], [402, 22, '#C9D6F5'], [430, 34, '#F3C6CF']].map(([x, k, f]) => R(x, 62 - k, 18, k, f, 4)).join('') + R(22, 62, 98, 7, '#A9C6D2', 3) + [[34, 28, '#C9D6F5'], [62, 22, '#F6D9A8'], [90, 32, '#BFE3C4']].map(([x, k, f]) => R(x, 62 - k, 18, k, f, 4)).join('') + R(0, h * .78, 480, h, '#D3BC98') + R(0, h * .78, 480, 7, '#BDA077'),
+      body: h => R(0, 0, 480, h, '#FFE7E0') + `<circle cx="240" cy="${h / 2}" r="${h * .47}" fill="#FFF4F0"/>` + [[46, .24, 12], [84, .74, 8], [410, .2, 9], [444, .66, 13]].map(([x, y, r]) => C(x, y * h, r, '#FFD6CB')).join(''),
+      micro: h => R(0, 0, 480, h, '#DCE6F0') + `<circle cx="240" cy="${h / 2}" r="${h * .48}" fill="#FBFDF4" stroke="#B9C8D8" stroke-width="7"/>`,
+      grid: h => R(0, 0, 480, h, '#F2F7FF') + Array.from({ length: 11 }, (_, i) => L(`M${40 + i * 40} 0V${h}`, '#DCE8F8', 1.5)).join('') + Array.from({ length: Math.floor(h / 40) }, (_, i) => L(`M0 ${40 + i * 40}H480`, '#DCE8F8', 1.5)).join(''),
+      plain: (h, k) => R(0, 0, 480, h, TINTS[k][0]) + `<circle cx="240" cy="${h / 2}" r="${h * .55}" fill="${TINTS[k][1]}"/>` + [[52, .3, 9], [96, .76, 14], [392, .24, 13], [436, .7, 8]].map(([x, y, r]) => C(x, y * h, r, TINTS[k][1])).join(''),
+    };
+  })(), FLOAT = { space: 1, body: 1, micro: 1, under: 1, soil: 1, plain: 1, grid: 1, night: 1 };   // here a thing is in the middle of the picture, elsewhere it stands on the ground
+  // a little scene of CamDay drawings, on a canvas 480 wide and o.h high (default 280). Short form: o.of ['@name', …] = one to three drawings side by side in the place o.bg ('@name<' looks the other way),
+  // o.sign '→' or '+' between them. A single drawing with nothing around it gets a quiet coloured ground by itself. Long form, drawn in this order:
   // boxes [x, y, w, h, fill, line?], ovals [cx, cy, rx, ry, fill], lines [x1, y1, x2, y2, colour?, width?], art ['@name', cx, cy, size, 'flip'?], arrows [x1, y1, x2, y2, colour?],
   // text [words, x, y, size?], tags [letter, x, y, x2?, y2?] = a letter in a ring, with a line to the thing it means
   F.scene = (o) => {
-    const h = o.h || 280, ink = '#222', cap = ' stroke-linecap="round" stroke-linejoin="round"'; let s = `<rect width="480" height="${h}" rx="8" fill="#fff"/>`;   // its own ground: the dark words stand on a dark reading page too
-    (o.boxes || []).forEach(([x, y, w, k, f, l]) => { s += `<rect x="${x}" y="${y}" width="${w}" height="${k}" rx="4" fill="${f || '#fff'}"${l ? ` stroke="${l}" stroke-width="3"` : ''}/>`; });
+    const of = o.of || [], h = o.h || (of.length ? 240 : 280), ink = '#222', cap = ' stroke-linecap="round" stroke-linejoin="round"', art = [...(o.art || [])], signs = [];
+    const only = !of.length && art.length === 1 && !(o.lines || []).length && !(o.ovals || []).length && !(o.arrows || []).length && !(o.tags || []).length && (o.boxes || []).every(b => b[4] === '#F4F7FB'), bg = PLACES[o.bg] ? o.bg : of.length || only ? 'plain' : '';
+    if (of.length) { const n = of.length, z = Math.min(h - 50, [0, 190, 164, 128][n]), gap = [0, 0, o.sign ? 230 : 196, 148][n], y = FLOAT[bg] ? h / 2 : h - 22 - z / 2;
+      of.forEach((x, i) => { const cx = 240 + (i - (n - 1) / 2) * gap; art.push([x.replace('<', ''), cx, y, z, /<$/.test(x) ? 1 : 0]); if (o.sign && i) signs.push([cx - gap / 2, y]); }); }
+    const tint = tintOf((art[0] || [''])[0]);
+    let s = `<rect width="480" height="${h}" rx="8" fill="#fff"/>` + (bg ? `<g class="scbg">${PLACES[bg](h, tint)}${of.length && !FLOAT[bg] ? art.map(([, x, y, z]) => `<ellipse cx="${x}" cy="${y + z / 2 - 2}" rx="${z * .38}" ry="8" fill="#000" fill-opacity=".1"/>`).join('') : ''}</g>` : '');   // white ground of its own: the dark words stand on a dark reading page too
+    signs.forEach(([x, y]) => { s += o.sign === '+' ? `<path d="M${x - 15} ${y}h30M${x} ${y - 15}v30" stroke="#E5484D" stroke-width="7"${cap}/>` : `<path d="M${x - 24} ${y}h44m-15 -14l16 14l-16 14" fill="none" stroke="#E5484D" stroke-width="7"${cap}/>`; });
+    if (!only) (o.boxes || []).forEach(([x, y, w, k, f, l]) => { s += `<rect x="${x}" y="${y}" width="${w}" height="${k}" rx="4" fill="${f || '#fff'}"${l ? ` stroke="${l}" stroke-width="3"` : ''}/>`; });
     (o.ovals || []).forEach(([x, y, rx, ry, f]) => { s += `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f || '#777'}"/>`; });
     (o.lines || []).forEach(([x, y, u, v, c, w]) => { s += `<path d="M${x} ${y}L${u} ${v}" fill="none" stroke="${c || ink}" stroke-width="${w || 4}"${cap}/>`; });
-    (o.art || []).forEach(([n, x, y, z, flip]) => { const d = typeof Art !== 'undefined' && Art.has(String(n).slice(1)) ? (Art.thing || Art.svg)(n.slice(1), z).replace('class="art ', 'class="artstill art ').replace('<svg ', `<svg x="${-z / 2}" y="${-z / 2}" `) : T(0, 0, n, { size: 14 });
+    art.forEach(([n, x, y, z, flip]) => { const d = typeof Art !== 'undefined' && Art.has(String(n).slice(1)) ? (Art.thing || Art.svg)(n.slice(1), z).replace('class="art ', 'class="artstill art ').replace('<svg ', `<svg x="${-z / 2}" y="${-z / 2}" `) : T(0, 0, n, { size: 14 });
       s += `<g transform="translate(${x} ${y})${flip ? ' scale(-1 1)' : ''}">${d}</g>`; });
     (o.arrows || []).forEach(([x, y, u, v, c]) => { const a = Math.atan2(v - y, u - x), p = (d, e) => `${(u - 18 * Math.cos(a + d) * e).toFixed(1)} ${(v - 18 * Math.sin(a + d) * e).toFixed(1)}`; s += `<path d="M${x} ${y}L${u} ${v}M${p(.5, 1)}L${u} ${v}L${p(-.5, 1)}" fill="none" stroke="${c || '#E5484D'}" stroke-width="6"${cap}/>`; });
     (o.text || []).forEach(([t, x, y, z]) => { s += T(x, y, t, { size: z || 20, bold: true, fill: ink }); });
     (o.tags || []).forEach(([l, x, y, u, v]) => { s += (u == null ? '' : `<path d="M${x} ${y}L${u} ${v}" stroke="${ink}" stroke-width="2.5"/><circle cx="${u}" cy="${v}" r="4" fill="${ink}"/>`) + `<circle cx="${x}" cy="${y}" r="17" fill="#FFF1B8" stroke="${ink}" stroke-width="2.5"/>` + T(x, y + 1, l, { size: 20, bold: true, fill: ink }); });
-    return { svg: W(s).replace('viewBox="0 0 480 320"', `viewBox="0 0 480 ${h}"`), a: {} };
+    return { svg: W(s).replace('viewBox="0 0 480 320"', `class="sc"${o.t ? ` aria-label="${esc(o.t).replace(/"/g, '&quot;')}"` : ''} viewBox="0 0 480 ${h}"`), a: {} };
   };
+  F.scene.ground = (h, name = '') => `<g class="scbg">${PLACES.plain(h, tintOf(name))}</g>`;   // for a picture of one thing alone (figures6.js)
   F.tenframe = (o) => {
     const n = o.n || 0, frames = Math.max(1, Math.ceil((o.of || n) / 10)), cs = 40; let s = '';
     for (let f = 0; f < frames; f++) { const x0 = 240 - 5 * cs / 2 * 2 / 2 - 100 + 0, y0 = 14 + f * (2 * cs + 16);

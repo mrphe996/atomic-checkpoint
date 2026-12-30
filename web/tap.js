@@ -266,7 +266,7 @@
     if (over > 0) v.style.maxHeight = Math.max(innerHeight * .2, v.getBoundingClientRect().height - over) + 'px'; return over > 0; };
   const fit = fb => { const v = fb.querySelector('svg'); if (!v || !v.getBBox) return;
     // a library drawing counts as the square it is drawn in: getBBox would add the sky and ground cut away around it, and leave the picture small in an empty frame
-    const arts = [...v.querySelectorAll('svg.art')], box = () => { arts.forEach(x => { x.style.display = 'none'; }); const b = v.getBBox(); arts.forEach(x => { x.style.display = ''; });
+    const arts = [...v.querySelectorAll('svg.art')], off = [...arts, ...v.querySelectorAll('.scbg')], box = () => { off.forEach(x => { x.style.display = 'none'; }); const b = v.getBBox(); off.forEach(x => { x.style.display = ''; });
       const M = v.getScreenCTM(), P = b.width && b.height ? [[b.x, b.y], [b.x + b.width, b.y + b.height]] : [];
       if (M) arts.forEach(x => { const m = M.inverse().multiply(x.parentNode.getScreenCTM()), g = k => x[k].baseVal.value; for (const [i, j] of [[0, 0], [1, 1]]) { const X = g('x') + i * g('width'), Y = g('y') + j * g('height'); P.push([m.a * X + m.c * Y + m.e, m.b * X + m.d * Y + m.f]); } });
       const X = P.map(p => p[0]), Y = P.map(p => p[1]), x = Math.min(...X), y = Math.min(...Y); return P.length ? { x, y, width: Math.max(...X) - x, height: Math.max(...Y) - y } : b; };

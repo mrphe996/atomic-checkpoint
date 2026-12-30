@@ -182,5 +182,6 @@
   "waitsFor": "the owner's yes for production"
  },
  "learnerPages": {"status": "on staging 30 Dec 2026; production waits for the owner", "what": "new look of every page of a learner, the exam room and the results; one part or one question at a time; exam words in four languages; shorter letters", "code": "web/app.js (band, fold, inParts, oneByOne, sheetParts), the end of web/styles.css, web/islands.js, tools/i18n/app_exam.py, shared/mail-core.js", "log": "progress/coordination.md section 36"},
+ "oneLanguageAndPictures": {"status": "on staging 30 Dec 2026; production waits for the owner", "what": "every page in one language (Vietnamese or English), 2,285 questions with a real picture in the place of one icon or an unfitting still", "code": "tools/i18n/vi_app.py, tests/e2e_lang.py, content/authoring/science_figs/scenes.txt, F.scene in web/figures5.js", "log": "progress/coordination.md section 37"},
  "homePage": {"status": "ON PRODUCTION since 29 Dec 2026, 07:00 (+07), main 553249a8", "form": "stage first, like the page before it, only the parts that a course has (owner, 28 Dec 21:08)", "code": "web/home.js, tools/build_stats.py, tools/i18n/app_home.py", "log": "progress/coordination.md section 30"}
 }

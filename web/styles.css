@@ -233,7 +233,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* figures and interactive parts */
 .fig{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:8px;margin:8px 0;max-width:580px;box-shadow:0 3px 0 var(--line)}
 .fig svg{display:block;width:100%;height:auto}
-.vfig text{font-weight:700}
+.vfig text{font-weight:700}.vfig:empty{aspect-ratio:3/2;border-radius:12px;background:#E9EFF6;animation:pulse 1.6s ease-in-out infinite}
 .fig .spot{cursor:pointer}
 .fig .spot .dot{fill:#fff;stroke:var(--blue);stroke-width:3}
 .fig .spot:hover .dot,.fig .spot:focus .dot{fill:var(--gold)}
@@ -1615,6 +1615,8 @@ a.stm-it:hover{background:var(--band)}
 .rdbody{--rz:1;flex:1;overflow-y:auto;padding:22px max(16px,calc((100% - 820px)/2)) 80px;font-size:calc(16px * var(--rz));-webkit-overflow-scrolling:touch}
 .rdbody h1{font-size:2em;margin:4px 0}.rdbody h2{font-size:1.45em;margin:28px 0 10px;padding-top:12px;border-top:2px solid var(--line2);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .rdbody h3{font-size:1.1em;margin:0 0 6px}.rdpg{font:600 .55em Figtree,sans-serif;color:var(--muted);background:#EEF4FB;border-radius:999px;padding:3px 10px}
+.sc{border-radius:12px}.a4 .scbg{display:none}
+.fig:has(>.sc){padding:0;overflow:hidden;background:none}
 .rdbody .lblock{background:#fff;border:1px solid var(--line2);border-radius:16px;padding:14px 18px;margin:10px 0}.rdbody .qfig svg{width:100%;height:auto;max-width:calc(520px * var(--rz))}
 .rdtry{margin:8px 0 14px;padding:10px 14px;border-radius:12px;background:#FFF9E8;border:1px dashed #F3BF69}
 .lchoose{display:flex;flex-direction:column;gap:12px}.lchoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
@@ -3049,13 +3051,12 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .sk.skmap{width:100%;aspect-ratio:4/3;height:auto;border-radius:20px}
 
 /* the family: permissions, code by e-mail, the child's screen, orders and contracts (web/family.js) */
-.bien{display:block;font-weight:400;color:var(--muted)}.btn .bien{display:inline;color:inherit;opacity:.8;margin-inline-start:6px}h1 .bien{font-size:.55em}h2 .bien,h3 .bien{font-size:.7em}
+
 .reportlink{margin:6px 0 0 34px}
 .doclinks{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:4px}
 .choicelog{font-size:13.5px;max-height:320px;overflow:auto}
 .legaltab{border-collapse:collapse;width:100%;font-size:14.5px}.legaltab th,.legaltab td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}.legaltab th{font-weight:600}
 @media(max-width:640px){.legaltab{font-size:13px}.legaltab th,.legaltab td{padding:6px 7px;overflow-wrap:break-word}}
-@media(max-width:900px){.btn:has(>.bien){flex-direction:column;gap:0}.btn .bien{margin:0}}
 .tp-room .gstart .tp-play svg{width:min(26vw,108px);height:min(26vw,108px)}   /* the drawing was wider than this smaller start button (tap.css) and hung out of it */
 /* an iPhone enlarges the whole page when a box with letters under 16 px is tapped (IOS-BOX-01) */
 @media (max-width:640px),(max-height:480px){input,select,textarea,.qbsel select,.tsearch input,.langpill select,.pcfsel select,.ctl input,.orgform input,.orgform input[type],.orgform select,#orgAddNames,#orgReqMsg{font-size:max(16px,1em)}}

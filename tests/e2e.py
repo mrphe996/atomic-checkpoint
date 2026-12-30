@@ -75,8 +75,8 @@ with sync_playwright() as p:
         go(pg, r)
     go(pg, 'pricing'); t = txt(pg)
     ok('One payment' in t.replace('one payment', 'One payment') and 'US$49' in t and 'US$119' in t and 'VAT' in t and 'Dodo Payments' in t, '1c Pricing shows the 6-month and 1-year plans, VAT/GST note and Dodo Payments as reseller')
-    go(pg, 'privacy'); t = txt(pg)
-    ok('Trẻ em và sự đồng ý' in t and 'Anthropic' in t and 'Dữ liệu được giữ bao lâu' in t, '1d Privacy notice, Vietnamese first: consent for children, who receives data, how long it is kept')
+    go(pg, 'privacy'); en = txt(pg); pg.click('#legalLang'); pg.wait_for_timeout(300); t = txt(pg)
+    ok('Dữ liệu được giữ bao lâu' not in en and 'Anthropic' in en and 'Trẻ em và sự đồng ý' in t and 'Anthropic' in t and 'Dữ liệu được giữ bao lâu' in t, '1d Privacy notice in English, the Vietnamese one a press away: consent for children, who receives data, how long it is kept')
     pg.evaluate("location.hash='refund'"); pg.wait_for_timeout(500); t = pg.inner_text('#main')
     ok('Khi chỉ là đổi ý' in t and 'billing@camday.academy' in t and '7 ngày làm việc' in t and 'Đổi gói trong 7 ngày đầu' in t, '1d2 Refund and after-sales policy: change of plan, refund cases, change of mind, billing@ and 7 working days')
     pg.evaluate("location.hash='contact'"); pg.wait_for_timeout(500); t = pg.inner_text('#main')
@@ -241,7 +241,7 @@ with sync_playwright() as p:
     sw = mp.evaluate('document.documentElement.scrollWidth'); ok(sw <= 392, f'11b Mobile landing has no sideways scroll ({sw}px)')
     signup(mp, 'kim@example.com', 'Kim Lee', 'XX', school=False)
     langs = []
-    for r in ['home', 'unit3', 'v-3-1', 'ex-3-1', 'bank', 'profile', 'board', 'map', 'pricing', 'help']:   # Settings and the policies speak Vietnamese first, on purpose
+    for r in ['home', 'unit3', 'v-3-1', 'ex-3-1', 'bank', 'profile', 'board', 'map', 'pricing', 'help', 'settings', 'terms']:
         go(mp, r); langs.append((r, no_vi(mp)))
     ok(all(x for _, x in langs), '11c No Vietnamese text on any screen ' + str([r for r, x in langs if not x]))
     for r in ['home', 'profile', 'signup']:

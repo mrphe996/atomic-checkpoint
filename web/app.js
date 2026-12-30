@@ -67,13 +67,15 @@
   const LANGS = { en: 'English', vi: 'Tiếng Việt', ar: 'العربية', hi: 'हिन्दी', zh: '中文' };
   const FLAG_EMOJI = { en: '🇬🇧', vi: '🇻🇳', ar: '🇸🇦', hi: '🇮🇳', zh: '🇨🇳' }, flag = k => (/Win/.test(navigator.platform) ? '' : FLAG_EMOJI[k] + ' ');   // Windows shows emoji flags as letters ("GB EN"): none there
   const LANG = (() => { let l = ''; try { l = localStorage.getItem('camday.lang') || ''; } catch (e) { } return LANGS[l] ? l : 'en'; })();   // English unless the visitor picked another language (the browser language is not used)
+  const T2 = (vi, en) => (LANG === 'vi' ? vi : en), LOC = LANG === 'vi' ? 'vi-VN' : 'en-GB', DLOC = LANG === 'en' ? 'en-GB' : LANG === 'vi' ? 'vi-VN' : LANG;   // one language on a screen: Vietnamese where the page is Vietnamese, English everywhere else (ONE-LANG-01)
   let DICT = null, PATS = [], trBusy = false; const TRC = new Map();
   const SKIP = '.a4, .qp, .opt, .opts, .why > :not(b), .lsteps .why, .stepwhy, .notes, .reader, .tmsg, .cap span, .trans, [data-notr], script, style, svg, textarea, input, code, .katex';
   function trText(raw) {
     if (TRC.has(raw)) return TRC.get(raw);
     let v = DICT.t[raw] || null;
-    if (!v) for (const [re, tr] of PATS) { const m = re.exec(raw); if (m) { let i = 0; v = tr.replace(/\{(\d?)\}/g, (_, k) => m[(k === '' ? i++ : +k) + 1] || ''); break; } }
+    if (!v) for (const [re, tr] of PATS) { const m = re.exec(raw); if (m) { let i = 0; v = tr.replace(/\{(\d?)\}/g, (_, k) => { const x = m[(k === '' ? i++ : +k) + 1] || ''; return DICT.t[x] || (/^(Cambridge |Science |Mathematics |English )*(\(ESL\) |as a Second Language )?Stage \d/.test(x) && trText(x)) || x; }); break; } }   // a name inside a sentence is translated too when it has a row
     if (!v && / [·›] /.test(raw)) { const p = raw.split(/( [·›] )/), t = p.map((x, i) => (i % 2 ? null : trText(x))); if (t.some(Boolean)) v = p.map((x, i) => t[i] || x).join(''); }   // "Section 3.1 · Video", "Unit 3 › 3.1 › Practice": each part has a row of its own
+    if (!v) { const m = /^([^\p{L}\p{N}“"(]+ )?(.+?)( [^\p{L}\p{N}”")]+)?$/u.exec(raw), x = m && (m[1] || m[3]) && trText(m[2]); if (x) v = (m[1] || '') + x + (m[3] || ''); }   // "▶ Watch", "Try it at home →": a sign in front or behind is not part of the row
     TRC.set(raw, v); return v;
   }
   const TR = t => (DICT && trText(t)) || t;
@@ -117,12 +119,12 @@
   function xpGuide() {
     const li = Core.levelInfo(), left = li.to - li.xp, FL = TestRules.FINAL_LEVEL;
     const row = (xp, what, note) => el('div', { class: 'xpg-row' }, el('b', {}, xp), el('span', {}, what, note ? el('small', {}, note) : null));
-    const ladder = [li.level + 1, li.level + 2, li.level + 3].filter(L => L <= Math.max(FL, li.level + 1)).map(L => el('span', { class: 'xpg-step' + (L === FL ? ' goal' : '') }, el('b', {}, 'Level ' + L), el('small', {}, TestRules.xpForLevel(L).toLocaleString('en-GB') + ' XP')));
+    const ladder = [li.level + 1, li.level + 2, li.level + 3].filter(L => L <= Math.max(FL, li.level + 1)).map(L => el('span', { class: 'xpg-step' + (L === FL ? ' goal' : '') }, el('b', {}, 'Level ' + L), el('small', {}, TestRules.xpForLevel(L).toLocaleString(DLOC) + ' XP')));
     modal('How XP and levels work', el('div', { class: 'xpg', id: 'xpGuide' },
       el('div', { class: 'xpg-now' }, el('span', { class: 'lvx-badge big', 'aria-hidden': 'true' }, el('i', {}, String(li.level))),
-        el('span', { class: 'xpg-nowtxt' }, el('b', {}, `Level ${li.level} · ${li.xp.toLocaleString('en-GB')} XP`),
+        el('span', { class: 'xpg-nowtxt' }, el('b', {}, `Level ${li.level} · ${li.xp.toLocaleString(DLOC)} XP`),
           el('span', { class: 'lvbar wide' }, el('i', { style: `width:${li.pct}%` })),
-          el('small', {}, `${li.pct}% of the way to level ${li.level + 1} · ${left.toLocaleString('en-GB')} XP to go`))),
+          el('small', {}, `${li.pct}% of the way to level ${li.level + 1} · ${left.toLocaleString(DLOC)} XP to go`))),
       el('h4', {}, 'How to earn XP'),
       row('+20', 'Watch a lesson video to the end'),
       row('+10', 'Answer a pause question right first time', '+5 if you need another try'),
@@ -265,7 +267,7 @@
   }
   async function openNotes() {
     const list = await Backend.notifications(); Core.S.notes = list;
-    modal('Notifications', list.length ? el('ul', { class: 'notes' }, ...list.map(x => el('li', { class: x.read_at ? '' : 'unread' }, el('b', {}, x.title), x.body ? el('span', {}, x.body) : null, el('small', { class: 'muted' }, new Date(x.created_at).toLocaleString('en-GB'))))) : el('p', { class: 'muted' }, 'Nothing new.'),
+    modal('Notifications', list.length ? el('ul', { class: 'notes' }, ...list.map(x => el('li', { class: x.read_at ? '' : 'unread' }, el('b', {}, x.title), x.body ? el('span', {}, x.body) : null, el('small', { class: 'muted' }, new Date(x.created_at).toLocaleString(DLOC))))) : el('p', { class: 'muted' }, 'Nothing new.'),
       [{ t: 'Close', cls: 'primary', on: async () => { await Backend.markNotificationsRead(); Core.S.notes.forEach(x => x.read_at = x.read_at || 1); const d = document.querySelector('#bellBtn .dot'); if (d) d.remove(); } }]);
   }
   // a tap beside an open menu closes it; pointerdown, because an iPhone sends no click from an empty place (IOS-MENU-01)
@@ -505,15 +507,16 @@
     // and once it is confirmed, open the courses on this screen without signing in again (checked again every minute while waiting)
     const payCheck = () => { if (isGuest() || !st) return; const me = st.id; Backend.reports().then(async rs => { const mine = (rs || []).filter(x => x.kind === 'billing' && /^VietQR: /.test(x.message || '') && (x.learner_id || x.learnerId) === me);
       const keys = x => ((String(x.message).match(/^VietQR: CAMDAY \w+((?: \d{1,2})+)/) || [])[1] || '').trim().split(' ').map(Number).filter(Boolean);
-      if (mine.some(x => x.status === 'fixed' && keys(x).some(g => !Core.enrolled(g)))) { await Core.refreshEnrolments(); toast('Khoá học đã được mở! / Your course is open.'); confetti(); return; }
+      if (mine.some(x => x.status === 'fixed' && keys(x).some(g => !Core.enrolled(g)))) { await Core.refreshEnrolments(); toast(T2('Khoá học đã được mở!', 'Your course is open.')); confetti(); return; }
       const r = mine.find(x => x.status === 'open' && keys(x).some(g => !Core.enrolled(g))), mm = $main();   // a report whose courses SePay already opened is not waiting
       if (!r || !mm || location.hash !== '#home') return;
       const age = Date.now() - Date.parse(r.created_at), sup = (window.ATOMIC_CONFIG || {}).supportEmail || 'support@camday.academy';
       if (age > 7 * 864e5) return;   // an old report with no money: say nothing any more
       if (!mm.querySelector('#payWait')) mm.prepend(age < 30 * 60e3
-        ? el('div', { class: 'banner info', id: 'payWait', role: 'status' }, el('b', {}, 'Đang kiểm tra chuyển khoản. '), `Bạn đã báo chuyển khoản lúc ${new Date(r.created_at).toLocaleString('vi-VN')}. Khoá học sẽ tự mở khi tiền về (thường 1–2 phút). / We are checking your bank transfer.`)
-        : el('div', { class: 'banner adv', id: 'payWait', 'data-missing': '', role: 'status' }, el('b', {}, 'Camday chưa nhận được thanh toán của bạn. '), `Bạn đã báo chuyển khoản lúc ${new Date(r.created_at).toLocaleString('vi-VN')}, nhưng tiền chưa về. Nếu chưa chuyển, hãy thanh toán lại; nếu đã chuyển, gửi ảnh biên lai cho `,
-            el('a', { href: `mailto:${sup}` }, sup), '. ', el('a', { class: 'btn small primary', href: '#plans' }, 'Thanh toán lại')));
+        ? el('div', { class: 'banner info', id: 'payWait', role: 'status' }, el('b', {}, T2('Đang kiểm tra chuyển khoản. ', 'We are checking your bank transfer. ')), T2('Bạn đã báo chuyển khoản lúc ', 'You told us about it at '), new Date(r.created_at).toLocaleString(LOC), T2('. Khoá học sẽ tự mở khi tiền về (thường 1–2 phút).', '. The course opens by itself when the money arrives (usually 1–2 minutes).'))
+        : el('div', { class: 'banner adv', id: 'payWait', 'data-missing': '', role: 'status' }, el('b', {}, T2('Camday chưa nhận được thanh toán của bạn. ', 'Camday has not received your payment yet. ')), T2('Bạn đã báo chuyển khoản lúc ', 'You told us about a transfer at '), new Date(r.created_at).toLocaleString(LOC),
+            T2(', nhưng tiền chưa về. Nếu chưa chuyển, hãy thanh toán lại; nếu đã chuyển, gửi ảnh biên lai cho ', ', but the money is not here. If you have not paid, please pay again; if you have, send a photo of the receipt to '),
+            el('a', { href: `mailto:${sup}` }, sup), '. ', el('a', { class: 'btn small primary', href: '#plans' }, T2('Thanh toán lại', 'Pay again'))));
       setTimeout(() => { if (document.getElementById('payWait')) payCheck(); }, 60000); }).catch(() => { }); };
     payCheck();
     // a plan about to end, or ended: say so on the home page (plans do not renew by themselves)
@@ -521,8 +524,8 @@
       const soon = en.filter(e => (e.status || 'active') === 'active' && e.expires_at && Date.parse(e.expires_at) - now < 14 * 864e5).sort((a, b) => Date.parse(a.expires_at) - Date.parse(b.expires_at))[0];
       const ended = en.some(e => e.status === 'expired');
       if (!mm || mm.querySelector('#planEnd') || !(soon || ended) || Core.orgStudent()) return;   // a school renews for its students
-      mm.prepend(el('div', { class: 'banner info', id: 'planEnd', role: 'status' }, el('b', {}, soon ? `Gói học kết thúc ngày ${new Date(soon.expires_at).toLocaleDateString('vi-VN')}. ` : 'Gói học đã kết thúc. '),
-        soon ? 'Your plan ends on that day. It does not renew by itself; your progress is kept, and you can choose a new plan then. ' : 'Your plan has ended. Your progress is kept. ', el('a', { href: '#plans' }, 'Xem các gói / See the plans'))); })();
+      mm.prepend(el('div', { class: 'banner info', id: 'planEnd', role: 'status' }, el('b', {}, soon ? T2('Gói học kết thúc ngày ', 'Your plan ends on ') + new Date(soon.expires_at).toLocaleDateString(LOC) + '. ' : T2('Gói học đã kết thúc. ', 'Your plan has ended. ')),
+        soon ? T2('Gói không tự gia hạn. Tiến độ được giữ nguyên và bạn chọn gói mới sau ngày đó. ', 'It does not renew by itself; your progress is kept, and you can choose a new plan then. ') : T2('Tiến độ của bạn được giữ nguyên. ', 'Your progress is kept. '), el('a', { href: '#plans' }, T2('Xem các gói', 'See the plans')))); })();
     const started = Object.keys(st.video).length || Object.keys(st.items).length;
     const nx = Core.nextActivity(st);
     const resume = () => {
@@ -540,7 +543,7 @@
     const allQ = C.sections.reduce((a, s) => a + lp(s).total, 0), doneQ = C.sections.reduce((a, s) => a + lp(s).done, 0);
     const pct = allQ ? Math.round(doneQ / allQ * 100) : 0, sk = Core.streak(st), hr = new Date().getHours();
     const greet = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
-    const dateTxt = new Date().toLocaleDateString(LANG === 'en' ? 'en-GB' : LANG, { weekday: 'long', day: 'numeric', month: 'long' });
+    const dateTxt = new Date().toLocaleDateString(DLOC, { weekday: 'long', day: 'numeric', month: 'long' });
     m.append(band({ id: 'homeBand', small: isGuest() ? 'Learning as a guest' : dateTxt, title: isGuest() ? 'Welcome to Camday' : `${greet}, ${st.alias}`, mid: [nums([
       statCard('🔥', `${sk} day${sk === 1 ? '' : 's'}`, 'learning streak', '#profile'), statCard('✏', `${doneQ} / ${allQ}`, `Unit ${Core.UNO} questions done`),
       document.body.classList.contains('plain') ? null : statCard('⭐', `${Core.levelInfo().xp} XP`, `Level ${Core.levelInfo().level}`, '#profile'), statCard('⏱', hrs(Core.totalSeconds()), 'you have studied', `#stage-${Core.STAGE}`)])] }));
@@ -725,7 +728,7 @@
       const tg = SC.targets(SC.strengths(units, statesNow(), best));
       const tasks = SC.today({ due, reviewed: rev._r === T, planUnit: ((pl.weeks[0] || {}).units || [])[0], target: tg.length > 0, targetDone: rev._t === T });
       body.innerHTML = '';
-      const td = new Date().toISOString().slice(0, 10), fmt = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+      const td = new Date().toISOString().slice(0, 10), fmt = d => new Date(d + 'T00:00:00').toLocaleDateString(DLOC, { weekday: 'short', day: 'numeric', month: 'short' });
       // a class test is done when every one of its questions is answered (kept with the unit's practice)
       const ctDone = h => { const it = (statesNow()[`stage${h.course}-unit${String(h.unit).padStart(2, '0')}`] || {}).items || {}; return h.qids.every(x => it[x] && it[x].done); };
       const hwRows = (hw || []).map(h => ({ k: 'hw', done: h.qids ? ctDone(h) : !!h.passed, h })).filter(t => !t.done || t.h.due >= td);
@@ -808,7 +811,7 @@
     const all = C.sections.flatMap(s => ['req', 'prac', 'adv'].flatMap(k => s[k] || [])), qs = h.qids.map(x => all.find(q => q.id === x)).filter(Boolean);
     const recs = qs.map(q => (st.items[q.id] = st.items[q.id] || { tries: 0 })), result = el('div', { 'aria-live': 'polite' });
     const right = r => !!r.ok && (r.tries || 1) <= 1;
-    m.append(band({ id: 'ctestHead', small: el('span', { 'data-notr': '' }, `Unit ${h.unit}: ${C.unit.title}`), title: el('span', { 'data-notr': '' }, h.title), sub: `${qs.length} questions · by ${new Date(h.due + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}. Your teacher sees how many you get right first time.` }), result);
+    m.append(band({ id: 'ctestHead', small: el('span', { 'data-notr': '' }, `Unit ${h.unit}: ${C.unit.title}`), title: el('span', { 'data-notr': '' }, h.title), sub: `${qs.length} questions · by ${new Date(h.due + 'T00:00:00').toLocaleDateString(DLOC, { day: 'numeric', month: 'short' })}. Your teacher sees how many you get right first time.` }), result);
     const finish = () => { if (!recs.every(r => r.done)) return; const n = recs.filter(right).length, pct = Math.round(n / recs.length * 100);
       setEnd(result, el('section', { class: 'card endcard ' + (pct >= 75 ? 'good' : ''), id: 'ctestResult' }, el('div', { class: 'endbig' }, countUp(el('b', {}, '0'), n), el('span', {}, `/ ${recs.length}`)),
         el('h2', {}, `${pct}% right first time.`), el('p', {}, 'Your teacher can see your score. Well done for finishing!'), el('div', { class: 'btnrow' }, el('a', { class: 'btn primary', href: '#home' }, 'Back to the dashboard'))));
@@ -1807,6 +1810,7 @@
       strip.append(el('div', { class: 'fpct' }, el('span', { style: `width:${Math.round(d / qs.length * 100)}%` })), el('small', { class: 'fpctn' }, `${Math.round(d / qs.length * 100)}%`),
         el('div', { class: 'fqs' }, ...qs.map((q, i) => { const r = st.items[q.id] || {};
           return el('button', { type: 'button', class: 'fq' + (i === P.i ? ' cur' : '') + (r.done ? (r.ok ? ' ok' : ' half') : r.tries ? ' bad' : '') + (isCore(q) && !r.done ? ' core' : ''), 'aria-label': `Question ${i + 1}${r.done ? ', done' : isCore(q) ? ', required to finish the lesson' : ''}`, onclick: () => { P.i = i; show(); } }, 'Q' + (i + 1)); })));
+      requestAnimationFrame(() => { const c = strip.querySelector('.fq.cur'), w = c && c.parentElement; if (w) w.scrollLeft = c.offsetLeft - w.offsetLeft - (w.clientWidth - c.offsetWidth) / 2; });   // the row is drawn anew each time: bring the question you are on back into view
       leaveBtn.title = coreLeft() ? `Leave the room (${coreLeft()} ${four ? 'required' : 'Easy'} questions still to do)` : 'Leave the practice room';
     };
     const levelDone = () => {
@@ -2772,55 +2776,55 @@
   // everything a family gets, listed before they pay
   const planSummary = (keys, t) => el('div', { class: 'plansum', id: 'planSum' },
     PAYOS ? null : el('p', { class: 'paylead' }, 'Your plan: ', el('b', { id: 'sumTerm' }, TERM_NAME[t]), '. Subjects: ', el('b', {}, ...keys.flatMap((k, i) => [i ? ', ' : '', `${SUBJ_NAME(k)} Stage ${Core.levelOf(k)}`])),
-      '. Open until ', el('b', { id: 'sumEnd' }, planEnd(t).toLocaleDateString('vi-VN')), '. One payment, no automatic renewal.'),
+      '. Open until ', el('b', { id: 'sumEnd' }, planEnd(t).toLocaleDateString(LOC)), '. One payment, no automatic renewal.'),
     el('details', { class: 'planmore', open: innerWidth > 900 ? '' : null }, el('summary', {}, 'What is included'), el('ul', { class: 'sumlist' }, ...IN_PLAN.map(x => el('li', {}, bold(x))),
       ...IN_YEAR.slice(0, 2).map(x => el('li', { class: t === '12m' ? 'yr' : 'no' }, bold(x + (t === '12m' ? '' : ' – not in this plan (1-year plan only)')))))));
-  const noPayNote = () => el('div', { class: 'banner info', id: 'noPay' }, BANK() ? 'Thanh toán bằng chuyển khoản ngân hàng bên dưới. / Pay by bank transfer below.'
+  const noPayNote = () => el('div', { class: 'banner info', id: 'noPay' }, BANK() ? T2('Thanh toán bằng chuyển khoản ngân hàng bên dưới.', 'Pay by bank transfer below.')
     : el('span', {}, 'Online payment opens soon. To enrol now, write to ', el('a', { href: 'mailto:' + ((window.ATOMIC_CONFIG || {}).supportEmail || '') }, (window.ATOMIC_CONFIG || {}).supportEmail || 'us'), '.'));
   function vietqrCard(keys, t = TERM()) {
     if (!BANK() || isGuest() || !keys.length) return el('div', {});
     const base = vndTerm(keys.length, t), vat = Number.isFinite(VQR.vat) ? VQR.vat : 10, tax = Math.round(base * vat / 100), amount = base + tax, note = `CAMDAY ${String(st.id).replace(/-/g, '').slice(0, 8).toUpperCase()} ${keys.join(' ')}${t === '12m' ? ' 12M' : ''}`, ok = el('p', { class: 'muted', role: 'status' }), e = errBox();
-    const sum = [el('div', { class: 'paytotal' }, el('small', {}, 'Tổng cộng'), el('b', { id: 'vqrTotal' }, vnd(amount))),
-      el('p', { class: 'paysub' }, `Học phí ${t === '12m' ? '1 năm (đã giảm ' + OFF12 + '%)' : '6 tháng'} `, el('b', { id: 'vqrBase' }, vnd(base)), ...(tax ? [` + VAT ${vat}% `, el('b', { id: 'vqrTax' }, vnd(tax))] : []))];
+    const sum = [el('div', { class: 'paytotal' }, el('small', {}, T2('Tổng cộng', 'Total')), el('b', { id: 'vqrTotal' }, vnd(amount))),
+      el('p', { class: 'paysub' }, t === '12m' ? T2(`Học phí 1 năm (đã giảm ${OFF12}%) `, `1-year plan (${OFF12}% off) `) : T2('Học phí 6 tháng ', '6-month plan '), el('b', { id: 'vqrBase' }, vnd(base)), ...(tax ? [` + VAT ${vat}% `, el('b', { id: 'vqrTax' }, vnd(tax))] : []))];
     if (PAYOS) {
       const O = Family.orderBox({ keys, term: t, base, vat: tax, vatPct: vat, back: () => { UI.wiz = Object.assign(UI.wiz || {}, { keys }); location.hash = 'plans-1'; },
-        offer: [t === '12m' && OFF12 ? `gói 1 năm: giảm ${OFF12}% so với hai gói 6 tháng` : '', keys.length >= 3 && vndFor(3) < 3 * vndFor(1) ? 'giá trọn bộ ba môn' : ''].filter(Boolean).join('; ') });
-      const pay = el('button', { class: 'btn gold big', type: 'button', id: 'payosPay', onclick: async () => { e.textContent = ''; if (!O.ok()) { e.textContent = 'Hãy đọc đơn hàng và tích ô đồng ý trước khi thanh toán.'; O.box.focus(); return; } pay.disabled = true; pay.classList.add('busy');
-        try { await Core.buy(keys, vnd(amount), t, 'payos', O.order); } catch (x) { pay.disabled = false; pay.classList.remove('busy'); e.textContent = buyErr(x); } } }, `Thanh toán ${vnd(amount)}`);
-      return el('section', { class: 'card paycard', id: 'payos' }, el('h2', {}, 'Thanh toán chuyển khoản'), el('div', { class: 'payinfo' }, O.node, planSummary(keys, t)),
-        el('div', { class: 'paybox' }, ...sum, el('p', { class: 'paysub' }, 'Bấm nút bên dưới để mở trang thanh toán payOS, rồi quét mã VietQR bằng ứng dụng ngân hàng – số tiền đã điền sẵn. Người nhận: ',
+        offer: [t === '12m' && OFF12 ? T2(`gói 1 năm: giảm ${OFF12}% so với hai gói 6 tháng`, `1-year plan: ${OFF12}% less than two 6-month plans`) : '', keys.length >= 3 && vndFor(3) < 3 * vndFor(1) ? T2('giá trọn bộ ba môn', 'price for all three subjects') : ''].filter(Boolean).join('; ') });
+      const pay = el('button', { class: 'btn gold big', type: 'button', id: 'payosPay', onclick: async () => { e.textContent = ''; if (!O.ok()) { e.textContent = T2('Hãy đọc đơn hàng và tích ô đồng ý trước khi thanh toán.', 'Please read the order and tick the box to agree before you pay.'); O.box.focus(); return; } pay.disabled = true; pay.classList.add('busy');
+        try { await Core.buy(keys, vnd(amount), t, 'payos', O.order); } catch (x) { pay.disabled = false; pay.classList.remove('busy'); e.textContent = buyErr(x); } } }, T2('Thanh toán ', 'Pay ') + vnd(amount));
+      return el('section', { class: 'card paycard', id: 'payos' }, el('h2', {}, T2('Thanh toán chuyển khoản', 'Pay by bank transfer')), el('div', { class: 'payinfo' }, O.node, planSummary(keys, t)),
+        el('div', { class: 'paybox' }, ...sum, el('p', { class: 'paysub' }, T2('Bấm nút bên dưới để mở trang thanh toán payOS, rồi quét mã VietQR bằng ứng dụng ngân hàng – số tiền đã điền sẵn. Người nhận: ', 'Press the button below to open the payOS payment page, then scan the VietQR code with your banking app. The amount is filled in. Paid to: '),
             el('b', {}, ((window.ATOMIC_CONFIG.company || {}).name || 'Camday').split(' (')[0]), '.'),
-          el('p', { class: 'paysub' }, 'Khoá học ', el('b', {}, 'tự mở khi tiền về'), ' (thường 1–2 phút), rồi bạn được đưa về Camday. Quá 30 phút chưa mở, hãy gọi 0333 373 106.'), e, pay));
+          el('p', { class: 'paysub' }, T2('Khoá học ', 'The course '), el('b', {}, T2('tự mở khi tiền về', 'opens by itself when the money arrives')), T2(' (thường 1–2 phút), rồi bạn được đưa về Camday. Quá 30 phút chưa mở, hãy gọi 0333 373 106.', ' (usually 1–2 minutes), and you come back to Camday. If it is not open after 30 minutes, call 0333 373 106.')), e, pay));
     }
     const src = `https://img.vietqr.io/image/${encodeURIComponent(VQR.bank)}-${encodeURIComponent(VQR.account)}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(note)}&accountName=${encodeURIComponent(VQR.name || '')}`;
     // after "Tôi đã chuyển khoản": waiting, then after MISS_MS without the course opening, what to check (the watcher below keeps looking)
     const stateBox = el('div', { id: 'payState' }), MISS_MS = () => window.__payMissMs || 180000, sup = (window.ATOMIC_CONFIG || {}).supportEmail || 'support@camday.academy';
     const showWait = since => { stateBox.replaceChildren(el('div', { class: 'paystate wait', id: 'payWaiting', role: 'status' },
         el('div', { class: 'psic' }, artIcon('hourglass', 52)),
-        el('div', { class: 'psbody' }, el('b', { class: 'pstitle' }, 'Đang chờ tiền về'), el('p', {}, 'Thường mất 1–2 phút. Giữ trang này mở – khoá học sẽ tự mở và Camday đưa bạn vào học.'),
+        el('div', { class: 'psbody' }, el('b', { class: 'pstitle' }, T2('Đang chờ tiền về', 'Waiting for the money')), el('p', {}, T2('Thường mất 1–2 phút. Giữ trang này mở – khoá học sẽ tự mở và Camday đưa bạn vào học.', 'This usually takes 1–2 minutes. Keep this page open: the course opens by itself and Camday takes you there.')),
           el('div', { class: 'psdots', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')))));
       clearTimeout(card._miss); card._miss = setTimeout(showMissing, Math.max(0, MISS_MS() - (Date.now() - since))); };
     const showMissing = () => { if (!card.isConnected) return;
       const row = (ic, h, v) => el('li', {}, el('span', { class: 'psrowic' }, artIcon(ic, 30)), el('span', {}, el('small', {}, h), el('b', {}, v)));
       stateBox.replaceChildren(el('div', { class: 'paystate miss', id: 'payMissing', role: 'alert' },
-        el('div', { class: 'pshead' }, el('div', { class: 'psic' }, artIcon('warning', 44)), el('div', {}, el('b', { class: 'pstitle' }, 'Camday chưa nhận được thanh toán của bạn'),
-          el('p', {}, 'Mở ứng dụng ngân hàng và kiểm tra ba điều này:'))),
-        el('ul', { class: 'pschecks' }, row('museum', 'Tài khoản nhận', `${VQR.bank} ${VQR.account}${VQR.name ? ' · ' + VQR.name : ''}`), row('coin', 'Số tiền', vnd(amount)), row('receipt', 'Nội dung chuyển khoản', note)),
-        el('p', { class: 'psnote' }, 'Chuyển liên ngân hàng đôi khi chậm vài phút – Camday vẫn tiếp tục kiểm tra. Đã chuyển đúng mà khoá học chưa mở? Gửi cho chúng tôi ảnh biên lai.'),
-        el('div', { class: 'psbtns' }, el('button', { class: 'btn primary', type: 'button', id: 'payRecheck', onclick: () => showWait(Date.now()) }, artIcon('hourglass', 22), 'Kiểm tra lại'),
-          el('a', { class: 'btn ghost', href: `mailto:${sup}?subject=${encodeURIComponent('Thanh toán ' + note)}` }, artIcon('envelope', 22), 'Liên hệ hỗ trợ')))); };
-    const card = el('section', { class: 'card paycard', id: 'vietqr' }, el('h2', {}, 'Thanh toán chuyển khoản'),
+        el('div', { class: 'pshead' }, el('div', { class: 'psic' }, artIcon('warning', 44)), el('div', {}, el('b', { class: 'pstitle' }, T2('Camday chưa nhận được thanh toán của bạn', 'Camday has not received your payment yet')),
+          el('p', {}, T2('Mở ứng dụng ngân hàng và kiểm tra ba điều này:', 'Open your banking app and check these three things:')))),
+        el('ul', { class: 'pschecks' }, row('museum', T2('Tài khoản nhận', 'Account'), `${VQR.bank} ${VQR.account}${VQR.name ? ' · ' + VQR.name : ''}`), row('coin', T2('Số tiền', 'Amount'), vnd(amount)), row('receipt', T2('Nội dung chuyển khoản', 'Transfer note'), note)),
+        el('p', { class: 'psnote' }, T2('Chuyển liên ngân hàng đôi khi chậm vài phút – Camday vẫn tiếp tục kiểm tra. Đã chuyển đúng mà khoá học chưa mở? Gửi cho chúng tôi ảnh biên lai.', 'A transfer between banks can take a few minutes longer; Camday keeps checking. All correct and the course is still closed? Send us a photo of the receipt.')),
+        el('div', { class: 'psbtns' }, el('button', { class: 'btn primary', type: 'button', id: 'payRecheck', onclick: () => showWait(Date.now()) }, artIcon('hourglass', 22), T2('Kiểm tra lại', 'Check again')),
+          el('a', { class: 'btn ghost', href: `mailto:${sup}?subject=${encodeURIComponent('Thanh toán ' + note)}` }, artIcon('envelope', 22), T2('Liên hệ hỗ trợ', 'Contact support'))))); };
+    const card = el('section', { class: 'card paycard', id: 'vietqr' }, el('h2', {}, T2('Thanh toán chuyển khoản', 'Pay by bank transfer')),
       el('div', { class: 'payinfo' }, planSummary(keys, t)),
       el('div', { class: 'paybox' }, ...sum,
-      el('img', { src, alt: `Mã VietQR chuyển ${vnd(amount)} đến ${VQR.name || VQR.account}, nội dung ${note}`, width: 260 }),
-      el('p', { class: 'paysub' }, 'Quét mã bằng ứng dụng ngân hàng – số tiền và nội dung đã điền sẵn. Hoặc chuyển đến ', el('b', {}, `${VQR.bank} ${VQR.account}`), VQR.name ? ' (' : '', VQR.name ? el('b', {}, VQR.name) : '', VQR.name ? ')' : '',
-        ' với nội dung ', el('b', { id: 'vqrNote' }, note), '.'),
-      el('p', { class: 'paysub' }, 'Khoá học ', el('b', {}, 'tự mở khi tiền về'), ' (thường 1–2 phút) – giữ trang này mở, Camday sẽ đưa bạn vào khoá học.'), e,
+      el('img', { src, alt: T2(`Mã VietQR chuyển ${vnd(amount)} đến ${VQR.name || VQR.account}, nội dung ${note}`, `VietQR code: ${vnd(amount)} to ${VQR.name || VQR.account}, note ${note}`), width: 260 }),
+      el('p', { class: 'paysub' }, T2('Quét mã bằng ứng dụng ngân hàng – số tiền và nội dung đã điền sẵn. Hoặc chuyển đến ', 'Scan the code with your banking app: the amount and the note are filled in. Or transfer to '), el('b', {}, `${VQR.bank} ${VQR.account}`), VQR.name ? ' (' : '', VQR.name ? el('b', {}, VQR.name) : '', VQR.name ? ')' : '',
+        T2(' với nội dung ', ' with the note '), el('b', { id: 'vqrNote' }, note), '.'),
+      el('p', { class: 'paysub' }, T2('Khoá học ', 'The course '), el('b', {}, T2('tự mở khi tiền về', 'opens by itself when the money arrives')), T2(' (thường 1–2 phút) – giữ trang này mở, Camday sẽ đưa bạn vào khoá học.', ' (usually 1–2 minutes). Keep this page open and Camday takes you to the course.')), e,
       stateBox, el('button', { class: 'btn primary', type: 'button', id: 'vqrPaid', onclick: async ev => { const b = ev.currentTarget; b.disabled = true; e.textContent = '';
         // SePay may have opened the course already: greet instead of filing a report nobody needs to check
         const now = before && await Backend.enrolments(st.id).catch(() => null); if (now && paidNow(before, now)) return welcomePaid(keys, t, now);
         try { await Backend.report({ learnerId: st.id, kind: 'billing', message: `VietQR: ${note} · ${vnd(amount)} · ${tax ? `gồm VAT ${vat}% ${vnd(tax)} · ` : ''}${keys.map(k => Core.stageName(k)).join(', ')} · ${t === '12m' ? 'gói 1 năm (có Tutor)' : 'gói 6 tháng'} · ${st.name}` }); showWait(Date.now()); }
-        catch (x) { b.disabled = false; e.textContent = errText(x); } } }, 'Tôi đã chuyển khoản'), ok));
+        catch (x) { b.disabled = false; e.textContent = errText(x); } } }, T2('Tôi đã chuyển khoản', 'I have paid')), ok));
     // SePay confirms the transfer on the server: watch this learner's courses while the card is on screen, then celebrate and open the course
     const sig = rows => keys.map(k => { const r = (rows || []).find(x => String(x.stage) === String(k)); return r ? `${r.status}|${r.expires_at || ''}` : '-'; });
     const paidNow = (before, rows) => { const now = sig(rows); return keys.every((k, i) => now[i] !== before[i] && now[i].startsWith('active')); };
@@ -2832,7 +2836,7 @@
         await new Promise(r => setTimeout(r, 5000)); } })();
     // already reported and waiting for the admin: say so instead of asking again
     Backend.reports().then(rs => { const r = (rs || []).find(x => x.kind === 'billing' && x.status === 'open' && String(x.message || '').includes(note)); if (!r) return;
-      const b = card.querySelector('#vqrPaid'); if (b) b.disabled = true; ok.textContent = `Đã báo chuyển khoản lúc ${new Date(r.created_at).toLocaleString('vi-VN')}. Camday đang kiểm tra và sẽ mở khoá học.`; showWait(Date.parse(r.created_at) || Date.now()); }).catch(() => { });
+      const b = card.querySelector('#vqrPaid'); if (b) b.disabled = true; ok.textContent = T2('Đã báo chuyển khoản lúc ', 'You told us about the transfer at ') + new Date(r.created_at).toLocaleString(LOC) + T2('. Camday đang kiểm tra và sẽ mở khoá học.', '. Camday is checking it and will open the course.'); showWait(Date.parse(r.created_at) || Date.now()); }).catch(() => { });
     return card;
   }
   // shown once the payment has opened the courses (bank transfer or card); English, translated like the rest of the app
@@ -2846,7 +2850,7 @@
       el('div', { class: 'wbhero' }, el('div', { class: 'wbglow' }, artIcon('celebrate', 120)), el('span', { class: 'wbbadge' }, artIcon('unlock', 22), keys.length > 1 ? 'Courses unlocked' : 'Course unlocked')),
       el('p', { class: 'wbkick' }, 'Your payment has been received. Welcome to the class!'),
       el('div', { class: 'wbcourses' }, ...keys.map(k => el('span', { class: 'wbchip' }, artIcon(subjArt(k), 24), name(k)))),
-      el('div', { class: 'wbfacts' }, fact(t === '12m' ? 'robot' : 'books', 'Plan', t === '12m' ? '1 year · with Camday Bot AI help' : '6 months'), fact('calendar', 'Valid until', end.toLocaleDateString(LANG === 'en' ? 'en-GB' : LANG, { day: 'numeric', month: 'short', year: 'numeric' }))),
+      el('div', { class: 'wbfacts' }, fact(t === '12m' ? 'robot' : 'books', 'Plan', t === '12m' ? '1 year · with Camday Bot AI help' : '6 months'), fact('calendar', 'Valid until', end.toLocaleDateString(DLOC, { day: 'numeric', month: 'short', year: 'numeric' }))),
       el('p', { class: 'wbsub' }, 'How to start'),
       el('ol', { class: 'wbsteps' }, step(1, 'play', 'Watch the first video lesson', 'The video stops now and then to ask you a question.'), step(2, 'pencil', 'Practise topic by topic', 'Hints when you are stuck, * Challenge questions when you are ready.'),
         step(3, 'check', 'Take the Unit Test', 'Score above 70% and you are ready for the next unit.')),
@@ -2965,10 +2969,10 @@
     let list = [];
     function row(q) {
       const r = st.items[q.id] || {}, t = TIER[q.id];
-      const cb = el('input', { type: 'checkbox', 'aria-label': 'Choose ' + q.id, checked: !!F.sel[q.id] });
+      const cb = el('input', { type: 'checkbox', 'aria-label': 'Choose question ' + q.id, checked: !!F.sel[q.id] });
       const line = el('div', { class: 'lbrow' + (F.sel[q.id] ? ' picked' : ''), 'data-q': q.id });
       cb.addEventListener('change', () => { F.sel[q.id] = cb.checked; line.classList.toggle('picked', cb.checked); bar(); });
-      const mk = el('button', { type: 'button', class: 'chip' + (st.marks[q.id] ? ' on' : ''), 'aria-pressed': String(!!st.marks[q.id]), 'aria-label': 'Bookmark ' + q.id, onclick: e => { e.stopPropagation(); st.marks[q.id] = !st.marks[q.id]; Core.persist(); mk.classList.toggle('on'); mk.setAttribute('aria-pressed', String(!!st.marks[q.id])); } },AtomicIcons.ic('star'));
+      const mk = el('button', { type: 'button', class: 'chip' + (st.marks[q.id] ? ' on' : ''), 'aria-pressed': String(!!st.marks[q.id]), 'aria-label': 'Bookmark question ' + q.id, onclick: e => { e.stopPropagation(); st.marks[q.id] = !st.marks[q.id]; Core.persist(); mk.classList.toggle('on'); mk.setAttribute('aria-pressed', String(!!st.marks[q.id])); } },AtomicIcons.ic('star'));
       line.append(el('span', {}, cb), el('span', { class: 'c-id qbnum', title: q.id }, String(ALL.indexOf(q) + 1)),
         el('span', { style: 'min-width:0' }, el('span', { class: 'qbq' }, q.prompt.replace(/^\* Advanced\.\s*/, '')), el('small', { class: 'qbmeta' }, el('span', {}, `Topic ${SEC[q.id]}`), el('span', { class: 'qblv' }, r.done ? '✓ ' : '', four ? PracticeLevels.NAME[LVL[q.id]] : QE.DIFF[q.diff] || ''), el('span', {}, QE.TYPE_VI[q.type]), four && t === 'req' ? el('span', {}, 'required') : null, four ? null : el('span', { class: 'qbdots' }, dots(q.diff), ` ${QE.DIFF[q.diff] || ''}`))),
         el('span', { class: 'c-set' }, four ? el('span', { class: 'tag ' + ({ E: 'okt', M: 'd-M', H: 'd-H', C: 'adv' })[LVL[q.id]], title: t === 'req' ? 'Required for the lesson' : '' }, PracticeLevels.NAME[LVL[q.id]])
@@ -3289,7 +3293,7 @@
   }
   // every paper handed in: when, score, time taken; each opens its own results and mark scheme
   function pcHistory(att, papers) {
-    const title = pid => (papers.find(p => p.id === pid) || {}).title || pid, fmt = t => { try { return new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
+    const title = pid => (papers.find(p => p.id === pid) || {}).title || pid, fmt = t => { try { return new Date(t).toLocaleString(DLOC, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
     return el('div', { class: 'pchist' }, el('div', { class: 'pchrow h' }, el('span', {}, 'Paper'), el('span', {}, 'Date'), el('span', {}, 'Score'), el('span', {}, 'Time'), el('span', {})),
       ...att.map(a => el('div', { class: 'pchrow' }, el('span', {}, el('b', {}, title(a.paper)), el('small', { class: 'muted' }, ` · attempt ${a.n}`)), el('span', {}, fmt(a.at)),
         el('span', {}, `${+Number(a.score).toFixed(1)} (${Math.round(a.pct)}%)`), el('span', {}, a.duration != null ? `${Math.floor(a.duration / 60)} min` : '—'),
@@ -3353,7 +3357,7 @@
     if (pcp.length) { m.append(el('div', { class: 'pcgrid', id: 'pcList' }, ...pcp.map(p => pcpCard(p, guest)))); return; }
     if (!list.length) { const box = el('section', { class: 'card', id: 'pcNone' }, el('p', {}, `${cp ? 'Checkpoint' : 'Progress Check'} papers for ${Core.subjectOf(S)} Stage ${Core.levelOf(S)} are being written. They will appear here as soon as they are ready.`)); m.append(box);
       return; }
-    const fdate = t => { try { return new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } };
+    const fdate = t => { try { return new Date(t).toLocaleDateString(DLOC, { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } };
     // Sets A and B are free; the other sets come with the course (the paper function checks the same rule)
     const PC_FREE = ['A', 'B'], owns = !guest && (Core.enrolled(S) || Core.S.tester || ((Core.S.me || {}).profile || {}).role === 'admin');
     const card = (p, i) => { const a = mine.filter(x => x.paper === p.id), last = a[0], best = a.reduce((b, x) => Math.max(b, x.pct), 0), d = fdLoad('pc' + p.id), going = d && d.deadline > Date.now(), hard = p.level === 'hard';
@@ -3936,7 +3940,7 @@
     m.append(det);
   }
 
-  function attemptRow(a) { return el('tr', {}, el('td', {}, a.n), el('td', {}, a.form), el('td', {}, new Date(a.ts).toLocaleString('en-GB')), el('td', {}, a.status === 'final' ? `${+a.score.toFixed(2)}/${a.max || 30}` : `${a.auto} + ?`), el('td', {}, a.status === 'final' ? a.pct.toFixed(1) + '%' : '—'), el('td', {}, a.status === 'pending' ? el('span', { class: 'status cur' }, '⏳ Awaiting marking') : a.passed ? el('span', { class: 'status done' }, '✓ Passed') : el('span', { class: 'tag d-VH' }, '✗ Not passed'))); }
+  function attemptRow(a) { return el('tr', {}, el('td', {}, a.n), el('td', {}, a.form), el('td', {}, new Date(a.ts).toLocaleString(DLOC)), el('td', {}, a.status === 'final' ? `${+a.score.toFixed(2)}/${a.max || 30}` : `${a.auto} + ?`), el('td', {}, a.status === 'final' ? a.pct.toFixed(1) + '%' : '—'), el('td', {}, a.status === 'pending' ? el('span', { class: 'status cur' }, '⏳ Awaiting marking') : a.passed ? el('span', { class: 'status done' }, '✓ Passed') : el('span', { class: 'tag d-VH' }, '✗ Not passed'))); }
   // the head of every result (a test, a paper, a challenge): the ring, the words, the mark, the facts and what to do now; markRow: one line of marks under it
   const resCard = (a, ok, r) => el('section', { class: `card rescard ${ok ? 'done' : 'bad'} ${r.cls || ''}`, id: r.id || null }, ring(a.pct, ok),
     el('div', {}, el('b', { class: 'rc-k' }, r.head), el('h2', { id: r.scoreId || null }, r.score), r.facts && r.facts.some(Boolean) ? el('p', { class: 'rc-f' }, ...r.facts.filter(Boolean).map(f => el('span', {}, f))) : null, ...(r.more || []).filter(Boolean)), el('div', { class: 'btnrow noprint', id: r.actsId || null }, ...r.acts.filter(Boolean)));
@@ -4326,7 +4330,7 @@
     const m = $main();
     pageHero('What’s new and what’s coming', 'Announcements from the Camday team and the features we are building next. Dates are our current plan and may move.');
     const [ann, road] = await Promise.all([Backend.announcements().catch(() => []), (Backend.roadmap ? Backend.roadmap() : Promise.resolve([])).catch(() => [])]);
-    const when = d => { try { return new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; } };
+    const when = d => { try { return new Date(d).toLocaleDateString(DLOC, { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; } };
     m.append(el('section', { class: 'card', id: 'newsList' }, el('h2', {}, 'Latest news'),
       ann.length ? el('div', { class: 'newslist' }, ...ann.map(a => el('article', { class: 'newsit' + (a.level === 'warn' ? ' warn' : '') }, el('small', { class: 'muted' }, when(a.created_at)), el('h3', {}, a.title), a.body ? el('p', {}, a.body) : null)))
         : el('p', { class: 'muted' }, 'No news right now – check back soon.')));
@@ -4527,7 +4531,7 @@
           opts.querySelectorAll('[data-price]').forEach(x => { x.textContent = x.closest('button').disabled ? 'Soon' : planPrice(Number(x.dataset.price), TERM()); });
           terms.replaceChildren(termPicker(n, () => { refresh(); terms.querySelector('.termcard.on').focus(); })); total.textContent = planPrice(n, TERM());
           totalNote.textContent = !n ? 'Choose at least one subject.' : `${n} subject${n > 1 ? 's' : ''}${isAll() && n > 2 ? ' · whole stage' : ''} · ${TERM_NAME[TERM()]}${BANK() ? ' · + VAT' : ''}`;
-          until.textContent = n ? `Open until ${planEnd(TERM()).toLocaleDateString('vi-VN')}, no automatic renewal` : '';
+          until.textContent = n ? `Open until ${planEnd(TERM()).toLocaleDateString(LOC)}, no automatic renewal` : '';
           sum.replaceChildren(n ? el('details', { class: 'gmore', open: F.more, ontoggle: ev => { F.more = ev.currentTarget.open; } }, el('summary', {}, 'What is in the plan?'), planSummary(ch, TERM())) : '');
           G.set({ who: n ? ch.map(k => (k >= 20 ? 2 : k >= 10 ? 1 : 0)) : [0] });
         };
@@ -4716,7 +4720,7 @@
 
   /* ---------- the family: permissions, codes, contracts and the policy pages (web/family.js, texts in web/legal) ---------- */
   const Family = window.AtomicFamily({ gateShell, LANG, modal, toast, errText: e => errText(e), field, errBox, $main, render: () => render(), go, vnd: n => vnd(n),
-    courseNames: ks => `${ks.map(k => (k >= 20 ? 'Tiếng Anh' : k >= 10 ? 'Toán' : 'Khoa học')).join(', ')} Stage ${Core.levelOf(ks[0])}`, deleteFlow: () => deleteAccountFlow() });
+    courseNames: (ks, vi = LANG === 'vi') => `${ks.map(k => (vi ? ['Khoa học', 'Toán', 'Tiếng Anh'] : ['Science', 'Mathematics', 'English'])[Math.floor(k / 10)]).join(', ')} Stage ${Core.levelOf(ks[0])}`, deleteFlow: () => deleteAccountFlow() });
   const legalView = k => () => Family.legalPage(k);
 
   /* ---------- staff: marking, reports, item statistics ---------- */
@@ -4857,10 +4861,10 @@
     if (r === 'welcome' || r === 'home' && !st) return TR('Camday – Science, Mathematics and English for Cambridge Stages 1 to 9');
     const page = PAGE_TITLES[r.replace(/^(courses|plans)-.*/, '$1').replace(/^game-.*/, 'games')]; if (page) return 'Camday – ' + TR(page);
     const g = (r.match(/^(?:stage|checkout)-(\d+)$/) || [])[1];
-    if (g && Core.STAGES.includes(+g)) return `Camday – Cambridge ${Core.stageLabel(+g)}`;
-    const pcs = (r.match(/^pc(?:-(\d+))?$/) || [])[0] ? Number(r.slice(3)) || Core.STAGE : 0; if (pcs) return `End-of-year Progress Check, Cambridge ${Core.subjectOf(pcs)} Stage ${Core.levelOf(pcs)} – Camday`;
-    const cps = r.match(/^checkpoint(?:-(\d+))?$/); if (cps) return cps[1] ? `Checkpoint papers, Cambridge ${Core.subjectOf(+cps[1])} Stage ${Core.levelOf(+cps[1])} – Camday` : 'Checkpoint papers, Stage 6 and Stage 9 – Camday';
-    return `Camday – Cambridge ${Core.stageLabel()}`;
+    if (g && Core.STAGES.includes(+g)) return TR(`Camday – Cambridge ${Core.stageLabel(+g)}`);
+    const pcs = (r.match(/^pc(?:-(\d+))?$/) || [])[0] ? Number(r.slice(3)) || Core.STAGE : 0; if (pcs) return TR(`End-of-year Progress Check, Cambridge ${Core.subjectOf(pcs)} Stage ${Core.levelOf(pcs)} – Camday`);
+    const cps = r.match(/^checkpoint(?:-(\d+))?$/); if (cps) return TR(cps[1] ? `Checkpoint papers, Cambridge ${Core.subjectOf(+cps[1])} Stage ${Core.levelOf(+cps[1])} – Camday` : 'Checkpoint papers, Stage 6 and Stage 9 – Camday');
+    return TR(`Camday – Cambridge ${Core.stageLabel()}`);
   }
   // Tutor Camday: a hint-first helper for the course being studied (server: supabase/functions/tutor). Enrolled learners only,
   // never during a test or exam; the conversation lives in this tab only and restarts when the lesson changes.

@@ -25,7 +25,7 @@ with sync_playwright() as p:
     ok(pg.query_selector('.wizpay[data-pay="vn"].off') is None and '1.750.000đ' in pg.inner_text('.wizpay[data-pay="vn"]'), 'Y3 Step 3: the Vietnamese bank transfer is open')
     pg.click('.wizpay[data-pay="vn"]'); pg.wait_for_selector('.wizpay.on[data-pay="vn"]'); pg.click('#wizNext'); pg.wait_for_selector('#payosPay')
     t = pg.inner_text('#payos')
-    ok(pg.inner_text('#vqrTotal') == '1.925.000đ' and pg.inner_text('#vqrTax') == '175.000đ' and '1.925.000đ' in pg.inner_text('#payosPay') and '1 năm' in pg.inner_text('#orderBox'), 'Y4 Step 4: plan, fee, VAT and total 1.925.000đ')
+    ok(pg.inner_text('#vqrTotal') == '1.925.000đ' and pg.inner_text('#vqrTax') == '175.000đ' and '1.925.000đ' in pg.inner_text('#payosPay') and '1 year' in pg.inner_text('#orderBox'), 'Y4 Step 4: plan, fee, VAT and total 1.925.000đ')
     ok('CÔNG TY TNHH' in t and 'ATOMIC' in t and pg.query_selector('#vqrPaid') is None and clean(), 'Y5 The company is named as the receiver; nothing of the old account is left')
     ok(pg.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Y6 Fits a phone screen'); pg.screenshot(path='/tmp/payos_card.png', full_page=True)
     # the server says no: the message shows and the button works again

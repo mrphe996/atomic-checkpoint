@@ -194,6 +194,7 @@ from app_family import ROWS as FAMILY
 from app_home import ROWS as HOME
 from app_exam import ROWS as EXAM
 from patterns import PATTERNS
+from vi_app import ROWS as VI_APP
 assert len(VI) == len(ROWS), (len(VI), len(ROWS))
 ALL = [(r[0], v, r[1], r[2], r[3]) for r, v in zip(ROWS, VI)] + A + B + POLICY + FAMILY + HOME + EXAM + PATTERNS   # (English, vi, ar, hi, zh)
 seen = {}
@@ -201,10 +202,10 @@ for r in ALL:
     assert len(r) == 5 and all(x and x == x.strip() for x in r), r[0][:50]   # the page looks a text up without the spaces around it ("Still to do: " was never found)
     assert r[0] not in seen or seen[r[0]] == r, 'listed twice with different translations: ' + r[0][:60]
     seen[r[0]] = r
+again = [en for en, _ in VI_APP if en in seen]; assert not again and len({en for en, _ in VI_APP}) == len(VI_APP), ('already translated elsewhere', again[:5])
 for i, lang in enumerate(('vi', 'ar', 'hi', 'zh'), 1):
     t, p = {}, []
-    for r in seen.values():
-        en, tr = r[0], r[i]
+    for en, tr in [(r[0], r[i]) for r in seen.values()] + (VI_APP if lang == 'vi' else []):
         assert en.count('**') == tr.count('**'), (lang, en[:40])
         if '{}' in en or '{t}' in en:
             slots = en.count('{}') + en.count('{t}'); tr = tr.replace('{t}', '{}')
@@ -213,4 +214,4 @@ for i, lang in enumerate(('vi', 'ar', 'hi', 'zh'), 1):
         else: t[en] = tr
     p.sort(key=lambda x: -len(x[0]))   # longer templates first, so "Unit {} · {t}" wins over "Unit {}"
     json.dump({'t': t, 'p': p}, open(os.path.join(out, lang + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-print(len(seen), 'texts ×', 4, 'languages')
+print(len(seen), 'texts ×', 4, 'languages, and', len(VI_APP), 'for Vietnamese only')

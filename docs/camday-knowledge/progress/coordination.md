@@ -951,3 +951,13 @@ Technical:
 - **Letters to families** are about a third shorter (`shared/mail-core.js`; the function `mailer` has to be deployed with the page).
 - **An ordering question** has a button "Keep this order" in an exam (ORDER-KEEP-01). Nothing changed in the marking.
 - **Second look, 30 Dec morning:** on a phone the exam tools stand in the bar of the clock (TOOLS-COVER-01); the six Stage 8 papers that call their subject "Maths" have the calculator too (CALC-NAME-01, no paper changed); distances and equal heights are checked on every page of the phone test (NEAT-01).
+
+## 37. One language on a page, and a real picture for every question that has one (Claude, 30 Dec 2026, branch `day-29dec`, on staging; production waits for the owner)
+- **Why:** the owner's words of 30 Dec, 06:18 (`experience/owner-feedback.md`).
+- **Language (ONE-LANG-01):** a text of the interface is written once in English and translated by the tables in `tools/i18n/`; the few texts that depend on the country (payment, VAT, consent) use `T2(vi, en)` in `web/app.js` and `t2`/`bi` in `web/family.js`, which print one of the two. New Vietnamese rows go into `tools/i18n/vi_app.py`, then `python3 tools/i18n_public.py` (it stops on a double row). The contract and the refund form stay Vietnamese, with a note on an English page. Staff pages stay English, and so do questions, lessons, experiments and island stories.
+- **For whoever writes texts:** run `python3 tests/e2e_lang.py vi` and `… en`; it walks the pages and names each text of the other language.
+- **Pictures (EMPTY-PIC-01):** the pictures of one icon are gone from Science 3–9 and Mathematics 8–9. `content/authoring/science_figs/scenes.txt` holds a line for each question: place, one to three drawings of the library, and after `|` what a screen reader says. `python3 tools/publish_science_figs.py scenes` puts them in place and touches nothing else. **Do not run the rules of that tool for a whole unit any more:** later repairs would be lost.
+- **New in the drawings:** `F.scene` has 21 places and a short form `{kind: 'scene', bg, of: ['@name', …], sign}`; twenty new drawings in `web/art-sci1.js`. A printed sheet leaves the coloured ground out (`.a4 .scbg`). Nothing that a question asks about is drawn into the ground.
+- **Never the answer:** a drawing of the right choice stands in a picture only when the question itself names it, or when the other choices stand beside it.
+- **Stills of films (`vfig`)** are asked for again on a weak connection (FIG-RETRY-01).
+- **For the release:** only the page changed (`main`); the server packs of the tests stay as they are.

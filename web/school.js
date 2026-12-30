@@ -17,7 +17,7 @@
   const IDX = {}, unitsOf = course => IDX[course] = IDX[course] || fetch(`content/stage${course}.json`).then(r => r.json()).then(j => (j.units || []).filter(u => u.ready !== false)).catch(() => []);
   const courseName = c => (window.ReportCore ? ReportCore.courseName(c) : 'Stage ' + (c % 10));
   const isoDay = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
-  const day = t => (t ? new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
+  const day = t => (t ? new Date(t).toLocaleDateString(document.documentElement.lang === 'vi' ? 'vi-VN' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
   const csv = rows => rows.map(r => r.map(x => `"${String(x == null ? '' : x).replace(/"/g, '""')}"`).join(',')).join('\r\n');
   const download = (name, text) => { const a = el('a', { href: URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' })), download: name }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
   const table = (head, rows, id) => el('div', { class: 'tablewrap' }, el('table', { class: 'grid admintable', id: id || null }, el('tr', {}, ...head.map(h => el('th', { scope: 'col' }, h))), ...rows));

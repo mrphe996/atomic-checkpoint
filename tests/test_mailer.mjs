@@ -76,7 +76,7 @@ await t('the letter of the day from the database to the mailbox', async () => {
   rows = [{ id: 5, learner_id: 'L', to_email: 'mai@x.dev', kind: 'daily_report', subject: 'Camday: An', body: '', status: 'queued', data: { ...base, day: '2026-12-29', from: '2026-12-28T14:07:00Z', until: '2026-12-29T14:07:00Z', mins: 25 } }];
   assert.deepStrictEqual(await flush(on, fake), { sent: 1, failed: 0 });
   const m = mails[0]; assert.strictEqual(m.subject, 'An hôm nay: xong bài 1.2, 3 câu, 25 phút'); assert.strictEqual(rows[0].subject, m.subject);   // the outbox shows what was sent
-  for (const w of ['Kính gửi Quý phụ huynh Mai,', 'Bài kiểm tra Unit 1: 87%', 'Mathematics · Stage 4 · Set C · Paper 2: 71%', 'Order negative numbers.', '#unsub-tok']) assert.ok(m.text.includes(w), w); assert.ok(!m.text.includes('Unit 9'));
+  for (const w of ['Kính gửi Quý phụ huynh Mai,', 'Bài kiểm tra Unit 1: 87%', 'Mathematics · Stage 4 · Set C · Paper 2: 71%', 'Ví dụ: “Smaller: −9 or −2?”', '#unsub-tok']) assert.ok(m.text.includes(w), w); assert.ok(!m.text.includes('Unit 9'));
 });
 await t('a day with nothing in it is not sent; a day that cannot be read is not sent half', async () => {
   const d = { lang: 'vi', name: 'An', site: 'https://x.dev', unsub: 'tok', day: '2026-12-29', from: '2026-12-28T14:07:00Z', until: '2026-12-29T14:07:00Z' };

@@ -1,5 +1,5 @@
 /* The family side of an account: who may open it, each permission with its own switch, the child's own yes, orders with their contract, the policy pages.
-   Server rules: api/signup.js and supabase/migrations/20261224000200_family.sql. Vietnamese is always on screen (it is the version that applies); a page in another language gets English under it.
+   Server rules: api/signup.js and supabase/migrations/20261224000200_family.sql. One language on a screen: Vietnamese on a Vietnamese page, English on every other (ONE-LANG-01). The Vietnamese policies and the contract are the version that applies; the policy pages have a switch.
    Policy texts: web/legal/<version>.vi.json and .en.json. A published version is never edited: a contract shows the version its buyer agreed to. */
 (function () {
   const { el } = QE;
@@ -33,10 +33,10 @@
 
   window.AtomicFamily = function ({ gateShell, LANG, modal, toast, errText, field, errBox, $main, render, go, vnd, courseNames, deleteFlow }) {
     const VI = LANG === 'vi', S = {};
-    const bi = (vi, en) => (VI ? [vi] : [el('span', { lang: 'vi' }, vi), el('small', { class: 'bien', lang: 'en' }, en)]);
-    const t2 = (vi, en) => (VI ? vi : `${vi} / ${en}`);
+    const bi = (vi, en) => [VI ? vi : en];
+    const t2 = (vi, en) => (VI ? vi : en), LOC = VI ? 'vi-VN' : 'en-GB';
     const nt = (tag, at, ...kids) => el(tag, { 'data-notr': '1', ...at, class: `${at.class || ''} notex`.trim() }, ...kids);   // left alone by the page translator and by the maths typesetter (24/12/2026 is not a fraction)
-    const date = d => new Date(d).toLocaleDateString('vi-VN'), dateTime = d => new Date(d).toLocaleString('vi-VN');
+    const date = d => new Date(d).toLocaleDateString(LOC), dateTime = d => new Date(d).toLocaleString(LOC);
     const learner = () => { const st = AtomicApp.st; return (st && st.learner) || {}; };
     const last = kind => (Core.S.choices || []).find(x => x.kind === kind);
 
@@ -50,7 +50,7 @@
         : el('p', {}, ...rich(p)));
     const sections = page => page[1].flatMap(([h, ...ps]) => [el('h2', {}, h), ...ps.map(block)]);
     async function legalPage(key) {
-      const m = $main(), other = l => (l === 'vi' ? 'en' : 'vi'), lang = S.legalLang || (localeChosen() && !VI ? 'en' : 'vi');
+      const m = $main(), other = l => (l === 'vi' ? 'en' : 'vi'), lang = S.legalLang || (VI ? 'vi' : 'en');
       let D; try { D = await doc(lang); } catch (e) { m.append(el('p', { class: 'err', role: 'alert' }, t2('Chưa tải được trang này. Hãy thử lại.', 'This page could not load. Please try again.'))); return; }
       const N = key === 'terms' && CFG.legalNext ? await doc(lang, CFG.legalNext).catch(() => null) : null, read = S.legalNew && N;   // the version to come: what is new, and the whole text on request
       if (read) D = N;
@@ -60,14 +60,13 @@
       if (key === 'kids') m.append(nt('div', { class: 'kidslegal', lang }, el('div', { class: 'btnrow between' }, ...top), el('h1', {}, P[0]), ...P[1].map(([i, t, d]) => el('div', { class: 'card kidrow' }, el('span', { 'aria-hidden': 'true' }, i), el('div', {}, el('b', { class: 'lex' }, t), el('p', {}, d))))));
       else m.append(nt('article', { class: 'card legal', lang, id: key === 'contact' ? 'contactPage' : null }, el('div', { class: 'btnrow between' }, ...top), el('h1', {}, P[0]), news, ...(key === 'contact' ? company(lang) : []), ...sections(P)));
     }
-    const localeChosen = () => { try { return !!localStorage.getItem('camday.lang'); } catch (e) { return false; } };   // nobody picked a language yet: the version that applies comes first
     const company = lang => { const c = CFG.company || {}, vi = lang === 'vi', row = (k, v) => el('li', {}, el('b', {}, k + ' '), v);
       return [el('ul', {}, el('li', { class: 'fco' }, el('b', {}, c.name || '')), row(vi ? 'Mã số doanh nghiệp, mã số thuế:' : 'Business and tax code:', c.taxId || ''), row(vi ? 'Trụ sở:' : 'Address:', c.address || ''),
         row(vi ? 'Người đại diện theo pháp luật:' : 'Legal representative:', c.rep || (vi ? 'đang bổ sung' : 'to be added')), row(vi ? 'Đường dây nóng:' : 'Hotline:', el('a', { href: 'tel:' + String(c.phone || '').replace(/\s/g, '') }, c.phone || '')))]; };
 
     /* ---------- permissions: two (three) needed to learn, five that are not. Nothing is ticked in advance ---------- */
     const tick = (id, on, vi, en, ...more) => { const c = el('input', { type: 'checkbox', id }); c.checked = !!on; return [c, el('label', { class: 'check' }, c, el('span', {}, ...bi(vi, en), ...more))]; };
-    const link = (r, vi, en) => el('a', { href: '#' + r, target: '_blank' }, VI ? vi : `${vi} (${en})`);
+    const link = (r, vi, en) => el('a', { href: '#' + r, target: '_blank' }, t2(vi, en));
     function agreeForm({ self, was = {} }) {
       const box = {}, need = [];
       const add = (k, id, vi, en, ...more) => { const [c, l] = tick(id, was[k], vi, en, ...more); box[k] = c; need.push(l); };
@@ -205,15 +204,15 @@
       const l = learner(), end = new Date(); end.setMonth(end.getMonth() + (term === '12m' ? 12 : 6)); const [c, lab] = tick('orderAgree', false, 'Tôi đồng ý với đơn hàng này, với Điều khoản, Giá và thanh toán, Đổi gói và hoàn tiền, và đồng ý trả trước học phí của cả thời hạn.', 'I agree to this order, to the Terms, Prices and payment, and Changes and refunds, and to paying for the whole length in advance.',
         el('span', { class: 'doclinks' }, link('terms', 'Điều khoản', 'Terms'), link('payment', 'Giá và thanh toán', 'Prices and payment'), link('refund', 'Đổi gói và hoàn tiền', 'Changes and refunds')));
       const node = nt('div', { class: 'orderbox', id: 'orderBox' }, el('h3', {}, ...bi('Đơn hàng của bạn', 'Your order')), orderTable([
-        [['Dịch vụ', 'Service'], `Camday: ${courseNames(keys)}`], [['Học sinh', 'Learner'], l.nickname || ''], [['Thời hạn', 'Length'], TERMS[term][VI ? 0 : 1]], [['Ngày bắt đầu', 'First day'], t2(`khi tiền về (hôm nay là ${date(new Date())})`, 'when the money arrives')], [['Ngày hết hạn', 'Last day'], t2(`dự kiến ${date(end)}`, 'expected')],
-        [['Cách cung cấp', 'Delivered'], t2('học trực tuyến tại camday.academy, mở ngay khi tiền về', 'online, open as soon as the money arrives')], [['Ưu đãi', 'Offer'], offer || t2('không có', 'none')], [['Giá trước thuế', 'Price before tax'], vnd(base)], [[`Thuế GTGT ${vatPct}%`, 'Tax'], vnd(vat)], [['Tổng phải trả', 'Total'], el('b', { id: 'orderTotal' }, vnd(base + vat))], [['Thanh toán', 'Payment'], t2('chuyển khoản VietQR qua payOS, một lần, không tự gia hạn', 'bank transfer by VietQR through payOS, once, no renewal')]]),
+        [['Dịch vụ', 'Service'], `Camday: ${courseNames(keys)}`], [['Học sinh', 'Learner'], l.nickname || ''], [['Thời hạn', 'Length'], TERMS[term][VI ? 0 : 1]], [['Ngày bắt đầu', 'First day'], t2(`khi tiền về (hôm nay là ${date(new Date())})`, `when the money arrives (today is ${date(new Date())})`)], [['Ngày hết hạn', 'Last day'], t2(`dự kiến ${date(end)}`, `about ${date(end)}`)],
+        [['Cách cung cấp', 'Delivered'], t2('học trực tuyến tại camday.academy, mở ngay khi tiền về', 'online, open as soon as the money arrives')], [['Ưu đãi', 'Offer'], offer || t2('không có', 'none')], [['Giá trước thuế', 'Price before tax'], vnd(base)], [[`Thuế GTGT ${vatPct}%`, `VAT ${vatPct}%`], vnd(vat)], [['Tổng phải trả', 'Total'], el('b', { id: 'orderTotal' }, vnd(base + vat))], [['Thanh toán', 'Payment'], t2('chuyển khoản VietQR qua payOS, một lần, không tự gia hạn', 'bank transfer by VietQR through payOS, once, no renewal')]]),
         back ? el('div', { class: 'btnrow' }, el('button', { class: 'btn small ghost', type: 'button', id: 'orderEdit', onclick: back }, ...bi('Sửa Stage, môn hoặc thời hạn', 'Change Stage, subjects or length'))) : null, lab);
       return { node, ok: () => c.checked, box: c, order: { version: VERSION, base, vat, total: base + vat } };
     }
     const orderTable = rows => el('table', { class: 'legaltab ordertab' }, ...rows.map(([[vi, en], v]) => el('tr', {}, el('th', { scope: 'row' }, ...bi(vi, en)), el('td', {}, v))));
     async function ordersCard() {
       const l = learner(), box = nt('section', { class: 'card', id: 'ordersCard' }, el('h2', {}, ...bi('Đơn hàng và hợp đồng', 'Orders and contracts'))); let rows = []; try { rows = await Backend.orders(l.id); } catch (e) { }
-      box.append(rows.length ? el('ul', { class: 'orderlist' }, ...rows.map(o => el('li', {}, el('span', {}, el('b', {}, courseNames(o.stages)), ` · ${(TERMS[o.term] || TERMS['6m'])[VI ? 0 : 1]} · ${vnd(Number(o.amount))}`, el('br'), el('small', { class: 'muted' }, `${t2('Mã đơn', 'Order')} ${o.ord} · ${date(o.at)} · `, o.paid_at ? t2(`đã trả, học đến ${date(o.ends)}`, 'paid') : t2('chưa trả tiền', 'not paid'))), el('a', { class: 'btn small', href: '#contract-' + o.ord }, ...(o.paid_at ? bi('Xem hợp đồng', 'Contract') : bi('Xem đơn hàng', 'Order'))))))
+      box.append(rows.length ? el('ul', { class: 'orderlist' }, ...rows.map(o => el('li', {}, el('span', {}, el('b', {}, courseNames(o.stages)), ` · ${(TERMS[o.term] || TERMS['6m'])[VI ? 0 : 1]} · ${vnd(Number(o.amount))}`, el('br'), el('small', { class: 'muted' }, `${t2('Mã đơn', 'Order')} ${o.ord} · ${date(o.at)} · `, o.paid_at ? t2(`đã trả, học đến ${date(o.ends)}`, `paid, open until ${date(o.ends)}`) : t2('chưa trả tiền', 'not paid'))), el('a', { class: 'btn small', href: '#contract-' + o.ord }, ...(o.paid_at ? bi('Xem hợp đồng', 'Contract') : bi('Xem đơn hàng', 'Order'))))))
         : el('p', { class: 'muted' }, ...bi('Chưa có đơn hàng nào.', 'No orders yet.')));
       return box;
     }
@@ -224,12 +223,12 @@
       const paper = el('article', { class: 'card legal contract', id: 'contract', lang: 'vi' }, el('h1', {}, o.paid_at ? 'Hợp đồng cung cấp dịch vụ học trực tuyến' : 'Đơn hàng chưa thanh toán'), el('p', {}, `Số ${o.ord}. ` + (o.paid_at ? `Giao kết lúc ${dateTime(o.paid_at)}, khi Camday nhận đủ tiền.` : `Đặt lúc ${dateTime(o.at)}. Hợp đồng chỉ được giao kết khi Camday nhận đủ tiền.`)),
         el('h2', {}, 'Bên cung cấp dịch vụ'), el('p', {}, `${c.name || ''}. Mã số thuế ${c.taxId || ''}. Trụ sở: ${c.address || ''}. Điện thoại ${c.phone || ''}, email ${c.email || ''}.${c.rep ? ` Người đại diện theo pháp luật: ${c.rep}.` : ''}`),
         el('h2', {}, 'Người mua'), el('p', {}, `${buyer.name || ''}, email ${buyer.email || ''}. Học sinh: ${l.nickname}.`),
-        el('h2', {}, 'Nội dung đơn hàng'), el('table', { class: 'legaltab ordertab' }, ...[['Dịch vụ', `Camday: ${courseNames(o.stages)}`], ['Thời hạn', (TERMS[o.term] || TERMS['6m'])[0]], ['Ngày bắt đầu', o.paid_at ? date(o.paid_at) : 'khi tiền về'], ['Ngày hết hạn', o.ends ? date(o.ends) : 'tính từ ngày tiền về'], ['Giá trước thuế', d.base != null ? vnd(d.base) : ''], ['Thuế GTGT', d.vat != null ? vnd(d.vat) : ''], ['Tổng tiền', vnd(Number(o.amount))], ['Thanh toán', 'chuyển khoản qua payOS, trả trước, không tự gia hạn'], ['Người mua đồng ý lúc', d.agreed_at ? dateTime(d.agreed_at) : ''], ['Bản điều khoản', `${d.version || ''}`]].filter(r => r[1]).map(r => el('tr', {}, el('th', { scope: 'row' }, r[0]), el('td', {}, r[1])))),
+        el('h2', {}, 'Nội dung đơn hàng'), el('table', { class: 'legaltab ordertab' }, ...[['Dịch vụ', `Camday: ${courseNames(o.stages, true)}`], ['Thời hạn', (TERMS[o.term] || TERMS['6m'])[0]], ['Ngày bắt đầu', o.paid_at ? date(o.paid_at) : 'khi tiền về'], ['Ngày hết hạn', o.ends ? date(o.ends) : 'tính từ ngày tiền về'], ['Giá trước thuế', d.base != null ? vnd(d.base) : ''], ['Thuế GTGT', d.vat != null ? vnd(d.vat) : ''], ['Tổng tiền', vnd(Number(o.amount))], ['Thanh toán', 'chuyển khoản qua payOS, trả trước, không tự gia hạn'], ['Người mua đồng ý lúc', d.agreed_at ? dateTime(d.agreed_at) : ''], ['Bản điều khoản', `${d.version || ''}`]].filter(r => r[1]).map(r => el('tr', {}, el('th', { scope: 'row' }, r[0]), el('td', {}, r[1])))),
         ...['terms', 'payment', 'refund', 'privacy'].flatMap(k => [el('h1', { class: 'part' }, D.pages[k][0]), ...sections(D.pages[k])]));
       const save = async () => { const html = `<!doctype html><html lang="vi"><meta charset="utf-8"><title>Hợp đồng Camday ${o.ord}</title><style>body{font:16px/1.55 system-ui,Arial,sans-serif;max-width:780px;margin:32px auto;padding:0 16px;color:#111}h1{font-size:24px}h2{font-size:18px;margin:18px 0 4px}h1.part{margin-top:40px;border-top:1px solid #999;padding-top:20px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:6px 9px;text-align:left;vertical-align:top}</style>${paper.innerHTML}</html>`;
         await Core.saveFile(`Hop-dong-Camday-${o.ord}.html`, new Blob([html], { type: 'text/html;charset=utf-8' })); };
       m.append(nt('div', { class: 'btnrow noprint', id: 'contractBar' }, el('a', { class: 'btn ghost', href: '#settings' }, ...bi('← Cài đặt', 'Settings')), el('button', { class: 'btn primary', type: 'button', id: 'contractSave', onclick: save }, ...bi('Tải về', 'Download')), el('button', { class: 'btn', type: 'button', id: 'contractPrint', onclick: () => window.print() }, ...bi('In hoặc lưu PDF', 'Print or save as PDF')),
-        o.paid_at ? el('button', { class: 'btn', type: 'button', id: 'contractAsk', onclick: () => ask(o, u) }, ...bi('Đổi gói hoặc hoàn tiền', 'Change plan or refund')) : null),
+        o.paid_at ? el('button', { class: 'btn', type: 'button', id: 'contractAsk', onclick: () => ask(o, u) }, ...bi('Đổi gói hoặc hoàn tiền', 'Change plan or refund')) : null), VI ? '' : nt('p', { class: 'muted noprint' }, 'The contract is in Vietnamese: that version applies.'),
         u ? nt('p', { class: 'banner info noprint', id: 'contractLeft' }, ...bi(`Gói dài ${u.all} ngày, còn ${u.left} ngày. Nếu dừng hôm nay trong trường hợp được hoàn, phần chưa dùng tạm tính là ${vnd(u.back)}.`, `The plan lasts ${u.all} days, ${u.left} are left. If it stopped today in a case that is refunded, the unused part is about ${vnd(u.back)}.`)) : '', nt('div', {}, paper)); if (m.isConnected) document.body.classList.add('ct-print');   // as PRINT-IOS-01 in app.js
     }
     // n working days ahead, weekends left out. shortcut: public holidays are not known here, so the text says so
@@ -239,7 +238,7 @@
       modal(t2('Đổi gói hoặc hoàn tiền', 'Change plan or refund'), nt('div', { class: 'form' }, el('p', { class: 'muted' }, ...(early ? bi('Khoá học mở chưa quá 7 ngày: bạn được đổi một lần sang Stage, môn hoặc thời hạn khác.', 'The course opened less than 7 days ago: you may change once to another Stage, subject or length.') : bi('Đã quá 7 ngày đổi gói. Camday vẫn xem các trường hợp hoàn tiền trong chính sách.', 'The 7 days for changing are over. Camday still looks at the cases in the refund policy.'))),
         field(t2('Bạn muốn', 'You want to'), kind), field(t2('Lý do, hoặc gói bạn muốn đổi sang', 'The reason, or the plan you want'), why), e), [{ t: t2('Thôi', 'Cancel'), cls: 'ghost' }, { t: t2('Gửi yêu cầu', 'Send'), cls: 'primary', on: async () => {
         if (why.value.trim().length < 3) { e.textContent = t2('Hãy viết một câu ngắn.', 'Please write a short sentence.'); return true; }
-        try { const r = await Backend.report({ learnerId: learner().id, kind: 'refund', message: `Đơn ${o.ord} · ${kind.value} · ${courseNames(o.stages)} · ${o.term} · ${vnd(Number(o.amount))} · còn ${u.left}/${u.all} ngày, tạm tính ${vnd(u.back)} · ${why.value.trim()}`.slice(0, 2000) }); receipt(r, 'refund'); } catch (x) { e.textContent = say(x); return true; } } }]);
+        try { const r = await Backend.report({ learnerId: learner().id, kind: 'refund', message: `Đơn ${o.ord} · ${kind.value} · ${courseNames(o.stages, true)} · ${o.term} · ${vnd(Number(o.amount))} · còn ${u.left}/${u.all} ngày, tạm tính ${vnd(u.back)} · ${why.value.trim()}`.slice(0, 2000) }); receipt(r, 'refund'); } catch (x) { e.textContent = say(x); return true; } } }]);
     }
     // the number of a request and the day it is answered by (contact page: how long it takes)
     const DUE = { refund: [2, 5], complaint: [2, 7], privacy: [2, 0], billing: [1, 1] };

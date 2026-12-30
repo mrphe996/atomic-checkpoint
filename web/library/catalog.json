@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29",
+ "generated": "2026-12-30",
  "layers": [
   "bg",
   "char",
@@ -31269,6 +31269,266 @@
    ],
    "animated": true,
    "use": "Art.svg('mathlonger', size)"
+  },
+  {
+   "id": "art/earth",
+   "kind": "asset",
+   "set": "art",
+   "name": "earth",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('earth', size)"
+  },
+  {
+   "id": "art/heartorgan",
+   "kind": "asset",
+   "set": "art",
+   "name": "heartorgan",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('heartorgan', size)"
+  },
+  {
+   "id": "art/plantwhole",
+   "kind": "asset",
+   "set": "art",
+   "name": "plantwhole",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('plantwhole', size)"
+  },
+  {
+   "id": "art/beaker",
+   "kind": "asset",
+   "set": "art",
+   "name": "beaker",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('beaker', size)"
+  },
+  {
+   "id": "art/flask",
+   "kind": "asset",
+   "set": "art",
+   "name": "flask",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('flask', size)"
+  },
+  {
+   "id": "art/bunsen",
+   "kind": "asset",
+   "set": "art",
+   "name": "bunsen",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('bunsen', size)"
+  },
+  {
+   "id": "art/kettle",
+   "kind": "asset",
+   "set": "art",
+   "name": "kettle",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('kettle', size)"
+  },
+  {
+   "id": "art/wateringcan",
+   "kind": "asset",
+   "set": "art",
+   "name": "wateringcan",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('wateringcan', size)"
+  },
+  {
+   "id": "art/ramp",
+   "kind": "asset",
+   "set": "art",
+   "name": "ramp",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('ramp', size)"
+  },
+  {
+   "id": "art/sack",
+   "kind": "asset",
+   "set": "art",
+   "name": "sack",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('sack', size)"
+  },
+  {
+   "id": "art/zipbag",
+   "kind": "asset",
+   "set": "art",
+   "name": "zipbag",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('zipbag', size)"
+  },
+  {
+   "id": "art/matchstick",
+   "kind": "asset",
+   "set": "art",
+   "name": "matchstick",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('matchstick', size)"
+  },
+  {
+   "id": "art/pendulum",
+   "kind": "asset",
+   "set": "art",
+   "name": "pendulum",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('pendulum', size)"
+  },
+  {
+   "id": "art/spinner",
+   "kind": "asset",
+   "set": "art",
+   "name": "spinner",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('spinner', size)"
+  },
+  {
+   "id": "art/pine",
+   "kind": "asset",
+   "set": "art",
+   "name": "pine",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('pine', size)"
+  },
+  {
+   "id": "art/pumpkin",
+   "kind": "asset",
+   "set": "art",
+   "name": "pumpkin",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('pumpkin', size)"
+  },
+  {
+   "id": "art/flute",
+   "kind": "asset",
+   "set": "art",
+   "name": "flute",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('flute', size)"
+  },
+  {
+   "id": "art/periscope",
+   "kind": "asset",
+   "set": "art",
+   "name": "periscope",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('periscope', size)"
+  },
+  {
+   "id": "art/asteroid",
+   "kind": "asset",
+   "set": "art",
+   "name": "asteroid",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('asteroid', size)"
+  },
+  {
+   "id": "art/holecard",
+   "kind": "asset",
+   "set": "art",
+   "name": "holecard",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('holecard', size)"
   },
   {
    "id": "art/arrowleft",

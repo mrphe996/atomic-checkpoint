@@ -56,8 +56,8 @@
       const enr = o.enrolments || {}, roles = o.by_role || {}, waiting = (reps || []).filter(x => x.kind === 'billing' && x.status === 'open' && /^VietQR: /.test(x.message || '')).length;
       const maxD = Math.max(1, ...(o.signups_14d || []).map(d => d.n));
       return [
-        waiting ? el('div', { class: 'banner adv', id: 'adPayWait', role: 'status' }, el('b', {}, `${waiting} chuyển khoản đang chờ xác nhận. `), 'Đối chiếu với tài khoản ngân hàng rồi mở khoá học. ',
-          el('button', { class: 'btn small primary', type: 'button', onclick: () => { A.tab = 'reports'; render(); } }, 'Xem')) : null,
+        waiting ? el('div', { class: 'banner adv', id: 'adPayWait', role: 'status' }, el('b', {}, `${waiting} bank transfer${waiting === 1 ? '' : 's'} waiting. `), 'Compare with the bank account, then open the course. ',
+          el('button', { class: 'btn small primary', type: 'button', onclick: () => { A.tab = 'reports'; render(); } }, 'See them')) : null,
         el('div', { class: 'adstats' }, stat(o.accounts, `accounts · ${roles.student || 0} students · ${roles.parent || 0} parents · ${(roles.marker || 0) + (roles.admin || 0)} staff`, null),
           stat(o.learners, `learners · ${o.testers} testers`), stat(o.active_7d, `active learners (7 days) · ${o.active_30d} in 30 days`), stat(o.attempts_7d, `tests submitted (7 days) · ${o.attempts_total} total`),
           stat(o.pending_marking, 'waiting to be marked', '#staff'), stat(o.open_reports, 'open question reports'), stat(o.certificates, 'certificates issued'), stat(o.disabled, 'accounts switched off'),
@@ -310,9 +310,9 @@
     function payBtn(x) {
       const m = String(x.message || '').match(/^VietQR: CAMDAY \w+((?: \d{1,2})+)( 12M)? · ([\d.,]+đ)/); if (x.kind !== 'billing' || x.status !== 'open' || !m || !(x.learner_id || x.learnerId)) return null;
       const stages = m[1].trim().split(' ').map(Number), term = m[2] ? '12m' : '6m', amount = m[3];   // " 12M" in the transfer note = the 1-year plan (with Tutor)
-      return el('div', { class: 'btnrow' }, el('button', { class: 'btn small primary', type: 'button', 'data-pay': String(x.id), onclick: () => modal('Tiền đã về? Mở khoá học',
-        `Chỉ bấm khi tài khoản ngân hàng đã nhận ${amount} với nội dung ${m[0].split(' · ')[0].slice(8)}. Mở: ${stages.map(courseName).join(', ')} · ${term === '12m' ? 'gói 1 năm (có Tutor)' : 'gói 6 tháng'}. Học viên nhận e-mail báo.`,
-        [{ t: 'Huỷ', cls: 'ghost' }, { t: 'Đã nhận tiền – mở khoá', cls: 'primary', on: () => busy(() => B().confirmPayment(x.id, stages, amount, term), 'Đã mở khoá học').then(() => render()) }]) }, 'Tiền đã về – mở khoá'));
+      return el('div', { class: 'btnrow' }, el('button', { class: 'btn small primary', type: 'button', 'data-pay': String(x.id), onclick: () => modal('Is the money there? Open the course',
+        `Only when the bank account has received ${amount} with the note ${m[0].split(' · ')[0].slice(8)}. Opens: ${stages.map(courseName).join(', ')} · ${term === '12m' ? '1 year, with Tutor' : '6 months'}. The learner gets an e-mail.`,
+        [{ t: 'Cancel', cls: 'ghost' }, { t: 'Money received – open', cls: 'primary', on: () => busy(() => B().confirmPayment(x.id, stages, amount, term), 'Course opened').then(() => render()) }]) }, 'Money received – open the course'));
     }
 
     /* ---------- announcements ---------- */

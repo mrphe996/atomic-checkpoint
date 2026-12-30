@@ -379,7 +379,7 @@ ROWS = [
     ("The lesson notes, words to know and practice on paper.", "Bài đọc, từ cần nhớ và bài luyện trên giấy.", "ملاحظات الدروس وكلمات للحفظ وتدريب على الورق.", "पाठ के नोट्स, ज़रूरी शब्द और काग़ज़ पर अभ्यास।", "课程讲义、重点词汇和纸面练习。"),
     ("The key ideas, methods and worked examples of every section.", "Ý chính, cách làm và ví dụ mẫu của mọi phần.", "الأفكار الأساسية والطرق والأمثلة المحلولة لكل قسم.", "हर भाग के मुख्य विचार, तरीके और हल किए उदाहरण।", "每节的要点、方法和例题。"),
     ("The key ideas of each video, the key words and “Think first” questions.", "Ý chính của từng video, từ khoá và câu hỏi “Nghĩ trước”.", "الأفكار الأساسية لكل فيديو والكلمات المهمة وأسئلة «فكّر أولًا».", "हर वीडियो के मुख्य विचार, मुख्य शब्द और “पहले सोचें” प्रश्न।", "每个视频的要点、关键词和“先想一想”问题。"),
-    ("This film did not load.", "Phim này chưa tải được.", "لم يُحمَّل هذا الفيلم.", "यह फ़िल्म लोड नहीं हुई।", "影片未能加载。"),
+    ("This film did not load.", "Video này chưa tải được.", "لم يُحمَّل هذا الفيلم.", "यह फ़िल्म लोड नहीं हुई।", "影片未能加载。"),
     ("From the lesson {} video · {}:{}–{}:{}", "Trích video bài {} · {}:{}–{}:{}", "من فيديو الدرس {} · {}:{}–{}:{}", "पाठ {} के वीडियो से · {}:{}–{}:{}", "选自第 {} 课视频 · {}:{}–{}:{}"),
     ("Competition-style papers for able mathematicians, with full solutions.", "Đề kiểu thi học sinh giỏi, có lời giải đầy đủ.", "أوراق بأسلوب المسابقات للمتميزين في الرياضيات، مع حلول كاملة.", "गणित में तेज़ बच्चों के लिए प्रतियोगिता जैसे पेपर, पूरे हल के साथ।", "面向数学能力较强学生的竞赛风格试卷，附完整解答。"),
     ("Map of {t}, one unit at a time", "Bản đồ {}, mỗi lần một unit", "خريطة {}، وحدة واحدة في كل مرة", "{} का नक्शा, एक बार में एक यूनिट", "{} 地图，每次一个单元"),

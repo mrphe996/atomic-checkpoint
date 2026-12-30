@@ -37,3 +37,24 @@ test('the words of Science 3-6 find the drawing they name (vocab-art.js: a sieve
   for (const [k, e] of words) { const n = g.CamVocabArt.SCI[g.CamVocabArt.key(k)]; if (n) assert.equal(e, '@' + n, k); }
   assert.ok(['pour', 'vinegar', 'juice', 'oil', 'card'].every(k => ['cardboard', k].includes(g.CamVocabArt.SCI[k])) && words.length > 100, String(words.length));
 });
+
+test('no question a learner sees has one small icon in an empty box, which looked like a picture that did not load (EMPTY-PIC-01); a scene names a place and drawings that exist, and is printed without its ground', () => {
+  const g = vm.createContext({ console }); g.window = g; vm.runInContext('globalThis.window = globalThis', g);
+  for (const [, a] of fs.readFileSync('web/index.html', 'utf8').matchAll(/src="((?:art|figures)[\w-]*)\.js"/g)) vm.runInContext(fs.readFileSync(`web/${a}.js`, 'utf8'), g);
+  const icon = [], lost = [], look = (o, id) => { if (Array.isArray(o)) return o.forEach(x => look(x, id)); if (!o || typeof o !== 'object') return; id = o.id || id; const f = o.fig;
+    if (f && f.kind === 'sciCards' && (f.cards || []).length === 1) icon.push(id);
+    if (f && f.kind === 'scene' && f.of) { const s = g.AtomicFig.get('scene', f).svg; if (!s.includes('class="scbg"') || />@/.test(s) || f.of.length > 3) lost.push(id); }
+    for (const [k, v] of Object.entries(o)) if (!['reserve', 'retired'].includes(k)) look(v, id); };
+  for (const f of fs.readdirSync(W)) if (/^stage\d+-unit\d+\.json$/.test(f)) look(J(W + f), f);
+  assert.deepEqual(icon, []); assert.deepEqual(lost, []);
+  assert.match(fs.readFileSync('web/styles.css', 'utf8'), /\.a4 \.scbg\{display:none\}/);   // printed sheets stay white
+});
+
+test('a library picture that did not come over a weak connection is asked for again, and is never kept as an empty box (FIG-RETRY-01)', async () => {
+  let asked = 0, bad = 2; const g = vm.createContext({ console, setTimeout: f => f(), fetch: async () => { asked++; if (asked <= bad) throw new TypeError('Failed to fetch'); return { ok: true, text: async () => '<svg id="ok"></svg>' }; } });
+  vm.runInContext('globalThis.window = globalThis', g); for (const f of ['figures', 'figures6']) vm.runInContext(fs.readFileSync(`web/${f}.js`, 'utf8'), g);
+  const F = g.AtomicFig.F, f = 'sc7/0123456789ab';
+  assert.equal(await F.vfig.load(f), '<svg id="ok"></svg>'); assert.equal(asked, 3); await F.vfig.load(f); assert.equal(asked, 3);   // kept once it is there
+  assert.match(F.vfig({ f }).svg, /<svg id="ok">/);
+  asked = 0; bad = 1e9; assert.equal(await F.vfig.load('sc7/ffffffffffff'), ''); const n = asked; bad = 0; assert.equal(await F.vfig.load('sc7/ffffffffffff'), '<svg id="ok"></svg>'); assert.ok(n > 1 && n < 9 && asked === n + 1);
+});

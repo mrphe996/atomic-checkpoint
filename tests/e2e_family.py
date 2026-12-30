@@ -18,6 +18,7 @@ def fresh(b, payos=False, **kw):
     ctx = b.new_context(viewport={'width': 390, 'height': 844} if os.environ.get('PHONE') else {'width': 1180, 'height': 900}, reduced_motion='reduce', **kw); pg = ctx.new_page(); pg.errs = []
     pg.on('pageerror', lambda e: pg.errs.append(str(e)))
     if payos: ctx.route('**/config.js', lambda r: r.fulfill(content_type='text/javascript', body=r.fetch().text() + "\nATOMIC_CONFIG.payos = true; ATOMIC_CONFIG.vietqr = Object.assign(ATOMIC_CONFIG.vietqr || {}, { course: 1250000, bundle: 2990000, vat: 10, off12: 30 });"))
+    pg.add_init_script("try { localStorage.setItem('camday.lang', 'vi') } catch (e) { }")   # the English page: tests/e2e_lang.py
     pg.goto(B + '?reset=1#signup'); return pg
 def signup(pg, email, years, *opts, who='parent', stage=7):
     account(pg, 'Trần Thị Mai' if who == 'parent' else 'Lê Minh Cam', email, who)
@@ -73,7 +74,7 @@ with sync_playwright() as p:
     pg.wait_for_selector('#ch-ai_text:checked'); pg.click('#ch-ai_text'); pg.wait_for_function("!Core.may('ai_text')"); ok(not pg.query_selector('.modal'), 'off at once, no code')
     pg.wait_for_selector('#ch-weekly_report:checked'); pg.click('#ch-weekly_report'); pg.wait_for_function("!Core.may('weekly_report')"); pg.wait_for_timeout(200); ok(learner(pg)['parent_email'] is None and not learner(pg)['report_weekly'], 'no reports: no address kept for them'); ok(pg.query_selector('#reportLink') is None and pg.evaluate("h => Backend.reportView(h.slice(8))", href) is None, 'and the link is dead'); p2.context.close()
     ok(pg.query_selector('#setBoard').is_disabled(), 'the child cannot show the nickname without the parent')
-    pg.click('#choiceLog summary'); log = pg.inner_text('#choiceLog'); ok('Learner · The child says yes: đồng ý / yes' in log and 'Parent · Study reports for the parent: đồng ý / yes' in log, 'the log says who chose what'); ok(pg.evaluate('ATOMIC_CONFIG.legalVersion') in log, 'and for which version')
+    pg.click('#choiceLog summary'); log = pg.inner_text('#choiceLog'); ok('Học sinh · Con đồng ý: đồng ý' in log and 'Cha mẹ · ' in log and 'yes' not in log, 'the log says who chose what'); ok(pg.evaluate('ATOMIC_CONFIG.legalVersion') in log, 'and for which version')
     ok(not pg.errs, 'no page errors ' + str(pg.errs[:2])); pg.context.close()
 
     # 6: the parent decides alone
@@ -105,7 +106,7 @@ with sync_playwright() as p:
     ok(U(1375000, '2027-01-01T10:00', '2027-07-02T10:00', '2027-03-02T23:59') == {'all': 182, 'left': 122, 'back': 922000}, 'unused part: the example of the policy'); ok(U(1375000, '2027-01-01', '2027-07-02', '2027-01-01T08:00')['back'] == 1375000 and U(1375000, '2027-01-01', '2027-07-02', '2027-09-01')['back'] == 0, 'first day: all of it; after the end: nothing')
     ok(not pg.errs, 'no page errors ' + str(pg.errs[:2])); pg.context.close()
 
-    # policy pages: Vietnamese first, English one press away; every inner link leads somewhere
+    # policy pages: on a Vietnamese page Vietnamese first, English one press away; every inner link leads somewhere
     pg = fresh(b)
     for r in ('terms', 'payment', 'refund', 'privacy', 'privacy-kids', 'cookies', 'contact'):
         go(pg, r); pg.wait_for_selector('#legalLang'); vi = pg.inner_text('h1'); shot(pg, 'legal-' + r); pg.click('#legalLang'); pg.wait_for_timeout(350); en = pg.inner_text('h1'); ok(vi != en and 'In force from' in pg.inner_text('#legalVer'), f'#{r}: {vi} / {en}'); pg.click('#legalLang'); pg.wait_for_timeout(250)
