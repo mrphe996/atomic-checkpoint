@@ -22,3 +22,8 @@ test('no question refuses its answer with the unit of its own solution', () => {
   }
   assert.ok(n > 300, `${n} asked`); assert.deepEqual(bad, []);
 });
+test('a word of the solution is no unit: "58.04 has 0 tenths", "12 a week"', () => {
+  const q = (prompt, answer, reason) => ({ id: 'w', type: 'num', prompt, answer, unit: '×', units: ['×'], bare: true, reason }), is = (x, v) => G.grade(x, { v, u: '×' }).ok;
+  const race = q('Four swimmers need 58.4 s, 58.39 s, 58.04 s and 58.415 s. Which time wins?', 58.04, '58.04 has 0 tenths, the others have 3 or 4.'); for (const v of ['58.04', '58.04 s', '58.04 seconds']) assert.ok(is(race, v), v); assert.ok(!is(race, '58.04 m'));
+  const rope = q('A climber uses 84 m of rope in 7 weeks, the same every week. How much is that?', 12, '84 ÷ 7 = 12 a week.'); for (const v of ['12', '12 m']) assert.ok(is(rope, v), v);
+});

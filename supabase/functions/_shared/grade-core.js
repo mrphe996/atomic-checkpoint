@@ -93,7 +93,7 @@
   }
   // the units that the worked solution itself writes behind the answer: "= 43 cm", "90°", "85 beats per minute" (OWN-UNIT-01)
   const ownUnits = (q, v) => new Set([...String(q.reason || '').replace(/−/g, '-').matchAll(/(^|[^\d.,/-])(-?\d+(?:[ ,]\d{3})*(?:\.\d+)?) ?(°\s?C|[°%]|[a-zµ]+[²³]?(?:\/[a-z]+[²³]?)?)((?: [a-z]+[²³]?){0,2})(?![\w²³/])/gi)]
-    .filter(m => near(Number(m[2].replace(/[ ,]/g, '')), v, 1e-9)).flatMap(m => [m[3], ...m[4].split(' ').slice(1).map((w, i, W) => `${m[3]} ${W.slice(0, i + 1).join(' ')}`)].map(unitKey))), ownUnit = (q, v, u) => ownUnits(q, v).has(unitKey(u));
+    .filter(m => near(Number(m[2].replace(/[ ,]/g, '')), v, 1e-9) && !/^has$/i.test(m[3]) && !(/^a$/i.test(m[3]) && m[4])).flatMap(m => [m[3], ...m[4].split(' ').slice(1).map((w, i, W) => `${m[3]} ${W.slice(0, i + 1).join(' ')}`)].map(unitKey))), ownUnit = (q, v, u) => ownUnits(q, v).has(unitKey(u));
   /* °C the way learners type it: "20 C", "20 ºC", "20 ℃", "20oC", "20 degrees C" (many keyboards have no ° key). Only where the question is about °C: "20 c" can be cents (MARKER-CELSIUS-01) */
   const aboutC = q => q.unit === '°C' || (/°\s*C\b|\bcelsius\b|\btemperatures?\b/i.test(q.prompt || '') && !/kelvin|\bangles?\b/i.test(q.prompt || ''));
   const signs = s => lead0(fracs(s)).replace(/℃/g, '°C').replace(/[º˚ᵒ]/g, '°').replace(/°\s+(?=C\b)/g, '°').replace(/\u2126/g, 'Ω').replace(/μ/g, 'µ');   // keyboards have more than one sign for the degree, the ohm and the micro (OHM); ½ and .48 (SHORT-NUMBER-01)
