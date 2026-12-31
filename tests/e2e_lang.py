@@ -104,6 +104,8 @@ def course(b, L):
     open_('home', '#leaveAnyway, #homeBand'); pg.query_selector('#leaveAnyway') and pg.click('#leaveAnyway'); pg.wait_for_selector('#homeBand'); english('.dr-t > b, .stamps .here small', 'the name of a lesson and of a unit on the home page'); rest('the home page')
     open_('test', '#startTest'); pg.click('#startTest'); pg.wait_for_selector('#pcSheet'); pg.wait_for_timeout(700); english('#pcSheet .qctx p, #pcSheet table.data caption, #pcSheet table.data th, #pcSheet table.data td', 'Unit Test: a table whose headings are words of the interface')
     pg.evaluate('window.rounds = 0'); pg.wait_for_timeout(3000); n = pg.evaluate('window.rounds'); ok(n <= 6, f'{L} in the exam room only the clock moves: {n} rounds in 3 s')
+    over = pg.evaluate("""t => { const w = document.createElement('div'); w.className = 'modal-bg'; w.innerHTML = '<div class="modal"><button type="button" class="mclose">x</button><h3></h3><p>.</p></div>'; const h = w.querySelector('h3'); h.textContent = t; document.body.append(w); const x = w.querySelector('.mclose').getBoundingClientRect(), r = document.createRange(), n = h.firstChild; r.setStart(n, 0); r.setEnd(n, 6); const c = r.getClientRects()[0]; w.remove(); return c.left < x.right && c.right > x.left && c.top < x.bottom; }""", 'أنشئ حسابًا لتقرأ الدرس كاملًا مع كل الأمثلة' if L == 'ar' else 'Tạo tài khoản để đọc cả bài học này')
+    ok(not over, f'{L} the close button of a window covers no letter of its title (RTL-CLOSE-01)')
     ok(not pg.errs, f'{L} no page errors {pg.errs[:2]}'); pg.context.close()
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'])

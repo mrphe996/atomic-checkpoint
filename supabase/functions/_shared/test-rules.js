@@ -95,6 +95,11 @@
     const a = Object.assign({ ts: Date.now(), answers: JSON.parse(JSON.stringify(answers)), per: r.per, auto: r.auto, pending: r.pending, status: r.pending.length ? 'pending' : 'final' }, meta);
     return a;
   }
+  /* The questions an attempt was marked on. A question can move to the other paper or be replaced later; the attempt keeps its own (AB-MOVE-01). */
+  function paperOf(papers, form, per) {
+    const now = papers[form] || [], has = q => (per || {})[q.id], no = q => +(/q(\d+)/.exec(q.id) || [0, 0])[1]; if (now.every(has)) return now;
+    const own = Object.values(papers).filter(Array.isArray).flat().filter(has); return own.length ? own.sort((a, b) => no(a) - no(b)) : now;
+  }
   /* What the learner sees after submitting: correct answers + the reasoning, item by item. */
   function solutions(paper) { return Object.fromEntries(paper.map(q => [q.id, { answer: G.answerText(q), reason: q.reason || q.model || '' }])); }
   const nextForm = n => (n % 2 === 0 ? 'A' : 'B');
@@ -110,5 +115,5 @@
   }
   const isFinal = unit => /-(final|cp)$|^ch-/.test(String(unit));   // ch-*: Maths Challenge papers
 
-  return { paperMax, bySection, PASS, MAX, UNIT_MINUTES, GRACE_S, LATE_S, sittingOpen, OPEN_UNITS, isOpen, FREE_UNITS, isFreeUnit, mayTry, running, FINAL_LEVEL, isPass, MOVE_ON, moveOn, missingForTest, pickRemediation, finalize, finalizeFinal, isFinal, mark, solutions, nextForm, pts, xpOfState, xpTotal, xpForLevel, levelOf };
+  return { paperMax, bySection, PASS, MAX, UNIT_MINUTES, GRACE_S, LATE_S, sittingOpen, OPEN_UNITS, isOpen, FREE_UNITS, isFreeUnit, mayTry, running, FINAL_LEVEL, isPass, MOVE_ON, moveOn, missingForTest, pickRemediation, finalize, finalizeFinal, isFinal, mark, paperOf, solutions, nextForm, pts, xpOfState, xpTotal, xpForLevel, levelOf };
 });

@@ -111,8 +111,8 @@
     if (q.pic) W.append(el('div', { class: 'qpic', 'aria-hidden': 'true' }, artPic(q.pic)));   // every kind of question: the word questions of ESL Stages 3–5 had a drawing that was never shown
     switch (q.type) {
       case 'mcq': case 'multi': {
-        const ids = q.options.map((_, i) => i), letters = q.options.every(o => /^[A-Z]$/.test(o.t)), multi = q.type === 'multi';
-        const order = letters ? ids.sort((a, b) => (q.options[a].t < q.options[b].t ? -1 : 1)) : q.fixed ? ids : shuffle(ids, seed);   // P, Q, R stand in the order of the picture (LETTER-ORDER-02)
+        const letters = q.options.every(o => /^[A-Z]$/.test(o.t)), multi = q.type === 'multi';
+        const order = GradeCore.optOrder(q, seed);   // P, Q, R stand in the order of the picture (LETTER-ORDER-02)
         if (multi) resp = resp || [];
         // picture questions (Primary): a big picture above, and picture cards to tap when every option has one
         const pics = q.options.every(o => o.e), own = ctx.live && letters;   // own: the answers are letters of the picture (P, Q, R), so no A, B, C stands beside them (TWO-LETTERS-01)
@@ -147,7 +147,8 @@
         inp.oninput = () => { resp.v = inp.value; changed(); nshow(); };
         const row = signs(el('div', { class: 'numrow' }, inp), GC.numForm(q) === 'standard');
         const units = q.unit === '×' ? [] : shuffle(q.units, seed + 'u').filter(Boolean);   // units: [""] is a pure number: no menu with an empty line (UNIT-EMPTY-01)
-        if (units.length) {
+        if (units.length && GC.oneUnit(q)) row[/^[$€£]$/.test(q.unit) ? 'prepend' : 'append'](en('span', { class: 'unitlbl' }, q.unit));   // a list with names of one unit only ("min", "minutes"): nothing to choose (UNIT-GIVEN-01)
+        else if (units.length) {
           const sel = el('select', { 'aria-label': 'Unit of measurement' }, el('option', { value: '' }, '– unit –'), ...units.map(u => en('option', { value: u }, u)));
           sel.value = resp.u || ''; sel.onchange = () => { resp.u = sel.value; changed(); }; row.append(sel);
         } else if (q.unit === '×' && !q.bare) row.append(el('span', { class: 'unit' }, '× (no unit)'));
@@ -309,7 +310,8 @@
         const svg = box.querySelector('svg'), plotted = svg.querySelector('.plotted'), hit = svg.querySelector('.hit');
         // a value between the lines: the point goes to the nearest crossing, and two buttons move it from there. A finger cannot tap a line that is not drawn, nor one of a hundred (GRAPH-FINE-01)
         const move = GC.between(q).map((d, k) => d || ([Wd / nx, Ht / ny][k] < 18 ? [q.x, q.y][k].step : 0)), bar = move.some(Boolean) ? el('div', { class: 'ptmove', role: 'group', 'aria-label': 'Move the last point' }) : null; let last = resp.pts[resp.pts.length - 1] || null;
-        const home = p => [q.x, q.y].map((a, k) => +(a.min + Math.round((p[k] - a.min) / a.step) * a.step).toFixed(6)).join(',');
+        // the plotted point a tap on this crossing means: the nearest one within half a square, so a point that was moved halfway between two crossings goes away from either of them (GRAPH-REMOVE-TIE-01)
+        const at = (...c) => { const d = p => Math.max(...[q.x, q.y].map((a, k) => Math.abs(p[k] - c[k]) / a.step)); return resp.pts.reduce((b, p, i) => (d(p) < 0.5001 && (b < 0 || d(p) < d(resp.pts[b])) ? i : b), -1); };
         const shift = (k, d) => { const a = [q.x, q.y][k], v = +(last[k] + d).toFixed(6), to = last.slice(); to[k] = v; if (v < a.min || v > a.max || resp.pts.some(p => p !== last && p.join(',') === to.join(','))) return; last[k] = v; draw(); changed(); };
         const moves = () => { if (!bar) return; bar.replaceChildren(el('span', {}, last ? `Last point: (${last.join(', ')})` : 'A value between the lines: tap the nearest crossing, then move the point.'),
           ...(last ? move.flatMap((d, k) => (d ? [-1, 1].map(s => el('button', { type: 'button', class: 'btn small ghost', 'data-move': 'xy'[k] + (s < 0 ? '-' : '+'), 'data-step': d, onclick: () => shift(k, s * d) }, `${'xy'[k]} ${s < 0 ? '−' : '+'} ${d}`)) : [])) : [])); };
@@ -321,7 +323,7 @@
           const c = document.createElementNS(NS, fineY ? 'ellipse' : 'circle'); c.setAttribute('cx', px(xv)); c.setAttribute('cy', py(yv));
           if (fineY) { c.setAttribute('rx', 9); c.setAttribute('ry', Ht / (2 * ny)); } else c.setAttribute('r', small ? Math.max(9, Math.min(Wd / nx, Ht / ny) / 2) : 9);
           c.setAttribute('class', 'hitc'); c.setAttribute('data-p', xv + ',' + yv);
-          c.addEventListener('click', () => { const k = xv + ',' + yv; const i2 = resp.pts.findIndex(p => home(p) === k); if (i2 >= 0) { resp.pts.splice(i2, 1); last = resp.pts[resp.pts.length - 1] || null; } else resp.pts.push(last = [xv, yv]); draw(); changed(); });
+          c.addEventListener('click', () => { const i2 = at(xv, yv); if (i2 >= 0) { resp.pts.splice(i2, 1); last = resp.pts[resp.pts.length - 1] || null; } else resp.pts.push(last = [xv, yv]); draw(); changed(); });
           hit.append(c);
         }
         // keyboard alternative

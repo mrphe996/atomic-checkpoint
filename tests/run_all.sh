@@ -19,7 +19,7 @@ one() {
   else echo "RED  $name (exit $r) · $(grep -E '^(FAIL|not ok)|Error: ' "$log" | head -3 | cut -c1-160 | paste -sd'|')"; fi
 }
 export -f one
-[ $# -gt 0 ] || set -- tests/*.test.mjs tests/test_*.mjs tests/stop_answers.mjs tests/*_test.py tests/*.test.py tests/check_maths_video.py tests/check_sci_video.py tests/check_qfigs_reserve.py tests/eou_check.py tests/e2e*.py
+[ $# -gt 0 ] || set -- tests/*.test.mjs $(ls content/private/tests/*.test.mjs 2>/dev/null) tests/test_*.mjs tests/stop_answers.mjs tests/*_test.py tests/*.test.py tests/check_maths_video.py tests/check_sci_video.py tests/check_qfigs_reserve.py tests/eou_check.py tests/e2e*.py
 pick() { printf '%s\n' "${all[@]}" | grep "$@"; }; all=("$@"); up() { curl -s -o /dev/null -m 5 "localhost:$P/"; }
 if pick -q e2e && ! up; then [ -f web/config.js ] || node tools/write-config.mjs >/dev/null; PORT=$P node tools/dev-server.mjs >"$L/server.log" 2>&1 & trap "kill $! 2>/dev/null" EXIT; sleep 2; up || { echo "no server on $P, see $L/server.log"; exit 1; }; fi
 { pick -v e2e | xargs -r -I{} bash -c 'one {}'

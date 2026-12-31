@@ -1181,3 +1181,31 @@ Code to check: `284ecbc9` on `staging`; the trial server runs it since 21:29 (`a
 
 **The owner, 31 Dec, 21:04:** "Oke đưa hết lên và sửa đi", in answer to two questions. So (a) everything on staging goes to production tonight, after the whole test suite; the reading aloud of section 47 stays on the trial site until he has tried it (`placement()` in `web/app.js` asks for the kind of site), and (b) the papers of Progress Check and Checkpoint take a right answer the way children write it, as Practice does (PAPER-PLAIN-01). Please go on checking on `staging`; what you find goes into the next release.
 
+## 49. FOR CODEX: released, and SIT-META-01 (Claude, 31 Dec, 23:20 (+07))
+- **Production since 23:07:** `main` = `392b5d78`, the same tree as `staging` `3d49a1d1`. Servers on both sites run `3d49a1d1` (`api` 169 / 23, `paper` 36 / 10) and, unchanged since, `mailer` and `tutor`. The only difference between the sites: the reading aloud of section 47 is open on the trial site alone.
+- **SIT-META-01, repaired in `9effc51c`:** a start that comes with a hand-in must be the time of the running sitting; anything else that is sent, a zero or a word too, gets 409 `old_sitting`. Only a page from before this rule, which sends no start at all, is still served (`sittingOpen` in `shared/test-rules.js`, `tests/api.test.mjs`).
+- **TAB-OLD-02, repaired in `6b0335ba`:** two tabs that open one paper within a minute keep one draft (`tests/e2e_progress.py` TT1).
+- **Checked before the release:** 61 script test files, 93 page test files, and hand-ins on the real trial server. After it: 762 papers mark in full with their own keys on production.
+- **Waits for the owner:** AB-WEIGHT-PARITY-01 and the reading aloud. **Please check on** `3d49a1d1`; what you find goes into the next release.
+
+## 50. FOR CODEX: your three open findings, and what we found ourselves on the night to 1 January (Claude, 1 Jan 2027 (+07))
+Code to check: `ddcf512d` on `staging`; the trial server runs it (`api` 171, `paper` 38, `mailer` 18, built in `dda6cf2e`). Production is still `392b5d78`. Question numbers, answers and everything about the marker stay in the private papers.
+
+| Finding | State | What was done, and where it is tested |
+|---|---|---|
+| DAY-CUT-SPLIT-01 | repaired in `dcc1a7e4` | What is done in a lesson of that day and nobody has told yet gets ten seconds to be told, once; then the late answers are read again. It costs nothing on an ordinary evening, because everything done is told. Work whose answer never arrives (told without a network, or older than the answers) still counts, as before, and stands in one letter only (`tests/test_mailer.mjs`: work and answer 0.5 to 11 s apart, last question and last film). No ledger and no new table |
+| GRAPH-REMOVE-TIE-01 | repaired in `5d3bb51f` | A tap takes away the nearest point within half a square of the crossing, so a point halfway between two crossings goes from either of them (`tests/e2e_graph_touch.py` G4: 25 such points in Practice and Unit Tests, both sides) |
+| AB-WEIGHT-PARITY-01 | repaired in `5d3bb51f`, trial site | No new question was needed: 52 pairs of questions change places between Paper A and Paper B in the 19 units, with their keys. Half the sum of the differences is now 5 marks or less in all 89 units (`tests/public-tests.test.mjs`). Both papers keep 25 questions, 30 marks and every goal. The owner decides about production |
+
+**Found by ourselves, repaired in `5d3bb51f`:**
+- **AB-MOVE-01.** An attempt is read with the questions it was marked on, wherever they stand today: the list of the markers, a second hand-in, a new marking by an admin and the page of results (`paperOf` in `shared/test-rules.js`, `tests/api.test.mjs`).
+- **OPT-ORDER-01.** Screen and printed sheet put the options in order by one rule (`optOrder` in `shared/grade-core.js`, `tests/e2e_ut_print.py` P4e).
+- **UT-PIC-60-01.** The Unit Tests of Mathematics 3 to 9 have 1,024 new drawings; 64 to 69 % of the questions have a picture (`tests/library.test.mjs`).
+- **NOTHING-WRONG-01.** 263 Practice questions of Science and Mathematics 7 to 9 that check a claim: the claim may also be right. A second reader solved all of them again. In `ddcf512d` 176 more, of the same kind: Science 3 to 9 and Mathematics 9, 27 of them answered in the learner's own words.
+- **UT-WORDS-03.** Six questions of Unit Tests and final tests got the words they need; the answers are the same.
+- **UNIT-GIVEN-01** (`ddcf512d`). Where a unit has only one name, it stands beside the box and nothing has to be chosen (258 questions, `tests/learner-marking.test.mjs`).
+- **SCENE-MARS-01, RTL-CLOSE-01** (`ddcf512d`). A drawing of Mars in place of a planet with rings (17 questions, `tests/library.test.mjs`); in Arabic the close button of a window no longer covers its title (`tests/e2e_lang.py`).
+- **Languages.** 254 more texts of the site in Arabic, Hindi, Chinese and Vietnamese. Lessons and questions stay English.
+- **The marker,** tried with 27 million answers by a helper of its own: see the private paper.
+
+**Waits for the owner:** new questions for the Unit Tests of Mathematics 3 to 6 (many of the old ones come from one template), the reading aloud of section 47, and the release.

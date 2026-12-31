@@ -127,6 +127,8 @@ ROWS = [
     ("Close the story", "Đóng câu chuyện", "أغلق القصة", "कहानी बंद करें", "关闭故事"),
     ("Story picture", "Hình câu chuyện", "صورة القصة", "कहानी का चित्र", "故事插图"),
     ("Cambridge Science", "Khoa học Cambridge", "علوم كامبريدج", "कैम्ब्रिज विज्ञान", "剑桥科学"),
+    ("Cambridge Mathematics", "Toán Cambridge", "رياضيات كامبريدج", "कैम्ब्रिज गणित", "剑桥数学"),
+    ("Cambridge English as a Second Language", "Tiếng Anh Cambridge (ESL)", "إنجليزية كامبريدج (لغة ثانية)", "कैम्ब्रिज अंग्रेज़ी (ESL)", "剑桥英语（第二语言）"),
     ("Supports the Cambridge curriculum your school teaches.", "Bám theo chương trình Cambridge mà trường của con đang dạy.", "يدعم منهج كامبريدج الذي تدرّسه مدرستك.", "आपके स्कूल में पढ़ाए जा रहे कैम्ब्रिज पाठ्यक्रम का साथ देता है।", "配合学校正在教授的剑桥课程。"),
     ("Hello, explorer! Pick your stage and let’s find out how the world works.", "Chào nhà thám hiểm! Chọn Stage của em và cùng khám phá thế giới vận hành ra sao nhé.", "مرحبًا أيها المستكشف! اختر مرحلتك ولنكتشف كيف يعمل العالم.", "नमस्ते, खोजी! अपनी स्टेज चुनो और चलो जानें दुनिया कैसे चलती है।", "你好，探险家！选好年级，一起看看世界是怎么运转的。"),
     ("Checkpoint tests", "Bài kiểm tra Checkpoint", "اختبارات Checkpoint", "Checkpoint टेस्ट", "Checkpoint 测试"),

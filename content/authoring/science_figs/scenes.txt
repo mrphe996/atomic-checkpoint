@@ -139,7 +139,7 @@ p3u03s2p04 field boy sun
 p3u03s2p05 field sun clock
 p3u03s2p08 field shadow sun
 p3u03s2p10 room dinosaur puppet
-p3u03s2p11 field clock shadow
+p3u03s2p11 field sun shadow
 p3u03s2p19 lab torch shadow ruler
 p3u03s2p20 lab ruler shadow
 p3u03s2a01 field sunset boy
@@ -762,7 +762,7 @@ p5u02s2a03 room computer quiet
 p5u02s2a04 field dog puppy
 p5u02s3p01 lab sponge brick ears
 p5u02s3p02 room ears pillow
-v2_s5u02_2_3_03 room boy microphone ears
+v2_s5u02_2_3_03 room boy loudspeaker ears
 p5u02s3p04 road window bus
 p5u02s3p05 field horn
 p5u02s3p06 room hands ears
@@ -1497,7 +1497,7 @@ p6u06s2p14 lab girl torch prism
 p6u06s2p15 field sun rainy
 p6u06s2p16 night rainy moon
 p6u06s2p17 field crown paper
-p6u06s2p18 room sun cup paper
+p6u06s2p18 room sun water paper
 p6u06s2p28 field rainbow
 p6u06s2r06 lab magnifier
 p6u06s2a02 field sun magnifier paper
@@ -2060,7 +2060,7 @@ s9u10s3r04 room icecube knees
 s9u10s3r06 field pie aluminium fabric
 s9u10s3r08 field elephant sun
 v2_s9u10_10_3_03 room computer deskfan
-s9u10s3p08 lab hotdrink stopwatch
+s9u10s3p08 lab hotdrink stopwatch | hot drink, stopwatch
 s9u10s3a03 lab computer deskfan thermometer
 s9u10s5r04 field run sun
 s9u10s5r07 field splash sun clock
@@ -2436,7 +2436,7 @@ u4s1n08 micro germs | yeast
 u4s1n10 field eagle mouse gutsmall | hawk, mouse, digests
 u4s1n11 field run lungs | after running, breathing
 u4s1a5 micro cell | cells
-u4s1n12 space rocket soil planet | space probe, soil, mars
+u4s1n12 space rocket soil mars | space probe, soil, mars
 u4s1n13 rock rock torch fizz | rock, torch, gives off carbon dioxide
 u4s1n14 field pond egg | pond, eggs
 u4s2r8 micro virus | virus
@@ -2575,7 +2575,7 @@ u6s3n10 lab bunsen | heats a
 u6s3n11 room clay oxygen particles | clay, oxygen, molecule
 u6s3n14 micro atom | atoms
 u6s3n15 micro particles atom | molecules, atom
-u6s3n17 space rocket planet | space probe, mars
+u6s3n17 space rocket mars | space probe, mars
 u6s3n18 field ball | balls, oxygen
 u6s4r6 micro atom | atoms
 u6s4n02 kitchen pot log | saucepans, wood
@@ -2777,13 +2777,14 @@ u10s2n17 snow mountain | mountain
 u10s3n03 room pencil forcemeter | pencil, force meter
 u10s3n04 road bike earth moon | bike, on earth, moon
 u10s3n08 space rocket fire | rocket, burns
-u10s3n09 space astronaut planet | astronaut, mars
+u10s3p07 space earth rocket mars | from Earth to Mars
+u10s3n09 space astronaut mars | astronaut, mars
 u10s3n10 space earth moon | on earth, moon
 u10s3n12 space earth moon planet | on earth, moon, jupiter
 u10s3n13 space moon earth | moon, on earth
 u10s3n17 space moon | moon
 u10s3n19 space moon jewellery forcemeter | moon, gold, force meter
-u10s3n20 city crane planet earth | crane, mars, on earth
+u10s3n20 city crane mars earth | crane, mars, on earth
 u10s3n21 space astronaut rock moon | astronaut, rock, moon
 u10s4n01 field skydiving | parachute
 u10s4n04 road bike | cyclist
@@ -2792,7 +2793,7 @@ u10s4n14 lab paperclip | paper clip
 u10s4n17 road car | car
 u10s4n18 lab coin | coin
 u10s4n19 sea ship | boat
-u10s4n20 space planet atmosphere earth | mars, atmosphere, than earth
+u10s4n20 space mars atmosphere earth | mars, atmosphere, than earth
 u10s4n21 soil seeds tree windy | seed, tree, windy
 u11s1n03 kitchen loaf butter | toast, butter
 u11s1n07 field run | sprints
@@ -2964,7 +2965,7 @@ u14s2n13 space moon tide | moon, tide
 u14s2n17 sea tide moon | tides, moon
 u14s2n18 sea tide moonfull | tide, full moon
 u14s2n19 sea tide moonfull | tide, full moon
-u14s2n20 space planet sea tide | mars, oceans, tides
+u14s2n20 space mars sea tide | mars, oceans, tides
 u14s3r4 room bulb ball shadow | lamp, ball, shadow
 u14s3n01 space earth shadow thesun | the earth, shadow, sun
 u14s3n02 space moon | lunar
@@ -2981,7 +2982,7 @@ u14s3n18 room bulb ball shadow | lamp, ball, shadow
 u14s3n19 space moonfull | full moon
 u14s3n20 space earth thesun | the earth, sun
 u14s3n21 space moon earth thesun | moon, the earth, sun
-u14s3n22 space planet moon thesun | mars, moon, sun
+u14s3n22 space mars moon thesun | mars, moon, sun
 u14s4n01 night telescope | telescope
 u14s4n07 space comet | comet
 u14s4n09 space planet | venus
@@ -3423,7 +3424,6 @@ s8u11s1n01 lab copperwire coin magnet | copper, coin, magnet
 s8u11s1n02 lab ironnail magnet paperclip | nail, magnet, paper clip
 s8u11s1n03 lab magnet | magnetic
 s8u11s1n04 lab magnet | magnetic
-s8u11s1n06 lab magnet compass | magnet, compasses
 s8u11s1n10 lab magnet paperclip | magnet, paper clips
 s8u11s1n11 forest compass magnet earth | compass, magnet, the earth
 s8u11s1n14 lab magnet pencil | magnets, pencil
@@ -3567,7 +3567,7 @@ s8u14s3n03 lab magnet | magnetic
 s8u14s3n04 forest compass | compass
 s8u14s3n12 space planet magnet | planet, magnetic
 s8u14s3n13 lab magnet bird sunny | magnets, pigeons, sunny
-s8u14s3n16 space astronaut satellite planet | astronauts, space station, mars
+s8u14s3n16 space astronaut satellite mars | astronauts, space station, mars
 s8u14s3n18 rock earthcore | outer core
 s8u14s3n19 space planet magnet | jupiter, magnetic
 s8u14s3n20 rock rock magnet | rocks, magnetic
@@ -3928,7 +3928,7 @@ s9u11s1n18 lab stopwatch ears | stopwatch, hearing
 s9u11s1n19 sea ship fish loudspeaker | boat, fish, sound
 s9u11s1n20 room loudspeaker log | sound, wood
 s9u11s1n21 room hammer ironnail loudspeaker | hammer, iron, sound
-s9u11s1n23 space planet atmosphere loudspeaker | mars, atmosphere, sound
+s9u11s1n23 space mars atmosphere loudspeaker | mars, atmosphere, sound
 s9u11s2r01 grid wavelength | amplitude
 s9u11s2r04 room loudspeaker guitar | sound, guitar
 s9u11s2r07 under dolphin | dolphin
@@ -4096,7 +4096,7 @@ s9u14s1n15 space asteroid endangered | asteroid, extinction
 s9u14s1n20 field ball asteroid | ball, crater
 s9u14s1n21 rock volcano wheat asteroid | volcano, crops, asteroid
 s9u14s2r01 space moon | moon
-s9u14s2n01 space planet moon | mars, moon
+s9u14s2n01 space mars moon | mars, moon
 s9u14s2n02 space moon earth | moon, than earth
 s9u14s2n03 rock rock moon | rock, moon
 s9u14s2n04 space moon | moon

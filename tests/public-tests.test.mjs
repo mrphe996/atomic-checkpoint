@@ -87,3 +87,28 @@ test('a graph task of a Unit Test can be done by touch: a press moves a point to
     const at = q.data.rows.flatMap(r => r.slice(1)).map(v => (Number(v) - q.y.min)), d = Core.between(q)[1] || q.y.step; assert.ok(at.every(v => Math.abs(v / d - Math.round(v / d)) < 1e-9), `${q.id}: ${at} by ${d}`); }
   assert.ok(n > 3, 'found: ' + n);
 });
+// the screen mixed the options of a question, the printed sheets did not (OPT-ORDER-01)
+test('options are mixed by one rule for screen and paper: letters in order, a fixed question as written, the same order each time', () => {
+  const o = t => ({ options: t.map(x => ({ t: x })) }), at = (q, s) => Core.optOrder(q, s).map(i => q.options[i].t).join('');
+  assert.equal(at(o(['R', 'P', 'Q']), 'x'), 'PQR'); assert.equal(at({ ...o(['one', 'two', 'three']), fixed: true }, 'x'), 'onetwothree');
+  const q = o(['one', 'two', 'three', 'four']), seen = [0, 0, 0, 0]; for (let i = 0; i < 400; i++) { assert.equal(at(q, 'p' + i), at(q, 'p' + i)); seen[Core.optOrder(q, 'p' + i).indexOf(0)]++; }
+  assert.ok(seen.every(n => n > 60 && n < 140), 'each place is used about equally: ' + seen);
+});
+// a learner weak in one objective could pass one paper and fail the other: 19 units asked an objective for 6 to 12 marks more in one of them (AB-WEIGHT-PARITY-01)
+test('Science and Mathematics 7 to 9: Paper A and Paper B of a unit give each objective about the same marks', () => {
+  const marks = P => P.reduce((o, q) => ({ ...o, [q.obj]: (o[q.obj] || 0) + q.pts }), {}), far = [];
+  for (const f of fs.readdirSync(DIR).filter(f => /^stage1?[789]-unit\d+\.json$/.test(f))) { const { A, B } = JSON.parse(fs.readFileSync(new URL(f, DIR), 'utf8')).tests, a = marks(A), b = marks(B);
+    const shift = Object.keys({ ...a, ...b }).reduce((s, o) => s + Math.abs((a[o] || 0) - (b[o] || 0)), 0) / 2; if (shift > 5 || A.length !== 25 || B.length !== 25) far.push(`${f}: ${shift}`); }
+  assert.deepEqual(far, []);
+});
+// an option that says that nothing is wrong was only a filler (NOTHING-WRONG-01)
+for (const [n, name] of [[17, 'Mathematics 7'], [18, 'Mathematics 8'], [19, 'Mathematics 9'], [7, 'Science 7'], [8, 'Science 8'], [9, 'Science 9']]) test(`${name}: an option that says that nothing is wrong is the right one often enough`, () => {
+  const says = /^(?:nothing is wrong|nothing:|(?:there is )?no mistake|(?:he|she|they) (?:has |have )?made no mistake|(?:he|she) is right|her line is right|his method is right|yes\b)/i, c = [0, 0];
+  for (const f of fs.readdirSync(DIR).filter(f => new RegExp(`^stage${n}-unit\\d+\\.json$`).test(f))) for (const s of JSON.parse(fs.readFileSync(new URL(f, DIR), 'utf8')).sections) for (const p of ['req', 'prac', 'more', 'adv', 'ext']) for (const q of s[p] || []) if (q.type === 'mcq') for (const o of q.options) if (says.test(o.t)) c[+!!o.ok]++;
+  assert.ok(c[0] + c[1] > 20 && c[1] >= (c[0] + c[1]) / 5, 'wrong and right: ' + c);
+});
+test('a row of squares begins with four sticks, and a sequence with two gaps tells its rule (UT-WORDS-03)', () => {
+  const off = [], walk = o => { if (!o || typeof o !== 'object') return; const p = typeof o.prompt === 'string' ? o.prompt : ''; if (/\b1 square (?:uses |needs )?(\d+)/.test(p) && !/\b1 square (?:uses |needs )?4\b/.test(p) || /☐, ☐/.test(p) && !/rule|same number|linear|each time|equally spaced/i.test(p)) off.push(o.id); Object.values(o).forEach(walk); };
+  for (const f of fs.readdirSync(DIR).filter(f => /^stage1\d-/.test(f))) walk(JSON.parse(fs.readFileSync(new URL(f, DIR), 'utf8')));
+  assert.deepEqual(off, []);
+});

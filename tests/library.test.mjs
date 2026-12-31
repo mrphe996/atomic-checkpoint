@@ -41,12 +41,12 @@ test('the words of Science 3-6 find the drawing they name (vocab-art.js: a sieve
 test('no question a learner sees has one small icon in an empty box, which looked like a picture that did not load (EMPTY-PIC-01); a scene names a place and drawings that exist, and is printed without its ground', () => {
   const g = vm.createContext({ console }); g.window = g; vm.runInContext('globalThis.window = globalThis', g);
   for (const [, a] of fs.readFileSync('web/index.html', 'utf8').matchAll(/src="((?:art|figures)[\w-]*)\.js"/g)) vm.runInContext(fs.readFileSync(`web/${a}.js`, 'utf8'), g);
-  const icon = [], lost = [], look = (o, id) => { if (Array.isArray(o)) return o.forEach(x => look(x, id)); if (!o || typeof o !== 'object') return; id = o.id || id; const f = o.fig;
+  const icon = [], lost = [], mars = [], look = (o, id) => { if (Array.isArray(o)) return o.forEach(x => look(x, id)); if (!o || typeof o !== 'object') return; id = o.id || id; const f = o.fig;
     if (f && f.kind === 'sciCards' && (f.cards || []).length === 1) icon.push(id);
-    if (f && f.kind === 'scene' && f.of) { const s = g.AtomicFig.get('scene', f).svg; if (!s.includes('class="scbg"') || />@/.test(s) || f.of.length > 3) lost.push(id); }
+    if (f && f.kind === 'scene' && f.of) { const s = g.AtomicFig.get('scene', f).svg; if (!s.includes('class="scbg"') || />@/.test(s) || f.of.length > 3) lost.push(id); if (/\bmars\b/i.test(f.t) && f.of.includes('@planet')) mars.push(id); }
     for (const [k, v] of Object.entries(o)) if (!['reserve', 'retired'].includes(k)) look(v, id); };
   for (const f of fs.readdirSync(W)) if (/^stage\d+-unit\d+\.json$/.test(f)) look(J(W + f), f);
-  assert.deepEqual(icon, []); assert.deepEqual(lost, []);
+  assert.deepEqual(icon, []); assert.deepEqual(lost, []); assert.deepEqual(mars, []);   // the planet with rings is no picture of Mars (SCENE-MARS-01)
   assert.match(fs.readFileSync('web/styles.css', 'utf8'), /\.a4 \.scbg\{display:none\}/);   // printed sheets stay white
 });
 
@@ -74,8 +74,9 @@ test('a picture that still did not come is asked for by itself although nothing 
   down = true; page.length = 0; const c = pic(); c.setAttribute('data-f', 'sc7/ffffffffffff'); look(); await rest(); await pass(3); page.length = 0; const n = asked; await pass(9); assert.equal(asked, n); assert.deepEqual([waits.size, online.size], [0, 0]);
 });
 // The owner's 60 % (10 and 30 Dec 2026) is a share of drawings: a table of numbers is no picture (PIC-TABLE-01; found by Codex). The same count as python3 tools/fig_coverage.py
-test('Practice of Science and Mathematics 3 to 9: at least 60 % of the questions have a drawing or a graph', () => {
+test('Practice of Science and Mathematics 3 to 9 and their Unit Tests: at least 60 % of the questions have a drawing or a graph', () => {
   const lib = new Set([...fs.readFileSync('web/library/usage.js', 'utf8').matchAll(/"q":"([^"]+)"/g)].map(m => m[1])), pic = q => q.fig || lib.has(q.id) || ['graph', 'label', 'sim'].includes(q.type) || (q.options || []).some(o => o && (o.e || o.fig)), low = [];
-  for (const c of [3, 4, 5, 6, 7, 8, 9, 13, 14, 15, 16, 17, 18, 19]) { const Q = J(W + `stage${c}.json`).units.filter(u => u.ready).flatMap(u => J(W + u.id + '.json').sections).flatMap(s => ['req', 'prac', 'adv', 'more', 'ext'].flatMap(k => s[k] || [])), n = Q.filter(pic).length; if (n < Q.length * .6) low.push(`stage${c}: ${n} of ${Q.length}`); }
+  for (const c of [3, 4, 5, 6, 7, 8, 9, 13, 14, 15, 16, 17, 18, 19]) { const Q = J(W + `stage${c}.json`).units.filter(u => u.ready).flatMap(u => J(W + u.id + '.json').sections).flatMap(s => ['req', 'prac', 'adv', 'more', 'ext'].flatMap(k => s[k] || [])), n = Q.filter(pic).length; if (n < Q.length * .6) low.push(`stage${c}: ${n} of ${Q.length}`);
+    const T = J(W + `stage${c}.json`).units.filter(u => u.ready).flatMap(u => Object.values(J(W + u.id + '.json').tests || {})).filter(Array.isArray).flat(), t = T.filter(pic).length; if (t < T.length * .6) low.push(`stage${c}, Unit Tests: ${t} of ${T.length}`); }   // UT-PIC-60-01
   assert.deepEqual(low, []);
 });

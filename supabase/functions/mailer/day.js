@@ -53,7 +53,7 @@ const PAPERS = [[/-final$/, 'Bài thi cuối Stage', 'End-of-stage exam'], [/-cp
 const codeOf = (unit, stage) => { const m = /^pc-(?:cp(\d)-)?(sci|mat|esl)(\d)?/.exec(unit); return m ? { sci: 0, mat: 10, esl: 20 }[m[2]] + Number(m[1] || m[3]) : /^ch-/.test(unit) ? 10 + Number(stage || 0) : Number((/^stage(\d+)-/.exec(unit) || [])[1]); };
 
 // m: a row of email_outbox → the facts of its letter; null: there is nothing to say
-export async function facts(m, rest, f) {
+export async function facts(m, rest, f, wait = ms => new Promise(r => setTimeout(r, ms))) {
   const d = m.data || {}, site = String(d.site || 'https://camday.academy').replace(/\/$/, ''), enc = encodeURIComponent;
   const pack = async u => { try { const r = await f(`${site}/content/${u}.json`, { signal: AbortSignal.timeout(8000) }); return r.ok ? await r.json() : null; } catch (e) { return null; } };   // without it the letter has the numbers and no names
   if (m.kind === 'unit_complete' && d.weak && d.weak.length) { const p = await pack(d.unit); return { ...d, weak: p ? d.weak.map(o => (p.objectives[o] || {}).t).filter(Boolean) : undefined }; }
@@ -67,10 +67,18 @@ export async function facts(m, rest, f) {
   // the saved work first, then what came after the last minute: an answer that comes in between is in the second reading (DAY-CUT-RACE-01)
   const units = Object.keys(packs), states = units.length ? Object.fromEntries((await rest(`progress?${mine}&unit=in.(${units.join(',')})&select=unit,state`)).map(p => [p.unit, p.state])) : {};
   // a letter made later than its last minute (the queue waited, or it is sent again) tells the lessons as they stood then: what the child finished after it belongs to the next letter (DAY-CUT-01)
-  const late = await rest(`events?${mine}&at=gt.${enc(d.until)}&name=in.(answer,video_complete,lesson_done)&order=at,id&select=name,props`), of = l => l.filter(e => e.name === 'answer').map(e => e.props || {});
-  const asked = new Set([...of(events), ...of(late)].map(p => p.q)), need = Object.values(packs).flatMap(p => (p ? p.sections : []).flatMap(s => s.req.map(q => q.id))).filter(id => asked.has(id));
-  const early = need.length ? (await rest(`events?${mine}&at=lte.${enc(d.from)}&name=eq.answer&props->>q=in.(${need.map(enc).join(',')})&select=props`)).map(e => e.props) : [];
-  const films = [...events, ...late].filter(e => e.name !== 'answer'), seen = films.length ? await rest(`events?${mine}&at=lte.${enc(d.until)}&name=in.(video_complete,lesson_done)&props->>sec=in.(${films.map(e => enc((e.props || {}).sec)).join(',')})&select=at,props`) : [], known = [...early, ...of(events)], told = new Set();
+  const P = l => l.map(e => e.props || {}), of = l => P(l.filter(e => e.name === 'answer')), lessons = units.flatMap(u => ((packs[u] || {}).sections || []).map(s => ({ u, s, ids: s.req.map(q => q.id) })));
+  const here = lessons.filter(l => P(events).some(p => l.ids.includes(p.q) || p.unit === l.u && p.sec === l.s.id)); let late, early, seen;   // the lessons of this day
+  // the saved work and the answer that finished it are sent apart: what is done in a lesson of this day and nobody has told yet gets ten seconds to be told (DAY-CUT-SPLIT-01)
+  const untold = ({ u, s, ids }) => { const st = states[u] || {}, told = new Set([...early, ...of(events), ...of(late)].filter(p => (p.ok || p.try > 1) && !outside(p, u)).map(p => p.q)); return ids.some(id => ((st.items || {})[id] || {}).done && !told.has(id)) || !!((st.video || {})[s.id] || {}).completed && !P([...events, ...late, ...seen]).some(p => p.unit === u && p.sec === s.id); };
+  for (const again of [true, false]) {
+    late = await rest(`events?${mine}&at=gt.${enc(d.until)}&name=in.(answer,video_complete,lesson_done)&order=at,id&select=name,props`);
+    const asked = new Set(of(late).map(p => p.q)), need = lessons.flatMap(l => l.ids.filter(id => here.includes(l) || asked.has(id))), secs = new Set([...here.map(l => l.s.id), ...P(late.filter(e => e.name !== 'answer')).map(p => p.sec)]);
+    early = need.length ? (await rest(`events?${mine}&at=lte.${enc(d.from)}&name=eq.answer&props->>q=in.(${need.map(enc).join(',')})&select=props`)).map(e => e.props) : [];
+    seen = secs.size ? await rest(`events?${mine}&at=lte.${enc(d.until)}&name=in.(video_complete,lesson_done)&props->>sec=in.(${[...secs].map(enc).join(',')})&select=at,props`) : [];
+    if (!again || !here.some(untold)) break; await wait(10000);
+  }
+  const films = [...events, ...late].filter(e => e.name !== 'answer'), known = [...early, ...of(events)], told = new Set();
   const undo = (unit, k, id, v) => { const s = states[unit]; if (s && (s[k] || {})[id]) states[unit] = { ...s, [k]: { ...s[k], [id]: { ...s[k][id], ...v } } }; };
   const had = (p, by) => seen.some(x => x.props.unit === p.unit && x.props.sec === p.sec && new Date(x.at) <= new Date(by));   // was this film at its end by then: a tab that has stood open since yesterday does not know it and writes it down again (DAY-FILM-01)
   for (const e of films) if (events.includes(e)) e.was = had(e.props || {}, d.from); else if (!had(e.props, d.until)) undo(e.props.unit, 'video', e.props.sec, { completed: false });

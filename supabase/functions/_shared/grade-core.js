@@ -9,6 +9,11 @@
   const SCOPE_COUNT = { 4: 12, 10: 5, 40: 1.25 };
   function rng(seedStr) { let h = 2166136261; for (const ch of seedStr) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; }; }
   function shuffle(arr, seed) { const r = rng(seed), a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  /* The order in which the options stand, on the screen and on paper: letters as in the alphabet, a `fixed` question as it is written, all others mixed, the same way each time (OPT-ORDER-01). */
+  function optOrder(q, seed) {
+    const ids = q.options.map((_, i) => i), t = i => q.options[i].t;
+    return ids.every(i => /^[A-Z]$/.test(t(i))) ? ids.sort((a, b) => (t(a) < t(b) ? -1 : 1)) : q.fixed ? ids : shuffle(ids, seed);
+  }
   const TYPE_VI = { steps: 'Show your working', mcq: 'Diagnostic multiple choice', multi: 'Select all that apply', num: 'Calculation', scale: 'Instrument reading', label: 'Label the diagram', order: 'Put in order', match: 'Matching', explain: 'Explain (mark scheme)', grid: 'Classification table', table: 'Data table', graph: 'Plot & read a graph', sim: 'Virtual experiment', short: 'Short answer (typed)', expr: 'Algebra (typed)', cloze: 'Complete the sentences (typed)', say: 'Say the word', repeat: 'Listen and say it', para: 'Paragraph answer' };
   const DIFF = { M: 'Medium', H: 'Hard', VH: 'Very hard' };
   const near = (a, b, tol) => Math.abs(a - b) <= Math.max(tol || 0, 1e-9 * Math.max(1, Math.abs(b)));
@@ -78,13 +83,16 @@
   const UNITW = { kilo: 'kg', kilos: 'kg', cc: 'cm³', yr: 'year', yrs: 'year', o: '°', oc: '°c', celsius: '°c', 'deg c': '°c', mps: 'm/s', um: 'µm', hectare: 'ha', hectares: 'ha', mi: 'mile', 'n m': 'nm', 'newton metres': 'nm', 'newton metre': 'nm', 'newton meters': 'nm', 'n·m': 'nm', tonne: 't', tonnes: 't', ton: 't', tons: 't', 'km per hour': 'km/h', 'kilometres per hour': 'km/h', kmh: 'km/h', kph: 'km/h', 'km/hr': 'km/h', 'm per s': 'm/s', 'metres per second': 'm/s', deg: '°', degree: '°', degrees: '°', litre: 'l', litres: 'l', liter: 'l', liters: 'l', mins: 'min', minute: 'min', minutes: 'min', hr: 'h', hrs: 'h', hour: 'h', hours: 'h', sec: 's', secs: 's', second: 's', seconds: 's', metres: 'm', metre: 'm', meters: 'm', meter: 'm', grams: 'g', gram: 'g', kilograms: 'kg', kilogram: 'kg', milligrams: 'mg', milligram: 'mg',
     centimetres: 'cm', centimetre: 'cm', centimeters: 'cm', centimeter: 'cm', millimetres: 'mm', millimetre: 'mm', millimeters: 'mm', millimeter: 'mm', kilometres: 'km', kilometre: 'km', kilometers: 'km', kilometer: 'km',
     millilitres: 'ml', millilitre: 'ml', milliliters: 'ml', milliliter: 'ml', degrees: '°', degree: '°', 'degrees c': '°c', 'degree c': '°c', 'degrees celsius': '°c', '° c': '°c', 'degrees per minute': '°c/min', 'degrees each minute': '°c/min',
-    newton: 'n', newtons: 'n', joule: 'j', joules: 'j', kilojoules: 'kj', watt: 'w', watts: 'w', kilowatts: 'kw', amp: 'a', amps: 'a', ampere: 'a', amperes: 'a', milliamps: 'ma', volt: 'v', volts: 'v', ohm: 'ω', ohms: 'ω', hertz: 'hz', decibels: 'db', pascals: 'pa', percent: '%', 'per cent': '%', bpm: 'beat/min', days: 'day', weeks: 'week', months: 'month', years: 'year' };   // spelled-out units (QA-B2-UNITW: "14.3 centimetres", "8.8 degrees" got half)
+    newton: 'n', newtons: 'n', joule: 'j', joules: 'j', kilojoules: 'kj', watt: 'w', watts: 'w', kilowatts: 'kw', amp: 'a', amps: 'a', ampere: 'a', amperes: 'a', milliamps: 'ma', volt: 'v', volts: 'v', ohm: 'ω', ohms: 'ω', hertz: 'hz', decibels: 'db', pascals: 'pa', percent: '%', 'per cent': '%', bpm: 'beat/min', days: 'day', weeks: 'week', months: 'month', years: 'year', dollar: '$', dollars: '$', euro: '€', euros: '€', pound: 'lb', pounds: 'lb', lbs: 'lb', vertex: 'corner', vertices: 'corner', 'parts per million': 'ppm' };   // spelled-out units (QA-B2-UNITW: "14.3 centimetres", "8.8 degrees" got half)
   const unitKey = s => { const k = String(s || '').trim().replace(/\s+/g, ' ').replace(/ ?\^?2$/, '²').replace(/ ?\^?3$/, '³').toLowerCase(), r = k.match(/^(.+?)(?: ?\/ ?| (?:per|each|every) )(.+)$/), p = k.match(/^(square|sq\.?|cubic) (.+)$/) || k.match(/^(?=.* (squared|cubed)$)(.+) /);
     return UNITW[k] || (r ? unitKey(r[1]) + '/' + unitKey(r[2]) : p ? unitKey(p[2]) + (p[1][0] === 'c' ? '³' : '²') : k.replace(/^([a-z][a-z ]*[a-rt-z])s(?=²?$)/, '$1')); };   // "22 pupil" = "22 pupils", "units²" = "square units"; "cm3" = "cm^3" = "cm³" = "cubic centimetres", "Litres" = "l", "g per cm³" = "g/cm³" (MARKER-PER-01)
   const family = (a, b) => CONV.find(f => a in f && b in f);
   // units a learner may type after a bare number: only the unit asked for, or, when none is asked for, one the question uses (MARKER-BAREUNIT-01)
   const PHYS = new Set('µm mm cm m km mg g kg t ha ml l mm² cm² m² km² mm³ cm³ m³ s min h day week month year n j kj w kw a ma v °c °f °c/min km/h m/s'.split(' '));
   const physKey = s => { const k = unitKey(s); return PHYS.has(k) ? k : null; };
+  // nothing is left to choose: the menu has only names of one unit ("min", "minutes"), or the question itself names the unit ("How many litres …?") (UNIT-GIVEN-01)
+  const oneUnit = q => new Set((q.units || []).filter(Boolean).map(u => unitKey(u).replace('°c', '°').replace(/^ml$/, 'cm³'))).size < 2;
+  const unitGiven = q => oneUnit(q) || promptUnits(String(q.prompt || '')).asked.has(physKey(q.unit)) || String(q.unit).length > 2 && new RegExp(`\\b(?:in|how many(?: [a-z]+){0,2}) ${esc(String(q.unit))}(?![a-z²³/])`, 'i').test(q.prompt || '');
   const UTOK = '((?:square |sq\\.? |cubic )?°?[a-zµ]+(?:\\/[a-z]+| per [a-z]+)?(?:\\^?[23²³])?)(?![a-z])';
   function promptUnits(p) {
     if (/temperature|°\s?C\b/i.test(p)) p = p.replace(/\bdegrees?\b(?: Celsius)?/gi, '°C');   // "By how many degrees does its temperature rise?": 20 °C is right (MARKER-DEGREE-01)
@@ -99,7 +107,7 @@
     .filter(m => near(Number(m[2].replace(/[ ,]/g, '')), v, 1e-9) && !/^has$/i.test(m[3]) && !(/^a$/i.test(m[3]) && m[4])).flatMap(m => [m[3], ...m[4].split(' ').slice(1).map((w, i, W) => `${m[3]} ${W.slice(0, i + 1).join(' ')}`)].map(unitKey))), ownUnit = (q, v, u) => ownUnits(q, v).has(unitKey(u));
   /* °C the way learners type it: "20 C", "20 ºC", "20 ℃", "20oC", "20 degrees C" (many keyboards have no ° key). Only where the question is about °C: "20 c" can be cents (MARKER-CELSIUS-01) */
   const aboutC = q => q.unit === '°C' || (/°\s*C\b|\bcelsius\b|\btemperatures?\b/i.test(q.prompt || '') && !/kelvin|\bangles?\b/i.test(q.prompt || ''));
-  const signs = s => lead0(fracs(s)).replace(/℃/g, '°C').replace(/[º˚ᵒ]/g, '°').replace(/°\s+(?=C\b)/g, '°').replace(/\u2126/g, 'Ω').replace(/μ/g, 'µ');   // keyboards have more than one sign for the degree, the ohm and the micro (OHM); ½ and .48 (SHORT-NUMBER-01)
+  const signs = s => lead0(fracs(s)).replace(/℃/g, '°C').replace(/[º˚ᵒ]/g, '°').replace(/°\s+(?=C\b)/g, '°').replace(/\u2126/g, 'Ω').replace(/μ/g, 'µ').replace(/(^|[^\d.,\/ ] ?)(\d+) ?(?:and|&) ?(?=\d+ ?\/ ?\d)/gi, '$1$2 ');   // keyboards have more than one sign for the degree, the ohm and the micro (OHM); ½ and .48 (SHORT-NUMBER-01); "2 and 1/2", but not "1/8 and 5/8" (MIXED-AND-01)
   const degC = s => signs(s).replace(/(\d)\s*o\s*C(?![a-z])/i, '$1 °C').replace(/(\d)\s*(?:°|deg(?:ree)?s?\.?)?\s*(?:c|celsius|celcius|centigrade)(?![a-z])/i, '$1 °C');
   /* a rate typed another way: "km per year" = "km/year", "grams per hour" = "g/h", "20 degrees a minute" where the question asks how many degrees each minute (MARKER-RATE-01) */
   const rateKey = (s, C) => { const m = String(s || '').trim().toLowerCase().replace(/\s+/g, ' ').match(/^(.+?)(?:\s*\/\s*| (?:per|an?|each|every) )(.+)$/); if (!m) return null; const a = unitKey(m[1]), b = unitKey(m[2]).replace(/([a-z]{2}[^s])s$/, '$1'); return (C && a === '°' ? '°c' : a) + '/' + b; };
@@ -157,7 +165,7 @@
     return (q.accept || []).some(a => { a = String(a); if (a[0] === '/' && a.lastIndexOf('/') > 0) return false;
       const w = pairsOf(a); if (w && t && !w.pt) { const ks = Object.keys(w); return (t.pt ? ks.join('') === 'xy' : Object.keys(t).length === ks.length) && ks.every(k => t[k] != null && near(t[k], w[k], 1e-9)); }
       if (w && w.pt && t && !t.pt) return Object.keys(t).sort().join('') === 'xy' && near(t.x, w.x, 1e-9) && near(t.y, w.y, 1e-9);   // a point "(3, 9)" also takes "x = 3, y = 9"
-      if (FORMW.test(q.prompt) || !NUMONLY.test(a) || !NUMONLY.test(txt)) return false;
+      if (FORMW.test(q.prompt) || !NUMONLY.test(a) || !NUMONLY.test(txt) || /^\s*0\d/.test(a) && !/^\s*0\d/.test(txt)) return false;
       const la = (a.match(/^\s*([a-z])\s*=/i) || [])[1], lt = (String(txt).match(/^\s*([a-z])\s*=/i) || [])[1];   // "x = 4" names a line: "y = 4" or a bare 4 is not it
       if (la && lt && la.toLowerCase() !== lt.toLowerCase()) return false; if (la && !lt && /\blines?\b|equation of/i.test(q.prompt || '')) return false;
       const u = parseNum(a), v = parseNum(txt); return u != null && v != null && near(v, u, 1e-9); });
@@ -204,7 +212,7 @@
   /* explanations are marked by key words. Three rules keep a word from scoring when the sentence takes it back; no AI (MARKER-DENY-01).
      unsure: what a learner says about not knowing is no answer. denied: "I don't think the pitch gets higher", "won't vibrate faster", "do not need enough energy".
      A point (or the word itself) that is about something NOT happening is left alone, and so is a contrast ("ice does not melt faster when it is cold"). */
-  const UNSURE = /\b(?:but |and )?I(?: am|['’]?m)(?: still)? not (?:very |really |quite |completely )?sure\b[^.!?;,]*|\b(?:but |and )?I (?:do not|don['’]?t|did not|didn['’]?t) (?:know|understand)\b(?! that)[^.!?;,]*|\bI (?:think I )?need (?:more |some )?(?:time|help)\b[^.!?;]*|\bI (?:would like|['’]d like|want|need) to check (?:the|my) answers?\b[^.!?;]*/gi;
+  const UNSURE = /\b(?:but |and )?I(?: am|['’]?m)(?: still)? not (?:very |really |quite |completely )?sure\b(?:(?! but\b)[^.!?;,])*|\b(?:but |and )?I (?:do not|don['’]?t|did not|didn['’]?t) (?:know|understand)\b(?! that)(?:(?! but\b)[^.!?;,])*|\bI (?:think I )?need (?:more |some )?(?:time|help)\b[^.!?;]*|\bI (?:would like|['’]d like|want|need) to check (?:the|my) answers?\b[^.!?;]*/gi;
   /* … nor is a sentence that only talks: "Everyone knows that", "Please help me", "I have no idea" (TALK-01). "It is an opinion" answers a question about facts and opinions, "You can see through it" one about glass */
   const TALK = new RegExp(`\\b(?:(?:everyone|everybody|we all|I) (?:just )?knows? (?:it|that|this)|(?:I|we|you) can (?:easily |clearly )?see (?:it|that|this) (?:in|on|from) (?:the|my) (?:picture|graph|table|diagram|photo|drawing|text)|(?:it|that|this)(?: is|.s) (?:(?:very |so )?easy (?:to see|for me)|a fact|common knowledge|my (?:answer|opinion)|(?:always |just )?(?:like that|how it is|the way it is))|(?:please )?help me|please|thank you|thanks|good question|(?:my|our) teacher (?:told|taught|said) (?:me|us|it|so|that|this)(?: (?:it|so|that|this))?|(?:I|we) (?:learned|learnt|did|read|found|heard) (?:it|this|that)(?: (?:in|at|on|from|with|yesterday)(?: (?:my|our|the|a))?(?: (?!because|and|but|so)\\w+)?)*|I(?: have|.ve)(?: got)? no (?:idea|clue)|I(?: am|.m) (?:very |quite )?sure(?: (?:about|of) (?:it|this|that))?|I hope (?:it|this|that)(?: is|.s) (?:right|correct)|it (?:just )?makes sense)(?=\\s*(?:$|[.,;!?)]|(?:and|but|so|because)\\b))`, 'gi');
   const quiet = (q, s) => String(s || '').replace(UNSURE, ' ').replace(TALK, m => (/fact|opinion|sure/i.test(m) && /\b(?:facts?|opinions?|sure|certain)/i.test(q.prompt) ? m : ' '));
@@ -290,6 +298,7 @@
   function states(q, t) {
     const T = tokens(stripped(t)).filter(the), no = T.some(w => /^(?:not|never|cannot|.*n't)$/.test(w)), A = [...new Set(sense(t))].filter(w => !/^(?:not|never|cannot|.*n't)$/.test(w) && (w !== 'a#' || marks(q.prompt).includes(w))); if (!A.length) return '';
     for (const c of yesno(q)) { const C = tokens(c).filter(the), W = [...new Set(sense(c))], aux = C[0]; if (!A.every(w => W.includes(w))) continue;
+      if (/^is (?:it|this|that) /.test(C.join(' ')) && !either(q, t) && T.filter(w => !/^(?:not|.*n't)$/.test(w)).join(' ').replace(/^(?:it|this|that) (?:is )?/, '') === C.slice(2).join(' ')) return no ? 'not' : 'said';   // "It is always true", "always true" answer "Is this always true?" (DECISION-IT-01)
       if (` ${T.join(' ')} `.includes(` ${C.slice(0, C.findIndex((w, i) => i && !slight(w)) + 1).join(' ')} `) || either(q, t)) return 'echo'; if (/^do|^did/.test(aux) && (!T.includes(aux) || inside(C, stripped(t))) || inside(C, stripped(t)) || T.some(w => /^[a-z]{3,}$/.test(w) && !C.includes(w) && C.some(x => root(x) === root(w)))) return no ? 'not' : 'said'; if (A.length > 1 && A.length >= 0.9 * W.length) return 'echo'; }
     return '';
   }
@@ -370,9 +379,9 @@
   const longForms = s => s.replace(/[‘’]/g, "'").replace(/\b(it|he|she|that|there|here|what|who|where)'s\b/gi, '$1 is').replace(/\bI'm\b/gi, 'I am').replace(/'re\b/gi, ' are').replace(/'ve\b/gi, ' have').replace(/'ll\b/gi, ' will');
   /* typed answers: case, spaces, punctuation and a leading "the/a/an" are ignored; a small spelling slip is accepted
      (1 letter in words of 5+ letters, 2 in words of 9+). Accepted answers starting and ending with "/" are regular expressions. */
-  const normText = s => String(s == null ? '' : s).toLowerCase().replace(/[‘’`]/g, "'").replace(/[“”]/g, '"').replace(/[−–]/g, '-').replace(/<=|=</g, '≤').replace(/>=|=>/g, '≥').replace(/₂/g, '2').replace(/₃/g, '3').replace(/₄/g, '4')
+  const normText = s => String(s == null ? '' : s).toLowerCase().replace(/^\s*\(?a\)\s*(?=\S)/, '').replace(/[‘’`]/g, "'").replace(/[“”]/g, '"').replace(/[−–]/g, '-').replace(/<=|=</g, '≤').replace(/>=|=>/g, '≥').replace(/₂/g, '2').replace(/₃/g, '3').replace(/₄/g, '4')
     .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^' + [...m].map(c => SUP[c]).join(''))   // 3⁸ = 3^8, never just 3
-    .replace(/[^a-z0-9+\-./'%°<>=≤≥≠^ ]+/g, ' ').replace(/\s*\^\s*/g, '^').replace(/\s*([<>=≤≥≠])\s*/g, ' $1 ').replace(/\s+/g, ' ').trim().replace(/ ?[.]+$/, '').replace(/^(?:the |an |a (?![a-z]$))/, '').replace(/\bpractis(?=e|ed|es|ing)/g, 'practic');   // the British verb spelling and practice/practiced are the same answer
+    .replace(/[^a-z0-9+\-./'%°<>=≤≥≠^ ]+/g, ' ').replace(/\s*\^\s*/g, '^').replace(/\s*([<>=≤≥≠])\s*/g, ' $1 ').replace(/\s+/g, ' ').trim().replace(/ ?[.]+$/, '').replace(/^(?:the |an |a (?!(?:(?:[a-z]|and) )*[a-z]$))/, '').replace(/\bpractis(?=e|ed|es|ing)/g, 'practic');   // the British verb spelling and practice/practiced are the same answer
   function lev(a, b) { // edit distance; swapping two neighbouring letters counts as one slip
     if (a === b) return 0; const m = a.length, n = b.length; if (!m || !n) return m || n; const d = Array.from({ length: m + 1 }, (_, i) => [i]);
     for (let j = 1; j <= n; j++) d[0][j] = j;
@@ -462,7 +471,7 @@
     return t.replace(/^at (?=[^a-z\d]?\d)/i, '');
   }
   // a short answer that is a number may have its unit, too: "85 bpm" (OWN-UNIT-01)
-  const inUnit = (q, t) => { const m = /^(-?\d+(?:\.\d+)?) ?([a-zµ°%][^\d]*)$/i.exec(minus(t).trim()); return !!m && (q.accept || []).some(a => NUMONLY.test(String(a)) && near(parseNum(String(a)), Number(m[1]), 1e-9)) && ownUnit(q, Number(m[1]), m[2]); };
+  const inUnit = (q, t) => { const m = /^(-?\d+(?:\.\d+)?) ?([a-zµ°%][^\d]*)$/i.exec(minus(t).trim()); return !!m && (q.accept || []).some(a => NUMONLY.test(String(a)) && near(parseNum(String(a)), Number(m[1]), 1e-9)) && (typedOk(m[1], q.accept, q.strict, true) || shortEq(q, m[1])) && ownUnit(q, Number(m[1]), m[2]); };
   const core = (t, fits) => { const lead = t.split(/\b(?:because|since|as|so)\b/i)[0]; return fits(lead) ? lead : t; };   // a right answer without the reason behind it
   function takenBack(q, t, fits, txt) {
     const A = (q.accept || []).map(String), open = Object.assign({}, q, { accept: A.filter(a => a[0] === '/' || !NOT1.test(a)) }); if (A.some(a => normText(a) === normText(t))) return false;   // word for word
@@ -515,6 +524,9 @@
     const m = NOTQUITE.exec(t); if (!m || !/^\W{0,3}(?:[a-z] ?= ?\W?)?\d/i.test(key) || COMPARES.test([q.prompt, q.text, q.lead, key, ...L].join(' ').replace(/\(\?<?[=!]|\\b/g, ' '))) return false;
     const n = m[2].replace(',', '.'), dp = dpOf(n); return ![1, -1].some(d => fits(m[1] + (Number(n) + d * 10 ** -dp).toFixed(dp) + t.slice(m[0].length)));
   }
+  // "A, B and E" or "B or E" is not "B": where only letters are typed, all the right ones and one more are no answer (LETTER-TOO-MANY-01)
+  const lettersIn = s => { const t = String(s || '').trim().replace(/\.$/, ''); return /^[a-z](?:(?:,? (?:and|or) | ?[,;&\/] ?| )[a-z])*$/i.test(t) ? [...new Set(t.toUpperCase().match(/\b[A-Z]\b/g))] : []; };
+  const tooMany = (t, key) => { const T = lettersIn(t), K = lettersIn(key); return K.length > 0 && T.length > K.length && K.every(x => T.includes(x)); };
   /* the words typed in the gaps, in the order of the gaps. The page keeps each one under the number of its gap, and Progress Check papers number
      their gaps from {1}: index 0 stays empty, and all 175 gap questions of these papers were marked 0 (MARKER-GAP-01, 23 Dec 2026). */
   const gapsTyped = (q, r) => { const a = Array.isArray(r) ? r : []; return !String(a[0] || '').trim() && /^[^{]*\{1\}/.test(q.text || '') ? a.slice(1) : a; };
@@ -579,29 +591,39 @@
   const US = [[/\b((?:multi)?colo|favo|flavo|neighbo|harbo|behavio|labo|hono|humo|vapo|odo|armo)r(?=s?\b|ed|ing|ful|less|hood|al\b|ite)/gi, '$1ur'], [/\b((?:kilo|centi|milli)?met|(?:milli)?lit|cent|theat|fib)er(?=s?\b|ed\b)/gi, '$1re'], [/\b(g)ray/gi, '$1rey'], [/\b(travel|label|cancel|model|signal|fuel|level)(?=ed\b|ing\b|ers?\b)/gi, '$1l'], [/\b(alumin)um\b/gi, '$1ium'], [/\b(s)ulf/gi, '$1ulph'], [/\b(s)ulph/gi, '$1ulf'], [/\b(jewel)ry\b/gi, '$1lery'], [/\b(program)(?=s?\b)/gi, '$1me'], [/\b(t)ire(?=s?\b)/gi, '$1yre'], [/\b(m)old(?=s|y|\b)/gi, '$1ould'], [/\b(pl)ow(?=s|ed|ing|\b)/gi, '$1ough'], [/\b(p)ajamas\b/gi, '$1yjamas'], [/\b(c)ozy\b/gi, '$1osy'], [/\b(cat)alog(?=s?\b)/gi, '$1alogue'], [/\b(def|lic)ense(?=s?\b)/gi, '$1ence']], british = (q, s) => (/\b(?:spell|american|british)/i.test(q.prompt) ? s : US.reduce((t, [re, w]) => (t.search(re) < 0 || JSON.stringify(q).search(re) >= 0 ? t : t.replace(re, w)), s));   // a spelling that the question has itself is left alone
   const CASH = [['$', 'US ?\\$|\\$|USD|dollars?'], ['£', '£|GBP|pounds?'], ['€', '€|EUR|euros?']].map(([x, w]) => [x, new RegExp(`^\\s*(?:(?:${w})\\s*([-−–]?\\d[\\d.,]*)|([-−–]?\\d[\\d.,]*)\\s*(?:${w}))\\s*[.!]?\\s*$`, 'i')]), coins = s => s.replace(/(\d+) ?(dollars?|pounds?|euros?),?(?: and)? (?:(\d\d)|(\d\d?) ?(?:cents?|pence))\s*[.!]?\s*$/i, (m, a, w, b, c) => `${a}.${(b || c).padStart(2, '0')} ${w}`), money = (q, x) => { const s = /\blike\b/i.test(q.prompt) ? x : coins(x), asked = [q.unit, q.prompt, ...(q.accept || []).filter(a => String(a)[0] !== '/')].join(' '); return CASH.reduce((t, [x, re]) => (asked.includes(x) ? t.replace(re, (m, a, b) => x + (a || b)) : t), s); };
   const BEHIND = /(\d(?: ?[^\s\d,]+)?),?\s+(?:altogether|in (?:total|all)|left(?: over)?|remaining|each|exactly|only|i think|is (?:the|my) answer|is (?:right|correct))\s*[.!]?\s*$/i;   // "43 in total" has no unit "in total" (BEHIND-01)
-  const bySigns = s => signs(SPOKEN.slice(3).reduce((t, [re, x]) => t.replace(re, x), s).replace(/ ?\bequals\b/gi, ' =').replace(/([\d)])(?: ?[*∗] ?(?=[\d(])| ?x ?(?=\d)| x (?=\())/gi, '$1 × ').replace(/(\d) ?\/ ?(?=\d)/g, '$1/'));
+  // "18 / 2" and "18 : 2" are 18 ÷ 2; a fraction (1/4), "Step 3: 2 more" and a sign that the question itself has between two numbers (a fraction, a ratio, a time) are not (DIVIDE-SIGN-01)
+  const bySigns = (q, s) => signs(SPOKEN.slice(3).reduce((t, [re, x]) => t.replace(re, x), s).replace(/ ?\bequals\b/gi, ' =').replace(/([\d)])(?: ?[*∗] ?(?=[\d(])| ?x ?(?=\d)| x (?=\())/gi, '$1 × ').replace(/(\d) ?\/ ?(?=\d)/g, '$1/'))
+    .replace(/(\d+(?:\.\d+)?|\))( ?)([/:])\2(?=(\d+(?:\.\d+)?))/g, (m, a, gap, x, b) => (x === '/' && +a < +b || new RegExp(`\\d ?${x} ?\\d`).test(signs([...above(q), q.prompt].join(' '))) ? m : a + ' ÷ '));
   /* a typed answer the way children write it: "It is 6", "six", "six dips", "minus 6", "1 / 4", "a quarter", "90 degrees", "3 metres", "9 remainder 2", "(1; 2)" (PLAIN-ANSWER-01). Practice knew most of these, the papers did not.
      A number in words is a number only with its unit or the thing that is counted behind it: not "one of them", "five or six"; nor where the words of the question are to be written in figures */
+  const flat = x => lower(x).replace(/ (?:and|-|,)(?= )/g, ''), sameWords = (q, s) => (!/\d/.test(s) || /\b(?:half|halves|(?:third|quarter|fourth|fifth|sixth|eighth|tenth)s?)\b/i.test(s)) && /\S[ -]\S/.test(String(s).trim()) && flat(q.prompt).includes(flat(s)) && (/\b(?:figures|digits|numerals|in numbers)\b/i.test(q.prompt) || (inDigits(q.prompt).match(/\d+/g) || []).length < 2);   // "nine hundred and six", "2 half squares" are the question, not its answer (OWN-NUMBER-01)
   const NUMBER = /^-?\d+(?:[ /]\d+(?:\/\d+)?)?(?: (?!(?:of|that|which|who|with|is|are|has|in|on|at|from|and|or|than|more|less|side|way|by)\b)[a-z²³/°%-]+){0,3}$/i, inNumber = (q, s) => { const t = minus(saidNum(s, `${q.unit || ''} ${q.prompt || ''}`)); return (/\d/.test(s) || NUMBER.test(t)) && (q.type === 'num' || !FRACT.test(t) || FRACT.test(s) || asFraction(q, t)) ? t : s; };
   // "a quarter" is 1/4 only where 1/4 is the answer: a pattern for 4 would find its 4 in it (QUARTER-FOUR-01)
   const FRACT = /(?:(\d+) +)?(\d+) ?\/ ?(\d+)/, worth = m => (m[3] ? Number(m[1] || 0) + m[2] / m[3] : Number(m[0])), asFraction = (q, t) => { const v = worth(FRACT.exec(t)); return [...JSON.stringify([q.accept, q.blanks, q.rows, q.answer]).replace(/\\+s[*+?]?/g, ' ').replace(/\\+/g, '').matchAll(/(?:(\d+) +)?(\d+) ?\/ ?(\d+)|\d*\.\d+/g)].some(m => Math.abs(worth(m) - v) < 0.004); };
   const alone = (q, s) => s.length > 200 || q.type === 'expr' && s.includes('=') ? s : bare(q, s.replace(/,? (?:i think|is (?:the|my) answer|is (?:right|correct))\s*[.!]?\s*$/i, '').replace(/[\s,;]+$/, ''));
-  const clock = (q, s) => { const d = inDigits(s), t = /\b(?:numbers|digital|figures|clock|like)\b/i.test(q.prompt) ? d : d.replace(/^(?:at )?(?:(half)|(?:a )?(quarter)|(\d\d?)(?: minutes?)?) (past|to) (\d\d?)(?!\d)/i, (m, a, b, n, w, h) => { const k = a ? 30 : b ? 15 : +n; return lower(q.prompt).includes(lower(m)) ? m : w.toLowerCase() === 'to' ? `${+h - 1 || 12}:${60 - k}` : `${h}:${k < 10 ? '0' + k : k}`; }); return t === d ? s : t; };   // "half past 3", "twenty to six", where no way of writing is asked for
+  const clock = (q, s) => { const d = inDigits(s), t = /\b(?:numbers|digital|figures|clock|like)\b/i.test(q.prompt) || !/(?:^|[^\d:.])\d\d?:[0-5]\d(?![\d:])/.test(JSON.stringify([q.accept, q.blanks, q.rows, q.model])) ? d : d.replace(/^(?:at )?(?:(half)|(?:a )?(quarter)|(\d\d?)(?: minutes?)?) (past|to) (\d\d?)(?!\d)/i, (m, a, b, n, w, h) => { const k = a ? 30 : b ? 15 : +n; return lower(q.prompt).includes(lower(m)) ? m : w.toLowerCase() === 'to' ? `${+h - 1 || 12}:${60 - k}` : `${h}:${k < 10 ? '0' + k : k}`; }); return t === d ? s : t; };   // "half past 3", "twenty to six", where no way of writing is asked for
   const keyUnit = (q, k) => [q.unit && '1 ' + q.unit, ...(q.accept || []), ...(q.blanks || []).flat(), String(q.model || '').split(/\bAnswer:\s*/).pop().split(/[(;,]|\. /)[0]].some(a => { const m = /^[^\da-z/]{0,3}[\d.,/ ]*\d ?([a-zµ°%].*?)\.?$/i.exec(a || ''); return !!m && unitKey(m[1]) === k; });
-  const figures = (q, x) => { if (x.length > 200) return x; if (/\bratio\b/i.test(q.prompt)) x = x.replace(/(\d) to (?=\d)/gi, '$1 : '); const s = clock(q, signs(comma(thousands(alone(q, x))))), t = inNumber(q, s).replace(/(\d) ?\/ ?(?=\d)/g, '$1/').replace(/ ?; ?/g, ', ').replace(/ ?& ?/g, ' and ').replace(/(\d),? (?:and |with )?(?:a )?rem(?:ainder|\.)?(?: of| is)? (?=\d)/i, '$1 r '), text = [q.lead, q.prompt, q.text].join(' '), k = unitKey((/^-?[\d /]+ (\D+)$/.exec(t) || [])[1]);
-    if (!/\d/.test(s) && /\d/.test(t) && (/\b(?:figures|digits|numerals|in numbers)\b/i.test(text) && lower(text).includes(lower(s)) || PHYS.has(k) && !keyUnit(q, k) && !promptUnits(text).used.has(k))) return s;
+  const figures = (q, x) => { if (x.length > 200) return x; if (/\bratio\b/i.test(q.prompt)) x = x.replace(/(\d) to (?=\d)/gi, '$1 : '); const s = clock(q, signs(comma(thousands(alone(q, x))))), t = inNumber(q, s).replace(/(\d) ?\/ ?(?=\d)/g, '$1/').replace(/^(?:table|steps)$/.test(q.type) ? / ?; ?(?=[^(]*\))/g : / ?; ?/g, ', ').replace(/ ?& ?/g, ' and ').replace(/(\d),? (?:and |with )?(?:a )?rem(?:ainder|\.)?(?: of| is)? (?=\d)/i, (m, a) => (/\d r \d/.test(JSON.stringify([q.accept, q.blanks, q.rows])) ? a + ' r ' : m)), text = [q.lead, q.prompt, q.text].join(' '), k = unitKey((/^-?[\d /]+ (\D+)$/.exec(t) || [])[1]);
+    if (!/\d/.test(s) && /\d/.test(t) && (/\b(?:figures|digits|numerals|in numbers)\b/i.test(text) && flat(text).includes(flat(s)) || PHYS.has(k) && !keyUnit(q, k) && !promptUnits(text).used.has(k))) return s;
     return FORMW.test(q.prompt) ? t : t.replace(/(\d)\.0+(?![\d.])/g, '$1').replace(/(\.\d*?[1-9])0+(?!\d)/g, '$1'); };
   const unitSign = (q, s) => s.replace(/^(-?\d[\d.,/ ]*?) ?([a-zµ°%].*)$/i, (m, n, u) => { const k = unitKey(u); return !keyUnit(q, k) ? m : /^[°%]$/.test(k) ? n + k : `${n} ${k.replace(/^([km]?)([njwav])$|^°[cf]/, (x, a, b) => (b ? a + b.toUpperCase() : x.toUpperCase()))}`; });   // only the unit of the answer itself: "10 percent" is no 10
+  // q.anyOrder: the items of the answer may stand in any order, "4, 3 and 2" is read as its key "2, 3, 4" (ANY-ORDER-01)
+  const listed = s => { const L = s.split(/[,;&]|\band\b/i); return (L.length > 1 ? L : s.trim().split(/\s+/)).map(x => normText(minus(x))).filter(Boolean).sort().join(); }, inOrder = (q, s) => q.accept.find(a => a[0] !== '/' && listed(a) === listed(alone(q, s))) || s;
+  // "in digits", or form "digits": a number said in words is not written yet. English tells the learner so itself (IN-DIGITS-01)
+  const digitsOnly = q => q.form === 'digits' || !eng(q) && !/^e\d+u/.test(q.id) && /^(?:num|short|cloze|table)$/.test(q.type) && /\bin (?:digits|figures|numerals)\b/i.test(q.prompt) && !/\b(?:or|and) (?:in )?words\b|\bwords (?:or|and)\b/i.test(q.prompt);
   function grade(q, r, inTest, asTyped) {
+    if (r != null && digitsOnly(q)) { const t = JSON.stringify(r, (k, x) => (typeof x === 'string' && saidNum(x) !== x ? '' : x)); if (t !== JSON.stringify(r)) { const g = grade(q, JSON.parse(t), inTest, asTyped); if (!g.ok) g.fb = ['Write the number in digits.']; return g; } }
     if (q.type === 'short' && typeof r === 'string' && !asTyped) { const t = untask(q, r); if (/\S/.test(t) || grade(q, r, inTest, true).ok) r = t; }   // only words of the question, "A or B": marked as they stand unless that would be right (CHOICE-BACK-01)
     const calm = eng(q) || q.type === 'para' || /^e\d+u/.test(q.id) ? short : (k, x) => (typeof x === 'string' ? short(k, x).replace(NTSLIP, "$1n't") : x);
     if (r != null && JSON.stringify(r, calm) !== JSON.stringify(r)) r = JSON.parse(JSON.stringify(r, calm));
     let best = gradeAs(q, r, inTest), was = JSON.stringify(r); if (r == null) return best;
     const reread = F => { for (const f of F) { const t = JSON.stringify(r, (k, x) => (typeof x === 'string' ? f(x) : x)); if (best.ok || best.ask || best.echo || t === was) continue; const g = gradeAs(q, JSON.parse(t), inTest); if (g.ok || g.ask || g.frac > best.frac) best = g; } return best; };
-    reread([s => british(q, s), s => money(q, s), ...(ms(q) && q.type === 'num' ? [s => inNumber(q, s), s => s.replace(BEHIND, '$1').replace(/[\s,;]+$/, '')] : [])]); if (eng(q) || /^e\d+u/.test(q.id) || !/^(?:short|cloze|table|explain|steps|expr)$/.test(q.type)) return best;
+    reread([s => british(q, s), s => money(q, s), ...(q.anyOrder ? [s => inOrder(q, s)] : []), ...(ms(q) && q.type === 'num' ? [s => (sameWords(q, s) ? s : inNumber(q, s)), s => s.replace(BEHIND, '$1').replace(/[\s,;]+$/, '')] : [])]); if (eng(q) || /^e\d+u/.test(q.id) || !/^(?:short|cloze|table|explain|steps|expr)$/.test(q.type)) return best;
     // the signs of the units, n't and "I think", too; an explanation has read the last two itself (told, kwSaid)
-    return reread([thousands, s => comma(thousands(s)), comma, signs, ...(q.type === 'explain' && !q.says ? [bySigns, s => (ms(q) ? penned(q, s) : s)] : [notOut, s => told(q, s), s => alone(q, s), s => figures(q, s), s => unitSign(q, figures(q, s))])]);
+    return reread([thousands, s => comma(thousands(s)), comma, signs, ...(q.type === 'explain' && !q.says ? [s => bySigns(q, comma(s)), s => (ms(q) ? penned(q, s) : s)] : [notOut, s => told(q, s), s => alone(q, s), s => figures(q, s), s => unitSign(q, figures(q, s))])]);
   }
+  // "twenty-four", "four hundred" are no "four": the pattern met a part of the number, and the number in figures does not fit (WORD-IN-WORD-01)
+  const inWord = (t, fits) => !/\d/.test(t) && (t.match(new RegExp(`\\b(?:${NWORD}|thousand|million)(?:[ -](?:and )?(?:${NWORD}|thousand|million))*\\b`, 'gi')) || []).some(w => { const W = w.split(/[ -]/), n = String(saidNum(w)), as = x => t.replace(w, x); return W.length > 1 && !fits(n) && !fits(as(n)) && W.some((x, i) => x !== 'and' && (i ? [x, W.slice(i).join(' ')] : [x, W.slice(0, -1).join(' ')]).some(p => p !== w && fits(as(p)))); });
   function gradeAs(q, r, inTest) {
     const out = { ok: false, frac: 0, fb: [], answered: r != null };
     if (r == null) { out.fb.push('You haven\'t answered yet.'); return out; }
@@ -618,19 +640,20 @@
         break;
       }
       case 'num': case 'scale': {
+        if (typeof r.v === 'string' && r.v.length > 300) { out.fb.push('Please enter a number.'); out.answered = false; break; }
         const old = q.qn != null, calc = !old && /\d\s*[×x*·÷:+]\s*\d/i.test(String(r.v == null ? '' : r.v));
         if (ms(q) && typeof r.v === 'string' && /\d\s*\.\s*$/.test(r.v)) r = { ...r, v: r.v.replace(/\s*\.\s*$/, '') };   // "49000." has two significant figures, as 49000 has
         const inC = !old && aboutC(q), typed = (inC ? degC : signs)(minus(r.v));
-        let v = parseNum(typed, old), u = r.u || q.unit, raw = String(typed == null ? '' : typed).trim(), typedU = false;
-        if (v == null && !(calc && /\d\s*x\s*\d/i.test(raw))) { const m = raw.match(/^(.*?\d)\s*([a-zµ°%Ω$][a-zµ°%Ω²³\/^\d ]*)$/i); if (m && parseNum(m[1], old) != null) { v = parseNum(m[1], old); u = m[2]; raw = m[1]; typedU = true; } }   // "22 pupils", "12.5 cm": the unit typed in the box
+        let v = ms(q) && typeof typed === 'string' && sameWords(q, typed) ? null : parseNum(typed, old), u = r.u || q.unit, raw = String(typed == null ? '' : typed).trim(), typedU = false;
+        if (v == null && !(calc && /\d\s*x\s*\d/i.test(raw))) { const m = raw.match(/^(.*?\d)\s*(?!(?:or|and)\b)([a-zµ°%Ω$][a-zµ°%Ω²³\/^\d ]*)$/i); if (m && parseNum(m[1], old) != null) { v = parseNum(m[1], old); u = m[2]; raw = m[1]; typedU = true; } }   // "22 pupils", "12.5 cm": the unit typed in the box
         if (v == null) { const said = ms(q) ? numSaid(raw) : raw, g = said !== raw && said.trim() ? grade(q, { ...r, v: said }, inTest) : null; if (g && g.answered) return g;   // OWN-WORDS-01: only what could not be read at all is read again without its words
           out.fb.push(calc ? 'Work it out and type one number, not a calculation.' : 'Please enter a number.'); out.answered = false; break; }
         if (!old && /^\D?\d+,\d+$/.test(raw)) { if (/,\d{3}$/.test(raw) && !Number.isInteger(q.answer) && near(v / 1000, q.answer, Math.min(q.tol || 0, 0.0005))) v /= 1000; if (!Number.isInteger(v)) raw = raw.replace(',', '.'); }   // "1,331" for 1.331: a decimal comma
         // a unit list is shown and nothing is chosen or typed: Practice asks for it, a test gives the number its half (MARKER-NOUNIT-01)
-        const noUnit = ms(q) && r.u === '' && !typedU && q.unit !== '×' && (q.units || []).length > 1 && !q.units.includes('');
+        const noUnit = ms(q) && r.u === '' && !typedU && q.unit !== '×' && (q.units || []).length > 1 && !q.units.includes('') && !unitGiven(q);
         if (noUnit && !inTest) { out.fb.push('Now choose a unit as well.'); out.answered = false; break; }
         const uk = unitKey(u), qk = unitKey(q.unit), fam = uk !== qk && family(uk, qk);
-        let vInQ = v, unitOk = !noUnit && (u === q.unit || uk === qk || (uk === '°' && qk === '°c'));   // "8.8 degrees" for °C
+        let vInQ = v, unitOk = !noUnit && (u === q.unit || uk === qk || (uk === '°' && qk === '°c') || oneUnit(q) && (q.units || []).includes(u));   // "8.8 degrees" for °C
         // a bare-number answer ("×", or no unit at all): a unit or count word the question itself uses is fine ("60 km/h", "22 pupils")
         const free = q.unit === '×' || !old && !q.unit;
         if (!old && free && /^\s*c\s*$/i.test(u) && /\bcents?\b/i.test(q.prompt || '')) u = 'cents';
@@ -687,7 +710,7 @@
         const said = q.says && saysOnly(q.says, String(r || '')), as = said ? '' : repeats(q, quiet(q, r)), echo = as === 'echo', all = said ? said.hits : q.rubric.map(p => !echo && listed(p) || !echo && (p.kw || []).some(k => kwSaid(q, k, [txt, txt2], now && p))),
           // a decision alone: the point it decides. Without such a point (or with a choice, or two decisions) the first one it meets, if there are more to earn
           by = w => q.rubric.findIndex(p => (p.kw || []).some(k => kwSaid(q, k, [w, w], now && p))), one = !as || echo ? -1 : by({ said: 'yes', not: 'no' }[as] || as), open = () => (q.need > 1 || !/\b(?:explain|why|how|reason|show)\b/i.test(q.prompt)) && /^(?:said|not)$/.test(as) && (yesno(q).length > 1 || yesno(q).some(c => /\bor\b/i.test(c)) || by('yes') < 0 && by('no') < 0),
-          hits = !as || echo ? all : all.map((h, i) => i === (one < 0 && open() ? all.indexOf(true) : one));   // txt2: typed minus as -, a sentence's full stop after a number dropped
+          hits = !as || echo ? all : all.map((h, i) => i === ((one < 0 || !all[one] && (yesno(q).length > 1 || yesno(q).some(c => /\bor\b/i.test(c)))) && open() ? all.indexOf(true) : one));   // txt2: typed minus as -, a sentence's full stop after a number dropped
         const n = hits.filter(Boolean).length; out.hits = hits; if (as) out.echo = true;   // read once: written with other signs these would no longer be the words of the question
         out.frac = Math.min(1, n / q.need); out.ok = said ? said.ok : n >= q.need;
         if (said && !out.ok && !said.wrong) out.ask = true;
@@ -739,7 +762,7 @@
         q.rows.forEach((row, ri) => row.forEach((c, ci) => { if (c && typeof c === 'object') { tot++; const raw = (r[ri] || {})[ci];
           if (typeof c.ans === 'string') { const w = x => String(x || '').trim().toLowerCase().replace(/[,;]/g, ' ').replace(/\s+/g, ' ').replace(/^(a|an|the) /, '').replace(/[.!]$/, ''), d = x => w(x).replace(/ /g, '');
             if (glue(w(raw)) === glue(w(c.ans)) || (/^(yes|no)$/i.test(c.ans) && w(raw).split(' ')[0] === w(c.ans) && !/\b(yes|no)\b/.test(w(raw).split(' ').slice(1).join(' '))) || (/^[\d ./-]+$/.test(w(c.ans)) && d(raw) === d(c.ans)) || ((!/\d/.test(c.ans) || c.ans[0] === '/') && typedOk(w(raw), [c.ans], q.strict, q.qn == null) && (eng(q) || slipWords(q, w(raw), [c.ans])))) good++; }   // "a habitat." = "habitat"; stem-and-leaf leaves "3, 3, 6" = "3 3 6" = "336"
-          else { const v = wordNum(String(raw == null ? '' : raw)) >= 0 ? parseNum(raw, q.qn != null) : parseNum(String(raw == null ? '' : raw).replace(/(\s*(°\s*c|[a-zµΩ°%$£€][a-zµΩ²³\/ ^]*[23]?))?\s*\.?$/i, ''), q.qn != null); if (v != null && near(v, c.ans, c.tol || 1e-9)) good++; } } }));   // "46 cm³", "70 °C" = the number
+          else { const v = wordNum(String(raw == null ? '' : raw)) >= 0 ? parseNum(raw, q.qn != null) : parseNum(String(raw == null ? '' : raw).replace(/(\s*(°\s*c|(?!(?:and|or)\b)[a-zµΩ°%$£€][a-zµΩ²³\/ ^]*[23]?))?\s*\.?$/i, ''), q.qn != null); if (v != null && near(v, c.ans, c.tol || 1e-9)) good++; } } }));   // "46 cm³", "70 °C" = the number
         out.frac = good / tot; out.ok = good === tot; out.detail = `${good}/${tot} cells correct`;
         if (!out.ok) out.fb.push(q.hint || 'Find the pattern between the columns in the complete rows, then apply it to the blank cells.'); break;
       }
@@ -763,7 +786,10 @@
         // in Unit Tests, too: tried with their keys on the staging server on 26 Dec 2026, 64,747 wrong answers, none taken
         if (mine && !out.ok && !back) out.ok = around(q, txt, t => { const o = bare(q, t); return (fits(t) || fits(o)) && !takenBack(q, o, fits, t); });
         if (out.ok && eng(q) && /\S\s+or\s+\S/i.test(txt) && !/(?:\b(?:not?|nobody|nothing|never|without|cannot)\b|n['’]t\b).*\sor\s/i.test(txt) && txt.trim().split(/\s+/).length < 9 && !(q.accept || []).some(a => normText(a) === normText(txt))) out.ok = one(txt).split(/\s+or\s+/i).every(h => grade(q, h, true).ok);   // "sweets or a pencil" is a guess: each half must be right ("nobody shouted or ran" is not)
-        if (out.ok && !eng(q) && notQuite(q, txt, plainOf(q.accept) || String(q.model || '').split(/\bAnswer:\s*/).pop(), q.accept || [], t => gradeAs(q, t, inTest).ok)) out.ok = false;
+        if (out.ok && !eng(q) && either(q, txt) && lower(q.prompt).includes(lower(txt)) && !(q.accept || []).some(a => normText(a) === normText(txt))) out.ok = false;   // nothing but both sides of the choice (CHOICE-COPY-01)
+        if (out.ok && !eng(q) && q.type === 'short' && !(q.accept || []).some(a => normText(a) === normText(txt)) && inWord(txt, t => typedOk(t, q.accept, q.strict, ms(q)))) out.ok = false;
+        const rightOne = plainOf(q.accept) || String(q.model || '').split(/\bAnswer:\s*/).pop();
+        if (out.ok && !eng(q) && (tooMany(txt, rightOne) || notQuite(q, txt, rightOne, q.accept || [], t => gradeAs(q, t, inTest).ok))) out.ok = false;
         out.frac = out.ok ? 1 : 0;
         if (!out.ok && said) { out.ask = !said.wrong; out.sure = said.sure; out.fb.push(said.wrong ? said.fb[0] : q.hint); }
         else if (!out.ok) { const key = plainOf(q.accept), n = mine && /\d/.test(key) && !NOT1.test(own) && inDigits(own).match(/[-−]?\d(?:[\d.,]*\d)?/g) || [], m = (q.mis || []).find(x => [txt, own, back, n.length === 1 && n[0]].some(t => typeof t === 'string' && typedOk(t, x[0], true))); out.fb.push(m ? m[1] : q.hint || (/\d/.test(key) && !/[a-z]{4}/i.test(key) ? 'Not quite. Read the question again and check each number.' : 'Not quite. Check the key word from the topic and its spelling.')); } break;   // "9:25", "1, 2, 3, 6" have no key word; "in", "won't" and the label C have no number
@@ -1001,5 +1027,5 @@
   }
   // graph axes: show every k-th tick label so neighbours do not touch (labels ~0.6 em wide per character; vertical labels need a line height)
   const tickEvery = (stepPx, labels, font = 11, vertical = false) => Math.max(1, Math.ceil((vertical ? font + 3 : Math.max(...labels.map(v => String(+(+v).toFixed(3)).length)) * font * 0.6 + 4) / stepPx));
-  return { between, tickEvery, tableText, literal, applyOverrides, paraStats, gapsTyped, keyWords, lev, numShow, grade, answerText, scoreTest, stripKeys, isTick, shuffle, rng, parseNum, near, typedOk, normText, expand, exprFn, exprSame, accuracy, numForm, exprForms, TYPE_VI, DIFF, SCOPE_COUNT };
+  return { between, tickEvery, tableText, literal, applyOverrides, paraStats, gapsTyped, keyWords, lev, numShow, grade, answerText, scoreTest, stripKeys, isTick, shuffle, optOrder, oneUnit, rng, parseNum, near, typedOk, normText, expand, exprFn, exprSame, accuracy, numForm, exprForms, TYPE_VI, DIFF, SCOPE_COUNT };
 });

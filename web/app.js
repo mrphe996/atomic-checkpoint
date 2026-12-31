@@ -2049,7 +2049,7 @@
     switch (q.type) {
       case 'short': case 'expr': if (Core.IS_MATHS) box.append(el('p', { class: 'muted' }, 'Working:'), lines(2)); box.append(el('p', {}, (q.lhs ? q.lhs + ' = ' : 'Answer: ') + '________________________________')); break;
       case 'cloze': box.append(el('p', { class: 'cloze' }, String(q.text).replace(/\{\d+\}/g, ' ______________ '))); break;
-      case 'mcq': case 'multi': if (q.fig && q.fig.kind && !q.ctx && !q.data) box.append(figHtml(q.fig.kind, q.fig)); box.append(el('ol', { class: 'abc' }, ...q.options.map(o => el('li', {}, '☐ ' + o.t)))); break;
+      case 'mcq': case 'multi': if (q.fig && q.fig.kind && !q.ctx && !q.data) box.append(figHtml(q.fig.kind, q.fig)); box.append(el('ol', { class: 'abc' }, ...GradeCore.optOrder(q, 'p' + q.id).map(i => el('li', {}, '☐ ' + q.options[i].t)))); break;
       case 'label': { const f = AtomicFig.get(q.fig); const d = el('div', { class: 'pfig' }); d.innerHTML = f.svg; const svg = d.querySelector('svg'); Object.keys(q.spots).forEach((k, i) => { const [x, y] = f.a[k]; svg.insertAdjacentHTML('beforeend', `<circle cx="${x}" cy="${y}" r="11" fill="#fff" stroke="#0B2545" stroke-width="2"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="700">${i + 1}</text>`); });
         box.append(d, el('p', {}, 'Labels: ' + QE.shuffle(Object.values(q.spots), 'p' + q.id).join(' · ')), el('div', { class: 'cols2' }, ...Object.keys(q.spots).map((k, i) => el('div', {}, `${i + 1}. ____________________`)))); break; }
       case 'scale': box.append(figHtml(q.fig.kind, q.fig), el('p', {}, 'Reading: __________  Unit: ______')); break;
@@ -4017,8 +4017,9 @@
     if (!seen) setTimeout(() => { if (!UI.reviewing && location.hash === '#result') go('stage-' + Core.STAGE); }, 4000);   // the journey ends with the guide's celebration
   }
   /* marks per paper section (four-section ESL papers); a section with a written answer still to mark shows what is known so far */
+  const paperOf = a => TestRules.paperOf(C.tests, a.form, a.per);
   function secScores(a) {
-    const b = TestRules.bySection(C.tests[a.form] || [], a.per || {}); if (!b) return null;
+    const b = TestRules.bySection(paperOf(a), a.per || {}); if (!b) return null;
     return el('div', { class: 'secscores' }, ...Object.entries(b).map(([k, v]) => el('span', { class: 'tag' + (v.wait ? '' : v.got / v.max > 0.7 ? ' d-E' : ' d-VH') }, `${k.split(' · ')[1] || k}: ${+v.got.toFixed(1)}/${v.max}${v.wait ? ' + writing being marked' : ''}`)));
   }
   /* practice by skill: done on my own / right after a hint or second try / needs more practice; "Practise again" opens the practice room
@@ -4046,7 +4047,7 @@
     return { t: b.k === 'method' ? b.t : 'Key points of this lesson', steps: b.p.map(t => String(t).replace(/^Step \d+:\s*/, '').replace(/\*\*/g, '')) }; };
   // ESL Unit Test: the grammar questions grouped by the lesson that teaches them; a lesson with lost marks gets "Practise this grammar"
   function grammarResult(a) {
-    const qs = C.tests[a.form] || [], rows = {};
+    const qs = paperOf(a), rows = {};
     for (const q of qs) { if (!isGramQ(q) && !(q.skill && C.sections.some(s => (gramOf(s) || {}).name === q.skill))) continue; const p = (a.per || {})[q.id]; if (!p || p.pts == null) continue;
       const s = C.sections.find(x => (gramOf(x) || {}).name === q.skill) || Core.sec((C.segments[q.obj] || [])[0]); const g = s && gramOf(s); if (!g) continue;
       const r = rows[s.id] = rows[s.id] || { s, g, got: 0, max: 0 }; r.got += p.pts; r.max += q.pts; }
@@ -4067,7 +4068,7 @@
     if (a.leaves) m.append(el('div', { class: 'banner info' }, leavesNote(a)));
     if (a.status === 'pending') m.append(el('section', { class: 'card' }, el('h2', {}, '⏳ Awaiting marking'), el('p', {}, 'Your written answer is waiting for a Camday marker. Pass/not passed is decided only when the final mark is in – you will get a notification.'), secScores(a), utPrintLink()));
     else {   // one card: the mark, and what to do now
-      const wrong = Core.IS_ESL ? 0 : (C.tests[a.form] || []).filter(lostIn(a)).length, open = a.passed && !Core.IS_ESL ? C.sections.filter(s => !Core.secDone(st, s)) : [], left = a.passed ? [] : Core.remLeft(st, a);   // the first thing to do after a paper: look at what went wrong, then finish the lessons still open (REVIEW-FIRST-01)
+      const wrong = Core.IS_ESL ? 0 : paperOf(a).filter(lostIn(a)).length, open = a.passed && !Core.IS_ESL ? C.sections.filter(s => !Core.secDone(st, s)) : [], left = a.passed ? [] : Core.remLeft(st, a);   // the first thing to do after a paper: look at what went wrong, then finish the lessons still open (REVIEW-FIRST-01)
       m.append(resCard(a, a.passed, { head: a.passed ? 'Passed' : 'Not passed yet: you need above 70%', score: `${+a.score.toFixed(2)}/${a.max || 30} (${a.pct.toFixed(1)}%)`, facts: [a.duration != null ? `Time in the exam room: ${Math.floor(a.duration / 60)} min` : null],
         more: [secScores(a), a.passed ? el('p', {}, `Unit ${Core.UNO} ${C.sections.every(s => Core.secDone(st, s)) ? 'complete in' : 'Unit Test passed after'} ${hrs(Core.unitSeconds(Core.UNO))} of study.`) : null], actsId: 'afterTest', acts: [
           a.passed ? null : Core.testState(st).state === 'paywall' ? el('a', { class: 'btn gold', href: '#plans' }, 'See plans') : left.length ? el('a', { class: 'btn gold', href: '#remedial', id: 'goRemedial' }, `Do the review questions (${a.remed.length - left.length}/${a.remed.length})`) : el('a', { class: 'btn gold', href: '#test', id: 'goRetake' }, `Take the equivalent paper (Paper ${Core.nextForm(st)})`),
@@ -4086,7 +4087,7 @@
     m.append(...[Core.IS_ESL ? grammarResult(a) : null, sk].filter(Boolean).map(c => foldCard(c)));   // ESL: the mark comes first, then grammar and skills
     const hist = fold('Attempt history', String(at.length), el('div', { class: 'tablewrap notex' }, el('table', { class: 'grid', id: 'history' }, el('tr', {}, ...['Attempt', 'Paper', 'Date', 'Score', '%', 'Result'].map(h => el('th', {}, h))), ...at.map(attemptRow))));
     at.slice().reverse().forEach(x => {
-      const qs = C.tests[x.form], no = utGroup(qs).map(q => q.qn + (q.part ? `(${q.part})` : '')); const lost = lostIn(x), miss = qs.filter(lost).length, det = fold(`Solutions – attempt ${x.n} (Paper ${x.form})`, miss ? `${miss} question${miss > 1 ? 's' : ''} to look at again` : null); det.dataset.attempt = String(x.n);
+      const qs = paperOf(x), no = utGroup(qs).map(q => q.qn + (q.part ? `(${q.part})` : '')); const lost = lostIn(x), miss = qs.filter(lost).length, det = fold(`Solutions – attempt ${x.n} (Paper ${x.form})`, miss ? `${miss} question${miss > 1 ? 's' : ''} to look at again` : null); det.dataset.attempt = String(x.n);
       // every question as it was in the exam room (picture, table, text), with the learner's answer in it; drawn when the card is opened
       const draw = () => { if (det.dataset.on) return; det.dataset.on = '1';
         det.append(...inParts(qs.map((q, i) => { const p = x.per[q.id] || {}, sol = (st.solutions || {})[q.id] || {}, said = x.answers ? x.answers[q.id] : undefined;
