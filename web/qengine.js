@@ -385,7 +385,7 @@
     const on = (v, wait) => { root.classList.toggle('on', v); root.classList.toggle('wait', !!wait); pb.replaceChildren(...btnL(v ? wait ? 'hourglass' : 'sympause' : 'play', v ? wait ? 'Loading…' : 'Pause' : (o.label || 'Listen'))); pb.setAttribute('aria-pressed', String(v)); if (!v) time.textContent = ''; };
     const fmt = x => Math.floor(x / 60) + ':' + String(Math.floor(x % 60)).padStart(2, '0');
     const time = el('span', { class: 'lstn-time', 'aria-hidden': 'true' });
-    const stopAll = () => { if (window.Primary) Primary.stop(); else if ('speechSynthesis' in window) speechSynthesis.cancel(); on(false); };
+    const stopAll = () => { if (window.Primary) Primary[o.allow ? 'stop' : 'pause'](); else if ('speechSynthesis' in window) speechSynthesis.cancel(); on(false); };   // allow: the exam room counts its plays, a recording stopped there begins again
     const sorry = el('div', { role: 'status' });   // a recording that does not start (no network, not signed in): the panel says why
     // the panel says that it loads until the first sound is there (SOUND-WAIT-01); a recording that never comes is given up in Primary.play
     const go = rate => { if (root.classList.contains('on')) return stopAll(); if (o.allow && !o.allow()) return; on(true, !!o.key); sorry.replaceChildren();
@@ -578,16 +578,16 @@
       const recArea = el('div', { class: 'btnrow', hidden: !heard });
       const listen = listenDeck({ key: g.audio, part: `Part ${i + 1} of ${S.length}`, pics: g.pics, play: r => { const p = play(g.audio, g.text, r); if (!heard) { heard = true; words.hidden = false; recArea.hidden = false; } return p; } });
       // recording: MediaRecorder when allowed; otherwise the learner says it aloud and taps "I said it"
-      const mine = el('button', { type: 'button', class: 'btn small', hidden: true, onclick: () => { if (url) new Audio(url).play().catch(() => { }); } }, '▶ Hear yourself');
+      const mine = el('button', { type: 'button', class: 'btn small', hidden: true, onclick: () => play(url) }, '▶ Hear yourself');
       const said = el('button', { type: 'button', class: 'btn small ghost', onclick: () => { rec.spoke[i] = rec.spoke[i] || 'said'; said.textContent = '✓ I said it'; o.save && o.save(rec); } }, '🗣 I said it aloud');
       const micMsg = el('small', { class: 'muted' });
-      let mr = null;
+      let taping = false;
       const recBtn = el('button', { type: 'button', class: 'btn small', onclick: async () => {
-        if (mr && mr.state === 'recording') { mr.stop(); return; }
-        try { const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); const chunks = []; mr = new MediaRecorder(stream);
-          mr.ondataavailable = e => chunks.push(e.data); mr.onstop = () => { stream.getTracks().forEach(t => t.stop()); url = URL.createObjectURL(new Blob(chunks, { type: mr.mimeType || 'audio/webm' })); mine.hidden = false; recBtn.textContent = '🔁 Record again'; rec.spoke[i] = 'rec'; o.save && o.save(rec); new Audio(url).play().catch(() => { }); };
-          mr.start(); recBtn.textContent = '⏹ Stop'; setTimeout(() => { if (mr && mr.state === 'recording') mr.stop(); }, 15000);
-        } catch (e) { recBtn.remove(); micMsg.textContent = 'No microphone allowed – that is fine: say the words aloud, then tap “I said it aloud”.'; }
+        if (taping) return Primary.hearStop();
+        taping = true; const h = await Primary.hear(15000, () => { recBtn.textContent = '⏹ Stop'; }, 'only'); taping = false;
+        if (h.err && h.err !== 'cut') { recBtn.remove(); micMsg.textContent = 'No microphone allowed – that is fine: say the words aloud, then tap “I said it aloud”.'; return; }
+        if (h.url) { url = h.url; mine.hidden = false; rec.spoke[i] = 'rec'; o.save && o.save(rec); play(url); }
+        recBtn.textContent = url ? '🔁 Record again' : '🎤 Record yourself';
       } }, '🎤 Record yourself');
       if (canRec) recArea.append(recBtn, mine); else micMsg.textContent = 'No microphone on this device – say the words aloud, then tap “I said it aloud”.';
       recArea.append(said, micMsg);

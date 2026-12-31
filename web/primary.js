@@ -6,12 +6,12 @@
   const A = {};
   /* ---------------- audio ---------------- */
   // one recording at a time; stop() silences it (and the browser voice) when the learner leaves the page, the question or the tab
-  let playing = null, want = 0;
+  let playing = null, want = 0, held = null;   // held: the recording that its panel has paused; any other sound and stop() forget it
   // 'cam-audio' events tell a listening panel when its recording plays, moves on or stops: {key, state: play|time|end, t, d}
   const tell = (key, state, a) => document.dispatchEvent(new CustomEvent('cam-audio', { detail: { key, state, t: a ? a.currentTime : 0, d: a && isFinite(a.duration) ? a.duration : 0 } }));
-  function stop() { want++; if (playing) { const k = playing.key; try { playing.pause(); } catch (e) { } playing = null; tell(k, 'end'); } try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) { } }
+  function stop() { want++; held = null; if (playing) { const k = playing.key; try { playing.pause(); } catch (e) { } playing = null; tell(k, 'end'); } try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) { } }
   // one player for every recording, for the guide of the tap rooms and the words of the games: an iPhone lets a player sound by itself only when a tap has started that same player before (IOS-VOICE-01)
-  const box = new Audio(); A.voice = url => { box.onplaying = box.ontimeupdate = box.onpause = box.onended = box.onerror = null; box.src = url; box.playbackRate = 1; return box; };
+  const box = new Audio(); A.voice = url => { held = null; box.onplaying = box.ontimeupdate = box.onpause = box.onended = box.onerror = null; box.src = url; box.playbackRate = 1; return box; };
   function start(url, rate, key) {
     try { if (playing) { const k = playing.key; playing.pause(); tell(k, 'end'); } const a = A.voice(url); a.playbackRate = rate; a.preservesPitch = true; a.key = key; playing = a;
       a.onplaying = () => tell(key, 'play', a); a.ontimeupdate = () => tell(key, 'time', a); a.onpause = () => tell(key, 'end', a);
@@ -20,17 +20,19 @@
   // resolves true: the recording has started; false: it did not, and the caller shows why (A.missed); null: the learner has moved on. words: the voice of the device reads them instead (NO-SOUND-01)
   function play(src, rate = 1, words) {
     const t = ++want; if (playing) { try { playing.pause(); } catch (e) { } }
-    const on = /^cup:/.test(src) ? window.Backend.audioUrl(src.slice(4)).then(u => t === want && start(u, rate, src), () => false) : start(src, rate, src);   // licensed audio: not started if the learner moved on while it loaded
+    const go = () => { held = null; playing = box; box.playbackRate = rate; return box.play().then(() => true, () => false); };   // after a pause: from there (LISTEN-PAUSE-01)
+    const on = held === src ? go() : /^cup:/.test(src) ? window.Backend.audioUrl(src.slice(4)).then(u => t === want && start(u, rate, src), () => false) : start(src, rate, src);   // licensed audio: not started if the learner moved on while it loaded
     const read = () => { if (!words) return false; tell(src, 'play'); return window.QE.speak(words); };
     // a recording that is not there after 12 seconds is given up: nobody waits for ever, and it does not sound later by itself (SOUND-WAIT-01)
     return Promise.race([on, new Promise(res => setTimeout(res, 12000, 'late'))]).then(ok => (ok === true ? ok : t !== want ? null : (ok === 'late' && stop(), read())));
   }
   // why nothing is heard: the licensed recordings open with an account
   A.missed = src => el('p', { class: 'nosound' }, ...(/^cup:/.test(src) && !(window.Core && Core.S.me) ? ['This recording plays with a free account. ', el('a', { href: '#signup' }, 'Sign up free')] : ['The recording did not start. Check the internet, then try again.']));
-  A.play = play; A.stop = stop;
+  A.play = play; A.stop = () => { A.hearStop('abort'); stop(); };   // the microphone, too: whoever has left the card, the page or the tab is not heard any more (MIC-LEAVE-01)
+  A.pause = () => { const a = playing; A.stop(); if (a && a.currentTime > 0 && !a.ended) held = a.key; };
   A.current = () => (playing && !playing.paused ? playing.key : null);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
-  window.addEventListener('pagehide', stop);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) A.stop(); });
+  window.addEventListener('pagehide', A.stop);
   A.audioBar = function (src, slow) { return window.QE.listenDeck({ key: src, play: r => play(src, r), note: 'Listen as many times as you like.' }); };
 
   /* ---------------- matching what was heard ---------------- */
@@ -45,21 +47,34 @@
   }
   A.heardOk = heardOk;
   const SR = () => window.SpeechRecognition || window.webkitSpeechRecognition;
-  // one listening turn with the browser's speech recogniser: up to five readings of what was said. hearStop() ends it early and keeps what was said, hearStop('abort') drops it.
+  // the learner's own voice, on this device only: opens the microphone and records. What it gives closes the microphone at once and tells the address of the recording (drop: there is none)
+  async function tape() {
+    const s = await navigator.mediaDevices.getUserMedia({ audio: true }), off = () => s.getTracks().forEach(t => t.stop()), bits = [];
+    try { const m = new MediaRecorder(s); m.ondataavailable = e => bits.push(e.data); m.start();
+      return drop => new Promise(res => { m.onstop = () => res(drop ? null : URL.createObjectURL(new Blob(bits, { type: m.mimeType }))); if (m.state === 'recording') m.stop(); else m.onstop(); off(); });
+    } catch (e) { off(); throw e; }
+  }
+  // One turn at the microphone, the same for every card of the site: up to five readings of what was said (alts), or why there is none (err). keep: the own voice as well (url); 'only': nothing but that, nobody listens.
+  // One turn at a time: the next one ends it, and no recording plays into it. hearStop() ends it and keeps what was said; hearStop('abort') drops it (err: cut), also while the browser still asks, and so does A.stop (MIC-LEAVE-01).
   // What is heard so far is kept (interimResults), because Safari may end a turn without a last result. The time runs from the moment the browser listens, after its own question about the microphone; a recogniser that never answers is given up (err: timeout) (HEAR-END-01).
   // tell(true): it listens now; tell(false): nobody listens any more, the answer is on its way
   let ear = null;
-  A.hear = (ms, tell = () => { }) => new Promise(res => {
-    let r; try { r = ear = new (SR())(); } catch (e) { return res({ alts: [], err: 'start' }); }
-    let alts = [], done = false, tm; const fin = x => { if (!done) { done = true; clearTimeout(tm); res(x || { alts }); } };
-    r.lang = 'en-GB'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = false;
-    r.onresult = e => { const R0 = [...e.results]; alts = [0, 1, 2, 3, 4].map(k => R0.map(x => (x[k] || x[0]).transcript).join(' ')).filter(Boolean); };
-    r.onstart = () => { limit(ms); tell(true); }; r.onaudioend = () => tell(false);
-    r.onerror = e => fin({ alts, err: e.error }); r.onend = () => setTimeout(() => fin({ alts }), alts.length ? 0 : 300);
-    const limit = t => { clearTimeout(tm); tm = setTimeout(() => { try { r.stop(); } catch (e) { } tm = setTimeout(() => fin({ alts, err: 'timeout' }), 3000); }, t); };
-    limit(ms + 15000); try { r.start(); } catch (e) { fin({ alts: [], err: 'start' }); }
+  A.hear = (ms, tell = () => { }, keep) => new Promise(async res => {
+    A.stop(); let r, own, alts = [], done = false, tm; const off = how => { try { r[how](); } catch (e) { } };
+    const fin = async x => { if (done) return; done = true; ear = null; tell = () => { }; clearTimeout(tm); const url = own && await own(x && x.err === 'cut'); res({ alts, url, ...x }); };
+    const limit = t => { clearTimeout(tm); tm = setTimeout(() => { if (!r) return fin(); off('stop'); tm = setTimeout(() => { fin({ err: 'timeout' }); off('abort'); }, 3000); }, t); };
+    ear = { stop: () => (r || own ? limit(0) : ear.abort()), abort: () => { fin({ alts: [], err: 'cut' }); off('abort'); } };
+    if (!await CamMic.ask()) return fin({ err: 'not-allowed' });
+    if (keep && !done) try { own = await tape(); } catch (e) { if (keep === 'only') fin({ err: { NotAllowedError: 'not-allowed', NotFoundError: 'audio-capture' }[e.name] || 'start' }); }
+    if (done) return own && own(true);   // the yes of the browser came after the learner had left
+    if (keep === 'only') { tell(true); return limit(ms); }
+    try { r = new (SR())(); r.lang = 'en-GB'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = false;
+      r.onresult = e => { const R0 = [...e.results]; alts = [0, 1, 2, 3, 4].map(k => R0.map(x => (x[k] || x[0]).transcript).join(' ')).filter(Boolean); };
+      r.onstart = () => { limit(ms); tell(true); }; r.onaudioend = () => tell(false);
+      r.onerror = e => fin({ alts: e.error === 'aborted' ? [] : alts, err: e.error }); r.onend = () => setTimeout(fin, alts.length ? 0 : 300);   // aborted: a call took the microphone, half a sentence is no try
+      limit(ms + 15000); r.start(); } catch (e) { fin({ alts: [], err: 'start' }); }
   });
-  A.hearStop = how => { try { ear[how || 'stop'](); } catch (e) { } };
+  A.hearStop = how => { if (ear) ear[how || 'stop'](); };
 
   /* ---------------- “Say the word” ---------------- */
   A.say = function (q, host, o, rec) {
@@ -67,7 +82,8 @@
     const head = el('div', { class: 'qhead' }, el('span', { class: 'tag t-say' }, '🎤 Say the word'), el('span', { class: 'tag d-' + q.diff }, window.QE.DIFF[q.diff] || q.diff), !o.nested && window.QE.showIds ? el('code', {}, q.id + ' · ' + q.obj) : null);   // codes only when the author's view asks for them, as in qengine.js
     host.append(head, el('p', { class: 'qp' }, q.prompt));
     const card = en('div', { class: 'saycard' }, el('span', { class: 'sayemo', 'aria-hidden': 'true' }, q.emoji || '🔤'), el('b', { class: 'sayword' }, q.word), q.meaning ? el('span', { class: 'muted' }, q.meaning) : null);
-    const hear = el('div', { class: 'audiobar' }, el('button', { type: 'button', class: 'btn small listen', onclick: () => play(q.audio, 1, q.word) }, '🔊 Hear it'), el('button', { type: 'button', class: 'btn small ghost', onclick: () => play(q.audio, 0.75, q.word) }, '🐢 Slowly'));
+    const model = rate => { A.stop(); play(q.audio, rate, q.word); };   // nor does the microphone hear the recording and take it for the learner
+    const hear = el('div', { class: 'audiobar' }, el('button', { type: 'button', class: 'btn small listen', onclick: () => model(1) }, '🔊 Hear it'), el('button', { type: 'button', class: 'btn small ghost', onclick: () => model(0.75) }, '🐢 Slowly'));
     const mic = el('button', { type: 'button', class: 'micbtn', 'aria-label': 'Tap and say the word' }, el('span', { class: 'mi', 'aria-hidden': 'true' }, '🎤'), el('span', { class: 'ml' }, 'Tap, then say the word'));
     const tries = el('div', { class: 'saytries', 'aria-hidden': 'true' });
     const fb = el('div', { class: 'fb', 'aria-live': 'polite' }); const typed = el('div');
@@ -97,21 +113,17 @@
     }
     drawTries();
     if (rec.done) { mic.disabled = true; fb.className = rec.ok ? 'fb ok' : 'fb guide'; QE.setTxt(fb, rec.ok ? '✓ You said this word.' : 'You listened to this word with the teacher. Try saying it again any time.'); return rec; }
-    const S = SR();
-    if (!S) { typeMode('This browser cannot listen to speech (try Chrome, Edge or Safari).'); return rec; }
-    let r = null, busy = false;
-    mic.onclick = () => {
-      if (busy) { try { r.stop(); } catch (e) { } return; }
-      try { r = new S(); } catch (e) { typeMode('Speech checking is not available here.'); return; }
-      r.lang = 'en-GB'; r.interimResults = false; r.maxAlternatives = 5; r.continuous = false;
-      let got = false; busy = true; mic.classList.add('on'); mic.querySelector('.ml').textContent = 'Listening… say the word';
-      r.onresult = e => { got = true; const alts = Array.from(e.results[0] || []).map(x => x.transcript); const ok = heardOk(q.word, alts); result(ok, alts[0] || ''); };
-      r.onerror = e => { busy = false; mic.classList.remove('on'); mic.querySelector('.ml').textContent = 'Tap, then say the word';
-        if (['not-allowed', 'service-not-allowed', 'audio-capture'].includes(e.error)) typeMode(e.error === 'audio-capture' ? 'No microphone was found.' : 'The microphone is switched off for this site.');
-        else if (e.error === 'no-speech') { fb.className = 'fb warn'; fb.textContent = 'I didn\'t hear anything. Tap the microphone and say the word clearly.'; }
-        else if (e.error === 'network') typeMode('Speech checking needs the internet.'); };
-      r.onend = () => { busy = false; if (!mic.isConnected) return; if (!rec.done) { mic.classList.remove('on'); mic.querySelector('.ml').textContent = 'Tap, then say the word'; } if (!got && !rec.done && fb.textContent === '') { fb.className = 'fb warn'; fb.textContent = 'I didn\'t catch that. Tap the microphone and try again.'; } };
-      try { r.start(); } catch (e) { busy = false; typeMode('Speech checking could not start.'); }
+    if (!SR()) { typeMode('This browser cannot listen to speech (try Chrome, Edge or Safari).'); return rec; }
+    let busy = false; const draw = () => { mic.classList.toggle('on', busy); mic.querySelector('.ml').textContent = busy ? 'Listening… say the word' : 'Tap, then say the word'; };
+    mic.onclick = async () => {
+      if (busy) return A.hearStop();   // the second tap: what was said so far counts
+      busy = true; draw(); const { alts, err } = await A.hear(8000); busy = false; draw(); if (err === 'cut') return;
+      if (alts.length) result(heardOk(q.word, alts), alts[0]);
+      else if (['not-allowed', 'service-not-allowed'].includes(err)) typeMode('The microphone is switched off for this site.');
+      else if (err === 'audio-capture') typeMode('No microphone was found.');
+      else if (err === 'network') typeMode('Speech checking needs the internet.');
+      else if (err === 'start') typeMode('Speech checking is not available here.');
+      else { fb.className = 'fb warn'; fb.textContent = err === 'no-speech' ? 'I didn\'t hear anything. Tap the microphone and say the word clearly.' : 'I didn\'t catch that. Tap the microphone and try again.'; }
     };
     return rec;
   };

@@ -52,13 +52,17 @@
   const STRAND = { 1: 'Enquiry', 2: 'Enquiry', 3: 'Biology', 4: 'Biology', 5: 'Biology', 6: 'Chemistry', 7: 'Chemistry', 8: 'Chemistry', 9: 'Chemistry', 10: 'Physics', 11: 'Physics', 12: 'Physics', 13: 'Earth and Space', 14: 'Earth and Space' };
 
   /* ---------- small UI helpers ---------- */
+  // the Tab key goes round inside a window that lies over the page, never to what stands behind it (PLACE-KEYS-01)
+  const tabRing = (w, ev) => { if (ev.key !== 'Tab') return; const l = [...w.querySelectorAll('a[href],button,input,select,textarea,summary,[tabindex]')].filter(x => !x.disabled && x.tabIndex >= 0 && x.getClientRects().length), at = l.indexOf(document.activeElement);
+    if (l.length && (ev.shiftKey ? at < 1 : at === l.length - 1)) { ev.preventDefault(); l[ev.shiftKey ? l.length - 1 : 0].focus(); } };
   function modal(title, body, buttons, gone) {   // gone: told when the window closes, whatever closed it
     const bg = el('div', { class: 'modal-bg', role: 'dialog', 'aria-modal': 'true', 'aria-label': title });
     const close = () => { bg.remove(); if (gone) gone(); };
     const box = el('div', { class: 'modal' }, el('button', { type: 'button', class: 'mclose', 'aria-label': 'Close', onclick: close }, AtomicIcons.ic('x', { plain: true, size: 18 })), el('h3', {}, title), typeof body === 'string' ? el('p', {}, body) : body,
       el('div', { class: 'btnrow end' }, ...buttons.map(b => el('button', { class: 'btn small ' + (b.cls || ''), type: 'button', onclick: async ev => { const btn = ev.currentTarget; btn.disabled = true; let keep; try { keep = b.on && await b.on(); } finally { btn.disabled = false; } if (keep !== true) close(); } }, b.t))));
     bg.append(box); document.body.append(bg); const f = box.querySelector('button.primary') || box.querySelector('button'); f && f.focus({ preventScroll: true });   // a long window opens at its start, not at its last button
-    bg.addEventListener('keydown', e => { if (e.key === 'Escape') close(); }); bg.addEventListener('click', e => { if (e.target === bg) close(); });
+    bg.addEventListener('keydown', e => { if (e.key === 'Escape') close(); else tabRing(bg, e); }); bg.addEventListener('click', e => { if (e.target === bg && !box.style.pointerEvents) close(); });
+    box.style.pointerEvents = 'none'; setTimeout(() => { box.style.pointerEvents = ''; }, 400);   // the second tap of a hurried finger is no answer to the window that opens under it; the keyboard may answer at once (MIC-TAP-01)
     return close;
   }
   // ---- interface languages (Vietnamese, Arabic, Hindi, Chinese): web/i18n/<lang>.json, made by tools/i18n_public.py from tools/i18n/*.py
@@ -1703,7 +1707,7 @@
       chat.append(b); if (fix) chat.append(el('div', { class: 'spfix' }, el('b', {}, 'A better way to say it: '), en('span', {}, fix.better))); chat.scrollTop = chat.scrollHeight; return b; };
     const typing = () => { const t = el('div', { class: 'spb a wait' }, el('small', {}, partner()), el('p', {}, '…')); chat.append(t); chat.scrollTop = chat.scrollHeight; return t; };
     const setBusy = on => { T.busy = on; send.disabled = on; input.disabled = on; if (mic) mic.disabled = on; };
-    const tutorSay = (r) => { T.hist.push({ r: 'a', t: r.reply }); bubble('a', r.reply); try { QE.speak(r.reply); } catch (e) { } };
+    const tutorSay = (r) => { if (T.over) return; T.hist.push({ r: 'a', t: r.reply }); bubble('a', r.reply); try { QE.speak(r.reply); } catch (e) { } };
     async function finish() {
       T.over = true; drawHead(); row.hidden = true; status.hidden = true; const w = typing();
       const r = await ask(true); w.remove();
@@ -1730,6 +1734,9 @@
       tutorSay(r); setBusy(false); input.focus();
     }
     send.addEventListener('click', () => say(input.value)); input.addEventListener('keydown', e => { if (e.key === 'Enter') say(input.value); });
+    // whoever has left the room is not heard any more, and no answer sounds on the next page; a hidden tab ends the listening, half a sentence is not sent (SPEAK-LEAVE-01)
+    let drop = () => { }; const hide = () => { if (document.hidden) drop(); };
+    document.addEventListener('visibilitychange', hide); window.addEventListener('hashchange', () => { document.removeEventListener('visibilitychange', hide); T.over = true; drop(); }, { once: true });
     if (mic) { let rec = null, on = false;
       const stop = () => { on = false; mic.classList.remove('on'); mic.setAttribute('aria-pressed', 'false'); try { rec && rec.stop(); } catch (e) { } };
       mic.addEventListener('click', () => { if (on) return stop();
@@ -1740,7 +1747,7 @@
           rec.onend = () => { const v = (fin || input.value).trim(); stop(); if (v) say(v); };
           rec.start(); on = true; mic.classList.add('on'); mic.setAttribute('aria-pressed', 'true'); status.textContent = 'Listening… speak now, then tap the microphone to stop.';
         } catch (e) { status.textContent = 'The microphone did not start. Type your answer instead.'; } });
-      window.addEventListener('hashchange', stop, { once: true }); }
+      drop = () => { if (rec) rec.onend = rec.onerror = null; stop(); }; }
     drawHead(); setBusy(true); const w0 = typing();
     ask(false).then(r => { w0.remove(); tutorSay(r || script('')); setBusy(false); });
   }
@@ -1760,6 +1767,7 @@
   // Leaving before the round is finished: a reminder, then the learner decides. Answers are already saved.
   let leaveAsk = null;
   function confirmLeave(to, done) {
+    if (window.Primary) Primary.stop();   // nobody listens while the question stands (MIC-LEAVE-01)
     if (leaveAsk) leaveAsk(); const n = Focus.left(), what = Focus.what;
     const body = el('div', { class: 'leaveask' }, ...(Focus.detail ? Focus.detail() : [el('p', { class: 'big' }, leftText(what, n)),
       el('p', {}, what === 'lab' ? 'Finish the experiment to complete this topic.' : 'Finish them to open the next lesson.')]),
@@ -1792,7 +1800,7 @@
     const inner = el('div', { class: 'tp-in' });
     $main().append(el('div', { class: 'tp-room', role: 'dialog', 'aria-modal': 'true', 'aria-label': `${s.id} ${s.title}` }, inner));
     let T = null; const leave = () => { T.stop(); focusOff(); go('u-' + Core.UNO); };   // answers are saved as they are given
-    addEventListener('hashchange', () => T.stop(), { once: true });
+    const quit = () => { T.stop(); if (Focus.route !== route) removeEventListener('hashchange', quit); }; addEventListener('hashchange', quit);   // Back only asks at first, and "Keep going" stays in the room: every Back closes it, not only the first one (BACK-TWICE-01)
     // background music (the app's own generated music), kept quiet under Puddle and the book recordings; it stops when the room is left
     const M = window.Islands && Islands.music, music = M && { get on() { return M.on; },
       toggle() { if (M.on) M.stop(); else if (M.start()) M.duck(true); setMusicPref(M.on); }, auto() { if (musicPref() && !M.on && M.start()) M.duck(true); } };

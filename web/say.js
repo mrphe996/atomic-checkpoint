@@ -1,5 +1,5 @@
 /* The speaking try-out of the home page: one real sentence at a time. Hear it, say it and see which words the browser heard; then a question about the sentence.
-   CamSay.mount(host, items) → { stop() }; items: [{ text, audio, pic: '@name', ask, accept, hint, why }], only text is needed. (clear() is open for the test.)
+   CamSay.mount(host, items) → { stop() }; items: [{ text, audio, pic: '@name', ask, accept, hint, why }], only text is needed. (read() is for the tap rooms, web/tap.js; clear() is open for the test.)
    Camday records, sends and keeps nothing here: the browser's own speech recogniser (Primary.hear) turns the voice into text, and only after the yes that window.CamMic (web/family.js) wants.
    Whoever cannot or does not want to speak hears the sentence and types it, in the same card. */
 (function () {
@@ -18,23 +18,34 @@
   const MON = '(January|February|March|April|May|June|July|August|September|October|November|December)';
   const phone = t => t.replace(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?(?: of)? ${MON}\\b`, 'gi'), (_, d, m) => `the ${nth(+d)} of ${m}`).replace(new RegExp(`\\b${MON} (\\d{1,2})(?:st|nd|rd|th)?\\b`, 'gi'), (_, m, d) => `the ${nth(+d)} of ${m}`).replace(/\b(\d{1,2}):00\b/g, "$1 o'clock");
   // a browser writes "10" for "ten" and "I would" for "I'd", so the sentence and what was heard are both written out the long way: "I'd" → i, would
-  const plain = w => digits(GradeCore.expand(w).replace(/'/g, '')).split(/[^a-z]+/).filter(Boolean);
-  /* The numbers of the words that stand in what was heard, in the order of the sentence. The letters have to be the same, also when the browser writes two words as one ("sandhills") or one as two;
+  const plain = w => digits(GradeCore.expand(w.replace(/\blet[’']s\b/i, 'let us')).replace(/'/g, '')).split(/[^a-z]+/).filter(Boolean);
+  /* The words that stand in what was heard, in the order of the sentence: [number of the word, place in what was heard, how many pieces of it]. The letters have to be the same, also when the browser writes two words as one ("sandhills") or one as two;
      a small slip is forgiven only in a word of eight letters or more, because in a short word one letter makes another word: light, right.
      soft (the tap room of Stages 1–2): a missing or extra s and one letter in a word of five or more are forgiven too.
      shortcut: words that only sound the same (whose, who's) count as different; add pairs to SOUND when learners meet one */
-  function clear(words, heard, typed, soft) {
+  function match(words, heard, typed, soft) {
     if (!typed) heard = phone(soft ? heard.replace(/\d{3,}/g, d => [...d].join(' ')) : heard);   // soft: "2468" is two, four, six, eight
     const H = heard.split(/\s+/).flatMap(plain), W = words.map(w => [plain(w).join(''), bare(w).toLowerCase().replace(/[^a-z]/g, '')]), memo = {};   // "it's": itis, or its
     const same = (w, h) => w === h || !typed && (w.length > 7 || soft) && Primary.heardOk(w, [h]) || soft && SOUND.some(p => p.includes(w) && p.includes(h));
     const best = (i, j) => {
       if (i === W.length || j >= H.length) return []; const k = i + ' ' + j; if (memo[k]) return memo[k];
       const all = [best(i + 1, j), best(i, j + 1)];
-      for (const n of [1, 2, 3, 4]) if (W[i].some(w => same(w, H.slice(j, j + n).join('')))) all.push([i, ...best(i + 1, j + n)]);
-      if (W[i + 1] && W[i][0] + W[i + 1][0] === H[j]) all.push([i, i + 1, ...best(i + 2, j + 1)]);
+      for (const like of [(w, h) => w === h, same]) for (const n of [1, 2, 3, 4]) if (W[i].some(w => like(w, H.slice(j, j + n).join('')))) all.push([[i, j, n], ...best(i + 1, j + n)]);   // the very word before one that is only like it: "it is" for "it's", not "it" alone
+      if (W[i + 1] && W[i][0] + W[i + 1][0] === H[j]) all.push([[i, j, 1], [i + 1, j, 0], ...best(i + 2, j + 1)]);
       return memo[k] = all.reduce((a, b) => (b.length > a.length ? b : a));
     };
-    return best(0, 0);
+    return { H, hits: best(0, 0) };
+  }
+  const clear = (...a) => match(...a).hits.map(h => h[0]);
+  /* The rule of the tap rooms. ok: each word of the sentence, heard or not; fits: this was the sentence. One little word may be swallowed, but another word in its place, or one word more, makes another sentence:
+     "under" for "on", "can't" for "can" (WORD-SWAP-01). When no word is missing, a word said again or an article too many changes nothing; "um" never does */
+  const ARTICLE = /^(an?|the)$/, LITTLE = /^(is|it|to|in|on|at|my|and|of)$/, HUM = /^(u[mh]+|erm?|[ao]h|h?mm+)$/;
+  function read(words, said) {
+    const { H, hits } = match(words, said, false, true), ok = words.map((w, i) => !/[a-z\d]/i.test(w) || hits.some(h => h[0] === i)), miss = words.filter((w, i) => !ok[i]).map(w => bare(w).toLowerCase());
+    const taken = H.map((_, j) => hits.some(([, at, n]) => j >= at && j < at + n)); let j = 0; const again = (_, k) => !taken.slice(j, j + k + 1).includes(true) && H.slice(j, j + k + 1).join() === H.slice(j + k + 1, j + 2 * k + 2).join();
+    while (j < H.length) { const n = taken[j] || HUM.test(H[j]) || !miss.length && ARTICLE.test(H[j]) ? 1 : !miss.length && H.findIndex(again) + 1; if (!n) break; j += n; }
+    const more = j < H.length; if (more && !miss.length) ok[(hits.filter(h => h[1] < j).pop() || hits[0])[0]] = false;   // the word before the one too many is to be read again
+    return { ok, fits: !more && (!miss.length || miss.length === 1 && words.length > 1 && (ARTICLE.test(miss[0]) || words.length > 3 && LITTLE.test(miss[0]))) };
   }
 
   /* ---------- the card ---------- */
@@ -45,9 +56,9 @@
   function mount(host, items) {
     const root = el('section', { class: 'card sy notex', 'aria-label': 'Say the sentence' });
     let at = 0, score = [], step, tries, open, it, words, line, talk, out, ask, foot, hearB, showB, micB;   // step 1: the sentence, step 2: the question; open: the words may be seen (someone who types hears them first)
-    let typing = !canHear(), on = false, turn = 0, giveUp = () => { };
+    let typing = !canHear(), on = false, turn = 0;
 
-    const hush = () => { turn++; Primary.stop(); if (on) { on = false; Primary.hearStop('abort'); drawMic(); } };
+    const hush = () => { turn++; Primary.stop(); if (on) { on = false; drawMic(); } };
     const play = async rate => { hush(); const my = turn; if (!(it.audio && await Primary.play(it.audio, rate)) && my === turn) QE.speak(it.text); };   // no recording: the voice of the device
     const hearWord = (cls, w) => el('button', { type: 'button', class: cls, 'aria-label': `${bare(w)}: hear this word slowly`, 'data-tr': '', onclick: () => { hush(); QE.speak(bare(w)); } }, el('span', english, w));
     const heard = t => el('p', {}, 'Your browser heard: ', el('span', english, `“${t.trim()}”`));
@@ -87,15 +98,15 @@
       const h = el('h3', { tabindex: '-1' }, 'Before the microphone opens'); micB = null;
       talk.replaceChildren(el('div', { class: 'sy-agree' }, h, el('p', {}, 'Your browser turns the voice into text, so Google, Apple or Microsoft may receive the sound. Camday does not record or keep it. Under 16, ask a parent first.'),
         button('btn primary', 'A parent says yes, or I am 16 or over', () => { CamMic.yes(); if (!CamMic.ok()) return type(); drawTalk(); micB.focus({ preventScroll: true }); listen(); }), button('btn', 'Type instead', () => type())));
+      talk.style.pointerEvents = 'none'; setTimeout(() => { talk.style.pointerEvents = ''; }, 400);   // the question stands where the microphone was: a second quick tap is no yes (MIC-TAP-01)
       h.focus({ preventScroll: true }); talk.scrollIntoView({ block: 'nearest' });
     }
     async function listen() {
-      if (on) { Primary.hearStop(); setTimeout(giveUp, 4000); return; }   // the second tap: what was said so far counts
+      if (on) return Primary.hearStop();   // the second tap: what was said so far counts
       if (!CamMic.ok()) { if (!Core.S.me) return agree(); AtomicApp.family.micOff(); return type(); }   // in an account the family decides, not the yes of a visitor
       hush(); const my = turn; on = true; drawMic();
-      // a turn ends by itself when the learner stops speaking; 20 s leave time for the browser's own question. The recogniser of some apps never answers: then it is given up
-      const h = await Promise.race([Primary.hear(20000).catch(() => ({ alts: [], err: 'start' })), new Promise(r => { giveUp = () => r({ alts: [] }); setTimeout(giveUp, 24000); })]);
-      if (my !== turn) return; on = false; drawMic();
+      const h = await Primary.hear(12000);   // a turn ends by itself when the learner stops speaking
+      if (my !== turn) return; on = false; drawMic(); if (h.err === 'cut') return;   // the tab was hidden: ready for the next try
       if (h.alts.length) got(h.alts);
       else if (!h.err || ['no-speech', 'aborted', 'timeout'].includes(h.err)) out.replaceChildren(el('p', {}, 'No words were heard. Tap the microphone and say it again, or type.'));
       else type(WHY[h.err] || 'Speech checking is not available here.');
@@ -137,5 +148,5 @@
     if (items.length) { host.replaceChildren(root); show(); addEventListener('hashchange', hush, { once: true }); }
     return { stop: hush };
   }
-  window.CamSay = { mount, clear };
+  window.CamSay = { mount, clear, read };
 })();

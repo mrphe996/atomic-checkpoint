@@ -27,6 +27,7 @@
   const micNote = () => { if (Date.now() - micTold > 20000 && window.AtomicApp && AtomicApp.family) { micTold = Date.now(); AtomicApp.family.micOff(); } };
   const ask = async () => { if (micOk()) return true; if (!window.AtomicApp || !AtomicApp.family) return false; if (Core.S.me) { micNote(); return false; } if (await AtomicApp.family.micAsk()) said = true; return micOk(); };
   window.CamMic = { ok: micOk, yes: () => { said = true; }, ask };
+  addEventListener('hashchange', micOk);   // an account that is opened takes the visitor's yes away on its first page, also when nobody speaks in it (MIC-YES-01)
   try { const md = navigator.mediaDevices, gum = md && md.getUserMedia && md.getUserMedia.bind(md);
     if (gum) md.getUserMedia = c => (!c || !c.audio || micOk() ? gum(c) : ask().then(yes => { if (yes) return gum(c); throw Object.assign(new Error('switched off by the family'), { name: 'NotAllowedError' }); })); } catch (e) { }
   for (const k of ['SpeechRecognition', 'webkitSpeechRecognition']) { const P = window[k] && window[k].prototype; if (!P || !P.start || P.camday) continue; const start = P.start; P.camday = true;
