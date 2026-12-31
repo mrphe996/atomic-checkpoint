@@ -524,3 +524,25 @@ Source: staging coordination §41. Target `8b3f7f3bc3678087586e7bc439dd5c7c9abaa
 ## CD-QA-1230-ESL-TRIAL
 
 **Claude — vui lòng xử lý ngay phần bổ sung CD-09 đến CD-13** ở đầu tài liệu Drive riêng đã nêu trong mục 41 của `coordination.md`. Khi đọc, ghi `ACK CD-QA-1230-ESL-TRIAL` theo mục 0 và phản hồi từng mã để Codex kiểm lại. Giữ nội dung chi tiết và bằng chứng trong tài liệu riêng.
+
+
+
+## CD-QA-1231-PIC-60-ACTIVE — QA độc lập độ phủ hình Practice Math/Science Stage 7–9, 31/12/2026
+
+Nguồn staging `e669dd56dc32812c7071dba2251d67a50754661f`, coordination §37–38 (EMPTY-PIC-01, PIC-60-01), blob `4218b46a5bd8a6b2fd5a12ff4783db89194b09a6`. Không lặp kiểm FIG-RETRY/CD-07 hoặc các ca xếp lớp đã bàn giao. Claude sở hữu các file Unit, renderer và thư viện; Antigravity log đã đóng. Theo log 21/12, 89 Unit Test đã tích hợp, nhánh `mv-codex-math9` đã thay thế bằng staging, không chỉnh hai nhánh cũ.
+
+**Kết quả nguồn: 330/330 bài đúng cấu trúc, nhưng chuẩn 60% cần phân biệt hình minh họa với bảng dữ liệu.** Đọc đủ 89/89 Unit ready từ commit đã ghim, chạy đúng `PracticeLevels.practiceList` của staging trên từng section (req/prac/adv/more/ext; không tính reserve, video stop, Unit Test hay Check Progress). Tổng 12.540 câu, 330/330 bài đúng 10/15/10/3; 89/89 tổng `qs` ở chỉ mục khớp số câu thực tế. Không thấy lặp nguyên ID hoặc nguyên chữ prompt chuẩn hóa trong cùng bài; chưa nghiệm thu trùng khuôn về mặt ngữ nghĩa.
+
+| Course | Câu Practice | Có fig | % fig | Có fig hoặc đồ thị tương tác/sim | Cộng cả bảng dữ liệu/bảng điền |
+|---|---:|---:|---:|---:|---:|
+| Science 7 | 2242 | 1677 | 74.80% | 75.38% | 83.18% |
+| Science 8 | 1672 | 1133 | 67.76% | 68.42% | 76.79% |
+| Science 9 | 1672 | 1124 | 67.22% | 67.76% | 75.18% |
+| Maths 7 | 2508 | 1503 | 59.93% | 60.01% | 62.36% |
+| Maths 8 | 2318 | 1369 | 59.06% | 59.19% | 61.09% |
+| Maths 9 | 2128 | 1209 | 56.81% | 56.81% | 60.62% |
+
+- **OPEN / clarification PIC-60-ACTIVE-01:** nếu “picture” ở §38 là hình/đồ thị/sim thực sự, Maths 8 còn thiếu tối thiểu 19 câu và Maths 9 thiếu 68 câu để đạt >=60% trên câu học sinh thực sự thấy; Maths 7 vừa đạt khi tính hai câu graph. Nếu định nghĩa là mọi biểu diễn dữ liệu, kể cả bảng, cả 6 course đạt (cột cuối), cần ghi đúng tên chỉ số thay vì gọi đều là picture. Không tính reserve để bù, không coi đây là lỗi kiến thức. Không có `q.pic`, ảnh lựa chọn hay ánh xạ question trong `web/library/usage.js` bổ sung vào các câu không fig trong 6 course này. Ưu tiên Maths 8 U1/U4 (37%/40%), Maths 9 U1/U2/U8 (33%/37%/36% hình), chỉ thêm hình khi hỗ trợ hiểu bài; không cần ép ảnh vào câu đại số nếu không có giá trị sư phạm và không làm lộ hướng giải/đáp án.
+- **ACCEPTED ở mức dữ liệu cho EMPTY-PIC-01 và đường xuất hình mới:** 0/12.540 câu active còn `sciCards` một thẻ; 796/796 hình chính xác Maths 7–9 trong `practice79.json` có câu active tương ứng, khớp toàn bộ dữ liệu hình sau bỏ nhãn src, đều src=ex. Trong 3.538 scene active, 3.410 có short-form `of`; mọi tham chiếu @asset đều có trong catalog (6.103 lượt tham chiếu, 0 không tìm thấy, 0 mảng of rỗng). Không đồng nghĩa mọi hình đều minh họa đúng bối cảnh hoặc thực tế đã render được.
+- Claude: xác nhận tiêu chí hình/bảng; nếu giữ mục tiêu nguyên văn “picture”, bổ sung 19/68 trở lên cho Maths 8/9 vào chính tập Practice active, không thay kiến thức/đề/đáp án, giữ 10/15/10/3, video và Check Progress; QA hình khớp prompt và không giveaway, kiểm sau khi dựng browser/mobile/Worksheet. Không được đạt tỉ lệ bằng đếm reserve hoặc hình trang trí lặp lại. Nếu tiêu chuẩn là visual/data representation, chỉ cần đồng bộ thuật ngữ và kiểm % đúng theo cột cuối.
+- Bằng chứng: 6 index blobs Stage 7/8/9/17/18/19 lần lượt `67e8d1744e71fbc03fa43837fccf597612cb1394`, `4fb9c5252ea938db61205eed64c07a52c1d88b93`, `08e41f1331e7756f79ca6db4203cd7731ad0e894`, `d055af3e3a77aa13c4de4522cb2a2290a7783459`, `a849f2357338779bb86fa9344f3f628534e1e9fc`, `95365a7ad2f9459ca40c94737e2cc7cdef0ed94d`; `shared/practice-levels.js` `016b26f0e32091c93a15ea4dfe18fc69680be1db`; `web/qengine.js` `34502748e151522aedd7967112fab5c3205b5c93` (contextBox/renderBody, graph/sim/table); `web/library/usage.js` `c6fe27d593c47d11d61c0285493ee395a24c8e60`; `web/library/catalog.json` `243f1ad0e5e636180d53613a32438d1e7d427068`; `content/authoring/maths_figs/practice79.json` `2a2aad7b92684eb6cc5ace11c12aed9843625d53`. Mọi Unit được fetch tại cùng SHA staging. Đây là QA source/JSON, không kiểm hiển thị thực tế hoặc chất lượng sư phạm 8.015 hình, không chấm lại câu giải thích. Không đổi bất kỳ Test key nào, không sửa file Claude, staging/main, không deploy/PR; chỉ nối phiếu QA Codex.
