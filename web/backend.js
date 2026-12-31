@@ -287,8 +287,8 @@
         if (action === 'start') { const live = D.starts[k] && Date.parse(D.starts[k]) + (P.minutes + 2) * 60000 > Date.now(); if (!live) D.starts[k] = new Date().toISOString(); save();
           return { startedAt: D.starts[k], now: new Date().toISOString(), deadline: Date.parse(D.starts[k]) + P.minutes * 60000, fresh: !live }; }
         if (action === 'submit') { const same = A.find(a => a.key === b.clientKey); if (same) return { attempt: same.sum, result: PaperCore.mark(P, same.answers), duplicate: true };
-          const r = PaperCore.mark(P, b.answers), at = D.starts[k], m = b.meta || {};
-          const sum = { id: uuid(), paper: P.id, n: A.filter(a => a.sum.paper === P.id).length + 1, score: r.score, pct: r.pct, at: new Date().toISOString(), duration: at ? Math.round((Date.now() - Date.parse(at)) / 1000) : null, leaves: m.leaves || 0, auto: !!m.auto };
+          const at = D.starts[k], m = b.meta || {}; if (!TestRules.sittingOpen(at, m.at)) throw err('old_sitting'); const r = PaperCore.mark(P, b.answers);
+          const sum = { id: uuid(), paper: P.id, n: A.filter(a => a.sum.paper === P.id).length + 1, score: r.score, pct: r.pct, at: new Date().toISOString(), duration: Math.round((Date.now() - Date.parse(at)) / 1000), leaves: m.leaves || 0, auto: !!m.auto };
           A.push({ key: b.clientKey, answers: b.answers, sum }); delete D.starts[k]; save(); return { attempt: sum, result: r }; }
         if (action === 'quit') { delete D.starts[k]; save(); return { ok: true }; }
         if (action === 'board') {   // same rules as public.pc_board: each learner's best (score, then time), nickname only if they opted in
@@ -326,7 +326,7 @@
       async submitTest({ learnerId, unit, form, answers, clientKey, meta }) { // same rules as api/submit-test.js
         const a = need(); const l = mine(learnerId);
         if ((CFG.billing || 'off') !== 'off' && !subActive(a)) throw err('subscription_required');
-        const list = ((D.attempts[learnerId] = D.attempts[learnerId] || {})[unit] = D.attempts[learnerId][unit] || []);
+        const list = ((D.attempts[learnerId] = D.attempts[learnerId] || {})[unit] = D.attempts[learnerId][unit] || []), late = () => { if (!TestRules.sittingOpen(started, (meta || {}).at)) throw err('old_sitting'); };
         const keys = keyedDemo(unit, await (await fetch(`content/demo/${unit}.tests.json`)).json());
         const same = list.find(x => x.clientKey === clientKey);
         if (same) return { attempt: same, solutions: TestRules.solutions(keys.papers[same.form]), duplicate: true };
@@ -337,14 +337,14 @@
           if (/^ch-/.test(unit) && Object.values(((D.chp || {})[learnerId] || {})[unit] || {}).some(x => x.form === form)) throw err('practised');
           const passes = Object.keys(D.results[learnerId] || {}).filter(k => !k.includes(':')).length;
           const xp = TestRules.xpTotal(D.progress[learnerId] || {}, passes); if (TestRules.levelOf(xp) < keys.level) throw err('level_required', { level: keys.level, have: TestRules.levelOf(xp) });
-          const paper = keys.papers[form];
+          late(); const paper = keys.papers[form];
           const at = TestRules.finalizeFinal(TestRules.mark(paper, answers, { n: list.length + 1, form, id: uuid(), clientKey }), paper, keys.max, keys.pass);
           at.duration = duration; at.overtime = duration != null && duration > (keys.minutes || 60) * 60 + TestRules.GRACE_S; at.leaves = (meta && meta.leaves) || 0; at.autoSubmitted = !!(meta && meta.auto); delete D.starts[sk];
           list.push(at); if (at.status === 'final' && at.passed && !/^ch-/.test(unit)) note(a, learnerId, 'test_passed', `You passed the end-of-year exam (paper ${form})!`, `Score ${at.pct.toFixed(1)}%`); save();
           return { attempt: at, solutions: TestRules.solutions(paper) };
         }
         const { content, state } = await unitGate(learnerId, unit, form, list, open);
-        const paper = keys.papers[form];
+        late(); const paper = keys.papers[form];
         const at = TestRules.finalize(TestRules.mark(paper, answers, { n: list.length + 1, form, id: uuid(), clientKey }), paper, content, state);
         at.duration = duration; at.overtime = duration != null && duration > TestRules.UNIT_MINUTES * 60 + TestRules.GRACE_S; at.leaves = (meta && meta.leaves) || 0; at.autoSubmitted = !!(meta && meta.auto); delete D.starts[sk];
         list.push(at); if (at.status === 'final') recordFinal(learnerId, unit, at); save();

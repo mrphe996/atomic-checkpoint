@@ -67,9 +67,11 @@
     let tried = 0; for (const p of PTS) { const sc = {}; vs.forEach((v, i) => sc[v] = p[i % 3] + i * 0.31); const u = fa(sc), w = fb(sc); if (!isFinite(u) || !isFinite(w)) continue; tried++; if (Math.abs(u - w) > 1e-6 * Math.max(1, Math.abs(w))) return false; }
     return tried >= 3;
   }
-  const exprClean = (raw, lhs, vars) => { let t = String(raw || '').trim().replace(/[\s.!]+$/, ''); const l = LEAD.exec(t); if (l) t = t.slice(l[0].length); if (lhs) t = t.replace(new RegExp('^\\s*' + lhs + '\\s*=\\s*', 'i'), '');
-    else t = t.replace(/^[a-z](?:\s?\([a-z]\))?\s*=\s*(?=\S)/i, '');   // "w = 20 − l", "T(n) = 4n": where the question names no subject, the letter in front is not part of the answer
-    return t.replace(/\s+(mm|cm|km|m|kg|g|ml|l|ha|hectares?|cents?|dollars?|minutes?|hours?|seconds?|degrees?)(\^?[23²³])?$/i, (u, w) => w.length === 1 && (vars || 'xyz').toLowerCase().includes(w.toLowerCase()) ? u : ''); };   // "2n + 6 kg": a unit after a space is not part of the expression; "20 − l" with l a variable keeps its l
+  // the subject a question names itself: "Write x¹² in terms of y" (EXPR-SUBJECT-02)
+  const askedFor = q => (/(?:^|\s)([a-z](?:\([a-z]\)|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?) in terms of\b/i.exec(q.prompt || '') || [])[1], bareSubj = s => s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => '^' + [...m].map(c => SUP[c]).join('')).replace(/[\s()]/g, '').toLowerCase();
+  const exprClean = (raw, q) => { let t = String(raw || '').trim().replace(/[\s.!]+$/, ''); const l = LEAD.exec(t), vars = (q.vars || 'xyz').toLowerCase(), asked = askedFor(q); if (l) t = t.slice(l[0].length); if (q.lhs) t = t.replace(new RegExp('^\\s*' + q.lhs + '\\s*=\\s*', 'i'), '');
+    else { const m = /^([a-z](?:\s?\([a-z]\)|\^\(?\d+\)?|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?)\s*=\s*(?=\S)/i.exec(t); if (m && (asked ? bareSubj(m[1]) === bareSubj(asked) : /^[a-z](?:\s?\(|$)/i.test(m[1]) && !vars.includes(m[1][0].toLowerCase()))) t = t.slice(m[0].length); }   // "w = 20 − l", "T(n) = 4n": the subject in front is not part of the answer; "l = 20 − l" says something else
+    return t.replace(/\s+(mm|cm|km|m|kg|g|ml|l|ha|hectares?|cents?|dollars?|minutes?|hours?|seconds?|degrees?)(\^?[23²³])?$/i, (u, w) => w.length === 1 && vars.includes(w.toLowerCase()) ? u : ''); };   // "2n + 6 kg": a unit after a space is not part of the expression; "20 − l" with l a variable keeps its l
   const LEN = { 'µm': 0.001, 'mm': 1, 'cm': 10 };
   // other unit families a value may be given in (converted to the question's unit unless the question asks for a conversion)
   const CONV = [{ 'µm': 0.001, mm: 1, cm: 10, m: 1000, km: 1e6 }, { mg: 0.001, g: 1, kg: 1000 }, { ml: 1, 'cm³': 1, l: 1000, 'm³': 1e6 }, { s: 1, min: 60, h: 3600 }];
@@ -754,9 +756,9 @@
         else if (!out.ok) { const key = plainOf(q.accept), n = mine && /\d/.test(key) && !NOT1.test(own) && inDigits(own).match(/[-−]?\d(?:[\d.,]*\d)?/g) || [], m = (q.mis || []).find(x => [txt, own, back, n.length === 1 && n[0]].some(t => typeof t === 'string' && typedOk(t, x[0], true))); out.fb.push(m ? m[1] : q.hint || (/\d/.test(key) && !/[a-z]{4}/i.test(key) ? 'Not quite. Read the question again and check each number.' : 'Not quite. Check the key word from the topic and its spelling.')); } break;   // "9:25", "1, 2, 3, 6" have no key word; "in", "won't" and the label C have no number
       }
       case 'expr': {
-        let txt = exprClean(r, q.lhs, q.vars); if (!txt) { out.answered = false; out.fb.push('Type your answer in the box.'); break; }
+        let txt = exprClean(r, q); if (!txt) { out.answered = false; out.fb.push('Type your answer in the box.'); break; }
         if (!/x/i.test(q.vars || 'xyz')) txt = txt.replace(/x/gi, '*');   // no x in this expression: "n x (n + 1)" means times
-        const f = exprFn(txt); if (!f) { out.fb.push('Check how you typed it: use x^2 for x², * or nothing for ×, / for ÷ and brackets ( ).'); break; }
+        const f = exprFn(txt); if (!f) { out.fb.push(/=/.test(txt) ? 'Write the expression only, with no letter and equals sign in front of it.' : 'Check how you typed it: use x^2 for x², * or nothing for ×, / for ÷ and brackets ( ).'); break; }
         const same = exprSame(txt, q.expr, q.vars); const compact = txt.toLowerCase().replace(/[−–]/g, '-').replace(/÷/g, '/').replace(/\s+/g, '').replace(/([\d)])[*·×](?=[a-z(])/g, '$1');
         const fOk = (q.must || []).every(re => new RegExp(re, 'i').test(compact)) && !(q.mustNot || []).some(re => new RegExp(re, 'i').test(compact)) && formOk(q, compact);
         out.ok = same && fOk; out.frac = out.ok ? 1 : 0; if (same && !fOk) out.formErr = true;

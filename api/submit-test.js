@@ -76,7 +76,8 @@ export async function handle(req, f = fetch) {
   const limit = (pack.final ? pack.minutes : Rules.UNIT_MINUTES) * 60;
   const st = await db(`test_starts?learner_id=eq.${learnerId}&unit=eq.${unit}&form=eq.${form}&select=started_at`, {}, f);
   const startedAt = st && st[0] ? st[0].started_at : null;
-  const duration = startedAt ? Math.round((Date.now() - Date.parse(startedAt)) / 1000) : null;
+  if (!Rules.sittingOpen(startedAt, (meta || {}).at)) return [409, { error: 'old_sitting' }];
+  const duration = Math.round((Date.now() - Date.parse(startedAt)) / 1000);
 
   const paper = pack.papers[form];
   // paragraph questions: marked by AI against the mark scheme; a confident mark is final, otherwise a teacher marks it with the AI suggestion
@@ -93,9 +94,9 @@ export async function handle(req, f = fetch) {
   const a = pack.final ? Rules.finalizeFinal(raw, paper, pack.max, pack.pass) : Rules.finalize(raw, paper, pack.content, state);
   const row = { learner_id: learnerId, unit, n: a.n, form, client_key: clientKey, answers: a.answers, per: a.per, auto: a.auto,
     score: a.score, pct: a.pct, status: a.status, passed: a.status === 'final' ? a.passed : null, by_obj: a.byObj || null, weak: a.weak || null, remed: a.remed || null,
-    finalised_at: a.status === 'final' ? new Date().toISOString() : null, started_at: startedAt, duration_s: duration, overtime: duration != null && duration > limit + Rules.GRACE_S, leaves, auto_submitted: autoSub };
+    finalised_at: a.status === 'final' ? new Date().toISOString() : null, started_at: startedAt, duration_s: duration, overtime: duration > limit + Rules.GRACE_S, leaves, auto_submitted: autoSub };
   const saved = await db('attempts', { method: 'POST', body: row, prefer: 'return=representation' }, f);
-  if (startedAt) await db(`test_starts?learner_id=eq.${learnerId}&unit=eq.${unit}&form=eq.${form}`, { method: 'DELETE' }, f);
+  await db(`test_starts?learner_id=eq.${learnerId}&unit=eq.${unit}&form=eq.${form}`, { method: 'DELETE' }, f);
   return [201, { attempt: rowToAttempt(saved[0]), solutions: Rules.solutions(paper) }];
 }
 

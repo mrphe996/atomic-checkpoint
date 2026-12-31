@@ -5,7 +5,7 @@
 import '../shared/grade-core.js';
 import '../shared/paper-core.js';
 import '../shared/test-rules.js';
-const PC = (globalThis as any).PaperCore, { running } = (globalThis as any).TestRules;
+const PC = (globalThis as any).PaperCore, { running, sittingOpen } = (globalThis as any).TestRules;
 const env = (k: string) => Deno.env.get(k) || '';
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, content-type, apikey, x-client-info', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
 const out = (s: number, b: unknown) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
@@ -56,9 +56,9 @@ Deno.serve(async (req) => {
     if (!live && !(await mayUse(u.id, L.id, P))) return out(402, { error: 'not_enrolled' });   // live: a plan that ends in the middle of a paper does not take the answers away (PLAN-END-01)
     if (b.action === 'get') return out(200, { paper: PC.publicPaper(P) });
     if (b.action === 'start') {
-      if (!live) { if (old && old[0]) await db(`test_starts?learner_id=eq.${L.id}&unit=eq.${unit}&form=eq.1`, { method: 'DELETE' });
-        await db('test_starts', { method: 'POST', body: { learner_id: L.id, unit, form: '1', started_at: new Date().toISOString() } }); }
       const s = live ? old[0].started_at : new Date().toISOString();
+      if (!live) { if (old && old[0]) await db(`test_starts?learner_id=eq.${L.id}&unit=eq.${unit}&form=eq.1`, { method: 'DELETE' });
+        await db('test_starts', { method: 'POST', body: { learner_id: L.id, unit, form: '1', started_at: s } }); }
       return out(200, { startedAt: s, now: new Date().toISOString(), deadline: Date.parse(s) + P.minutes * 60000, fresh: !live });
     }
     if (b.action === 'submit') {
@@ -68,13 +68,13 @@ Deno.serve(async (req) => {
       const same = prev.find((r: any) => r.client_key === key);
       const r = PC.mark(P, same ? same.answers : b.answers);
       if (same) return out(200, { attempt: summary(same), result: r, duplicate: true });
-      const at = old && old[0] ? old[0].started_at : null;
-      const dur = at ? Math.round((Date.now() - Date.parse(at)) / 1000) : null, m = b.meta || {};
+      const at = old && old[0] ? old[0].started_at : null, m = b.meta || {}; if (!sittingOpen(at, m.at)) return out(409, { error: 'old_sitting' });
+      const dur = Math.round((Date.now() - Date.parse(at)) / 1000);
       const row = { learner_id: L.id, unit, n: prev.length + 1, form: '1', client_key: key, answers: b.answers, per: r.per, auto: r.score, score: r.score, pct: r.pct, status: 'final',
         passed: r.pct >= 50, by_obj: r.byObj, weak: Object.keys(r.byObj).filter(k => r.byObj[k].got / r.byObj[k].max < 0.5), remed: [], finalised_at: new Date().toISOString(),
-        started_at: at, duration_s: dur, overtime: dur != null && dur > P.minutes * 60 + 120, leaves: Math.max(0, Math.min(99, Math.floor(Number(m.leaves) || 0))), auto_submitted: !!m.auto };
+        started_at: at, duration_s: dur, overtime: dur > P.minutes * 60 + 120, leaves: Math.max(0, Math.min(99, Math.floor(Number(m.leaves) || 0))), auto_submitted: !!m.auto };
       const saved = await db('attempts', { method: 'POST', body: row, prefer: 'return=representation' });
-      if (at) await db(`test_starts?learner_id=eq.${L.id}&unit=eq.${unit}&form=eq.1`, { method: 'DELETE' });
+      await db(`test_starts?learner_id=eq.${L.id}&unit=eq.${unit}&form=eq.1`, { method: 'DELETE' });
       return out(201, { attempt: summary(saved[0]), result: r });
     }
     if (b.action === 'quit') {   // the learner left the paper: the next sitting starts again from the beginning

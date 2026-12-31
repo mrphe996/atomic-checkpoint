@@ -3093,8 +3093,11 @@
   /* ---------- strict exam room: full screen, the site is closed, leaving is recorded; the 3rd time away hands the paper in ---------- */
   const EXAM_MAX_LEAVES = 3;
   const Guard = { on: false, route: '', draft: null, save: null, submit: null, last: 0, exiting: false };
-  // a new sitting (first open, or an earlier one whose time ran out unsubmitted): nothing carries over from the old one. The page loaded again a few seconds after the start is the same sitting: same end, same answers (SIT-FRESH-01). A draft with a key was handed in; an end later than the new one comes from a device clock that was wrong (SIT-KEY-01)
-  function sitting(draft, c) { if (c.fresh && draft.deadline && (draft.key || Math.abs(c.deadline - draft.deadline) > 6e4)) { draft.answers = {}; ['leaves', 'leaveLog', 'inRoom', 'plays', 'key'].forEach(k => delete draft[k]); } draft.deadline = c.deadline; }
+  // a new sitting (first open, or an earlier one whose time ran out unsubmitted): nothing carries over from the old one. Its start on the server's clock says which sitting it is, also when the new one began on another device (SIT-BIND-01). The page loaded again a few seconds after the start is the same sitting: same answers (SIT-FRESH-01).
+  // A draft from before 31 December 2026 has no start: with a key it was handed in; an end later than the new one comes from a device clock that was wrong (SIT-KEY-01)
+  function sitting(draft, c) { if (draft.at ? Math.abs(draft.at - c.at) > 1000 : c.fresh && draft.deadline && (draft.key || Math.abs(c.deadline - draft.deadline) > 6e4)) { draft.answers = {}; ['leaves', 'leaveLog', 'inRoom', 'plays', 'key'].forEach(k => delete draft[k]); } draft.deadline = c.deadline; draft.at = c.at; }
+  // the server says that the sitting of this page is over (TestRules.sittingOpen): the room closes, and the paper can be opened again
+  function sittingOver(x) { if (x.code !== 'old_sitting') return false; UI.testOn = false; UI.testIdx = 0; UI.flags = {}; render(); modal('This sitting is over', errText(x), [{ t: 'OK', cls: 'primary' }]); return true; }
   // An iPad leaves the full screen by itself (a swipe down, its own warning while the learner types), and every time counted as leaving the exam room: there only another tab or app counts (EXAM-IPAD-01). An iPad says it is a Mac, but a Mac has no touch screen.
   const IPAD = navigator.maxTouchPoints > 1 && /^(Mac|iPad|iPhone)/.test(navigator.platform);
   function fsOn() { const d = document.documentElement; Guard.last = Date.now(); try { if (!IPAD && !document.fullscreenElement && d.requestFullscreen) d.requestFullscreen({ navigationUI: 'hide' }).catch(() => { }); } catch (e) { } }
@@ -3179,8 +3182,8 @@
       if (UI.submitting) return true; UI.submitting = true; reason = typeof reason === 'string' ? reason : 'student';
       draft.key = draft.key || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()); X.save();
       const wait = modal('Marking…', 'Please keep this page open.', []);
-      try { clearInterval(timer); const meta = { leaves: draft.leaves || 0, auto: reason !== 'student', reason }; guardOff(); await X.onSubmit(draft.answers, draft.key, meta); if (window.Sfx) Sfx.once('da-nop', 'sub:' + draft.key, { keep: true }); UI.testOn = false; UI.testIdx = 0; UI.flags = {}; wait(); }
-      catch (x) { wait(); guardOn(route, draft, X.save); Guard.submit = r => send(r); modal('Could not submit', errText(x) + ' Your answers are saved as a draft – try again.', [{ t: 'OK', cls: 'primary' }]); }
+      try { clearInterval(timer); const meta = { leaves: draft.leaves || 0, auto: reason !== 'student', reason, at: draft.at }; guardOff(); await X.onSubmit(draft.answers, draft.key, meta); if (window.Sfx) Sfx.once('da-nop', 'sub:' + draft.key, { keep: true }); UI.testOn = false; UI.testIdx = 0; UI.flags = {}; wait(); }
+      catch (x) { wait(); if (sittingOver(x)) return; guardOn(route, draft, X.save); Guard.submit = r => send(r); modal('Could not submit', errText(x) + ' Your answers are saved as a draft – try again.', [{ t: 'OK', cls: 'primary' }]); }
       finally { UI.submitting = false; }
     }
     function finish(timeUp) {
@@ -3531,7 +3534,7 @@
       m.append(examIntro({ title, n: nQ, max: P.max, minutes: P.minutes, secs: paperSecs(P.items), passTxt: '50%', resume: draft.deadline > Date.now(),
         extra: [[...((P.note || '').match(/[^.!?]+[.!?]+/g) || []).map(t => t.trim()).filter(t => !/Camday/.test(t)), 'Every part is marked when you hand in, and you then see the mark scheme.'].map(t => el('span', {}, t + ' ')),
           ...(P.items.some(q => q.listen) ? ['Turn your sound on first. You can play each recording twice; its words are shown after you hand in.'] : []), ...(P.items.some(q => q.type === 'para') ? ['Your writing gets one mark for each point of the task. A teacher or parent can check the English with the model answer.'] : [])],
-        start: async ev => { ev.currentTarget.disabled = true; try { const c = await Backend.paper('start', { id, learnerId: st.id }); Object.assign(draft, fdLoad(dk)); sitting(draft, { fresh: c.fresh, deadline: Number(c.deadline) - Date.parse(c.now) + Date.now() }); save(); UI.testOn = true; UI.examKey = 'P' + id; render(); }
+        start: async ev => { ev.currentTarget.disabled = true; try { const c = await Backend.paper('start', { id, learnerId: st.id }); Object.assign(draft, fdLoad(dk)); sitting(draft, { at: Date.parse(c.startedAt), fresh: c.fresh, deadline: Number(c.deadline) - Date.parse(c.now) + Date.now() }); save(); UI.testOn = true; UI.examKey = 'P' + id; render(); }
           catch (x) { ev.currentTarget.disabled = false; modal('Could not open the paper', errText(x), [{ t: 'OK', cls: 'primary' }]); } } }));
       return;
     }
@@ -3621,9 +3624,9 @@
       if (UI.submitting) return; UI.submitting = true; reason = typeof reason === 'string' ? reason : 'student';
       draft.key = draft.key || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()); save();
       const wait = modal('Marking…', 'Please keep this page open.', []);
-      try { clearInterval(timer); guardOff(); pick.remove(); if (window.Primary) Primary.stop(); await X.submit(draft.answers, draft.key, { leaves: draft.leaves || 0, auto: reason !== 'student', reason });
+      try { clearInterval(timer); guardOff(); pick.remove(); if (window.Primary) Primary.stop(); await X.submit(draft.answers, draft.key, { leaves: draft.leaves || 0, auto: reason !== 'student', reason, at: draft.at });
         UI.testOn = false; UI.examKey = null; wait(); X.done(); }
-      catch (x) { wait(); guardOn(route, draft, save); Guard.submit = r => send(r); modal('Could not hand in', errText(x) + ' Your answers are saved on this device – try again.', [{ t: 'OK', cls: 'primary' }]); }
+      catch (x) { wait(); if (sittingOver(x)) return; guardOn(route, draft, save); Guard.submit = r => send(r); modal('Could not hand in', errText(x) + ' Your answers are saved on this device – try again.', [{ t: 'OK', cls: 'primary' }]); }
       finally { UI.submitting = false; }
     }
     Guard.submit = r => send(r); if ((draft.leaves || 0) >= EXAM_MAX_LEAVES) setTimeout(() => send('leaves'), 50);
@@ -4325,7 +4328,7 @@
   const ERR = { other_device: 'Your account was signed in on another device.', practised: 'You have practised this paper, so it can no longer be sat as a timed paper.', not_taken: 'Sit this paper first to see all its solutions.', wrong_question: 'That question is not on this paper.', locked: 'This course is not open yet.', bad_email: 'Please enter a valid email address.', weak_password: 'Use at least 8 characters for your password.', pwned_password: 'This password has appeared in a data leak on another website. Please choose a different one.', email_taken: 'An account with this email already exists – sign in instead.', no_account: 'There is no Camday account with this address.',
     bad_credentials: 'That email and password do not match.', account_disabled: 'This account has been switched off by Camday. Please contact us via Help & contact.', user_banned: 'This account has been switched off by Camday. Please contact us via Help & contact.', admin_only: 'Only administrators can do this.', own_admin: 'You cannot remove your own administrator role.', own_account: 'You cannot switch off your own account.', sign_in: 'Please sign in again.', parental_consent: 'Please tick the parental consent box.', bad_nickname: 'Use a nickname of 2–24 characters.',
     subscription_required: 'This needs a Camday course plan.', locked: 'Finish every lesson or video and every Core question first.', awaiting_marking: 'Your last test is still being marked.', review_first: 'Finish your review questions first.',
-    already_passed: 'You have already passed this test.', wrong_paper: 'Please reload the page and try again.', confirm: 'Type the confirmation exactly as shown.', staff_only: 'Staff only.', message: 'Please write a short message.' };
+    already_passed: 'You have already passed this test.', old_sitting: 'This paper was opened again later, or it was started more than a day ago. These answers can no longer be handed in. Please open the paper again.', wrong_paper: 'Please reload the page and try again.', confirm: 'Type the confirmation exactly as shown.', staff_only: 'Staff only.', message: 'Please write a short message.' };
   const errText = e => ERR[e && e.code] || (e && e.detail) || 'Something went wrong. Please try again.';
   const COUNTRIES = [['GB', 'United Kingdom'], ['SG', 'Singapore'], ['MY', 'Malaysia'], ['TH', 'Thailand'], ['VN', 'Vietnam'], ['ID', 'Indonesia'], ['PH', 'Philippines'], ['XX', 'Another country']];
   const field = (label, input, hint) => el('label', { class: 'field' }, el('span', {}, label), input, hint ? el('small', { class: 'muted' }, hint) : null);

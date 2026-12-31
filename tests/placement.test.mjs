@@ -11,7 +11,7 @@ const units = k => J(`stage${k}.json`).units.filter(u => u.ready);
 const skill = q => (q.listen || (q.tap || {}).part === 'listen' ? 'L' : (q.tap || {}).part === 'read' || (q.ctx || '').length >= 200 ? 'R' : 'G');
 const shuffled = l => { l = l.slice(); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
 
-const packs = k => units(k).map(u => J(`${u.id}.json`)), lvl = (pack, q) => { for (const s of pack.sections) for (const p of ['req', 'prac', 'adv']) if ((s[p] || []).includes(q)) { const l = PL.levelOf(q, p); return l === 'E' && !q.lvl && p === 'prac' && q.prompt.length > 59 ? 'M' : l; } };   // Stages 1 to 6 have no levels of their own: a problem in words of their Practice is Medium
+const packs = k => units(k).map(u => J(`${u.id}.json`)), lvl = (pack, q) => { for (const s of pack.sections) for (const p of PL.POOLS) if ((s[p] || []).includes(q)) { const l = PL.levelOf(q, p); return l === 'E' && !q.lvl && (p === 'prac' || p === 'more') && q.prompt.length > 59 ? 'M' : l; } };   // Stages 1 to 6 have no levels of their own: a problem in words of their Practice is Medium
 
 const frac = v => { for (let d = 2; d <= 10000; d++) { const n = Math.round(v * d); if (Math.abs(n / d - v) < 1e-9) return `${n < 0 ? '-' : ''}${Math.abs(n)}/${d}`; } };
 const typed = q => { const a = G.accuracy(q), v = a.dp != null ? q.answer.toFixed(a.dp) : a.sf != null ? String(+q.answer.toPrecision(a.sf)) : String(q.answer); return /fraction|simplest/.test(G.numForm(q)) && !Number.isInteger(q.answer) ? frac(q.answer) || v : v; };   // as the question asks for it
@@ -60,7 +60,7 @@ test('PLACE-LEVEL-01: every unit gives an easy question and, where it has one, a
 test('PLACE-TWICE-01: a draw asks nothing twice, also not the same words with the same answer from another lesson, and takes different lessons where the unit has them', async () => {
   for (const k of COURSES) { const P = packs(k), eng = k > 20;
     for (let i = 0; i < 25; i++) { const D = await SC.quizDraw(P, eng, shuffled), said = D.map(r => SC.quizKey(r.q)[0]); assert.equal(new Set(said).size, D.length, `${k}: ${said.filter((x, j) => said.indexOf(x) !== j)}`); if (eng) assert.equal(D.length, 27);
-      P.forEach((p, u) => { const at = q => p.sections.findIndex(s => [...(s.req || []), ...(s.prac || []), ...(s.adv || [])].some(x => x.id === q.id)), S = D.filter(r => r.u === u).map(r => at(r.q)); if (p.sections.length > 1) assert.ok(new Set(S).size > 1, `${k} unit ${u + 1}: ${S}`); }); } }
+      P.forEach((p, u) => { const at = q => p.sections.findIndex(s => PL.POOLS.some(p => (s[p] || []).some(x => x.id === q.id))), S = D.filter(r => r.u === u).map(r => at(r.q)); if (p.sections.length > 1) assert.ok(new Set(S).size > 1, `${k} unit ${u + 1}: ${S}`); }); } }
   const same = (a, b, f) => { const q = id => J(f).sections.flatMap(s => s.req).find(x => x.id === id); assert.equal(SC.quizKey(q(a))[0], SC.quizKey(q(b))[0], `${a} ${b}`); };
   same('m3u03s1r02', 'm3u03s2r02', 'stage13-unit03.json'); same('m5u06s1r02', 'm5u06s2r04', 'stage15-unit06.json');
 });
@@ -78,6 +78,11 @@ test('PLACE-AGAIN-01: a quiz taken again asks other questions; only a place with
   for (const k of COURSES) { const P = packs(k), eng = k > 20, old = [], met = new Set();
     for (let t = 0; t < 3; t++) { const D = await SC.quizDraw(P, eng, shuffled, undefined, old); for (const { q } of D) { const w = SC.quizKey(q)[0]; assert.ok(!met.has(w), `${k}, quiz ${t + 1}: ${q.id} again`); met.add(w); old.push(q.id); } } }
   const P = packs(28).slice(0, 1), L = shuffled(SC.quizSlots(P[0], true).L), D = await SC.quizDraw(P, true, shuffled, undefined, L.map(q => q.id)); assert.equal(D[0].q.id, L[0].id);
+});
+test('PLACE-POOL-01, PLACE-RETAKE-LEVEL-01: the quiz draws from every pool of Practice, and with ten quizzes in a row the hard places of Stages 7 and 8 still get new hard questions', async () => {
+  for (const k of COURSES.filter(k => k < 20)) for (const p of packs(k)) { const S = SC.quizSlots(p, false), has = new Set(Object.values(S).flat().map(q => q.id));   // a number to type in with no unit to choose is always fit for the quiz
+    for (const s of p.sections) for (const o of PL.POOLS) for (const q of s[o] || []) if (q.type === 'num' && !q.audio && !q.teacher && !q.ctx && !/lesson|video/i.test(q.prompt) && lvl(p, q) !== 'C') assert.ok(has.has(q.id), `${k} ${o} ${q.id}`); }
+  for (const k of [7, 8, 17, 18]) { const P = packs(k), n = P.length; for (let i = 0; i < 6; i++) { const old = []; for (let t = 1; t < 11; t++) { const D = await SC.quizDraw(P, false, shuffled, undefined, old), c = { E: 0, M: 0, H: 0 }; for (const r of D) { c[lvl(P[r.u], r.q)]++; old.push(r.q.id); } assert.ok(c.H >= Math.round(n / 4) && c.E * 2 < D.length, `${k}, quiz ${t}: ${JSON.stringify(c)}`); } assert.equal(new Set(old).size, old.length, `${k}: a question again`); } }
 });
 test('PLACE-SOUND-01: a recording that is gone gives its place to another one; none left, its place stays and counts as lost', async () => {
   const P = packs(28), gone = new Set(), tried = new Set(); let D = await SC.quizDraw(P, true, shuffled, async q => { const u = q.id.slice(0, 5); if (!q.listen || tried.has(u)) return true; tried.add(u); gone.add(q.id); return false; });   // in every unit the first one is gone

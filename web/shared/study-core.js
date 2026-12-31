@@ -86,7 +86,7 @@
   // the skill an English question tests: a recording, a text of 200 letters and more, or the language. Marked as reading or reasoning and without such a text it is none of the three (PLACE-SKILL-01)
   const skillOf = q => { const part = (q.tap || {}).part; return q.listen || part === 'listen' ? 'L' : part === 'read' || (q.ctx || '').length >= 200 ? 'R' : /^(?:Reading|Reasoning|Inference|Listening)/.test(q.skill || '') ? '' : 'G'; };
   // E, M or H (practice-levels.js). Courses without levels of their own (Stages 1–6) call every short question Easy: a problem in words, 60 letters and more, out of their Practice is Medium here
-  const levelIn = (q, pool) => { const l = PL.levelOf(q, pool); return l === 'E' && !q.lvl && pool === 'prac' && q.prompt.length > 59 ? 'M' : l; };
+  const levelIn = (q, pool) => { const l = PL.levelOf(q, pool); return l === 'E' && !q.lvl && (pool === 'prac' || pool === 'more') && q.prompt.length > 59 ? 'M' : l; };
   const QUICK = new Set(['mcq', 'num', 'multi', 'expr', 'order', 'match', 'grid']);   // a problem of the quiz is answered in one go: no table to fill, no graph to plot
   // a question asked alone does not say "again"
   const quizAsk = q => q.prompt.replace(/^\* Advanced\.\s*/, '').replace(/^Listen again\b/, 'Listen to the recording').replace(/^((?:Read|Look at|Listen to) (?:“[^”]*”|[^“.:])*?) again(?=[.:,])/, '$1');
@@ -95,20 +95,21 @@
   const room = s => (!s.rd || !s.rd.paras ? [] : [s.rd.first].concat(s.rd.close).filter(q => q && q.type === 'mcq' && even(q)).map(q => { const num = /paragraph/i.test(q.prompt + q.options.map(o => o.t).join());
     return Object.assign({}, q, { ctx: [s.rd.title].concat(s.rd.paras.map((p, i) => (num ? `${i + 1}. ` : '') + p)).join('\n') }); }));
   /* the questions of a unit by what they are for. English: L listening, R reading a text, G grammar and words, each a choice of three to six, no typing. The other subjects: E easy, M a problem that uses the same ideas, H a hard one.
-     They come from the core questions and the Practice of every lesson, the Reading rooms as well for reading, the Extension where a unit has fewer than three hard questions */
+     They come from the whole Practice of every lesson, all its pools (PLACE-POOL-01). English: the Reading rooms as well for reading, and not the Extension, which goes back to texts and films of its lesson */
   function quizSlots(pack, english) {
-    const S = pack.sections, get = (pool, f) => S.flatMap(s => (s[pool] || []).filter(q => askable(q) && f(q, pool)));
+    const S = pack.sections, get = (pools, f) => pools.flatMap(p => S.flatMap(s => (s[p] || []).filter(q => askable(q) && f(q, p))));
     if (english) {
-      const can = q => q.type === 'mcq' && (q.tap || q.options.length > 2 && q.options.length < 7), of = k => pool => get(pool, q => can(q) && skillOf(q) === k), L = of('L'), R = of('R'), G = of('G');
-      return { L: L('req').concat(L('prac')), R: R('req').concat(R('prac'), S.flatMap(s => room(s).filter(q => askable(q) && can(q)))), G: G('req').concat(G('prac')) };
+      const can = q => q.type === 'mcq' && (q.tap || q.options.length > 2 && q.options.length < 7), of = k => get(['req', 'prac', 'more'], q => can(q) && skillOf(q) === k);
+      return { L: of('L'), R: of('R').concat(S.flatMap(s => room(s).filter(q => askable(q) && can(q)))), G: of('G') };
     }
-    const at = (l, quick) => pool => get(pool, (q, p) => levelIn(q, p) === l && (!quick || QUICK.has(q.type))), E = at('E'), M = at('M', true), H = at('H', true), hard = H('req').concat(H('prac'));
-    return { E: E('req').concat(E('prac')), M: M('req').concat(M('prac')), H: hard.length < 3 ? hard.concat(H('adv')) : hard };
+    const at = (l, quick) => get(PL.POOLS, (q, p) => levelIn(q, p) === l && (!quick || QUICK.has(q.type)));
+    return { E: at('E'), M: at('M', true), H: at('H', true) };
   }
   /* what each unit is asked. English: listening, reading, language. The other subjects: an easy question and a problem, and in a quarter of the units, drawn by lot, a hard one as well; up to nine units have three questions each.
-     So every draw has the same number of each kind, and the easy ones alone stay below half: they do not open the next Stage (PLACE-LEVEL-01; quizResult counts them once more, because questions can be lost on the way) */
-  function quizPlan(slots, english, mix) {
-    if (english) return slots.map(() => 'LRG'); const n = slots.length, hard = new Set(mix(slots.map((s, i) => i).filter(i => slots[i].H.length > 1)).slice(0, Math.round(n / 4))); let k = 0;
+     So every draw has the same number of each kind, and the easy ones alone stay below half: they do not open the next Stage (PLACE-LEVEL-01; quizResult counts them once more, because questions can be lost on the way).
+     isNew(q): no earlier quiz had it. Units with a new hard question come first for the hard places, so a quiz taken for the tenth time has as many hard ones as the first (PLACE-RETAKE-LEVEL-01) */
+  function quizPlan(slots, english, mix, isNew) {
+    if (english) return slots.map(() => 'LRG'); const n = slots.length, left = i => slots[i].H.some(isNew), hard = new Set(mix(slots.map((s, i) => i).filter(i => slots[i].H.length > 1)).sort((a, b) => left(b) - left(a)).slice(0, Math.round(n / 4))); let k = 0;
     return slots.map((s, i) => 'EM' + (hard.has(i) ? 'H' : n < 10 ? 'ME'[k++ % 2] : ''));
   }
   // [the whole question, its words alone]: courses ask some questions again in another lesson, with the same words and the same choices or answer (PLACE-TWICE-01)
@@ -124,13 +125,13 @@
   async function quizDraw(packs, english, mix, there = () => true, old = []) {
     const slots = packs.map(p => quizSlots(p, english)), when = new Map(old.map((id, i) => [id, i])), asked = new Map(), seen = [0, 1, 2, 3].map(() => new Set()), pics = new Set(), met = packs.map(() => new Set());
     for (const q of slots.flatMap(s => Object.values(s).flat())) if (when.has(q.id)) { const k = quizKey(q)[0]; asked.set(k, Math.max(when.get(q.id), asked.has(k) ? asked.get(k) : 0)); }
-    const lesson = packs.map(p => new Map(p.sections.flatMap((s, i) => (s.req || []).concat(s.prac || [], s.adv || [], room(s)).map(q => [q.id, i]))));
+    const lesson = packs.map(p => new Map(p.sections.flatMap((s, i) => PL.POOLS.flatMap(p => s[p] || []).concat(room(s)).map(q => [q.id, i]))));
     const take = async (u, lists) => { const [L, ...spare] = lists.map(l => l.map(q => ({ q, w: quizKey(q).concat(task(q)), p: shows(q), at: lesson[u].get(q.id) }))), at = x => asked.get(x.w[0]), fresh = l => l.filter(x => at(x) == null);
       for (const kinds of [[L, ...spare].map(fresh), ...L.filter(x => at(x) != null).sort((a, b) => at(a) - at(b)).map(x => [[x]])]) for (const [most, least] of [[3, 2], [1, 0]]) for (const twice of [false, true]) for (const kind of kinds) for (const near of [false, true]) for (let n = most; n >= least; n--) for (const x of kind) {
         if (met[u].has(x.at) !== near || seen[0].has(x.w[0]) || seen[n].has(x.w[n]) || !twice && x.p.some(p => pics.has(p))) continue; x.w.forEach((y, i) => seen[i].add(y)); x.p.forEach(p => pics.add(p)); met[u].add(x.at); if (await there(x.q)) return x.q; }
       return null; };
     // the place with the least choice chooses first: the kind that only one lesson has, then the kind with the fewest questions; a second place of a kind in the same unit waits for all the others
-    const rows = quizPlan(slots, english, mix).flatMap((p, u) => [...p].map(k => ({ u, k }))), second = r => rows.find(x => x.u === r.u && x.k === r.k) !== r, wide = r => new Set(slots[r.u][r.k].map(q => lesson[r.u].get(q.id))).size;
+    const rows = quizPlan(slots, english, mix, q => !asked.has(quizKey(q)[0])).flatMap((p, u) => [...p].map(k => ({ u, k }))), second = r => rows.find(x => x.u === r.u && x.k === r.k) !== r, wide = r => new Set(slots[r.u][r.k].map(q => lesson[r.u].get(q.id))).size;
     const choice = (a, b) => second(a) - second(b) || wide(a) - wide(b) || slots[a.u][a.k].length - slots[b.u][b.k].length;
     await Promise.all(rows.slice().sort(choice).map(async r => { r.q = await take(r.u, [r.k, ...({ M: 'HE', H: 'ME' }[r.k] || '')].map(x => mix(slots[r.u][x]))); r.e = (slots[r.u].E || []).includes(r.q); }));
     return rows;
