@@ -181,3 +181,18 @@ test('ECHO-03: a decision without a reason is one point at most; a shortened cop
   const x2 = q('Pia says, "3x + 2x = 5x²." Is Pia right? Explain.', [['5x', '5x(?!²)'], ['like terms', 'like terms|add']]); is(x2, 0.5, '3x + 2x = 5x'); is(x2, 0, '3x + 2x = 5x²');
   const all1 = all.filter(x => x.type === 'explain' && !x.says), some = f => all1.filter(x => G.grade(x, f(x)).frac > 0).length; assert.deepEqual(['', ' banana', ' I do not know the answer sorry.'].map(w => some(x => x.prompt + w)).filter(n => n > 4), []);
 });
+
+test('ECHO-04: a slip in the numbers or a word left out makes no answer of the question; ECHO-05: a decision has its verb behind its subject', () => {
+  const q = (prompt, rubric, more = {}) => ({ id: 'x4', type: 'explain', need: rubric.length, brief: true, prompt, model: '', rubric: rubric.map(([pt, kw]) => ({ pt, kw: [kw] })), ...more });
+  const is = (x, want, ...T) => T.forEach(t => assert.equal(G.grade(x, t, true).frac, want, t));
+  const rope = q('Explain why a rope of 3.5 m is longer than a rope of 0.9 m.', [['more whole metres', '3|longer'], ['0.9 is less than 1', '0?9|less']]);
+  is(rope, 0, rope.prompt, rope.prompt.replace(/\./g, ''), 'a rope of 35 m is longer than a rope of 09 m', rope.prompt.replace('3.5', '3.6'), 'Explain why a rope of 3.5 m is longer than a rope of 0.9.', 'Explain why a rope of 3.5 is longer than of 0.9 m.');
+  is(rope, 1, '3.5 has three whole metres, 0.9 has none.', rope.prompt + ' 0.9 is less than 1 and 3 is more than 1.', '3 m is more than 1 m, 0.9 m is less.');
+  const both = q('Mia says 2.4 × 10 is 24. Is she right? Explain why 24 is ten times 2.4.', [['yes', '\\byes\\b'], ['each digit moves', '24|digit']]); is(both, 0, 'Mia says 24 × 10 is 24. Is she right? Explain why 24 is ten times 24.'); is(both, 1, 'Yes, each digit moves one place.');
+  const sum = q('Write the correct sum: 4 + 5 = 8.', [['4 + 5 = 9', '= ?9']]); is(sum, 1, 'Write the correct sum: 4 + 5 = 9.');   // the task asks for just that
+  const shape = q('Is a square a rectangle? Explain your answer.', [['yes', '\\byes\\b|square is a rect'], ['four right angles', 'right angle|answer']]);
+  is(shape, 0, shape.prompt, 'a square a rectangle? Explain your answer. Is', 'a a answer. square Explain Is rectangle? your', 'Is a rectangle? Explain your answer.');
+  is(shape, 0.5, 'A square is a rectangle.', 'Yes, a square is a rectangle.', 'A square is a rectangle. Explain your answer.', 'Is a square a rectangle? Yes.'); is(shape, 1, 'A square is a rectangle because it has four right angles.', 'Yes. It has four right angles.');
+  const fall = q('Do two stones of different mass fall at the same speed? Explain.', [['yes', '\\byes\\b|fall at the same'], ['gravity', 'gravity|pull']]); is(fall, 0, 'two stones of different mass fall at the same speed? Explain. Do'); is(fall, 0.5, 'Two stones of different mass fall at the same speed.', 'Two stones of different mass do fall at the same speed.');
+  const all1 = all.filter(x => x.type === 'explain' && !x.says && /\d\.\d/.test(x.prompt)); assert.ok(all1.length > 120); assert.deepEqual(all1.filter(x => G.grade(x, x.prompt.replace(/(\d)\.(?=\d)/g, '$1')).frac > 0).map(x => x.id), []);
+});

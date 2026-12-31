@@ -253,17 +253,33 @@
   const AUX = 'is|are|was|were|do|does|did|can|could|will|would|should|has|have|had|must', either = (q, t) => sense(q.prompt).some((w, i, W) => w === 'or' && i && row(t).includes(` ${W.slice(i - 1, i + 2).join(' ')} `));   // "more or less" said again is no choice
   // the yes/no questions of a prompt, without the rest of their sentence: "After paying in $40, is it positive?"
   const yesno = q => [...String(q.prompt || '').matchAll(new RegExp(`(?:^|[.!?;:,\\n"”’)]\\s*)((?:${AUX})\\b(?:[^.?\\n]|\\.\\d)*)(?=\\?)`, 'gi'))].map(m => m[1]);
+  const the = w => !/^(?:an?|the)$/.test(w), WORK = /^(?:explain|show|describe|give|write|answers?|reasons?|reasoning|your|why|how)$/;
+  // the verb of the yes/no question stands in a sentence behind its subject: not alone, not first, not behind the words that set the task ("Explain. Is")
+  const inside = (C, t) => lines(t).map(l => tokens(l).filter(the)).some(L => L.some((w, i) => i && (w === C[0] || /n't$|^cannot$|^(?:is|are|was|were|can|will)$/.test(w)) && (C.includes(L[i - 1]) || !WORK.test(L[i - 1]))));
+  // every word of the question and no other one is a statement only where that verb has moved behind the subject: "A cube is a prism. Explain your answer." (ECHO-05)
+  const moved = (q, t) => yesno(q).some(c => { const words = x => plainWords(x).filter(the), [aux, ...C] = words(c); return lines(t).map(words).some(L => L.some((w, i) => w === aux && C.some((x, j) => j && i >= j && L.slice(i - j, i).concat(L.slice(i + 1)).join(' ').startsWith(C.join(' '))))); });
+  // only words of the question, or of its sentence that asks: nearly all of them in an order that nobody can read, or in its own order with the task still in it ("Explain why 4 = 8")
+  const mixed = (q, t) => [q.prompt, ...lines(q.prompt).filter(s => asks(s) || YESNO.test(s))].some(p => { const Q = tokens(p), T = tokens(t), rest = Q.slice(); let runs = 1, at = -1;
+    if (T.length < 0.5 * Q.length || !T.every(w => { const i = rest.indexOf(w); if (i >= 0) rest.splice(i, 1); return i >= 0; })) return false;
+    for (const w of T) { const i = Q.indexOf(w, at + 1); if (i < 0) runs++; at = i < 0 ? Q.indexOf(w) : i; } 
+    return runs > Math.max(3, T.length / 4) && T.length >= 0.8 * Q.length || runs < 2 && T.some(w => /^(?:explain|describe|evaluate|compare|justify|discuss|suggest|design|advanced)$/.test(w)); });
   // said: the yes/no question as a statement ("4 hundreds is the same as 40 tens"); echo: all its words and no verb
   function states(q, t) {
-    const the = w => !/^(?:an?|the)$/.test(w), T = tokens(stripped(t)).filter(the), no = T.some(w => /^(?:not|never|cannot|.*n't)$/.test(w)), A = [...new Set(sense(t))].filter(w => !/^(?:not|never|cannot|.*n't)$/.test(w) && (w !== 'a#' || marks(q.prompt).includes(w))); if (!A.length) return '';
+    const T = tokens(stripped(t)).filter(the), no = T.some(w => /^(?:not|never|cannot|.*n't)$/.test(w)), A = [...new Set(sense(t))].filter(w => !/^(?:not|never|cannot|.*n't)$/.test(w) && (w !== 'a#' || marks(q.prompt).includes(w))); if (!A.length) return '';
     for (const c of yesno(q)) { const C = tokens(c).filter(the), W = [...new Set(sense(c))], aux = C[0]; if (!A.every(w => W.includes(w))) continue;
-      if (` ${T.join(' ')} `.includes(` ${C.slice(0, C.findIndex((w, i) => i && !slight(w)) + 1).join(' ')} `) || either(q, t)) return 'echo'; if (/^do|^did/.test(aux) || T.some(w => w === aux || /n't$|^cannot$|^(?:is|are|was|were|can|will)$/.test(w) || /^[a-z]{3,}$/.test(w) && !C.includes(w) && C.some(x => root(x) === root(w)))) return no ? 'not' : 'said'; if (A.length > 1 && A.length >= 0.9 * W.length) return 'echo'; }
+      if (` ${T.join(' ')} `.includes(` ${C.slice(0, C.findIndex((w, i) => i && !slight(w)) + 1).join(' ')} `) || either(q, t)) return 'echo'; if (/^do|^did/.test(aux) && (!T.includes(aux) || inside(C, stripped(t))) || inside(C, stripped(t)) || T.some(w => /^[a-z]{3,}$/.test(w) && !C.includes(w) && C.some(x => root(x) === root(w)))) return no ? 'not' : 'said'; if (A.length > 1 && A.length >= 0.9 * W.length) return 'echo'; }
     return '';
   }
   /* 'echo': nothing but the question. 'said': nothing but a decision on it, with or without the question around it: one point at most, the reason is missing (ECHO-03) */
-  function repeats(q, r) {
+  // the whole task copied with other numbers in it. "Write the correct sum …" may ask for just that (ECHO-04)
+  const shape = s => tokens(s.replace(/\d+(?:\.\d+)?/g, ' 0 ')).join(' '), renumbered = (q, t) => { const L = lines(t), P = lines(q.prompt); return /\d/.test(t) && L.some(s => (asks(s) || YESNO.test(s) || TASK.test(s)) && !/\b(?:write|complete|correct)\b/i.test(s)) && L.every(s => P.some(p => shape(p) === shape(s))); };
+  // the question typed without the points of its decimals ("075 kg") is still the question (ECHO-04)
+  const undot = t => String(t || '').replace(/(\d)\.(?=\d)/g, '$1'), pointless = (q, t) => ([q.lead, q.ctx, q.prompt].join(' ').match(/\d+\.\d+/g) || []).some(n => new RegExp(`(?:^|[^\\d.])${undot(n)}(?![\\d.]*\\d)`).test(t));
+  const repeats = (q, r) => copied(q, r) || (pointless(q, String(r || '')) ? copied({ ...q, prompt: undot(q.prompt), lead: undot(q.lead), ctx: undot(q.ctx) }, undot(r)) : '');
+  function copied(q, r) {
     const t = String(r || '').slice(0, 4000).replace(/^((?:\W*(?:yes|no|so|because|i think|it is)\b)*\W*)(\w[\s\S]{7,}?)(?:\W+(?:because|so|and|that is why)\W+\2)+\W*$/i, '$1$2'), y = /^\W*(yes|no)\b[\s.,:;!–-]*/i.exec(t) || /[\s.,:;!?]+(?:(?:so|because)\s+)?(yes|no)\W*$/i.exec(t), rest = y ? t.replace(y[0], ' ') : t;   // in front, or behind the question
     if (!/\w/.test(rest)) return '';
+    if (bag(t) === bag(q.prompt) && !moved(q, t) || mixed(q, t) || renumbered(q, t)) return 'echo';
     const own = lines(rest).filter(s => !lines(q.prompt).some(p => alike(q, p, s))).join('. '), as = states(q, own || rest) || (echoes(q, rest) ? 'echo' : own && own.length < rest.trim().length - 9 && parted(own).every(s => option(q, s)) ? 'said' : '');   // or the question and one of its choices behind it
     return y && as && as !== { yes: 'said', no: 'not' }[y[1].toLowerCase()] ? y[1].toLowerCase() : as;   // "No, it is" says no
   }
