@@ -30,16 +30,15 @@ export async function isTester(learnerId, f) {
 }
 
 // Who may sit this paper now. The clock (start-test) and the answers (submit-test) ask the same question, so no clock starts for a paper that cannot be handed in (GATE-START-01).
-// sent: the same answers sent twice are answered before the rules of a new sitting.
-export async function gate(user, learner, learnerId, unit, form, pack, f, sent = () => null) {
+// sent (hand-in only): the same answers sent twice are answered first, with the marks that stand, whatever has ended meanwhile (PLAN-SENT-01).
+export async function gate(user, learner, learnerId, unit, form, pack, f, sent) {
   const tester = await isTester(learnerId, f), no = (error, more) => ({ no: [409, { error, ...more }] });
-  // courses are bought once (no subscription): access is the learner's active enrolment. A plan that ends in the middle of a test does not take the answers away: the paper that is open may go on and be handed in
-  const open = async () => { const r = await db(`test_starts?learner_id=eq.${learnerId}&unit=eq.${unit}&form=eq.${encodeURIComponent(form)}&select=started_at`, {}, f); return !!(r && r[0]) && Date.now() - Date.parse(r[0].started_at) < ((pack.final ? pack.minutes : Rules.UNIT_MINUTES) * 60 + Rules.GRACE_S) * 1000; };
+  const prev = await db(`attempts?learner_id=eq.${learnerId}&unit=eq.${unit}&order=n.asc`, {}, f), last = prev[prev.length - 1], same = sent && sent(prev); if (same) return { no: same };
+  // courses are bought once (no subscription): access is the learner's active enrolment. A plan that ends in the middle of a test does not take the answers away: the paper that is open may go on and be handed in, also late (the computer slept: it is marked as over time, as with a plan that runs). A new clock needs the time of the old one
+  const open = async () => { const r = await db(`test_starts?learner_id=eq.${learnerId}&unit=eq.${unit}&form=eq.${encodeURIComponent(form)}&select=started_at`, {}, f); return !!(r && r[0]) && (!!sent || Date.now() - Date.parse(r[0].started_at) < ((pack.final ? pack.minutes : Rules.UNIT_MINUTES) * 60 + Rules.GRACE_S) * 1000); };
   if (!mayTry(learner, unit) && !(await hasStage(learner, unit, f)) && !tester && !(await isStaff(user.id, f)) && !(await open())) return { no: [402, { error: 'not_enrolled' }] };
   // Maths Challenge: a paper practised question by question (solutions seen) cannot then be sat as a timed paper
   if (isChallenge(unit) && pack.papers[form] && await practised(learnerId, unit, form, f)) return no('practised');
-  const prev = await db(`attempts?learner_id=eq.${learnerId}&unit=eq.${unit}&order=n.asc`, {}, f), last = prev[prev.length - 1];
-  const same = sent(prev); if (same) return { no: same };
   if (last && last.status === 'pending') return no('awaiting_marking');
   if (pack.final) {
     if (!pack.papers[form]) return no('wrong_paper');

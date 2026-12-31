@@ -2166,6 +2166,7 @@
   /* ---------- unit test ---------- */
   function viewRemedial() {
     const m = $main(); const a = Core.lastAttempt(st);
+    if (Core.unitLock()) { m.append(testLock()); return; }   // the questions are not on this page then: none may be written down as gone (PLAN-MARKS-01)
     if (!a || !a.remed) { m.append(band({ small: el('span', { 'data-notr': '' }, `Unit ${Core.UNO} · ${C.unit.title}`), title: 'Review questions' }), el('section', { class: 'card' }, el('p', { style: 'margin:0' }, 'No review questions have been set yet.'))); return; }
     a.remed.forEach(id => { if (!findQ(id)) { const k = Core.remKey(a, id); st.rem[k] = Object.assign(st.rem[k] || { tries: 0 }, { done: true, gone: true }); } });   // a question no longer in the course never blocks the retake
     st.last = { route: 'remedial' }; Core.persist(); const ts = Core.testState(st);
@@ -3083,8 +3084,8 @@
   /* ---------- strict exam room: full screen, the site is closed, leaving is recorded; the 3rd time away hands the paper in ---------- */
   const EXAM_MAX_LEAVES = 3;
   const Guard = { on: false, route: '', draft: null, save: null, submit: null, last: 0, exiting: false };
-  // a new sitting (first open, or an earlier one whose time ran out unsubmitted): nothing carries over from the old one
-  function sitting(draft, c) { if (c.fresh && draft.deadline) { draft.answers = {}; ['leaves', 'leaveLog', 'inRoom', 'plays', 'key'].forEach(k => delete draft[k]); } draft.deadline = c.deadline; }
+  // a new sitting (first open, or an earlier one whose time ran out unsubmitted): nothing carries over from the old one. The page loaded again a few seconds after the start is the same sitting: same end, same answers (SIT-FRESH-01)
+  function sitting(draft, c) { if (c.fresh && c.deadline - draft.deadline > 6e4) { draft.answers = {}; ['leaves', 'leaveLog', 'inRoom', 'plays', 'key'].forEach(k => delete draft[k]); } draft.deadline = c.deadline; }
   // An iPad leaves the full screen by itself (a swipe down, its own warning while the learner types), and every time counted as leaving the exam room: there only another tab or app counts (EXAM-IPAD-01). An iPad says it is a Mac, but a Mac has no touch screen.
   const IPAD = navigator.maxTouchPoints > 1 && /^(Mac|iPad|iPhone)/.test(navigator.platform);
   function fsOn() { const d = document.documentElement; Guard.last = Date.now(); try { if (!IPAD && !document.fullscreenElement && d.requestFullscreen) d.requestFullscreen({ navigationUI: 'hide' }).catch(() => { }); } catch (e) { } }
@@ -3234,7 +3235,7 @@
   async function viewEou(key) {
     const m = $main(), ts = Core.testState(st), where = `Unit ${Core.UNO} › End of Unit Test`;
     if (ts.state === 'guest') { m.append(guestWall(testWall('End of Unit Test'))); return; }
-    if (ts.state === 'paywall') { m.append(lockScreen(`End of Unit Test ${Core.UNO} needs the Cambridge ${Core.stageName(Core.STAGE)} course`, 'End of Unit Tests are part of the full course. Choose a plan for 6 months or 1 year.', [{ what: `the Cambridge ${Core.stageName(Core.STAGE)} course`, route: 'plans' }])); return; }
+    if (Core.unitLock()) { m.append(lockScreen(`End of Unit Test ${Core.UNO} needs the Cambridge ${Core.stageName(Core.STAGE)} course`, 'End of Unit Tests are part of the full course. Choose a plan for 6 months or 1 year.', [{ what: `the Cambridge ${Core.stageName(Core.STAGE)} course`, route: 'plans' }])); return; }
     let P, K; try { P = JSON.parse((await (await fetch(`content/eou/${Core.UNIT}.json`)).text()).replaceAll('"img": "', `"img": "media/papers/${Core.UNIT}/`)); if (key) K = await (await fetch(`content/eou/${Core.UNIT}.key.json`)).json(); } catch (e) { return go('test'); }
     await viewPcPrint(null, !!key, { ...P, id: Core.UNIT, subject: Core.IS_MATHS ? 'Mathematics' : 'Science', stage: Core.STAGE, number: 'EOU', kind: 'eou', key: K && K.answers, calculator: !!P.calculator,
       line: `Unit ${Core.UNO} · ${C.unit.title}`, max: CamDocs.eouMax(P), items: [] }, m);
@@ -3243,13 +3244,14 @@
     const form = utPrintForm(); if (!form) return go('test');
     await viewPcPrint(null, false, utPaper(form, C.tests[form]));
   }
+  const testLock = () => lockScreen(`Unit Test ${Core.UNO} needs the Cambridge ${Core.stageName(Core.STAGE)} course`, 'Unit Tests, marking and the certificate are part of the full course. Choose a plan for 6 months or 1 year.', [{ what: `the Cambridge ${Core.stageName(Core.STAGE)} course`, route: 'plans' }]);
   function viewTest() {
     const m = $main(); const ts = Core.testState(st);
     const form = ts.form || (ts.last && ts.last.form) || 'A';
     const where = `Unit ${Core.UNO} › Unit Test`;
     const totalCore = C.sections.reduce((a, s) => a + s.req.length, 0);
     if (ts.state === 'guest') { m.append(guestWall(testWall('Unit Test'))); return; }
-    if (ts.state === 'paywall') { m.append(lockScreen(`Unit Test ${Core.UNO} needs the Cambridge ${Core.stageName(Core.STAGE)} course`, 'Unit Tests, marking and the certificate are part of the full course. Choose a plan for 6 months or 1 year.', [{ what: `the Cambridge ${Core.stageName(Core.STAGE)} course`, route: 'plans' }])); return; }
+    if (ts.state === 'paywall') { m.append(testLock(), ts.last ? el('div', { class: 'btnrow' }, el('a', { class: 'btn', href: '#result' }, 'Results & history')) : ''); return; }
     if (ts.state === 'locked') { m.append(lockScreen(`Unit Test ${Core.UNO} is locked`, `The Unit Test opens when you have ${C.sections[0] && C.sections[0].lesson ? 'read every lesson' : 'watched every video'} and finished all ${totalCore} ${REQW()} questions in this unit.`, ts.miss)); return; }
     if (ts.state === 'pending') { m.append(lockCard(null, '⏳ Awaiting marking', el('p', {}, `Attempt ${ts.last.n} (Paper ${ts.last.form}) has a written answer for a Camday marker to mark. We will notify you when it is done.`), el('div', { class: 'btnrow' }, el('a', { class: 'btn primary', href: '#result' }, 'Results & history'), utPrintLink()))); return; }
     if (ts.state === 'remediate') { const pl = utPrintLink(); m.append(lockScreen('You can\'t retake yet', 'Finish the review questions set for your weaker objectives before you take the equivalent paper.', [{ what: `${ts.left.length} review questions`, route: 'remedial' }]), pl ? el('div', { class: 'btnrow' }, pl) : ''); return; }
@@ -3287,13 +3289,14 @@
       const sat = (papers || []).filter(a => a.unit === u.id), left = TestRules.missingForTest({ sections: (u.sections || []).map(x => ({ id: x.id, req: [] })) }, state, u.id, sat.length || !papers), films = left.filter(x => x.kind === 'video').length;
       const todo = [films ? `${films} lesson${films === 1 ? '' : 's'}` : '', left.length > films ? 'the unit experiment' : ''].filter(Boolean).join(', ');
       const done = Core.unitOpen(u.id) || Core.S.tester || (coreDone >= core && !left.length), ts = Core.testState(Object.assign({ rem: {} }, state, { test: { attempts: sat, drafts: (state.test || {}).drafts } }), done ? [] : [u], u.n);   // the same words as the unit's own page
-      const ready = !!papers && ts.state === 'ready', waits = ts.state === 'pending', again = ts.state === 'remediate';
+      const ready = !!papers && ts.state === 'ready', old = ts.state === 'paywall' && ts.last, waits = ts.state === 'pending' || !!old && old.status === 'pending', again = ts.state === 'remediate';   // old: a paper sat while the plan ran, its marks stay in reach
       const pctCore = Math.round(Math.min(coreDone, core) / core * 100);
       const status = res ? el('span', { class: 'status done' }, `✓ Passed · ${res.pct.toFixed(1)}%`) : ready ? el('span', { class: 'status cur' }, 'Ready to take') : waits ? el('span', { class: 'status cur' }, '⏳ Awaiting marking') : again ? el('span', { class: 'status cur' }, `Review first · ${ts.left.length} question${ts.left.length === 1 ? '' : 's'}`)
+        : old ? el('span', { class: 'status todo' }, 'Not passed')
         : noPlan(u.n) ? el('span', { class: 'status todo' }, 'With a plan')   // no word of readiness for a test that a plan opens (TESTS-LOCK-01)
         : el('span', { class: 'tready' }, el('span', { class: 'pbar mini' }, el('i', { style: `width:${pctCore}%` })), el('small', {}, `${Math.min(coreDone, core)}/${core} ${REQW()} questions${done ? (papers ? ' · needs the full course' : ' · open it to see if it is ready') : coreDone >= core ? ` · still to do: ${todo}` : ''}`));
       return el('div', { class: 'trow' + (res ? ' passed' : '') }, unitIcon(u.n), el('span', { class: 'tr-t' }, el('small', {}, `Unit ${u.n}`), el('b', { 'data-notr': '' }, u.t), status),
-        el('button', { class: 'btn small ' + (res ? '' : ready ? 'primary' : ''), type: 'button', 'data-unit': u.n, onclick: () => Core.switchUnit(u.n).then(() => go(res || waits ? 'result' : again ? 'remedial' : 'test')) }, res || waits ? 'Results' : again ? 'Review' : ready ? 'Start' : 'How to open it'));
+        el('button', { class: 'btn small ' + (res ? '' : ready ? 'primary' : ''), type: 'button', 'data-unit': u.n, onclick: () => Core.switchUnit(u.n).then(() => go(res || waits || old ? 'result' : again ? 'remedial' : 'test')) }, res || waits || old ? 'Results' : again ? 'Review' : ready ? 'Start' : 'How to open it'));
     });
     const passedN = Object.keys(st.results || {}).filter(k => k.startsWith(`stage${Core.STAGE}-unit`)).length, need = Core.unitCount();
     if (!papers) m.append(el('div', { class: 'banner adv', role: 'status' }, 'We could not load your papers. Check the internet, then open this page again.'));
@@ -4054,7 +4057,7 @@
       const wrong = Core.IS_ESL ? 0 : (C.tests[a.form] || []).filter(lostIn(a)).length, open = a.passed && !Core.IS_ESL ? C.sections.filter(s => !Core.secDone(st, s)) : [], left = a.passed ? [] : Core.remLeft(st, a);   // the first thing to do after a paper: look at what went wrong, then finish the lessons still open (REVIEW-FIRST-01)
       m.append(resCard(a, a.passed, { head: a.passed ? 'Passed' : 'Not passed yet: you need above 70%', score: `${+a.score.toFixed(2)}/${a.max || 30} (${a.pct.toFixed(1)}%)`, facts: [a.duration != null ? `Time in the exam room: ${Math.floor(a.duration / 60)} min` : null],
         more: [secScores(a), a.passed ? el('p', {}, `Unit ${Core.UNO} ${C.sections.every(s => Core.secDone(st, s)) ? 'complete in' : 'Unit Test passed after'} ${hrs(Core.unitSeconds(Core.UNO))} of study.`) : null], actsId: 'afterTest', acts: [
-          a.passed ? null : left.length ? el('a', { class: 'btn gold', href: '#remedial', id: 'goRemedial' }, `Do the review questions (${a.remed.length - left.length}/${a.remed.length})`) : el('a', { class: 'btn gold', href: '#test', id: 'goRetake' }, `Take the equivalent paper (Paper ${Core.nextForm(st)})`),
+          a.passed ? null : Core.testState(st).state === 'paywall' ? el('a', { class: 'btn gold', href: '#plans' }, 'See plans') : left.length ? el('a', { class: 'btn gold', href: '#remedial', id: 'goRemedial' }, `Do the review questions (${a.remed.length - left.length}/${a.remed.length})`) : el('a', { class: 'btn gold', href: '#test', id: 'goRetake' }, `Take the equivalent paper (Paper ${Core.nextForm(st)})`),
           wrong ? el('button', { type: 'button', class: 'btn' + (a.passed ? ' primary' : ''), id: 'reviewWrong', onclick: () => { UI.reviewing = true; const d = m.querySelector(`details[data-attempt="${a.n}"]`); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } } }, `Review ${wrong} mistake${wrong > 1 ? 's' : ''}`) : null,
           open.length ? el('a', { class: 'btn', id: 'lessonsLeft', href: '#v-' + R(open[0].id) }, `${open.length} lesson${open.length > 1 ? 's' : ''} still to finish: go to ${open[0].id}`) : null,
           a.passed && LEADERBOARD ? el('a', { class: 'btn', href: '#board' }, '🏆 Leaderboard') : null, a.passed ? el('a', { class: 'btn', href: '#cert' }, '🎓 Certificate') : null, utPrintLink()] }));
