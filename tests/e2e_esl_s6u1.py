@@ -67,6 +67,8 @@ with sync_playwright() as p:
             seg.query_selector('button.btn.primary').click(); pg.wait_for_timeout(250)
         txt = pg.inner_text('.qcard')
         ok('understood 4 of 4' in txt and 'recorded yourself in 4 of 4' in txt, f'L5 {name}: understanding and speaking are counted separately (4/4, 4/4)')
+        log = pg.evaluate("(q => JSON.parse(localStorage.getItem('atomic.v2')).events.filter(e => e.name === 'answer' && e.props.q === q).map(e => [e.props.ok, e.props.try]))(Core.sec('1.1').req.find(q => q.type === 'repeat').id)")
+        ok(log == [[True, 1]], f'L6 {name}: it is written down once as answered, as every other question: the letter of the day reads that ({log})')
         # --- a recording stops when the learner moves to another question or leaves the page
         open_q(pg, '1.1', 'req', "q => q.listen")
         pg.click('.qcard .audiobar .listen'); pg.wait_for_timeout(800)

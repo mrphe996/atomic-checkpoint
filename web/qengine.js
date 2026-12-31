@@ -568,7 +568,7 @@
     host.append(el('div', { class: 'qhead2' }, el('div', { class: 'qnum' }, el('span', { class: 'qn' }, o.num ? String(o.num) : '🎧'), el('span', {}, el('b', {}, 'Listen and repeat'), el('small', {}, ` · ${S.length} parts`))),
       el('div', { class: 'qchips' }, el('span', { class: 'qkind' }, '🎧 Listen · 🎤 Repeat'))), el('p', { class: 'qp' }, q.prompt));
     const list = el('div'); host.append(list);
-    const done = () => { rec.done = true; const n = rec.comp.filter(Boolean).length; rec.ok = n === S.length; rec.score = n / S.length; rec.tries = 1;
+    const done = () => { rec.done = true; const n = rec.comp.filter(Boolean).length; rec.ok = n === S.length; rec.score = n / S.length; rec.tries = 1; o.onCheck && o.onCheck({ ok: rec.ok, frac: rec.score, fb: [], answered: true }, rec);   // written down like every other answer: a lesson that ended with it was in no letter of the day (REPEAT-LOG-01)
       o.save && o.save(rec); o.onDone && o.onDone(rec);
       list.append(el('div', { class: 'fb ok' }, fbHead('ok', `Finished: you understood ${n} of ${S.length} parts`, `You recorded yourself in ${rec.spoke.filter(Boolean).length} of ${S.length} parts.`))); };
     const part = i => {
