@@ -73,3 +73,9 @@ test('a picture that still did not come is asked for by itself although nothing 
   down = false; [...online].forEach(f => f()); await rest(); assert.deepEqual([a.innerHTML, b.innerHTML], ['<svg id="ok"></svg>', '<svg id="ok"></svg>']); assert.deepEqual([waits.size, online.size], [0, 0]);
   down = true; page.length = 0; const c = pic(); c.setAttribute('data-f', 'sc7/ffffffffffff'); look(); await rest(); await pass(3); page.length = 0; const n = asked; await pass(9); assert.equal(asked, n); assert.deepEqual([waits.size, online.size], [0, 0]);
 });
+// The owner's 60 % (10 and 30 Dec 2026) is a share of drawings: a table of numbers is no picture (PIC-TABLE-01; found by Codex). The same count as python3 tools/fig_coverage.py
+test('Practice of Science and Mathematics 3 to 9: at least 60 % of the questions have a drawing or a graph', () => {
+  const lib = new Set([...fs.readFileSync('web/library/usage.js', 'utf8').matchAll(/"q":"([^"]+)"/g)].map(m => m[1])), pic = q => q.fig || lib.has(q.id) || ['graph', 'label', 'sim'].includes(q.type) || (q.options || []).some(o => o && (o.e || o.fig)), low = [];
+  for (const c of [3, 4, 5, 6, 7, 8, 9, 13, 14, 15, 16, 17, 18, 19]) { const Q = J(W + `stage${c}.json`).units.filter(u => u.ready).flatMap(u => J(W + u.id + '.json').sections).flatMap(s => ['req', 'prac', 'adv', 'more', 'ext'].flatMap(k => s[k] || [])), n = Q.filter(pic).length; if (n < Q.length * .6) low.push(`stage${c}: ${n} of ${Q.length}`); }
+  assert.deepEqual(low, []);
+});

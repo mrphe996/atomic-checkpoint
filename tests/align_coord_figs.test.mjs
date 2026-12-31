@@ -4,7 +4,7 @@
 // Samples (Codex U08): when a question says "a 25% sample", a quarter of the dots is the sample.
 // Run: node tests/align_coord_figs.test.mjs   (exits 1 on any failure)
 import fs from 'node:fs'; import vm from 'node:vm';
-const w = { console }; w.window = w; vm.createContext(w); for (const f of ['figures', 'figures2', 'figures3']) vm.runInContext(fs.readFileSync(new URL(`../web/${f}.js`, import.meta.url), 'utf8'), w);
+const w = { console }; w.window = w; vm.createContext(w); for (const f of ['figures', 'figures2', 'figures3', 'figures5']) vm.runInContext(fs.readFileSync(new URL(`../web/${f}.js`, import.meta.url), 'utf8'), w);
 const ROOT = new URL('..', import.meta.url).pathname, bad = [];
 const visible = (ln, X, Y) => { let n = 0; for (let i = 0; i <= 200; i++) { const y = ln.m * (X[0] + (X[1] - X[0]) * i / 200) + ln.c; if (y >= Y[0] && y <= Y[1]) n++; } return n / 201; };
 const parallel = (v, at) => {   // measured on the picture itself: the crossing line is the one line that is not level
@@ -26,6 +26,17 @@ for (const f of fs.readdirSync(ROOT + 'web/content').filter(f => /^stage1[789]-(
 // self-check: the rule catches the ALIGN-FIG-01 case (intercept 20 on a grid that stops at 13)
 walk({ id: 'selftest', fig: { kind: 'coord', x: [0, 10], y: [-1, 13], lines: [{ m: 5, c: 20 }] } }, null, 'self');
 walk({ id: 'selftest', prompt: 'A 25% sample is taken.', fig: { kind: 'popsample', n: 60, k: 8 } }, null, 'self'); walk({ id: 'selftest', fig: { kind: 'parallel', slope: 1.4, labels: { e: '134°', d: 'y' } } }, null, 'self');
+// Solids (FIG-HIDDEN-01, 31 Dec 2026): an edge of the base is drawn solid exactly when the rest of the base lies behind it
+for (const [shape, per] of [['prism', 3], ['pyramid', 2]]) for (let n = 3; n <= 12; n++) {
+  const lines = (w.AtomicFig.get('solid3', { shape, n }).svg.match(/<line [^>]+>/g) || []).map(t => ({ p: ['x1', 'y1', 'x2', 'y2'].map(k => +t.match(new RegExp(`${k}="([-\\d.]+)"`))[1]), seen: !t.includes('dasharray') })), base = lines.filter((l, i) => i % per === 0);
+  if (base.length !== n) bad.push(`${shape} ${n}: ${base.length} edges`);
+  for (const { p: [x1, y1, x2, y2], seen } of base) { const over = base.every(({ p: [x, y] }) => Math.abs(x2 - x1) < .2 || y <= y1 + (y2 - y1) * (x - x1) / (x2 - x1) + .3); if (over !== seen) bad.push(`${shape} with ${n} sides: the edge (${x1}, ${y1})–(${x2}, ${y2}) is ${seen ? 'solid but lies behind' : 'dashed but lies in front'}`); } }
+// A square on the grid is drawn as a square, whatever the two ranges are (FIG-SQUARE-01)
+for (const [x, y] of [[[-5, 5], [-5, 5]], [[-1, 7], [-4, 9]], [[0, 16], [0, 5]], [[-7, 7], [-5, 5]], [[-7, 7], [-7, 7]]]) { const svg = w.AtomicFig.get('coord', { x, y, polys: [{ pts: [[1, 1], [3, 1], [3, 3], [1, 3]] }] }).svg, at = k => [...new Set((svg.match(/<line [^>]*stroke="#D6E0EE"[^>]*>/g) || []).map(t => k.map(c => +t.match(new RegExp(`${c}="([-\\d.]+)"`))[1])).filter(([p, q]) => p === q).map(([p]) => p))].sort((p, q) => p - q), gap = l => l[1] - l[0];
+  if (Math.abs(gap(at(['x1', 'x2'])) / gap(at(['y1', 'y2'])) - 1) > .02) bad.push(`the grid on x ${x}, y ${y} has cells of ${gap(at(['x1', 'x2'])).toFixed(0)} by ${gap(at(['y1', 'y2'])).toFixed(0)}`);
+  const P = svg.match(/<polygon points="([^"]+)"/)[1].split(' ').map(q => q.split(',').map(Number)), a = Math.abs(P[1][0] - P[0][0]), h = Math.abs(P[2][1] - P[1][1]); if (Math.abs(a / h - 1) > .02) bad.push(`a square on x ${x}, y ${y} is drawn ${a.toFixed(0)} by ${h.toFixed(0)}`); }
+// The letter of a corner whose side goes on past it stands beside that line, not on it
+{ const g = w.AtomicFig.get('shape', { pts: [[0, 0], [6, 0], [2.56, 4.1]], v: ['B', 'C', 'A'], ext: { side: [0, 1], v: 'D', ang: '?' } }).svg, y = t => +g.match(new RegExp(`y="([-\\d.]+)"[^>]*>${t}</text>`))[1]; if (Math.abs(y('C') - y('D')) < 14) bad.push(`C stands ${Math.abs(y('C') - y('D')).toFixed(1)} from the line to D`); }
 const self = bad.filter(b => b.startsWith('self')).length, real = bad.filter(b => !b.startsWith('self'));
 real.forEach(b => console.log('✗', b));
 console.log(`Maths 7–9 figures: ${real.length} problems, self-check ${self === 3 ? 'ok' : 'FAILED'}`);
