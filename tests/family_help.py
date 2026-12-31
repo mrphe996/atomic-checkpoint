@@ -16,6 +16,7 @@ def child_yes(pg):
     pg.wait_for_selector('#childYes'); pg.click('#childYes'); pg.wait_for_selector('#childGate', state='detached')
 LOAD = r"""async k => { const idx = await (await fetch(`content/stage${k}.json`)).json(); window.__Q = {};
   await Promise.all(idx.units.filter(u => u.ready).map(async u => Object.values(StudyCore.quizSlots(await (await fetch(`content/${u.id}.json`)).json(), k > 20)).flat().forEach(q => { __Q[q.id] = q; })));
+  if (!window.__aloud) StudyCore.quizRead = () => [];   // an English quiz ends with its questions here; the sentences that are read aloud after them have a test of their own (e2e_reading.py)
   if (!document.getElementById('quick')) document.head.insertAdjacentHTML('beforeend', '<style id="quick">.plbox.fresh .plbox-in{pointer-events:auto!important}</style>');   // the tests need not wait after every question; the checks of a double tap take this away
   if (!window.__draw) { __draw = QE.renderBody; QE.renderBody = (q, h, o) => { window.__say = o.onChange; return __draw(q, h, o); }; }
   const frac = v => { for (let d = 2; d < 10001; d++) { const n = Math.round(v * d); if (Math.abs(n / d - v) < 1e-9) return `${n}/${d}`; } }, turn = l => l.slice(1).concat(l[0]);

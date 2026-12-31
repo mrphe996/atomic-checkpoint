@@ -43,3 +43,27 @@ test('numbers, dates and times as a phone writes them', () => {
   for (const [t, h] of [["It's three o'clock.", "it's 3:00"], ['Two, four, six, eight, ten.', '2468 10'], ['Ten, twenty, thirty, forty.', '10 20 30 40'], ['I live on the second floor.', 'I live on the 2nd floor'], ['There are 4 windows.', 'there are four windows'], ['I ate eight apples.', 'I ate 8 apple']]) assert.deepEqual(missing(t, h), [], h);
   assert.deepEqual(missing("It's three o'clock.", "it's 5:00"), ['three']);
 });
+
+/* ---------- a sentence read aloud in the entry quiz (READ-CHECK-01) ---------- */
+const { CamSay } = w, show = (text, heard, soft) => { const c = CamSay.compare(text.split(/\s+/), heard, soft); return [c.words.map(x => (x.ok ? x.w : x.parts.map(p => (p.ok ? '' : '!') + p.t).join('·'))).join(' '), c.said.map(x => (x.ok ? '' : '!') + x.t).join(' ')]; };
+const packs = c => Array.from({ length: 9 }, (_, u) => JSON.parse(fs.readFileSync(new URL(`../web/content/stage${c}-unit0${u + 1}.json`, import.meta.url), 'utf8'))), SC = createRequire(import.meta.url)('../shared/study-core.js'), mix = seed => l => [...l].sort((a, b) => ((a.id + seed).split('').reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 9973, 7)) - ((b.id + seed).split('').reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 9973, 7)));
+test('the words of the sentence and the words that were heard, side by side', () => {
+  assert.deepEqual(show('The duck is under the table.', 'the duck is on the table'), ['The duck is !un·!der the table.', 'the duck is !on the table']);
+  assert.deepEqual(show('An elephant has many parts.', 'an elegant has many parts'), ['An e·le·!phant has many parts.', 'an !elegant has many parts']);
+  assert.deepEqual(show('I ate a banana two hours ago.', 'I ate a bandana 2 hours ago'), ['I ate a !ba·!na·!na two hours ago.', 'I ate a !bandana 2 hours ago']);   // every part is there, and still it is another word
+  assert.deepEqual(show("My kite can't fly.", 'my kite can fly'), ["My kite !can't fly.", 'my kite !can fly']);
+  assert.deepEqual(show('We put two bins near the hole.', 'we put to bins near the whole'), ['We put two bins near the hole.', 'we put to bins near the whole']);   // the sound is right, the browser chose the spelling
+  assert.deepEqual(show('I walk my dog.', 'I walk my my dog please'), ['I walk my dog.', 'I walk !my my dog !please']);
+  assert.deepEqual(show('I walk my dog.', ''), ['!I !walk !my !dog', '']);
+});
+test('every sentence that can come is right when it is read right, and three come from three units, without a name, not those of the quiz before', () => {
+  let n = 0; for (let c = 21; c < 29; c++) { const P = packs(c), every = new Map(), old = [];
+    for (let i = 0; i < 12; i++) { const L = SC.quizRead(P, mix('s' + i), old); assert.deepEqual([L.length, new Set(L.map(x => x.u)).size], [3, 3]); assert.ok(!L.some(x => old.includes(x.id)), `quiz ${i + 1} of course ${c}`); old.push(...L.map(x => x.id)); }
+    SC.quizRead(P, l => { l.forEach(x => every.set(x.id, x)); return l; });   // all that can come
+    for (const x of every.values()) { const W = x.text.split(/\s+/), t = plain(x.text); n++; assert.ok(W.length > 3 && W.length < 13 && !/\b(Leo|Lucy|Ben|Vietnam)\b/.test(x.text), x.text); assert.ok(c < 23 || fs.existsSync(new URL('../web/' + x.audio, import.meta.url)), x.audio);
+      for (const h of [x.text, t, t.replace(/'/g, '')]) { const s = CamSay.compare(W, h, c < 23); assert.ok(s.words.every(y => y.ok) && s.said.every(y => y.ok), `${x.text} <- ${h}`); } } }
+  assert.ok(n > 1500, String(n));
+});
+test('the parts of a word', () => {
+  for (const t of "el-e-phant e-le-phants ta-ble bot-tles cy-cling walk-ing run-ning bright-est tick-et flow-er is-n't could-n't pi-a-no ear-li-er go-ing un-der-stand ham-ster some-thing qui-et wa-ter-me-lon like liked needed watch-ing I friends".split(' ').slice(1)) { const word = t.replace(/-/g, ''), want = t === 'needed' ? 'nee-ded' : t; assert.equal(CamSay.parts(word).join('-'), want); assert.equal(CamSay.parts(word).join(''), word); }
+});

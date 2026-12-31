@@ -3115,6 +3115,18 @@ html.dark .sy-mic:not(.on) .sy-dot{--b-FFE555:#FFE555;--b-FFF7CC:#FFF7CC;--t-222
 .sy>h3:first-child{margin-top:24px;font-size:26px;scroll-margin-top:84px}
 @media (max-width:480px){.sy{padding:0 14px 18px;gap:14px}.sy-top{margin:0 -14px}.sy-text{font-size:25px}.sy-text>*{padding:4px 5px 0}.sy-hear .btn{padding:8px 11px}}
 @media (prefers-reduced-motion:reduce){.sy-mic.on .sy-dot{animation:none;box-shadow:0 0 0 6px rgba(221,0,53,.3)}}
+/* a sentence read aloud at the end of an English quiz (web/say.js reading): the sentence, what was heard under it, the microphone */
+.ra{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:14px}
+.ra-box{box-sizing:border-box;width:100%;padding:10px 14px 12px;border:2px solid var(--l-222222,#222222);border-radius:6px;background:var(--b-F2F2F2,#F2F2F2)}.ra-box.std{background:var(--b-FFFFFF,#FFFFFF)}
+.ra-box>b{display:block;font-size:14px;color:var(--t-575757,#575757)}.ra-box .sy-text{margin:0 -4px;text-align:start}
+.ra-said{min-height:33px;margin:0;font-size:21px;line-height:1.55;color:var(--t-222222,#222222)}.ra-said .muted{font-size:16px}
+.ra-said mark,.ra-heard mark{padding:0 3px;border-radius:4px;background:var(--b-FFF1F2,#FFF1F2);color:var(--t-DD0035,#DD0035);text-decoration:line-through}
+.ra .sy-out{align-items:center;text-align:center}.ra .sy-out p{margin:0}.ra .sy-talk{gap:10px}
+.ra-miss{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.ra-miss .btn{padding:6px 12px;font-size:20px}.ra-miss .ok{color:var(--t-287C34,#287C34)}.ra-miss .no{color:var(--t-DD0035,#DD0035);text-decoration:underline;text-underline-offset:4px}
+#plRead{margin:20px 0}#plRead h2{margin:0 0 4px;font-size:21px}
+.ra-list{display:grid;gap:10px;margin:12px 0 0;padding:0;list-style:none}.ra-list li{padding:8px 14px 10px;border:1px solid var(--l-CACACA,#CACACA);border-radius:6px}.ra-list p{margin:0}.ra-list .sy-text{margin:0 -4px;font-size:21px;line-height:1.7}
+.ra-heard{color:var(--t-575757,#575757)}
+@media (max-width:480px){.ra .sy-dot{width:84px;height:84px}.ra-said{font-size:19px}.ra-row{flex-wrap:nowrap!important}.ra-row .btn{padding-inline:16px}}
 /* say:end */
 /* unit3:start */
 /* the question card: why a recording is silent, boxes that grow with the words, a table that can be moved, the unit page without a map */

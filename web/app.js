@@ -4416,8 +4416,8 @@
     try { sessionStorage.setItem('camday.signup', JSON.stringify({ ...F, password: undefined, ticket: undefined, ticketFor: undefined, asking: false })); } catch (x) { } });
   addEventListener('hashchange', () => { if (UI.su && location.hash !== '#signup') UI.su.password = ''; });   // left for another page: the next one who opens the sign-up does not find the password in it (PLACE-KEEP-03)
   // again: the course of an older English quiz that a learner takes once more from the dashboard (#quiz-28). Only the quiz's own box stands there then, and the stage stays as it is
-  function viewSignup(again) {
-    const m = $main(); const e = errBox(); const F = again ? { step: 3, again, stage: again % 10 + 1, pl: { from: again % 10 + 1, phase: 'offer' } } : UI.su = UI.su || { step: 1 };
+  function viewSignup(again, only) {   // only: the reading aloud of an English quiz without its questions, on the trial site
+    const m = $main(); const e = errBox(); const F = again ? { step: 3, again, stage: again % 10 + 1, pl: { from: again % 10 + 1, phase: 'offer', only } } : UI.su = UI.su || { step: 1 };
     const card = el('section', { class: 'card signup authcard' }), G = again ? { set() { } } : gateShell(card, 'signup'); if (!again) m.append(G.node);
     const { bi, t2, nt } = Family;
     const PLACES = () => ['Account', F.who === 'self' ? 'About you' : 'Your child', 'Stage', 'Permissions', 'Subjects'];
@@ -4438,7 +4438,7 @@
       const visit = k => window.CamTap && CamTap.visit(k);   // the cards of Stages 1–2 speak with the voice of the Stage that is asked
       // results stay with the stage that was asked: another stage chosen later does not take them over (PLACE-STAGE-01)
       const D = (F.quiz = F.quiz || {})[pv] = F.quiz[pv] || {}, any = Object.keys(D).length > 0, left = open(pv).filter(k => !D[k]), says = r => ReportCore.quizSays(r).kind, kinds = new Set(Object.values(D).map(says)), differ = kinds.size > 1, split = differ && kinds.has('back');   // split: the subjects point to different stages
-      const done = g => { visit(0); if (again) { if (any) keepQuiz(quizOf(pv)); return go('home'); }
+      const done = g => { visit(0); if (again) { if (any && (Core.S.states || {}).placement) keepQuiz(quizOf(pv)); return go('home'); }
         F.pl = null; if (g !== F.stage) { F.stage = g; F.own = true; F.plan = null; F.pick = null; } next(); };
       // the quiz runs in its own box over the page (X closes it at any time); the card behind keeps the subject list
       const inBox = P.phase !== 'offer';
@@ -4453,13 +4453,13 @@
       if (inBox) {
         const total = P.qs ? P.qs.length : 0, prog = P.phase === 'test' ? Math.round(P.i / total * 100) : P.phase === 'load' ? 0 : 100;
         // answers that have no result yet: it asks first, and the way back into the quiz has the focus
-        closeQuiz = () => { if (/^(test|few)$/.test(P.phase) && Object.values(P.ans).some(said)) modal('Leave the quiz?', 'Your answers so far will not be kept. You can take this quiz again later, or skip it.', [{ t: 'Keep going', cls: 'primary' }, { t: 'Leave the quiz', cls: 'ghost', on: quit }]); else quit(); };
+        closeQuiz = () => { if (/^(test|few|read)$/.test(P.phase) && Object.values(P.ans).some(said)) modal('Leave the quiz?', 'Your answers so far will not be kept. You can take this quiz again later, or skip it.', [{ t: 'Keep going', cls: 'primary' }, { t: 'Leave the quiz', cls: 'ghost', on: quit }]); else quit(); };
         const close = el('button', { class: 'plbox-x', type: 'button', id: 'plClose', 'aria-label': 'Close the quiz', title: 'Close the quiz', onclick: closeQuiz }, AtomicIcons.ic('x', { plain: true, size: 18 }));
         T = el('div', { class: 'plbox-body' });
         const box = el('div', { class: 'plbox', role: 'dialog', tabindex: '-1', 'aria-modal': 'true', 'aria-label': `${SUBJ_NAME(P.k)} quiz` },
           el('div', { class: 'plbox-in' },
             el('div', { class: 'plbox-top' }, el('span', { class: 'plbox-ic', 'aria-hidden': 'true' }, SUBJ_ICON(P.k)), el('b', {}, `${SUBJ_NAME(P.k)} · Stage ${pv} quiz`),
-              P.phase === 'test' ? el('span', { class: 'plbox-n' }, `${P.i + 1} / ${total}`) : null, close),
+              P.phase === 'test' ? el('span', { class: 'plbox-n' }, `${P.i + 1} / ${total}`) : P.phase === 'read' && P.say[P.j] ? el('span', { class: 'plbox-n' }, `${P.j + 1} / ${P.say.length}`) : null, close),
             el('div', { class: 'plbox-bar', 'aria-hidden': 'true' }, el('i', { style: `width:${prog}%` })), T));
         box.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeQuiz(); else tabRing(box, ev); });
         // the second tap of a double tap finds nothing under it: it chose an answer of the next question, or passed it unseen (PLACE-TAP-01)
@@ -4489,13 +4489,23 @@
         const tap = kid && CamTap.testCard(q, P.ans[q.id], onAns, heard); if (tap) { T.classList.add('kidq'); host.append(tap); } else QE.renderBody(q, host, { seed: 'pl' + i, resp: P.ans[q.id], onChange: onAns, marks: true });
         // what did not come (a recording that never started or was still on its way, a picture on its way) is no answer of the learner
         const half = () => { const r = P.ans[q.id]; try { return said(r) ? QE.unfinished(q, r) : ''; } catch (x) { return ''; } };   // a number without its unit, two pairs of six: said once, then it may stay open (PLACE-HALF-01)
-        const go = f => () => { P.told = null; P.lost[q.id] = P.heard[q.id] === false || P.heard[q.id] === 'wait' || !!T.querySelector('.vfig:empty'); visit(P.k); f(); draw(); }, last = i === P.qs.length - 1;
+        const go = f => () => { P.told = null; P.lost[q.id] = P.heard[q.id] === false || P.heard[q.id] === 'wait' || !!T.querySelector('.vfig:empty'); visit(P.k); f(); draw(); }, last = i === P.qs.length - 1, aloud = (P.say || []).length > 0;
         T.append(el('div', { class: 'btnrow between' },
           el('button', { class: 'btn ghost', type: 'button', id: 'plBack', onclick: i ? go(() => P.i--) : closeQuiz }, '← Back'),
           el('button', { class: 'btn primary', type: 'button', id: 'plNext', onclick: async ev => { const w = half(), now = q.id + JSON.stringify(P.ans[q.id]);
             if (w && P.told !== now) { P.told = now; const old = T.querySelector('#plHalf'); if (old) old.remove(); host.after(el('p', { class: 'banner adv', id: 'plHalf', role: 'alert' }, el('b', {}, w), ' ', el('span', {}, 'Or tap the button again to leave this question open.'))); rest(); return; }
             if (tap && P.heard[q.id] === 'wait') { ev.currentTarget.disabled = true; await tap.word(); if (!host.isConnected) return; }   // faster than the guide: the word is said first, then the answer counts (PLACE-WORD-01)
-            go(() => { if (last) mark(); else P.i++; })(); } }, last ? 'See my results' : 'Next question', el('span', { class: 'arr' }, ' →'))));
+            go(() => { if (!last) P.i++; else if (aloud) { P.phase = 'read'; P.j = 0; } else mark(); })(); } }, last ? (aloud ? 'Go on to reading aloud' : 'See my results') : 'Next question', el('span', { class: 'arr' }, ' →'))));
+      } else if (P.phase === 'read' && P.say[P.j]) {
+        // an English quiz ends with three sentences to read aloud. They are not part of the score: a browser may mishear a child, and not everybody has a microphone (READ-CHECK-01)
+        const x = P.say[P.j], last = P.j === P.say.length - 1, host = el('div', { class: 'qcard pl-q ra' }), nextB = el('b', {}), label = () => { const done = !!P.said[x.id]; nextB.textContent = !done ? 'Skip' : !last ? 'Next sentence' : P.only ? 'See how you read' : 'See my results'; onB.classList.toggle('primary', done); onB.classList.toggle('ghost', !done); }; keepOld(P.k, x.id);
+        T.append(el('h1', { class: 'pl-qn' }, `Read aloud: sentence ${P.j + 1} of ${P.say.length}`), host);
+        const R = CamSay.reading(host, x, P.k < 23, P.said[x.id], got => { P.said[x.id] = got; label(); });
+        const go = f => () => { R.stop(); visit(P.k); f(); draw(); }, first = P.j === 0;
+        const onB = el('button', { class: 'btn', type: 'button', id: 'plNext', onclick: go(() => { if (!last && CamSay.canHear()) P.j++; else if (P.only) P.j = P.say.length; else mark(); }) }, nextB, el('span', { class: 'arr' }, ' →')); label();
+        T.append(el('div', { class: 'btnrow between ra-row' }, el('button', { class: 'btn ghost', type: 'button', id: 'plBack', onclick: !first ? go(() => P.j--) : P.only ? closeQuiz : go(() => { P.phase = 'test'; }) }, '← Back'), onB));
+      } else if (P.phase === 'read') {   // only the reading was asked for (the trial site)
+        T.append(el('h1', { id: 'plRead1' }, 'Reading aloud'), aloudRows() || el('p', {}, 'No sentence was read.'), el('div', { class: 'btnrow between' }, el('button', { class: 'btn ghost', type: 'button', onclick: quit }, 'Close'), el('button', { class: 'btn primary', type: 'button', id: 'plAgain', onclick: () => start(P.k) }, 'Read other sentences')));
       } else if (P.phase === 'few') {
         const R = P.res, open1 = P.qs.findIndex(x => x.s === 'blank'), n = P.qs.length + P.gone.length, said = n - R.blank - R.lost;
         T.append(el('h1', { id: 'plFew' }, `${SUBJ_NAME(P.k)}: no result yet`), el('p', {}, said * 2 < n ? `You answered ${said} of ${n} questions. Half of them are needed for a result.` : `Only ${R.units.length} of ${R.units.length + R.unsure.length} units could be checked. Half of them are needed for a result.`), ...plNotes(R), D[P.k] ? el('p', { id: 'plKept' }, `Your earlier result still counts: ${D[P.k].pct}%.`) : '',
@@ -4508,7 +4518,7 @@
         const chart = el('div', {}, R.skills.length ? el('div', { class: 'pl-chart', id: 'plSkills', role: 'list', 'aria-label': 'Your results by skill' }, ...R.skills.map(x => row(x, { L: 'Listening', R: 'Reading', G: 'Grammar and words' }[x.k]))) : null,
           el('div', { class: 'pl-chart', role: 'list', 'aria-label': `Your Stage ${pv} results by unit` }, ...R.units.map(u => row(u, `Unit ${u.n}: `, en('span', {}, u.t)))));
         T.append(el('h1', { id: 'plScore' }, `${SUBJ_NAME(P.k)}: you scored ${R.pct}%`), chart,
-          el('p', { class: 'pl-key muted' }, el('span', { class: 'pl-dot' }), 'Green: secure · ', el('span', { class: 'pl-dot low' }), `Orange: below 60%, not secure yet`), ...plNotes(R),
+          el('p', { class: 'pl-key muted' }, el('span', { class: 'pl-dot' }), 'Green: secure · ', el('span', { class: 'pl-dot low' }), `Orange: below 60%, not secure yet`), ...plNotes(R), P.sayOf === P.k && aloudRows(true) || '',
           el('div', { class: 'banner ' + (back ? 'adv' : 'info'), id: 'plAdvice' }, ...advice(R)),
           el('div', { class: 'btnrow' }, left.length && !again ? el('button', { class: 'btn', type: 'button', id: 'plMore', onclick: () => { P.phase = 'offer'; draw(); } }, 'Take another quiz') : '', el('button', { class: 'btn ghost', type: 'button', id: 'plAgain', onclick: () => start(P.k) }, 'Take this quiz again')),
           el('div', { class: 'btnrow between' },
@@ -4535,6 +4545,11 @@
           R.lost ? (R.lost === 1 ? '1 question could not be shown or played. It does not count.' : `${R.lost} questions could not be shown or played. They do not count.`) : null,
           R.enough && R.unsure.length ? `Not checked this time: ${R.unsure.map(u => 'Unit ' + u.n).join(', ')}.` : null].filter(Boolean).map(x => el('p', { class: 'muted plnote' }, x));
       }
+      // the sentences that were read, each word with its tick or its cross
+      function aloudRows(head) {
+        const rows = P.say.filter(x => P.said[x.id]).map(x => ({ text: x.text, ...P.said[x.id] })), sum = k => rows.reduce((a, r) => a + r[k], 0); if (!rows.length) return null;
+        return el('section', { id: 'plRead' }, head ? el('h2', {}, 'Reading aloud') : '', el('p', {}, el('b', {}, `${sum('ok')} of ${sum('all')} words right`), '. ', head ? 'This part does not change your score.' : ''), CamSay.report(rows, P.k < 23));
+      }
       async function start(k) {
         P.k = k; P.phase = 'load'; P.err = false; const run = mine = P.run = (P.run || 0) + 1; visit(k); draw();
         // twelve seconds without anything from the host: the quiz goes without its recordings, or the box says that it could not load (PLACE-LOAD-01)
@@ -4548,7 +4563,8 @@
           const rows = (await SC.quizDraw(packs, k > 20, mix, there, oldOf(k))).map(r => Object.assign(r, { n: units[r.u].n, t: units[r.u].t }));
           if (run !== P.run) return;   // closed while it loaded
           P.qs = rows.filter(r => r.q); P.gone = rows.filter(r => !r.q).map(r => Object.assign(r, { s: 'lost' })); if (!P.qs.length) throw new Error('empty');
-          Object.assign(P, { ans: {}, heard: {}, lost: {}, i: 0, phase: 'test' });
+          P.say = k > 20 ? SC.quizRead(packs, mix, oldOf(k)) : []; if (P.say.length) P.sayOf = k;
+          Object.assign(P, { ans: {}, heard: {}, lost: {}, said: {}, i: 0, j: 0, phase: P.only ? 'read' : 'test' });
         } catch (x) { if (run !== P.run) return; P.err = true; } finally { clearTimeout(late); }
         draw();
       }
@@ -4951,7 +4967,8 @@
       else if (/^unsub(day)?-[0-9a-f-]{36}$/.test(r)) viewUnsub(r.slice(-36), r[5] === 'd');
       else if (/^report-[0-9a-f-]{36}$/.test(r)) await Family.reportPage(r.slice(7));
       else if (/^gaps-\d+-\d+$/.test(r)) { if (!st || isGuest()) go('signin'); else await viewGaps(...r.slice(5).split('-').map(Number)); }
-      else if (/^quiz-2[1-8]$/.test(r)) { const P = st && !isGuest() && (Core.S.states || {}).placement, code = r.slice(5); if (P && (P.results || {})[code] && openQuiz(P, code)) viewSignup(+code); else go('home'); }
+      else if (/^quiz-2[1-8](-read)?$/.test(r)) { const P = st && !isGuest() && (Core.S.states || {}).placement, code = r.slice(5, 7), trial = (window.ATOMIC_CONFIG || {}).env === 'test';   // the trial site cannot send the code of a sign-up, so there the quiz opens from its address: #quiz-24, or #quiz-24-read for the reading aloud alone
+        if (trial || P && (P.results || {})[code] && openQuiz(P, code)) viewSignup(+code, trial && r.length > 7); else go('home'); }
       else if (/^courses(-\w+)?$/.test(r)) await viewCourses(r.split('-')[1]);
       else if (/^course-[a-z0-9-]+$/.test(r)) await viewCourse(r.slice(7));
       else if (pcm && st) { if (pcm[1] === 'pcx') await viewPcExam(pcm[2]); else if (PCP_ID.test(pcm[2])) await viewPcPaper(pcm[2], pcm[1] === 'pcms'); else if (pcm[1] === 'pcd' || pcm[1] === 'pcms') await viewPcPrint(pcm[2], pcm[1] === 'pcms'); else await viewPcResult(pcm[2], Number(pcm[3]) || 0); }

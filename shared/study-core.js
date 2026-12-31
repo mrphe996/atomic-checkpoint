@@ -146,5 +146,13 @@
     const more = rows.some(r => r.e) ? rows.filter(r => !r.e && r.s !== 'lost') : [], easy = count('right', more) * 4 < more.length;
     return { units, skills, easy, n: rows.length, pct: valid ? Math.round(count('right') / valid * 100) : 0, blank, lost, unsure: all.filter(u => u.total < 2).map(u => ({ n: u.n, t: u.t })), enough: valid > 0 && (valid - blank) * 2 >= rows.length && units.length * 2 >= all.length };
   }
-  return { GAP, DAILY, day, missed, strengths, targets, cards, dueToday, grade, today, addDay, run, freeze, together, filmPart, oneAnswer, quizAsk, quizSlots, quizKey, quizDraw, quizResult };
+  // what an English quiz has read aloud: three sentences of the course from three units, 4 to 12 words long, first those that no earlier quiz on this device had (old). None with a name: a browser writes names in its own way, so a right reading would look wrong (READ-CHECK-01)
+  const NAMES = /[a-z,;:] (?!I\b|I'|(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)days?\b|(?:January|February|March|April|May|June|July|August|September|October|November|December|English|Mum|Dad|Grandma|Grandpa|Moon|Sun|Earth)\b)[A-Z]|\b(?:Leo|Tom|Eva|Ben|Kim|Omar|Liz|Marco|Huy|Marcus|Sara|Lan|Nour|Lucy|Nam|Mai|Minh|Raj|Ellie|Zip|Don)\b/;
+  function quizRead(packs, mix, old = []) {
+    const all = packs.flatMap((p, u) => p.sections.flatMap(s => [...(s.req || []), ...(s.prac || [])]).flatMap(q => (q.tap && q.tap.part === 'speak' ? [{ id: q.id, text: q.tap.show }] : q.type === 'repeat' ? q.segs.map((g, i) => ({ id: `${q.id}-${i + 1}`, text: g.text, audio: g.audio })) : []))
+      .filter(x => { if (/^cup:/.test(x.audio || '')) return false; const n = x.text.split(/\s+/).length; return n > 3 && n < 13 && !NAMES.test(x.text); }).map(x => ({ ...x, u })));
+    // cup: the recordings of the course book open with an account only
+    const out = []; for (const x of [...mix(all.filter(x => !old.includes(x.id))), ...mix(all)]) if (out.length < 3 && !out.some(o => o.u === x.u || o.text === x.text)) out.push(x); return out;
+  }
+  return { GAP, DAILY, day, missed, strengths, targets, cards, dueToday, grade, today, addDay, run, freeze, together, filmPart, oneAnswer, quizAsk, quizSlots, quizKey, quizDraw, quizRead, quizResult };
 });
