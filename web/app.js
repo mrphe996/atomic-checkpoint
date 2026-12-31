@@ -1411,6 +1411,7 @@
   // an extra card (s.cards, written by content/authoring/film_cards.py): one to four short questions, one at a time, after a few seconds of another film if it has a clip.
   // No points, and never needed to finish a lesson
   const landOn = e => { if (e) { e.tabIndex = -1; e.focus({ preventScroll: true }); } };   // the pressed button is gone: the keyboard and the screen reader go on at what has come instead
+  let listTurn = 0;   // a list that is read aloud ends with its page, and with the next tap on any "Listen" (END-LEFT-01)
   function extraCard(c, vs, near) {   // near: in a film, brings the words after an answer into sight
     vs.tries = vs.tries || {}; const live = liveTry(vs, near), step = el('div', { class: 'exstep' });
     const next = i => { if (c.qs[i + 1] && !step.children[1]) step.append(el('div', { class: 'controw' }, el('button', { class: 'btn gold big', type: 'button', onclick: () => ask(i + 1) }, 'Next question ▶'))); };
@@ -1423,7 +1424,7 @@
       const p = more && h.querySelector('.qp'); if (p) { p.scrollIntoView({ block: 'center' }); landOn(p); } };
     if (c.clip) clipFirst(c.clip, step, () => ask(0)); else if (c.look) lookFirst(c.look, step, () => ask(0)); else ask(0);
     return el('section', { class: 'card stop excard' + (Core.IS_PRIMARY ? ' kid' : '') }, el('div', { class: 'stopbar' }, el('span', { class: 'eyebrow' }, c.clip ? 'WATCH AND TRY · NO POINTS' : 'TRY IT · NO POINTS'),
-      c.say ? el('button', { class: 'btn small ghost', type: 'button', onclick: async () => { for (const t of c.say) await CamTap.say(t); } }, '🔊 Listen') : null), step);
+      c.say ? el('button', { class: 'btn small ghost', type: 'button', onclick: async () => { const my = ++listTurn, at = location.hash; for (const t of c.say) if (my === listTurn && location.hash === at) await CamTap.say(t); } }, '🔊 Listen') : null), step);
   }
   // the words of the lesson before a film that was made for another one: a tap says the word
   const wordsCard = s => el('section', { class: 'card stop' + (Core.IS_PRIMARY ? ' kid' : ''), id: 'wordsFirst' }, el('div', { class: 'stopbar' }, el('span', { class: 'eyebrow' }, `LESSON ${s.id} · NEW WORDS`)), el('p', { class: 'qp' }, 'Learn these words first. Tap a word to hear it.'),

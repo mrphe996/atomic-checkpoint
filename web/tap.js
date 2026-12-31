@@ -217,7 +217,7 @@
         host.querySelectorAll('.tile.hint').forEach(x => x.classList.remove('hint'));
         if (k + 1 === need.length) { host.querySelector('.tp-slots').classList.add('yes'); return right(host.querySelector('.tp-slots')); } return; }
       busy = true; const my = ++turn; tries++; rec(q).tries = tries; b.classList.remove('no'); void b.getBoundingClientRect(); b.classList.add('no');
-      if (window.Sfx) await Sfx.cue('sai');
+      if (window.Sfx) { await Sfx.cue('sai'); if (my !== turn) return; }
       await say('Try again.'); if (my !== turn) return; busy = false;
       if (tries >= 2) { hinted = true; const g = nextTile(); if (g) { g.classList.add('hint'); pointAt(g); } }
     }
@@ -251,14 +251,14 @@
     }
     function dropHand() { if (hand) hand.remove(); hand = null; }
     async function end() {
-      const r = items.map(q => o.rec(q)), help = items.map((q, i) => i).filter(i => r[i].score !== 1 && items[i].tap.part !== 'speak');
+      const my = ++turn, r = items.map(q => o.rec(q)), help = items.map((q, i) => i).filter(i => r[i].score !== 1 && items[i].tap.part !== 'speak');
       H(`<div class="tp-end">${pic('chestopen', 220)}<div class="stars">${r.map(x => `<i class="st ${x.score === 1 ? '' : x.hint ? 'hint' : 'retry'}"></i>`).join('')}</div>
         <div class="tp-endbtns">${help.length && firstRound ? btn('tp-again', 'Play the hard ones again', I.again + help.map(i => pic((items[i].tap || {}).pic, 56)).join('')) : ''}${btn('tp-home', 'Back to the lesson', I.home)}</div></div>`);
       const a = host.querySelector('.tp-again'); if (a) a.onclick = () => { firstRound = false; list = help; qi = 0; show(); };
       host.querySelector('.tp-home').onclick = () => { hush(); o.back(); };
-      if (window.Sfx) await Sfx.cue('xong-practice');
+      if (window.Sfx) await Sfx.cue('xong-practice'); if (my !== turn) return;   // left meanwhile: nobody praises on the next page, and no map opens there (END-LEFT-01)
       await say(help.length && firstRound ? 'Well done! You did it! Let\'s play these again.' : 'Super! You found them all!');
-      if (o.finished && host.querySelector('.tp-end')) setTimeout(() => host.querySelector('.tp-end') && o.finished(), 1200);   // a finished lesson: on to the map
+      if (o.finished && host.querySelector('.tp-end')) setTimeout(() => my === turn && host.querySelector('.tp-end') && o.finished(), 1200);   // a finished lesson: on to the map
     }
     function stop() { cut(); dropHand(); at = 0; }
     if (o.start === false) show();
