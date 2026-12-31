@@ -138,7 +138,7 @@ window.CamDocs = (function () {
     const t = q.type, out = [];
     switch (t) {
       case 'mcq': case 'multi': case 'tf': {
-        const opts = t === 'tf' ? [{ t: 'True' }, { t: 'False' }] : q.options || [];
+        const opts = t === 'tf' ? [{ t: 'True' }, { t: 'False' }] : GradeCore.optOrder(q, 'p' + q.id).map(i => q.options[i]);
         const two = opts.length >= 4 && opts.every(o => String(o.t).length <= 30);
         out.push(h('ul', { class: 'cd-opts' + (two ? ' two' : '') }, opts.map((o, i) => h('li', {}, h('b', {}, 'ABCDEFGH'[i]), h('span', { class: 'cd-box' }), rich(o.t)))));
         break; }

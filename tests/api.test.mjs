@@ -301,6 +301,13 @@ test('ai-mark + paragraph questions: AI marks against the mark scheme, keywords 
     assert.equal(b.attempt.status, 'pending'); assert.equal(b.attempt.per[pq.id].suggest, 4, 'teacher sees the AI suggestion');
     const [, mq] = await marking.handle(req('GET', 'tM'), f);
     const it = mq.queue[0].items.find(x => x.id === pq.id); assert.equal(it.answer, pq.model); assert.equal(it.ai.confidence, 0.5);
+    // the paper waits for its mark, and meanwhile the question moves to the other paper (AB-MOVE-01): list, mark and score go on with the questions that were sat
+    const row = T.attempts[0], away = keys8.B.find(x => x.type === 'para'), swap = o => { o[away.id] = o[pq.id]; delete o[pq.id]; }; swap(row.per); swap(row.answers); row.pending = [away.id];
+    const [, mq2] = await marking.handle(req('GET', 'tM'), f); assert.deepEqual(mq2.queue[0].items.map(x => [x.id, x.prompt]), [[away.id, away.prompt]]);
+    const [s2, b2] = await marking.handle(req('POST', 'tM', { attemptId: row.id, grades: { [away.id]: 6 } }), f);
+    assert.equal(s2, 200); assert.deepEqual([b2.attempt.status, b2.attempt.score, b2.attempt.pct], ['final', 30, 100]);
+    row.status = 'pending'; swap(row.per); row.per.gone = row.per[pq.id] || { max: 6, teacher: true }; const [s3, mq3] = await marking.handle(req('GET', 'tM'), f);
+    assert.equal(s3, 200); assert.match(mq3.queue[0].items.find(x => x.id === 'gone').prompt, /no longer in the test/);   // one such paper used to stop the whole list
   } finally { delete process.env.ANTHROPIC_API_KEY; }
 });
 

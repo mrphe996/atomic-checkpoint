@@ -11,7 +11,7 @@ export async function handle(req, f = fetch) {
     const queue = await Promise.all(rows.map(async row => {
       const { papers } = await loadPack(row.unit, f);
       const items = Object.keys(row.per).filter(k => row.per[k].teacher).map(id => {
-        const q = papers[row.form].find(x => x.id === id);
+        const q = Rules.paperOf(papers, row.form, row.per).find(x => x.id === id) || { prompt: 'This question is no longer in the test.', pts: row.per[id].max, rubric: [], model: '' };   // one paper must not stop the whole list
         const a = row.answers[id]; const ai = a && typeof a === 'object' && a.ai ? { points: a.ai, confidence: a.conf, feedback: a.fb } : null;
         return { id, prompt: q.prompt, max: q.pts, answer: (a && typeof a === 'object' ? a.text : a) || '', rubric: q.rubric.map(p => p.pt), model: q.model, suggest: row.per[id].suggest, ai };
       });
@@ -23,7 +23,7 @@ export async function handle(req, f = fetch) {
   const { attemptId, grades } = await readJson(req);
   const rows = await db(`attempts?id=eq.${encodeURIComponent(attemptId)}&status=eq.pending`, {}, f);
   if (!rows.length) return [404, { error: 'not_pending' }];
-  const row = rows[0]; const pack = await loadPack(row.unit, f); const { content, papers } = pack; const paper = papers[row.form];
+  const row = rows[0]; const pack = await loadPack(row.unit, f); const { content, papers } = pack; const paper = Rules.paperOf(papers, row.form, row.per);
   const a = rowToAttempt(row);
   for (const id of a.pending) {
     const v = Number((grades || {})[id]); if (!isFinite(v)) return [400, { error: 'missing_mark', id }];

@@ -7,7 +7,7 @@ web/content/demo and content/src, so a rebuild from content/src keeps it. Pictur
 pictures from this tool carry "src": "sf" and are replaced when the rule changes. Applying twice gives the same result.
 python3 tools/publish_science_figs.py scenes      puts the pictures of science_figs/scenes.txt (question, place, drawings) in the place of the one-icon cards (EMPTY-PIC-01) and of a library picture (vfig) that does not fit, and of nothing else;
 an entry there also comes before the rules above, so a rule cannot bring an icon back. A question of the lists without any picture gets one too; so do those of
-maths_figs/practice79.json (exact diagrams)."""
+maths_figs/*.json (exact diagrams)."""
 import glob, importlib, json, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'content', 'authoring'))
@@ -23,7 +23,7 @@ def scenes():
 
 
 SCENES = scenes()
-EXACT = json.load(open(os.path.join(ROOT, 'content/authoring/maths_figs/practice79.json'), encoding='utf8'))   # Practice of Maths 7-9 (and four letters of Maths 3): diagrams drawn from the numbers in the question
+EXACT = {k: f for p in sorted(glob.glob(os.path.join(ROOT, 'content/authoring/maths_figs/*.json'))) for k, f in json.load(open(p, encoding='utf8')).items()}   # diagrams drawn from the numbers in the question: practice79 = Practice of Maths 7-9 (and four letters of Maths 3), ut<k> = Unit Tests of course k
 
 
 def one_icon(f): return isinstance(f, dict) and f.get('kind') == 'sciCards' and len(f.get('cards') or []) == 1

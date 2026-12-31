@@ -29,6 +29,8 @@ with sync_playwright() as p:
     ok('distance–time graph' in front, 'P4 the new M9 U10 Aq20 wording is on the paper')
     want = pg.evaluate("Core.C.tests.A.filter(q => q.type === 'mcq').length"); got = pg.locator('.pcprint .pcq[data-type=mcq] .cd-opts').count()
     ok(want > 0 and got == want, f'P4b every multiple-choice question prints its options ({got}/{want})')
+    ok(pg.evaluate("""(() => { const Q = Core.C.tests.A.filter(q => q.type === 'mcq'), plain = Q.filter(q => q.options.every(o => /^[A-Za-z ,.]+$/.test(o.t))), file = q => q.options.map(o => o.t).join('|'), want = q => GradeCore.optOrder(q, 'p' + q.id).map(i => q.options[i].t).join('|');
+      const paper = q => [...document.querySelectorAll(`.pcprint .pcq[data-qid="${q.id}"] .cd-opts li`)].map(li => li.textContent.slice(1)).join('|'); return plain.length > 1 && plain.every(q => paper(q) === want(q)) && Q.some(q => want(q) !== file(q)); })()"""), 'P4e the options are mixed on paper as on the screen (OPT-ORDER-01)')
     figs = pg.evaluate("Core.C.tests.A.filter(q => q.fig).length"); drawn = pg.locator('.pcprint .cd-fig svg').count()
     ok(drawn >= figs, f'P4c every figure is drawn ({drawn}/{figs})')
     ok(pg.locator('.pcprint .pcq[data-type=grid] table').count() == pg.evaluate("Core.C.tests.A.filter(q => q.type === 'grid').length"), 'P4d grid questions print as a table to tick')

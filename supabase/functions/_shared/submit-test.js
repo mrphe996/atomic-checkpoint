@@ -69,7 +69,7 @@ export async function handle(req, f = fetch) {
   const learner = await ownsLearner(user.id, learnerId, f); if (!learner) return [403, { error: 'not_your_learner' }];
   let pack; try { pack = await loadPack(unit, f); } catch (e) { return [400, { error: 'unknown_unit' }]; }
   const { no, prev, state } = await gate(user, learner, learnerId, unit, form, pack, f, rows => { const same = rows.find(r => r.client_key === clientKey);
-    return same && [200, { attempt: rowToAttempt(same), solutions: Rules.solutions(pack.papers[same.form]), duplicate: true }]; });
+    return same && [200, { attempt: rowToAttempt(same), solutions: Rules.solutions(Rules.paperOf(pack.papers, same.form, same.per)), duplicate: true }]; });
   if (no) return no;
 
   // exam-room timing: from the moment the paper was opened

@@ -3,52 +3,24 @@ A text with an English noun in the middle of the sentence stays English, or puts
 shortcut: Vietnamese only, the other languages show English here; a text moves to app_*.py with five columns when visitors in those languages need it."""
 TEXT = """
 # loading, words, header
-This {t} did not load. ⇒ Phần này chưa tải được.
 Units 1 and 3 open with a free account, the other units with a plan. ⇒ Tài khoản miễn phí mở Unit 1 và 3, các unit khác mở khi có gói học.
-This is part of a course you have not opened yet. ⇒ Phần này thuộc một khoá học bạn chưa mở.
 Earth and Space ⇒ Trái Đất và vũ trụ
 Earth and space ⇒ Trái Đất và vũ trụ
-Switch to light mode ⇒ Chuyển sang nền sáng
-Light mode ⇒ Nền sáng
-How to earn XP ⇒ Cách nhận XP
-Watch a lesson video to the end ⇒ Xem hết một video bài học
-Answer a pause question right first time ⇒ Trả lời đúng ngay lần đầu một câu hỏi giữa chừng
-Get a practice question right first time ⇒ Làm đúng ngay lần đầu một câu luyện tập
-Pass a Unit Test ⇒ Đạt một bài kiểm tra Unit
-Each question earns XP once. Question Bank practice counts too, unless you have already done that question. Review gives no XP: a question done again, or a new one in a lesson you have finished. ⇒ Mỗi câu chỉ tính XP một lần. Luyện trong Ngân hàng câu hỏi cũng được tính, trừ câu bạn đã làm. Ôn lại không có XP: làm lại câu cũ, hoặc làm câu mới trong bài đã học xong.
-What levels are for ⇒ Cấp độ để làm gì
-Levels show how much you have practised. Each one needs a little more XP than the one before. They lock nothing: Progress Check papers are open from the first day. ⇒ Cấp độ cho biết bạn đã luyện tập nhiều đến đâu. Cấp sau cần nhiều XP hơn cấp trước một chút. Cấp độ không khoá phần nào: đề Progress Check mở từ ngày đầu.
-See my progress ⇒ Xem tiến độ của tôi
-Got it ⇒ Đã hiểu
 Without an account lessons 1.1 and 3.1 of every course are open. A free account opens Units 1 and 3 and the first two sets of exam papers. A plan opens every unit and all the papers. ⇒ Chưa có tài khoản thì bài 1.1 và 3.1 của mọi khoá đều mở. Tài khoản miễn phí mở Unit 1, Unit 3 và hai bộ đề đầu tiên. Gói học mở mọi unit và mọi đề.
 Your free account opens Units 1 and 3 of your stage. A plan opens every unit and the study tools. ⇒ Tài khoản miễn phí mở Unit 1 và 3 trong Stage của bạn. Gói học mở mọi unit và các công cụ học tập.
 I'm stuck on this question: "{t}". What I tried: ⇒ Em chưa làm được câu này: "{}". Em đã thử:
 Admin console ⇒ Trang quản trị
 Camday — home ⇒ Camday, trang chủ
-TEST environment – for trying the course only. Data may be reset at any time. ⇒ Đây là trang thử, chỉ để dùng thử khoá học. Dữ liệu có thể bị đặt lại bất cứ lúc nào.
 Grammar · {t} ⇒ Ngữ pháp · {}
 End of Unit Test {} · paper ⇒ End of Unit Test {} · đề in
-Could not open that unit. ⇒ Chưa mở được unit này.
 ESL Stage ⇒ ESL Stage
 Maths Stage ⇒ Toán Stage
-Show all my courses ({}) ⇒ Hiện tất cả khoá học của tôi ({})
-Show fewer ⇒ Thu gọn
-This course is being reviewed by the Camday teaching team and is not open yet. ⇒ Đội ngũ giáo viên Camday đang duyệt khoá này nên chưa mở.
-Cambridge {t} – coming soon ⇒ Cambridge {}: sắp ra mắt
-Lessons, practice, Unit Tests and Checkpoint papers for this course open here once the review is finished. Your Science courses stay open as usual. ⇒ Bài học, luyện tập, bài kiểm tra Unit và đề Checkpoint của khoá này sẽ mở khi duyệt xong. Các khoá Khoa học của bạn vẫn học bình thường.
-Back to Cambridge {t} ⇒ Quay lại Cambridge {}
-Cambridge {t} is coming soon. ⇒ Cambridge {} sắp ra mắt.
-Opening Cambridge {t} ⇒ Đang mở Cambridge {}
-Now studying Cambridge {t} ⇒ Đang học Cambridge {}
 Units 1 and 3 free ⇒ Unit 1 và 3 miễn phí
-Show less ⇒ Thu gọn
 All done ⇒ Đã xong hết
-This account has no learner profile. ⇒ Tài khoản này không có hồ sơ học sinh.
 Open Staff ⇒ Mở trang nhân viên
 Good morning ⇒ Chào buổi sáng
 Good afternoon ⇒ Chào buổi chiều
 Good evening ⇒ Chào buổi tối
-Learning as a guest ⇒ Đang học với tư cách khách
 Lessons 1.1 and 3.1 of every course are open, and your progress is kept on this device only. Sign up free to save it and open Units 1 and 3. ⇒ Bài 1.1 và 3.1 của mọi khoá đang mở, tiến độ chỉ lưu trên máy này. Đăng ký miễn phí để lưu tiến độ và mở Unit 1, Unit 3.
 The plan has ended, or nobody studied for a year. Renew it to carry on: your progress is kept, and Units 1 and 3 stay open. ⇒ Gói học đã hết, hoặc tài khoản không học trong một năm. Gia hạn để học tiếp: tiến độ vẫn được giữ, Unit 1 và 3 vẫn mở.
 Resume at {t} ⇒ Học tiếp từ {}
@@ -60,9 +32,7 @@ Sign up free to join the leaderboard. ⇒ Đăng ký miễn phí để vào bả
 Redo {} question you got wrong ⇒ Làm lại {} câu bạn làm sai
 Every unit is at 80% or more – keep it fresh with mock papers. ⇒ Mọi unit đều từ 80% trở lên. Giữ phong độ bằng các đề thi thử.
 Week {}: mock papers and your weakest topics ⇒ Tuần {}: làm đề thi thử và ôn những phần còn yếu
-The estimate could not load. ⇒ Chưa tải được phần dự đoán.
 Fixed ⇒ Đã sửa được
-The gap practice comes with the full course ⇒ Phần luyện chỗ còn hổng nằm trong khoá học đầy đủ
 Remove {t} ⇒ Xoá {}
 Class test: {t} ⇒ Bài kiểm tra của lớp: {}
 Homework: {t}Unit {} ⇒ Bài tập về nhà: {}Unit {}
@@ -76,7 +46,6 @@ Virtual lab + at home ⇒ Thí nghiệm ảo và ở nhà
 Printed ⇒ Đã in
 This {t} opens with a free account ⇒ Phần này mở khi có tài khoản miễn phí
 You passed this Unit Test. You can sit it again to practise – your first pass is what counts. ⇒ Bạn đã đạt bài kiểm tra này. Bạn có thể làm lại để luyện; điểm của lần đạt đầu tiên mới được tính.
-The notes and the PDF of this unit open with a plan. ⇒ Bài đọc và tệp PDF của unit này mở khi có gói học.
 This film is about “{t}”. Its grammar belongs to this lesson too: {t}. The new words of lesson {} are on the card before the film; its reading is under the film. ⇒ Video này nói về “{}”. Ngữ pháp của video cũng thuộc bài này: {}. Từ mới của bài {} ở thẻ trước video, bài đọc ở dưới video.
 This film is about “{t}”: more English for Stage {}. The new words of lesson {} are on the card before the film; its reading and grammar are under the film. ⇒ Video này nói về “{}”: học thêm tiếng Anh cho Stage {}. Từ mới của bài {} ở thẻ trước video, bài đọc và ngữ pháp ở dưới video.
 Say “{t}” ⇒ Đọc to “{}”
@@ -145,7 +114,6 @@ Experiment room · do the virtual lab, then try it at home ⇒ Phòng thí nghi�
 Finish the virtual lab to complete this topic. ⇒ Làm xong thí nghiệm ảo để hoàn thành chủ đề này.
 The experiments for {} are locked ⇒ Thí nghiệm của bài {} đang khoá
 Work like a scientist: predict, change one thing, measure, record and conclude. Do the virtual lab here, then try the real experiment at home with an adult. ⇒ Làm như một nhà khoa học: dự đoán, thay đổi một yếu tố, đo, ghi lại và kết luận. Làm thí nghiệm ảo ở đây, rồi làm thí nghiệm thật ở nhà cùng người lớn.
-The experiment could not load. Check your connection and try again. ⇒ Chưa tải được thí nghiệm. Kiểm tra mạng rồi thử lại.
 Lesson {} · Grammar ⇒ Bài {} · Ngữ pháp
 Grammar · Lesson {} ⇒ Ngữ pháp · Bài {}
 The video for this lesson is being made. Read the rule and try the questions. ⇒ Video của bài này đang được làm. Bạn đọc quy tắc và làm thử các câu hỏi nhé.
@@ -192,20 +160,6 @@ No questions here. ⇒ Ở đây chưa có câu hỏi.
 Revise topic {t} ⇒ Ôn chủ đề {}
 Preview of the Cambridge {t} certificate ⇒ Xem trước chứng chỉ Cambridge {}
 Certificate for {t}, code {t} ⇒ Chứng chỉ của {}, mã {}
-Certificate code: ⇒ Mã chứng chỉ:
-Anyone can check this certificate at ⇒ Ai cũng có thể kiểm tra chứng chỉ này tại
-Downloaded. ⇒ Đã tải về.
-Download cancelled. ⇒ Đã huỷ tải về.
-Could not download. ⇒ Chưa tải về được.
-Payments are not open yet. ⇒ Phần thanh toán chưa mở.
-The payment window was closed – nothing was charged. ⇒ Cửa sổ thanh toán đã đóng, chưa trừ tiền.
-Payment received – your course opens in a minute. Reload the page if it does not. ⇒ Đã nhận thanh toán, khoá học mở trong một phút. Nếu chưa mở, hãy tải lại trang.
-You already have this course. ⇒ Bạn đã có khoá học này.
-The payment page could not load. Check your connection and try again. ⇒ Chưa tải được trang thanh toán. Kiểm tra mạng rồi thử lại.
-See details ⇒ Xem chi tiết
-Unit 3 free ⇒ Miễn phí Unit 3
-Could not load the courses. ⇒ Chưa tải được danh sách khoá học.
-English as a Second Language ⇒ Tiếng Anh (ESL)
 Hello! Pick your stage. ⇒ Xin chào! Hãy chọn Stage của bạn.
 This course is being written by the Camday teaching team. It will work like Cambridge {t}: short lesson videos with pause questions, practice for every topic, print-only worksheets, timed Unit Tests in the exam room and a certificate. ⇒ Đội ngũ giáo viên Camday đang soạn khoá này. Khoá sẽ giống Cambridge {}: video bài học ngắn có câu hỏi giữa chừng, luyện tập từng chủ đề, phiếu để in, bài kiểm tra Unit có tính giờ và chứng chỉ.
 Curriculum strands ⇒ Các mạch kiến thức
@@ -214,10 +168,6 @@ Thank you – we will tell you when it opens. ⇒ Cảm ơn bạn. Camday sẽ b
 Tell me when it opens ⇒ Báo tôi khi khoá mở
 Lessons 1.1 and 3.1 are open: the film and its practice. A free account opens the whole of Units 1 and 3, a plan opens every unit. ⇒ Bài 1.1 và 3.1 đang mở: video và phần luyện tập. Tài khoản miễn phí mở trọn Unit 1 và 3, gói học mở mọi unit.
 Units 1 and 3 are open ⇒ Unit 1 và 3 đang mở
-You are enrolled in Cambridge {t}. ⇒ Bạn đã đăng ký Cambridge {}.
-Cambridge {t} is a separate course. ⇒ Cambridge {} là một khoá riêng.
-Enrolled in Cambridge {t} ⇒ Đã đăng ký Cambridge {}
-The Cambridge {t} units open here as soon as they have been reviewed. You will get a notification. ⇒ Các unit của Cambridge {} mở ở đây ngay khi duyệt xong. Bạn sẽ nhận được thông báo.
 # the island map
 Music on ⇒ Bật nhạc
 Brilliant, explorer! You won {} new star. {t} ⇒ Tuyệt vời! Bạn vừa có thêm {} sao.
@@ -273,27 +223,17 @@ Lesson document ⇒ Tài liệu bài học
 Try it at home ⇒ Thử làm ở nhà
 We did it! ⇒ Làm được rồi!
 # plans and paying
-Create a free account first ⇒ Hãy tạo tài khoản miễn phí trước
 Open Units 1 and 3 free ⇒ Mở Unit 1 và 3 miễn phí
-You are enrolled in Stage {}. ⇒ Bạn đã đăng ký Stage {}.
 Pay {t} ⇒ Thanh toán {}
-No money is taken on the test server. ⇒ Đây là máy chủ thử: không trừ tiền.
 Units 1 and 3 open at once, with everything in them. You can pay later. ⇒ Unit 1 và 3 mở ngay, đủ mọi phần. Bạn thanh toán sau cũng được.
-Everything in the course for **6 months** ⇒ Mọi thứ trong khoá học, trong **6 tháng**
-Everything in the course for **12 months** ⇒ Mọi thứ trong khoá học, trong **12 tháng**
-Online payment opens soon. To enrol now, write to ⇒ Thanh toán trực tuyến sắp mở. Muốn đăng ký ngay, hãy viết cho
 Cambridge {t} course ⇒ Khoá học Cambridge {}
-Best value · save {}% ⇒ Tiết kiệm nhất · giảm {}%
 Units 1 and 3 of your stage, in all three subjects ⇒ Unit 1 và Unit 3 trong Stage của con, ở cả ba môn
-All {} subjects ⇒ Cả {} môn
 Try Units 1 and 3 free first, or pay now. ⇒ Học thử miễn phí Unit 1 và 3, hoặc thanh toán ngay.
 Welcome to Camday! You are enrolled in {t}. ⇒ Chào mừng đến với Camday! Bạn đã đăng ký {}.
 Account created – your guest progress is saved! ⇒ Đã tạo tài khoản, tiến độ học thử được giữ lại!
 Account created! ⇒ Đã tạo tài khoản!
 Units 1 and 3 are open, with everything in them. ⇒ Unit 1 và 3 đang mở, đủ mọi phần.
 # question bank, tester tools
-Log in to see the Question Bank ⇒ Đăng nhập để xem Ngân hàng câu hỏi
-The Question Bank opens with an account and a plan for the course. ⇒ Ngân hàng câu hỏi mở khi có tài khoản và gói học của khoá này.
 Any difficulty ⇒ Mọi mức độ
 Any type ⇒ Mọi dạng
 Multiple choice ⇒ Trắc nghiệm
@@ -347,7 +287,6 @@ You left the exam room {} times, so your paper has been handed in automatically.
 Left the exam room {} time. ⇒ Đã rời phòng thi {} lần.
 Left the exam room {} times. ⇒ Đã rời phòng thi {} lần.
 Left the exam room {} times – the paper was handed in automatically. ⇒ Đã rời phòng thi {} lần, bài được tự động nộp.
-Could not submit ⇒ Chưa nộp được
 Submit your paper? ⇒ Nộp bài?
 Submit ⇒ Nộp bài
 You still have {} flagged question, with {t} left. Submit now? ⇒ Còn {} câu đã đánh dấu và còn {}. Nộp bài luôn?
@@ -363,7 +302,6 @@ They open with a plan. ⇒ Các bài này mở khi có gói học.
 Those of Units 1 and 3 are open, the others open with a plan. ⇒ Bài của Unit 1 và 3 đang mở, các bài khác mở khi có gói học.
 Review first · {} question ⇒ Ôn lại trước · {} câu
 Review first · {} questions ⇒ Ôn lại trước · {} câu
-We could not load your papers. Check the internet, then open this page again. ⇒ Chưa tải được các đề. Kiểm tra mạng rồi mở lại trang này.
 Pass all {} tests for your {t} certificate – you have {}. ⇒ Đạt đủ {} bài kiểm tra để nhận chứng chỉ {}. Bạn đã đạt {}.
 Cambridge Primary Checkpoint ⇒ Cambridge Primary Checkpoint
 Cambridge Lower Secondary Checkpoint ⇒ Cambridge Lower Secondary Checkpoint
@@ -395,14 +333,11 @@ fraction / decimal ⇒ phân số / số thập phân
 degrees ⇒ độ
 Make the calculator small ⇒ Thu nhỏ máy tính
 Close the calculator ⇒ Đóng máy tính
-This paper is not open for you ⇒ Đề này chưa mở cho bạn
-This paper is part of the course for this stage. ⇒ Đề này thuộc khoá học của Stage này.
 Written paragraph: checked against the mark scheme, a teacher marks it if needed. ⇒ Đoạn văn: đối chiếu với thang điểm, giáo viên chấm khi cần.
 Marked by a Camday marker. ⇒ Giáo viên Camday chấm câu này.
 “{t}” saved to My words ⇒ Đã lưu “{}” vào Từ của tôi
 The mark scheme is not open yet ⇒ Thang điểm chưa mở
 The mark scheme opens after you have sat this paper once. Sit it first, then download the mark scheme. ⇒ Thang điểm mở sau khi bạn làm đề này một lần. Làm đề trước, rồi tải thang điểm.
-This paper is part of your course plan. ⇒ Đề này nằm trong gói học.
 This is a listening paper ⇒ Đây là đề nghe
 Do it here on Camday with the sound on. It has no printed copy. ⇒ Làm ngay trên Camday, nhớ bật loa. Đề này không có bản in.
 One mark for each point: ⇒ Mỗi ý một điểm:
@@ -424,7 +359,6 @@ Results & solutions ⇒ Kết quả và lời giải
 Practise again ⇒ Luyện lại
 Carry on practising ⇒ Luyện tiếp
 Back to the paper ⇒ Quay lại đề
-Sign up free to sit Maths Challenge papers ⇒ Đăng ký miễn phí để làm đề Maths Challenge
 You have practised this paper ⇒ Bạn đã luyện đề này
 You have already seen solutions to some of its questions, so it can no longer be sat as a timed paper. Choose another paper for an award. ⇒ Bạn đã xem lời giải của vài câu nên không làm đề này dạng tính giờ được nữa. Chọn đề khác để nhận giải.
 One timed attempt per paper. Afterwards you can review every question with its worked solution. ⇒ Mỗi đề làm tính giờ một lần. Sau đó bạn xem lại từng câu kèm lời giải.
@@ -433,13 +367,10 @@ Your paper is being marked. Check back in a moment. ⇒ Bài của bạn đang �
 Time taken: {} min {} s of {} min (after the time limit) ⇒ Thời gian làm bài: {} phút {} giây trên {} phút (quá giờ)
 Time taken: {} min {} s ⇒ Thời gian làm bài: {} phút {} giây
 Time taken: {} min {} s (after the time limit) ⇒ Thời gian làm bài: {} phút {} giây (quá giờ)
-Sign up to practise Maths Challenge papers ⇒ Đăng ký để luyện đề Maths Challenge
-Practice question by question opens with a plan ⇒ Phần luyện từng câu mở khi có gói học
 Paper {} · practice ⇒ Đề {} · luyện tập
 Warm-up ⇒ Khởi động
 Right! ⇒ Đúng!
 Answer the question first. ⇒ Hãy trả lời câu hỏi trước.
-Could not check ⇒ Chưa kiểm tra được
 You have sat this paper; practice here does not change your award. ⇒ Bạn đã làm đề này; luyện ở đây không đổi giải của bạn.
 Your first answer to each question is the one that counts. Rough paper helps! ⇒ Câu trả lời đầu tiên của mỗi câu là câu được tính. Nên có giấy nháp!
 A written answer is waiting for a Camday marker. ⇒ Có câu tự luận đang đợi giáo viên Camday chấm.
@@ -469,79 +400,22 @@ Full lesson {} with pause questions ⇒ Cả bài {} kèm câu hỏi giữa ch�
 Questions for this topic open after: ⇒ Câu hỏi của chủ đề này mở sau khi học:
 Try {} question on this idea ⇒ Làm thử {} câu về ý này
 Try {} questions on this idea ⇒ Làm thử {} câu về ý này
-Your progress ⇒ Tiến độ của bạn
-Sign up free to keep your progress on any device. ⇒ Đăng ký miễn phí để giữ tiến độ trên mọi thiết bị.
-You have earned this certificate ⇒ Bạn đã nhận chứng chỉ này
-Open my certificate ⇒ Mở chứng chỉ của tôi
-Sound effects are off – switch them on in Settings ⇒ Hiệu ứng âm thanh đang tắt. Bật trong Cài đặt
-Treasure, stage badge and certificate earned ⇒ Đã nhận kho báu, huy hiệu Stage và chứng chỉ
-Complete ⇒ Hoàn thành
-Not passed yet ⇒ Chưa đạt
 Only you can see this ⇒ Chỉ mình bạn thấy
 Ranking score = (Σ first-pass % of each unit) ÷ number of units ⇒ Điểm xếp hạng = tổng % lần đạt đầu tiên của các unit ÷ số unit
 You are hidden. ⇒ Tên bạn đang ẩn.
 Only you can see your own row. You can show your nickname in ⇒ Chỉ mình bạn thấy dòng của mình. Bạn có thể hiện biệt danh trong
 Only nicknames are shown, and only for learners who have switched the leaderboard on. ⇒ Chỉ hiện biệt danh, và chỉ của những học sinh đã bật bảng xếp hạng.
-You have practised this paper, so it can no longer be sat as a timed paper. ⇒ Bạn đã luyện đề này nên không làm dạng tính giờ được nữa.
-Sit this paper first to see all its solutions. ⇒ Làm đề này trước để xem toàn bộ lời giải.
-That question is not on this paper. ⇒ Câu đó không có trong đề này.
 This course is not open yet. ⇒ Khoá học này chưa mở.
 Only administrators can do this. ⇒ Chỉ quản trị viên làm được việc này.
-Please tick the parental consent box. ⇒ Hãy tích ô cha mẹ đồng ý.
-Type the confirmation exactly as shown. ⇒ Gõ đúng dòng xác nhận như trên màn hình.
 Staff only. ⇒ Chỉ dành cho nhân viên.
 United Kingdom ⇒ Vương quốc Anh
 Another country ⇒ Nước khác
-This course is coming soon. ⇒ Khoá học này sắp ra mắt.
-Show me on the leaderboard? ⇒ Hiện tên tôi trên bảng xếp hạng?
-Your nickname and ranking score will be visible to other Camday learners. Nothing else is shown. You can switch this off at any time. ⇒ Học sinh Camday khác sẽ thấy biệt danh và điểm xếp hạng của bạn. Không hiện gì thêm. Bạn tắt lúc nào cũng được.
-Keep me hidden ⇒ Vẫn ẩn tên tôi
-Show my nickname ⇒ Hiện biệt danh
-Shown in the app and, if you switch it on, on the leaderboard. ⇒ Hiện trong ứng dụng, và trên bảng xếp hạng nếu bạn bật.
-Camday is installed on this device. ⇒ Camday đã được cài trên máy này.
 Reminders could not be turned on here. ⇒ Chưa bật được lời nhắc trên máy này.
-On iPhone and iPad, add Camday to the home screen first. ⇒ Trên iPhone và iPad, hãy thêm Camday vào màn hình chính trước.
-Delete your account? ⇒ Xoá tài khoản?
-This deletes your account, all progress, tests and certificates. This cannot be undone. ⇒ Việc này xoá tài khoản, mọi tiến độ, bài kiểm tra và chứng chỉ. Không khôi phục được.
-Type DELETE MY ACCOUNT to confirm ⇒ Gõ DELETE MY ACCOUNT để xác nhận
-Delete everything ⇒ Xoá tất cả
 Free while we test ⇒ Miễn phí trong giai đoạn thử nghiệm
 Go to learning ⇒ Vào học
 Send feedback ⇒ Gửi góp ý
-Change of plan or refund ⇒ Đổi gói hoặc hoàn tiền
-Personal data ⇒ Dữ liệu cá nhân
-Complaint, or a mark to be checked again ⇒ Khiếu nại, hoặc xin chấm lại
-Thanks – we have your message and will reply by email. ⇒ Cảm ơn bạn. Camday đã nhận tin và sẽ trả lời qua email.
-The marked answer looks wrong ⇒ Đáp án có vẻ sai
-The question is unclear ⇒ Câu hỏi khó hiểu
-Spelling or typing mistake ⇒ Lỗi chính tả hoặc đánh máy
-Problem with the video ⇒ Lỗi video bài học
-What did you notice? ⇒ Bạn thấy điều gì?
-Question {t}. Our teaching team reads every report. ⇒ Câu {}. Giáo viên của Camday đọc mọi báo lỗi.
-What kind of problem? ⇒ Lỗi thuộc loại nào?
-Send report ⇒ Gửi báo lỗi
-Thanks – report sent ⇒ Cảm ơn bạn, đã gửi báo lỗi
-Genuine: {t} completed the Camday course for Cambridge {t} on {t}. ⇒ Chứng chỉ thật: {} đã hoàn thành khoá Cambridge {} của Camday ngày {}.
-No certificate has this code. ⇒ Không có chứng chỉ nào mang mã này.
 Sign up free to join the leaderboard ⇒ Đăng ký miễn phí để vào bảng xếp hạng
-Sign up free to get your own account ⇒ Đăng ký miễn phí để có tài khoản riêng
 Remember to finish the {} experiment ⇒ Nhớ làm xong thí nghiệm {}
-Sign up free to continue ⇒ Đăng ký miễn phí để học tiếp
-Something went wrong loading this page. ⇒ Trang này chưa tải được.
-A parent confirms ⇒ Cha mẹ xác nhận
-My own choices ⇒ Lựa chọn của tôi
-Tutor Camday is part of the 1-year plan. ⇒ Tutor Camday có trong gói 1 năm.
-Tutor Camday is closed while a test is open. Good luck! ⇒ Tutor Camday đóng khi bạn đang làm bài kiểm tra. Chúc bạn làm tốt!
-You have used today’s questions. Come back tomorrow, or ask your teacher. ⇒ Bạn đã hỏi hết số câu của hôm nay. Mai quay lại nhé, hoặc hỏi giáo viên.
-Tutor Camday is for learners on this course. ⇒ Tutor Camday dành cho học sinh của khoá này.
-Tutor Camday is not switched on yet. ⇒ Tutor Camday chưa được bật.
-Ask about this lesson… ⇒ Hỏi về bài này…
-Tutor Camday cannot answer right now. Please try again in a minute. ⇒ Tutor Camday chưa trả lời được lúc này. Lát nữa thử lại nhé.
-New chat ⇒ Cuộc trò chuyện mới
-The tutor gives hints first, so you learn to solve it yourself. Do not share your full name, address or school. ⇒ Gia sư gợi ý trước để bạn tự giải được. Đừng ghi họ tên đầy đủ, địa chỉ hay tên trường.
-Ask Tutor ⇒ Hỏi Tutor
-Hi! Stuck on “{t}”? Tell me the question and what you have tried. ⇒ Chào bạn! Đang vướng ở “{}” à? Cho mình biết câu hỏi và bạn đã thử gì.
-Hi! Tell me what you are stuck on and what you have tried. ⇒ Chào bạn! Cho mình biết bạn đang vướng ở đâu và đã thử gì.
 # the question itself
 Position ⇒ Vị trí
 Label for position ⇒ Nhãn cho vị trí
@@ -587,7 +461,6 @@ Listen again and look at the words. ⇒ Nghe lại và nhìn lời thoại.
 You chose the right reason: ⇒ Bạn chọn đúng lý do:
 The reason you chose was not right: ⇒ Lý do bạn chọn chưa đúng:
 Mark scheme (1 mark per point): ⇒ Thang điểm (mỗi ý 1 điểm):
-Photos are switched off. A parent can allow them in Settings. ⇒ Gửi ảnh đang tắt. Cha mẹ có thể cho phép trong Cài đặt.
 Your working ⇒ Cách làm của bạn
 # words and first experiments
 Tap and say the word ⇒ Chạm và đọc từ
@@ -666,30 +539,17 @@ Listen. Which word do you hear? ⇒ Nghe nhé. Bạn nghe thấy từ nào?
 Clue: ⇒ Gợi ý:
 Music on or off ⇒ Bật hoặc tắt nhạc
 Close the video ⇒ Đóng video
-The unit experiment ⇒ Thí nghiệm của unit
 Section {} lesson – {t} ⇒ Bài học phần {}: {}
 Section {} video – {t} ⇒ Video phần {}: {}
 Section {} lesson ({} check question(s) left) ⇒ Bài học phần {} (còn {} câu hỏi)
 Core question {} ⇒ Câu cơ bản {}
-Do your review questions ⇒ Làm câu ôn lại
-See your results (awaiting marking) ⇒ Xem kết quả (đang chờ chấm)
-Get your certificate ⇒ Nhận chứng chỉ
-See your Unit {} results ⇒ Xem kết quả Unit {}
 You passed {t}! ⇒ Bạn đã đạt {}!
-Score {}% ⇒ Điểm {}%
-Your Unit Test has been marked ⇒ Bài kiểm tra Unit của bạn đã được chấm
 Preview – data stays in this browser ⇒ Bản xem thử: dữ liệu chỉ nằm trong trình duyệt này
-Your courses have expired ⇒ Khoá học của bạn đã hết hạn
-You did not study for a year, so your courses were closed. Buy a course again to continue. ⇒ Bạn không học trong một năm nên khoá học đã đóng. Mua lại để học tiếp.
-You are enrolled in Cambridge Stage {} ⇒ Bạn đã đăng ký Cambridge Stage {}
-Test checkout – no money was taken. ⇒ Thanh toán thử, không trừ tiền.
-You passed the end-of-year exam (paper {})! ⇒ Bạn đã đạt đề cuối năm (đề {})!
 Best: {} points ⇒ Cao nhất: {} điểm
 Road with three lanes ⇒ Đường ba làn
 Match each word with its meaning · {t} ⇒ Ghép từ với nghĩa · {}
 Card ⇒ Thẻ
 Hole ⇒ Hố
-More free questions in lesson {} ⇒ Thêm câu miễn phí ở bài {}
 Type or use the keypad ⇒ Gõ hoặc dùng bàn phím toán
 Check how you typed it: use the keypad for powers, fractions and roots. ⇒ Xem lại cách gõ: dùng bàn phím toán cho số mũ, phân số và căn.
 Keep going… (finish the empty box) ⇒ Tiếp đi… (điền nốt ô trống)
@@ -803,18 +663,12 @@ Check your spelling, grammar and punctuation at the end. ⇒ Cuối bài, kiểm
 """)
 add("""
 # the name of the browser tab, exam papers, reading a scale
-Camday – {t} ⇒ Camday – {}
 End-of-year Progress Check, {t} – Camday ⇒ Progress Check cuối năm, {} – Camday
 Checkpoint papers, {t} – Camday ⇒ Đề Checkpoint, {} – Camday
 Stage 6 and Stage 9 ⇒ Stage 6 và Stage 9
 Cambridge Science Stage {} ⇒ Khoa học Cambridge Stage {}
 Cambridge Mathematics Stage {} ⇒ Toán Cambridge Stage {}
 Cambridge English as a Second Language Stage {} ⇒ Tiếng Anh (ESL) Cambridge Stage {}
-End of Year (Progress Check): your best paper is {}%. You have sat {} paper. ⇒ Cuối năm (Progress Check): đề cao nhất của bạn đạt {}%. Bạn đã làm {} đề.
-End of Year (Progress Check): your best paper is {}%. You have sat {} papers. ⇒ Cuối năm (Progress Check): đề cao nhất của bạn đạt {}%. Bạn đã làm {} đề.
-End of Year (Progress Check): best complete set {}% ({t}). {} complete set and {} papers sat; best single paper {}% ({t}). ⇒ Cuối năm (Progress Check): bộ đề đủ hai bài cao nhất {}% ({}). Đã làm đủ {} bộ và {} đề; đề lẻ cao nhất {}% ({}).
-End of Year (Progress Check): best complete set {}% ({t}). {} complete sets and {} papers sat; best single paper {}% ({t}). ⇒ Cuối năm (Progress Check): bộ đề đủ hai bài cao nhất {}% ({}). Đã làm đủ {} bộ và {} đề; đề lẻ cao nhất {}% ({}).
-End of Year (Progress Check): best single paper {}% ({t}). Sit Paper 1 and Paper 2 of one set for a complete-set result. ⇒ Cuối năm (Progress Check): đề lẻ cao nhất {}% ({}). Làm cả Paper 1 và Paper 2 của một bộ để có kết quả trọn bộ.
 Question {t}, answered ⇒ Câu {}, đã trả lời
 Question {t}, saved for later ⇒ Câu {}, để lại làm sau
 Question {t}, answered, saved for later ⇒ Câu {}, đã trả lời, để lại xem lại

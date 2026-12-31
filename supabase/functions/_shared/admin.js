@@ -10,8 +10,8 @@ async function audit(actor, action, target, detail, f) {
 }
 
 async function regradeRow(row, f) {
-  const pack = await loadPack(row.unit, f); const paper = pack.papers[row.form];
-  if (!paper) return { id: row.id, skipped: 'paper_missing' };
+  const pack = await loadPack(row.unit, f); if (!pack.papers[row.form]) return { id: row.id, skipped: 'paper_missing' };
+  const paper = Rules.paperOf(pack.papers, row.form, row.per);
   const old = rowToAttempt(row);
   const a = Rules.mark(paper, row.answers || {}, { n: row.n, form: row.form });
   // keep marks a teacher already gave to written answers

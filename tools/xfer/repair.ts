@@ -1,4 +1,4 @@
-// One-off function `pack-repair` (29 Dec 2026, fourth use; the lists of words of the earlier uses are in the history of this file): questions of the Unit Tests that changed in web/content change in the sealed pack too.
+// One-off function `pack-repair` (31 Dec 2026, fifth use: MOVES; the lists of words of the earlier uses are in the history of this file): questions of the Unit Tests that changed in web/content change in the sealed pack too.
 // Deployed as imports: set.ts (globalThis.ONCE = '<random word>', COMMIT, PATCHES), _shared/grade-core.js and tools/xfer/ut-scan.js at the commit (the server cannot load a module that is not in the deployed text)
 // and this file at the commit; every call carries the word in the header x-once and goes through net.http_post in the SQL editor, so no key leaves the database. Afterwards the function becomes a 410 stub.
 // PATCHES = [{ u: unit, id, set: { field: new value, null takes it away }, opt: { place: words or { t, e } } or full: the whole question with its keys, or sort: true (the options P, Q, R in the order of the picture, each with its key), ans: the right answer as a learner gives it }]
@@ -6,6 +6,8 @@
 // explanations of the questions whose words changed (they may speak of the old ones); do=write backs the pack up and writes it when nothing is wrong; do=scan&also=stage13-,stage14-: ids of questions whose picture does not fit the key.
 // deno-lint-ignore-file no-explicit-any
 const PATCHES: any[] = (globalThis as any).PATCHES || [];
+// MOVES = [{ u: unit, a: [ids of Paper A], b: [ids of Paper B] }]: a[i] and b[i] change places, with their keys; a second run finds nothing to move and writes nothing.
+const MOVES: any[] = (globalThis as any).MOVES || [], ids = (P: any[]) => P.map((q) => q.id).join();
 const URL0 = Deno.env.get('SUPABASE_URL')!, SK = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, auth = { apikey: SK, Authorization: `Bearer ${SK}` };
 const b64 = (s: string) => Uint8Array.from(atob(s.trim()), (c) => c.charCodeAt(0)), S = `${URL0}/storage/v1/object/sealed/`;
 Deno.serve(async (req) => {
@@ -21,17 +23,21 @@ Deno.serve(async (req) => {
       for (const [P, i] of at as [any[], number][]) { const was = JSON.stringify(P[i]), q = full || JSON.parse(was);
         if (!full) { for (const f in set || {}) if (set[f] === null) delete q[f]; else q[f] = set[f]; for (const j in opt || {}) Object.assign(q.options[j], typeof opt[j] === 'string' ? { t: opt[j] } : opt[j]); if (sort) q.options.sort((a: any, b: any) => (a.t < b.t ? -1 : 1)); }
         P[i] = q; const n = JSON.stringify(q) === was ? 0 : 1; found[id] = (found[id] || 0) + n; changed += n; } }
+    for (const { u, a, b } of MOVES) for (const i in a) { const { A, B } = U[u].papers, x = A.findIndex((q: any) => q.id === a[i]), y = B.findIndex((q: any) => q.id === b[i]); if (x < 0 || y < 0) { found[a[i]] = -1; continue; } [A[x], B[y]] = [B[y], A[x]]; changed += 2; }
     const G = (globalThis as any).GradeCore, flat = (o: any): string => JSON.stringify(o, (_, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a < b ? -1 : 1)) : v);
     const ask = new URL(req.url).searchParams, also = (ask.get('also') || '').split(',').filter(Boolean), more = Object.keys(U).filter((u) => also.some((a) => u.startsWith(a))), differ: string[] = [], apart: Record<string, string[]> = {}, pub = (q: any) => JSON.stringify([q.prompt, q.ctx || '', (q.options || []).map((o: any) => o.t)]);
     const mine = new Set(PATCHES.map((p) => p.id));
     const page = async (u: string) => (await fetch(`https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/${(globalThis as any).COMMIT}/web/content/${u}.json`)).json();
     if (ask.get('do') === 'scan') { const out: Record<string, string[]> = {};   // the learner sees the picture of the page: it is laid against the key of the pack
       await Promise.all(more.map(async (u) => { const T = Object.fromEntries(all((ask.get('own') ? U[u].papers : (await page(u)).tests) || {}).map((q) => [q.id, q]));   /* own=1: the pictures of the pack, when GitHub answers 429 */ for (const q of all(U[u].papers || {})) for (const k of (globalThis as any).utScan({ ...q, ctx: T[q.id]?.ctx, prompt: T[q.id]?.prompt || q.prompt, fig: T[q.id]?.fig }, G)) (out[k] = out[k] || []).push(q.id); })); return Response.json(out); }
-    for (const u of new Set([...PATCHES.map((p) => p.u), ...more])) { const c = await page(u);
+    if (ask.get('do') === 'places') { const out: Record<string, number[]> = {};   // how evenly the options are used, by course: numbers only
+      for (const u in U) for (const q of all(U[u].papers || {})) if (q.type === 'mcq') { const o = out[u.split('-')[0]] ||= [0, 0, 0, 0, 0, 0]; o[q.options.findIndex((x: any) => x.ok)]++; } return Response.json(out); }
+    for (const u of new Set([...PATCHES, ...MOVES].map((p) => p.u).concat(more))) { const c = await page(u);
+      for (const F of ['A', 'B']) if (MOVES.length && ids(c.tests[F]) !== ids(U[u].papers[F])) differ.push(`${u} Paper ${F}`);   // the page and the pack hold the same questions in the same order
       for (const q of all(c.tests || {})) { const p = all(U[u].papers || {}).find((x) => x.id === q.id); if (!p || pub(p) !== pub(q) || mine.has(q.id) && flat(G.stripKeys(p)) !== flat(q)) { differ.push(q.id); if (p) { const s = G.stripKeys(p); apart[q.id] = pub(p) === pub(q) ? Object.keys({ ...s, ...q }).filter((f) => flat(s[f]) !== flat(q[f])).map((f) => `${f}: ${flat(s[f])} | ${flat(q[f])}`.slice(0, 300)) : [pub(p), pub(q)]; } } } }
     const say = (o: any): string[] => typeof o === 'string' ? [o] : o && typeof o === 'object' ? Object.entries(o).filter(([f]) => !/^(ok|a|answer|id|obj|skill|type|diff|sec|fig)$/.test(f)).flatMap(([, v]) => say(v)) : [];
     const words = (p: any) => p.opt || Object.keys(p.set || {}).some((f) => f !== 'fig'), read = Object.fromEntries(PATCHES.filter(words).map((p) => [p.id, say(find(p.u, p.id))]));
-    const wrong = PATCHES.filter((p) => !p.sort).filter((p) => { const q = find(p.u, p.id); return !q || !G.grade(q, ['num', 'scale'].includes(q.type) ? { v: String(p.ans), u: q.unit } : p.ans).ok; }).map((p) => p.id);
+    const wrong = PATCHES.filter((p) => !p.sort && Object.keys(p.set || { full: 1 }).join() !== 'obj').filter((p) => { const q = find(p.u, p.id); return !q || !G.grade(q, ['num', 'scale'].includes(q.type) ? { v: String(p.ans), u: q.unit } : p.ans).ok; }).map((p) => p.id);
     const out = { units: Object.keys(U).length, changed, missing: Object.keys(found).filter((k) => found[k] < 0), same: Object.keys(found).filter((k) => !found[k]), wrong, differ, ...(ask.get('do') === 'look' ? { read, apart, key: Object.fromEntries(PATCHES.filter((p) => wrong.includes(p.id)).map((p) => [p.id, find(p.u, p.id)])) } : {}) };   // key: the question as it lies in the pack, only where the answer and the key do not agree
     if (ask.get('do') !== 'write' || !changed || wrong.length || out.missing.length) return Response.json(out);
     const bak = `units.enc.bak-${new Date().toISOString().replace(/[:.]/g, '-')}`, T = { ...auth, 'Content-Type': 'text/plain' };
