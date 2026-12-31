@@ -162,9 +162,25 @@ test('a right answer with "not", "no", "and" or "or" in it stays right (DENIED-R
 test('a typed answer without a hint: numbers are checked as numbers, words as words (HINT-NUMBER-01)', () => {
   const say = (accept, id = 'm1') => G.grade({ id, type: 'short', prompt: '', accept }, 'zz').fb[0]; for (const a of ['9:25', '1, 2, 3, 6, 9, 18', '$3.75', '2 h 25 min']) assert.match(say([a]), /check each number/, a); for (const a of ['multiply by 2', 'heptagon', 'C']) assert.match(say([a]), /key word/, a); for (const a of ["won't", 'in', 'are']) assert.match(say([a], 'e7u01s1k01'), /key word/, a);
 });
-test('English and the Check Progress papers are marked as before (OWN-WORDS-01)', () => {
+// the owner, 31 Dec 2026, 21:04: the papers take a right answer the way children write it, too (PAPER-PLAIN-01)
+test('English is marked as before; the Check Progress papers now read a right answer in a sentence, and nothing else changes there (OWN-WORDS-01, PAPER-PLAIN-01)', () => {
   const s = { type: 'short', prompt: 'Which cans does a magnet pull out?', accept: ['steel', '/steel/i'], mis: [[['aluminium'], '']], hint: '' }, words = { type: 'short', prompt: 'Complete.', accept: ['steel'], hint: '' };
-  for (const o of [{ id: 'mat8-a-p1-q1', qn: 1 }, { id: 'e7u01s1k01' }]) { for (const t of ['not steel', 'steel and aluminium']) assert.ok(G.grade({ ...s, ...o }, t).ok, t); assert.ok(!G.grade({ ...words, ...o }, 'It is steel').ok); assert.equal(G.grade({ type: 'num', prompt: '', answer: 45, unit: '×', tol: 0, ...o }, { v: 'It is 45', u: '×' }).answered, false); }
+  for (const o of [{ id: 'mat8-a-p1-q1', qn: 1 }, { id: 'e7u01s1k01' }]) { for (const t of ['not steel', 'steel and aluminium']) assert.ok(G.grade({ ...s, ...o }, t).ok, t); assert.equal(G.grade({ ...words, ...o }, 'It is steel').ok, !!o.qn); assert.ok(!G.grade({ ...words, ...o }, 'It is not steel').ok); assert.equal(G.grade({ type: 'num', prompt: '', answer: 45, unit: '×', tol: 0, ...o }, { v: 'It is 45', u: '×' }).answered, false); }
+});
+test('a paper takes a right answer the way children write it; the value, the unit and the sign still have to be right (PAPER-PLAIN-01)', () => {
+  const p = (prompt, accept, more) => ({ id: 'mat5-z-p1-q1', qn: 1, type: 'short', prompt, accept, model: 'Answer: ' + accept[0], hint: '', ...more });
+  for (const [q, yes, no] of [
+    [p('How many faces has a cube?', ['6']), ['6', 'six', 'The answer is 6', 'It is 6', 'I think it is 6', '6, I think', '6.0', 'Ans: 6', 'so 6'], ['five', 'sixteen', 'It is not 6', '5 or 6', '-6', '6.1', '60']],
+    [p('The temperature falls by 9 degrees from 3 °C. What is it now?', ['-6 °C', '-6']), ['-6', 'minus 6', 'negative six', '−6 °C'], ['six', '6', 'plus 6']],
+    [p('What fraction of the cake is left?', ['1/4']), ['1/4', '1 / 4', 'a quarter', 'one quarter'], ['a half', '4/1', 'three quarters']],
+    [p('Work out the size of angle x.', ['150°', '150']), ['150 degrees', '150', 'The angle is 150°'], ['105 degrees', '150 cm', '150 or 30']],
+    [p('Write the ratio red : blue in its simplest form.', ['3:2', '3 : 2']), ['3:2', '3 : 2', '3 to 2', 'The ratio is 3 to 2.'], ['2 to 3', '3 to 4', '6 to 4', '3 and 2']],
+    [p('How long is the path in metres?', ['3000 m', '3000']), ['3000 metres', '3,000 m', 'three thousand'], ['3000 km', '300 metres', '3 metres']]])
+    { for (const t of yes) assert.ok(G.grade(q, t).ok, `${q.accept[0]}: "${t}" is right`); for (const t of no) assert.ok(!G.grade(q, t).ok, `${q.accept[0]}: "${t}" is wrong`); }
+  const four = p('How many equal parts are there?', ['/(?<![\\d.])4(\\.0+)?(?![\\d.])/']), two = p('How many are left?', ['/\\b2\\b/']), part = p('What fraction is shaded?', ['/(?<!\\d)1\\s*/\\s*4(?!\\d)/']);   // a pattern for 4 finds no 4 in "a quarter" (QUARTER-FOUR-01)
+  for (const [q, t, r] of [[four, 'four', 1], [four, 'a quarter', 0], [four, 'three quarters', 0], [two, 'two', 1], [two, 'half', 0], [two, 'two and a half', 0], [part, 'a quarter', 1], [part, 'one fourth', 1], [part, 'three quarters', 0]]) assert.equal(G.grade(q, t).ok ? 1 : 0, r, `${q.accept[0]}: "${t}"`);
+  const e = { id: 'esl6-z-p1-q1', qn: 1, type: 'short', prompt: 'Which picture shows the kite?', accept: ['D'], model: 'Answer: D', hint: '', subject: 'English' };
+  for (const t of ['D', 'd', 'It is D', 'picture D', 'letter D', 'The answer is D.']) assert.ok(G.grade(e, t).ok, t); for (const t of ['B', 'picture B', 'C or D', 'not D', 'a dog']) assert.ok(!G.grade(e, t).ok, t);
 });
 // an independent reader of the films of Science 8 and 9 typed 4,349 answers: "It fell by 9 beats per minute", "infrared waves" and "20 thousand hertz" were refused
 test('small words and words of the question may stand round a typed answer, a number may be typed in words (OWN-WORDS-02)', () => {
