@@ -52,13 +52,17 @@
   const STRAND = { 1: 'Enquiry', 2: 'Enquiry', 3: 'Biology', 4: 'Biology', 5: 'Biology', 6: 'Chemistry', 7: 'Chemistry', 8: 'Chemistry', 9: 'Chemistry', 10: 'Physics', 11: 'Physics', 12: 'Physics', 13: 'Earth and Space', 14: 'Earth and Space' };
 
   /* ---------- small UI helpers ---------- */
-  function modal(title, body, buttons) {
-    const bg = el('div', { class: 'modal-bg', role: 'dialog', 'aria-modal': 'true', 'aria-label': title });
-    const close = () => bg.remove();
+  // the Tab key goes round inside a window that lies over the page, never to what stands behind it (PLACE-KEYS-01)
+  const tabRing = (w, ev) => { if (ev.key !== 'Tab') return; const l = [...w.querySelectorAll('a[href],button,input,select,textarea,summary,[tabindex]')].filter(x => !x.disabled && x.tabIndex >= 0 && x.getClientRects().length), at = l.indexOf(document.activeElement);
+    if (l.length && (ev.shiftKey ? at < 1 : at === l.length - 1)) { ev.preventDefault(); l[ev.shiftKey ? l.length - 1 : 0].focus(); } };
+  function modal(title, body, buttons, gone) {   // gone: told when the window closes, whatever closed it
+    const was = document.activeElement, bg = el('div', { class: 'modal-bg', role: 'dialog', tabindex: '-1', 'aria-modal': 'true', 'aria-label': title });   // tabindex: a click on its words keeps the keys in the window, or Escape was dead (WINDOW-KEYS-01)
+    const close = () => { bg.remove(); if (gone) gone(); if (document.activeElement === document.body && was && was.isConnected) was.focus({ preventScroll: true }); };   // back to what opened it, unless the answer has moved the focus
     const box = el('div', { class: 'modal' }, el('button', { type: 'button', class: 'mclose', 'aria-label': 'Close', onclick: close }, AtomicIcons.ic('x', { plain: true, size: 18 })), el('h3', {}, title), typeof body === 'string' ? el('p', {}, body) : body,
       el('div', { class: 'btnrow end' }, ...buttons.map(b => el('button', { class: 'btn small ' + (b.cls || ''), type: 'button', onclick: async ev => { const btn = ev.currentTarget; btn.disabled = true; let keep; try { keep = b.on && await b.on(); } finally { btn.disabled = false; } if (keep !== true) close(); } }, b.t))));
     bg.append(box); document.body.append(bg); const f = box.querySelector('button.primary') || box.querySelector('button'); f && f.focus({ preventScroll: true });   // a long window opens at its start, not at its last button
-    bg.addEventListener('keydown', e => { if (e.key === 'Escape') close(); }); bg.addEventListener('click', e => { if (e.target === bg) close(); });
+    bg.addEventListener('keydown', e => { if (e.key === 'Escape') close(); else if (e.repeat && e.key === 'Enter' && e.target.matches('button')) e.preventDefault(); else tabRing(bg, e); }); bg.addEventListener('click', e => { if (e.target === bg && !box.style.pointerEvents) close(); });
+    box.style.pointerEvents = 'none'; setTimeout(() => { box.style.pointerEvents = ''; }, 400);   // the second tap of a hurried finger is no answer to the window that opens under it; the keyboard may answer at once, but not with a key that is still held (MIC-TAP-01)
     return close;
   }
   // ---- interface languages (Vietnamese, Arabic, Hindi, Chinese): web/i18n/<lang>.json, made by tools/i18n_public.py from tools/i18n/*.py
@@ -170,9 +174,9 @@
   }
   function confetti() { const c = el('div', { class: 'confetti', 'aria-hidden': 'true' }); const cols = ['#F3BF69', '#0149AF', '#1E8E4E', '#F08A4B', '#8E6CC9']; for (let i = 0; i < 60; i++) c.append(el('i', { style: `left:${Math.random() * 100}%;background:${cols[i % 5]};animation-delay:${Math.random() * .8}s` })); document.body.append(c); setTimeout(() => c.remove(), 3800); }
   const onCheck = (card, q, rec) => (g) => { if (g.ok) burst(card); else { card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); } setTimeout(xpTick, 50);
-    setTimeout(() => { const f = card.querySelector('.fb'); if (f) f.scrollIntoView({ block: 'nearest' }); }, 80);   // on a phone the words after a check lay under the bar with Back and Next (WORDS-HIDDEN-01)
+    setTimeout(() => { const f = card.querySelector('.lrseg ~ .fb') || card.querySelector('.fb'); if (f) f.scrollIntoView({ block: 'nearest' }); }, 80);   // on a phone the words after a check lay under the bar with Back and Next (WORDS-HIDDEN-01); of "Listen and repeat" those at the end, not those of its first part (REPEAT-END-01)
     if (!g.ok && q && rec && rec.tries >= 2) tutorNudge(q);
-    if (q && st) Backend.track('answer', { learner: st.id, unit: Core.UNIT, q: q.id, ok: !!g.ok, try: (rec && rec.tries) || 1 }); };
+    if (q && st) Backend.track('answer', { learner: st.id, unit: Core.UNIT, q: q.id, ok: !!g.ok, try: g.try || (rec && rec.tries) || 1, ...(rec === st.items[q.id] ? {} : { apart: 1 }) }); };   // apart: a review with a record of its own, not the one of the lesson; the letter of the day tells them apart
 
   // wrong twice on a practice question: Tutor Camday offers a hint (only where the Tutor is open to this learner), once per question
   function tutorNudge(q) {
@@ -505,7 +509,7 @@
     if (!st && Core.S.me && Core.S.org) { location.replace('#school'); return; }
     if (!st) { if (Core.S.me) { m.append(narrow(el('h1', {}, 'Welcome'), el('p', {}, 'This account has no learner profile.'), ['marker', 'admin'].includes(Core.S.me.profile.role) ? el('a', { class: 'btn primary', href: '#staff' }, 'Open Staff') : el('a', { class: 'btn', href: '#help' }, 'Contact us'))); return; } Home.view(); return; }
     document.getElementById('wrap').classList.add('landing');
-    if (!isGuest()) applyFreeze();   // before the streak is shown anywhere on the page
+    if (!isGuest()) { applyFreeze(); Family.quizKept(); }   // before the streak and the units of the quiz are shown anywhere on the page
     Backend.announcements().then(list => { const mm = $main(); if (!mm) return; (list || []).filter(x => x.audience === 'all' || Number(x.audience) === Core.STAGE).slice(0, 3).reverse()
       .forEach(x => mm.prepend(el('div', { class: 'banner ' + (x.level === 'warn' ? 'adv' : 'info') + ' announce', role: 'status' }, el('b', {}, x.title + (x.body ? ' ' : '')), x.body || ''))); }).catch(() => { });
     // a bank transfer reported and not yet confirmed: tell the family it is being checked
@@ -526,8 +530,8 @@
     payCheck();
     // a plan about to end, or ended: say so on the home page (plans do not renew by themselves)
     const planEnd = (() => { if (isGuest()) return; const now = Date.now(), en = Core.S.enrolments || [];
-      const soon = en.filter(e => (e.status || 'active') === 'active' && e.expires_at && Date.parse(e.expires_at) - now < 14 * 864e5).sort((a, b) => Date.parse(a.expires_at) - Date.parse(b.expires_at))[0];
-      const ended = en.some(e => e.status === 'expired');
+      const soon = en.filter(e => TestRules.running(e) && e.expires_at && Date.parse(e.expires_at) - now < 14 * 864e5).sort((a, b) => Date.parse(a.expires_at) - Date.parse(b.expires_at))[0];
+      const ended = Core.expiredCourses().length;
       if (!(soon || ended) || Core.orgStudent()) return;   // a school renews for its students
       return el('div', { class: 'banner info', id: 'planEnd', role: 'status' }, el('b', {}, soon ? T2('Gói học kết thúc ngày ', 'Your plan ends on ') + new Date(soon.expires_at).toLocaleDateString(LOC) + '. ' : T2('Gói học đã kết thúc. ', 'Your plan has ended. ')),
         soon ? T2('Gói không tự gia hạn. Tiến độ được giữ nguyên và bạn chọn gói mới sau ngày đó. ', 'It does not renew by itself; your progress is kept, and you can choose a new plan then. ') : T2('Tiến độ của bạn được giữ nguyên. ', 'Your progress is kept. '), el('a', { href: '#plans' }, T2('Xem các gói', 'See the plans'))); })();
@@ -558,7 +562,7 @@
     const next = el('section', { class: 'dcont', 'aria-label': 'Continue learning', onclick: e => { if (e.target.closest('a,button')) return; resume(); } },
       dpic('dthumb', pic || (cur.lv ? `<img src="${cur.lv.poster}" alt="">` : '')),
       el('div', { class: 'dcont-txt' }, el('small', {}, after ? `Unit ${U}` : started ? 'Carry on with' : 'Start with'), el('h2', {}, after ? after : [el('b', {}, cur.id), ' ', en('span', {}, cur.title)]),
-        after ? null : el('ol', { class: 'dsteps' }, ...steps.map(([d, t]) => el('li', { class: d ? 'ok' : null }, t))), curLock ? el('p', { class: 'dc-lock' }, '🔒 ' + curLock.reason) : null),
+        after ? null : el('ol', { class: 'dsteps' }, ...steps.map(([d, t]) => el('li', { class: d ? 'ok' : null }, t))), curLock && nx.route !== 'test' ? el('p', { class: 'dc-lock' }, '🔒 ' + curLock.reason) : null),
       el('div', { class: 'dcont-act' }, el('button', { class: 'btn gold', type: 'button', id: 'resumeBtn', onclick: started ? resume : () => go('v-' + R(cur.id)) }, svgI(I.play, 16, '#222', 2.6), started ? (vs.pos > 1 && !cur.lesson && !Core.videoDone(st, cur) ? `Resume at ${fmt(vs.pos)}` : 'Continue learning') : 'Start learning'),
         el('a', { class: 'btn', href: '#ex-' + R(cur.id) }, `Practice ${cur.id}`)));
     const stops = C.sections.map((s, i) => { const lk = Core.secLock(st, s), dn = Core.secDone(st, s); return { id: s.id, name: s.title, say: `${s.id} ${s.title}: ${TR(status(s)[1])}`, pic: pics[i], img: (s.lv || {}).poster, state: lk ? 'shut' : dn ? 'done' : s === cur ? 'here' : 'open',
@@ -663,19 +667,26 @@
     }).catch(() => { body.innerHTML = ''; body.append(el('p', { class: 'muted' }, 'The estimate could not load.')); });
     return box;
   }
-  // ---- the placement quiz's weak units, each with a short practice set (part of a paid course) ----
+  // ---- the placement quiz's weak units, each with a short practice set (part of a paid course). English quizzes from before 31 December 2026 (no v) had other questions and are not used (PLACE-ASK-01) ----
+  const oldQuiz = (P, code) => +code > 20 && !(P.v > 1), openQuiz = (P, code) => oldQuiz(P, code) || ReportCore.quizSays(P.results[code] || {}).off.length > 0;   // open: taken once more from here, because it is old or a skill could not be checked (PLACE-SKILL-02)
   function gapCard() {
-    const P = (Core.S.states || {}).placement; if (!P || !P.results) return null;
-    const rows = Object.entries(P.results).flatMap(([code, r]) => (r.units || []).filter(u => u.pct < 60).map(u => ({ code: +code, ...u })));
-    if (!rows.length) return null;
+    const P = (Core.S.states || {}).placement; if (!P || !P.results || P.chose_stage && ![0, 1].includes(P.chose_stage - P.quiz_stage)) return null;   // before 31 December 2026 a quiz of another stage could come along (PLACE-STAGE-01)
+    const rows = Object.entries(P.results).filter(([code]) => !oldQuiz(P, code)).flatMap(([code, r]) => ReportCore.quizSays(r).weak.map(u => ({ code: +code, ...u }))), open = Object.keys(P.results).find(code => openQuiz(P, code));
+    if (!rows.length && !open) return null;
     const rep = P.repaired || {}, paid = !Core.freeMode();
     return el('section', { class: 'card dbx', id: 'gapCard' }, dhead('🔧', 'Fix the gaps'),
-      el('small', { class: 'muted' }, `From your Stage ${P.quiz_stage} placement quiz – units below 60%.`),
+      open ? el('p', { id: 'gapAgain' }, oldQuiz(P, open) ? 'Your English quiz result is from an older version and is not used. The new quiz takes about 30 minutes. ' : 'Your English quiz could not check every skill. Take it again when the sound works. ', el('a', { class: 'btn small', href: `#quiz-${open}` }, oldQuiz(P, open) ? 'Take the new quiz' : 'Take the quiz again')) : null,
+      rows.length ? el('small', { class: 'muted' }, `From your Stage ${P.quiz_stage} placement quiz – units below 60%.`) : null,
       ...rows.map(u => { const k = `${u.code}-${u.n}`, done = (rep[k] || 0) >= 75;
         return el('div', { class: 'wrev', style: 'display:flex;gap:8px;align-items:center;justify-content:space-between' },
           el('span', {}, el('b', {}, `${window.ReportCore.courseName(u.code)} · Unit ${u.n}`), el('br'), el('small', {}, `${u.t} – quiz ${u.pct}%${rep[k] != null ? ` · practice ${rep[k]}%` : ''}`)),
           done ? el('span', { class: 'status done' }, '✓ Fixed') : paid ? el('a', { class: 'btn small', href: `#gaps-${k}` }, 'Practise') : el('span', { class: 'muted' }, '🔒')); }),
-      paid ? null : el('a', { class: 'btn small gold', href: '#plans', style: 'margin-top:8px' }, 'Unlock the gap practice'));
+      paid || !rows.length ? null : el('a', { class: 'btn small gold', href: '#plans', style: 'margin-top:8px' }, 'Unlock the gap practice'));
+  }
+  // an English quiz taken again: the new result counts, the one before stays on record
+  function keepQuiz(got) {
+    const S0 = Core.S.states, was = S0.placement, next = Object.assign({}, was, got, { results: Object.assign({}, was.results, got.results), repaired: Object.fromEntries(Object.entries(was.repaired || {}).filter(([k]) => !got.results[k.split('-')[0]])), before: was });
+    S0.placement = next; Backend.saveProgress(st.id, 'placement', next).catch(() => { });
   }
   async function viewGaps(code, n) {
     const m = $main(); if (Core.freeMode()) { m.append(guestWall('The gap practice comes with the full course')); return; }
@@ -736,7 +747,7 @@
   const revNow = () => Object.assign({}, (Core.S.states || {}).review);
   const saveRev = r => { (Core.S.states = Core.S.states || {}).review = r; Backend.saveProgress(st.id, 'review', r).catch(() => { }); };
   const myCards = rev => SC.cards(statesNow(), Core.STAGE, window.Words ? Words.list() : [], rev);
-  const markable = q => !['say', 'explain', 'para'].includes(q.type) && !q.audio && !q.teacher;   // marked in the browser, no recording
+  const markable = q => !['say', 'explain', 'para'].includes(q.type) && !q.audio && !q.teacher && !SC.oneAnswer(q);   // marked in the browser, no recording of the learner
   const gapPool = pack => pack.sections.flatMap(s => (s.req || []).concat(s.prac || [], (s.reserve || []).filter(q => q.pool === 'prac' && q.reason))).filter(markable);   // from the reserve only questions that say why an answer is wrong (GAP-WHY-01)
   const packOf = (() => { const P = {}; return u => P[u] = P[u] || fetch(`content/${u}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }); })();
   const qIn = (pack, id) => pack.sections.flatMap(s => (s.req || []).concat(s.prac || [], s.adv || [], s.more || [], s.ext || [], s.reserve || [])).find(q => q.id === id);
@@ -1400,6 +1411,7 @@
   // an extra card (s.cards, written by content/authoring/film_cards.py): one to four short questions, one at a time, after a few seconds of another film if it has a clip.
   // No points, and never needed to finish a lesson
   const landOn = e => { if (e) { e.tabIndex = -1; e.focus({ preventScroll: true }); } };   // the pressed button is gone: the keyboard and the screen reader go on at what has come instead
+  let listTurn = 0;   // a list that is read aloud ends with its page, and with the next tap on any "Listen" (END-LEFT-01)
   function extraCard(c, vs, near) {   // near: in a film, brings the words after an answer into sight
     vs.tries = vs.tries || {}; const live = liveTry(vs, near), step = el('div', { class: 'exstep' });
     const next = i => { if (c.qs[i + 1] && !step.children[1]) step.append(el('div', { class: 'controw' }, el('button', { class: 'btn gold big', type: 'button', onclick: () => ask(i + 1) }, 'Next question ▶'))); };
@@ -1412,7 +1424,7 @@
       const p = more && h.querySelector('.qp'); if (p) { p.scrollIntoView({ block: 'center' }); landOn(p); } };
     if (c.clip) clipFirst(c.clip, step, () => ask(0)); else if (c.look) lookFirst(c.look, step, () => ask(0)); else ask(0);
     return el('section', { class: 'card stop excard' + (Core.IS_PRIMARY ? ' kid' : '') }, el('div', { class: 'stopbar' }, el('span', { class: 'eyebrow' }, c.clip ? 'WATCH AND TRY · NO POINTS' : 'TRY IT · NO POINTS'),
-      c.say ? el('button', { class: 'btn small ghost', type: 'button', onclick: async () => { for (const t of c.say) await CamTap.say(t); } }, '🔊 Listen') : null), step);
+      c.say ? el('button', { class: 'btn small ghost', type: 'button', onclick: async () => { const my = ++listTurn, at = location.hash; for (const t of c.say) if (my === listTurn && location.hash === at) await CamTap.say(t); } }, '🔊 Listen') : null), step);
   }
   // the words of the lesson before a film that was made for another one: a tap says the word
   const wordsCard = s => el('section', { class: 'card stop' + (Core.IS_PRIMARY ? ' kid' : ''), id: 'wordsFirst' }, el('div', { class: 'stopbar' }, el('span', { class: 'eyebrow' }, `LESSON ${s.id} · NEW WORDS`)), el('p', { class: 'qp' }, 'Learn these words first. Tap a word to hear it.'),
@@ -1692,11 +1704,11 @@
       el('p', { class: 'muted small', style: 'margin:6px 0 0' }, 'Your browser turns your voice into text. Camday does not record or keep your voice. Do not share your full name, address or school.'));
     m.append(room);
     const bubble = (who, text, fix) => { const b = el('div', { class: 'spb ' + who }, el('small', {}, who === 'a' ? partner() : st.alias || 'You'), el('p', { 'data-notr': '' }, text),
-      who === 'a' ? el('button', { type: 'button', class: 'sphear', 'aria-label': 'Hear it again', onclick: () => QE.speak(text) }, 'Hear again') : null);
+      who === 'a' ? el('button', { type: 'button', class: 'sphear', 'aria-label': 'Hear it again', onclick: () => { drop(); QE.speak(text); } }, 'Hear again') : null);
       chat.append(b); if (fix) chat.append(el('div', { class: 'spfix' }, el('b', {}, 'A better way to say it: '), en('span', {}, fix.better))); chat.scrollTop = chat.scrollHeight; return b; };
     const typing = () => { const t = el('div', { class: 'spb a wait' }, el('small', {}, partner()), el('p', {}, '…')); chat.append(t); chat.scrollTop = chat.scrollHeight; return t; };
     const setBusy = on => { T.busy = on; send.disabled = on; input.disabled = on; if (mic) mic.disabled = on; };
-    const tutorSay = (r) => { T.hist.push({ r: 'a', t: r.reply }); bubble('a', r.reply); try { QE.speak(r.reply); } catch (e) { } };
+    const tutorSay = (r) => { if (T.over) return; T.hist.push({ r: 'a', t: r.reply }); bubble('a', r.reply); try { QE.speak(r.reply); } catch (e) { } };
     async function finish() {
       T.over = true; drawHead(); row.hidden = true; status.hidden = true; const w = typing();
       const r = await ask(true); w.remove();
@@ -1723,17 +1735,20 @@
       tutorSay(r); setBusy(false); input.focus();
     }
     send.addEventListener('click', () => say(input.value)); input.addEventListener('keydown', e => { if (e.key === 'Enter') say(input.value); });
-    if (mic) { let rec = null, on = false;
-      const stop = () => { on = false; mic.classList.remove('on'); mic.setAttribute('aria-pressed', 'false'); try { rec && rec.stop(); } catch (e) { } };
-      mic.addEventListener('click', () => { if (on) return stop();
+    // whoever has left the room is not heard any more, and no answer sounds on the next page; a hidden tab ends the listening, half a sentence is not sent (SPEAK-LEAVE-01)
+    let drop = () => { }; const hide = () => { if (document.hidden) drop(); };
+    document.addEventListener('visibilitychange', hide); window.addEventListener('hashchange', () => { document.removeEventListener('visibilitychange', hide); T.over = true; drop(); }, { once: true });
+    if (mic) { let rec = null, on = false, since = 0; const ready = status.textContent;
+      const stop = () => { if (on) status.textContent = ready; on = false; mic.classList.remove('on'); mic.setAttribute('aria-pressed', 'false'); try { rec && rec.stop(); } catch (e) { } };   // nobody listens any more, so the line does not say it either (SPEAK-LEAVE-02)
+      mic.addEventListener('click', () => { if (on) { if (Date.now() - since > 400) stop(); return; }   // two quick taps are one, as at the other microphones (MIC-TAP-02)
         try { window.speechSynthesis && window.speechSynthesis.cancel(); rec = new SR(); rec.lang = 'en-GB'; rec.interimResults = true; rec.maxAlternatives = 1;
           let fin = '';
           rec.onresult = ev => { let txt = ''; for (let i = 0; i < ev.results.length; i++) { txt += ev.results[i][0].transcript; if (ev.results[i].isFinal) fin = txt; } input.value = txt; };
-          rec.onerror = ev => { status.textContent = ev.error === 'not-allowed' ? 'The microphone is blocked. Allow it in your browser, or type your answer.' : 'I could not hear you. Try again, or type your answer.'; stop(); };
+          rec.onerror = ev => { stop(); status.textContent = ev.error === 'not-allowed' ? 'The microphone is blocked. Allow it in your browser, or type your answer.' : 'I could not hear you. Try again, or type your answer.'; };
           rec.onend = () => { const v = (fin || input.value).trim(); stop(); if (v) say(v); };
-          rec.start(); on = true; mic.classList.add('on'); mic.setAttribute('aria-pressed', 'true'); status.textContent = 'Listening… speak now, then tap the microphone to stop.';
+          rec.start(); on = true; since = Date.now(); mic.classList.add('on'); mic.setAttribute('aria-pressed', 'true'); status.textContent = 'Listening… speak now, then tap the microphone to stop.';
         } catch (e) { status.textContent = 'The microphone did not start. Type your answer instead.'; } });
-      window.addEventListener('hashchange', stop, { once: true }); }
+      drop = () => { if (!on) return; rec.onend = rec.onerror = rec.onresult = null; stop(); input.value = ''; }; }   // what was begun goes with the turn, or the next try would send it
     drawHead(); setBusy(true); const w0 = typing();
     ask(false).then(r => { w0.remove(); tutorSay(r || script('')); setBusy(false); });
   }
@@ -1753,6 +1768,7 @@
   // Leaving before the round is finished: a reminder, then the learner decides. Answers are already saved.
   let leaveAsk = null;
   function confirmLeave(to, done) {
+    if (window.Primary) Primary.stop();   // nobody listens while the question stands (MIC-LEAVE-01)
     if (leaveAsk) leaveAsk(); const n = Focus.left(), what = Focus.what;
     const body = el('div', { class: 'leaveask' }, ...(Focus.detail ? Focus.detail() : [el('p', { class: 'big' }, leftText(what, n)),
       el('p', {}, what === 'lab' ? 'Finish the experiment to complete this topic.' : 'Finish them to open the next lesson.')]),
@@ -1785,7 +1801,7 @@
     const inner = el('div', { class: 'tp-in' });
     $main().append(el('div', { class: 'tp-room', role: 'dialog', 'aria-modal': 'true', 'aria-label': `${s.id} ${s.title}` }, inner));
     let T = null; const leave = () => { T.stop(); focusOff(); go('u-' + Core.UNO); };   // answers are saved as they are given
-    addEventListener('hashchange', () => T.stop(), { once: true });
+    const quit = () => { T.stop(); if (Focus.route !== route) removeEventListener('hashchange', quit); }; addEventListener('hashchange', quit);   // Back only asks at first, and "Keep going" stays in the room: every Back closes it, not only the first one (BACK-TWICE-01)
     // background music (the app's own generated music), kept quiet under Puddle and the book recordings; it stops when the room is left
     const M = window.Islands && Islands.music, music = M && { get on() { return M.on; },
       toggle() { if (M.on) M.stop(); else if (M.start()) M.duck(true); setMusicPref(M.on); }, auto() { if (musicPref() && !M.on && M.start()) M.duck(true); } };
@@ -2159,6 +2175,7 @@
   /* ---------- unit test ---------- */
   function viewRemedial() {
     const m = $main(); const a = Core.lastAttempt(st);
+    if (Core.unitLock()) { m.append(testLock()); return; }   // the questions are not on this page then: none may be written down as gone (PLAN-MARKS-01)
     if (!a || !a.remed) { m.append(band({ small: el('span', { 'data-notr': '' }, `Unit ${Core.UNO} · ${C.unit.title}`), title: 'Review questions' }), el('section', { class: 'card' }, el('p', { style: 'margin:0' }, 'No review questions have been set yet.'))); return; }
     a.remed.forEach(id => { if (!findQ(id)) { const k = Core.remKey(a, id); st.rem[k] = Object.assign(st.rem[k] || { tries: 0 }, { done: true, gone: true }); } });   // a question no longer in the course never blocks the retake
     st.last = { route: 'remedial' }; Core.persist(); const ts = Core.testState(st);
@@ -2174,7 +2191,7 @@
   // retired = questions replaced in a content revision, kept only so review lists made before the revision still open
   // reserve = questions taken out of Practice (never shown there), kept so past answers and review lists still find their question
   function findQ(id) { for (const s of C.sections) for (const q of s.req.concat(s.prac, s.adv, s.more || [], s.ext || [], s.reserve || [], s.stops.map(x => (x.look && !x.look.fig ? Object.assign({ ctx: x.look.t }, x.q) : x.q)), s.retired || [])) if (q.id === id) return q; return null; }   // away from the film a question about the reading brings its paragraph
-  const allQs = past => C.sections.flatMap(s => s.req.concat(s.prac, s.adv, s.more || [], s.ext || [], past ? s.reserve || [] : []));   // past: with reserve, for a learner's history and counts
+  const allQs = past => C.sections.flatMap(s => s.req.concat(s.prac, s.adv, s.more || [], s.ext || [], past ? s.reserve || [] : [])).filter(q => !SC.oneAnswer(q));   // past: with reserve, for a learner's history and counts; "say it" and "spell it" only stand in the tap room
 
   /* ---------- drills: wrong answers / by topic ---------- */
   function startDrill(title, qs, ns) { UI.drill = { title, ids: qs.map(q => q.id), ns }; go('drill'); }
@@ -3076,8 +3093,11 @@
   /* ---------- strict exam room: full screen, the site is closed, leaving is recorded; the 3rd time away hands the paper in ---------- */
   const EXAM_MAX_LEAVES = 3;
   const Guard = { on: false, route: '', draft: null, save: null, submit: null, last: 0, exiting: false };
-  // a new sitting (first open, or an earlier one whose time ran out unsubmitted): nothing carries over from the old one
-  function sitting(draft, c) { if (c.fresh && draft.deadline) { draft.answers = {}; ['leaves', 'leaveLog', 'inRoom', 'plays', 'key'].forEach(k => delete draft[k]); } draft.deadline = c.deadline; }
+  // a new sitting (first open, or an earlier one whose time ran out unsubmitted): nothing carries over from the old one. Its start on the server's clock says which sitting it is, also when the new one began on another device (SIT-BIND-01). The page loaded again a few seconds after the start is the same sitting: same answers (SIT-FRESH-01).
+  // A draft from before 31 December 2026 has no start: with a key it was handed in; an end later than the new one comes from a device clock that was wrong (SIT-KEY-01)
+  function sitting(draft, c) { if (draft.at ? Math.abs(draft.at - c.at) > 6e4 : c.fresh && draft.deadline && (draft.key || Math.abs(c.deadline - draft.deadline) > 6e4)) { draft.answers = {}; ['leaves', 'leaveLog', 'inRoom', 'plays', 'key'].forEach(k => delete draft[k]); } draft.deadline = c.deadline; draft.at = c.at; }
+  // the server says that the sitting of this page is over (TestRules.sittingOpen): the room closes, and the paper can be opened again
+  function sittingOver(x) { if (x.code !== 'old_sitting') return false; UI.testOn = false; UI.testIdx = 0; UI.flags = {}; render(); modal('This sitting is over', errText(x), [{ t: 'OK', cls: 'primary' }]); return true; }
   // An iPad leaves the full screen by itself (a swipe down, its own warning while the learner types), and every time counted as leaving the exam room: there only another tab or app counts (EXAM-IPAD-01). An iPad says it is a Mac, but a Mac has no touch screen.
   const IPAD = navigator.maxTouchPoints > 1 && /^(Mac|iPad|iPhone)/.test(navigator.platform);
   function fsOn() { const d = document.documentElement; Guard.last = Date.now(); try { if (!IPAD && !document.fullscreenElement && d.requestFullscreen) d.requestFullscreen({ navigationUI: 'hide' }).catch(() => { }); } catch (e) { } }
@@ -3162,8 +3182,8 @@
       if (UI.submitting) return true; UI.submitting = true; reason = typeof reason === 'string' ? reason : 'student';
       draft.key = draft.key || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()); X.save();
       const wait = modal('Marking…', 'Please keep this page open.', []);
-      try { clearInterval(timer); const meta = { leaves: draft.leaves || 0, auto: reason !== 'student', reason }; guardOff(); await X.onSubmit(draft.answers, draft.key, meta); if (window.Sfx) Sfx.once('da-nop', 'sub:' + draft.key, { keep: true }); UI.testOn = false; UI.testIdx = 0; UI.flags = {}; wait(); }
-      catch (x) { wait(); guardOn(route, draft, X.save); Guard.submit = r => send(r); modal('Could not submit', errText(x) + ' Your answers are saved as a draft – try again.', [{ t: 'OK', cls: 'primary' }]); }
+      try { clearInterval(timer); const meta = { leaves: draft.leaves || 0, auto: reason !== 'student', reason, at: draft.at }; guardOff(); await X.onSubmit(draft.answers, draft.key, meta); if (window.Sfx) Sfx.once('da-nop', 'sub:' + draft.key, { keep: true }); UI.testOn = false; UI.testIdx = 0; UI.flags = {}; wait(); }
+      catch (x) { wait(); if (sittingOver(x)) return; guardOn(route, draft, X.save); Guard.submit = r => send(r); modal('Could not submit', errText(x) + ' Your answers are saved as a draft – try again.', [{ t: 'OK', cls: 'primary' }]); }
       finally { UI.submitting = false; }
     }
     function finish(timeUp) {
@@ -3227,7 +3247,7 @@
   async function viewEou(key) {
     const m = $main(), ts = Core.testState(st), where = `Unit ${Core.UNO} › End of Unit Test`;
     if (ts.state === 'guest') { m.append(guestWall(testWall('End of Unit Test'))); return; }
-    if (ts.state === 'paywall') { m.append(lockScreen(`End of Unit Test ${Core.UNO} needs the Cambridge ${Core.stageName(Core.STAGE)} course`, 'End of Unit Tests are part of the full course. Choose a plan for 6 months or 1 year.', [{ what: `the Cambridge ${Core.stageName(Core.STAGE)} course`, route: 'plans' }])); return; }
+    if (Core.unitLock()) { m.append(lockScreen(`End of Unit Test ${Core.UNO} needs the Cambridge ${Core.stageName(Core.STAGE)} course`, 'End of Unit Tests are part of the full course. Choose a plan for 6 months or 1 year.', [{ what: `the Cambridge ${Core.stageName(Core.STAGE)} course`, route: 'plans' }])); return; }
     let P, K; try { P = JSON.parse((await (await fetch(`content/eou/${Core.UNIT}.json`)).text()).replaceAll('"img": "', `"img": "media/papers/${Core.UNIT}/`)); if (key) K = await (await fetch(`content/eou/${Core.UNIT}.key.json`)).json(); } catch (e) { return go('test'); }
     await viewPcPrint(null, !!key, { ...P, id: Core.UNIT, subject: Core.IS_MATHS ? 'Mathematics' : 'Science', stage: Core.STAGE, number: 'EOU', kind: 'eou', key: K && K.answers, calculator: !!P.calculator,
       line: `Unit ${Core.UNO} · ${C.unit.title}`, max: CamDocs.eouMax(P), items: [] }, m);
@@ -3236,13 +3256,14 @@
     const form = utPrintForm(); if (!form) return go('test');
     await viewPcPrint(null, false, utPaper(form, C.tests[form]));
   }
+  const testLock = () => lockScreen(`Unit Test ${Core.UNO} needs the Cambridge ${Core.stageName(Core.STAGE)} course`, 'Unit Tests, marking and the certificate are part of the full course. Choose a plan for 6 months or 1 year.', [{ what: `the Cambridge ${Core.stageName(Core.STAGE)} course`, route: 'plans' }]);
   function viewTest() {
     const m = $main(); const ts = Core.testState(st);
     const form = ts.form || (ts.last && ts.last.form) || 'A';
     const where = `Unit ${Core.UNO} › Unit Test`;
     const totalCore = C.sections.reduce((a, s) => a + s.req.length, 0);
     if (ts.state === 'guest') { m.append(guestWall(testWall('Unit Test'))); return; }
-    if (ts.state === 'paywall') { m.append(lockScreen(`Unit Test ${Core.UNO} needs the Cambridge ${Core.stageName(Core.STAGE)} course`, 'Unit Tests, marking and the certificate are part of the full course. Choose a plan for 6 months or 1 year.', [{ what: `the Cambridge ${Core.stageName(Core.STAGE)} course`, route: 'plans' }])); return; }
+    if (ts.state === 'paywall') { m.append(testLock(), ts.last ? el('div', { class: 'btnrow' }, el('a', { class: 'btn', href: '#result' }, 'Results & history')) : ''); return; }
     if (ts.state === 'locked') { m.append(lockScreen(`Unit Test ${Core.UNO} is locked`, `The Unit Test opens when you have ${C.sections[0] && C.sections[0].lesson ? 'read every lesson' : 'watched every video'} and finished all ${totalCore} ${REQW()} questions in this unit.`, ts.miss)); return; }
     if (ts.state === 'pending') { m.append(lockCard(null, '⏳ Awaiting marking', el('p', {}, `Attempt ${ts.last.n} (Paper ${ts.last.form}) has a written answer for a Camday marker to mark. We will notify you when it is done.`), el('div', { class: 'btnrow' }, el('a', { class: 'btn primary', href: '#result' }, 'Results & history'), utPrintLink()))); return; }
     if (ts.state === 'remediate') { const pl = utPrintLink(); m.append(lockScreen('You can\'t retake yet', 'Finish the review questions set for your weaker objectives before you take the equivalent paper.', [{ what: `${ts.left.length} review questions`, route: 'remedial' }]), pl ? el('div', { class: 'btnrow' }, pl) : ''); return; }
@@ -3279,14 +3300,15 @@
       // lessons and the unit experiment by the rule of the test itself; the index has no codes of the Core questions, so those are counted
       const sat = (papers || []).filter(a => a.unit === u.id), left = TestRules.missingForTest({ sections: (u.sections || []).map(x => ({ id: x.id, req: [] })) }, state, u.id, sat.length || !papers), films = left.filter(x => x.kind === 'video').length;
       const todo = [films ? `${films} lesson${films === 1 ? '' : 's'}` : '', left.length > films ? 'the unit experiment' : ''].filter(Boolean).join(', ');
-      const done = Core.unitOpen(u.id) || Core.S.tester || (coreDone >= core && !left.length), ts = Core.testState(Object.assign({ rem: {} }, state, { test: { attempts: sat } }), done ? [] : [u], u.n);   // the same words as the unit's own page
-      const ready = !!papers && ts.state === 'ready', waits = ts.state === 'pending', again = ts.state === 'remediate';
+      const done = Core.unitOpen(u.id) || Core.S.tester || (coreDone >= core && !left.length), ts = Core.testState(Object.assign({ rem: {} }, state, { test: { attempts: sat, drafts: (state.test || {}).drafts } }), done ? [] : [u], u.n);   // the same words as the unit's own page
+      const ready = !!papers && ts.state === 'ready', old = ts.state === 'paywall' && ts.last, waits = ts.state === 'pending' || !!old && old.status === 'pending', again = ts.state === 'remediate';   // old: a paper sat while the plan ran, its marks stay in reach
       const pctCore = Math.round(Math.min(coreDone, core) / core * 100);
       const status = res ? el('span', { class: 'status done' }, `✓ Passed · ${res.pct.toFixed(1)}%`) : ready ? el('span', { class: 'status cur' }, 'Ready to take') : waits ? el('span', { class: 'status cur' }, '⏳ Awaiting marking') : again ? el('span', { class: 'status cur' }, `Review first · ${ts.left.length} question${ts.left.length === 1 ? '' : 's'}`)
+        : old ? el('span', { class: 'status todo' }, 'Not passed')
         : noPlan(u.n) ? el('span', { class: 'status todo' }, 'With a plan')   // no word of readiness for a test that a plan opens (TESTS-LOCK-01)
         : el('span', { class: 'tready' }, el('span', { class: 'pbar mini' }, el('i', { style: `width:${pctCore}%` })), el('small', {}, `${Math.min(coreDone, core)}/${core} ${REQW()} questions${done ? (papers ? ' · needs the full course' : ' · open it to see if it is ready') : coreDone >= core ? ` · still to do: ${todo}` : ''}`));
       return el('div', { class: 'trow' + (res ? ' passed' : '') }, unitIcon(u.n), el('span', { class: 'tr-t' }, el('small', {}, `Unit ${u.n}`), el('b', { 'data-notr': '' }, u.t), status),
-        el('button', { class: 'btn small ' + (res ? '' : ready ? 'primary' : ''), type: 'button', 'data-unit': u.n, onclick: () => Core.switchUnit(u.n).then(() => go(res || waits ? 'result' : again ? 'remedial' : 'test')) }, res || waits ? 'Results' : again ? 'Review' : ready ? 'Start' : 'How to open it'));
+        el('button', { class: 'btn small ' + (res ? '' : ready ? 'primary' : ''), type: 'button', 'data-unit': u.n, onclick: () => Core.switchUnit(u.n).then(() => go(res || waits || old ? 'result' : again ? 'remedial' : 'test')) }, res || waits || old ? 'Results' : again ? 'Review' : ready ? 'Start' : 'How to open it'));
     });
     const passedN = Object.keys(st.results || {}).filter(k => k.startsWith(`stage${Core.STAGE}-unit`)).length, need = Core.unitCount();
     if (!papers) m.append(el('div', { class: 'banner adv', role: 'status' }, 'We could not load your papers. Check the internet, then open this page again.'));
@@ -3512,7 +3534,7 @@
       m.append(examIntro({ title, n: nQ, max: P.max, minutes: P.minutes, secs: paperSecs(P.items), passTxt: '50%', resume: draft.deadline > Date.now(),
         extra: [[...((P.note || '').match(/[^.!?]+[.!?]+/g) || []).map(t => t.trim()).filter(t => !/Camday/.test(t)), 'Every part is marked when you hand in, and you then see the mark scheme.'].map(t => el('span', {}, t + ' ')),
           ...(P.items.some(q => q.listen) ? ['Turn your sound on first. You can play each recording twice; its words are shown after you hand in.'] : []), ...(P.items.some(q => q.type === 'para') ? ['Your writing gets one mark for each point of the task. A teacher or parent can check the English with the model answer.'] : [])],
-        start: async ev => { ev.currentTarget.disabled = true; try { const c = await Backend.paper('start', { id, learnerId: st.id }); sitting(draft, { fresh: c.fresh, deadline: Number(c.deadline) - Date.parse(c.now) + Date.now() }); save(); UI.testOn = true; UI.examKey = 'P' + id; render(); }
+        start: async ev => { ev.currentTarget.disabled = true; try { const c = await Backend.paper('start', { id, learnerId: st.id }); Object.assign(draft, fdLoad(dk)); sitting(draft, { at: Date.parse(c.startedAt), fresh: c.fresh, deadline: Number(c.deadline) - Date.parse(c.now) + Date.now() }); save(); UI.testOn = true; UI.examKey = 'P' + id; render(); }
           catch (x) { ev.currentTarget.disabled = false; modal('Could not open the paper', errText(x), [{ t: 'OK', cls: 'primary' }]); } } }));
       return;
     }
@@ -3602,9 +3624,9 @@
       if (UI.submitting) return; UI.submitting = true; reason = typeof reason === 'string' ? reason : 'student';
       draft.key = draft.key || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()); save();
       const wait = modal('Marking…', 'Please keep this page open.', []);
-      try { clearInterval(timer); guardOff(); pick.remove(); if (window.Primary) Primary.stop(); await X.submit(draft.answers, draft.key, { leaves: draft.leaves || 0, auto: reason !== 'student', reason });
+      try { clearInterval(timer); guardOff(); pick.remove(); if (window.Primary) Primary.stop(); await X.submit(draft.answers, draft.key, { leaves: draft.leaves || 0, auto: reason !== 'student', reason, at: draft.at });
         UI.testOn = false; UI.examKey = null; wait(); X.done(); }
-      catch (x) { wait(); guardOn(route, draft, save); Guard.submit = r => send(r); modal('Could not hand in', errText(x) + ' Your answers are saved on this device – try again.', [{ t: 'OK', cls: 'primary' }]); }
+      catch (x) { wait(); if (sittingOver(x)) return; guardOn(route, draft, save); Guard.submit = r => send(r); modal('Could not hand in', errText(x) + ' Your answers are saved on this device – try again.', [{ t: 'OK', cls: 'primary' }]); }
       finally { UI.submitting = false; }
     }
     Guard.submit = r => send(r); if ((draft.leaves || 0) >= EXAM_MAX_LEAVES) setTimeout(() => send('leaves'), 50);
@@ -3864,7 +3886,7 @@
       UI.testOn = false;
       m.append(examIntro({ title, n: qs.length, max: P.max, minutes: P.minutes, passTxt: (CH_AWARDS[id] || CH_AWARDS._).slice(-1)[0][0] + '%', resume: draft.deadline > Date.now(),
         extra: chRules(P, id).concat('One timed attempt per paper. Afterwards you can review every question with its worked solution.'),
-        start: async ev => { ev.currentTarget.disabled = true; try { const c = await Core.startClock(unit, k); sitting(draft, c); save(); UI.testOn = true; UI.examKey = 'H' + id + k; UI.testIdx = 0; render(); } catch (x) { ev.currentTarget.disabled = false; modal('Could not open the paper', errText(x), [{ t: 'OK', cls: 'primary' }]); } } }));
+        start: async ev => { ev.currentTarget.disabled = true; try { const c = await Core.startClock(unit, k); Object.assign(draft, fdLoad(dk)); sitting(draft, c); save(); UI.testOn = true; UI.examKey = 'H' + id + k; UI.testIdx = 0; render(); } catch (x) { ev.currentTarget.disabled = false; modal('Could not open the paper', errText(x), [{ t: 'OK', cls: 'primary' }]); } } }));
       const pt = m.querySelector('.stats3 > div:last-child small'); if (pt) pt.textContent = 'for an award';
       return;
     }
@@ -3954,6 +3976,7 @@
 
   /* ---------- end-of-year exams ---------- */
   const fdKey = f => `atomic.fdraft.${st.id}.${f}`;
+  // asked again when a paper starts: another tab may have written answers since this page was drawn (TAB-OLD-02)
   const fdLoad = f => { try { return JSON.parse(localStorage.getItem(fdKey(f))) || null; } catch (e) { return null; } };
   const fdSave = (f, d) => { try { localStorage.setItem(fdKey(f), JSON.stringify(d)); } catch (e) { } };
   // End of Year is Progress Check (owner, 21 Dec): the old end-of-year pages open it; earlier attempts and their results pages stay
@@ -4047,7 +4070,7 @@
       const wrong = Core.IS_ESL ? 0 : (C.tests[a.form] || []).filter(lostIn(a)).length, open = a.passed && !Core.IS_ESL ? C.sections.filter(s => !Core.secDone(st, s)) : [], left = a.passed ? [] : Core.remLeft(st, a);   // the first thing to do after a paper: look at what went wrong, then finish the lessons still open (REVIEW-FIRST-01)
       m.append(resCard(a, a.passed, { head: a.passed ? 'Passed' : 'Not passed yet: you need above 70%', score: `${+a.score.toFixed(2)}/${a.max || 30} (${a.pct.toFixed(1)}%)`, facts: [a.duration != null ? `Time in the exam room: ${Math.floor(a.duration / 60)} min` : null],
         more: [secScores(a), a.passed ? el('p', {}, `Unit ${Core.UNO} ${C.sections.every(s => Core.secDone(st, s)) ? 'complete in' : 'Unit Test passed after'} ${hrs(Core.unitSeconds(Core.UNO))} of study.`) : null], actsId: 'afterTest', acts: [
-          a.passed ? null : left.length ? el('a', { class: 'btn gold', href: '#remedial', id: 'goRemedial' }, `Do the review questions (${a.remed.length - left.length}/${a.remed.length})`) : el('a', { class: 'btn gold', href: '#test', id: 'goRetake' }, `Take the equivalent paper (Paper ${Core.nextForm(st)})`),
+          a.passed ? null : Core.testState(st).state === 'paywall' ? el('a', { class: 'btn gold', href: '#plans' }, 'See plans') : left.length ? el('a', { class: 'btn gold', href: '#remedial', id: 'goRemedial' }, `Do the review questions (${a.remed.length - left.length}/${a.remed.length})`) : el('a', { class: 'btn gold', href: '#test', id: 'goRetake' }, `Take the equivalent paper (Paper ${Core.nextForm(st)})`),
           wrong ? el('button', { type: 'button', class: 'btn' + (a.passed ? ' primary' : ''), id: 'reviewWrong', onclick: () => { UI.reviewing = true; const d = m.querySelector(`details[data-attempt="${a.n}"]`); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } } }, `Review ${wrong} mistake${wrong > 1 ? 's' : ''}`) : null,
           open.length ? el('a', { class: 'btn', id: 'lessonsLeft', href: '#v-' + R(open[0].id) }, `${open.length} lesson${open.length > 1 ? 's' : ''} still to finish: go to ${open[0].id}`) : null,
           a.passed && LEADERBOARD ? el('a', { class: 'btn', href: '#board' }, '🏆 Leaderboard') : null, a.passed ? el('a', { class: 'btn', href: '#cert' }, '🎓 Certificate') : null, utPrintLink()] }));
@@ -4305,7 +4328,7 @@
   const ERR = { other_device: 'Your account was signed in on another device.', practised: 'You have practised this paper, so it can no longer be sat as a timed paper.', not_taken: 'Sit this paper first to see all its solutions.', wrong_question: 'That question is not on this paper.', locked: 'This course is not open yet.', bad_email: 'Please enter a valid email address.', weak_password: 'Use at least 8 characters for your password.', pwned_password: 'This password has appeared in a data leak on another website. Please choose a different one.', email_taken: 'An account with this email already exists – sign in instead.', no_account: 'There is no Camday account with this address.',
     bad_credentials: 'That email and password do not match.', account_disabled: 'This account has been switched off by Camday. Please contact us via Help & contact.', user_banned: 'This account has been switched off by Camday. Please contact us via Help & contact.', admin_only: 'Only administrators can do this.', own_admin: 'You cannot remove your own administrator role.', own_account: 'You cannot switch off your own account.', sign_in: 'Please sign in again.', parental_consent: 'Please tick the parental consent box.', bad_nickname: 'Use a nickname of 2–24 characters.',
     subscription_required: 'This needs a Camday course plan.', locked: 'Finish every lesson or video and every Core question first.', awaiting_marking: 'Your last test is still being marked.', review_first: 'Finish your review questions first.',
-    already_passed: 'You have already passed this test.', wrong_paper: 'Please reload the page and try again.', confirm: 'Type the confirmation exactly as shown.', staff_only: 'Staff only.', message: 'Please write a short message.' };
+    already_passed: 'You have already passed this test.', old_sitting: 'This paper was opened again later, or it was started more than a day ago. These answers can no longer be handed in. Please open the paper again.', wrong_paper: 'Please reload the page and try again.', confirm: 'Type the confirmation exactly as shown.', staff_only: 'Staff only.', message: 'Please write a short message.' };
   const errText = e => ERR[e && e.code] || (e && e.detail) || 'Something went wrong. Please try again.';
   const COUNTRIES = [['GB', 'United Kingdom'], ['SG', 'Singapore'], ['MY', 'Malaysia'], ['TH', 'Thailand'], ['VN', 'Vietnam'], ['ID', 'Indonesia'], ['PH', 'Philippines'], ['XX', 'Another country']];
   const field = (label, input, hint) => el('label', { class: 'field' }, el('span', {}, label), input, hint ? el('small', { class: 'muted' }, hint) : null);
@@ -4386,113 +4409,190 @@
   const PAIR = () => (window.ATOMIC_CONFIG || {}).pairPrice || 'US$95';
   const priceFor = n => (n <= 0 ? '–' : n === 1 ? PRICE : n === 2 ? PAIR() : BUNDLE());   // 1 subject, 2 subjects, 3 subjects (whole stage)
   const lvName = lv => (lv <= 6 ? 'Cambridge Primary' : 'Cambridge Lower Secondary');
-  function viewSignup() {
-    const m = $main(); const e = errBox(); const F = UI.su = UI.su || { step: 1 };
-    const card = el('section', { class: 'card signup authcard' }), G = gateShell(card, 'signup'); m.append(G.node);
+  // A sign-up lives through a reload and a change of language in its tab: what was typed, the stage, the quizzes. It is written down when the page goes and taken out again by the next one (PLACE-KEEP-01).
+  // Never the password, the code or what the code opened; and nothing at all of a child who came alone
+  const TYPED = { suName: 'name', suEmail: 'email', suChild: 'child', suYear: 'birthYear', suGrade: 'grade', suSchool: 'school', suParent: 'parentEmail' };
+  // Only a reload takes it: whoever comes back to the tab from another site, or types the address again, may be somebody else (PLACE-KEEP-02)
+  try { const was = JSON.parse(sessionStorage.getItem('camday.signup')); if (was && was.step && location.hash === '#signup' && (performance.getEntriesByType('navigation')[0] || {}).type === 'reload') UI.su = was; } catch (x) { }
+  addEventListener('pageshow', () => { try { sessionStorage.removeItem('camday.signup'); } catch (x) { } });
+  addEventListener('pagehide', () => { const F = UI.su; if (!F || !F.who || F.who === 'child' || location.hash !== '#signup') return; for (const id of Object.keys(TYPED)) { const x = document.getElementById(id); if (x) F[TYPED[id]] = x.value; }
+    try { sessionStorage.setItem('camday.signup', JSON.stringify({ ...F, password: undefined, ticket: undefined, ticketFor: undefined, asking: false })); } catch (x) { } });
+  addEventListener('hashchange', () => { if (UI.su && location.hash !== '#signup') UI.su.password = ''; });   // left for another page: the next one who opens the sign-up does not find the password in it (PLACE-KEEP-03)
+  // again: the course of an older English quiz that a learner takes once more from the dashboard (#quiz-28). Only the quiz's own box stands there then, and the stage stays as it is
+  function viewSignup(again, only) {   // only: the reading aloud of an English quiz without its questions, on the trial site
+    const m = $main(); const e = errBox(); const F = again ? { step: 3, again, stage: again % 10 + 1, pl: { from: again % 10 + 1, phase: 'offer', only } } : UI.su = UI.su || { step: 1 };
+    const card = el('section', { class: 'card signup authcard' }), G = again ? { set() { } } : gateShell(card, 'signup'); if (!again) m.append(G.node);
     const { bi, t2, nt } = Family;
     const PLACES = () => ['Account', F.who === 'self' ? 'About you' : 'Your child', 'Stage', 'Permissions', 'Subjects'];
     const dots = () => gateTab(`Step ${F.step} of 5`, PLACES()[F.step - 1]), go1 = (id, on, text = 'Next') => el('button', { class: 'btn primary', type: 'button', id, onclick: on }, text, el('span', { class: 'arr' }, ' →'));
-    const next = () => { e.textContent = ''; F.step++; draw(); }, back = () => { e.textContent = ''; F.step--; draw(); };
-    let at = null;   // the step on the screen
+    const next = () => { e.textContent = ''; F.step = F.back || F.step + 1; F.back = 0; draw(); }, back = () => { e.textContent = ''; F.step--; draw(); };   // F.back: the step from which the family was sent to the first one, only to confirm the address again
+    let at = null, mine = 0;   // the step on the screen; the run of the quiz that this view has begun or taken over
     const open = lv => Core.subjectKeys(lv).filter(k => !Core.stageLocked(k));
-    // placement quiz after choosing a stage (2–9): questions from the previous stage's units, marked in the browser.
+    // the results that go with an account of this stage: of the stage before, or of this one (chosen after its own quiz); of both, the last quiz taken. F.quizAt: the stages asked, the last one at the end (PLACE-STAGE-02)
+    const quizOf = n => ({ v: 2, quiz_stage: n, at: new Date().toISOString(), results: F.quiz[n] }), quizFor = lv => { const n = (F.quizAt || []).filter(x => x === lv - 1 || x === lv).pop(); return n ? { chose_stage: lv, ...quizOf(n) } : null; };
+    // placement quiz after choosing a stage (2–9): questions from the previous stage's units, marked in the browser. What it may ask and how it counts: quizPick and quizResult in shared/study-core.js.
     // shortcut: uses each unit's practice questions (their answers are already public), not the Unit Test papers – those keys stay on the server, and there is no account yet to mark them for
     function placement() {
       const P = F.pl, lv = P.from, pv = lv - 1;
-      const done = g => { if (Object.keys(P.done || {}).length) F.plDone = { quiz_stage: pv, at: new Date().toISOString(), results: P.done };   // kept with the account once it exists
-        F.pl = null; if (g !== F.stage) { F.stage = g; F.plan = null; F.pick = null; } next(); };
-      const D = P.done = P.done || {}, any = Object.keys(D).length > 0, left = open(pv).filter(k => !D[k]);
+      // the questions of earlier quizzes on this device: a quiz taken again, or by a brother or sister, asks others (PLACE-AGAIN-01)
+      const OLD = 'camday.quizold', olds = () => { try { return UI.quizOld || JSON.parse(localStorage.getItem(OLD)) || {}; } catch (x) { return {}; } }, oldOf = k => [].concat(olds()[k] || []);
+      const keepOld = (k, id) => { const o = Object.assign({}, olds(), { [k]: oldOf(k).filter(x => x !== id).concat(id).slice(-800) }); try { localStorage.setItem(OLD, JSON.stringify(o)); } catch (x) { UI.quizOld = o; } };   // the browser keeps nothing: at least as long as the page is open (PLACE-OLD-01)
+      const said = r => r != null && (typeof r === 'object' ? Object.values(r).some(said) : String(r).trim() !== '');
+      const visit = k => window.CamTap && CamTap.visit(k);   // the cards of Stages 1–2 speak with the voice of the Stage that is asked
+      // results stay with the stage that was asked: another stage chosen later does not take them over (PLACE-STAGE-01)
+      const D = (F.quiz = F.quiz || {})[pv] = F.quiz[pv] || {}, any = Object.keys(D).length > 0, left = open(pv).filter(k => !D[k]), says = r => ReportCore.quizSays(r).kind, kinds = new Set(Object.values(D).map(says)), differ = kinds.size > 1, split = differ && kinds.has('back');   // split: the subjects point to different stages
+      const done = g => { visit(0); if (again) { if (any && (Core.S.states || {}).placement) keepQuiz(quizOf(pv)); return go('home'); }
+        F.pl = null; if (g !== F.stage) { F.stage = g; F.own = true; F.plan = null; F.pick = null; } next(); };
       // the quiz runs in its own box over the page (X closes it at any time); the card behind keeps the subject list
       const inBox = P.phase !== 'offer';
-      const quit = () => { P.phase = 'offer'; P.qs = null; draw(); };
-      let T = card, closeQuiz = quit;
+      // on to the plan; subjects whose advice differs are shown side by side first, and both stages can be chosen there (PLACE-BOTH-01)
+      const onward = () => { if (differ && !again) { P.phase = 'offer'; draw(); } else done(lv); }, onwardName = again ? 'Back to the dashboard' : differ ? 'Compare my results' : `Choose my Stage ${lv} plan`;
+      const quit = () => { P.run++; if (again) return done(lv); visit(0); P.phase = 'offer'; P.qs = null; draw(); };
+      if (again && P.phase === 'offer') return start(again);   // the box opens at once
+      // Back and Forward of the browser, or a reload: questions that were on their way to the view before are asked for again, and a quiz goes on with the voice of its Stage (PLACE-LOAD-01)
+      if (P.phase === 'load' && mine !== P.run) return start(P.k);
+      if (P.phase === 'test' && mine !== P.run) { mine = P.run; visit(P.k); }
+      let T = card, closeQuiz = quit, rest;
       if (inBox) {
         const total = P.qs ? P.qs.length : 0, prog = P.phase === 'test' ? Math.round(P.i / total * 100) : P.phase === 'load' ? 0 : 100;
-        const close = el('button', { class: 'plbox-x', type: 'button', id: 'plClose', 'aria-label': 'Close the quiz', title: 'Close the quiz',
-          onclick: () => (P.phase === 'test' && Object.keys(P.ans || {}).length ? modal('Leave the quiz?', 'Your answers so far will not be kept. You can take this quiz again later, or skip it.', [{ t: 'Keep going', cls: 'ghost' }, { t: 'Leave the quiz', cls: 'primary', on: quit }]) : quit()) }, AtomicIcons.ic('x', { plain: true, size: 18 }));
-        T = el('div', { class: 'plbox-body' }); closeQuiz = () => close.click();
-        const box = el('div', { class: 'plbox', role: 'dialog', 'aria-modal': 'true', 'aria-label': `${SUBJ_NAME(P.k)} quiz` },
+        // answers that have no result yet: it asks first, and the way back into the quiz has the focus
+        closeQuiz = () => { if (/^(test|few|read)$/.test(P.phase) && Object.values(P.ans).some(said)) modal('Leave the quiz?', 'Your answers so far will not be kept. You can take this quiz again later, or skip it.', [{ t: 'Keep going', cls: 'primary' }, { t: 'Leave the quiz', cls: 'ghost', on: quit }]); else quit(); };
+        const close = el('button', { class: 'plbox-x', type: 'button', id: 'plClose', 'aria-label': 'Close the quiz', title: 'Close the quiz', onclick: closeQuiz }, AtomicIcons.ic('x', { plain: true, size: 18 }));
+        T = el('div', { class: 'plbox-body' });
+        const box = el('div', { class: 'plbox', role: 'dialog', tabindex: '-1', 'aria-modal': 'true', 'aria-label': `${SUBJ_NAME(P.k)} quiz` },
           el('div', { class: 'plbox-in' },
             el('div', { class: 'plbox-top' }, el('span', { class: 'plbox-ic', 'aria-hidden': 'true' }, SUBJ_ICON(P.k)), el('b', {}, `${SUBJ_NAME(P.k)} · Stage ${pv} quiz`),
-              P.phase === 'test' ? el('span', { class: 'plbox-n' }, `${P.i + 1} / ${total}`) : null, close),
+              P.phase === 'test' ? el('span', { class: 'plbox-n' }, `${P.i + 1} / ${total}`) : P.phase === 'read' && P.say[P.j] ? el('span', { class: 'plbox-n' }, `${P.j + 1} / ${P.say.length}`) : null, close),
             el('div', { class: 'plbox-bar', 'aria-hidden': 'true' }, el('i', { style: `width:${prog}%` })), T));
-        box.addEventListener('keydown', ev => { if (ev.key === 'Escape') close.click(); });
-        m.append(box); setTimeout(() => { const f = box.querySelector('input,button.opt,[role=radio]') || close; try { f.focus({ preventScroll: true }); } catch (x) { } }, 0);
+        box.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeQuiz(); else tabRing(box, ev); });
+        // the second tap of a double tap finds nothing under it: it chose an answer of the next question, or passed it unseen (PLACE-TAP-01)
+        rest = () => { box.classList.add('fresh'); requestAnimationFrame(() => setTimeout(() => box.classList.remove('fresh'), 400)); };
+        m.append(box); rest(); setTimeout(() => { const f = T.querySelector('.pl-q input,.pl-q textarea') || T.querySelector('h1'); if (f.tagName === 'H1') f.tabIndex = -1; f.focus({ preventScroll: true }); }, 0);
       }
       if (P.phase === 'offer' || inBox) {
         card.append(dots(), el('h1', {}, any ? 'Your quiz results' : `Check your Stage ${pv} first?`),
-          el('p', { class: 'muted' }, `A short quiz for each subject, about 15–20 minutes. It shows which Stage ${pv} units you know well. Take one, two or all three, or skip them.`),
+          el('p', { class: 'muted' }, any ? 'Tap a subject to see its result, or take another quiz.' : `A short quiz for each subject, about ${pv < 3 ? '10–15' : '20–30'} minutes each. It shows which Stage ${pv} units you know well. Take one, two or all three, or skip them.${pv < 3 ? '' : ' Have paper and a pencil ready for Mathematics.'}`),
           el('div', { class: 'su-plans pl-subj', role: 'group', 'aria-label': 'Quiz subject' }, ...open(pv).map(k => el('button', { type: 'button', class: 'su-plan subj' + (D[k] ? ' on' : ''), 'data-pl': k, onclick: () => { if (D[k]) { P.k = k; P.res = D[k]; P.phase = 'result'; draw(); } else start(k); } },
-            worldPic(k), el('b', {}, SHORT_NAME(k)), D[k] ? el('small', { class: 'su-pp' + (D[k].pct < 50 ? ' pl-lowp' : '') }, `${D[k].pct}%`) : el('small', {}, 'Start the quiz')))),
+            worldPic(k), el('b', {}, SHORT_NAME(k)), D[k] ? el('small', { class: 'su-pp' + (says(D[k]) === 'back' ? ' pl-lowp' : '') }, `${D[k].pct}%`) : el('small', {}, 'Start the quiz')))),
+          any ? el('ul', { class: 'pl-sum', id: 'plSum' }, ...open(pv).filter(k => D[k]).map(k => el('li', { class: says(D[k]) === 'back' ? 'low' : '' }, el('b', {}, `${SHORT_NAME(k)}: ${D[k].pct}%`), el('span', {}, ...advice(D[k], true))))) : '',
+          split ? el('p', { class: 'banner info', id: 'plSplit' }, el('b', {}, 'Your subjects point to different stages. '), `A learner studies one stage in every subject. Stage ${lv} goes on with the school year, and the Stage ${pv} units can be revised beside it. Stage ${pv} gives the weaker subject a firm base and repeats what is already secure elsewhere. The choice is yours.`) : '',
           any ? el('p', {}, el('button', { class: 'btn small ghost', type: 'button', id: 'plRedo2', onclick: () => { P.phase = 'confirm'; draw(); } }, `Study Stage ${pv} again`)) : '', e,
           gateBar(() => { F.pl = null; draw(); }, go1('plSkip', () => done(lv), any ? `Continue to Stage ${lv}` : `Skip – go to Stage ${lv}`)));
       }
       if (P.phase === 'load') {
-        T.append(el('h1', {}, `${SUBJ_NAME(P.k)} quiz`), el('p', { class: 'muted', role: 'status' }, 'Getting your questions ready…'));
+        T.append(el('h1', {}, `${SUBJ_NAME(P.k)} quiz`), ...(!P.err ? [el('p', { class: 'muted', role: 'status' }, 'Getting your questions ready…')] : [el('p', { class: 'banner adv', role: 'alert' }, 'The quiz could not load. Check your connection and try again, or skip it.'),
+          el('div', { class: 'btnrow between' }, el('button', { class: 'btn ghost', type: 'button', onclick: closeQuiz }, '← Back'), el('button', { class: 'btn primary', type: 'button', id: 'plTry', onclick: () => start(P.k) }, 'Try again'))]));
       } else if (P.phase === 'test') {
-        const i = P.i, it = P.qs[i], host = el('div', { class: 'qcard pl-q' });
-        T.append(el('h1', {}, `Question ${i + 1} of ${P.qs.length}`),
-          el('p', { class: 'muted' }, `Unit ${it.n}: ${it.t}`), el('p', { class: 'qp' }, it.q.prompt), host);
-        QE.renderBody(it.q, host, { seed: 'pl' + i, resp: P.ans[it.q.id], onChange: r => { P.ans[it.q.id] = r; } });
-        const last = i === P.qs.length - 1;
+        const i = P.i, { q, n, t } = P.qs[i], L = q.listen, host = el('div', { class: 'qcard pl-q', 'data-qid': q.id }), kid = q.tap && window.CamTap, onAns = r => { P.ans[q.id] = r; }; keepOld(P.k, q.id);
+        const heard = v => { if (P.heard[q.id] !== true) P.heard[q.id] = v; };   // 'wait': asked for and nothing heard yet; false: it did not come; true: heard once. Not there: nobody has asked for it
+        T.append(el('h1', { class: 'pl-qn' }, `Question ${i + 1} of ${P.qs.length}`),
+          el('p', { class: 'muted pl-un' }, `Unit ${n}: `, en('span', {}, t)), el('p', { class: 'qp' }, kid && CamTap.ask(q) || SC.quizAsk(q)), host);
+        if (L) host.append(QE.listenDeck({ key: L.audio, title: L.title, set: L.set && en('span', {}, L.set), pics: L.pics,
+          play: rate => { heard('wait'); return Primary.play(L.audio, rate > 0.9 ? 1 : 0.8).then(ok => { if (ok != null) heard(ok); return ok; }); } }));
+        const tap = kid && CamTap.testCard(q, P.ans[q.id], onAns, heard); if (tap) { T.classList.add('kidq'); host.append(tap); } else QE.renderBody(q, host, { seed: 'pl' + i, resp: P.ans[q.id], onChange: onAns, marks: true });
+        // what did not come (a recording that never started or was still on its way, a picture on its way) is no answer of the learner
+        const half = () => { const r = P.ans[q.id]; try { return said(r) ? QE.unfinished(q, r) : ''; } catch (x) { return ''; } };   // a number without its unit, two pairs of six: said once, then it may stay open (PLACE-HALF-01)
+        const go = f => () => { P.told = null; P.lost[q.id] = P.heard[q.id] === false || P.heard[q.id] === 'wait' || !!T.querySelector('.vfig:empty'); visit(P.k); f(); draw(); }, last = i === P.qs.length - 1, aloud = (P.say || []).length > 0;
         T.append(el('div', { class: 'btnrow between' },
-          el('button', { class: 'btn ghost', type: 'button', onclick: () => { if (i) { P.i--; draw(); } else closeQuiz(); } }, '← Back'),
-          el('button', { class: 'btn primary', type: 'button', id: 'plNext', onclick: () => { if (last) mark(); else P.i++; draw(); } }, last ? 'See my results' : 'Next question', el('span', { class: 'arr' }, ' →'))));
+          el('button', { class: 'btn ghost', type: 'button', id: 'plBack', onclick: i ? go(() => P.i--) : closeQuiz }, '← Back'),
+          el('button', { class: 'btn primary', type: 'button', id: 'plNext', onclick: async ev => { const w = half(), now = q.id + JSON.stringify(P.ans[q.id]);
+            if (w && P.told !== now) { P.told = now; const old = T.querySelector('#plHalf'); if (old) old.remove(); host.after(el('p', { class: 'banner adv', id: 'plHalf', role: 'alert' }, el('b', {}, w), ' ', el('span', {}, 'Or tap the button again to leave this question open.'))); rest(); return; }
+            if (tap && P.heard[q.id] === 'wait') { ev.currentTarget.disabled = true; await tap.word(); if (!host.isConnected) return; }   // faster than the guide: the word is said first, then the answer counts (PLACE-WORD-01)
+            go(() => { if (!last) P.i++; else if (aloud) { P.phase = 'read'; P.j = 0; } else mark(); })(); } }, last ? (aloud ? 'Go on to reading aloud' : 'See my results') : 'Next question', el('span', { class: 'arr' }, ' →'))));
+      } else if (P.phase === 'read' && P.say[P.j]) {
+        // an English quiz ends with three sentences to read aloud. They are not part of the score: a browser may mishear a child, and not everybody has a microphone (READ-CHECK-01)
+        const x = P.say[P.j], last = P.j === P.say.length - 1, host = el('div', { class: 'qcard pl-q ra' }), nextB = el('b', {}), label = () => { const done = !!P.said[x.id]; nextB.textContent = !done ? 'Skip' : !last ? 'Next sentence' : P.only ? 'See how you read' : 'See my results'; onB.classList.toggle('primary', done); onB.classList.toggle('ghost', !done); }; keepOld(P.k, x.id);
+        T.append(el('h1', { class: 'pl-qn' }, `Read aloud: sentence ${P.j + 1} of ${P.say.length}`), host);
+        const R = CamSay.reading(host, x, P.k < 23, P.said[x.id], got => { P.said[x.id] = got; label(); });
+        const go = f => () => { R.stop(); visit(P.k); f(); draw(); }, first = P.j === 0;
+        const onB = el('button', { class: 'btn', type: 'button', id: 'plNext', onclick: go(() => { if (!last && CamSay.canHear()) P.j++; else if (P.only) P.j = P.say.length; else mark(); }) }, nextB, el('span', { class: 'arr' }, ' →')); label();
+        T.append(el('div', { class: 'btnrow between ra-row' }, el('button', { class: 'btn ghost', type: 'button', id: 'plBack', onclick: !first ? go(() => P.j--) : P.only ? closeQuiz : go(() => { P.phase = 'test'; }) }, '← Back'), onB));
+      } else if (P.phase === 'read') {   // only the reading was asked for (the trial site)
+        T.append(el('h1', { id: 'plRead1' }, 'Reading aloud'), aloudRows() || el('p', {}, 'No sentence was read.'), el('div', { class: 'btnrow between' }, el('button', { class: 'btn ghost', type: 'button', onclick: quit }, 'Close'), el('button', { class: 'btn primary', type: 'button', id: 'plAgain', onclick: () => start(P.k) }, 'Read other sentences')));
+      } else if (P.phase === 'few') {
+        const R = P.res, open1 = P.qs.findIndex(x => x.s === 'blank'), n = P.qs.length + P.gone.length, said = n - R.blank - R.lost;
+        T.append(el('h1', { id: 'plFew' }, `${SUBJ_NAME(P.k)}: no result yet`), el('p', {}, said * 2 < n ? `You answered ${said} of ${n} questions. Half of them are needed for a result.` : `Only ${R.units.length} of ${R.units.length + R.unsure.length} units could be checked. Half of them are needed for a result.`), ...plNotes(R), D[P.k] ? el('p', { id: 'plKept' }, `Your earlier result still counts: ${D[P.k].pct}%.`) : '',
+          el('div', { class: 'btnrow between' }, el('button', { class: 'btn ghost', type: 'button', id: 'plGo', onclick: onward }, onwardName),
+            open1 >= 0 ? el('button', { class: 'btn primary', type: 'button', id: 'plOn', onclick: () => { P.i = open1; P.phase = 'test'; draw(); } }, 'Go on with the open questions') : el('button', { class: 'btn primary', type: 'button', id: 'plAgain', onclick: () => start(P.k) }, 'Take the quiz again')));
       } else if (P.phase === 'result') {
-        const R = P.res, back = R.pct < 50, weak = R.units.filter(u => u.pct < 60);
-        const chart = el('div', { class: 'pl-chart', role: 'list', 'aria-label': `Your Stage ${pv} results by unit` }, ...R.units.map(u => el('div', { class: 'pl-row' + (u.pct < 60 ? ' low' : ''), role: 'listitem' },
-          el('span', { class: 'pl-u' }, `Unit ${u.n}: ${u.t}`), el('span', { class: 'pl-bar', 'aria-hidden': 'true' }, el('i', { style: `width:${Math.max(u.pct, 2)}%` })),
-          el('b', {}, `${u.right}/${u.total}`), el('span', { class: 'sr-only' }, u.pct < 60 ? ' – not secure yet' : ' – secure'))));
+        const R = P.res, back = says(R) === 'back';
+        const row = (u, ...name) => el('div', { class: 'pl-row' + (u.off ? ' off' : u.pct < 60 ? ' low' : ''), role: 'listitem' }, el('span', { class: 'pl-u' }, ...name), el('span', { class: 'pl-bar', 'aria-hidden': 'true' }, u.off ? null : el('i', { style: `width:${Math.max(u.pct, 2)}%` })),
+          el('b', {}, u.off ? 'not checked' : `${u.right}/${u.total}`), u.off ? null : el('span', { class: 'sr-only' }, u.pct < 60 ? ' – not secure yet' : ' – secure'));
+        const chart = el('div', {}, R.skills.length ? el('div', { class: 'pl-chart', id: 'plSkills', role: 'list', 'aria-label': 'Your results by skill' }, ...R.skills.map(x => row(x, { L: 'Listening', R: 'Reading', G: 'Grammar and words' }[x.k]))) : null,
+          el('div', { class: 'pl-chart', role: 'list', 'aria-label': `Your Stage ${pv} results by unit` }, ...R.units.map(u => row(u, `Unit ${u.n}: `, en('span', {}, u.t)))));
         T.append(el('h1', { id: 'plScore' }, `${SUBJ_NAME(P.k)}: you scored ${R.pct}%`), chart,
-          el('p', { class: 'pl-key muted' }, el('span', { class: 'pl-dot' }), 'Green: secure · ', el('span', { class: 'pl-dot low' }), `Orange: below 60%, not secure yet`),
-          el('div', { class: 'banner ' + (back ? 'adv' : 'info'), id: 'plAdvice' }, back
-            ? [el('b', {}, `We suggest studying Stage ${pv} again first. `), `Your score is below 50%, so Stage ${lv} may feel hard. Stage ${pv} will build what you need.`]
-            : weak.length ? [el('b', {}, `You can start Stage ${lv}. `), `Practise these Stage ${pv} units a little more: ${weak.map(u => 'Unit ' + u.n).join(', ')}. You can also choose to study Stage ${pv} again.`]
-              : [el('b', {}, `Well done – you are ready for Stage ${lv}! `), `Every Stage ${pv} unit is secure.`]),
-          left.length ? el('p', {}, el('button', { class: 'btn', type: 'button', id: 'plMore', onclick: () => { P.phase = 'offer'; draw(); } }, 'Take another quiz')) : '',
+          el('p', { class: 'pl-key muted' }, el('span', { class: 'pl-dot' }), 'Green: secure · ', el('span', { class: 'pl-dot low' }), `Orange: below 60%, not secure yet`), ...plNotes(R), P.sayOf === P.k && aloudRows(true) || '',
+          el('div', { class: 'banner ' + (back ? 'adv' : 'info'), id: 'plAdvice' }, ...advice(R)),
+          el('div', { class: 'btnrow' }, left.length && !again ? el('button', { class: 'btn', type: 'button', id: 'plMore', onclick: () => { P.phase = 'offer'; draw(); } }, 'Take another quiz') : '', el('button', { class: 'btn ghost', type: 'button', id: 'plAgain', onclick: () => start(P.k) }, 'Take this quiz again')),
           el('div', { class: 'btnrow between' },
-            el('button', { class: 'btn ' + (back ? 'primary' : 'ghost'), type: 'button', id: 'plRedo', onclick: () => { P.phase = 'confirm'; draw(); } }, `Study Stage ${pv} again`),
-            el('button', { class: 'btn ' + (back ? 'ghost' : 'primary'), type: 'button', id: 'plGo', onclick: () => done(lv) }, `Choose my Stage ${lv} plan`, el('span', { class: 'arr' }, ' →'))));
+            again || differ ? '' : el('button', { class: 'btn ' + (back ? 'primary' : 'ghost'), type: 'button', id: 'plRedo', onclick: () => { P.phase = 'confirm'; draw(); } }, `Study Stage ${pv} again`),
+            el('button', { class: 'btn ' + (back && !again && !differ ? 'ghost' : 'primary'), type: 'button', id: 'plGo', onclick: onward }, onwardName, el('span', { class: 'arr' }, ' →'))));
       } else if (P.phase === 'confirm') {
         T.append(el('h1', {}, `Sign up for Stage ${pv}?`), el('p', {}, `Are you sure you want to study Stage ${pv} instead of Stage ${lv}? All your subjects will be Stage ${pv}. When you finish it, you can move on to Stage ${lv}.`),
           el('div', { class: 'btnrow between' }, el('button', { class: 'btn ghost', type: 'button', id: 'plNo', onclick: () => done(lv) }, `No, keep Stage ${lv}`),
             el('button', { class: 'btn primary', type: 'button', id: 'plYes', onclick: () => done(pv) }, `Yes, Stage ${pv}`)));
       }
+      // what a result says about the next stage (quizSays in shared/report-core.js): the bold words first
+      function advice(R, list) {
+        const { kind, weak, low, off } = ReportCore.quizSays(R), units = weak.map(u => 'Unit ' + u.n).join(', '), more = low.map(x => ' ' + { L: 'Practise listening a little more.', R: 'Practise reading a little more.', G: 'Practise grammar and words a little more.' }[x.k]), back = again ? '' : ` You can also choose to study Stage ${pv} again.`;
+        return kind === 'back' ? [el('b', {}, `We suggest studying Stage ${pv} again first. `), `${R.pct < 50 ? 'Your score is below 50%' : 'Your right answers are mostly easy questions'}, so Stage ${lv} may feel hard. Stage ${pv} will build what you need.`, list && weak.length < R.units.length ? ` Not secure yet: ${units}.` : '']
+          : kind === 'part' ? [el('b', {}, off.map(x => ({ L: 'Listening was not checked. ', R: 'Reading was not checked. ', G: 'Grammar and words were not checked. ' })[x.k]).join('')), `This result does not say yet whether you are ready for Stage ${lv}. Take the quiz again, now or later from your dashboard.`, weak.length ? ` Not secure yet: ${units}.` : '']
+            : kind === 'gaps' ? [el('b', {}, `Stage ${lv} is possible, but most Stage ${pv} units are not secure yet. `), `Practise these first: ${units}.${back}`]
+              : kind === 'more' ? [el('b', {}, `You can start Stage ${lv}. `), weak.length ? `Practise these Stage ${pv} units a little more: ${units}.${back}` : '', ...more]
+                : kind === 'rest' ? [el('b', {}, `You can start Stage ${lv}. `), 'Every unit that was checked is secure. Take this quiz again to check the others.']
+                  : [el('b', {}, `Well done – you are ready for Stage ${lv}! `), `Every Stage ${pv} unit is secure.`];
+      }
+      // what stands under a result: questions left open, questions that did not work, units with too few questions
+      function plNotes(R) {
+        return [R.blank && R.enough ? (R.blank === 1 ? '1 question was left open. It counts as not known yet.' : `${R.blank} questions were left open. They count as not known yet.`) : null,
+          R.lost ? (R.lost === 1 ? '1 question could not be shown or played. It does not count.' : `${R.lost} questions could not be shown or played. They do not count.`) : null,
+          R.enough && R.unsure.length ? `Not checked this time: ${R.unsure.map(u => 'Unit ' + u.n).join(', ')}.` : null].filter(Boolean).map(x => el('p', { class: 'muted plnote' }, x));
+      }
+      // the sentences that were read, each word with its tick or its cross
+      function aloudRows(head) {
+        const rows = P.say.filter(x => P.said[x.id]).map(x => ({ text: x.text, ...P.said[x.id] })), sum = k => rows.reduce((a, r) => a + r[k], 0); if (!rows.length) return null;
+        return el('section', { id: 'plRead' }, head ? el('h2', {}, 'Reading aloud') : '', el('p', {}, el('b', {}, `${sum('ok')} of ${sum('all')} words right`), '. ', head ? 'This part does not change your score.' : ''), CamSay.report(rows, P.k < 23));
+      }
       async function start(k) {
-        P.k = k; P.phase = 'load'; draw();
+        P.k = k; P.phase = 'load'; P.err = false; const run = mine = P.run = (P.run || 0) + 1; visit(k); draw();
+        // twelve seconds without anything from the host: the quiz goes without its recordings, or the box says that it could not load (PLACE-LOAD-01)
+        const stop = new AbortController(), wait = () => setTimeout(() => stop.abort(), 12000); let late = wait(); const came = x => { clearTimeout(late); late = wait(); return x; };
+        const get = (f, o) => fetch(f, { signal: stop.signal, ...o }).then(came), file = async n => { const r = await get(`content/${n}.json`); if (!r.ok) throw new Error('content');
+          // on a slow line all answers begin at once and their data take long: every piece of them starts the twelve seconds again (PLACE-LOAD-02)
+          const data = r.body.getReader(), text = new TextDecoder(); let s = ''; for (;;) { const { done, value } = came(await data.read()); if (done) return JSON.parse(s + text.decode()); s += text.decode(value, { stream: true }); } };
         try {
-          const idx = await (await fetch(`content/stage${k}.json`)).json(), units = idx.units.filter(u => u.ready), per = units.length <= 9 ? 3 : 2;
-          const packs = await Promise.all(units.map(u => fetch(`content/${u.id}.json`).then(r => { if (!r.ok) throw new Error('content'); return r.json(); })));
-          const ok = q => !['say', 'explain', 'para'].includes(q.type) && !q.audio && !q.teacher;   // markable in the browser, no recording needed
-          P.qs = []; units.forEach((u, j) => { const secs = packs[j].sections, seed = String(Math.random()), core = QE.shuffle(secs.flatMap(s => (s.req || []).filter(ok)), seed), more = QE.shuffle(secs.flatMap(s => (s.prac || []).filter(ok)), seed + 'p');
-            core.concat(more).slice(0, per).forEach(q => P.qs.push({ q, n: u.n, t: u.t })); });
-          if (!P.qs.length) throw new Error('empty');
-          P.ans = {}; P.i = 0; P.phase = 'test';
-        } catch (x) { P.phase = 'offer'; e.textContent = 'The quiz could not load. Check your connection and try again, or skip it.'; }
+          const units = (await file('stage' + k)).units.filter(u => u.ready), mix = l => QE.shuffle(l, String(Math.random())), packs = await Promise.all(units.map(u => file(u.id)));
+          const there = q => !q.listen || get(q.listen.audio, { method: 'HEAD' }).then(r => r.ok, () => false);   // a recording that is gone: the next question of its kind is asked instead
+          const rows = (await SC.quizDraw(packs, k > 20, mix, there, oldOf(k))).map(r => Object.assign(r, { n: units[r.u].n, t: units[r.u].t }));
+          if (run !== P.run) return;   // closed while it loaded
+          P.qs = rows.filter(r => r.q); P.gone = rows.filter(r => !r.q).map(r => Object.assign(r, { s: 'lost' })); if (!P.qs.length) throw new Error('empty');
+          P.say = k > 20 && (window.ATOMIC_CONFIG || {}).env !== 'production' ? SC.quizRead(packs, mix, oldOf(k)) : []; if (P.say.length) P.sayOf = k;   // the owner tries the reading aloud on the trial site first (31 Dec 2026): with his word this condition goes
+          Object.assign(P, { ans: {}, heard: {}, lost: {}, said: {}, i: 0, j: 0, phase: P.only ? 'read' : 'test' });
+        } catch (x) { if (run !== P.run) return; P.err = true; } finally { clearTimeout(late); }
         draw();
       }
       function mark() {
-        const by = {}; P.qs.forEach(({ q, n, t }) => { const u = by[n] = by[n] || { n, t, right: 0, total: 0 }; u.total++; let r = false; try { r = P.ans[q.id] != null && !!QE.grade(q, P.ans[q.id]).ok; } catch (x) { } if (r) u.right++; });
-        const units = Object.values(by).sort((a, b) => a.n - b.n); units.forEach(u => { u.pct = Math.round(u.right / u.total * 100); });
-        const right = units.reduce((s, u) => s + u.right, 0); P.res = P.done[P.k] = { units, pct: Math.round(right / P.qs.length * 100) }; P.phase = 'result'; if (window.Sfx) Sfx.play('da-nop', { keep: true });
+        const state = q => { const r = P.ans[q.id]; if (P.lost[q.id]) return 'lost'; if (!said(r)) return 'blank'; try { return QE.unfinished(q, r) ? 'blank' : QE.grade(q, QE.whole(q, r)).ok ? 'right' : 'wrong'; } catch (x) { console.error(x); return 'lost'; } };
+        P.qs.forEach(x => { x.s = state(x.q); }); const R = P.res = SC.quizResult(P.qs.concat(P.gone)); P.phase = R.enough ? 'result' : 'few'; if (R.enough) { D[P.k] = R; F.quizAt = (F.quizAt || []).filter(x => x !== pv).concat(pv); }
+        if (window.Sfx) Sfx.play('da-nop', { keep: true });
       }
     }
     function draw() {
       card.innerHTML = ''; card.classList.remove('su-form4'); m.querySelectorAll('.plbox').forEach(b => b.remove()); G.set({ at: F.step, lv: F.stage, stage: F.stage, names: PLACES(), who: [0] });
       if (F.step === 3 && F.pl) placement();
       else if (F.step === 1 && F.who && F.asking) {
-        card.append(dots(), nt('h1', {}, ...bi('Xác nhận email', 'Confirm your email address')), Family.codeBox({ to: F.email, back: () => { F.asking = false; draw(); }, send: () => Backend.signupCode(F.email),
-          check: async code => { const r = await Backend.signupCheck(F.email, code); if (r.taken) { F.asking = false; draw(); const t = nt('p', { class: 'banner adv', id: 'suTaken' }, ...bi('Email này đã có tài khoản Camday. ', 'This address already has a Camday account. '), el('a', { href: '#signin' }, t2('Đăng nhập', 'Log in')), ' · ', el('a', { href: '#forgot' }, t2('Quên mật khẩu', 'Forgotten password'))); card.append(t); t.scrollIntoView({ block: 'nearest' }); return; }
+        card.append(dots(), el('h1', {}, ...bi('Xác nhận email', 'Confirm your email address')), Family.codeBox({ to: F.email, back: () => { F.asking = false; draw(); }, send: () => Backend.signupCode(F.email),
+          check: async code => { const r = await Backend.signupCheck(F.email, code); if (r.taken) { F.asking = false; draw(); const t = el('p', { class: 'banner adv', id: 'suTaken' }, ...bi('Email này đã có tài khoản Camday. ', 'This address already has a Camday account. '), el('a', { href: '#signin' }, t2('Đăng nhập', 'Log in')), ' · ', el('a', { href: '#forgot' }, t2('Quên mật khẩu', 'Forgotten password'))); card.append(t); t.scrollIntoView({ block: 'nearest' }); return; }
             Object.assign(F, { ticket: r.ticket, ticketFor: F.email, asking: false }); next(); } }));
       } else if (F.step === 1) {
         // who is opening the account comes first: a child under 16 is told to fetch a parent and nothing at all is kept
-        const who = (v, id, ic, name, what, short) => el('button', { type: 'button', class: 'whocard w-' + v + (F.who === v ? ' on' : ''), id, 'aria-pressed': String(F.who === v), onclick: () => { if (F.who !== v) Object.assign(F, { who: v, asking: false, agree: null, birthYear: null }); draw(); } }, el('span', { class: 'whopic', 'aria-hidden': 'true' }, artIcon(ic, 56)),
+        const who = (v, id, ic, name, what, short) => el('button', { type: 'button', class: 'whocard w-' + v + (F.who === v ? ' on' : ''), id, 'aria-pressed': String(F.who === v), onclick: () => { if (F.who !== v) Object.assign(F, { who: v, asking: false, agree: null, birthYear: null, back: 0 }); draw(); } }, el('span', { class: 'whopic', 'aria-hidden': 'true' }, artIcon(ic, 56)),
           F.who ? el('b', {}, short) : el('span', {}, el('b', {}, name), el('small', {}, what)));   // once one is chosen the three become a small switch over the fields
         card.append(dots(), el('h1', {}, 'Create your account'), F.who ? '' : el('p', { class: 'muted' }, 'Who is signing up?'), el('div', { class: 'whogrid' + (F.who ? ' mini' : ''), role: 'group', 'aria-label': 'Who is signing up?' },
           who('parent', 'whoParent', 'family', 'Parent or guardian', 'For a child under 16', 'Parent'), who('self', 'whoSelf', 'backpack', 'Learner of 16 or over', 'For myself', '16 or over'), who('child', 'whoChild', 'boy', 'Learner under 16', 'Ask a parent', 'Under 16')));
         if (F.who === 'child') {
           const link = location.origin + location.pathname + '#signup', ok = el('span', { class: 'muted', 'aria-live': 'polite' });
-          card.append(nt('div', { class: 'form', id: 'askParent' }, el('p', {}, ...bi('Con dưới 16 tuổi thì cha, mẹ hoặc người giám hộ mở tài khoản cho con. Con đưa máy cho cha mẹ, hoặc gửi đường dẫn này. Camday không lưu gì về con ở bước này.', 'If you are under 16, a parent or guardian opens the account. Hand them this device, or send them this link. Camday keeps nothing about you here.')),
+          card.append(el('div', { class: 'form', id: 'askParent' }, el('p', {}, ...bi('Con dưới 16 tuổi thì cha, mẹ hoặc người giám hộ mở tài khoản cho con. Con đưa máy cho cha mẹ, hoặc gửi đường dẫn này. Camday không lưu gì về con ở bước này.', 'If you are under 16, a parent or guardian opens the account. Hand them this device, or send them this link. Camday keeps nothing about you here.')),
             el('div', { class: 'btnrow' }, el('button', { class: 'btn primary', type: 'button', id: 'askCopy', onclick: async () => { try { if (navigator.share) await navigator.share({ title: 'Camday', url: link }); else { await navigator.clipboard.writeText(link); ok.textContent = t2('Đã chép đường dẫn.', 'Link copied.'); } } catch (x) { ok.textContent = link; } } }, ...bi('Gửi đường dẫn cho cha mẹ', 'Send the link to a parent')), ok),
             el('p', {}, el('a', { href: '#home' }, ...bi('Trong lúc chờ, con xem thử một bài', 'While you wait, try one lesson')))));
         } else if (F.who) {
@@ -4514,7 +4614,7 @@
         const mum = el('input', { type: 'email', id: 'suParent', autocomplete: 'off', value: F.parentEmail || '' });
         by.value = F.birthYear || ''; gr.value = F.grade || '';
         // only the year is asked; in the year of the 16th birthday one more question settles who decides
-        const s16 = el('select', { id: 'su16' }, el('option', { value: '' }, t2('Chọn…', 'Choose…')), el('option', { value: 'no' }, t2('Chưa', 'Not yet')), el('option', { value: 'yes' }, t2('Rồi, đã đủ 16', 'Yes, already 16'))), box16 = nt('div', {}, field(t2('Đã qua sinh nhật 16 tuổi chưa?', 'Has the 16th birthday passed?'), s16));
+        const s16 = el('select', { id: 'su16' }, el('option', { value: '' }, t2('Chọn…', 'Choose…')), el('option', { value: 'no' }, t2('Chưa', 'Not yet')), el('option', { value: 'yes' }, t2('Rồi, đã đủ 16', 'Yes, already 16'))), box16 = el('div', {}, field(t2('Đã qua sinh nhật 16 tuổi chưa?', 'Has the 16th birthday passed?'), s16));
         const show16 = () => { box16.hidden = Number(by.value) !== now - 16; }; by.onchange = show16; show16();
         card.append(dots(), el('h1', {}, parent ? 'About your child' : 'About you'), el('p', { class: 'muted' }, 'Camday only asks what it needs to choose suitable work. Nobody else sees it.'),
           el('div', { class: 'form gtwo' }, parent ? field('What to call your child', child, 'a nickname is fine') : null, field('Year of birth', by), field('School year', gr), box16, field('School', school, 'optional'),
@@ -4529,19 +4629,21 @@
                 if (pe && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(pe)) { e.textContent = 'That parent email does not look right – check it or leave it empty.'; return; }
                 if (pe && pe.toLowerCase() === F.email.toLowerCase()) { e.textContent = 'The parent email must be different from your own.'; return; }
                 const sug = (SCHOOL_YEARS.find(([y]) => y === gr.value) || [0, 0])[1];
+                if (F.child && F.child !== child.value.trim() && Number(F.birthYear) !== Number(by.value)) Object.assign(F, { quiz: null, quizAt: null, own: false, agree: null });   // the sign-up goes on for another child: the results, the stage and the permissions of the first one stay behind; a corrected name keeps them (PLACE-CHILD-02)
                 Object.assign(F, { child: child.value.trim(), birthYear: Number(by.value), turned16: !parent, grade: gr.value, school: school.value.trim(), parentEmail: pe });
-                if (!F.stage && sug && open(sug).length) F.stage = sug; next(); })));
+                if (!F.own) F.stage = sug && open(sug).length ? sug : null; next(); })));   // it follows the year until the family taps a stage itself (PLACE-STAGE-01)
       } else if (F.step === 3) {
         const sug = (SCHOOL_YEARS.find(([y]) => y === F.grade) || [0, 0])[1];
         const grid = el('div', { class: 'su-stages', role: 'radiogroup', 'aria-label': 'Stage' });
-        const pick = lv => { F.stage = lv; F.plan = null; G.set({ lv, stage: lv }); grid.querySelectorAll('.su-stage').forEach(b => { const on = Number(b.dataset.stage) === lv; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); }); };
+        const own = el('p', { class: 'muted', id: 'suOwn', role: 'status' }), note = () => { own.textContent = sug && F.stage && F.stage !== sug ? `You chose Stage ${F.stage}. Stage ${sug} is usual for ${F.grade}.` : ''; }; note();
+        const pick = lv => { F.stage = lv; F.own = true; F.plan = null; note(); G.set({ lv, stage: lv }); grid.querySelectorAll('.su-stage').forEach(b => { const on = Number(b.dataset.stage) === lv; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); }); };
         for (let lv = 1; lv <= 9; lv++) {
           const ks = open(lv), ok = ks.length > 0;
           grid.append(el('button', { type: 'button', class: 'su-stage' + (F.stage === lv ? ' on' : '') + (ok ? '' : ' off'), role: 'radio', 'aria-checked': String(F.stage === lv), 'data-stage': lv, disabled: !ok, onclick: () => pick(lv) },
             worldPic(lv), el('b', {}, `Stage ${lv}`), el('small', {}, ok ? ageOf(lv) : 'coming soon'),
             lv === sug ? el('span', { class: 'su-tag' }, 'Suggested') : null));
         }
-        card.append(dots(), el('h1', {}, 'Choose your stage'), el('p', { class: 'muted' }, 'One stage at a time. The next one opens when 70% of its practice and Unit Tests are done.'), grid, e,
+        card.append(dots(), el('h1', {}, 'Choose your stage'), el('p', { class: 'muted' }, 'One stage at a time. The next one opens when 70% of its practice and Unit Tests are done.'), grid, own, e,
           gateBar(back, go1('suNext3', () => { if (!F.stage) { e.textContent = 'Please choose your stage.'; return; }
             if (F.stage > 1 && open(F.stage - 1).length) { F.pl = { phase: 'offer', from: F.stage }; draw(); } else next(); })));
       } else if (F.step === 4) {
@@ -4577,20 +4679,21 @@
           b.disabled = true; b.classList.add('busy'); setTimeout(() => b.classList.remove('busy'), 20000);
           const first = chosen()[0], courses = free ? [] : chosen(), all = !free && isAll(), amount = `${courses.length > 1 ? `Stage ${lv} · ${courses.length} subjects ` : ''}${planPrice(courses.length, TERM())} · ${TERM_NAME[TERM()]}`;
           try {
+            if (!F.password) throw { code: 'code_first' };   // the page was loaded again meanwhile
             await Backend.signUp({ who: F.who, ticket: F.ticket, agree: F.agree, name: F.name, email: F.email, password: F.password, child: F.child, birthYear: F.birthYear, turned16: F.turned16, grade: F.grade, stage: lv, schoolOther: F.school || null, parentEmail: F.parentEmail || null, country: LANG === 'vi' ? 'VN' : 'XX' });
             const hadGuest = isGuest(); UI.su = null; await Core.boot(C); st = Core.cur();
             let paid = !later && !free; if (paid) { try { await Core.buy(courses, amount, TERM()); } catch (x) { paid = false; } }
             if (paid) { try { await Core.ensureOwnStage(); } catch (x) { } C = Core.C; st = Core.cur(); }
             if (!paid) { try { await Core.ensureOwnStage(true); if (free) await Core.switchStage(first); } catch (x) { } C = Core.C; st = Core.cur(); }
-            if (F.plDone && st && st.id) { const pl = Object.assign({ chose_stage: lv }, F.plDone); if (st.learner && st.learner.consent_status === 'pending') try { localStorage.setItem('camday.placement', JSON.stringify({ lid: st.id, pl })); } catch (x) { } else { (Core.S.states = Core.S.states || {}).placement = pl; Backend.saveProgress(st.id, 'placement', pl).catch(() => { }); } }   // placement quiz results, shown to staff in Admin › Users
+            const pl = quizFor(lv); if (pl && st && st.id) { if (st.learner && st.learner.consent_status === 'pending') Family.quizWaits(st.id, pl); else { (Core.S.states = Core.S.states || {}).placement = pl; Backend.saveProgress(st.id, 'placement', pl).catch(() => { }); } }   // placement quiz results, shown to staff in Admin › Users
             toast(paid ? `Welcome to Camday! You are enrolled in ${all ? 'the whole of Stage ' + lv : courses.map(SUBJ_NAME).join(' and ') + ' Stage ' + lv}.` : (hadGuest ? 'Account created – your guest progress is saved! ' : 'Account created! ') + `Units ${FREE_TWO} are open, with everything in them.`);
             if (later && !free) { UI.vqrKeys = courses; go('plans'); return; }
             confetti(); if (free) { go('stage-' + Core.STAGE); return; } UI.arrived = F.stage; go('home');
-          } catch (x) { b.disabled = false; if (x && ['email_taken', 'code_first', 'self_first', 'parent_first'].includes(x.code)) { F.step = 1; F.ticket = null; draw(); } e.textContent = Family.say(x); e.scrollIntoView({ block: 'nearest' }); }
+          } catch (x) { b.disabled = false; if (x && ['email_taken', 'code_first', 'self_first', 'parent_first'].includes(x.code)) { F.back = x.code === 'code_first' ? F.step : 0; F.step = 1; F.ticket = null; draw(); } e.textContent = Family.say(x); e.scrollIntoView({ block: 'nearest' }); }
         };
         const b = el('button', { class: 'btn gold', type: 'button', id: 'suBtn', onclick: () => create(b) }, 'Pay now'), bf = el('button', { class: 'btn', type: 'button', id: 'suFree', onclick: () => create(bf, true) }, 'I have not paid yet and want to try more');
         card.classList.add('su-form4'); card.append(dots(), el('h1', {}, `Choose your Stage ${lv} subjects`), el('p', { class: 'muted', id: 'suLead' }, `Try Units ${FREE_TWO} free first, or pay now.`), opts, terms,
-          later ? el('p', { class: 'muted', id: 'suBank', 'data-notr': '1' }, t2('Bạn thanh toán bằng chuyển khoản, quét mã VietQR ở bước sau.', 'You pay by bank transfer in the next step.')) : CARD ? null : el('p', { class: 'muted' }, 'This is the test server: no money is taken.'), sum, e,
+          later ? el('p', { class: 'muted', id: 'suBank' }, t2('Bạn thanh toán bằng chuyển khoản, quét mã VietQR ở bước sau.', 'You pay by bank transfer in the next step.')) : CARD ? null : el('p', { class: 'muted' }, 'This is the test server: no money is taken.'), sum, e,
           el('div', { class: 'btnrow between gatebar su-end' }, el('div', { class: 'su-total' }, el('span', {}, totalNote, until), total), el('button', { class: 'btn ghost gback', type: 'button', 'aria-label': 'Back', onclick: back }, '←'),
             b, bf));
         refresh();
@@ -4816,7 +4919,7 @@
     if (window.Games) Games.stop();
     clearInterval(timer); const seq = ++renderSeq;
     let r = location.hash.slice(1) || (Core.S.me ? 'home' : 'welcome');   // a visitor who is not signed in starts on the introduction
-    if (window.Primary && !(Guard.on && r === Guard.route)) Primary.stop();   // leaving a page silences its recording (the exam room decides per question)
+    if (window.Primary && !(Guard.on && r === Guard.route)) { Primary.stop(); if (window.CamTap && r !== 'signup') CamTap.visit(0); }   // leaving a page silences its recording (the exam room decides per question), and the guide has the voice of the learner's own course again, also when the quiz was left by a link (PLACE-VOICE-01)
     if (Guard.on && r !== Guard.route) { if (Core.cur()) { location.replace('#' + Guard.route); leave('navigate'); return; } guardOff(); }   // Back / links are closed during an exam; a learner who has been signed out is let go, here and in the practice room (KICK-ROOM-01)
     if (Focus.on && r !== Focus.route) {   // leaving an unfinished room (Back button, a link): stay, and ask first
       if (Core.cur() && Focus.left() > 0 && r !== 'signup') { history.replaceState(null, '', '#' + Focus.route); confirmLeave(r); return; }   // a visitor who wants an account goes straight there: the answers come along
@@ -4867,6 +4970,8 @@
       else if (/^unsub(day)?-[0-9a-f-]{36}$/.test(r)) viewUnsub(r.slice(-36), r[5] === 'd');
       else if (/^report-[0-9a-f-]{36}$/.test(r)) await Family.reportPage(r.slice(7));
       else if (/^gaps-\d+-\d+$/.test(r)) { if (!st || isGuest()) go('signin'); else await viewGaps(...r.slice(5).split('-').map(Number)); }
+      else if (/^quiz-2[1-8](-read)?$/.test(r)) { const P = st && !isGuest() && (Core.S.states || {}).placement, code = r.slice(5, 7), trial = (window.ATOMIC_CONFIG || {}).env === 'test';   // the trial site cannot send the code of a sign-up, so there the quiz opens from its address: #quiz-24, or #quiz-24-read for the reading aloud alone
+        if (trial || P && (P.results || {})[code] && openQuiz(P, code)) viewSignup(+code, trial && r.length > 7); else go('home'); }
       else if (/^courses(-\w+)?$/.test(r)) await viewCourses(r.split('-')[1]);
       else if (/^course-[a-z0-9-]+$/.test(r)) await viewCourse(r.slice(7));
       else if (pcm && st) { if (pcm[1] === 'pcx') await viewPcExam(pcm[2]); else if (PCP_ID.test(pcm[2])) await viewPcPaper(pcm[2], pcm[1] === 'pcms'); else if (pcm[1] === 'pcd' || pcm[1] === 'pcms') await viewPcPrint(pcm[2], pcm[1] === 'pcms'); else await viewPcResult(pcm[2], Number(pcm[3]) || 0); }
@@ -4981,7 +5086,7 @@
       if (p.order && !back && s !== 'PAID') return;   // an order nobody has paid: looked at again on the next visit
       if (back && !i && (!p.order || s === 'PAID')) toast('Payment received – opening your course…');
       const rows = await Backend.enrolments(p.lid).catch(() => null);
-      if (rows && p.stages.every(k => rows.some(r => String(r.stage) === String(k) && (r.status || 'active') === 'active'))) { Backend.cardPending(null); return welcomePaid(p.stages, p.term, rows); }
+      if (rows && p.stages.every(k => rows.some(r => String(r.stage) === String(k) && TestRules.running(r)))) { Backend.cardPending(null); return welcomePaid(p.stages, p.term, rows); }
       await new Promise(r => setTimeout(r, 5000)); }
   }
   // one device at a time (learner accounts): a log-in elsewhere removes this device's session; notice it within ~20 s, on coming back to the tab,

@@ -53,6 +53,20 @@
 
   /* ---------------- grading: the one shared marker (shared/grade-core.js), same as the server ---------------- */
   const GC = window.GradeCore; const grade = GC.grade, typedOk = GC.typedOk, answerText = GC.answerText, isTick = GC.isTick;
+  // a table that asks for ticks and not for crosses: a box left empty is not ticked. "Tick the solids" (solid | not solid): a row left empty is the second one (TICK-ONLY-01)
+  const ticksOnly = q => q.type === 'grid' && isTick(q) && !/\bcross|✗/i.test(q.prompt), oneColumn = q => /\btick\b/i.test(q.prompt) && q.cols.length === 2 && q.rows.every(r => r.a.filter(a => a === '✓').length === 1);
+  const whole = (q, r) => (!r || !ticksOnly(q) ? r : r.some(x => x.includes('✓')) ? r.map(x => (oneColumn(q) && !x.includes('✓') ? ['✗', '✓'] : x.map(v => v || '✗'))) : null);
+  // an answer that is begun: what it still lacks, in the words of the marker or counted; '' for a whole one, right or wrong (PLACE-HALF-01)
+  const HOW_MANY = /\b(?:[Ss]elect|[Cc]hoose) (?:the |ALL |all )?(two|three|four|five)\b|\b(TWO|THREE|FOUR|FIVE)\b/;
+  const places = { label: (q, r) => Object.keys(q.spots).map(k => r[k]), match: (q, r) => q.pairs.map(p => r[p.l]), cloze: (q, r) => { const a = GC.gapsTyped(q, r); return q.blanks.map((_, i) => a[i]); },
+    multi: (q, r) => { const m = HOW_MANY.exec(q.prompt); return m ? Array.from({ length: ['two', 'three', 'four', 'five'].indexOf((m[1] || m[2]).toLowerCase()) + 2 }, (_, i) => r[i]) : []; },
+    table: (q, r) => q.rows.flatMap((row, i) => row.flatMap((c, j) => (c && typeof c === 'object' ? [(r[i] || {})[j]] : []))), graph: (q, r) => (q.plot || q.pts).map((_, i) => r.pts[i]).concat(q.follow ? [r.f] : []),
+    grid: (q, r) => (!isTick(q) ? r.map(x => x[0]) : !ticksOnly(q) ? r.flat() : oneColumn(q) || !q.rows.every(x => x.a.includes('✓')) ? [] : r.map(x => x.find(v => v === '✓'))) };
+  function unfinished(q, r) {
+    const g = grade(q, whole(q, r)), said = 'This answer is not finished yet.'; if (g.ok) return ''; if (!g.answered) return g.fb[0] || said;
+    if (q.type === 'expr') return /^Check how you typed it/.test(g.fb[0]) ? said : '';   // "3x+" cannot be read
+    const all = places[q.type] ? places[q.type](q, r) : [], open = all.filter(v => v == null || !String(v).trim()).length; return open ? `${said} Still open: ${open} of ${all.length}.` : '';
+  }
 
   /* ---------------- renderers ---------------- */
   // a table wider than the screen fades at its edge and says that it can be moved (TABLE-WIDE-01)
@@ -87,7 +101,7 @@
     // practice only: a click when a pair (label on a diagram, match) is put right, a longer one for the last pair
     const pairSound = n => { let had = n(); return () => { const now = n(), all = now === pairAll(); if (now > had && window.Sfx) Sfx.play(all ? 'ghep-xong' : 'ghep'); had = now; }; };
     let pairAll = () => 0;
-    const api = { get: () => resp, lock() { host.classList.add('locked'); host.querySelectorAll('input,select,textarea,button.opt,button.chip,button.mv,button.cell').forEach(x => x.disabled = true); } };
+    const api = { get: () => resp, lock() { host.classList.add('locked'); host.querySelectorAll('input,select,textarea,button.opt,button.chip,button.mv,button.cell').forEach(x => x.disabled = true); host.querySelectorAll('.pcard .pt[hidden]').forEach(x => { x.hidden = false; x.parentNode.setAttribute('aria-label', x.textContent); }); } };
     const W = el('div', { class: 'qbody' }); host.append(W);
     // shared context of a multi-part question (investigation text, diagram, results table) – shown above the question
     if (q.ctx || q.data) {
@@ -102,10 +116,11 @@
         if (multi) resp = resp || [];
         // picture questions (Primary): a big picture above, and picture cards to tap when every option has one
         const pics = q.options.every(o => o.e), own = ctx.live && letters;   // own: the answers are letters of the picture (P, Q, R), so no A, B, C stands beside them (TWO-LETTERS-01)
+        const hid = /^(read|listen|hear)$/.test((q.tap || {}).part);   // English Stages 1–2: the name comes under a picture when the question is closed (PIC-NAME-01)
         const list = el('div', { class: 'opts' + (pics ? ' pics n' + q.options.length : ''), role: multi ? 'group' : 'radiogroup' });
         order.forEach((oi, k) => {
-          const b = pics ? el('button', { class: 'opt pcard', type: 'button', 'aria-pressed': 'false', 'data-oi': oi, 'aria-label': q.options[oi].t },
-            artPic(q.options[oi].e), el('span', { class: 'pt' }, q.options[oi].t))
+          const b = pics ? el('button', { class: 'opt pcard', type: 'button', 'aria-pressed': 'false', 'data-oi': oi, 'aria-label': hid ? `picture ${k + 1}` : q.options[oi].t },
+            artPic(q.options[oi].e), el('span', { class: 'pt', hidden: hid }, q.options[oi].t))
             : el('button', { class: 'opt', type: 'button', 'aria-pressed': 'false', 'data-oi': oi },
             el('span', { class: 'key' }, own ? q.options[oi].t : String.fromCharCode(65 + k)), own || q.options[oi].t === String.fromCharCode(65 + k) ? null : el('span', { class: 'ot' }, q.options[oi].t));   // "A" for a picture called A is said once
           const sync = () => { const on = multi ? resp.includes(oi) : resp === oi; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); };
@@ -117,7 +132,7 @@
         break;
       }
       case 'num': case 'scale': {
-        resp = resp || { v: '', u: q.unit === '×' ? '×' : '' };
+        resp = resp || { v: '', u: '' };
         if (q.type === 'scale') {
           const zoomBtn = el('button', { class: 'btn small', type: 'button' }, '🔍 Zoom in on the scale');
           const { box, f } = figureBox(q.fig.kind, q.fig);
@@ -133,7 +148,7 @@
         const row = signs(el('div', { class: 'numrow' }, inp), GC.numForm(q) === 'standard');
         const units = q.unit === '×' ? [] : shuffle(q.units, seed + 'u').filter(Boolean);   // units: [""] is a pure number: no menu with an empty line (UNIT-EMPTY-01)
         if (units.length) {
-          const sel = el('select', { 'aria-label': 'Unit' }, el('option', { value: '' }, '– unit –'), ...units.map(u => en('option', { value: u }, u)));
+          const sel = el('select', { 'aria-label': 'Unit of measurement' }, el('option', { value: '' }, '– unit –'), ...units.map(u => en('option', { value: u }, u)));
           sel.value = resp.u || ''; sel.onchange = () => { resp.u = sel.value; changed(); }; row.append(sel);
         } else if (q.unit === '×' && !q.bare) row.append(el('span', { class: 'unit' }, '× (no unit)'));
         W.append(row, npv); nshow(); break;
@@ -263,9 +278,7 @@
       }
       case 'grid': {
         const tick = isTick(q); resp = resp || q.rows.map(() => tick ? q.cols.map(() => '') : ['']);
-        // Practice, a table that asks for ticks and not for crosses: a box left empty is not ticked. "Tick the solids" (solid | not solid): a row left empty is the second one (TICK-ONLY-01)
-        const only = ctx.live && tick && !/\bcross|✗/i.test(q.prompt), two = only && /\btick\b/i.test(q.prompt) && q.cols.length === 2 && q.rows.every(r => r.a.filter(a => a === '✓').length === 1);
-        if (only) api.get = () => (resp.some(r => r.includes('✓')) ? resp.map(r => (two && !r.includes('✓') ? ['✗', '✓'] : r.map(v => v || '✗'))) : null);
+        const only = (ctx.live || ctx.marks) && ticksOnly(q); if (only) api.get = () => whole(q, resp);   // marks: a page that marks by itself (whole, unfinished) and tells nothing on the way, the quiz of the sign-up
         const t = en('table', { class: 'grid' }); t.append(el('tr', {}, el('th', {}, ''), ...(tick ? q.cols.map(c => el('th', {}, c)) : [el('th', { 'data-tr': '' }, 'Choose')])));
         q.rows.forEach((row, ri) => {
           const tr = el('tr', {}, el('th', { scope: 'row' }, row.l));
@@ -294,7 +307,13 @@
         const yName = small ? `<text x="4" y="15" class="al">${esc(q.y.label)}</text>` : `<text transform="translate(16 ${Y0 - Ht / 2}) rotate(-90)" text-anchor="middle" class="al">${esc(q.y.label)}</text>`;
         box.innerHTML = `<svg viewBox="0 0 480 ${small ? 340 : 330}" xmlns="${NS}">${g}<line x1="${X0}" y1="${Y0}" x2="${X0 + Wd}" y2="${Y0}" class="ax"/><line x1="${X0}" y1="${Y0}" x2="${X0}" y2="${Y0 - Ht}" class="ax"/><text x="${X0 + Wd / 2}" y="${Y0 + (small ? 48 : 42)}" text-anchor="middle" class="al">${esc(q.x.label)}</text>${yName}<g class="plotted"></g><g class="hit"></g></svg>`;
         const svg = box.querySelector('svg'), plotted = svg.querySelector('.plotted'), hit = svg.querySelector('.hit');
-        const draw = () => { plotted.innerHTML = resp.pts.map(p => `<circle cx="${px(p[0])}" cy="${py(p[1])}" r="7" class="pt"/>`).join('') + (resp.pts.length > 1 ? `<polyline points="${resp.pts.slice().sort((a, b) => a[0] - b[0]).map(p => px(p[0]) + ',' + py(p[1])).join(' ')}" class="pl"/>` : ''); };
+        // a value between the lines: the point goes to the nearest crossing, and two buttons move it from there. A finger cannot tap a line that is not drawn, nor one of a hundred (GRAPH-FINE-01)
+        const move = GC.between(q).map((d, k) => d || ([Wd / nx, Ht / ny][k] < 18 ? [q.x, q.y][k].step : 0)), bar = move.some(Boolean) ? el('div', { class: 'ptmove', role: 'group', 'aria-label': 'Move the last point' }) : null; let last = resp.pts[resp.pts.length - 1] || null;
+        const home = p => [q.x, q.y].map((a, k) => +(a.min + Math.round((p[k] - a.min) / a.step) * a.step).toFixed(6)).join(',');
+        const shift = (k, d) => { const a = [q.x, q.y][k], v = +(last[k] + d).toFixed(6), to = last.slice(); to[k] = v; if (v < a.min || v > a.max || resp.pts.some(p => p !== last && p.join(',') === to.join(','))) return; last[k] = v; draw(); changed(); };
+        const moves = () => { if (!bar) return; bar.replaceChildren(el('span', {}, last ? `Last point: (${last.join(', ')})` : 'A value between the lines: tap the nearest crossing, then move the point.'),
+          ...(last ? move.flatMap((d, k) => (d ? [-1, 1].map(s => el('button', { type: 'button', class: 'btn small ghost', 'data-move': 'xy'[k] + (s < 0 ? '-' : '+'), 'data-step': d, onclick: () => shift(k, s * d) }, `${'xy'[k]} ${s < 0 ? '−' : '+'} ${d}`)) : [])) : [])); };
+        const draw = () => { moves(); plotted.innerHTML = resp.pts.map(p => `<circle cx="${px(p[0])}" cy="${py(p[1])}" r="7" class="pt${bar && p === last ? ' last' : ''}"/>`).join('') + (resp.pts.length > 1 ? `<polyline points="${resp.pts.slice().sort((a, b) => a[0] - b[0]).map(p => px(p[0]) + ',' + py(p[1])).join(' ')}" class="pl"/>` : ''); };
         const fineY = q.fineGrid && Ht / ny < 18;
         for (let i = 0; i <= nx; i++) for (let j = 0; j <= ny; j++) {
           const xv = +(q.x.min + i * q.x.step).toFixed(6), yv = +(q.y.min + j * q.y.step).toFixed(6);
@@ -302,14 +321,14 @@
           const c = document.createElementNS(NS, fineY ? 'ellipse' : 'circle'); c.setAttribute('cx', px(xv)); c.setAttribute('cy', py(yv));
           if (fineY) { c.setAttribute('rx', 9); c.setAttribute('ry', Ht / (2 * ny)); } else c.setAttribute('r', small ? Math.max(9, Math.min(Wd / nx, Ht / ny) / 2) : 9);
           c.setAttribute('class', 'hitc'); c.setAttribute('data-p', xv + ',' + yv);
-          c.addEventListener('click', () => { const k = xv + ',' + yv; const i2 = resp.pts.findIndex(p => p.join(',') === k); if (i2 >= 0) resp.pts.splice(i2, 1); else resp.pts.push([xv, yv]); draw(); changed(); });
+          c.addEventListener('click', () => { const k = xv + ',' + yv; const i2 = resp.pts.findIndex(p => home(p) === k); if (i2 >= 0) { resp.pts.splice(i2, 1); last = resp.pts[resp.pts.length - 1] || null; } else resp.pts.push(last = [xv, yv]); draw(); changed(); });
           hit.append(c);
         }
         // keyboard alternative
         const kx = el('input', { type: 'text', inputmode: 'decimal', class: 'numin s', 'aria-label': 'x' }), ky = el('input', { type: 'text', inputmode: 'decimal', class: 'numin s', 'aria-label': 'y' });
-        const add = el('button', { class: 'btn small', type: 'button', onclick: () => { const a = parseNum(kx.value), b = parseNum(ky.value); if (a == null || b == null) return; const k = a + ',' + b; if (!resp.pts.some(p => p.join(',') === k)) resp.pts.push([a, b]); draw(); changed(); kx.value = ky.value = ''; } }, 'Add point');
-        const clr = el('button', { class: 'btn small ghost', type: 'button', onclick: () => { resp.pts = []; draw(); changed(); } }, 'Clear all');
-        W.append(box, signs(el('div', { class: 'numrow' }, el('span', {}, 'Or type: x ='), kx, el('span', {}, 'y ='), ky, add, clr)));
+        const add = el('button', { class: 'btn small', type: 'button', onclick: () => { const a = parseNum(kx.value), b = parseNum(ky.value); if (a == null || b == null) return; const k = a + ',' + b; if (!resp.pts.some(p => p.join(',') === k)) resp.pts.push(last = [a, b]); draw(); changed(); kx.value = ky.value = ''; } }, 'Add point');
+        const clr = el('button', { class: 'btn small ghost', type: 'button', onclick: () => { resp.pts = []; last = null; draw(); changed(); } }, 'Clear all');
+        W.append(box, bar || '', signs(el('div', { class: 'numrow' }, el('span', {}, 'Or type: x ='), kx, el('span', {}, 'y ='), ky, add, clr)));
         draw();
         if (q.follow) {
           const f = q.follow, fl = el('div', { class: 'opts' }); W.append(el('p', { class: 'qp' }, f.prompt), fl);
@@ -375,19 +394,19 @@
   function listenDeck(o) {
     const root = el('section', { class: 'lstn', 'aria-label': 'Listening' });
     const btnL = (n, t) => [pic(n, 30), el('span', {}, t)];
-    const on = v => { root.classList.toggle('on', v); pb.replaceChildren(...btnL(v ? 'sympause' : 'play', v ? 'Pause' : (o.label || 'Listen'))); pb.setAttribute('aria-pressed', String(v)); if (!v) time.textContent = ''; };
+    const on = (v, wait) => { root.classList.toggle('on', v); root.classList.toggle('wait', !!wait); pb.replaceChildren(...btnL(v ? wait ? 'hourglass' : 'sympause' : 'play', v ? wait ? 'Loading…' : 'Pause' : (o.label || 'Listen'))); pb.setAttribute('aria-pressed', String(v)); if (!v) time.textContent = ''; };
     const fmt = x => Math.floor(x / 60) + ':' + String(Math.floor(x % 60)).padStart(2, '0');
     const time = el('span', { class: 'lstn-time', 'aria-hidden': 'true' });
-    const stopAll = () => { if (window.Primary) Primary.stop(); else if ('speechSynthesis' in window) speechSynthesis.cancel(); on(false); };
-    let heard = 0;   // a recording that never starts (no network, not signed in) must not leave the panel 'playing'
-    const sorry = el('div', { role: 'status' });   // … and the panel says why
-    const go = rate => { if (root.classList.contains('on')) return stopAll(); if (o.allow && !o.allow()) return; on(true); sorry.replaceChildren(); const n = heard;
-      Promise.resolve(o.play(rate)).then(r => { if (r === 'spoken-end' || r === false) on(false); if (r === false) sorry.append(window.Primary.missed(o.key)); }); if (o.key) setTimeout(() => { if (heard === n) on(false); }, 6000); };
+    const stopAll = () => { if (window.Primary) Primary[o.allow ? 'stop' : 'pause'](); else if ('speechSynthesis' in window) speechSynthesis.cancel(); on(false); };   // allow: the exam room counts its plays, a recording stopped there begins again
+    const sorry = el('div', { role: 'status' });   // a recording that does not start (no network, not signed in): the panel says why
+    // the panel says that it loads until the first sound is there (SOUND-WAIT-01); a recording that never comes is given up in Primary.play
+    const go = rate => { if (root.classList.contains('on')) return stopAll(); if (o.allow && !o.allow()) return; on(true, !!o.key); sorry.replaceChildren();
+      Promise.resolve(o.play(rate)).then(r => { if (r === 'spoken-end' || r === false) on(false); if (r === false) sorry.replaceChildren(window.Primary.missed(o.key)); }); };
     const pb = el('button', { type: 'button', class: 'lstn-play listen', onclick: () => go(1) }, ...btnL('play', o.label || 'Listen'));
     const slow = o.noSlow ? null : el('button', { type: 'button', class: 'lstn-slow', onclick: () => go(o.slowRate || 0.75) }, ...btnL('tortoise', 'Slowly'));
     const wave = el('div', { class: 'lstn-wave', 'aria-hidden': 'true' }, ...Array.from({ length: 18 }, (_, i) => el('i', { style: `animation-delay:${(i * 0.07).toFixed(2)}s;height:${[30, 55, 80, 45, 95, 60, 35, 70, 100, 50, 75, 40, 90, 55, 30, 65, 85, 45][i]}%` })));
     if (o.key) {   // the book recording: follow its playing state
-      const h = e => { const d = e.detail; if (d.key !== o.key) { if (d.state === 'play') on(false); return; } heard++; if (d.state === 'play') on(true); else if (d.state === 'end') on(false); else if (d.d) time.textContent = fmt(d.t) + ' / ' + fmt(d.d); };
+      const h = e => { const d = e.detail; if (d.key !== o.key) { if (d.state === 'play') on(false); return; } if (d.state === 'play') on(true); else if (d.state === 'end') on(false); else if (d.d) time.textContent = fmt(d.t) + ' / ' + fmt(d.d); };
       document.addEventListener('cam-audio', h); new MutationObserver((_, ob) => { if (!root.isConnected) { document.removeEventListener('cam-audio', h); ob.disconnect(); } }).observe(document.body, { childList: true, subtree: true });
     }
     const head = el('div', { class: 'lstn-top' }, el('span', { class: 'lstn-art' }, pic('headphones', 72)),
@@ -561,7 +580,7 @@
     host.append(el('div', { class: 'qhead2' }, el('div', { class: 'qnum' }, el('span', { class: 'qn' }, o.num ? String(o.num) : '🎧'), el('span', {}, el('b', {}, 'Listen and repeat'), el('small', {}, ` · ${S.length} parts`))),
       el('div', { class: 'qchips' }, el('span', { class: 'qkind' }, '🎧 Listen · 🎤 Repeat'))), el('p', { class: 'qp' }, q.prompt));
     const list = el('div'); host.append(list);
-    const done = () => { rec.done = true; const n = rec.comp.filter(Boolean).length; rec.ok = n === S.length; rec.score = n / S.length; rec.tries = 1;
+    const done = () => { rec.done = true; const n = rec.comp.filter(Boolean).length; rec.ok = n === S.length; rec.score = n / S.length; rec.tries = 1; o.onCheck && o.onCheck({ ok: rec.ok, frac: rec.score, fb: [], answered: true, try: rec.hinted ? 2 : 1 }, rec);   // written down like every other answer: a lesson that ended with it was in no letter of the day (REPEAT-LOG-01); not as right first time where a part needed its hint (REPEAT-TRY-01)
       o.save && o.save(rec); o.onDone && o.onDone(rec);
       list.append(el('div', { class: 'fb ok' }, fbHead('ok', `Finished: you understood ${n} of ${S.length} parts`, `You recorded yourself in ${rec.spoke.filter(Boolean).length} of ${S.length} parts.`))); };
     const part = i => {
@@ -571,16 +590,16 @@
       const recArea = el('div', { class: 'btnrow', hidden: !heard });
       const listen = listenDeck({ key: g.audio, part: `Part ${i + 1} of ${S.length}`, pics: g.pics, play: r => { const p = play(g.audio, g.text, r); if (!heard) { heard = true; words.hidden = false; recArea.hidden = false; } return p; } });
       // recording: MediaRecorder when allowed; otherwise the learner says it aloud and taps "I said it"
-      const mine = el('button', { type: 'button', class: 'btn small', hidden: true, onclick: () => { if (url) new Audio(url).play().catch(() => { }); } }, '▶ Hear yourself');
+      const mine = el('button', { type: 'button', class: 'btn small', hidden: true, onclick: () => play(url) }, '▶ Hear yourself');
       const said = el('button', { type: 'button', class: 'btn small ghost', onclick: () => { rec.spoke[i] = rec.spoke[i] || 'said'; said.textContent = '✓ I said it'; o.save && o.save(rec); } }, '🗣 I said it aloud');
       const micMsg = el('small', { class: 'muted' });
-      let mr = null;
+      let taping = false;
       const recBtn = el('button', { type: 'button', class: 'btn small', onclick: async () => {
-        if (mr && mr.state === 'recording') { mr.stop(); return; }
-        try { const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); const chunks = []; mr = new MediaRecorder(stream);
-          mr.ondataavailable = e => chunks.push(e.data); mr.onstop = () => { stream.getTracks().forEach(t => t.stop()); url = URL.createObjectURL(new Blob(chunks, { type: mr.mimeType || 'audio/webm' })); mine.hidden = false; recBtn.textContent = '🔁 Record again'; rec.spoke[i] = 'rec'; o.save && o.save(rec); new Audio(url).play().catch(() => { }); };
-          mr.start(); recBtn.textContent = '⏹ Stop'; setTimeout(() => { if (mr && mr.state === 'recording') mr.stop(); }, 15000);
-        } catch (e) { recBtn.remove(); micMsg.textContent = 'No microphone allowed – that is fine: say the words aloud, then tap “I said it aloud”.'; }
+        if (taping) return Primary.hearStop();
+        taping = true; const h = await Primary.hear(15000, () => { recBtn.textContent = '⏹ Stop'; }, 'only'); taping = false;
+        if (h.err && h.err !== 'cut') { recBtn.remove(); micMsg.textContent = 'No microphone allowed – that is fine: say the words aloud, then tap “I said it aloud”.'; return; }
+        if (h.url) { url = h.url; mine.hidden = false; rec.spoke[i] = 'rec'; o.save && o.save(rec); play(url); }
+        recBtn.textContent = url ? '🔁 Record again' : '🎤 Record yourself';
       } }, '🎤 Record yourself');
       if (canRec) recArea.append(recBtn, mine); else micMsg.textContent = 'No microphone on this device – say the words aloud, then tap “I said it aloud”.';
       recArea.append(said, micMsg);
@@ -590,7 +609,7 @@
       const chk = el('button', { type: 'button', class: 'btn', onclick: () => {
         if (!heard) { fb.className = 'fb warn'; fb.textContent = 'Listen first.'; return; }
         const v = inp.value; if (!v.trim()) { fb.className = 'fb warn'; fb.textContent = 'Type your answer in the box.'; return; }
-        tries++; rec.ans[i] = v; const ok = typedOk(v, g.accept, true);
+        tries++; rec.ans[i] = v; if (tries > 1) rec.hinted = true; const ok = typedOk(v, g.accept, true);
         if (window.Sfx) Sfx.play(ok ? (tries > 1 ? 'sua-dung' : 'dung') : 'sai');
         if (ok || tries >= 2) { rec.comp[i] = ok; chk.remove(); inp.disabled = true; next.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'guide'); fb.replaceChildren(el('b', {}, ok ? (tries === 1 ? '✓ Right first time' : '✓ Right after a hint') : '💡 The answer: ' + g.accept.find(a => a[0] !== '/')), ...(g.why ? [en('p', {}, g.why)] : [])); }
         else { fb.className = 'fb bad'; fb.replaceChildren(el('b', {}, 'Not quite – one more try.'), (g.hint ? en : el)('p', {}, g.hint || 'Listen again and look at the words.')); }
@@ -619,8 +638,8 @@
     const CE = window.CamEmoji, m = CE && String(e).match(CE.RE), names = m && m.map(CE.name);
     if (names && names.every(n => n && Art.has(n)) && !String(e).replace(CE.RE, '').trim()) { sp.classList.add('drawn'); if (names.length > 1) sp.classList.add('n' + Math.min(names.length, 3)); sp.innerHTML = names.map(n => Art.svg(n, names.length > 1 ? 80 : 120)).join(''); return sp; }
     sp.textContent = e; return sp; }
-  // resolves 'spoken-end' when the browser voice has finished (a listening panel then stops its wave)
-  function speak(t) { return new Promise(res => { try { const ss = window.speechSynthesis; if (!ss) return res('spoken-end'); ss.cancel(); const u = new SpeechSynthesisUtterance(String(t).replace(/\*\*/g, '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ')); u.lang = 'en-GB'; u.rate = 0.82; const v = ss.getVoices().find(x => /en-GB/i.test(x.lang)); if (v) u.voice = v; u.onend = u.onerror = () => res('spoken-end'); ss.speak(u); } catch (e) { res('spoken-end'); } }); }
+  // resolves 'spoken-end' when the browser voice has finished (a listening panel then stops its wave), false when this device has said nothing (NO-SOUND-01)
+  function speak(t) { return new Promise(res => { let said = false; const end = () => res(said ? 'spoken-end' : false); try { const ss = window.speechSynthesis; if (!ss) return end(); ss.cancel(); const u = new SpeechSynthesisUtterance(String(t).replace(/\*\*/g, '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ')); u.lang = 'en-GB'; u.rate = 0.82; const v = ss.getVoices().find(x => /en-GB/i.test(x.lang)); if (v) u.voice = v; u.onstart = () => { said = true; }; u.onend = u.onerror = end; ss.speak(u); setTimeout(() => said || end(), 4000); } catch (e) { end(); } }); }
   // the "Check my working" button: take or choose a photo, shrink it, send it, show the teacher-style reply under the question
   const WMSG = { plan: 'Checking your working from a photo is part of the 1-year plan.', limit: 'You have used today’s photo checks. Try again tomorrow.', off: 'Photo checks are not switched on yet.', consent: 'Photos are switched off. A parent can allow them in Settings.', busy: 'The photo could not be read right now. Please try again.' };
   function shrink(file) { return new Promise((ok, no) => { const im = new Image(), u = URL.createObjectURL(file);
@@ -640,5 +659,5 @@
       out.replaceChildren(el('img', { src: img, alt: 'Your working' }), el('div', {}, el('b', {}, 'Tutor Camday’s note'), el('p', {}, r && r.via === 'ai' ? r.feedback : WMSG[r && r.reason] || WMSG.busy))); };
     btn.extra = [pick, out]; return btn;
   }
-  window.QE = { figure: fig => figureBox(fig.kind, fig).box, contextBox, speak, showIds: false, aiMark: null, working: null, lastWrong: null, picStrip, listenDeck, el, en, setTxt, esc, grade, renderBody, practice, sentences, numbered, chose, answerText, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable };
+  window.QE = { figure: fig => figureBox(fig.kind, fig).box, contextBox, speak, showIds: false, aiMark: null, working: null, lastWrong: null, picStrip, listenDeck, el, en, setTxt, esc, grade, renderBody, practice, sentences, numbered, chose, answerText, whole, unfinished, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable };
 })();

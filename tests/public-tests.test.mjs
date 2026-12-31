@@ -1,7 +1,7 @@
 // Unit Tests that anyone can download never carry an answer, at any depth (ESL Stage 9 Unit 1 once held eight answers inside a skill label: ESL-LEAK-01).
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import { createRequire } from 'node:module'; import { lessonText } from '../tools/esl_apply.mjs';
 const Core = createRequire(import.meta.url)('../shared/grade-core.js');
-const DIR = new URL('../web/content/', import.meta.url), SAFE = new Set('audio bare caption cols ctx data diff e fixed frame head id items label lefts lhs lines listen max min minWords mode n obj options part pic pics pic prompt pts rights rows blank l say scene sec sentences set show skill step t tap teacher text title type unit units vars x y'.split(' '));
+const DIR = new URL('../web/content/', import.meta.url), SAFE = new Set('audio bare caption cols ctx data diff e fixed frame head id items label lefts lhs lines listen max min minWords mode move n obj options part pic pics pic prompt pts rights rows blank l say scene sec sentences set show skill step t tap teacher text title type unit units vars x y'.split(' '));
 const unsafe = (x, at = '') => Array.isArray(x) ? x.flatMap(v => unsafe(v, at)) : x && typeof x === 'object' ? Object.entries(x).flatMap(([k, v]) => [...(SAFE.has(k) ? [] : [at + k]), ...unsafe(v, at + k + '.')]) : [];
 test('no public Unit Test question holds a key, a reason or a model answer', () => {
   let n = 0; const bad = [];
@@ -74,4 +74,16 @@ test('a bar picture beside a multiplier does not show the change it asks for', (
   const bad = []; let n = 0; for (const f of fs.readdirSync(DIR).filter(f => /^stage1\d-unit\d+\.json$/.test(f))) { const T = JSON.parse(fs.readFileSync(new URL(f, DIR), 'utf8')).tests || {};
     for (const k of ['A', 'B']) for (const q of T[k] || []) if (q.fig && q.fig.kind === 'bars' && /multipl\w+ (a value |an amount )?by [01]\.\d|is multiplied by/i.test(q.prompt)) { n++; if (q.fig.rows.some(r => r.segs.some(g => /^[−+-]/.test(g.t)))) bad.push(q.id); } }
   assert.ok(n >= 5, 'questions found: ' + n); assert.deepEqual(bad, []);
+});
+// three tables to sort had lost one of the choices that their question names (CLASS-ONE-01)
+test('every course: a table to sort offers two choices or more', () => {
+  let n = 0; const bad = [], walk = x => { if (Array.isArray(x)) return x.forEach(walk); if (!x || typeof x !== 'object') return; if (x.type === 'grid' && x.mode === 'classify') { n++; if (new Set(x.cols).size < 2) bad.push(x.id); } Object.values(x).forEach(walk); };
+  for (const f of fs.readdirSync(DIR).filter(f => /^stage\d+-unit\d+\.json$/.test(f))) walk(JSON.parse(fs.readFileSync(new URL(f, DIR), 'utf8')));
+  assert.ok(n > 500, 'tables found: ' + n); assert.deepEqual(bad, []);
+});
+test('a graph task of a Unit Test can be done by touch: a press moves a point to every number of its table (GRAPH-PAPER-MOVE-01)', () => {
+  let n = 0;
+  for (const f of fs.readdirSync(DIR).filter(f => /^stage\d+-unit\d+\.json$/.test(f))) for (const q of Object.values(JSON.parse(fs.readFileSync(new URL(f, DIR), 'utf8')).tests || {}).flat()) if (q.type === 'graph' && q.data) { n++;
+    const at = q.data.rows.flatMap(r => r.slice(1)).map(v => (Number(v) - q.y.min)), d = Core.between(q)[1] || q.y.step; assert.ok(at.every(v => Math.abs(v / d - Math.round(v / d)) < 1e-9), `${q.id}: ${at} by ${d}`); }
+  assert.ok(n > 3, 'found: ' + n);
 });

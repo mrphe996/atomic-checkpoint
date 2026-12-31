@@ -135,7 +135,7 @@
       async function loadQs() {
         const k = Number(subj.value), n = Number(unit.value); ctTitle.value = ctTitle.value || `Unit ${n} class test`; ctList.replaceChildren(el('p', { class: 'muted' }, 'Loading the questions…'));
         let u; try { u = await fetch(`content/${unitKey(k, n)}.json`).then(r => r.json()); } catch (x) { ctList.replaceChildren(el('p', { class: 'err' }, 'The questions could not load. Try again.')); return; }
-        const qs = (u.sections || []).flatMap(sc => ['req', 'prac', 'adv'].flatMap(lv => (sc[lv] || []).map(q => ({ q, sid: sc.id, lv }))));
+        const qs = (u.sections || []).flatMap(sc => ['req', 'prac', 'adv'].flatMap(lv => (sc[lv] || []).filter(q => !StudyCore.oneAnswer(q)).map(q => ({ q, sid: sc.id, lv }))));   // "say it" and "spell it" of English 1–2 need the tap room
         const upd = () => { const on = ctList.querySelectorAll('input:checked').length; if (on) ctErr.hidden = true; ctCount.textContent = String(on); ctList.querySelectorAll('input:not(:checked)').forEach(b => { b.disabled = on >= 30; }); };
         ctList.replaceChildren(...qs.map(({ q, sid, lv }, i) => el('label', { class: 'ctq' }, el('input', { type: 'checkbox', value: q.id, onchange: upd }),
           el('span', {}, el('small', { class: 'muted' }, `${sid} · ${LVL[lv]}`), el('br'), String(q.prompt || '').replace(/\s+/g, ' ').slice(0, 140)))));

@@ -4,6 +4,7 @@
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.ExamTools = factory();
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
   /* ---- calculator: + − × ÷, brackets, negatives, powers (^, ²), √, %, standard form (E), sin/cos/tan in degrees, Ans.
      No equation solving. x% = x ÷ 100. Throws Error('Syntax ERROR' | 'Math ERROR'). */
   function calc(src, ans = 0) {

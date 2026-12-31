@@ -4,7 +4,7 @@
 //   { action: 'state', learnerId, unit }                     → { done: [{ form, qid, ok }], solutions: { qid: {answer, reason} } }
 // The first answer to each question is the one recorded. A paper that has been practised can no longer be sat as a timed
 // paper (submit-test.js refuses it), so the solutions seen here never help a timed score.
-import { send, readJson, getUser, db, loadPack, ownsLearner, billingOn, G } from './_lib/supa.js';
+import { send, readJson, getUser, db, loadPack, ownsLearner, billingOn, G, Rules } from './_lib/supa.js';
 
 export const isChallenge = unit => /^ch-[a-z]+$/.test(String(unit));
 
@@ -38,8 +38,7 @@ export async function handle(req, f = fetch) {
   }
   if (action !== 'check') return [400, { error: 'bad_request' }];
   if (billingOn()) {   // courses are bought once: the Maths Challenge needs at least one open course
-    const e = await db(`enrolments?learner_id=eq.${learnerId}&status=eq.active&select=stage&limit=1`, {}, f);
-    if (!e || !e.length) return [402, { error: 'not_enrolled' }];
+    if (!(await db(`enrolments?learner_id=eq.${learnerId}&select=status,expires_at`, {}, f) || []).some(Rules.running)) return [402, { error: 'not_enrolled' }];
   }
   const hit = byId[qid]; if (!hit || hit.form !== form) return [400, { error: 'wrong_question' }];
   if (answer == null || JSON.stringify(answer).length > 500) return [400, { error: 'bad_request' }];

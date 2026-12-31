@@ -22,6 +22,7 @@
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./grade-core.js'));
   else root.PaperCore = factory(root.GradeCore);
 })(typeof self !== 'undefined' ? self : this, function (G) {
+  'use strict';
   const TYPES = ['short', 'cloze', 'explain', 'table', 'graph', 'order', 'steps', 'expr', 'para', 'mcq'];   // all answers written or placed: no choices, no drop-downs; only the English papers of Checkpoint (ids cp…) have choices, like the real test
   const SPEC = { table: ['head', 'rows'], graph: ['x', 'y', 'plot'], order: ['items'], steps: ['answer'], expr: ['expr'] };   // fields each spec must have
   const PART_KEYS = ['img', 'text', 'gap', 'accept', 'point', 'need', 'model', 'answer', 'reason', 'lines', 'strict', 'spec', 'topic', 'skip', 'words', 'opt'];

@@ -1,7 +1,7 @@
 """Parent reports in the app (preview mode): placement result e-mail, Fix-the-gaps card and practice, exam estimate card, weekly-report switch, unsubscribe page."""
 import os, sys, json, datetime
 from playwright.sync_api import sync_playwright
-from family_help import account, permissions, child_yes
+from family_help import account, permissions, child_yes, run_quiz
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 with sync_playwright() as p:
@@ -11,9 +11,7 @@ with sync_playwright() as p:
     account(pg, 'Minh Tran', 'rep1@example.com', 'parent'); pg.fill('#suChild', 'Minh')
     pg.select_option('#suYear', str(datetime.date.today().year - 10)); pg.select_option('#suGrade', index=3); pg.fill('#suSchool', 'Test School'); pg.click('#suNext2'); pg.wait_for_selector('.su-stage')
     pg.click('.su-stage[data-stage="5"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip')
-    pg.click('[data-pl="4"]'); pg.wait_for_selector('#plNext', timeout=20000)
-    n = int(pg.inner_text('.plbox h1').split(' of ')[1])
-    for _ in range(n): pg.click('#plNext')   # no answers: every unit below 60%
+    run_quiz(pg, 4)   # wrong answers: every unit below 60%
     pg.wait_for_selector('#plScore'); pg.click('#plGo'); permissions(pg)
     pg.click('.su-plan[data-plan="5"]'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'"); child_yes(pg); pg.wait_for_timeout(1200)
     out = pg.evaluate("JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k=>/^atomic\\.v2$/.test(k)))||'{}').outbox||[]")

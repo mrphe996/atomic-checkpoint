@@ -23,7 +23,7 @@ def scenes():
 
 
 SCENES = scenes()
-EXACT = json.load(open(os.path.join(ROOT, 'content/authoring/maths_figs/practice79.json'), encoding='utf8'))   # Practice of Maths 7-9: diagrams drawn from the numbers in the question
+EXACT = json.load(open(os.path.join(ROOT, 'content/authoring/maths_figs/practice79.json'), encoding='utf8'))   # Practice of Maths 7-9 (and four letters of Maths 3): diagrams drawn from the numbers in the question
 
 
 def one_icon(f): return isinstance(f, dict) and f.get('kind') == 'sciCards' and len(f.get('cards') or []) == 1

@@ -11,6 +11,7 @@ const fake = async (url, o = {}) => {
   if (url.startsWith('https://api.resend.com')) { const m = JSON.parse(o.body), r = resend(m, mails.length); if (r.status < 400) mails.push(m); return reply(r.body || {}, r.status, r.headers); }
   if (url.startsWith('https://x.dev/content/')) { const p = packs[url.slice(22, -5)]; return p ? reply(p) : reply({}, 404); }
   const u = new URL(url), table = u.pathname.split('/').pop(); asked.push(table);
+  if (table === 'events' && u.searchParams.getAll('at').join().startsWith('gt.') && u.searchParams.getAll('at').length === 1) return reply([]);   // nothing was done after the last minute of the letter
   if (table !== 'email_outbox') return reply(tables[table]);
   const id = Number((/^eq\.(\d+)/.exec(u.searchParams.get('id')) || [])[1]);
   if (!o.method) return reply(rows.filter(r => r.status === 'queued').slice(0, 20));
@@ -64,6 +65,64 @@ await t('more practice in a lesson finished last week does not finish it again; 
   const all = { video: { 1.1: { completed: true }, 1.2: { completed: true }, 1.3: { completed: true } }, items: done('m4u01s1r01', 'm4u01s2r01', 'm4u01s2r02', 'm4u01s2r03', 'm4u01s3r01', 'm4u01s3r02') }, o = { events: [ans('m4u01s2p01', true)], states: { 'stage14-unit01': all }, packs: { 'stage14-unit01': PACK } };
   const d = dayFacts({ ...o, papers: [] }); assert.strictEqual(d.lessons[0].done, false); assert.strictEqual(d.lessons[0].left, 0); assert.deepStrictEqual(d.next, { test: 1 });
   assert.strictEqual(dayFacts({ ...o, papers: [], passed: ['stage14-unit01'] }).next, null);
+});
+await t('a required question done again in its own unit on a later day is practice: the lesson is not finished a second time', async () => {   // Codex, 30 Dec 2026 (DAY-AGAIN-01)
+  const U = 'stage14-unit01', state = { video: { 1.1: { completed: true }, 1.2: { completed: true } }, items: done('m4u01s1r01', 'm4u01s2r01', 'm4u01s2r02', 'm4u01s2r03') }, from = '2026-12-28T14:07:00Z', asks = [];
+  const day = (before, today, lang = 'en') => facts({ kind: 'daily_report', learner_id: 'L', data: { lang, name: 'An', site: 'https://x.dev', unsub: 'tok', day: '2026-12-29', from, until: '2026-12-29T14:07:00Z' } },
+    async p => { if (p.startsWith('events')) asks.push(decodeURIComponent(p)); return p.startsWith('events') ? (p.includes('at=gt.') ? (p.includes('at=lte.') ? today : []) : before) : p.startsWith('progress') ? [{ unit: U, state }] : []; }, async u => reply(u.includes('unit02') ? { ...PACK, sections: [] } : PACK));
+  const is = async (before, today) => (await day(before, today)).lessons.map(l => [l.id, l.done, l.left, l.q]);
+  assert.deepStrictEqual(await is([ans('m4u01s1r01', true)], [ans('m4u01s1r01', true)]), [['1.1', false, 0, 1]]);   // right last week, right again today
+  assert.deepStrictEqual(await is([ans('m4u01s1r01', false), ans('m4u01s1r01', false, 2)], [ans('m4u01s1r01', true)]), [['1.1', false, 0, 1]]);   // wrong twice, read the solution and went on; today from the first try again
+  assert.deepStrictEqual(await is([ans('m4u01s1r01', false), ans('m4u01s1r01', false, 2)], [ans('m4u01s1r01', true, 3)]), [['1.1', true, 0, 1]]);   // wrong twice and left there; today it goes on, and that finishes the lesson
+  assert.deepStrictEqual(await is([ans('m4u01s1r01', false)], [ans('m4u01s1r01', true, 2)]), [['1.1', true, 0, 1]]);
+  assert.deepStrictEqual(await is([], [ans('m4u01s1r01', true)]), [['1.1', true, 0, 1]]);
+  assert.deepStrictEqual(await is([ans('m4u01s2r01', true), ans('m4u01s2r02', true)], [ans('m4u01s2r01', true), ans('m4u01s2r03', true)]), [['1.2', true, 0, 2]]);   // one again, and the last one for the first time
+  assert.ok(asks.some(x => x.includes(`at=lte.${from}`) && x.includes('props->>q=in.(m4u01s1r01)')), asks.join('\n'));   // only the required questions of today are looked up
+  // answered outside its lesson: a review card, Target practice, "Fix the gaps". The lesson does not know about it: it finishes nothing, and it takes no completion away (Codex, 31 Dec 2026, DAY-APART-01)
+  const apart = (...a) => { const e = ans(...a); e.props.apart = 1; return e; }, X = 'm4u01s1r01', other = ans(X, true, 1, 'stage14-unit02');
+  for (const [before, today, finished] of [[[other], [ans(X, true)], true], [[apart(X, true)], [ans(X, true)], true], [[], [apart(X, true)], false], [[], [apart(X, true), ans(X, true)], true], [[ans(X, true)], [apart(X, true), ans(X, true)], false], [[other, ans(X, true)], [ans(X, true)], false], [[], [other], false], [[], [other, ans(X, true)], true]])
+    assert.deepStrictEqual(await is(before, today), [['1.1', finished, 0, 1]], JSON.stringify([before, today]));
+  for (const [lang, again] of [['en', /finish|complete/i], ['vi', /xong bài|hoàn thành bài/i]]) { const words = async before => { const m = view({ kind: 'daily_report', to_email: 'a@x.dev', data: await day(before, [ans('m4u01s1r01', true)], lang) }); return m.subject + '\n' + m.text; };
+    assert.match(await words([]), again); assert.doesNotMatch(await words([ans('m4u01s1r01', true)]), again); }
+});
+await t('two letters side by side: what is finished after the last minute of the first one stands in the second one only, also when the first one is made late or sent again', async () => {   // Codex, 31 Dec 2026 (DAY-CUT-01)
+  const U = 'stage14-unit01', CUT = Date.parse('2026-12-29T14:07:00Z'), iso = s => new Date(CUT + s * 1000).toISOString(), H = 3600, at = (s, e) => ({ at: iso(s), ...e }), X = 'm4u01s1r01';
+  const db = (log, made, saved, pace, n = 0) => async p => { const u = new URL('http://db/' + p), q = u.searchParams, all = k => q.getAll(k), t = u.pathname.slice(1), here = log.filter(e => Date.parse(e.at) <= CUT + (made + pace * n++) * 1000);   // what the database holds when the letter is made
+    if (t === 'progress') return [{ unit: U, state: saved(here) }]; if (t === 'attempts') return here.filter(e => e.paper).map(e => ({ unit: U, pct: 90, passed: true, finalised_at: e.at })); if (t !== 'events') return [];
+    const ids = k => { const m = /^in\.\((.*)\)$/.exec(q.get(k) || ''); return m && m[1].split(','); }, names = ids('name') || [String(q.get('name')).slice(3)], qs = ids('props->>q'), secs = ids('props->>sec');
+    return here.filter(e => names.includes(e.name) && all('at').every(b => (b.startsWith('gt.') ? e.at > new Date(b.slice(3)).toISOString() : e.at <= new Date(b.slice(4)).toISOString())) && (!qs || qs.includes(e.props.q)) && (!secs || secs.includes(e.props.sec))); };
+  const saved = here => ({ video: Object.fromEntries(['1.1', '1.2', '1.3'].filter(s => here.some(e => e.props && e.props.sec === s)).map(s => [s, { completed: true }])), items: done(...new Set(here.filter(e => e.name === 'answer' && !e.props.apart && (e.props.ok || e.props.try > 1)).map(e => e.props.q))) });
+  const letter = async (log, day, made, pace = 0) => { const d = await facts({ kind: 'daily_report', learner_id: 'L', data: { site: 'https://x.dev', from: iso((day - 1) * 24 * H), until: iso(day * 24 * H) } }, db(log, day * 24 * H + made, saved, pace), async () => reply(PACK)); return d && [d.lessons.filter(l => l.done).map(l => l.id).join(), d.lessons.map(l => l.left).join(), d.next && (d.next.id || 'test')]; };
+  const old = at(-30 * H, film('1.1')), last = at(3, ans(X, true)), other = at(-60, ans('m4u01s2r01', true));   // lesson 1.1: the film the day before, its last question three seconds after the cut
+  for (const made of [0, 15, 60, 40 * H]) { const log = [old, at(-90, ans('m4u01s1r01', false)), other, at(3, ans(X, true, 2))]; assert.deepStrictEqual(await letter(log, 0, made), ['', '1,2', '1.1'], `made ${made} s after the cut`); assert.deepStrictEqual(await letter(log, 1, made), ['1.1', '0', '1.2'], `the next one, made ${made} s after its cut`); }
+  for (const [name, log, first, second] of [
+    ['finished just before the cut, practised after it', [old, at(-5, ans(X, true)), at(4, ans(X, true))], ['1.1', '0', '1.2'], ['', '0', '1.2']],
+    ['wrong twice and gone on before the cut, from the first try again after it', [old, at(-9, ans(X, false)), at(-5, ans(X, false, 2)), at(4, ans(X, true))], ['1.1', '0', '1.2'], ['', '0', '1.2']],
+    ['a review card after the cut takes nothing away', [old, at(-5, ans(X, true)), at(4, { name: 'answer', props: { ...ans(X, true).props, apart: 1 } })], ['1.1', '0', '1.2'], ['', '0', '1.2']],
+    ['the film is the last thing, and it ends after the cut', [at(-9, ans(X, true)), at(6, film('1.1'))], ['', '0', '1.1'], ['1.1', '0', '1.2']],
+    ['the film seen to its end again after the cut (a second tab that did not know)', [old, at(-5, ans(X, true)), at(6, film('1.1'))], ['1.1', '0', '1.2'], ['', '0', '1.2']]])   // DAY-FILM-01
+    for (const made of [0, 15, 40 * H]) assert.deepStrictEqual([await letter(log, 0, made), await letter(log, 1, made)], [first, second], `${name}, made ${made} s after the cut`);
+  for (let x = 0.5; x < 12; x++) for (const [log, first, second] of [[[old, at(-90, ans('m4u01s1r01', false)), other, at(x, ans(X, true, 2))], ['', '1,2', '1.1'], ['1.1', '0', '1.2']], [[at(-9, ans(X, true)), at(x, film('1.1'))], ['', '0', '1.1'], ['1.1', '0', '1.2']]])
+    assert.deepStrictEqual([await letter(log, 0, 0, 1), await letter(log, 1, 0, 1)], [first, second], `the child goes on while the letter is made, a second for each reading: ${x} s after the cut`);   // DAY-CUT-RACE-01
+  const whole = [film('1.1'), film('1.2'), film('1.3'), ...['m4u01s1r01', 'm4u01s2r01', 'm4u01s2r02', 'm4u01s2r03', 'm4u01s3r01', 'm4u01s3r02'].map(q => ans(q, true))].map(e => at(-60, e));
+  assert.deepStrictEqual((await letter([...whole, at(5, { paper: 1 })], 0, 15))[2], 'test');   // the Unit Test is passed after the cut: in this letter it is still the next thing to do
+});
+await t('work of the evening before, after the last letter, is not called today\'s', async () => {   // DAY-EVE-01
+  const U = 'stage14-unit01', make = async (at, lang) => { const d = await facts({ kind: 'daily_report', learner_id: 'L', data: { lang, name: 'An', site: 'https://x.dev', unsub: 'tok', day: '2026-12-29', from: '2026-12-28T14:07:00Z', until: '2026-12-29T14:07:00Z' } },
+    async p => (p.startsWith('events') ? (p.includes('at=gt.') && p.includes('at=lte.') ? at.map(x => ({ at: x, ...ans('m4u01s1r01', true) })) : []) : p.startsWith('progress') ? [{ unit: U, state: { video: { 1.1: { completed: true } }, items: done('m4u01s1r01') } }] : []), async () => reply(PACK)); return view({ kind: 'daily_report', to_email: 'a@x.dev', data: d }); };
+  for (const [lang, today, eve] of [['vi', /hôm nay/i, /tối qua/i], ['en', /\btoday\b(?!’)/i, /yesterday evening/i]]) for (const [at, late] of [[['2026-12-28T15:00:00Z'], true], [['2026-12-28T15:00:00Z', '2026-12-29T09:00:00Z'], false], [['2026-12-29T09:00:00Z'], false]]) {   // 22:00 the day before, 16:00 on the day
+    const m = await make(at, lang), x = m.subject + '\n' + m.text; assert.match(x, late ? eve : today); assert.doesNotMatch(x, late ? today : eve); }
+});
+await t('a Unit Test that waits for its marker is not the next thing to do', async () => {   // DAY-WAIT-01
+  const U = 'stage14-unit01', state = { video: { 1.1: { completed: true }, 1.2: { completed: true }, 1.3: { completed: true } }, items: done('m4u01s1r01', 'm4u01s2r01', 'm4u01s2r02', 'm4u01s2r03', 'm4u01s3r01', 'm4u01s3r02') };
+  const next = async at => (await facts({ kind: 'daily_report', learner_id: 'L', data: { site: 'https://x.dev', from: '2026-12-28T14:07:00Z', until: '2026-12-29T14:07:00Z' } }, async p => (p.startsWith('events') ? (p.includes('at=gt.') && p.includes('at=lte.') ? [ans('m4u01s2p01', true)] : []) : p.startsWith('progress') ? [{ unit: U, state }]
+    : p.startsWith('attempts') && !p.includes('status=eq.final') ? [{ unit: U, status: 'pending', pct: null, passed: null, created_at: at, finalised_at: null }] : []), async () => reply(PACK))).next;
+  assert.deepStrictEqual([await next('2026-12-29T10:00:00Z'), await next('2026-12-29T15:00:00Z')], [null, { test: 1 }]);   // handed in before, after the last minute of the letter
+});
+await t('nine lessons on one day: the finished one stays in the letter, also when it is the only one without a mistake', async () => {   // DAY-NINE-01
+  const P = { ...PACK, sections: Array.from({ length: 10 }, (_, i) => ({ id: `1.${i + 1}`, title: 'L', stops: [], req: [Q(`q${i + 1}`)], prac: [], adv: [] })) }, U = 'stage14-unit01';
+  const d = dayFacts({ events: [film('1.10'), ans('q10', true), ...P.sections.slice(0, 9).map((s, i) => ans(`q${i + 1}`, false))], states: { [U]: { video: { '1.10': { completed: true } }, items: done('q10') } }, packs: { [U]: P } });
+  assert.deepStrictEqual([d.lessons.filter(l => l.done).map(l => l.id), d.lessons.length], [['1.10'], 9]);
 });
 await t('a question that no lesson file has is counted and names no lesson; a film names its own', async () => {
   const day = packs => { const d = dayFacts({ events: [ans('m4u01s2r01', false), ans('bank-7', true), film('1.3')], states: {}, papers: [], packs }); return [d.answered, d.first, d.courses, d.lessons.map(l => l.id), d.fixes.map(f => f.id)]; };

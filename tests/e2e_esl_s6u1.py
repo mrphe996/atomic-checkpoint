@@ -59,6 +59,7 @@ with sync_playwright() as p:
                 seg.query_selector('text=Record yourself').click() if seg.query_selector('text=Record yourself') else None; pg.wait_for_timeout(400)
                 ok('No microphone' in seg.inner_text(), f'L3 {name}: with no microphone the learner is told to say it aloud and carry on')
             seg.query_selector('text=I said it aloud').click()
+            if k == 2: seg.query_selector('input.tin').fill('tomorrow'); seg.query_selector('button:text("Check")').click(); pg.wait_for_timeout(200)   # this part is right only at the second try
             seg.query_selector('input.tin').fill(ans); seg.query_selector('button:text("Check")').click(); pg.wait_for_timeout(200)
             if k == 1:  # reload mid-task: progress is kept
                 reload(pg); open_q(pg, '1.1', 'req', "q => q.type === 'repeat'")
@@ -67,6 +68,11 @@ with sync_playwright() as p:
             seg.query_selector('button.btn.primary').click(); pg.wait_for_timeout(250)
         txt = pg.inner_text('.qcard')
         ok('understood 4 of 4' in txt and 'recorded yourself in 4 of 4' in txt, f'L5 {name}: understanding and speaking are counted separately (4/4, 4/4)')
+        log = pg.evaluate("(q => JSON.parse(localStorage.getItem('atomic.v2')).events.filter(e => e.name === 'answer' && e.props.q === q).map(e => [e.props.ok, e.props.try]))(Core.sec('1.1').req.find(q => q.type === 'repeat').id)")
+        rec = pg.evaluate("(r => [r.ok, r.tries, r.score])(Core.cur().items[Core.sec('1.1').req.find(q => q.type === 'repeat').id])")
+        ok(log == [[True, 2]] and rec == [True, 1, 1], f'L6 {name}: it is written down once as answered, right after a second try where one part needed it: the letter of the day reads that ({log}); points and score as before ({rec})')   # REPEAT-LOG-01, REPEAT-TRY-01
+        pg.wait_for_timeout(700); box = pg.evaluate("(() => { const b = [...document.querySelectorAll('.qcard .fb')].find(x => x.textContent.includes('Finished')).getBoundingClientRect(); return [Math.round(b.top), Math.round(b.bottom), innerHeight]; })()")
+        ok(0 <= box[0] and box[1] <= box[2], f'L7 {name}: the words at the end are in sight, the page does not go back to the first part (from {box[0]} to {box[1]} of {box[2]} px)')   # REPEAT-END-01
         # --- a recording stops when the learner moves to another question or leaves the page
         open_q(pg, '1.1', 'req', "q => q.listen")
         pg.click('.qcard .audiobar .listen'); pg.wait_for_timeout(800)

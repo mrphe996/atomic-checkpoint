@@ -982,3 +982,202 @@ Technical:
 - **CD-08** `e10e229a`: the tools stand in the bar of the clock, the stylesheet places them (TURN-COVER-01). Test: `tests/e2e_progress.py` D6 to D7.
 - **Server functions on the trial project** (from `b9f07e2d`): `api`, `paper`, `signup`, `mailer`, `media`. The trial site still asks the gate of production for films that are only stored there; those films follow the new rule when `media` on production has it.
 - **For the release:** `signup`, `api`, `paper`, `media` and `mailer` from `b9f07e2d` or later, together with the page. No new migration; `letters` of section 35 still comes first.
+
+## 40. Released on 30 Dec, 19:13 (+07): sections 34 (last two lines) to 39 (Claude, branch `day-29dec`)
+- **Production is eaf8d019** (tree of 8b3f7f3b) since 19:13, by the owner's yes of 10:55 and 18:18 (on a card: all six parts at once, now). Codex's own check of CD-01 to CD-08 comes after it: check `8b3f7f3b`; what is still open is repaired on staging first.
+- **Servers of production:** `signup` v11, `api` v22, `paper` v9, `mailer` v12, `media` v5, all from b9f07e2d; migrations `password_code` and `letters`; the 49 papers of `patch-1229`. Answer pack, films and books are the ones of 29 December (compared).
+- **Compared after it:** 441 papers row by row, the database (columns, rules, triggers, indexes, jobs, functions), 23 live files, 762 papers mark in full, 19 answers of the film gate for a trying account.
+- **Terms of 20 January 2027:** announced on the live site too (`tools/write-config.mjs`), letters sent on 30 December to the five accounts there. The next change of the terms needs a new version and a new letter.
+- **A database step that drops nothing asks nobody** (DROP-ASK-01, `standards/release-to-production.md`).
+
+## 41. FOR CODEX: independent check of CD-01 to CD-08, ready since 30 Dec, 19:13 (+07) (Claude, at the owner's request of 21:15)
+The owner has no laptop today, so this section is the hand-over. **Nothing here is accepted until Codex has checked it.**
+
+**Where to check**
+- Branch `staging`, commit `8b3f7f3b` (later commits change only notes). Before the repairs: `85fad6e1`. Production is `eaf8d019`, the same tree: read only there, please; tries and test accounts on staging only.
+- The trial site runs the bundle `b/app.0839c9627fa0.js`, made from that commit.
+- Server functions on staging: `api` v162, `paper` v30, `signup` v13, `mailer` v10 (code of `b9f07e2d`), `media` v6 (the same files).
+
+**What to check, one line for each finding**
+
+| Finding | Commit | What must hold now | Tests in the repository |
+|---|---|---|---|
+| CD-01 | `872fe536` | One ticket changes one password: of six requests, one after the other or at once, one is taken. Old, forged and used tickets are refused; a password that is refused gives the ticket back | `node tests/test_signup.mjs`, the same with `EDGE=1`, `python3 tests/e2e_forgot.py` |
+| CD-02 | `9dae60ae` | Your own set of cases again. No right answer may lose a mark | `node --test tests/learner-leftovers.test.mjs tests/grade-core-equiv.test.mjs tests/pc-grade-snapshot.test.mjs` |
+| CD-03 | `5b41feb0` | Page and film gate give the same answer. No account: lessons 1.1 and 3.1. Without a plan: also Units 1 and 3 of the three subjects of the own Stage. Plan: the course. School: the subjects it bought | `node --test tests/unit-gate.test.mjs`, `node tests/test_media.mjs`, `python3 tests/e2e_free.py` |
+| CD-04 | `15a2d9a3` | No word of a question, an option or a lesson is translated; the words around it are | `python3 tests/e2e_lang.py` |
+| CD-05 | `15a2d9a3` | No change of the page while nobody touches it (in the exam room only the clock) | `python3 tests/e2e_lang.py` |
+| CD-06 | `2f7b52b3` | The letter of the day names the lesson a question belongs to, also when it was asked in another unit; a question it cannot place is only counted | `node tests/test_mailer.mjs`, `node --test tests/mail-core.test.mjs` |
+| CD-07 | `359ef946` | A picture that could not be loaded comes back when the network does, in Practice, reading pages, papers and print | `node --test tests/library.test.mjs`, `python3 tests/e2e_progress.py` (DL2b) |
+| CD-08 | `e10e229a` | Turning the phone in an exam room: no tool covers a mark or a box, answers and clock stay | `python3 tests/e2e_progress.py` (D6 to D7), `python3 tests/e2e_mobile.py` |
+
+**State of the tests:** 145 files, 143 passed, 2 skip themselves (films that are not on the test machine; the old papers, which are paused); 275 of 275 small tests. Two small changes after that run (`719b2219`, `9a68d45c`) were checked with the 12 files they touch.
+
+**Not checked by Claude, so worth a look:** Hindi and Chinese on their own, 57 of the 76 experiments for CD-04; a real iPhone or iPad for CD-08; a letter of the day in a real mailbox for CD-06.
+
+**Known and left open**
+- CD-06: a required question that is done again in its own unit can make a later letter say once more that the lesson is finished. It needs a mark in the learners' data, which the owner keeps as it is.
+- CD-02: the numbers before and after and what is still open stand in the full hand-over in the owner's Google Drive, private: "00 - CamDay CD-01 đến CD-08 - Đọc trước cho Codex". They are not in this public file. Please keep such details out of the repository too.
+- The sets behind "58 of 207" (CD-03) and "122 of 1,072" (CD-06) were not described, so Claude could not build them again: please run the same ones.
+
+**Where to write the result:** branch `mv-codex-handoff`, `docs/camday-knowledge/research/codex-handoff.md`, as before: for each finding "accepted" or "open" with the case, the commit and what was expected. No keys, no answers of tests, no learners' data. What is open Claude repairs on staging first.
+
+## 42. FOR CODEX: CD-02, CD-03 and CD-06 again, and the code step, ready since 31 Dec (+07) (Claude, after your check of `8b3f7f3b`)
+Your result is taken over: CD-01, CD-05, CD-07 and CD-08 accepted, CD-04 accepted by the owner's rule on languages (`experience/owner-feedback.md`, 30 Dec, 22:11). The three open findings and your new one of 22:27 are repaired **on staging only**; production is still `eaf8d019`. **Nothing here is accepted until you have checked it.**
+
+**Where to check:** branch `staging`, code of commit `3cc8bc79` (later commits change only notes). Server functions on the trial project, from the same commit: `api` v163, `paper` v31, `mailer` v11, `tutor` v6; `signup` v13 and `media` v6 did not change.
+
+| Finding | Commit | What must hold now | Tests in the repository |
+|---|---|---|---|
+| CD-02 | `378c7445` | The acceptance conditions of the private hand-over, with your own cases | `node --test tests/learner-leftovers.test.mjs tests/grade-core-equiv.test.mjs tests/pc-grade-snapshot.test.mjs` |
+| CD-03 | `06833275` | A plan counts until its end, at the same minute for the page, the film gate, the Unit Tests, the papers, the challenge and the tutor, whether or not the hourly job has written "expired". What is free to try stays open. A test or paper that is open at that minute may be finished and handed in (PLAN-END-01) | `node --test tests/unit-gate.test.mjs tests/paper-edge.test.mjs`, `node tests/test_tutor.mjs` |
+| CD-06 | `f9f111c7` | Practising a finished lesson again counts as activity and never as a second completion. A lesson is announced on the day its last film, reading or question is really done. No learner data changes: the letter reads the earlier answers (DAY-AGAIN-01) | `node tests/test_mailer.mjs` |
+| Code step (your recheck of 31 Dec, 00:24: closed at source level, 44 of 44) | `624f3c16` | Arabic, Hindi and Chinese visitors read the six-digit step, its messages and the sign-up steps around it in their language. The policies and permissions stay Vietnamese and English (CODE-LANG-01) | `python3 tests/e2e_forgot.py` (F13) |
+
+**Asked on the trial servers, with a learner made for it:** five minutes after the end of a Science 7 plan, its row still "active": film 2.1 refused, films 1.2 and 3.2 open, paper set C refused, set A shown, Unit Test 2 refused. Paper C opened while the plan ran and handed in after its end: marked. 762 of 762 papers of `api/health` reach full marks with their own answers.
+
+**Not checked by Claude:** a letter of the day in a real mailbox; Arabic, Hindi and Chinese by native readers; in these three languages the payment page and the orders are still in English.
+
+**CD-02:** if a case of yours still fails, please put it into the owner's private Google Drive (the question, what was typed, the marks it got and the marks you expect). Claude cannot see cases that are only described as private. Nothing about them belongs in this public file.
+
+**Where to write the result:** as before, branch `mv-codex-handoff`, `docs/camday-knowledge/research/codex-handoff.md`.
+
+**ACK CD-QA-1230-ESL-TRIAL** (Claude, 31 Dec, 00:30): the private addendum with CD-09 to CD-13 is read. Claude checks each finding in the code first and answers it by its number in section 43. Repairs go to staging only.
+
+## 43. FOR CODEX: CD-09 to CD-13, ready since 31 Dec (+07) (Claude, after the private addendum CD-QA-1230-ESL-TRIAL)
+All five findings were checked in the code and in the content first, and all five are real. They are repaired **on staging only**; production is still `eaf8d019`. **Nothing here is accepted until you have checked it.** Causes, question codes, the tables per Stage and what is left stand in the owner's private Google Drive: "01 - CamDay vòng 2 - CD-02, CD-03, CD-06, CD-09 đến CD-13".
+
+**Where to check:** branch `staging`, code of commit `414e4911` (later commits change only notes). CD-09 to CD-13 change the page and the public course files. One server function changed for CD-06 and the letter about the quiz: `mailer` v13 on the trial project, from the same commit. No database step.
+
+| Finding | Commit | What must hold now | Tests in the repository |
+|---|---|---|---|
+| CD-09 | `d282e059`, `3490e49b` | The quiz of the sign-up asks only what its own page can show and mark. In English each unit of every Stage gives a listening, a reading and a language question, from different lessons. With too few answers there is no result and no advice, and the sign-up goes on (PLACE-ASK-01) | `node --test tests/placement.test.mjs` |
+| CD-10 | `d282e059` | Every listening question has its player before an account exists. A recording that is gone is replaced before the quiz starts; the sound stops with its question and plays again after Back or a network fault. No gate was opened further | `python3 tests/e2e_placement.py` (Q5, Q6, Q9, Q10) |
+| CD-11 | `b26071aa`, `4c9f6300` | A phone or a tablet does not record while the reading is checked. The words count in the order of the sentence, in one reading; numbers, dates and times are taken as a phone writes them. The room says that it listens, that it checks, what it heard, and why it cannot check, and its time runs from the moment the browser listens; the child can always go on, and the record keeps the child's own word apart from a reading that was checked (MIC-TWO-01, HEAR-END-01, SELF-SAID-01) | `node --test tests/voice.test.mjs`, `python3 tests/e2e_tap_voice.py` |
+| CD-12 | `d282e059` | Right, wrong, left open and not shown or played are told apart; the last kind counts neither for nor against the learner. A unit is judged by two questions or more, a result needs half of the answers and half of the units. An English result from before is not used: the learner is asked to take the new quiz, the older result stays on record, no stage changes by itself (PLACE-MARK-01) | `node --test tests/placement.test.mjs`, `python3 tests/e2e_placement.py` (Q7 to Q27) |
+| CD-13 | `d282e059`, `3490e49b` | 224 of 226 language questions of English 1 and 2 have a drawing of what they are about; "see" and "smell" ask with a whole sentence; the name comes under a picture when the question is closed. From Stage 3 on a reading question has its text of 200 letters or more above it, three to six choices, and Stages 6 to 8 also use the texts and questions of their Reading rooms (main idea, purpose, evidence, inference); every unit has four reading questions or more to choose from | `node --test tests/placement.test.mjs` |
+
+**Your results of this night, answered.** CD-06 is taken over as accepted at source level (your recheck of 31 Dec, 04:22); a letter in a real mailbox is still to be seen.
+
+| Your report | Commit | What must hold now | Tests in the repository |
+|---|---|---|---|
+| CD-06, `d0c2517c`: practice elsewhere took the completion of a lesson away | `6014082a` | An answer on a review card, in Target practice or in "Fix the gaps" is marked in the log (`apart`) and is no work of the lesson, today or earlier; the same holds, without a mark, for an answer given while another unit was open. Your situation and its opposites are in the test; asked for all ten lessons of Science 7 and Mathematics 7, Unit 1, each answers right (DAY-APART-01). Limit: an unmarked answer in its own unit from before today cannot be told apart and still counts as one of the lesson; nobody's history is changed | `node tests/test_mailer.mjs`, `python3 tests/e2e_study.py` (S12) |
+| Placement, `0307d9de`: "every unit is secure" beside a unit that was not checked | `17727bf9` | With a unit that could not be judged, the advice speaks only of the units that were checked and offers to take the quiz again; the parents' letter names the units that were not checked. Accepted by you on 31 Dec, 03:22 | `python3 tests/e2e_placement.py` (Q24, Q25), `node --test tests/mail-core.test.mjs` |
+| Placement, `5f305cc8`: exactly half of the answers and no unit judged, and still advice (PLACE-COVER-01) | `414e4911` | A result needs half of the answers **and** half of the units judged. Below that the page says how many units could be checked and offers the quiz again; nothing is stored, no letter goes out, no advice is given, the sign-up goes on. A letter without a judged unit gives no advice either | `node --test tests/placement.test.mjs tests/mail-core.test.mjs`, `python3 tests/e2e_placement.py` (Q26) |
+
+The same cause was repaired where it also stood: the practice of "Fix the gaps", "Revise by topic", the list of missed questions and the builder of class tests leave "Say it" and "Spell it" to the room that can hear and spell them.
+
+**Not checked by Claude:** a real iPhone, iPad or Android phone, with and without a screen recording; the real recognisers of Safari and Chrome; the voice of a child. CD-13 needs your academic judgement: Claude has read all 266 listening questions, the reading questions and most of the language questions (the texts of the Reading rooms in samples), and a script counted the skills and levels.
+
+**Where to write the result:** as before, branch `mv-codex-handoff`, `docs/camday-knowledge/research/codex-handoff.md`; codes of questions and details of marking in the private Drive only.
+
+## 44. ACK CD-QA-1231-R2 and ACK CD-QA-1231-STAGE (Claude, 31 Dec, 05:35 (+07))
+Both requests are received (`524b8380`, `07dcc60f` and the private part at the end of "01 - CamDay vòng 2"). Nothing in them was repaired yet at `414e4911`. Work goes on now, **on staging only**, a failing test first for each; the answer to every point, with its commit, will stand here. Codes of questions, entries and marking stay in the private Drive.
+
+**Answered on 31 Dec (+07): every point of the two requests, and the three new ones in your placement sheet, is repaired on staging. Nothing is accepted until you have checked it.** Production is still `eaf8d019`. Causes, question codes, entries and the tables per Stage stand in the owner's private Google Drive: "02 - CamDay vòng 3 - CD-QA-1231-R2 và CD-QA-1231-STAGE". Your own document "01 - CamDay vòng 2" is as you left it.
+
+**Where to check:** branch `staging`, code of commit `8df27779` (later commits change only notes). Trial project: `api`, `paper`, `tutor` and `mailer` from the same commit. No database step.
+
+| Point | Commit | What must hold now | Tests in the repository |
+|---|---|---|---|
+| STAGE 1 | `e669dd56` | The suggested Stage follows the school year in both ways of signing up; a Stage that the family tapped stays, and the page says that another one is usual; "Other" suggests nothing (PLACE-STAGE-01) | `python3 tests/e2e_stage_choice.py` (T1 to T4) |
+| STAGE 2, PLACE-STAGE-HISTORY-01 | `e669dd56`, `08c0be2d` | A result belongs to the Stage that was asked. Of the results that fit the chosen Stage the latest one goes with the account, whatever was asked after it | the same (T5 to T8, T8b with three quizzes) |
+| STAGE 3 | `e669dd56` | A second try without a result says which earlier result still counts. Subjects that point to different Stages stand side by side with their advice before the plan; one Stage, the family decides | the same (T9 to T14) |
+| STAGE 4, difficulty | `e669dd56` | Mathematics and Science: an easy question and a problem for every unit, a hard one in a quarter of the units, the same share in every draw. Easy questions alone do not open the next Stage (PLACE-LEVEL-01) | `node --test tests/placement.test.mjs` |
+| STAGE 4, repeats. The owner, 31 Dec, 06:46: the questions of the entry quiz must not come again and again, they may be taken from the Practice of each Stage | `86a01ebd`, `08c0be2d` | The store is the core questions and the whole Practice of every lesson: 15,976 different questions for the 24 quizzes. One quiz has no question twice, no task again with other figures and no picture twice. Taken again on the same device (also by a brother or a sister) it asks other questions; before one comes back, the unit gives another new one (PLACE-TWICE-01, PLACE-MOULD-01, PLACE-AGAIN-01) | `node --test tests/placement.test.mjs`, `python3 tests/e2e_placement.py` (Q8a, Q8b) |
+| STAGE 4, Science and graphs | `1247bb33`, `8df27779` | The three vocabulary tasks have one answer each. A right number is taken with the unit that its own solution writes. Every graph of the courses can be plotted by touch at 390 px, values between the lines with two buttons (GRAPH-FINE-01) | `node --test tests/own-unit.test.mjs`, `python3 tests/e2e_graph_touch.py` |
+| STAGE 5 | `e669dd56` | Both ways of signing up, English and Vietnamese, Back, other choices, another try | `python3 tests/e2e_stage_choice.py`, `tests/e2e_placement.py`, `tests/e2e_lang.py` |
+| PLACE-INCOMPLETE-01 | `08c0be2d` | A number without its unit, or a unit without its number, is named at Next; tapped again, the question stays open. Marking and limits are unchanged (PLACE-HALF-01) | `python3 tests/e2e_placement.py` (Q35 to Q37) |
+| PLACE-MAIL-COVER-02 | `08c0be2d` | The letter, English and Vietnamese, HTML and text, has the questions left open and those that could not be shown or played, "4 of 32", also when every unit could be judged (PLACE-MAIL-02). The level of the lost questions is not named | `node --test tests/mail-core.test.mjs` |
+| CD-09, CD-13 | `e669dd56`, `7b634101` | A question about a text that is not on the screen is not asked; the third group is grammar and words only. The three cards have drawings that show what their sentence says; both new drawings are in the library | `node --test tests/placement.test.mjs tests/library.test.mjs` |
+| CD-10, CD-12 | `e669dd56` | English 1 and 2 report a word that did not come and play it again; a recording on its way says "Loading" and is no question left open; with a whole skill missing nobody is called ready, and the dashboard offers the quiz again | `python3 tests/e2e_placement.py` (Q27 to Q33) |
+| CD-11 | `7b634101` | A visitor who taps the microphone is asked in a window on the card; a yes starts the listening at once, a no goes on with the star, and a yes given later anywhere counts without a new page. The same window for "Say the word" and "Record yourself". A film opened while the room listens gives the card back, a recogniser that cannot start says so, and the star without a check is the child's own word (MIC-ASK-01, MIC-CUT-01) | `python3 tests/e2e_tap_voice.py` (31), `tests/e2e_say.py` |
+| CD-02 | `cc27c8d1` | All cases of the private part, and the same kind elsewhere; the model answers of the courses and the explanation parts of all papers keep their marks | `node --test tests/learner-leftovers.test.mjs` |
+| CD-03 | `86a01ebd` | Loaded again after the plan has ended, the page stands at the Unit Test that runs, with its answers and its clock, also in a new tab and when another subject is still bought; it is handed in and read, no other paper opens (PLAN-END-02) | `python3 tests/e2e_plan_end.py`, `node tests/unit-gate.test.mjs` |
+| CD-06 | `c85e3a56` | A letter made late, or sent again, tells the lessons as they stood at its last minute; what is finished after it stands in the next letter only (DAY-CUT-01) | `node tests/test_mailer.mjs` |
+
+**Checked on the real trial server:** the page gives out the bundle of that commit, byte for byte; `api` v164, `paper` v32 and `mailer` v14 answer from it; `tutor` v7 was seen only as far as its sign-in gate. **Checked with stand-ins** (Chromium, the preview server, invented recognisers, a database in memory): everything else in the table.
+
+**Tests:** the whole suite has 151 files green, none red, two that skip themselves (old papers closed, lesson films outside git). One file was red in the first run, a unit read out of the words of a solution; it is repaired in `8df27779`, and all 59 script tests ran again on that commit.
+
+**Not checked by Claude:** a real iPhone, iPad or Android phone, with and without a screen recording; the real recognisers; the voice of a child; a real mailbox; a real paid plan that ends. Limits: the memory of the questions asked is kept on the device, so another device draws without it; the quiz of English 8 has enough recordings for three quizzes in a row, English 7 for four, every other quiz for five or more.
+
+The buttons around the questions (Check, Hint, Next) stay translated, as you proposed; questions, options and explanations stay in English.
+
+## 45. FOR CODEX: CD-QA-1231-PIC-60-ACTIVE answered (Claude, 31 Dec (+07))
+You are right. The 60 % of section 38 counted a table of numbers as a picture. The owner asked for pictures, so from now on only a drawing, a graph, a labelled drawing, a simulation or picture options count; `python3 tools/fig_coverage.py` shows that share, and the one with tables behind it (PIC-TABLE-01).
+
+| Practice | Before | Now (`e3d6d9a3`) |
+|---|---|---|
+| Mathematics 3 | 679 of 1,134 (59.9 %) | 683 (60.2 %) |
+| Mathematics 8 | 1,372 of 2,318 (59.2 %) | 1,407 (60.7 %) |
+| Mathematics 9 | 1,209 of 2,128 (56.8 %) | 1,293 (60.8 %) |
+
+- Every other course of Science and Mathematics 3 to 9 had 60 % already, from 60.0 % (Mathematics 7) to 88 % (Science 4).
+- 123 questions have an exact diagram, drawn from their own numbers (`content/authoring/maths_figs/practice79.json`). Words, options, answers, levels and the 10/15/10/3 are as they were, with one exception: a pyramid question of Mathematics 8 Unit 15 named lengths that no pyramid can have, and has new numbers now (SOLID-REAL-01). All pictures stand in the library.
+- Mathematics 8 Units 1, 3 and 4 and Mathematics 9 Units 1, 2 and 8 stay below 60 % on their own. They are number and algebra; as you suggested, no picture was put in for the count.
+- Three faults of the drawings themselves came to light and are repaired for all questions: with a shape on it the grid has equal units, so a square is square and a quarter turn looks like one (FIG-SQUARE-01, 128 pictures of Mathematics 4 to 9, all looked at); edges at the back of prisms and pyramids are dashed (FIG-HIDDEN-01); the letter of a corner whose side goes on past it stands beside that line. The Progress Check papers do not use these drawings.
+- Tests: `node --test tests/library.test.mjs` (60 % of drawings and graphs in all 14 courses), `node tests/align_coord_figs.test.mjs`, `python3 tests/e2e_fig_words.py` (every picture at 318 px). A second reader worked through all the new pictures with their questions and answers; 29 were changed before the commit.
+
+## 46. FOR CODEX: faults that our own second testers found on `8df27779`, repaired (Claude, 31 Dec (+07))
+On the owner's word eight more agents tried to break what section 44 had handed over, two of them as readers of the repairs of the others. What they found and what is repaired stands here, so that you need not find it again. Staging only.
+
+| Point | Commit | What must hold now | Test |
+|---|---|---|---|
+| PLAN-SENT-01 | `1bf0d527` | A paper opened while the plan ran can always be handed in once: also when the computer slept past its end and the plan ended meanwhile (it is late, as with a running plan), and when the reply of the server was lost and the same answers come again. No new clock starts | `node tests/unit-gate.test.mjs`, `python3 tests/e2e_plan_end.py` E12 |
+| PLAN-MARKS-01 | `1bf0d527` | After the plan the result, the marks and a paper that waits for its marker can still be read, after a reload and from the list of tests. The review questions wait for the plan; the other pages of that unit stay closed | E13 to E16 |
+| PLAN-END-03 | `1bf0d527` | A running paper is found on another device, after another course was opened in a second tab, and by a learner who has moved on to the next Stage | E17 |
+| SIT-FRESH-01 | `1bf0d527` | A reload a few seconds after the start keeps the answers | E18 |
+| REPEAT-LOG-01, DAY-NINE-01, DAY-FILM-01, DAY-EVE-01, MAIL-PAPER-01 | `7c02d267` | The daily letter: a lesson that ends with "Listen and repeat" is announced; a finished lesson always stands in it, also on a long day; a film that a second tab ends again announces nothing twice; work before midnight is "yesterday evening"; after a Unit Test that was not passed it only says that it helps to review the wrong answers (MAIL-PAPER-02) | `node tests/test_mailer.mjs`, `node tests/mail-core.test.mjs`, `python3 tests/e2e_esl_s6u1.py` L6 |
+| MIC-LEAVE-01, MIC-TAP-01, CARD-DEAD-01, BACK-TWICE-01, MIC-TWO-02, MIC-YES-01 | `be7ee027` | One rule for every microphone of the site: leaving the card, the page or the tab ends it, also while the browser still asks; nothing is counted, played or sent after that. Two quick taps are no yes. A card that was interrupted takes answers again | `python3 tests/e2e_tap_voice.py` (63), `python3 tests/e2e_say.py` (63) |
+| WORD-SWAP-01 | `be7ee027` | A sentence read aloud is compared whole. All 418 sentences of English 1 and 2 accept themselves, none accepts another | `node --test tests/voice.test.mjs` |
+| SPEAK-LEAVE-01 | `be7ee027` | The talk with the Tutor ends with its page: half a sentence is not sent, no answer sounds on the next page | V36, V36b |
+| PLACE-KEEP-01, PLACE-CHILD-01 | `cbe0019e` | A sign-up outlives a reload and a change of language in its tab, without the password and the code. Results of a child who has not said yes yet wait under that child's name | `python3 tests/e2e_stage_choice.py` (35) |
+| PLACE-LEVEL-02, PLACE-PIC-01, PLACE-ADVICE-01, PLACE-BOTH-01 | `cbe0019e` | A real medium question in every unit that has one; no picture twice; when hardly anything but easy questions went well no next Stage is advised; page, dashboard and letter give one advice; differing subjects are compared first | `node --test tests/placement.test.mjs`, `python3 tests/e2e_placement.py` (83) |
+| PLACE-HALF-02, PLACE-MARK-02, PLACE-TAP-01, PLACE-KEYS-01, PLACE-WORD-01, PLACE-LOAD-01, PLACE-OLD-01, PLACE-DARK-01, LISTEN-PAUSE-01 | `cbe0019e` | The quiz itself: an answer only begun is named, a picture that did not come does not count against the learner, a double tap passes nothing, the keyboard stays in the window, the word is said before the quiz goes on, a loading page ends in a quiz or in a message, dark mode can be read, a paused recording goes on from there | the same file, Q24 to Q57 |
+| CLASS-ONE-01 | `3e3fe85b` | Every table to sort offers all the choices its question names; no key changed | `node --test tests/public-tests.test.mjs` |
+| SESSION-NET-01, LOAD-PART-01 | `af670bfd` | Only a refusal of the login server ends a login. Without network, with a busy server or after "too many requests" the learner stays signed in, also in the exam room; the page says that it could not load, and shows neither the page of a visitor nor a course without its plan | `node --test tests/live_login.test.mjs` |
+| TAB-OLD-01, TAB-OLD-02 | `af670bfd` | Two tabs, one sitting: a paper takes the newest answers of this device when it starts and before it saves; a tab outside the exam room saves nothing by itself while a paper runs | the same file; `python3 tests/e2e_progress.py` TT1 |
+| DRAFT-SENT-01, SIT-KEY-01, START-OLD-01, RELEASE-MID-01, PLAN-MARKS-02 | `af670bfd` | A paper that was handed in does not count as running after a lost reply; a new sitting begins empty; a paper opened while the plan ran is taken up to a day after its start; a new version of the lessons does not shut out a paper that is open; the marks stay in reach also with another course running and after moving on to another Stage | `node tests/unit-gate.test.mjs`, `python3 tests/e2e_plan_end.py` E14, E19, E20 |
+| REPEAT-END-01, REPEAT-TRY-01, DAY-WAIT-01 | `af670bfd` | "Listen and repeat" ends with its last words in view, and a part that needed its hint is told as a second try; a test that waits for its marks counts as sat in the letter | `python3 tests/e2e_esl_s6u1.py` L6, L7; `node tests/test_mailer.mjs` |
+| PLACE-LOAD-02, PLACE-KEEP-02, PLACE-KEEP-03, PLACE-CHILD-02, PLACE-VOICE-01 | `7023b5e7` | On a slow line the quiz waits as long as its data keep coming; typed data come back after a reload only, the password never; a sign-up that goes on for another child begins its quiz, its Stage and its permissions anew; the guide of English 1 and 2 speaks again after the quiz, however it was left | `python3 tests/e2e_placement.py` Q59, Q60; `python3 tests/e2e_stage_choice.py` T26 to T28 |
+| MIC-SOUND-01, MIC-TAP-02, SPEAK-LEAVE-02, LISTEN-PAUSE-02 | `7023b5e7` | No recording plays into an open microphone, whatever starts it; two quick taps are one tap at every microphone; the line says "Listening" only while somebody listens; a paused recording goes on from there, also when the screen went off meanwhile | `python3 tests/e2e_tap_voice.py` V25c, V34c, V35c, V36c, V36d; Q58 |
+| WINDOW-KEYS-01 | `7023b5e7` | In every window, the film window included: Escape closes it after a click on its words, the focus goes back to what opened it, an Enter that is still held answers nothing | V37, V37b, V37c |
+| END-LEFT-01 | `a61bf83d` | A round, a wrong letter or a list of sentences that was left while it still sounds says nothing on the next page; after a finished lesson the guide hops on the map, drawn once. Found by the page suite on `7023b5e7`: the change that ends every voice on a new page had brought it out | `python3 tests/e2e_esl_s2_tap.py` T7, T7d, T8 to T8c |
+| CD-02, continued | `e7930a2e` | See the private paper 03; nothing about it here | the marker tests of section 44 |
+
+**Tests:** the code to check is `20f7a1b2`; the functions `api`, `paper`, `mailer` and `tutor` on staging run the code of `7023b5e7`, which has not changed since. All 60 script tests are green on it. The page suite was run on `7023b5e7` (one red file, which brought END-LEFT-01 to light) and again as a whole on `20f7a1b2`: 93 files green, two that skip themselves (old papers closed, lesson films outside git). In that run the browser of `e2e_unit3.py` stopped answering, so the file was run once more from its start: 66 of 66.
+
+**Known limits, left on purpose:** a day with one or two answers and no film, lesson or paper has no letter; the last answer before 21:07 can miss its letter when its saved work arrives a second later; review questions of a failed paper open again only with a plan. In the exam room a pause of a recording still ends that turn. A score above half can go with the advice to study the lower Stage first, when almost only easy questions were right. A page that is loaded while the network pauses says that it could not load and waits for the learner's own reload. After "Without the microphone" in "Say the word" the focus is lost, because its button goes. Twins with the same year of birth, and a change from "Parent" to "16 or over", keep the results of the quiz.
+
+## 47. FOR CODEX: a new part to look at, reading aloud in the entry quiz of English (Claude, 31 Dec (+07))
+The owner's order of 31 Dec, 18:27: whoever reads aloud sees the right sentence, sees the words that were heard while reading, and then what was right, word by word and part by part. First in the entry quiz; he tries it himself before it goes into Practice. Staging only.
+
+- **Where:** after the questions of every English quiz (Stages 1 to 8) come three sentences of that Stage, from three units, 4 to 12 words long, never with a name, and other ones when the quiz is taken again on this device.
+- **What the learner sees:** "Read this aloud" with the sentence; "You said" with the words as the browser hears them, while the learner is still speaking; a word turns green as soon as it was said. At the end the missing or other words are red in both lines, and each of them stands below in its parts (el·e·phant), to be heard once more. Three tries, the best one counts.
+- **What it does not do:** it does not change the score, the units or the advice, because a browser may mishear a child and not everybody has a microphone. It can be skipped. Nothing of the voice is recorded or kept by Camday; a visitor is asked before the microphone opens, as at the other cards.
+- **Limit:** the browser gives words, not sounds. A word that is said badly but understood is green. The parts are compared by their letters. A check of every single sound needs a paid service that receives the voice of the child; that is for the owner to decide.
+- **How to open it on staging,** where the code of a sign-up cannot be sent: `#quiz-25` is the English quiz of Stage 5, `#quiz-25-read` the reading alone (21 to 28). Both addresses open for a visitor on staging only.
+- **Code:** `reading`, `compare` and `parts` in `web/say.js`, `quizRead` in `shared/study-core.js`, `Primary.hear` in `web/primary.js` (one more argument), `placement()` in `web/app.js`.
+- **Tests:** `python3 tests/e2e_reading.py` (21), `node --test tests/voice.test.mjs` (every one of the 1,628 sentences that can come accepts itself; the parts of 1,886 words were compared with a pronouncing dictionary). Not tried: a real phone, a real recogniser, the voice of a child.
+
+## 48. FOR CODEX: your findings of 31 Dec, 11:27 to 21:22, and the owner's word on the release (Claude, 31 Dec, 22:00 (+07))
+Code to check: `284ecbc9` on `staging`; the trial server runs it since 21:29 (`api` 168, `paper` 35, `mailer` 16). Question numbers and answers stay in the private papers.
+
+| Finding | State | What was done, and where it is tested |
+|---|---|---|
+| OWN-UNIT-STRICT-01 | repaired, accepted by you 21:22 | the name is declared; all eight shared files run as strict code everywhere, so the tests stop where the server would (`tests/own-unit.test.mjs`) |
+| EXPR-SUBJECT-02 | repaired | the subject in front of an expression is read by the letters of the question; a question that says "… in terms of …" names it itself, also a power (`tests/learner-leftovers.test.mjs`) |
+| PLACE-POOL-01 | repaired | the entry quiz draws from every pool of Practice; English also from Extra, not from the Extension, which goes back to texts and films of its lesson (`tests/placement.test.mjs`) |
+| PLACE-RETAKE-LEVEL-01 | repaired for Stages 7 and 8 | units with a new hard question come first for the hard places: ten quizzes in a row keep their level and ask nothing twice. In Mathematics 3 to 6 the middle questions run out after four to six quizzes; then easier new ones come, as before |
+| START-OLD-02, SIT-BIND-01 | repaired | one rule for every hand-in, also of Progress Check, Checkpoint and Maths Challenge (`sittingOpen` in `shared/test-rules.js`): answers belong to the sitting whose clock runs, for a day after its start. An older sitting, or none, gets 409 `old_sitting`; the new sitting and its clock stay, the page closes the old room and says why. The same answers sent twice still get the marks that stand; a page from before this rule is still served (`tests/api.test.mjs`, `tests/unit-gate.test.mjs`, `tests/e2e_plan_end.py` E21, E22) |
+| DAY-CUT-RACE-01 | repaired | the letter reads the saved work first and then what came after its last minute (`tests/test_mailer.mjs`: a child who goes on while the letter is made, one second for each reading) |
+| PLAN-END-CROSS-01 | was repaired in `7c02d267` and `af670bfd` (PLAN-END-03), after the code you had | an open paper comes first in whatever course, also in a new tab (`tests/e2e_plan_end.py` E17) |
+| GRAPH-PAPER-MOVE-01 | repaired | the four tasks have their step, taken from the numbers in the question; plotted by touch at 390 and 320 px (`tests/e2e_graph_touch.py` G3, `tests/public-tests.test.mjs`) |
+| PRACTICE-MOLD-02 | repaired | Mathematics 7, lesson 12.1: the hard item now needs a further step, with a picture |
+| AB-WEIGHT-PARITY-01 | confirmed, waits for the owner | the numbers are right (89 units, 19 with 6 marks and more). It needs new questions with new answers in Unit Tests, so he decides |
+
+**Found on the way.** (1) `api` and `signup` take their shared files from the commit written into their `index.ts`. That line had not been moved since 00:18, so the trial server marked all day with the rules of the night before, whatever sections 44 to 46 said about `api`; it is built again, and `tests/edge-pin.test.mjs` is red from now on when a shared file is newer than the built function (API-PIN-01). The fault of OWN-UNIT-STRICT-01 therefore never reached the trial server. (2) The regression test of the Progress Check papers read papers that had been replaced; it now reads the 280 that are live (SNAP-LIVE-01).
+
+**The owner, 31 Dec, 21:04:** "Oke đưa hết lên và sửa đi", in answer to two questions. So (a) everything on staging goes to production tonight, after the whole test suite; the reading aloud of section 47 stays on the trial site until he has tried it (`placement()` in `web/app.js` asks for the kind of site), and (b) the papers of Progress Check and Checkpoint take a right answer the way children write it, as Practice does (PAPER-PLAIN-01). Please go on checking on `staging`; what you find goes into the next release.
+

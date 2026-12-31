@@ -4,7 +4,7 @@ translated again and again (TR-LOOP-01). python3 tests/e2e_lang.py [en|vi|ar]  (
 import json, os, re, sys, datetime
 sys.path.insert(0, os.path.dirname(__file__))
 from playwright.sync_api import sync_playwright
-from family_help import account, permissions, child_yes
+from family_help import account, permissions, child_yes, LOAD
 from _nostory import testkeys
 B = os.environ.get('BASE', 'http://localhost:8765/'); n = 0; bad = []; Y = datetime.date.today().year
 def ok(c, t):
@@ -14,7 +14,7 @@ LEFT = r"""L => {
   if (L === 'vi' && window.__k !== Core.UNIT) { const S = [], seen = new Set(), go = o => { if (o == null) return; if (typeof o === 'string') { S.push(o); return; } if (typeof o !== 'object' || seen.has(o)) return; seen.add(o); for (const k in o) go(o[k]); }; go(Core.C); go(Core.INDEX); window.__big = norm(S.join(' | ')); window.__k = Core.UNIT; }
   const out = [], vis = e => { const r = e.getClientRects(); return r.length && r[0].width > 0 && getComputedStyle(e).visibility !== 'hidden'; };
   // the language picker, the legal name and address of the company, the contract and the order it is made from (the version that applies is Vietnamese), what the learner typed
-  const skip = L === 'vi' ? 'script, style, option, svg, code, .demobar, .langpill, .fco, .fcopy, .dmca, .a4, .opt, .qp, .katex, .trans, .cap, .reader, .notes, .pctext, .pcprompt, .pctable, .cloze, .spb, .legaltab, .wpract, .lp-head, .lpw-txt, .tp-words, .lp-unit, .lp-ut, .lp-bar, .u4objs, .u4topic .d, .xp-head h2, .xp-head .muted, .xp-brief p, .xp-brief li, #legalLang' : 'script, style, .demobar, .langpill, option[lang], .fco, #contract, #reportView, #legalLang, .legal li';
+  const skip = L === 'vi' ? 'script, style, option, svg, code, .pl-u span, .demobar, .langpill, .fco, .fcopy, .dmca, .a4, .opt, .qp, .katex, .trans, .cap, .reader, .notes, .pctext, .pcprompt, .pctable, .cloze, .spb, .legaltab, .wpract, .lp-head, .lpw-txt, .tp-words, .lp-unit, .lp-ut, .lp-bar, .u4objs, .u4topic .d, .xp-head h2, .xp-head .muted, .xp-brief p, .xp-brief li, #legalLang' : 'script, style, .demobar, .langpill, option[lang], .fco, #contract, #reportView, #legalLang, .legal li';
   const bare = t => norm(t).replace(/^(unit \d+|\d+(\.\d+)?)( ·)? /, '').replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, '');
   const wrong = t => (L === 'vi' ? /[A-Za-z]{3,}/.test(t) && !VI.test(t) && bare(t) && !window.__big.includes(bare(t)) : VI.test(t.replace(/(\d)đ/g, '$1').replace(/CÔNG TY TNHH CÔNG NGHỆ VÀ ĐÀO TẠO GIÁO DỤC ATOMIC/g, '')));   // the sign of the đồng and the registered name
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -37,6 +37,11 @@ def fresh(b, L):
     ctx.route('**/config.js', lambda r: r.fulfill(content_type='text/javascript', body=r.fetch().text() + "\nATOMIC_CONFIG.payos = true; ATOMIC_CONFIG.vietqr = Object.assign(ATOMIC_CONFIG.vietqr || {}, { course: 1250000, bundle: 2990000, vat: 10, off12: 30 });"))
     if L != 'en': pg.add_init_script(f"try {{ localStorage.setItem('camday.lang', '{L}') }} catch (e) {{ }}")
     pg.goto(B + '?reset=1#home'); pg.wait_for_selector('#lpSel'); return pg
+def quizzes(pg, L):   # what the placement quiz says: a skill that was not checked, some units open, most units open, a second try left open, subjects that disagree
+    def answers(right): n = pg.evaluate("document.querySelector('.plbox-n').textContent.split('/').pop() | 0"); [(right(i) is not None and pg.evaluate('r => __ans(r)', right(i)), pg.click('#plNext')) for i in range(n)]; pg.wait_for_selector('#plScore,#plFew')
+    pg.evaluate(LOAD, 26); pg.route('**/media/practice/s26/*.mp3', lambda r: r.fulfill(status=404) if r.request.method == 'HEAD' else r.continue_()); pg.click('[data-pl="26"]'); pg.wait_for_selector('#plNext', timeout=30000); answers(lambda i: i > 3); look(pg, L, 'a result without listening'); pg.unroute('**/media/practice/s26/*.mp3')
+    for name, f in (('listening is weak', lambda i: i % 3 > 0 or i < 3), ('most units are open', lambda i: i % 2 == 0), ('left open', lambda i: None)): pg.click('#plAgain'); pg.wait_for_selector('#plNext', timeout=30000); answers(f); look(pg, L, 'a result: ' + name)
+    pg.click('#plClose'); pg.wait_for_selector('#plSkip'); pg.evaluate(LOAD, 6); pg.click('[data-pl="6"]'); pg.wait_for_selector('#plNext', timeout=30000); answers(lambda i: i < 4); pg.click('#plGo'); pg.wait_for_selector('#plSplit'); look(pg, L, 'subjects that disagree')
 def walk(b, L):
     pg = fresh(b, L); look(pg, L, 'home of a visitor')
     for r in 'v-1-1 ex-1-1 u-1 bank tests pc courses pricing help contact schools verify login forgot leaderboard terms privacy refund checkpoint'.split(): go(pg, L, r, 'visitor ' + r)
@@ -46,7 +51,7 @@ def walk(b, L):
     pg.fill('#suName', 'Mai Tran'); pg.fill('#suEmail', 'mai@example.com'); pg.fill('#suPw', 'password123'); pg.click('#suNext1'); pg.wait_for_selector('#suCode'); look(pg, L, 'the code')
     pg.fill('#suCode', '111111'); pg.click('#suCodeOk'); pg.wait_for_timeout(500); look(pg, L, 'a wrong code'); pg.fill('#suCode', '123456'); pg.click('#suCodeOk'); pg.wait_for_selector('#suYear')
     pg.fill('#suChild', 'An'); pg.select_option('#suYear', str(Y - 16)); look(pg, L, 'about the child'); pg.select_option('#suYear', str(Y - 9)); pg.select_option('#suGrade', index=4); pg.click('#suNext2'); pg.wait_for_selector('.su-stage'); look(pg, L, 'the Stage')
-    pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip'); look(pg, L, 'the quiz offer'); pg.click('#plSkip'); pg.wait_for_selector('#suTerms'); pg.click('#suNext4'); look(pg, L, 'what is agreed')
+    pg.click('.su-stage[data-stage="7"]'); look(pg, L, 'another Stage than the usual one'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip'); look(pg, L, 'the quiz offer'); quizzes(pg, L); pg.click('#plSkip'); pg.wait_for_selector('#suTerms'); pg.click('#suNext4'); look(pg, L, 'what is agreed')
     permissions(pg); look(pg, L, 'free or pay now'); pg.click('.su-plan[data-plan="17"]'); pg.click('#suBtn'); pg.wait_for_selector('#orderBox'); look(pg, L, 'the order')
     pg.click('#payosPay'); look(pg, L, 'the order without the tick'); pg.check('#orderAgree'); pg.click('#payosPay'); pg.wait_for_selector('#paidWelcome', timeout=20000); look(pg, L, 'paid')
     pg.evaluate("document.querySelectorAll('.modal-bg').forEach(x => x.remove())"); go(pg, L, 'home', 'the question to the child'); child_yes(pg); pg.wait_for_timeout(600); look(pg, L, 'home')

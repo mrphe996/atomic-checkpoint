@@ -1,10 +1,11 @@
 // Edge Function `paper`: Progress Check papers (public.pc_papers), sat in the exam room and marked here, so keys never reach the browser.
 // POST { action, ... }: list {stage} · get {id, learnerId} · start {id, learnerId} · quit {id, learnerId} · submit {id, learnerId, answers, clientKey, meta} · mine {learnerId} · result {id, learnerId, n?}
 // Deploy: an index.ts of one line, import 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/<commit>/edge/paper-index.ts' (the marker then comes from the same commit);
-// verify_jwt off: the user is checked here. When the repository is private, send this file with grade-core.js and paper-core.js next to it instead.
+// verify_jwt off: the user is checked here. When the repository is private, send this file with grade-core.js, paper-core.js and test-rules.js next to it instead.
 import '../shared/grade-core.js';
 import '../shared/paper-core.js';
-const PC = (globalThis as any).PaperCore;
+import '../shared/test-rules.js';
+const PC = (globalThis as any).PaperCore, { running, sittingOpen } = (globalThis as any).TestRules;
 const env = (k: string) => Deno.env.get(k) || '';
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, content-type, apikey, x-client-info', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
 const out = (s: number, b: unknown) => new Response(JSON.stringify(b), { status: s, headers: { ...CORS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
@@ -34,8 +35,8 @@ const courseKey = (P: any) => Number(P.stage) % 10 + (SUBJECT_OFFSET[P.subject] 
 async function mayUse(uid: string, lid: string, P: any) {
   if (FREE_SETS.includes(String(P.set || 'A'))) return true;
   const stage = courseKey(P);
-  const [e, t, p] = await Promise.all([db(`enrolments?learner_id=eq.${lid}&stage=eq.${stage}&status=eq.active&select=stage`), db(`testers?learner_id=eq.${lid}&select=learner_id`).catch(() => []), db(`profiles?id=eq.${uid}&select=role`)]);
-  return (e && e.length) || (t && t.length) || (p && p[0] && p[0].role === 'admin');
+  const [e, t, p] = await Promise.all([db(`enrolments?learner_id=eq.${lid}&stage=eq.${stage}&select=status,expires_at`), db(`testers?learner_id=eq.${lid}&select=learner_id`).catch(() => []), db(`profiles?id=eq.${uid}&select=role`)]);
+  return (e || []).some(running) || (t && t.length) || (p && p[0] && p[0].role === 'admin');
 }
 const paper = async (id: string) => { if (!PID.test(String(id))) return null; const r = await db(`pc_papers?id=eq.${id}&live=is.true&select=body`); return r && r[0] ? r[0].body : null; };
 const summary = (a: any) => ({ id: a.id, paper: String(a.unit).slice(3), n: a.n, score: Number(a.score), pct: Number(a.pct), at: a.created_at, duration: a.duration_s, leaves: a.leaves, auto: a.auto_submitted });
@@ -51,15 +52,13 @@ Deno.serve(async (req) => {
     const L = await learner(u.id, b.learnerId); if (!L) return out(403, { error: 'not_your_learner' });
     if (b.action === 'mine') return out(200, { attempts: (await db(`attempts?learner_id=eq.${L.id}&unit=like.pc-*&order=created_at.desc&limit=100`)).map(summary) });
     const P = await paper(b.id); if (!P) return out(404, { error: 'no_paper' });
-    if (!(await mayUse(u.id, L.id, P))) return out(402, { error: 'not_enrolled' });
-    const unit = 'pc-' + P.id;
+    const unit = 'pc-' + P.id, old = await db(`test_starts?learner_id=eq.${L.id}&unit=eq.${unit}&form=eq.1&select=started_at`), live = old && old[0] && Date.parse(old[0].started_at) + (P.minutes + 2) * 60000 > Date.now();
+    if (!live && !(await mayUse(u.id, L.id, P))) return out(402, { error: 'not_enrolled' });   // live: a plan that ends in the middle of a paper does not take the answers away (PLAN-END-01)
     if (b.action === 'get') return out(200, { paper: PC.publicPaper(P) });
     if (b.action === 'start') {
-      const old = await db(`test_starts?learner_id=eq.${L.id}&unit=eq.${unit}&form=eq.1&select=started_at`);
-      const live = old && old[0] && Date.parse(old[0].started_at) + (P.minutes + 2) * 60000 > Date.now();
-      if (!live) { if (old && old[0]) await db(`test_starts?learner_id=eq.${L.id}&unit=eq.${unit}&form=eq.1`, { method: 'DELETE' });
-        await db('test_starts', { method: 'POST', body: { learner_id: L.id, unit, form: '1', started_at: new Date().toISOString() } }); }
       const s = live ? old[0].started_at : new Date().toISOString();
+      if (!live) { if (old && old[0]) await db(`test_starts?learner_id=eq.${L.id}&unit=eq.${unit}&form=eq.1`, { method: 'DELETE' });
+        await db('test_starts', { method: 'POST', body: { learner_id: L.id, unit, form: '1', started_at: s } }); }
       return out(200, { startedAt: s, now: new Date().toISOString(), deadline: Date.parse(s) + P.minutes * 60000, fresh: !live });
     }
     if (b.action === 'submit') {
@@ -69,13 +68,13 @@ Deno.serve(async (req) => {
       const same = prev.find((r: any) => r.client_key === key);
       const r = PC.mark(P, same ? same.answers : b.answers);
       if (same) return out(200, { attempt: summary(same), result: r, duplicate: true });
-      const st = await db(`test_starts?learner_id=eq.${L.id}&unit=eq.${unit}&form=eq.1&select=started_at`); const at = st && st[0] ? st[0].started_at : null;
-      const dur = at ? Math.round((Date.now() - Date.parse(at)) / 1000) : null, m = b.meta || {};
+      const at = old && old[0] ? old[0].started_at : null, m = b.meta || {}; if (!sittingOpen(at, m.at)) return out(409, { error: 'old_sitting' });
+      const dur = Math.round((Date.now() - Date.parse(at)) / 1000);
       const row = { learner_id: L.id, unit, n: prev.length + 1, form: '1', client_key: key, answers: b.answers, per: r.per, auto: r.score, score: r.score, pct: r.pct, status: 'final',
         passed: r.pct >= 50, by_obj: r.byObj, weak: Object.keys(r.byObj).filter(k => r.byObj[k].got / r.byObj[k].max < 0.5), remed: [], finalised_at: new Date().toISOString(),
-        started_at: at, duration_s: dur, overtime: dur != null && dur > P.minutes * 60 + 120, leaves: Math.max(0, Math.min(99, Math.floor(Number(m.leaves) || 0))), auto_submitted: !!m.auto };
+        started_at: at, duration_s: dur, overtime: dur > P.minutes * 60 + 120, leaves: Math.max(0, Math.min(99, Math.floor(Number(m.leaves) || 0))), auto_submitted: !!m.auto };
       const saved = await db('attempts', { method: 'POST', body: row, prefer: 'return=representation' });
-      if (at) await db(`test_starts?learner_id=eq.${L.id}&unit=eq.${unit}&form=eq.1`, { method: 'DELETE' });
+      await db(`test_starts?learner_id=eq.${L.id}&unit=eq.${unit}&form=eq.1`, { method: 'DELETE' });
       return out(201, { attempt: summary(saved[0]), result: r });
     }
     if (b.action === 'quit') {   // the learner left the paper: the next sitting starts again from the beginning

@@ -10,8 +10,7 @@ const stageOf = unit => Number((String(unit).match(/^stage(\d+)/) || [0, 0])[1])
 export async function hasStage(learner, unit, f) {
   const s = stageOf(unit); if (!s) return true;   // one stage per learner: only the courses they bought (sign-up no longer opens a course for free)
   try { await db('rpc/expire_if_idle', { method: 'POST', body: { p_learner: learner.id } }, f); } catch (e) { }   // a year without study closes bought courses
-  const e = await db(`enrolments?learner_id=eq.${learner.id}&stage=eq.${s}&status=eq.active&select=stage`, {}, f);
-  return !!(e && e.length);
+  return (await db(`enrolments?learner_id=eq.${learner.id}&stage=eq.${s}&select=status,expires_at`, {}, f) || []).some(Rules.running);
 }
 // the free units of the learner's own stage may be tried without a plan, the Unit Test too
 export const mayTry = (learner, unit) => Rules.isFreeUnit(unit) && Rules.mayTry(learner, stageOf(unit));
@@ -31,15 +30,15 @@ export async function isTester(learnerId, f) {
 }
 
 // Who may sit this paper now. The clock (start-test) and the answers (submit-test) ask the same question, so no clock starts for a paper that cannot be handed in (GATE-START-01).
-// sent: the same answers sent twice are answered before the rules of a new sitting.
-export async function gate(user, learner, learnerId, unit, form, pack, f, sent = () => null) {
+// sent (hand-in only): the same answers sent twice are answered first, with the marks that stand, whatever has ended meanwhile (PLAN-SENT-01).
+export async function gate(user, learner, learnerId, unit, form, pack, f, sent) {
   const tester = await isTester(learnerId, f), no = (error, more) => ({ no: [409, { error, ...more }] });
-  // courses are bought once (no subscription): access is the learner's active enrolment
-  if (!mayTry(learner, unit) && !(await hasStage(learner, unit, f)) && !tester && !(await isStaff(user.id, f))) return { no: [402, { error: 'not_enrolled' }] };
+  const prev = await db(`attempts?learner_id=eq.${learnerId}&unit=eq.${unit}&order=n.asc`, {}, f), last = prev[prev.length - 1], same = sent && sent(prev); if (same) return { no: same };
+  // courses are bought once (no subscription): access is the learner's active enrolment. A plan that ends in the middle of a test does not take the answers away: the paper that is open may go on and be handed in, also late (the computer slept: it is marked as over time, as with a plan that runs). A new clock needs the time of the old one
+  const open = async () => { const r = await db(`test_starts?learner_id=eq.${learnerId}&unit=eq.${unit}&form=eq.${encodeURIComponent(form)}&select=started_at`, {}, f); return !!(r && r[0]) && Date.now() - Date.parse(r[0].started_at) < (sent ? Rules.LATE_S : (pack.final ? pack.minutes : Rules.UNIT_MINUTES) * 60 + Rules.GRACE_S) * 1000; };
+  if (!mayTry(learner, unit) && !(await hasStage(learner, unit, f)) && !tester && !(await isStaff(user.id, f)) && !(await open())) return { no: [402, { error: 'not_enrolled' }] };
   // Maths Challenge: a paper practised question by question (solutions seen) cannot then be sat as a timed paper
   if (isChallenge(unit) && pack.papers[form] && await practised(learnerId, unit, form, f)) return no('practised');
-  const prev = await db(`attempts?learner_id=eq.${learnerId}&unit=eq.${unit}&order=n.asc`, {}, f), last = prev[prev.length - 1];
-  const same = sent(prev); if (same) return { no: same };
   if (last && last.status === 'pending') return no('awaiting_marking');
   if (pack.final) {
     if (!pack.papers[form]) return no('wrong_paper');
@@ -50,7 +49,7 @@ export async function gate(user, learner, learnerId, unit, form, pack, f, sent =
   }
   const prog = await db(`progress?learner_id=eq.${learnerId}&unit=eq.${unit}&select=state`, {}, f), state = (prog[0] && prog[0].state) || {};
   const missing = Rules.missingForTest(pack.content, state, unit, prev.length);
-  if (missing.length && !tester) return no('locked', { missing });
+  if (missing.length && !tester && !(sent && await open())) return no('locked', { missing });   // the start has asked this: a question that came into a lesson meanwhile does not shut out the answers (RELEASE-MID-01)
   if (prev.some(r => r.status === 'final' && r.passed)) return no('already_passed');
   if (last && last.status === 'final' && !last.passed) {
     const left = (last.remed || []).filter(id => !(((state.rem || {})[`rem${last.n}:${id}`]) || {}).done);
@@ -77,7 +76,8 @@ export async function handle(req, f = fetch) {
   const limit = (pack.final ? pack.minutes : Rules.UNIT_MINUTES) * 60;
   const st = await db(`test_starts?learner_id=eq.${learnerId}&unit=eq.${unit}&form=eq.${form}&select=started_at`, {}, f);
   const startedAt = st && st[0] ? st[0].started_at : null;
-  const duration = startedAt ? Math.round((Date.now() - Date.parse(startedAt)) / 1000) : null;
+  if (!Rules.sittingOpen(startedAt, (meta || {}).at)) return [409, { error: 'old_sitting' }];
+  const duration = Math.round((Date.now() - Date.parse(startedAt)) / 1000);
 
   const paper = pack.papers[form];
   // paragraph questions: marked by AI against the mark scheme; a confident mark is final, otherwise a teacher marks it with the AI suggestion
@@ -94,9 +94,9 @@ export async function handle(req, f = fetch) {
   const a = pack.final ? Rules.finalizeFinal(raw, paper, pack.max, pack.pass) : Rules.finalize(raw, paper, pack.content, state);
   const row = { learner_id: learnerId, unit, n: a.n, form, client_key: clientKey, answers: a.answers, per: a.per, auto: a.auto,
     score: a.score, pct: a.pct, status: a.status, passed: a.status === 'final' ? a.passed : null, by_obj: a.byObj || null, weak: a.weak || null, remed: a.remed || null,
-    finalised_at: a.status === 'final' ? new Date().toISOString() : null, started_at: startedAt, duration_s: duration, overtime: duration != null && duration > limit + Rules.GRACE_S, leaves, auto_submitted: autoSub };
+    finalised_at: a.status === 'final' ? new Date().toISOString() : null, started_at: startedAt, duration_s: duration, overtime: duration > limit + Rules.GRACE_S, leaves, auto_submitted: autoSub };
   const saved = await db('attempts', { method: 'POST', body: row, prefer: 'return=representation' }, f);
-  if (startedAt) await db(`test_starts?learner_id=eq.${learnerId}&unit=eq.${unit}&form=eq.${form}`, { method: 'DELETE' }, f);
+  await db(`test_starts?learner_id=eq.${learnerId}&unit=eq.${unit}&form=eq.${form}`, { method: 'DELETE' }, f);
   return [201, { attempt: rowToAttempt(saved[0]), solutions: Rules.solutions(paper) }];
 }
 

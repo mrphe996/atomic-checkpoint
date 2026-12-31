@@ -146,12 +146,13 @@
   async function selectLearner(id) {
     const l = S.learners.find(x => x.id === id); if (!l) return null;
     // the learner's records load side by side (one round trip to the server, not ten one after the other)
+    // opt: may be missing. Not the work of the other units and not the courses: read as none, a review written after it would replace all the cards, and a plan would look like the free one (LOAD-PART-01)
     const opt = (f, d) => Promise.resolve().then(f).catch(() => d);
     const [saved, attempts, results, days, cert, states, enrol, tester, choices] = await Promise.all([
       Backend.loadProgress(id, UNIT()), Backend.attempts(id, UNIT()), Backend.unitResults(id),
       opt(() => Backend.allDays ? Backend.allDays(id) : [], []), Backend.certificate(id, STAGE),
-      opt(() => (Backend.allStates ? Backend.allStates(id) : {}), {}),
-      opt(async () => { if (Backend.checkAccess) await Backend.checkAccess(id).catch(() => { }); return Backend.enrolments ? Backend.enrolments(id) : []; }, []),   // a year without study closes bought courses: check first, then read them
+      Backend.allStates ? Backend.allStates(id) : {},
+      (async () => { if (Backend.checkAccess) await Backend.checkAccess(id).catch(() => { }); return Backend.enrolments ? Backend.enrolments(id) : []; })(),   // a year without study closes bought courses: check first, then read them
       opt(() => (Backend.isTester ? Backend.isTester(id) : false), false), opt(() => Backend.choices(id), [])]);
     const st = Object.assign(fresh(l), saved || {});
     st.id = l.id; st.name = l.certificate_name || l.nickname; st.alias = l.nickname; st.learner = l;
@@ -191,7 +192,8 @@
   let lastAct = Date.now();
   const activity = () => { lastAct = Date.now(); };
   ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(e => window.addEventListener(e, activity, { passive: true }));
-  setInterval(() => { const st = cur(); if (!st || document.hidden) return; const playing = !!document.querySelector('video') && [...document.querySelectorAll('video')].some(v => !v.paused);
+  setInterval(() => { const st = cur(); if (!st || document.hidden || sitting(st) && !document.body.classList.contains('exam-mode')) return;   // a paper runs in another tab: this one has older answers and saves nothing by itself (TAB-OLD-01)
+    const playing = !!document.querySelector('video') && [...document.querySelectorAll('video')].some(v => !v.paused);
     if (playing || Date.now() - lastAct < 120000) { st.time = (st.time || 0) + 15; dayLog(st)[1] += 15; if ((st.time % 60) === 0) persist(); else S.states[UNIT()] = strip(st); } }, 15000);
   const unitSeconds = n => ((S.states[unitId(n)] || {}).time) || 0;
   const totalSeconds = () => Object.entries(S.states || {}).filter(([k]) => k.startsWith(`stage${STAGE}-`)).reduce((a, [, x]) => a + ((x && x.time) || 0), 0);
@@ -280,11 +282,11 @@
   const levelOf = g => g % 10;
   const subjectKeys = lv => [lv, 10 + lv, 20 + lv].filter(k => STAGES.includes(k));
   const learnerStage = () => { const st = cur(); return (st && st.learner && st.learner.stage) || 7; };
-  const myCourses = () => (S.enrolments || []).filter(e => (e.status || 'active') === 'active').map(e => e.stage);   // bought and still open (not expired / refunded)
+  const myCourses = () => (S.enrolments || []).filter(TestRules.running).map(e => e.stage);   // bought and still open (not expired / refunded)
   // the 1-year plan opens Tutor Camday and speaking with the Tutor (server: has_tutor)
   const orgStudent = () => { const st = cur(); return !!(st && st.learner && st.learner.org_id); };   // a school's student: no prices, no checkout
-  const hasTutor = () => !!S.tester || (S.enrolments || []).some(e => (e.status || 'active') === 'active' && e.term === '12m' && (!e.expires_at || Date.parse(e.expires_at) > Date.now()));
-  const expiredCourses = () => (S.enrolments || []).filter(e => e.status === 'expired').map(e => e.stage);
+  const hasTutor = () => !!S.tester || (S.enrolments || []).some(e => TestRules.running(e) && e.term === '12m');
+  const expiredCourses = () => (S.enrolments || []).filter(e => e.status !== 'refunded' && !TestRules.running(e)).map(e => e.stage);
   // the free units of a subject the learner has not bought are open to try (the terms, "Try it free")
   const mayTry = g => !!(S.current && !S.guest) && STAGES.includes(g) && !stageLocked(g) && TestRules.mayTry(cur().learner, g);
   // free plan: a signed-in learner studying a course they have not bought (staff and testers see everything)
@@ -328,26 +330,37 @@
   }
   // may the learner buy course g? the same level: always; another level: only when the current level is MOVE_ON % done
   async function canBuy(g) { if (S.guest || orgStudent()) return false; if (S.tester || S.multiStage || isAdminMe(S.me)) return true; if (stageLocked(g)) return false; if (!myCourses().length) return true; if (levelOf(g) === learnerStage()) return true; return (await levelProgress()).ready; }
-  // the free plan stands at a unit that is open: the last one with work in it, else the first
-  const freeStart = async () => { if (freeMode() && !freeUnit(UNO)) await switchUnit(PREVIEW.filter(n => S.states[unitId(n)]).pop() || PREVIEW[0]); };
+  // a Unit Test that is open now, by its own clock. It goes on when the plan ends meanwhile, also after the page is loaded again; the server says the same (gate in submit-test.js), and no other paper starts (PLAN-END-02)
+  // the paper sat last has been handed in, also where the reply got lost and its draft is still there (DRAFT-SENT-01)
+  const sitting = st => Object.entries(((st || {}).test || {}).drafts || {}).some(([form, d]) => d && d.deadline > Date.now() && form !== ((st.test.attempts || []).slice(-1)[0] || {}).form);
+  // [course, unit] of the open paper, in course g or in whatever course: the work of every course comes with the learner
+  const sittingAt = g => [UNIT(), ...Object.keys(S.states)].filter(u => /^stage\d+-unit\d+$/.test(u) && sitting(u === UNIT() ? cur() : S.states[u])).map(u => u.match(/\d+/g).map(Number)).find(x => !g || x[0] === g);
+  // the free plan stands at a unit that is open: the one with a running test, the last one with work in it, else the first. The marks of a paper stay in reach when its plan is over, also while another course runs or the learner has moved on to another Stage (PLAN-MARKS-01, PLAN-MARKS-02)
+  const atMarks = () => location.hash === '#result' && !!lastAttempt(cur());
+  const freeStart = async () => { const n = freeMode() && (sittingAt(STAGE) || [])[1]; if (n || freeMode() && !freeUnit(UNO) && !atMarks()) await switchUnit(n || PREVIEW.filter(n => S.states[unitId(n)]).pop() || PREVIEW[0]); };
   // after signing in, open one of the learner's own courses
   async function ensureOwnStage(atBoot) {
     if (S.guest || !cur() || isAdminMe(S.me) || S.tester) return;
+    // an open paper comes first, in whatever course: on another device, or after another course was opened in a second tab. A link into a lesson or a course still leads there (PLAN-END-03)
+    const at = atBoot && !/^#\w+-\d/.test(location.hash) && sittingAt(); if (at) try { if (at[0] !== STAGE) await switchStage(at[0]); await switchUnit(at[1]); return; } catch (e) { }
     const mine = myCourses().filter(k => STAGES.includes(k) && !stageLocked(k));
     if (!mine.length) {   // free plan: the learner's own Science stage, at a free unit
-      const lv = learnerStage(); try { if (levelOf(STAGE) !== lv && STAGES.includes(lv) && !stageLocked(lv)) await switchStage(lv); if (atBoot) await freeStart(); } catch (e) { }
+      const lv = learnerStage(); try { if (levelOf(STAGE) !== lv && !sittingAt(STAGE) && !atMarks() && STAGES.includes(lv) && !stageLocked(lv)) await switchStage(lv); if (atBoot) await freeStart(); } catch (e) { }
       return; }
-    if (mine.includes(STAGE)) return;
+    if (mine.includes(STAGE) || atMarks()) return;
+    if (sittingAt(STAGE)) return freeStart();
     const lv = learnerStage(); const best = mine.find(k => k === lv) || mine.find(k => levelOf(k) === lv) || mine[0];
     try { await switchStage(best); } catch (e) { }
   }
 
   /* ---------- exam room clock (the server keeps the official start time) ---------- */
   async function startClock(unit, form) {
+    const was = unit === UNIT() && cur().test.drafts[form], now = was && (((await Backend.loadProgress(cur().id, unit).catch(() => null) || {}).test || {}).drafts || {})[form];
+    if (now && (!was.deadline || now.ts > was.ts)) Object.assign(was, now);   // another tab has written answers since this one was loaded: they go on, not the older copy (TAB-OLD-01)
     dirty = true; await flush();   // the server looks at the saved work before it starts the clock: what this page shows, not an older copy another tab has saved (the hand-in sends it too)
     const r = await Backend.startTest({ learnerId: cur().id, unit, form });
     const skew = r.now ? Date.now() - Date.parse(r.now) : 0;   // the device clock may differ from the server's
-    return { deadline: Date.parse(r.deadline) + skew, minutes: r.minutes, fresh: r.fresh != null ? !!r.fresh : Date.parse(r.now) - Date.parse(r.startedAt) < 10000 };   // a sitting that starts now
+    return { at: Date.parse(r.startedAt), deadline: Date.parse(r.deadline) + skew, minutes: r.minutes, fresh: r.fresh != null ? !!r.fresh : Date.parse(r.now) - Date.parse(r.startedAt) < 10000 };   // a sitting that starts now
   }
 
   /* ---------- end-of-year exam ---------- */
@@ -368,7 +381,7 @@
   const remLeft = (st, a) => (a.remed || []).filter(id => !((st.rem[remKey(a, id)] || {}).done));
   function testState(st, miss = missingForTest(st), n = UNO) {   // Tests & exams asks it for every unit n, with what is still to do there
     if (S.guest) return { state: 'guest' };
-    if (!unitRight(n)) return { state: 'paywall', free: freeMode() };
+    if (!unitRight(n) && !sitting(st)) return { state: 'paywall', free: freeMode(), last: lastAttempt(st) };
     if (miss.length) return { state: 'locked', miss };
     const la = lastAttempt(st);
     if (passed(st)) return { state: 'passed', last: la };
@@ -441,6 +454,7 @@
 
   /* ---------- next activity ---------- */
   function nextActivity(st) {
+    if (sitting(st) && testState(st).state === 'ready') return { label: `Go back to Unit Test ${UNO}`, route: 'test' };   // its clock runs
     const k = Math.max(0, secs().findIndex(s => canOpen(s.id)));   // start with the first open topic, also where lesson 1.0 comes before it
     for (const s of secs().slice(k).concat(secs().slice(0, k))) {
       const lock = secLock(st, s);

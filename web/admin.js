@@ -22,7 +22,7 @@
   }
   const bar = v => el('span', { class: 'adpct', title: v + '%' }, el('i', {}, el('u', { style: `width:${v}%` })), el('b', {}, v + '%'));
   const placementLine = prog => { const p = (prog.find(x => x.unit === 'placement') || {}).placement; if (!p) return null;
-    return el('p', { class: 'muted' }, `Placement quiz ${day(p.at)}: Stage ${p.quiz_stage || '?'} — `, Object.entries(p.results || {}).map(([k, r]) => `${subj(k)} ${r.pct}%`).join(' · ') || 'no answers', p.chose_stage ? ` · chose Stage ${p.chose_stage}` : ''); };
+    return el('p', { class: 'muted' }, `Placement quiz ${day(p.at)}: Stage ${p.quiz_stage || '?'} — `, Object.entries(p.results || {}).map(([k, r]) => `${subj(k)} ${r.pct}%${+k > 20 && !(p.v > 1) ? ' (older quiz, not used)' : (r.skills || []).some(x => x.off) ? ' (a skill was not checked)' : ''}`).join(' · ') || 'no answers', p.chose_stage ? ` · chose Stage ${p.chose_stage}` : ''); };
   const A = { show: 60, tab: 'overview', userQ: '', userId: null, course: 19, unit: '', qFilter: '', pool: 'all', examCourse: 19, examUnit: '', examStatus: '' };
 
   window.AtomicAdmin = function (H) {

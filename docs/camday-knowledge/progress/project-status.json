@@ -1,6 +1,6 @@
 {
  "_note": "Progress Check (exam-style papers). Updated by the lead after each batch. npm run report:progress prints counts.",
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "goldenReferenceStage": 8,
  "readOnlyStages": [
   8
@@ -176,24 +176,35 @@
  },
   "moveOn70": {"status": "ON PRODUCTION since 29 Dec 2026, 18:46 (+07), main 74de5466", "rule": "standards/practice-levels.md; shared/practice-levels.js counts and countDone; public.may_open_level", "open": "the terms name it from 20 Jan 2027 on (web/legal/2027-01-20.*, standards/family-law.md); the letter to the families waits for the owner", "log": "progress/coordination.md section 32"},
   "familyFlow": {
-  "forgottenPassword": "on staging 29 Dec: six digits by e-mail, a new password, logged in",
-  "tryBeforePaying": "on staging 29 Dec: Units 1 and 3 of the own Stage with everything in them; the rest asks for a plan",
-  "letters": "on staging 29 Dec: one design for every letter, and the result of each day at 21:07",
-  "waitsFor": "the owner's yes for production"
+  "forgottenPassword": "on production since 30 Dec: six digits by e-mail, a new password, logged in",
+  "tryBeforePaying": "on production since 30 Dec: Units 1 and 3 of the own Stage with everything in them; the rest asks for a plan",
+  "letters": "on production since 30 Dec: one design for every letter, and the result of each day at 21:07",
+  "waitsFor": "a try by the owner with a real mailbox (sign-up, forgotten password)"
  },
- "learnerPages": {"status": "on staging 30 Dec 2026; production waits for the owner", "what": "new look of every page of a learner, the exam room and the results; one part or one question at a time; exam words in four languages; shorter letters", "code": "web/app.js (band, fold, inParts, oneByOne, sheetParts), the end of web/styles.css, web/islands.js, tools/i18n/app_exam.py, shared/mail-core.js", "log": "progress/coordination.md section 36"},
- "oneLanguageAndPictures": {"status": "on staging 30 Dec 2026; production waits for the owner", "what": "every page in one language (Vietnamese or English), 2,285 questions with a real picture in the place of one icon or an unfitting still", "code": "tools/i18n/vi_app.py, tests/e2e_lang.py, content/authoring/science_figs/scenes.txt, F.scene in web/figures5.js", "log": "progress/coordination.md section 37"},
+ "learnerPages": {"status": "on production since 30 Dec 2026, 19:13", "what": "new look of every page of a learner, the exam room and the results; one part or one question at a time; exam words in four languages; shorter letters", "code": "web/app.js (band, fold, inParts, oneByOne, sheetParts), the end of web/styles.css, web/islands.js, tools/i18n/app_exam.py, shared/mail-core.js", "log": "progress/coordination.md section 36"},
+ "oneLanguageAndPictures": {"status": "on production since 30 Dec 2026, 19:13", "what": "every page in one language (Vietnamese or English), 2,285 questions with a real picture in the place of one icon or an unfitting still", "code": "tools/i18n/vi_app.py, tests/e2e_lang.py, content/authoring/science_figs/scenes.txt, F.scene in web/figures5.js", "log": "progress/coordination.md section 37"},
  "homePage": {"status": "ON PRODUCTION since 29 Dec 2026, 07:00 (+07), main 553249a8", "form": "stage first, like the page before it, only the parts that a course has (owner, 28 Dec 21:08)", "code": "web/home.js, tools/build_stats.py, tools/i18n/app_home.py", "log": "progress/coordination.md section 30"},
  "homeOfALearnerAndPractice": {
   "updated": "2026-12-30",
-  "status": "ON STAGING, production waits for the owner",
+  "status": "ON PRODUCTION since 30 Dec 2026, 19:13",
   "home": "one stage with the next step and the way through the unit; week with minutes; test, lessons, badges, passport",
   "practicePictures": {"sci5": 67, "sci6": 67, "sci7": 83, "sci8": 77, "sci9": 75, "mat4": 62, "mat5": 65, "mat6": 65, "mat7": 62, "mat8": 61, "mat9": 61}
  },
  "codexList30Dec": {
-  "updated": "2026-12-30",
-  "status": "CD-01 to CD-08 REPAIRED ON STAGING, waiting for Codex's own check; production waits for the owner",
+  "updated": "2026-12-31",
+  "status": "Codex: CD-01, 04, 05, 07, 08 ACCEPTED at 8b3f7f3b (30 Dec); the code step in Arabic, Hindi and Chinese and CD-06 ACCEPTED at source level (31 Dec); CD-02 and 03 repaired again on staging, waiting for Codex (coordination.md sections 42, 43). Production still has the first repairs",
   "commits": {"CD-01": "872fe536", "CD-02": "9dae60ae", "CD-03": "5b41feb0", "CD-04": "15a2d9a3", "CD-05": "15a2d9a3", "CD-06": "2f7b52b3", "CD-07": "359ef946", "CD-08": "e10e229a"},
-  "functionsOnStaging": "api, paper, signup, mailer, media from b9f07e2d"
+  "again": {"CD-02": "378c7445", "CD-03": "06833275", "CD-06": "f9f111c7, 6014082a", "code step": "624f3c16"},
+  "functionsOnStaging": "api v163, paper v31, tutor v6 from 3cc8bc79; mailer v13 from 414e4911; signup v13, media v6 as before"
+ },
+ "placementQuizAndReadingAloud": {
+  "updated": "2026-12-31",
+  "status": "Codex, 31 Dec 2026: CD-QA-1231-STAGE, CD-QA-1231-R2 and three points of the placement sheet; repaired on staging on 31 Dec, waiting for Codex (coordination.md section 44). In the afternoon our own testers tried to break it; what they found is repaired, too (section 46). Production still has the old sign-up, the old quiz and the old reading aloud",
+  "owner": "31 Dec, 06:46: the questions of the entry quiz must not come again and again; they may be taken from the Practice of each Stage",
+  "commits": {"sign-up and results": "e669dd56, 08c0be2d", "quiz without repeats": "86a01ebd, 08c0be2d", "units, graphs, matching words": "1247bb33, 8df27779", "reading aloud, three drawings": "7b634101", "Unit Test at the end of a plan": "86a01ebd", "letter of the day": "c85e3a56", "marking of explanations": "cc27c8d1, e7930a2e", "second round, 31 Dec, afternoon": "1bf0d527, 7c02d267, be7ee027, cbe0019e, 3e3fe85b, af670bfd, 7023b5e7, a61bf83d", "reading aloud in the English quiz, for the owner to try (section 47)": "20f7a1b2", "Codex, 31 Dec, 11:27 to 21:22 (section 48)": "1262963c, 1f9aa9b1, fe42adce, 6cb7f469, 12e237be", "drawings of Practice": "e3d6d9a3", "the round before": "d282e059, 3490e49b, b26071aa, 4c9f6300, 17727bf9, 414e4911"},
+  "code": "shared/study-core.js (quizSlots, quizDraw, quizResult), placement() and viewSignup() in web/app.js, readAloud() in web/tap.js, ask() in web/family.js, sittingAt() in web/core.js, the login in web/backend.js, facts() in supabase/functions/mailer/day.js",
+  "questionsOfTheQuiz": {"science1-8": [1226, 1269, 515, 584, 474, 494, 1662, 1263], "maths1-8": [1354, 1398, 1017, 953, 901, 856, 2008, 1808], "esl1-8": [551, 580, 409, 364, 398, 405, 499, 429]},
+  "quizzesInARowWithoutAnOldQuestion": {"science1-8": [26, 26, 14, 23, 13, 16, 20, 19], "maths1-8": [10, 6, 18, 19, 17, 10, 20, 20], "esl1-8": [12, 11, 8, 8, 8, 6, 4, 3]},
+  "open": "a real iPhone, iPad and Android phone for the reading aloud and the graphs; more free recordings for English 7 and 8, if the quiz shall be taken more than three or four times"
  }
 }

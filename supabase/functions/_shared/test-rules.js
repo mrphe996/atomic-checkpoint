@@ -7,8 +7,12 @@
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./grade-core.js'));
   else root.TestRules = factory(root.GradeCore);
 })(typeof self !== 'undefined' ? self : this, function (G) {
+  'use strict';
   const PASS = 0.7, MAX = 30;
-  const UNIT_MINUTES = 45, GRACE_S = 120;           // exam room: 45 minutes per Unit Test (+2 min grace for the network)
+  const UNIT_MINUTES = 45, GRACE_S = 120, LATE_S = 86400;   // exam room: 45 minutes per Unit Test (+2 min grace for the network); answers that come late are taken for a day after the start, not for ever (START-OLD-01)
+  // may these answers still be handed in? started: when the clock of the paper began, as the server wrote it down; at: the start of the sitting they belong to (a page from before 31 December 2026 does not say).
+  // No, when there is no clock (handed in or left in another tab or on another device), when the paper was opened anew since, and a day after the start. The new sitting and its clock stay as they are (SIT-BIND-01, START-OLD-02)
+  const sittingOpen = (started, at) => !!started && Date.now() - Date.parse(started) < LATE_S * 1000 && (at == null || Math.abs(Date.parse(started) - Number(at)) <= 1000);
   const OPEN_UNITS = ['stage7-unit03'];             // test phase: every section and the Unit Test of these units open at once
   // ESL Stages 7–9 (keys 27–29) are a plain Secondary course: no forced order, every section and the Unit Test open
   const isOpen = unit => OPEN_UNITS.includes(unit) || /^stage2[7-9]-/.test(String(unit || ''));
@@ -18,6 +22,8 @@
   const FREE_UNITS = [1, 3], isFreeUnit = unit => FREE_UNITS.includes(Number((/^stage\d+-unit(\d+)$/.exec(String(unit || '')) || [])[1]));
   // course: 7 Science, 17 Mathematics, 27 English. Only the learner's own Stage; a school's student has the subjects of the school only
   const mayTry = (learner, course) => course % 10 === (learner.stage || 7) && !learner.org_id;
+  // a plan runs until its end and not until the row says "expired": the job that writes this comes once an hour (PLAN-END-01). The page and the servers of the tests and papers ask here, the film gate asks public.media_access, which says the same
+  const running = e => (e.status || 'active') === 'active' && !(Date.parse(e.expires_at) <= Date.now());
 
   // another Stage opens with 70 % of the practice and of the Unit Tests (api: have >= ceil(need * 0.7)): counted, never compared as a rounded percentage; pct is only for the page (MOVE-ON-01)
   const MOVE_ON = 70, moveOn = (done, total) => ({ ok: total > 0 && done * 100 >= total * MOVE_ON, left: Math.max(0, Math.ceil(total * MOVE_ON / 100) - done), pct: total ? Math.min(100, Math.floor(done * 100 / total)) : 0 });
@@ -104,5 +110,5 @@
   }
   const isFinal = unit => /-(final|cp)$|^ch-/.test(String(unit));   // ch-*: Maths Challenge papers
 
-  return { paperMax, bySection, PASS, MAX, UNIT_MINUTES, GRACE_S, OPEN_UNITS, isOpen, FREE_UNITS, isFreeUnit, mayTry, FINAL_LEVEL, isPass, MOVE_ON, moveOn, missingForTest, pickRemediation, finalize, finalizeFinal, isFinal, mark, solutions, nextForm, pts, xpOfState, xpTotal, xpForLevel, levelOf };
+  return { paperMax, bySection, PASS, MAX, UNIT_MINUTES, GRACE_S, LATE_S, sittingOpen, OPEN_UNITS, isOpen, FREE_UNITS, isFreeUnit, mayTry, running, FINAL_LEVEL, isPass, MOVE_ON, moveOn, missingForTest, pickRemediation, finalize, finalizeFinal, isFinal, mark, solutions, nextForm, pts, xpOfState, xpTotal, xpForLevel, levelOf };
 });

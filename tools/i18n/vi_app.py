@@ -99,7 +99,6 @@ Page of the book file ⇒ Trang trong tệp sách
 Lesson pages ({t}) ⇒ Trang của bài ({})
 Outside this lesson's pages ⇒ Ngoài các trang của bài này
 Lesson pages ⇒ Trang của bài
-Zoom out ⇒ Thu nhỏ
 Zoom in ⇒ Phóng to
 Read page {}. ⇒ Đọc trang {}.
 Read pages {}. ⇒ Đọc trang {}.
@@ -309,7 +308,6 @@ Question Bank · {} chosen question ⇒ Ngân hàng câu hỏi · {} câu đã c
 Question Bank · {} chosen questions ⇒ Ngân hàng câu hỏi · {} câu đã chọn
 Remove the {t} filter ⇒ Bỏ bộ lọc {}
 Search: “{t}” ⇒ Tìm: “{}”
-Clear all ⇒ Xoá hết
 No questions match these filters ⇒ Không có câu nào khớp với bộ lọc
 Remove a filter or clear them all to see more. ⇒ Bỏ bớt bộ lọc hoặc xoá hết để xem thêm.
 Clear all filters ⇒ Xoá hết bộ lọc
@@ -545,21 +543,16 @@ Ask Tutor ⇒ Hỏi Tutor
 Hi! Stuck on “{t}”? Tell me the question and what you have tried. ⇒ Chào bạn! Đang vướng ở “{}” à? Cho mình biết câu hỏi và bạn đã thử gì.
 Hi! Tell me what you are stuck on and what you have tried. ⇒ Chào bạn! Cho mình biết bạn đang vướng ở đâu và đã thử gì.
 # the question itself
-Zoom in on the scale ⇒ Phóng to vạch chia
 Position ⇒ Vị trí
 Label for position ⇒ Nhãn cho vị trí
-Tap an item on the left, then its match here ⇒ Chạm một mục bên trái, rồi chạm mục khớp với nó ở đây
 Working, line {} ⇒ Cách làm, dòng {}
 This step is right ⇒ Bước này đúng
-Type straight into the box: / makes a fraction, ^ makes a power, the arrow keys move between the boxes. Letters next to each other multiply (3xy). ⇒ Gõ thẳng vào ô: / tạo phân số, ^ tạo số mũ, phím mũi tên để chuyển ô. Các chữ viết liền nhau là phép nhân (3xy).
 Gap ⇒ Chỗ trống
 Write your answer in English (full sentences, use because / so). ⇒ Viết câu trả lời bằng tiếng Anh (câu đầy đủ, dùng because / so).
 Write in English ⇒ Viết bằng tiếng Anh
 Writing frame: ⇒ Khung gợi ý viết:
 Show a writing frame ⇒ Hiện khung gợi ý viết
 Hide the writing frame ⇒ Ẩn khung gợi ý viết
-Add point ⇒ Thêm điểm
-Or type: x = ⇒ Hoặc gõ: x =
 Eyepiece ×{} · Objective ×{} → Total magnification ×{} ⇒ Thị kính ×{} · Vật kính ×{} → Độ phóng đại ×{}
 More cells across the field of view ⇒ Thấy nhiều tế bào hơn trong thị trường
 Fewer cells across the field of view ⇒ Thấy ít tế bào hơn trong thị trường
@@ -700,9 +693,6 @@ More free questions in lesson {} ⇒ Thêm câu miễn phí ở bài {}
 Type or use the keypad ⇒ Gõ hoặc dùng bàn phím toán
 Check how you typed it: use the keypad for powers, fractions and roots. ⇒ Xem lại cách gõ: dùng bàn phím toán cho số mũ, phân số và căn.
 Keep going… (finish the empty box) ⇒ Tiếp đi… (điền nốt ô trống)
-Maths keypad ⇒ Bàn phím toán
-Show or hide the maths keypad ⇒ Hiện hoặc ẩn bàn phím toán
-Your answer (maths) ⇒ Câu trả lời (toán)
 # the experiment room
 Start the experiment again from the beginning? The bench is cleared and the amounts change. ⇒ Làm lại thí nghiệm từ đầu? Bàn thí nghiệm được dọn sạch và số liệu thay đổi.
 Turn your phone sideways for a bigger bench. ⇒ Xoay ngang điện thoại để bàn thí nghiệm to hơn.

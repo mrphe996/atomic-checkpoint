@@ -31,11 +31,13 @@
     const ownerOf = lid => Object.values(D.accounts).find(a => a.learners.some(l => l.id === lid));
     const mine = lid => { const a = need(); const l = a.learners.find(x => x.id === lid); if (!l) throw err('not_your_learner'); return l; };
     // the course of this paper is bought, the unit is free to try, or a tester or an admin is looking at it (hasStage, mayTry, isTester and isStaff of api/submit-test.js)
-    const courseOpen = (l, unit) => { const stage = Number((unit.match(/^stage(\d+)/) || [0, 0])[1]); if (stage && !(TestRules.isFreeUnit(unit) && TestRules.mayTry(l, stage)) && !(((D.enrol || {})[l.id]) || []).some(e => e.stage === stage && (e.status || 'active') === 'active') && !((D.admin || {}).testers || {})[l.id] && need().profile.role !== 'admin') throw err('not_enrolled'); };
-    async function unitGate(learnerId, unit, form, list) {   // may this Unit Test be started or handed in now (the rules of api/submit-test.js)
+    // a paper that is open goes on when the plan ends in the middle of it, as in submit-test.js (PLAN-END-02)
+    const testMinutes = unit => (/^ch-/.test(unit) ? ({ 'ch-primary': 45, 'ch-olympiad': 90 }[unit] || 60) : /-final$/.test(unit) ? 60 : /-cp$/.test(unit) ? 45 : TestRules.UNIT_MINUTES), sittingOn = (k, sent) => { const t = (D.starts || {})[k]; return !!t && Date.now() - Date.parse(t) < (sent ? TestRules.LATE_S : testMinutes(k.split('|')[1]) * 60 + TestRules.GRACE_S) * 1000; };   // sent: handed in, also late (START-OLD-01)
+    const courseOpen = (l, unit) => { const stage = Number((unit.match(/^stage(\d+)/) || [0, 0])[1]); if (stage && !(TestRules.isFreeUnit(unit) && TestRules.mayTry(l, stage)) && !(((D.enrol || {})[l.id]) || []).some(e => e.stage === stage && TestRules.running(e)) && !((D.admin || {}).testers || {})[l.id] && need().profile.role !== 'admin') throw err('not_enrolled'); };
+    async function unitGate(learnerId, unit, form, list, open) {   // may this Unit Test be started or handed in now (the rules of api/submit-test.js); open: handed in, and the start has asked for the lessons (RELEASE-MID-01)
       const content = await loadPublic(unit);
       const state = ((D.progress[learnerId] || {})[unit]) || {};
-      const tester = !!(((D.admin || {}).testers || {})[learnerId]), missing = TestRules.missingForTest(content, state, unit, list.length); if (missing.length && !tester) throw err('locked', { missing });
+      const tester = !!(((D.admin || {}).testers || {})[learnerId]), missing = TestRules.missingForTest(content, state, unit, list.length); if (missing.length && !tester && !open) throw err('locked', { missing });
       const last = list[list.length - 1];
       if (list.some(x => x.status === 'final' && x.passed)) throw err('already_passed');
       if (last && last.status === 'pending') throw err('awaiting_marking');
@@ -270,10 +272,10 @@
         if (old) Object.assign(old, { method: 'test', amount: amount || null, status: 'active', expired_at: null, term: T, expires_at: end(T) });
         else l.push({ stage, method: 'test', amount: amount || null, status: 'active', created_at: new Date().toISOString(), term: T, expires_at: end(T) });
         note(need(), lid, 'billing', `You are enrolled in Cambridge Stage ${stage}`, 'Test checkout – no money was taken.'); save(); return 'ok'; },
-      async startTest({ learnerId, unit, form }) { courseOpen(mine(learnerId), unit); D.starts = D.starts || {}; const k = `${learnerId}|${unit}|${form}`;
+      async startTest({ learnerId, unit, form }) { D.starts = D.starts || {}; const k = `${learnerId}|${unit}|${form}`, l = mine(learnerId); if (!sittingOn(k)) courseOpen(l, unit);
         if (/-unit\d+$/.test(unit)) await unitGate(learnerId, unit, form, ((D.attempts[learnerId] || {})[unit]) || []);   // the end-of-year papers are checked when they are handed in (shortcut of the demo)
-        const minutes = /^ch-/.test(unit) ? ({ 'ch-primary': 45, 'ch-olympiad': 90 }[unit] || 60) : /-final$/.test(unit) ? 60 : /-cp$/.test(unit) ? 45 : TestRules.UNIT_MINUTES;
-        if (!D.starts[k] || Date.parse(D.starts[k]) + minutes * 60000 + TestRules.GRACE_S * 1000 < Date.now()) D.starts[k] = new Date().toISOString(); save();   // same rule as api/start-test: time ran out unsubmitted = a new sitting
+        const minutes = testMinutes(unit);
+        if (!sittingOn(k)) D.starts[k] = new Date().toISOString(); save();   // same rule as api/start-test: time ran out unsubmitted = a new sitting
         return { startedAt: D.starts[k], minutes, deadline: new Date(Date.parse(D.starts[k]) + minutes * 60000).toISOString(), now: new Date().toISOString(), fresh: Date.now() - Date.parse(D.starts[k]) < 10000 }; },
       // Progress Check papers (live: edge function `paper`); the demo keeps the keys in content/demo/papers/ (git-ignored)
       async paper(action, b) { b = b || {}; const full = async id => { const r = await fetch(`content/demo/papers/${id}.json`); if (!r.ok) throw err('no_paper'); return r.json(); };
@@ -285,8 +287,8 @@
         if (action === 'start') { const live = D.starts[k] && Date.parse(D.starts[k]) + (P.minutes + 2) * 60000 > Date.now(); if (!live) D.starts[k] = new Date().toISOString(); save();
           return { startedAt: D.starts[k], now: new Date().toISOString(), deadline: Date.parse(D.starts[k]) + P.minutes * 60000, fresh: !live }; }
         if (action === 'submit') { const same = A.find(a => a.key === b.clientKey); if (same) return { attempt: same.sum, result: PaperCore.mark(P, same.answers), duplicate: true };
-          const r = PaperCore.mark(P, b.answers), at = D.starts[k], m = b.meta || {};
-          const sum = { id: uuid(), paper: P.id, n: A.filter(a => a.sum.paper === P.id).length + 1, score: r.score, pct: r.pct, at: new Date().toISOString(), duration: at ? Math.round((Date.now() - Date.parse(at)) / 1000) : null, leaves: m.leaves || 0, auto: !!m.auto };
+          const at = D.starts[k], m = b.meta || {}; if (!TestRules.sittingOpen(at, m.at)) throw err('old_sitting'); const r = PaperCore.mark(P, b.answers);
+          const sum = { id: uuid(), paper: P.id, n: A.filter(a => a.sum.paper === P.id).length + 1, score: r.score, pct: r.pct, at: new Date().toISOString(), duration: Math.round((Date.now() - Date.parse(at)) / 1000), leaves: m.leaves || 0, auto: !!m.auto };
           A.push({ key: b.clientKey, answers: b.answers, sum }); delete D.starts[k]; save(); return { attempt: sum, result: r }; }
         if (action === 'quit') { delete D.starts[k]; save(); return { ok: true }; }
         if (action === 'board') {   // same rules as public.pc_board: each learner's best (score, then time), nickname only if they opted in
@@ -324,26 +326,25 @@
       async submitTest({ learnerId, unit, form, answers, clientKey, meta }) { // same rules as api/submit-test.js
         const a = need(); const l = mine(learnerId);
         if ((CFG.billing || 'off') !== 'off' && !subActive(a)) throw err('subscription_required');
-        courseOpen(l, unit);
-        const list = ((D.attempts[learnerId] = D.attempts[learnerId] || {})[unit] = D.attempts[learnerId][unit] || []);
+        const list = ((D.attempts[learnerId] = D.attempts[learnerId] || {})[unit] = D.attempts[learnerId][unit] || []), late = () => { if (!TestRules.sittingOpen(started, (meta || {}).at)) throw err('old_sitting'); };
         const keys = keyedDemo(unit, await (await fetch(`content/demo/${unit}.tests.json`)).json());
         const same = list.find(x => x.clientKey === clientKey);
         if (same) return { attempt: same, solutions: TestRules.solutions(keys.papers[same.form]), duplicate: true };
-        D.starts = D.starts || {}; const sk = `${learnerId}|${unit}|${form}`; const started = D.starts[sk] || null; const duration = started ? Math.round((Date.now() - Date.parse(started)) / 1000) : null;
+        D.starts = D.starts || {}; const sk = `${learnerId}|${unit}|${form}`, open = sittingOn(sk, true); if (!open) courseOpen(l, unit); const started = D.starts[sk] || null; const duration = started ? Math.round((Date.now() - Date.parse(started)) / 1000) : null;
         if (keys.final) {
           const lastF = list[list.length - 1]; if (lastF && lastF.status === 'pending') throw err('awaiting_marking');
           if (!keys.papers[form]) throw err('wrong_paper'); if (list.some(x => x.form === form)) throw err('paper_done');
           if (/^ch-/.test(unit) && Object.values(((D.chp || {})[learnerId] || {})[unit] || {}).some(x => x.form === form)) throw err('practised');
           const passes = Object.keys(D.results[learnerId] || {}).filter(k => !k.includes(':')).length;
           const xp = TestRules.xpTotal(D.progress[learnerId] || {}, passes); if (TestRules.levelOf(xp) < keys.level) throw err('level_required', { level: keys.level, have: TestRules.levelOf(xp) });
-          const paper = keys.papers[form];
+          late(); const paper = keys.papers[form];
           const at = TestRules.finalizeFinal(TestRules.mark(paper, answers, { n: list.length + 1, form, id: uuid(), clientKey }), paper, keys.max, keys.pass);
           at.duration = duration; at.overtime = duration != null && duration > (keys.minutes || 60) * 60 + TestRules.GRACE_S; at.leaves = (meta && meta.leaves) || 0; at.autoSubmitted = !!(meta && meta.auto); delete D.starts[sk];
           list.push(at); if (at.status === 'final' && at.passed && !/^ch-/.test(unit)) note(a, learnerId, 'test_passed', `You passed the end-of-year exam (paper ${form})!`, `Score ${at.pct.toFixed(1)}%`); save();
           return { attempt: at, solutions: TestRules.solutions(paper) };
         }
-        const { content, state } = await unitGate(learnerId, unit, form, list);
-        const paper = keys.papers[form];
+        const { content, state } = await unitGate(learnerId, unit, form, list, open);
+        late(); const paper = keys.papers[form];
         const at = TestRules.finalize(TestRules.mark(paper, answers, { n: list.length + 1, form, id: uuid(), clientKey }), paper, content, state);
         at.duration = duration; at.overtime = duration != null && duration > TestRules.UNIT_MINUTES * 60 + TestRules.GRACE_S; at.leaves = (meta && meta.leaves) || 0; at.autoSubmitted = !!(meta && meta.auto); delete D.starts[sk];
         list.push(at); if (at.status === 'final') recordFinal(learnerId, unit, at); save();
@@ -538,9 +539,10 @@
       const j = await r.json().catch(() => ({})); if (!r.ok) throw err(((j.weak_password || {}).reasons || []).includes('pwned') ? 'pwned_password' : (j.error_code || j.error || 'auth_failed'), { status: r.status, detail: j.msg || j.error_description }); return j;
     }
     const sessionFrom = j => ({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Date.now() + (j.expires_in || 3600) * 1000 - 60000, user: j.user });
+    const refused = e => e.status >= 400 && e.status < 500 && e.status !== 429;   // the server itself says no. No answer, a server that is down or too busy signs nobody out: the login stays and the next call tries again (SESSION-NET-01)
     async function token() {
       if (!S) throw err('sign_in');
-      if (Date.now() > S.expires_at) { try { keep(sessionFrom(await auth('token?grant_type=refresh_token', { refresh_token: S.refresh_token }))); } catch (e) { keep(null); throw err('sign_in'); } }
+      if (Date.now() > S.expires_at) { try { keep(sessionFrom(await auth('token?grant_type=refresh_token', { refresh_token: S.refresh_token }))); } catch (e) { if (!refused(e)) throw e; keep(null); throw err('sign_in'); } }
       return S.access_token;
     }
     async function rest(path, { method = 'GET', body, prefer } = {}) {
@@ -584,7 +586,7 @@
         async request(f) { const r = await fetch(`${URL_}/rest/v1/rpc/org_request`, { method: 'POST', headers: { apikey: ANON, Authorization: `Bearer ${ANON}`, 'Content-Type': 'application/json' },
           body: JSON.stringify({ p_org: f.org, p_kind: f.kind, p_name: f.name, p_email: f.email, p_phone: f.phone || null, p_seats: Number(f.seats) || null, p_message: f.message || null }) }); if (!r.ok) throw err('bad_request'); }
       },
-      async me() { if (!S) return null; try { await token(); const p = await rest(`profiles?id=eq.${uid()}`); profileCache = p[0]; const md = S.user.user_metadata || {}; return { user: { id: uid(), email: S.user.email, name: md.full_name || md.name || '' }, profile: p[0] }; } catch (e) { return null; } },
+      async me() { if (!S) return null; try { await token(); const p = await rest(`profiles?id=eq.${uid()}`); profileCache = p[0]; const md = S.user.user_metadata || {}; return { user: { id: uid(), email: S.user.email, name: md.full_name || md.name || '' }, profile: p[0] }; } catch (e) { if (S && !refused(e)) throw e; return null; } },   // not "nobody" while the network is away: the page would stand there as for a visitor (SESSION-NET-01)
       // sign-up and the family's permissions (api/signup.js); reading them and switching one off go straight to the database
       signupCode: email => family({ action: 'code', email }),
       signupCheck: (email, code, use) => family({ action: 'check', email, code, use }),   // use: 'reset' for a forgotten password
@@ -598,10 +600,10 @@
       async signUp(form) { // the sign-up function creates the confirmed login + the student's profile, then we sign in
         await family({ version: LEGAL, ...form });
         keep(sessionFrom(await auth('token?grant_type=password', { email: form.email, password: form.password })));
-        await this.claimDevice(); return this.me();
+        await this.claimDevice();   // Core.boot reads the account after it: asked here too, a pause of the network just now would call a sign-up that worked a failure (SESSION-NET-01)
       },
       async schools(country) { const r = await fetch(`${URL_}/rest/v1/schools?country=eq.${encodeURIComponent(country)}&select=id,name,kind,city&order=name.asc`, { headers: { apikey: ANON } }); return r.ok ? r.json() : []; },
-      async signIn({ email, password }) { keep(sessionFrom(await auth('token?grant_type=password', { email: loginEmail(email), password }))); await this.claimDevice(); return this.me(); },
+      async signIn({ email, password }) { keep(sessionFrom(await auth('token?grant_type=password', { email: loginEmail(email), password }))); await this.claimDevice(); },
       // one device at a time: a fresh log-in removes the account's other sessions (learners only, see claim_device); device_ok is false once this one was removed
       async claimDevice() { try { await rpc('claim_device'); } catch (e) { } },
       async deviceOk() { if (!S) return true; try { return (await rpc('device_ok')) !== false; } catch (e) { return !(e && e.code === 'sign_in'); } },

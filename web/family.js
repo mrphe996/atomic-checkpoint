@@ -21,15 +21,18 @@
     ...Object.fromEntries(PURPOSES.map(p => [p[0], [p[1], p[3]]])) };
 
   // the microphone: every recorder and speech reader of the app goes through these two. For an account the family decides (Settings), and nothing else opens it.
-  // A visitor without an account says yes on the speaking card (web/say.js), until the page is closed or loaded again: the yes is written down nowhere, and an account clears it
+  // A visitor without an account says yes on the speaking card (web/say.js) or in the window that any other microphone opens (ask), until the page is closed or loaded again: the yes is written down nowhere, and an account clears it (MIC-ASK-01)
   let said = false, micTold = 0;
   const micOk = () => { if (!window.Core) return false; if (Core.S.me) { said = false; return Core.may('voice'); } return said; };
-  window.CamMic = { ok: micOk, yes: () => { said = true; } };
   const micNote = () => { if (Date.now() - micTold > 20000 && window.AtomicApp && AtomicApp.family) { micTold = Date.now(); AtomicApp.family.micOff(); } };
+  const ask = async () => { if (micOk()) return true; if (!window.AtomicApp || !AtomicApp.family) return false; if (Core.S.me) { micNote(); return false; } if (await AtomicApp.family.micAsk()) said = true; return micOk(); };
+  window.CamMic = { ok: micOk, yes: () => { said = true; }, ask };
+  addEventListener('hashchange', micOk);   // an account that is opened takes the visitor's yes away on its first page, also when nobody speaks in it (MIC-YES-01)
   try { const md = navigator.mediaDevices, gum = md && md.getUserMedia && md.getUserMedia.bind(md);
-    if (gum) md.getUserMedia = c => { if (!c || !c.audio || micOk()) return gum(c); micNote(); return Promise.reject(Object.assign(new Error('switched off by the family'), { name: 'NotAllowedError' })); }; } catch (e) { }
+    if (gum) md.getUserMedia = c => (!c || !c.audio || micOk() ? gum(c) : ask().then(yes => { if (yes) return gum(c); throw Object.assign(new Error('switched off by the family'), { name: 'NotAllowedError' }); })); } catch (e) { }
   for (const k of ['SpeechRecognition', 'webkitSpeechRecognition']) { const P = window[k] && window[k].prototype; if (!P || !P.start || P.camday) continue; const start = P.start; P.camday = true;
-    P.start = function () { if (micOk()) return start.apply(this, arguments); micNote(); setTimeout(() => { if (this.onerror) this.onerror({ error: 'not-allowed' }); if (this.onend) this.onend({}); }, 0); }; }
+    P.start = function () { if (micOk()) return start.apply(this, arguments); const no = error => { if (this.onerror) this.onerror({ error }); if (this.onend) this.onend({}); };
+      ask().then(yes => { if (!yes) return no('not-allowed'); try { start.call(this); } catch (e) { no('start'); } }); }; }
 
   window.AtomicFamily = function ({ gateShell, LANG, modal, toast, errText, field, errBox, $main, render, go, vnd, courseNames, deleteFlow }) {
     const VI = LANG === 'vi', S = {};
@@ -101,18 +104,23 @@
       const again = el('button', { class: 'btn small ghost', type: 'button', id: 'suCodeAgain' }, ...bi('Gửi lại mã', 'Send again')), ok = el('button', { class: 'btn primary', type: 'button', id: 'suCodeOk' }, ...bi('Xác nhận', 'Confirm'));
       again.onclick = busy(again, fire); ok.onclick = busy(ok, async () => { if (!/^\d{6}$/.test(inp.value.trim())) throw { code: 'bad_code' }; await check(inp.value.trim()); });
       inp.onkeydown = ev => { if (ev.key === 'Enter') ok.click(); };
-      const node = nt('div', { class: 'form codebox' }, sent, test, inp, e, ok, el('div', { class: 'btnrow between' }, back ? el('button', { class: 'btn small ghost', type: 'button', onclick: back }, ...bi('← Quay lại', 'Back')) : el('span'), again));
+      const node = el('div', { class: 'form codebox notex', 'data-tr': '1' }, sent, test, inp, e, ok, el('div', { class: 'btnrow between' }, back ? el('button', { class: 'btn small ghost', type: 'button', onclick: back }, ...bi('← Quay lại', 'Back')) : el('span'), again));
       busy(ok, fire)(); return node;
     }
+
+    /* ---------- a quiz taken while signing up, for a child who has not said yes yet: its results wait on this device, not on the server ---------- */
+    // { learner: results }, so that no other child's yes takes or deletes them (PLACE-CHILD-01); before 31 December 2026 it was one result with its learner (lid)
+    const waits = () => { try { const w = JSON.parse(localStorage.getItem('camday.placement')) || {}; return w.lid ? { [w.lid]: w.pl } : w; } catch (x) { return {}; } };
+    function quizWaits(id, pl) { const w = waits(); if (pl) w[id] = pl; else delete w[id]; try { if (Object.keys(w).length) localStorage.setItem('camday.placement', JSON.stringify(w)); else localStorage.removeItem('camday.placement'); } catch (x) { } }
+    // the dashboard is open, so the yes is there, also when it was given on another device
+    function quizKept() { const id = learner().id, pl = waits()[id]; if (!pl) return; const S0 = Core.S.states = Core.S.states || {}; S0.placement = S0.placement || pl; Backend.saveProgress(id, 'placement', S0.placement).then(() => quizWaits(id), () => { }); }
 
     /* ---------- the child's own screen (7 to 15, first visit), and the learner's own at 16 ---------- */
     function childGate() {
       const l = learner(), e = errBox(), asked = S.asked === l.id, point = (ic, vi, en) => el('li', {}, el('span', { 'aria-hidden': 'true' }, ic), el('span', {}, ...bi(vi, en)));
       const answer = yes => async ev => { const b = ev.currentTarget; b.disabled = true; e.textContent = '';
         try { await Backend.childSays(l.id, yes); if (!yes) { S.asked = l.id; render(); return; }
-          await Core.boot(); let p = null; try { p = JSON.parse(localStorage.getItem('camday.placement') || 'null'); localStorage.removeItem('camday.placement'); } catch (x) { }   // a quiz taken while signing up waited here, not on the server
-          if (p && p.lid === l.id) { (Core.S.states = Core.S.states || {}).placement = p.pl; Backend.saveProgress(l.id, 'placement', p.pl).catch(() => { }); }
-          toast(t2(`Chào mừng ${l.nickname}!`, `Welcome, ${l.nickname}!`)); if (!/^#stage-/.test(location.hash)) go('home'); render(); } catch (x) { b.disabled = false; e.textContent = say(x); } };
+          await Core.boot(); toast(t2(`Chào mừng ${l.nickname}!`, `Welcome, ${l.nickname}!`)); if (!/^#stage-/.test(location.hash)) go('home'); render(); } catch (x) { b.disabled = false; e.textContent = say(x); } };
       show(nt('section', { class: 'card authcard childgate', id: 'childGate' }, el('h1', {}, ...bi(`Chào ${l.nickname}!`, `Hello ${l.nickname}!`)),
         asked ? el('p', { class: 'banner info', id: 'childAsk' }, ...bi('Không sao cả. Con cứ hỏi cha mẹ điều con muốn biết. Khi nào sẵn sàng, con bấm “Con đồng ý”.', 'That is fine. Ask your parents whatever you want to know. When you are ready, press “Yes, I agree”.'))
           : el('p', { class: 'muted' }, ...bi('Cha mẹ đã mở tài khoản này để con học. Trước khi bắt đầu, Camday muốn hỏi con.', 'Your parent opened this account for you to learn. Before you start, Camday wants to ask you.')),
@@ -193,7 +201,10 @@
       m.append(h ? nt('div', { id: 'reportView', html: new DOMParser().parseFromString(h, 'text/html').body.innerHTML })
         : nt('section', { class: 'card narrow' }, el('h1', {}, ...bi('Đường dẫn này không còn dùng được', 'This link no longer works')), el('p', {}, ...bi('Báo cáo đã tắt hoặc đường dẫn đã đổi. Cha mẹ lấy đường dẫn mới ở Cài đặt → Quyền dữ liệu của con.', 'The reports are off or the link has changed. A parent finds the new link in Settings → Your child’s data choices.'))));
     }
-    const micOff = () => toast(Core.S.guest ? t2('Micro đang tắt. Ở trang chủ, chọn “Luyện nói” rồi “Dùng micro” để đồng ý trước.', 'The microphone is off. On the home page choose “Speak”, then “Use the microphone”, and say yes first.') : t2('Micro đang tắt. Bật ở Cài đặt → Quyền dữ liệu của con.', 'The microphone is off. Switch it on in Settings → Your child’s data choices.'));
+    const micOff = () => toast(t2('Micro đang tắt. Bật ở Cài đặt → Quyền dữ liệu của con.', 'The microphone is off. Switch it on in Settings → Your child’s data choices.'));
+    // a visitor's yes or no, in the words of the speaking card. Nothing is chosen in advance; a window closed without a choice is a no
+    const micAsk = () => new Promise(res => modal('Before the microphone opens', el('div', {}, el('p', {}, 'Your browser turns the voice into text, so Google, Apple or Microsoft may receive the sound. Camday does not record or keep it. Under 16, ask a parent first.'), el('p', {}, 'Where you can hear yourself again, the sound stays on this device.')),
+      [{ t: 'Without the microphone', on: () => res(false) }, { t: 'A parent says yes, or I am 16 or over', on: () => res(true) }], () => res(false)));
 
     /* ---------- orders and contracts ---------- */
     const DAY = 864e5, day0 = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; }, TERMS = { '6m': ['6 tháng', '6 months'], '12m': ['1 năm, có Tutor Camday', '1 year, with Tutor Camday'] };
@@ -245,6 +256,6 @@
     function receipt(r, kind) { const [a, b] = DUE[kind] || [1, 0];
       modal(t2('Đã nhận yêu cầu', 'Request received'), nt('div', { id: 'requestReceipt' }, el('p', {}, ...bi(`Mã yêu cầu: ${String(r && r.id || '').slice(0, 8)}`, `Request number: ${String(r && r.id || '').slice(0, 8)}`)), el('p', {}, ...bi(`Camday trả lời qua email của tài khoản, chậm nhất ngày ${workday(a)}${b > a ? `, và có kết quả chậm nhất ngày ${workday(b)}` : ''} (chưa tính ngày lễ).`, `Camday answers to the email of the account by ${workday(a)}${b > a ? ` and gives the result by ${workday(b)}` : ''} (public holidays not counted).`))), [{ t: t2('Đóng', 'Close'), cls: 'primary' }]); }
 
-    return { reportPage, legalPage, agreeForm, codeBox, say, bi, t2, nt, gate, gateFor, banner, confirmPage, sixteenPage, choicesCard, ordersCard, contractPage, orderBox, receipt, micOff, unused, needsParent: () => needsParent(learner()), age };
+    return { reportPage, legalPage, agreeForm, codeBox, say, bi, t2, nt, gate, gateFor, quizWaits, quizKept, banner, confirmPage, sixteenPage, choicesCard, ordersCard, contractPage, orderBox, receipt, micOff, micAsk, unused, needsParent: () => needsParent(learner()), age };
   };
 })();

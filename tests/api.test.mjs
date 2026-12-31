@@ -15,6 +15,7 @@ if (EDGE) { const { setUnits } = await import('../supabase/functions/_shared/sup
 const submit = await import(base + 'submit-test.js');
 const challenge = await import(base + 'challenge.js');
 const start = await import(base + 'start-test.js');
+const sat = async (r, f) => { await start.handle(r, f); return submit.handle(r, f); };   // opened, then handed in, as on the page: no answers are taken without a clock (SIT-BIND-01)
 const marking = await import(base + 'marking.js');
 const account = await import(base + 'account.js');
 const weekly = await import('../api/weekly-report.js');
@@ -76,14 +77,14 @@ test('submit-test: auth, ownership, subscription and unlock rules', async () => 
   assert.equal((await submit.handle(req('POST', 'tB', body), f))[0], 403, 'another parent cannot submit for this child');
   assert.equal((await submit.handle(req('POST', 'tA', body), f))[0], 402, 'no course bought → payment required');
   T.enrolments.push({ learner_id: KID, stage: 7, status: 'active' });
-  const [s, b] = await submit.handle(req('POST', 'tA', body), f);
+  const [s, b] = await sat(req('POST', 'tA', body), f);
   assert.equal(s, 409); assert.equal(b.error, 'locked'); assert.ok(b.missing.length > 30, 'every unfinished activity is listed');
 });
 
 test('submit-test: test phase (BILLING=off) needs no subscription', async () => {
   const { f } = fakeSupabase(); process.env.BILLING = 'off';
   try {
-    const [s, b] = await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit04', form: 'A', answers: {}, clientKey: 'k9' }), f);
+    const [s, b] = await sat(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit04', form: 'A', answers: {}, clientKey: 'k9' }), f);
     assert.equal(s, 409); assert.equal(b.error, 'locked', 'goes straight to the learning rules, no 402');
   } finally { process.env.BILLING = 'on'; }
 });
@@ -98,25 +99,25 @@ test('submit-test: server marks 15/30, keeps both attempts, idempotent, first pa
   keys.A.forEach(q => { if (got < 15 && q.type === 'mcq' && got + q.pts <= 15) { ansA[q.id] = right(q); got += q.pts; } });
   assert.equal(got, 15);
   const firstRight = keys.A.find(q => ansA[q.id] !== undefined && q.type !== 'mcq').id;
-  let [s, b] = await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit03', form: 'A', answers: ansA, clientKey: 'k1' }), f);
+  let [s, b] = await sat(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit03', form: 'A', answers: ansA, clientKey: 'k1' }), f);
   assert.equal(s, 201); assert.equal(b.attempt.status, 'final', 'every part is marked automatically'); assert.equal(b.attempt.auto, 15);
   assert.equal(b.attempt.score, 15); assert.equal(b.attempt.passed, false); assert.ok(b.attempt.remed.length > 0);
   assert.ok(String(b.solutions[firstRight].answer).length > 0, 'solutions returned after submission');
-  const [s2, b2] = await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit03', form: 'A', answers: ansA, clientKey: 'k1' }), f);
+  const [s2, b2] = await sat(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit03', form: 'A', answers: ansA, clientKey: 'k1' }), f);
   assert.equal(s2, 200); assert.equal(b2.duplicate, true); assert.equal(T.attempts.length, 1, 'double submit creates no second attempt');
   // parents cannot open the marking queue, and there is nothing left to mark by hand
   assert.equal((await marking.handle(req('GET', 'tA'), f))[0], 403);
   const [, q] = await marking.handle(req('GET', 'tM'), f); assert.equal(q.queue.length, 0);
   // retake blocked until review questions done, then Paper B is required
-  [s, b] = await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit03', form: 'B', answers: {}, clientKey: 'k3' }), f);
+  [s, b] = await sat(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit03', form: 'B', answers: {}, clientKey: 'k3' }), f);
   assert.equal(b.error, 'review_first');
   const st = T.progress[0].state; T.attempts[0].remed.forEach(id => st.rem[`rem1:${id}`] = { done: true });
-  assert.equal((await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit03', form: 'A', answers: {}, clientKey: 'k4' }), f))[1].error, 'wrong_paper');
+  assert.equal((await sat(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit03', form: 'A', answers: {}, clientKey: 'k4' }), f))[1].error, 'wrong_paper');
   const ansB = Object.fromEntries(keys.B.map(qq => [qq.id, right(qq)]));
-  [s, b] = await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit03', form: 'B', answers: ansB, clientKey: 'k5' }), f);
+  [s, b] = await sat(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit03', form: 'B', answers: ansB, clientKey: 'k5' }), f);
   assert.equal(s, 201); assert.equal(b.attempt.auto, 30); assert.equal(b.attempt.score, 30); assert.equal(b.attempt.passed, true);
   assert.equal(T.attempts.length, 2, 'history keeps both attempts');
-  assert.equal((await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit03', form: 'A', answers: {}, clientKey: 'k6' }), f))[1].error, 'already_passed');
+  assert.equal((await sat(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit03', form: 'A', answers: {}, clientKey: 'k6' }), f))[1].error, 'already_passed');
 });
 
 test('pass rule is strictly above 70 % of the raw score', () => {
@@ -162,7 +163,7 @@ test('Unit 3 is open in the test phase: no unlock rules for its Unit Test', asyn
   const { f } = fakeSupabase(); process.env.BILLING = 'off';
   try {
     const ans = Object.fromEntries(keys.A.map(q => [q.id, right(q)]));
-    const [s, b] = await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit03', form: 'A', answers: ans, clientKey: 'o1' }), f);
+    const [s, b] = await sat(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit03', form: 'A', answers: ans, clientKey: 'o1' }), f);
     assert.equal(s, 201); assert.equal(b.attempt.auto, 30);
   } finally { process.env.BILLING = 'on'; }
 });
@@ -181,6 +182,18 @@ test('exam room: the server times the paper from when it was opened', async () =
   } finally { process.env.BILLING = 'on'; }
 });
 
+test('exam room: answers are taken for the sitting whose clock runs, for a day, and for no other one (SIT-BIND-01, START-OLD-02)', async () => {
+  const at = min => new Date(Date.now() - min * 60000).toISOString(), body = { learnerId: KID, unit: 'stage7-unit03', form: 'A', answers: {} };
+  for (const [name, begun, mine, wanted] of [['the sitting that runs', 10, 10, 201], ['a page from before this rule', 10, null, 201], ['late, on the same day', 23 * 60, 23 * 60, 201], ['a day later', 25 * 60, 25 * 60, 409], ['a day later, an old page', 25 * 60, null, 409],
+    ['the paper was opened anew since, on another device', 0.1, 60, 409], ['no clock: handed in or left elsewhere', null, 10, 409], ['a start that is no time', 10, { at: 'x' }, 409], ['a start of nought', 10, { at: 0 }, 409], ['an empty start', 10, { at: '' }, 409], ['no clock, an old page', null, null, 409]]) {
+    const { T, f } = fakeSupabase(); process.env.BILLING = 'off';
+    try { if (begun != null) T.test_starts.push({ learner_id: KID, unit: 'stage7-unit03', form: 'A', started_at: at(begun) }); const before = JSON.stringify(T.test_starts);
+      const [s, b] = await submit.handle(req('POST', 'tA', { ...body, clientKey: 'z1', meta: mine == null ? {} : typeof mine === 'object' ? mine : { at: Date.parse(at(mine)) } }), f);
+      assert.equal(s, wanted, name); if (s === 201) { assert.equal(T.test_starts.length, 0); assert.ok(Math.abs(b.attempt.duration - begun * 60) < 5, name); assert.equal(b.attempt.overtime, begun > 47, name); }
+      else { assert.equal(b.error, 'old_sitting', name); assert.equal(T.attempts.length, 0, name); assert.equal(JSON.stringify(T.test_starts), before, `${name}: the clock of the new sitting goes on`); }
+      if (s === 201) assert.equal((await submit.handle(req('POST', 'tA', { ...body, clientKey: 'z1', meta: { at: 1 } }), f))[0], 200, 'the same answers sent twice are answered with the marks that stand');
+    } finally { process.env.BILLING = 'on'; } }
+});
 test('exam room: a paper opened long ago and never handed in starts a fresh clock', async () => {
   const { T, f } = fakeSupabase(); process.env.BILLING = 'off';
   try {
@@ -200,21 +213,21 @@ test('end-of-year exam: needs Level 10, one attempt per paper, marked out of 50'
   const fk = JSON.parse(fs.readFileSync(new URL('../server/private/stage7-final.tests.json', import.meta.url))).papers;
   try {
     const ans = Object.fromEntries(fk['03'].map(q => [q.id, right(q)]));
-    let [s, b] = await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage7-final', form: '03', answers: ans, clientKey: 'f1' }), f);
+    let [s, b] = await sat(req('POST', 'tA', { learnerId: KID, unit: 'stage7-final', form: '03', answers: ans, clientKey: 'f1' }), f);
     assert.equal(s, 409); assert.equal(b.error, 'level_required'); assert.equal(b.level, 10);
     const items = {}; for (let i = 0; i < 400; i++) items['q' + i] = { done: true, ok: true, score: 1, tries: 1 };   // 400 × 12 XP = Level 10
     T.progress.push({ learner_id: KID, unit: 'stage7-unit02', state: { items } });
-    [s, b] = await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage7-final', form: '03', answers: ans, clientKey: 'f2' }), f);
+    [s, b] = await sat(req('POST', 'tA', { learnerId: KID, unit: 'stage7-final', form: '03', answers: ans, clientKey: 'f2' }), f);
     assert.equal(s, 201); assert.equal(b.attempt.status, 'final'); assert.equal(b.attempt.score, 50); assert.equal(b.attempt.passed, true);
     assert.equal(Object.keys(b.attempt.byObj).length, 14, 'scored by unit');
-    [s, b] = await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage7-final', form: '03', answers: ans, clientKey: 'f3' }), f);
+    [s, b] = await sat(req('POST', 'tA', { learnerId: KID, unit: 'stage7-final', form: '03', answers: ans, clientKey: 'f3' }), f);
     assert.equal(b.error, 'paper_done');
   } finally { process.env.BILLING = 'on'; }
 });
 
 test('without a plan only Units 1 and 3 of the own Stage may be sat; a school decides for its own students', async () => {
   const { T, f } = fakeSupabase(); process.env.BILLING = 'off';
-  const sit = async clientKey => { const [s, b] = await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit03', form: 'A', answers: {}, clientKey }), f); return s === 201 ? 'sat' : `${s} ${b.error}`; };
+  const sit = async clientKey => { const [s, b] = await sat(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit03', form: 'A', answers: {}, clientKey }), f); return s === 201 ? 'sat' : `${s} ${b.error}`; };
   try {
     T.enrolments.length = 0; const l = T.learners.find(x => x.id === KID);
     l.stage = 8; assert.equal(await sit('e1'), '402 not_enrolled', 'another Stage');
@@ -280,11 +293,11 @@ test('ai-mark + paragraph questions: AI marks against the mark scheme, keywords 
     const pq = keys8.A.find(x => x.type === 'para');
     const ans = Object.fromEntries(keys8.A.map(x => [x.id, x.type === 'para' ? x.model : right(x)]));
     reply = { points: pq.rubric.map((_, i) => i < 5), feedback: 'Add a reliability point.', confidence: 0.92 };
-    [s, b] = await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage8-unit07', form: 'A', answers: ans, clientKey: 'p1' }), f);
+    [s, b] = await sat(req('POST', 'tA', { learnerId: KID, unit: 'stage8-unit07', form: 'A', answers: ans, clientKey: 'p1' }), f);
     assert.equal(s, 201); assert.equal(b.attempt.status, 'final'); assert.equal(b.attempt.per[pq.id].pts, 5); assert.equal(b.attempt.per[pq.id].ai, 'final'); assert.equal(b.attempt.score, 29);
     T.attempts.length = 0;
     reply = { points: pq.rubric.map((_, i) => i < 4), feedback: 'Unclear.', confidence: 0.5 };
-    [s, b] = await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage8-unit07', form: 'A', answers: ans, clientKey: 'p2' }), f);
+    [s, b] = await sat(req('POST', 'tA', { learnerId: KID, unit: 'stage8-unit07', form: 'A', answers: ans, clientKey: 'p2' }), f);
     assert.equal(b.attempt.status, 'pending'); assert.equal(b.attempt.per[pq.id].suggest, 4, 'teacher sees the AI suggestion');
     const [, mq] = await marking.handle(req('GET', 'tM'), f);
     const it = mq.queue[0].items.find(x => x.id === pq.id); assert.equal(it.answer, pq.model); assert.equal(it.ai.confidence, 0.5);
@@ -306,10 +319,10 @@ test('challenge: practice marks one question with its solution, keeps the first 
   assert.equal(r2.ok, false, 'the first answer counts'); assert.equal(T.challenge_practice.length, 1);
   const [, st] = await call({ action: 'state' }); assert.equal(st.done.length, 1); assert.ok(st.solutions[q.id]);
   assert.equal((await call({ action: 'solutions', form: '02' }))[1].error, 'not_taken', 'all solutions only after sitting the paper');
-  const sub = await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'ch-junior', form: '02', answers: {}, clientKey: 'c1' }), f);
+  const sub = await sat(req('POST', 'tA', { learnerId: KID, unit: 'ch-junior', form: '02', answers: {}, clientKey: 'c1' }), f);
   assert.equal(sub[0], 409); assert.equal(sub[1].error, 'practised');
   const all = Object.fromEntries(ck['01'].map(x => [x.id, x.options.findIndex(o => o.ok)]));
-  const [s3, r3] = await submit.handle(req('POST', 'tA', { learnerId: KID, unit: 'ch-junior', form: '01', answers: all, clientKey: 'c2' }), f);
+  const [s3, r3] = await sat(req('POST', 'tA', { learnerId: KID, unit: 'ch-junior', form: '01', answers: all, clientKey: 'c2' }), f);
   assert.equal(s3, 201); assert.equal(r3.attempt.score, 135); assert.equal(T.unit_results.length, 0);
   const [s4, r4] = await call({ action: 'solutions', form: '01' }); assert.equal(s4, 200); assert.equal(Object.keys(r4.solutions).length, 25);
 });

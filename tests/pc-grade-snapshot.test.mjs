@@ -1,11 +1,11 @@
-// Check Progress regression: the 120 papers (content/private/pc2/v1) must mark exactly the same after any grade-core change.
+// Check Progress regression: the papers that are live (content/private/pc2/live, a copy of public.pc_papers) must mark exactly the same after any grade-core change. Until 31 Dec 2026 it read pc2/v1, papers that had been replaced (SNAP-LIVE-01).
 // Each question is graded with its own model answer, every accepted answer, rubric points and a few wrong or reworded answers;
 // a hash per paper is compared with tests/fixtures/pc-grade-snapshot.json.
 // Usage: node tests/pc-grade-snapshot.test.mjs [--update]   (exits 1 if any paper marks differently)
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { createRequire } from 'node:module';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const G = createRequire(import.meta.url)(path.join(ROOT, 'shared/grade-core.js'));
-const DIR = path.join(ROOT, 'content/private/pc2/v1'), FIX = path.join(ROOT, 'tests/fixtures/pc-grade-snapshot.json');
+const DIR = path.join(ROOT, 'content/private/pc2/live'), FIX = path.join(ROOT, 'tests/fixtures/pc-grade-snapshot.json');
 const plain = a => String(a)[0] !== '/';
 const inputs = q => {
   const m = String(q.model || ''), acc = (q.accept || []).filter(plain).map(String);
@@ -15,10 +15,10 @@ const inputs = q => {
   if (q.type === 'cloze') return [(q.blanks || []).map(b => String((b || []).find(plain) || '')), (q.blanks || []).map(() => 'x')];
   return base;
 };
-if (!fs.existsSync(DIR)) { console.log('skipped: content/private/pc2/v1 is not here (private papers)'); process.exit(0); }
+if (!fs.existsSync(DIR)) { console.log('skipped: content/private/pc2/live is not here (private papers)'); process.exit(0); }
 const now = {};
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.json')).sort()) {
-  const P = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')); const qs = P.questions || P.items || [];
+  const P = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')); const qs = (P.body || P).items || [];
   const rows = qs.map(q => inputs(q).map(r => { const g = G.grade(q, r); return (g.ok ? 1 : 0) + ':' + Math.round(g.frac * 1000); }).join(','));
   now[f] = crypto.createHash('sha1').update(rows.join('\n')).digest('hex').slice(0, 16);
 }

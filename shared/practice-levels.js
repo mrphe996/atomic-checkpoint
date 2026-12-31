@@ -6,6 +6,7 @@
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.PracticeLevels = factory();
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
   const LEVELS = ['E', 'M', 'H', 'C'], POOLS = ['req', 'prac', 'adv', 'more', 'ext'];
   const NAME = { E: 'Easy', M: 'Medium', H: 'Hard', C: 'Challenge' };
   const OPEN = new Set(['explain', 'steps', 'para', 'evaluate']), CLOSED = new Set(['mcq', 'num', 'expr', 'short', 'match', 'order', 'multi', 'tf']);
