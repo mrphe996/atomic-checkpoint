@@ -8,7 +8,7 @@
   else root.TestRules = factory(root.GradeCore);
 })(typeof self !== 'undefined' ? self : this, function (G) {
   const PASS = 0.7, MAX = 30;
-  const UNIT_MINUTES = 45, GRACE_S = 120;           // exam room: 45 minutes per Unit Test (+2 min grace for the network)
+  const UNIT_MINUTES = 45, GRACE_S = 120, LATE_S = 86400;   // exam room: 45 minutes per Unit Test (+2 min grace for the network); answers that come late are taken for a day after the start, not for ever (START-OLD-01)
   const OPEN_UNITS = ['stage7-unit03'];             // test phase: every section and the Unit Test of these units open at once
   // ESL Stages 7–9 (keys 27–29) are a plain Secondary course: no forced order, every section and the Unit Test open
   const isOpen = unit => OPEN_UNITS.includes(unit) || /^stage2[7-9]-/.test(String(unit || ''));
@@ -106,5 +106,5 @@
   }
   const isFinal = unit => /-(final|cp)$|^ch-/.test(String(unit));   // ch-*: Maths Challenge papers
 
-  return { paperMax, bySection, PASS, MAX, UNIT_MINUTES, GRACE_S, OPEN_UNITS, isOpen, FREE_UNITS, isFreeUnit, mayTry, running, FINAL_LEVEL, isPass, MOVE_ON, moveOn, missingForTest, pickRemediation, finalize, finalizeFinal, isFinal, mark, solutions, nextForm, pts, xpOfState, xpTotal, xpForLevel, levelOf };
+  return { paperMax, bySection, PASS, MAX, UNIT_MINUTES, GRACE_S, LATE_S, OPEN_UNITS, isOpen, FREE_UNITS, isFreeUnit, mayTry, running, FINAL_LEVEL, isPass, MOVE_ON, moveOn, missingForTest, pickRemediation, finalize, finalizeFinal, isFinal, mark, solutions, nextForm, pts, xpOfState, xpTotal, xpForLevel, levelOf };
 });

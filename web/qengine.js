@@ -580,7 +580,7 @@
     host.append(el('div', { class: 'qhead2' }, el('div', { class: 'qnum' }, el('span', { class: 'qn' }, o.num ? String(o.num) : '🎧'), el('span', {}, el('b', {}, 'Listen and repeat'), el('small', {}, ` · ${S.length} parts`))),
       el('div', { class: 'qchips' }, el('span', { class: 'qkind' }, '🎧 Listen · 🎤 Repeat'))), el('p', { class: 'qp' }, q.prompt));
     const list = el('div'); host.append(list);
-    const done = () => { rec.done = true; const n = rec.comp.filter(Boolean).length; rec.ok = n === S.length; rec.score = n / S.length; rec.tries = 1; o.onCheck && o.onCheck({ ok: rec.ok, frac: rec.score, fb: [], answered: true }, rec);   // written down like every other answer: a lesson that ended with it was in no letter of the day (REPEAT-LOG-01)
+    const done = () => { rec.done = true; const n = rec.comp.filter(Boolean).length; rec.ok = n === S.length; rec.score = n / S.length; rec.tries = 1; o.onCheck && o.onCheck({ ok: rec.ok, frac: rec.score, fb: [], answered: true, try: rec.hinted ? 2 : 1 }, rec);   // written down like every other answer: a lesson that ended with it was in no letter of the day (REPEAT-LOG-01); not as right first time where a part needed its hint (REPEAT-TRY-01)
       o.save && o.save(rec); o.onDone && o.onDone(rec);
       list.append(el('div', { class: 'fb ok' }, fbHead('ok', `Finished: you understood ${n} of ${S.length} parts`, `You recorded yourself in ${rec.spoke.filter(Boolean).length} of ${S.length} parts.`))); };
     const part = i => {
@@ -609,7 +609,7 @@
       const chk = el('button', { type: 'button', class: 'btn', onclick: () => {
         if (!heard) { fb.className = 'fb warn'; fb.textContent = 'Listen first.'; return; }
         const v = inp.value; if (!v.trim()) { fb.className = 'fb warn'; fb.textContent = 'Type your answer in the box.'; return; }
-        tries++; rec.ans[i] = v; const ok = typedOk(v, g.accept, true);
+        tries++; rec.ans[i] = v; if (tries > 1) rec.hinted = true; const ok = typedOk(v, g.accept, true);
         if (window.Sfx) Sfx.play(ok ? (tries > 1 ? 'sua-dung' : 'dung') : 'sai');
         if (ok || tries >= 2) { rec.comp[i] = ok; chk.remove(); inp.disabled = true; next.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'guide'); fb.replaceChildren(el('b', {}, ok ? (tries === 1 ? '✓ Right first time' : '✓ Right after a hint') : '💡 The answer: ' + g.accept.find(a => a[0] !== '/')), ...(g.why ? [en('p', {}, g.why)] : [])); }
         else { fb.className = 'fb bad'; fb.replaceChildren(el('b', {}, 'Not quite – one more try.'), (g.hint ? en : el)('p', {}, g.hint || 'Listen again and look at the words.')); }

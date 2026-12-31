@@ -32,12 +32,12 @@
     const mine = lid => { const a = need(); const l = a.learners.find(x => x.id === lid); if (!l) throw err('not_your_learner'); return l; };
     // the course of this paper is bought, the unit is free to try, or a tester or an admin is looking at it (hasStage, mayTry, isTester and isStaff of api/submit-test.js)
     // a paper that is open goes on when the plan ends in the middle of it, as in submit-test.js (PLAN-END-02)
-    const testMinutes = unit => (/^ch-/.test(unit) ? ({ 'ch-primary': 45, 'ch-olympiad': 90 }[unit] || 60) : /-final$/.test(unit) ? 60 : /-cp$/.test(unit) ? 45 : TestRules.UNIT_MINUTES), sittingOn = k => { const t = (D.starts || {})[k]; return !!t && Date.now() - Date.parse(t) < (testMinutes(k.split('|')[1]) * 60 + TestRules.GRACE_S) * 1000; };
+    const testMinutes = unit => (/^ch-/.test(unit) ? ({ 'ch-primary': 45, 'ch-olympiad': 90 }[unit] || 60) : /-final$/.test(unit) ? 60 : /-cp$/.test(unit) ? 45 : TestRules.UNIT_MINUTES), sittingOn = (k, sent) => { const t = (D.starts || {})[k]; return !!t && Date.now() - Date.parse(t) < (sent ? TestRules.LATE_S : testMinutes(k.split('|')[1]) * 60 + TestRules.GRACE_S) * 1000; };   // sent: handed in, also late (START-OLD-01)
     const courseOpen = (l, unit) => { const stage = Number((unit.match(/^stage(\d+)/) || [0, 0])[1]); if (stage && !(TestRules.isFreeUnit(unit) && TestRules.mayTry(l, stage)) && !(((D.enrol || {})[l.id]) || []).some(e => e.stage === stage && TestRules.running(e)) && !((D.admin || {}).testers || {})[l.id] && need().profile.role !== 'admin') throw err('not_enrolled'); };
-    async function unitGate(learnerId, unit, form, list) {   // may this Unit Test be started or handed in now (the rules of api/submit-test.js)
+    async function unitGate(learnerId, unit, form, list, open) {   // may this Unit Test be started or handed in now (the rules of api/submit-test.js); open: handed in, and the start has asked for the lessons (RELEASE-MID-01)
       const content = await loadPublic(unit);
       const state = ((D.progress[learnerId] || {})[unit]) || {};
-      const tester = !!(((D.admin || {}).testers || {})[learnerId]), missing = TestRules.missingForTest(content, state, unit, list.length); if (missing.length && !tester) throw err('locked', { missing });
+      const tester = !!(((D.admin || {}).testers || {})[learnerId]), missing = TestRules.missingForTest(content, state, unit, list.length); if (missing.length && !tester && !open) throw err('locked', { missing });
       const last = list[list.length - 1];
       if (list.some(x => x.status === 'final' && x.passed)) throw err('already_passed');
       if (last && last.status === 'pending') throw err('awaiting_marking');
@@ -330,8 +330,7 @@
         const keys = keyedDemo(unit, await (await fetch(`content/demo/${unit}.tests.json`)).json());
         const same = list.find(x => x.clientKey === clientKey);
         if (same) return { attempt: same, solutions: TestRules.solutions(keys.papers[same.form]), duplicate: true };
-        if (!(D.starts || {})[`${learnerId}|${unit}|${form}`]) courseOpen(l, unit);
-        D.starts = D.starts || {}; const sk = `${learnerId}|${unit}|${form}`; const started = D.starts[sk] || null; const duration = started ? Math.round((Date.now() - Date.parse(started)) / 1000) : null;
+        D.starts = D.starts || {}; const sk = `${learnerId}|${unit}|${form}`, open = sittingOn(sk, true); if (!open) courseOpen(l, unit); const started = D.starts[sk] || null; const duration = started ? Math.round((Date.now() - Date.parse(started)) / 1000) : null;
         if (keys.final) {
           const lastF = list[list.length - 1]; if (lastF && lastF.status === 'pending') throw err('awaiting_marking');
           if (!keys.papers[form]) throw err('wrong_paper'); if (list.some(x => x.form === form)) throw err('paper_done');
@@ -344,7 +343,7 @@
           list.push(at); if (at.status === 'final' && at.passed && !/^ch-/.test(unit)) note(a, learnerId, 'test_passed', `You passed the end-of-year exam (paper ${form})!`, `Score ${at.pct.toFixed(1)}%`); save();
           return { attempt: at, solutions: TestRules.solutions(paper) };
         }
-        const { content, state } = await unitGate(learnerId, unit, form, list);
+        const { content, state } = await unitGate(learnerId, unit, form, list, open);
         const paper = keys.papers[form];
         const at = TestRules.finalize(TestRules.mark(paper, answers, { n: list.length + 1, form, id: uuid(), clientKey }), paper, content, state);
         at.duration = duration; at.overtime = duration != null && duration > TestRules.UNIT_MINUTES * 60 + TestRules.GRACE_S; at.leaves = (meta && meta.leaves) || 0; at.autoSubmitted = !!(meta && meta.auto); delete D.starts[sk];
@@ -540,9 +539,10 @@
       const j = await r.json().catch(() => ({})); if (!r.ok) throw err(((j.weak_password || {}).reasons || []).includes('pwned') ? 'pwned_password' : (j.error_code || j.error || 'auth_failed'), { status: r.status, detail: j.msg || j.error_description }); return j;
     }
     const sessionFrom = j => ({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Date.now() + (j.expires_in || 3600) * 1000 - 60000, user: j.user });
+    const refused = e => e.status >= 400 && e.status < 500 && e.status !== 429;   // the server itself says no. No answer, a server that is down or too busy signs nobody out: the login stays and the next call tries again (SESSION-NET-01)
     async function token() {
       if (!S) throw err('sign_in');
-      if (Date.now() > S.expires_at) { try { keep(sessionFrom(await auth('token?grant_type=refresh_token', { refresh_token: S.refresh_token }))); } catch (e) { keep(null); throw err('sign_in'); } }
+      if (Date.now() > S.expires_at) { try { keep(sessionFrom(await auth('token?grant_type=refresh_token', { refresh_token: S.refresh_token }))); } catch (e) { if (!refused(e)) throw e; keep(null); throw err('sign_in'); } }
       return S.access_token;
     }
     async function rest(path, { method = 'GET', body, prefer } = {}) {
@@ -586,7 +586,7 @@
         async request(f) { const r = await fetch(`${URL_}/rest/v1/rpc/org_request`, { method: 'POST', headers: { apikey: ANON, Authorization: `Bearer ${ANON}`, 'Content-Type': 'application/json' },
           body: JSON.stringify({ p_org: f.org, p_kind: f.kind, p_name: f.name, p_email: f.email, p_phone: f.phone || null, p_seats: Number(f.seats) || null, p_message: f.message || null }) }); if (!r.ok) throw err('bad_request'); }
       },
-      async me() { if (!S) return null; try { await token(); const p = await rest(`profiles?id=eq.${uid()}`); profileCache = p[0]; const md = S.user.user_metadata || {}; return { user: { id: uid(), email: S.user.email, name: md.full_name || md.name || '' }, profile: p[0] }; } catch (e) { return null; } },
+      async me() { if (!S) return null; try { await token(); const p = await rest(`profiles?id=eq.${uid()}`); profileCache = p[0]; const md = S.user.user_metadata || {}; return { user: { id: uid(), email: S.user.email, name: md.full_name || md.name || '' }, profile: p[0] }; } catch (e) { if (S && !refused(e)) throw e; return null; } },   // not "nobody" while the network is away: the page would stand there as for a visitor (SESSION-NET-01)
       // sign-up and the family's permissions (api/signup.js); reading them and switching one off go straight to the database
       signupCode: email => family({ action: 'code', email }),
       signupCheck: (email, code, use) => family({ action: 'check', email, code, use }),   // use: 'reset' for a forgotten password
@@ -600,10 +600,10 @@
       async signUp(form) { // the sign-up function creates the confirmed login + the student's profile, then we sign in
         await family({ version: LEGAL, ...form });
         keep(sessionFrom(await auth('token?grant_type=password', { email: form.email, password: form.password })));
-        await this.claimDevice(); return this.me();
+        await this.claimDevice();   // Core.boot reads the account after it: asked here too, a pause of the network just now would call a sign-up that worked a failure (SESSION-NET-01)
       },
       async schools(country) { const r = await fetch(`${URL_}/rest/v1/schools?country=eq.${encodeURIComponent(country)}&select=id,name,kind,city&order=name.asc`, { headers: { apikey: ANON } }); return r.ok ? r.json() : []; },
-      async signIn({ email, password }) { keep(sessionFrom(await auth('token?grant_type=password', { email: loginEmail(email), password }))); await this.claimDevice(); return this.me(); },
+      async signIn({ email, password }) { keep(sessionFrom(await auth('token?grant_type=password', { email: loginEmail(email), password }))); await this.claimDevice(); },
       // one device at a time: a fresh log-in removes the account's other sessions (learners only, see claim_device); device_ok is false once this one was removed
       async claimDevice() { try { await rpc('claim_device'); } catch (e) { } },
       async deviceOk() { if (!S) return true; try { return (await rpc('device_ok')) !== false; } catch (e) { return !(e && e.code === 'sign_in'); } },

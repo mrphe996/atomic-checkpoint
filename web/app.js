@@ -174,9 +174,9 @@
   }
   function confetti() { const c = el('div', { class: 'confetti', 'aria-hidden': 'true' }); const cols = ['#F3BF69', '#0149AF', '#1E8E4E', '#F08A4B', '#8E6CC9']; for (let i = 0; i < 60; i++) c.append(el('i', { style: `left:${Math.random() * 100}%;background:${cols[i % 5]};animation-delay:${Math.random() * .8}s` })); document.body.append(c); setTimeout(() => c.remove(), 3800); }
   const onCheck = (card, q, rec) => (g) => { if (g.ok) burst(card); else { card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); } setTimeout(xpTick, 50);
-    setTimeout(() => { const f = card.querySelector('.fb'); if (f) f.scrollIntoView({ block: 'nearest' }); }, 80);   // on a phone the words after a check lay under the bar with Back and Next (WORDS-HIDDEN-01)
+    setTimeout(() => { const f = card.querySelector('.lrseg ~ .fb') || card.querySelector('.fb'); if (f) f.scrollIntoView({ block: 'nearest' }); }, 80);   // on a phone the words after a check lay under the bar with Back and Next (WORDS-HIDDEN-01); of "Listen and repeat" those at the end, not those of its first part (REPEAT-END-01)
     if (!g.ok && q && rec && rec.tries >= 2) tutorNudge(q);
-    if (q && st) Backend.track('answer', { learner: st.id, unit: Core.UNIT, q: q.id, ok: !!g.ok, try: (rec && rec.tries) || 1, ...(rec === st.items[q.id] ? {} : { apart: 1 }) }); };   // apart: a review with a record of its own, not the one of the lesson; the letter of the day tells them apart
+    if (q && st) Backend.track('answer', { learner: st.id, unit: Core.UNIT, q: q.id, ok: !!g.ok, try: g.try || (rec && rec.tries) || 1, ...(rec === st.items[q.id] ? {} : { apart: 1 }) }); };   // apart: a review with a record of its own, not the one of the lesson; the letter of the day tells them apart
 
   // wrong twice on a practice question: Tutor Camday offers a hint (only where the Tutor is open to this learner), once per question
   function tutorNudge(q) {
@@ -3092,8 +3092,8 @@
   /* ---------- strict exam room: full screen, the site is closed, leaving is recorded; the 3rd time away hands the paper in ---------- */
   const EXAM_MAX_LEAVES = 3;
   const Guard = { on: false, route: '', draft: null, save: null, submit: null, last: 0, exiting: false };
-  // a new sitting (first open, or an earlier one whose time ran out unsubmitted): nothing carries over from the old one. The page loaded again a few seconds after the start is the same sitting: same end, same answers (SIT-FRESH-01)
-  function sitting(draft, c) { if (c.fresh && c.deadline - draft.deadline > 6e4) { draft.answers = {}; ['leaves', 'leaveLog', 'inRoom', 'plays', 'key'].forEach(k => delete draft[k]); } draft.deadline = c.deadline; }
+  // a new sitting (first open, or an earlier one whose time ran out unsubmitted): nothing carries over from the old one. The page loaded again a few seconds after the start is the same sitting: same end, same answers (SIT-FRESH-01). A draft with a key was handed in; an end later than the new one comes from a device clock that was wrong (SIT-KEY-01)
+  function sitting(draft, c) { if (c.fresh && draft.deadline && (draft.key || Math.abs(c.deadline - draft.deadline) > 6e4)) { draft.answers = {}; ['leaves', 'leaveLog', 'inRoom', 'plays', 'key'].forEach(k => delete draft[k]); } draft.deadline = c.deadline; }
   // An iPad leaves the full screen by itself (a swipe down, its own warning while the learner types), and every time counted as leaving the exam room: there only another tab or app counts (EXAM-IPAD-01). An iPad says it is a Mac, but a Mac has no touch screen.
   const IPAD = navigator.maxTouchPoints > 1 && /^(Mac|iPad|iPhone)/.test(navigator.platform);
   function fsOn() { const d = document.documentElement; Guard.last = Date.now(); try { if (!IPAD && !document.fullscreenElement && d.requestFullscreen) d.requestFullscreen({ navigationUI: 'hide' }).catch(() => { }); } catch (e) { } }
@@ -3530,7 +3530,7 @@
       m.append(examIntro({ title, n: nQ, max: P.max, minutes: P.minutes, secs: paperSecs(P.items), passTxt: '50%', resume: draft.deadline > Date.now(),
         extra: [[...((P.note || '').match(/[^.!?]+[.!?]+/g) || []).map(t => t.trim()).filter(t => !/Camday/.test(t)), 'Every part is marked when you hand in, and you then see the mark scheme.'].map(t => el('span', {}, t + ' ')),
           ...(P.items.some(q => q.listen) ? ['Turn your sound on first. You can play each recording twice; its words are shown after you hand in.'] : []), ...(P.items.some(q => q.type === 'para') ? ['Your writing gets one mark for each point of the task. A teacher or parent can check the English with the model answer.'] : [])],
-        start: async ev => { ev.currentTarget.disabled = true; try { const c = await Backend.paper('start', { id, learnerId: st.id }); sitting(draft, { fresh: c.fresh, deadline: Number(c.deadline) - Date.parse(c.now) + Date.now() }); save(); UI.testOn = true; UI.examKey = 'P' + id; render(); }
+        start: async ev => { ev.currentTarget.disabled = true; try { const c = await Backend.paper('start', { id, learnerId: st.id }); Object.assign(draft, fdLoad(dk)); sitting(draft, { fresh: c.fresh, deadline: Number(c.deadline) - Date.parse(c.now) + Date.now() }); save(); UI.testOn = true; UI.examKey = 'P' + id; render(); }
           catch (x) { ev.currentTarget.disabled = false; modal('Could not open the paper', errText(x), [{ t: 'OK', cls: 'primary' }]); } } }));
       return;
     }
@@ -3882,7 +3882,7 @@
       UI.testOn = false;
       m.append(examIntro({ title, n: qs.length, max: P.max, minutes: P.minutes, passTxt: (CH_AWARDS[id] || CH_AWARDS._).slice(-1)[0][0] + '%', resume: draft.deadline > Date.now(),
         extra: chRules(P, id).concat('One timed attempt per paper. Afterwards you can review every question with its worked solution.'),
-        start: async ev => { ev.currentTarget.disabled = true; try { const c = await Core.startClock(unit, k); sitting(draft, c); save(); UI.testOn = true; UI.examKey = 'H' + id + k; UI.testIdx = 0; render(); } catch (x) { ev.currentTarget.disabled = false; modal('Could not open the paper', errText(x), [{ t: 'OK', cls: 'primary' }]); } } }));
+        start: async ev => { ev.currentTarget.disabled = true; try { const c = await Core.startClock(unit, k); Object.assign(draft, fdLoad(dk)); sitting(draft, c); save(); UI.testOn = true; UI.examKey = 'H' + id + k; UI.testIdx = 0; render(); } catch (x) { ev.currentTarget.disabled = false; modal('Could not open the paper', errText(x), [{ t: 'OK', cls: 'primary' }]); } } }));
       const pt = m.querySelector('.stats3 > div:last-child small'); if (pt) pt.textContent = 'for an award';
       return;
     }
@@ -3972,6 +3972,7 @@
 
   /* ---------- end-of-year exams ---------- */
   const fdKey = f => `atomic.fdraft.${st.id}.${f}`;
+  // asked again when a paper starts: another tab may have written answers since this page was drawn (TAB-OLD-02)
   const fdLoad = f => { try { return JSON.parse(localStorage.getItem(fdKey(f))) || null; } catch (e) { return null; } };
   const fdSave = (f, d) => { try { localStorage.setItem(fdKey(f), JSON.stringify(d)); } catch (e) { } };
   // End of Year is Progress Check (owner, 21 Dec): the old end-of-year pages open it; earlier attempts and their results pages stay

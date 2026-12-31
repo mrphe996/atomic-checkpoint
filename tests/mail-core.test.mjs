@@ -31,10 +31,10 @@ t('all lessons of the unit done: the next step is its test, or the next unit', (
   has(M.render('daily_report', { ...daily, next: { test: 1 } }), 'Lần học tới: bài kiểm tra Unit 1.');
   assert.ok(!M.render('daily_report', { ...daily, next: null }).text.includes('Lần học tới'));
 });
-t('a Unit Test that was not passed: the next step only after the last paper of the unit, and never "the second paper" when that was the one', () => {   // MAIL-PAPER-01
+t('a Unit Test that was not passed: what helps stands only at the last paper of the unit, and no word of another paper, which may wait for a marker or need a plan', () => {   // MAIL-PAPER-01, MAIL-PAPER-02
   const at = (lang, ...pcts) => M.render('daily_report', { ...daily, lang, tests: pcts.map(pct => ({ code: 14, n: 1, t: 'Numbers', pct, passed: pct > 70 })) }).text.split('\n').filter(l => /Unit 1: \d+%|Unit Test 1: \d+%/.test(l) || /Chưa đạt|Not passed/.test(l)).join(' ');
-  const both = at('vi', 55, 87); assert.match(both, /Chưa đạt/); assert.doesNotMatch(both, /làm đề|đề thứ hai/); assert.equal(at('vi', 55, 60).match(/rồi làm đề còn lại/g).length, 1);
-  assert.match(at('vi', 60), /Con ôn lại các câu sai rồi làm đề còn lại/); assert.match(at('en', 60), /Review the wrong answers, then sit the other paper/); assert.doesNotMatch(at('en', 55, 87), /sit the/);
+  const both = at('vi', 55, 87); assert.match(both, /Chưa đạt/); assert.doesNotMatch(both, /ôn lại/); assert.equal(at('vi', 55, 60).match(/Con nên ôn lại các câu làm sai/g).length, 1);
+  assert.match(at('en', 60), /Not passed yet\. It helps to review the wrong answers/); assert.doesNotMatch(at('en', 55, 87), /review/); for (const l of ['vi', 'en']) assert.doesNotMatch(at(l, 55, 60), /đề|paper/i);
 });
 t('a finished unit: weak goals by name, and nothing about them when nobody knows their names', () => {
   const d = { ...base, unit: 'stage14-unit01', n: 1, t: 'Numbers', pct: 86.7, secs: 11400, done: 96 };

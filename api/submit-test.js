@@ -35,7 +35,7 @@ export async function gate(user, learner, learnerId, unit, form, pack, f, sent) 
   const tester = await isTester(learnerId, f), no = (error, more) => ({ no: [409, { error, ...more }] });
   const prev = await db(`attempts?learner_id=eq.${learnerId}&unit=eq.${unit}&order=n.asc`, {}, f), last = prev[prev.length - 1], same = sent && sent(prev); if (same) return { no: same };
   // courses are bought once (no subscription): access is the learner's active enrolment. A plan that ends in the middle of a test does not take the answers away: the paper that is open may go on and be handed in, also late (the computer slept: it is marked as over time, as with a plan that runs). A new clock needs the time of the old one
-  const open = async () => { const r = await db(`test_starts?learner_id=eq.${learnerId}&unit=eq.${unit}&form=eq.${encodeURIComponent(form)}&select=started_at`, {}, f); return !!(r && r[0]) && (!!sent || Date.now() - Date.parse(r[0].started_at) < ((pack.final ? pack.minutes : Rules.UNIT_MINUTES) * 60 + Rules.GRACE_S) * 1000); };
+  const open = async () => { const r = await db(`test_starts?learner_id=eq.${learnerId}&unit=eq.${unit}&form=eq.${encodeURIComponent(form)}&select=started_at`, {}, f); return !!(r && r[0]) && Date.now() - Date.parse(r[0].started_at) < (sent ? Rules.LATE_S : (pack.final ? pack.minutes : Rules.UNIT_MINUTES) * 60 + Rules.GRACE_S) * 1000; };
   if (!mayTry(learner, unit) && !(await hasStage(learner, unit, f)) && !tester && !(await isStaff(user.id, f)) && !(await open())) return { no: [402, { error: 'not_enrolled' }] };
   // Maths Challenge: a paper practised question by question (solutions seen) cannot then be sat as a timed paper
   if (isChallenge(unit) && pack.papers[form] && await practised(learnerId, unit, form, f)) return no('practised');
@@ -49,7 +49,7 @@ export async function gate(user, learner, learnerId, unit, form, pack, f, sent) 
   }
   const prog = await db(`progress?learner_id=eq.${learnerId}&unit=eq.${unit}&select=state`, {}, f), state = (prog[0] && prog[0].state) || {};
   const missing = Rules.missingForTest(pack.content, state, unit, prev.length);
-  if (missing.length && !tester) return no('locked', { missing });
+  if (missing.length && !tester && !(sent && await open())) return no('locked', { missing });   // the start has asked this: a question that came into a lesson meanwhile does not shut out the answers (RELEASE-MID-01)
   if (prev.some(r => r.status === 'final' && r.passed)) return no('already_passed');
   if (last && last.status === 'final' && !last.passed) {
     const left = (last.remed || []).filter(id => !(((state.rem || {})[`rem${last.n}:${id}`]) || {}).done);

@@ -111,6 +111,12 @@ await t('work of the evening before, after the last letter, is not called today\
   for (const [lang, today, eve] of [['vi', /hôm nay/i, /tối qua/i], ['en', /\btoday\b(?!’)/i, /yesterday evening/i]]) for (const [at, late] of [[['2026-12-28T15:00:00Z'], true], [['2026-12-28T15:00:00Z', '2026-12-29T09:00:00Z'], false], [['2026-12-29T09:00:00Z'], false]]) {   // 22:00 the day before, 16:00 on the day
     const m = await make(at, lang), x = m.subject + '\n' + m.text; assert.match(x, late ? eve : today); assert.doesNotMatch(x, late ? today : eve); }
 });
+await t('a Unit Test that waits for its marker is not the next thing to do', async () => {   // DAY-WAIT-01
+  const U = 'stage14-unit01', state = { video: { 1.1: { completed: true }, 1.2: { completed: true }, 1.3: { completed: true } }, items: done('m4u01s1r01', 'm4u01s2r01', 'm4u01s2r02', 'm4u01s2r03', 'm4u01s3r01', 'm4u01s3r02') };
+  const next = async at => (await facts({ kind: 'daily_report', learner_id: 'L', data: { site: 'https://x.dev', from: '2026-12-28T14:07:00Z', until: '2026-12-29T14:07:00Z' } }, async p => (p.startsWith('events') ? (p.includes('at=gt.') && p.includes('at=lte.') ? [ans('m4u01s2p01', true)] : []) : p.startsWith('progress') ? [{ unit: U, state }]
+    : p.startsWith('attempts') && !p.includes('status=eq.final') ? [{ unit: U, status: 'pending', pct: null, passed: null, created_at: at, finalised_at: null }] : []), async () => reply(PACK))).next;
+  assert.deepStrictEqual([await next('2026-12-29T10:00:00Z'), await next('2026-12-29T15:00:00Z')], [null, { test: 1 }]);   // handed in before, after the last minute of the letter
+});
 await t('nine lessons on one day: the finished one stays in the letter, also when it is the only one without a mistake', async () => {   // DAY-NINE-01
   const P = { ...PACK, sections: Array.from({ length: 10 }, (_, i) => ({ id: `1.${i + 1}`, title: 'L', stops: [], req: [Q(`q${i + 1}`)], prac: [], adv: [] })) }, U = 'stage14-unit01';
   const d = dayFacts({ events: [film('1.10'), ans('q10', true), ...P.sections.slice(0, 9).map((s, i) => ans(`q${i + 1}`, false))], states: { [U]: { video: { '1.10': { completed: true } }, items: done('q10') } }, packs: { [U]: P } });

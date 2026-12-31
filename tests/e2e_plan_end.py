@@ -19,11 +19,16 @@ def sit(b, plans, clock=False):   # a learner of Stage 7 with these courses, fiv
     pg.wait_for_selector('#startTest', timeout=15000); pg.click('#startTest'); pg.wait_for_selector('#pcSheet', timeout=15000); pg.wait_for_timeout(500)
     for i in range(2): pg.locator('#pcSheet .pcq').nth(i).locator('button.opt').first.click(); pg.wait_for_timeout(150)
     pg.wait_for_timeout(2500); return pg
-def later(pg, plan_end, start, stage=None):   # what the server knows: the plan of course 7 ended plan_end minutes ago, the paper was opened start minutes ago. Then nothing more is written by the old page
+def later(pg, plan_end, start, stage=None, moved=False):   # what the server knows: the plan of course 7 ended plan_end minutes ago, the paper was opened start minutes ago; moved: the learner has gone on to Stage 8. Then nothing more is written by the old page
     if stage: pg.evaluate("s => localStorage.setItem('atomic.stage', s)", str(stage)); pg.evaluate("sessionStorage.clear()")
-    pg.evaluate("""([end, start]) => { const D = JSON.parse(localStorage.getItem('atomic.v2')), at = m => new Date(Date.now() - m * 60000).toISOString(); for (const l of Object.values(D.enrol)) l.forEach(e => { if (e.stage === 7) e.expires_at = at(end); });
-      for (const k in D.starts) D.starts[k] = at(start); for (const u of Object.values(D.progress)) for (const s of Object.values(u)) for (const d of Object.values((s.test || {}).drafts || {})) if (d.deadline) d.deadline = Date.now() + (45 - start) * 60000; localStorage.setItem('atomic.v2', JSON.stringify(D)); Storage.prototype.setItem = () => { }; }""", [plan_end, start])
+    pg.evaluate("""([end, start, moved]) => { const D = JSON.parse(localStorage.getItem('atomic.v2')), at = m => new Date(Date.now() - m * 60000).toISOString(); for (const l of Object.values(D.enrol)) l.forEach(e => { if (e.stage === 7) e.expires_at = at(end); }); if (moved) for (const a of Object.values(D.accounts)) a.learners.forEach(l => { l.stage = 8; D.enrol[l.id].push({ stage: 8, status: 'active', expires_at: at(-9e4) }); });
+      for (const k in D.starts) D.starts[k] = at(start); for (const u of Object.values(D.progress)) for (const s of Object.values(u)) for (const d of Object.values((s.test || {}).drafts || {})) if (d.deadline) d.deadline = Date.now() + (45 - start) * 60000; localStorage.setItem('atomic.v2', JSON.stringify(D)); Storage.prototype.setItem = () => { }; }""", [plan_end, start, moved])
 load = lambda pg, at='#test': pg.goto(BASE + at)   # the page is loaded again, without the ?reset=1 of the first visit
+def hand(pg):   # back into the room of the paper that runs, and hand it in
+    pg.wait_for_selector('#startTest', timeout=20000); pg.click('#startTest'); pg.wait_for_timeout(1200)
+    if pg.locator('#backToExam').count(): pg.click('#backToExam'); pg.wait_for_timeout(200)
+    pg.click('#submitTest'); pg.wait_for_timeout(500); pg.locator('.modal .btn.primary').last.click(); pg.wait_for_timeout(3000)
+marks = lambda pg: pg.evaluate('[Core.STAGE, Core.UNO, location.hash].join()') == '7,2,#result' and 'Not passed yet' in pg.inner_text('#main')
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome')
     pg = sit(b, [7]); d1 = pg.evaluate(DRAFT); later(pg, 1, 6); load(pg); pg.wait_for_selector('#startTest,.lockcard', timeout=20000); pg.wait_for_timeout(600); t = pg.inner_text('#main')
@@ -60,14 +65,17 @@ with sync_playwright() as p:
     pg = sit(b, [7], clock=True); later(pg, -5, 0); load(pg); pg.wait_for_selector('#startTest', timeout=20000); pg.click('#startTest'); pg.wait_for_timeout(1200); pg.clock.fast_forward(49 * 60000); pg.wait_for_timeout(5000)
     ok(pg.evaluate("Core.attempts(Core.cur()).length") == 1 and pg.evaluate('location.hash') == '#result' and not pg.evaluate("document.body.classList.contains('exam-mode')"), f"E12 The plan ends and the computer sleeps past the end of the paper: it is handed in when it wakes ({pg.evaluate('location.hash')}, {pg.evaluate('Core.attempts(Core.cur()).length')} paper)"); pg.close()
     pg = sit(b, [7]); later(pg, 1, 6); load(pg); pg.wait_for_selector('#startTest', timeout=20000); pg.evaluate("location.hash = '#eou'"); pg.wait_for_timeout(1500)
-    ok(pg.query_selector('.lockcard') is not None and 'needs the Cambridge' in pg.inner_text('#main'), 'E13 A paper that runs opens no End of Unit Test and no answer key'); pg.evaluate("location.hash = '#test'"); pg.wait_for_selector('#startTest'); pg.click('#startTest'); pg.wait_for_timeout(1200)
-    if pg.locator('#backToExam').count(): pg.click('#backToExam'); pg.wait_for_timeout(200)
-    pg.click('#submitTest'); pg.wait_for_timeout(500); pg.locator('.modal .btn.primary').last.click(); pg.wait_for_timeout(3000); passed = pg.evaluate('Core.lastAttempt(Core.cur()).passed'); load(pg, '#result'); pg.wait_for_timeout(2500); t = pg.inner_text('#main')
+    ok(pg.query_selector('.lockcard') is not None and 'needs the Cambridge' in pg.inner_text('#main'), 'E13 A paper that runs opens no End of Unit Test and no answer key'); pg.evaluate("location.hash = '#test'"); hand(pg); passed = pg.evaluate('Core.lastAttempt(Core.cur()).passed'); pg.reload(); pg.wait_for_timeout(2500); t = pg.inner_text('#main')
     ok(not passed and 'No tests taken yet' not in t and 'Not passed yet' in t and pg.query_selector('#goRemedial') is None, f'E14 Plan over, paper handed in: the result is there after a reload, without a way to review questions that a plan opens ({" ".join(t.split())[:80]})')
     load(pg, '#home'); pg.wait_for_timeout(1500); pg.evaluate("location.hash = '#tests'"); pg.wait_for_selector('#testsTable'); pg.wait_for_timeout(500); r = row2(); pg.locator('#testsTable .trow').nth(1).locator('button').click(); pg.wait_for_timeout(1500); t = pg.inner_text('#main')
     ok('Not passed' in r and 'Results' in r and 'Not passed yet' in t, f'E15 ... and it can be opened from the list of tests ({r[:70]})')
     pg.evaluate("location.hash = '#remedial'"); pg.wait_for_timeout(1200); ok(pg.query_selector('.lockcard') is not None and pg.evaluate("Object.values(Core.cur().rem || {}).filter(x => x.gone).length") == 0, 'E16 The review questions wait for the plan: none is written down as done'); pg.close()
     pg = sit(b, [7]); later(pg, 1, 6, stage=17); load(pg, '#home'); pg.wait_for_selector('#resumeBtn', timeout=20000); pg.wait_for_timeout(1200)
     ok(pg.evaluate('[Core.STAGE, Core.UNO]') == [7, 2] and 'Go back to Unit Test 2' in pg.inner_text('.dcont'), f"E17 Another course was open last on this device: the page still finds the paper that runs {pg.evaluate('[Core.STAGE, Core.UNO]')}"); pg.close()
-    pg = sit(b, [7]); load(pg); pg.wait_for_selector('#startTest', timeout=20000); n = (pg.evaluate(DRAFT) or {}).get('n'); pg.click('#startTest'); pg.wait_for_timeout(1200); m = (pg.evaluate(DRAFT) or {}).get('n'); ok(n == 2 and m == 2, f'E18 Loaded again a few seconds after the start: the answers are kept ({n}, then {m})'); pg.close(); b.close()
+    pg = sit(b, [7]); load(pg); pg.wait_for_selector('#startTest', timeout=20000); n = (pg.evaluate(DRAFT) or {}).get('n'); pg.click('#startTest'); pg.wait_for_timeout(1200); m = (pg.evaluate(DRAFT) or {}).get('n'); ok(n == 2 and m == 2, f'E18 Loaded again a few seconds after the start: the answers are kept ({n}, then {m})'); pg.close()
+    # another course runs, or the learner has moved on: the page goes there from everywhere but from the marks (PLAN-MARKS-02)
+    for name, plans, moved, own in (('E19 Science ended, Mathematics runs', [7, 17], False, 7), ('E20 Science 7 ended, the learner has moved on to Stage 8', [7], True, 8)):
+        pg = sit(b, plans); later(pg, 1, 6, moved=moved); load(pg); hand(pg); m1 = marks(pg); pg.reload(); pg.wait_for_timeout(2500); m2 = marks(pg); pg.evaluate("location.hash = '#home'"); pg.wait_for_timeout(1500); s = pg.evaluate('Core.STAGE')
+        ok(m1 and m2 and s == own, f'{name}: the marks of the paper are there after the hand-in ({m1}) and after a reload ({m2}); the home page is that of course {s}'); pg.close()
+    b.close()
 f = [l for l in LOG if l.startswith('FAIL')]; print(f'{len(LOG)-len(f)}/{len(LOG)} passed'); sys.exit(1 if f else 0)

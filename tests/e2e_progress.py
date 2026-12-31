@@ -35,7 +35,7 @@ SIGNUP = """(async()=>{ await Backend.signUp({email:'pc1@example.com',password:'
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome')
     for size in [(1280, 900), (390, 844)]:
-        pg = b.new_page(viewport={'width': size[0], 'height': size[1]}); errs = []; tag = 'desktop' if size[0] > 500 else 'phone'
+        pg = b.new_context(viewport={'width': size[0], 'height': size[1]}).new_page(); errs = []; tag = 'desktop' if size[0] > 500 else 'phone'
         pg.on('pageerror', lambda e: errs.append(str(e)))
         papers(pg); pg.goto(BASE + '?reset=1'); pg.wait_for_function('window.Backend && window.Core'); nostory(pg)
         pg.evaluate("() => { const f = Backend.paper; Backend.paper = async (a, o) => { const x = await f.call(Backend, a, o); if (a === 'get') x.paper.calculator = true; return x; }; }")   # so that one paper has every tool
@@ -130,6 +130,9 @@ with sync_playwright() as p:
         go(pg, f'pcms-{PID}', '.pcmstab'); ok(pg.locator('.pcmstab tbody tr').count() == 12 and 'flower' in pg.inner_text('.pcmstab'), f'[{tag}] DL4 After hand-in the mark scheme downloads as a separate document with every part')
         ok(not errs, f'[{tag}] P13 No page errors {errs[:2]}')
         if tag == 'desktop': pg.goto(BASE + f'#pcr-{PID}'); pg.wait_for_selector('#pcSheet', timeout=15000); pg.screenshot(path='/tmp/pc-result.png', full_page=False)
+        if tag == 'desktop':   # two tabs in front of one paper: the answers that the other tab has written go on, not the older copy (TAB-OLD-02)
+            go(pg, f'pcx-{PID}', '#startTest'); t2 = pg.context.new_page(); papers(t2); t2.add_init_script("sessionStorage.setItem('camday.device', '%s')" % pg.evaluate("sessionStorage.getItem('camday.device')")); t2.goto(BASE + f'#pcx-{PID}'); t2.wait_for_selector('#startTest', timeout=20000); t2.click('#startTest'); t2.wait_for_selector('#pcSheet', timeout=15000)
+            t2.fill(f'#pcp-{PID}-q2a input', '7'); t2.wait_for_timeout(900); t2.close(); pg.bring_to_front(); pg.click('#startTest'); pg.wait_for_selector('#pcSheet', timeout=15000); got = pg.input_value(f'#pcp-{PID}-q2a input'); ok(got == '7', f'[{tag}] TT1 A paper answered in another tab goes on with those answers ({got!r})')
         pg.close()
     b.close()
 fails = [l for l in LOG if l.startswith('FAIL')]
