@@ -328,8 +328,11 @@
   }
   // may the learner buy course g? the same level: always; another level: only when the current level is MOVE_ON % done
   async function canBuy(g) { if (S.guest || orgStudent()) return false; if (S.tester || S.multiStage || isAdminMe(S.me)) return true; if (stageLocked(g)) return false; if (!myCourses().length) return true; if (levelOf(g) === learnerStage()) return true; return (await levelProgress()).ready; }
-  // the free plan stands at a unit that is open: the last one with work in it, else the first
-  const freeStart = async () => { if (freeMode() && !freeUnit(UNO)) await switchUnit(PREVIEW.filter(n => S.states[unitId(n)]).pop() || PREVIEW[0]); };
+  // a Unit Test that is open now, by its own clock. It goes on when the plan ends meanwhile, also after the page is loaded again; the server says the same (gate in submit-test.js), and no other paper starts (PLAN-END-02)
+  const sitting = st => Object.values(((st || {}).test || {}).drafts || {}).some(d => d && d.deadline > Date.now());
+  const sittingUnit = () => [UNO].concat(((INDEX || {}).units || []).map(u => u.n)).find(n => sitting(n === UNO ? cur() : S.states[unitId(n)]));
+  // the free plan stands at a unit that is open: the one with a running test, the last one with work in it, else the first
+  const freeStart = async () => { const n = freeMode() && sittingUnit(); if (n || freeMode() && !freeUnit(UNO)) await switchUnit(n || PREVIEW.filter(n => S.states[unitId(n)]).pop() || PREVIEW[0]); };
   // after signing in, open one of the learner's own courses
   async function ensureOwnStage(atBoot) {
     if (S.guest || !cur() || isAdminMe(S.me) || S.tester) return;
@@ -338,6 +341,7 @@
       const lv = learnerStage(); try { if (levelOf(STAGE) !== lv && STAGES.includes(lv) && !stageLocked(lv)) await switchStage(lv); if (atBoot) await freeStart(); } catch (e) { }
       return; }
     if (mine.includes(STAGE)) return;
+    if (sittingUnit()) return freeStart();
     const lv = learnerStage(); const best = mine.find(k => k === lv) || mine.find(k => levelOf(k) === lv) || mine[0];
     try { await switchStage(best); } catch (e) { }
   }
@@ -368,7 +372,7 @@
   const remLeft = (st, a) => (a.remed || []).filter(id => !((st.rem[remKey(a, id)] || {}).done));
   function testState(st, miss = missingForTest(st), n = UNO) {   // Tests & exams asks it for every unit n, with what is still to do there
     if (S.guest) return { state: 'guest' };
-    if (!unitRight(n)) return { state: 'paywall', free: freeMode() };
+    if (!unitRight(n) && !sitting(st)) return { state: 'paywall', free: freeMode() };
     if (miss.length) return { state: 'locked', miss };
     const la = lastAttempt(st);
     if (passed(st)) return { state: 'passed', last: la };
@@ -441,6 +445,7 @@
 
   /* ---------- next activity ---------- */
   function nextActivity(st) {
+    if (sitting(st) && testState(st).state === 'ready') return { label: `Go back to Unit Test ${UNO}`, route: 'test' };   // its clock runs
     const k = Math.max(0, secs().findIndex(s => canOpen(s.id)));   // start with the first open topic, also where lesson 1.0 comes before it
     for (const s of secs().slice(k).concat(secs().slice(0, k))) {
       const lock = secLock(st, s);

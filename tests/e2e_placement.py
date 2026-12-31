@@ -74,7 +74,7 @@ with sync_playwright() as p:
     ok(percent(pg) == 100 and 'secure' in pg.inner_text('#plAdvice') and pg.query_selector('.plnote') is None, 'Q4 Every answer right: 100%'); pg.click('#plGo')
 
     to_stage(pg, 'pl7@example.com', 9, 390); rec = lambda: pg.query_selector('.plbox .lstn.on') is not None
-    n = start_quiz(pg, 28); decks, texts, lone = 0, 0, []
+    n = start_quiz(pg, 28); decks, texts, lone, one = 0, 0, [], []
     for i in range(n):
         q = pg.evaluate("(() => { const h = document.querySelector('.pl-q'), q = __Q[h.dataset.qid]; return { id: q.id, l: !!q.listen, c: (q.ctx || '').length, deck: !!h.querySelector('.lstn-play'), text: !!document.querySelector('.plbox .qctx'), n: h.querySelectorAll('.opt').length, p: document.querySelector('.plbox .qp').innerText }; })()")
         decks += q['l'] and q['deck']; texts += q['c'] >= 200 and q['text']
@@ -82,11 +82,13 @@ with sync_playwright() as p:
         if i == 0:
             pg.click('.plbox .lstn-play'); pg.wait_for_timeout(900); a = rec(); pg.click('#plNext'); pg.wait_for_timeout(300); off = pg.evaluate("Primary.current()"); pg.click('#plBack'); pg.wait_for_timeout(300); pg.click('.plbox .lstn-play'); pg.wait_for_timeout(900)
             ok(a and off is None and rec(), 'Q5 A recording plays, stops with its question and plays again when the learner comes back')
-        pg.evaluate('r => __ans(r)', i < 14); pg.click('#plNext')
+        one.append(q['id']); pg.evaluate('r => __ans(r)', i < 14); pg.click('#plNext')
     ok(decks == 9 and texts == 9 and not lone, f'Q6 English 8: in every unit a recording with its button and a text to read ({decks}, {texts}), nothing without its sound or text {lone}')
     ok(percent(pg) == 52 and 'You can start Stage 9' in pg.inner_text('#plAdvice') and len(pg.query_selector_all('.pl-chart:not(#plSkills) .pl-row.low')) == 4 and len(pg.query_selector_all('#plSkills .pl-row')) == 3, f'Q7 14 of 27 right is 52%: Stage 9, with the weak units named ({percent(pg)}%)')
-    pg.click('#plAgain'); pg.wait_for_selector('#plNext'); [(pg.evaluate('r => __ans(r)', i < 13), pg.click('#plNext')) for i in range(27)]; pg.wait_for_selector('#plScore')
+    pg.click('#plAgain'); pg.wait_for_selector('#plNext'); two = [(pg.evaluate('r => __ans(r)', i < 13), pg.click('#plNext'))[0] for i in range(27)]; pg.wait_for_selector('#plScore')
     ok(percent(pg) == 48 and 'Stage 8 again first' in pg.inner_text('#plAdvice'), f'Q8 Taken again, 13 of 27 is 48%: Stage 8 first ({percent(pg)}%)')
+    ok(len(set(one + two)) == 54, f'Q8a Taken again, the quiz asks 27 other questions (the same: {sorted(set(one) & set(two))})')
+    ok(sorted(pg.evaluate("JSON.parse(localStorage.getItem('camday.quizold'))['28']")) == sorted(one + two), 'Q8b The device keeps which questions were asked, so that a brother or a sister gets others too')
 
     # what goes wrong on the way does not count against the learner (PLACE-MARK-01)
     pg.click('#plAgain'); pg.wait_for_selector('#plNext'); gone = []

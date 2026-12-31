@@ -29,7 +29,7 @@ test('PLACE-ASK-01: every question the quiz can ask has its choice, its recordin
         assert.ok(!['say', 'explain', 'para', 'repeat', 'steps', 'sim'].includes(q.type) && !q.teacher && !q.audio, w);
         if (q.options) assert.ok(q.options.length > 1 && (q.type !== 'mcq' || q.options.filter(o => o.ok).length === 1), `${w}: a choice with one right answer`);
         if (q.listen) { assert.match(q.listen.audio, /^media\//, `${w}: a recording without an account`); assert.ok(fs.statSync(new URL('../web/' + q.listen.audio, import.meta.url)).size > 4000, w); }
-        assert.doesNotMatch(SC.quizAsk(q).replace(/“[^”]*”/g, ''), /\bthe (lesson|video)\b|^(Listen|Read)\b[^.?!]*\bagain\b|^\* Advanced/i, `${w}: nothing that was shown before`);
+        assert.doesNotMatch(SC.quizAsk(q).replace(/“[^”]*”/g, ''), /\bthe (lesson|video)\b|^(Listen|Read|Look)\b[^.?!]*\bagain\b|^\* Advanced/i, `${w}: nothing that was shown before`);
         if (/\bparagraph \d/i.test([q.prompt, q.hint, ...(q.options || []).map(o => o.t)].join())) assert.ok((q.ctx || '').length > 199, `${w}: the text it speaks of`);
         if (/\bparagraph \d/i.test([q.prompt, ...(q.options || []).map(o => o.t)].join()) && /e\d\d$/.test(q.id)) assert.match(q.ctx, /\n1\. .*\n2\. /, `${w}: the paragraphs have their numbers`);
         if (eng) assert.equal(q.type, 'mcq', w);
@@ -58,6 +58,19 @@ test('PLACE-TWICE-01: a draw asks nothing twice, also not the same words with th
       P.forEach((p, u) => { const at = q => p.sections.findIndex(s => [...(s.req || []), ...(s.prac || []), ...(s.adv || [])].some(x => x.id === q.id)), S = D.filter(r => r.u === u).map(r => at(r.q)); if (p.sections.length > 1) assert.ok(new Set(S).size > 1, `${k} unit ${u + 1}: ${S}`); }); } }
   const same = (a, b, f) => { const q = id => J(f).sections.flatMap(s => s.req).find(x => x.id === id); assert.equal(SC.quizKey(q(a))[0], SC.quizKey(q(b))[0], `${a} ${b}`); };
   same('m3u03s1r02', 'm3u03s2r02', 'stage13-unit03.json'); same('m5u06s1r02', 'm5u06s2r04', 'stage15-unit06.json');
+});
+// the owner, 31 Dec 2026: the questions of the entry quiz must not come again and again
+const task = q => `${q.prompt} ${(q.tap || {}).show || ''}`.toLowerCase().replace(/^\* advanced\.\s*/, '').replace(/\d[\d\s,.]*/g, '#').replace(/[^a-z#+×÷=<>%√°/−-]+/g, ' ').trim();   // what is to be done, without the figures
+test('PLACE-MOULD-01: a quiz does not ask the same task again with other figures, and seldom begins two tasks with the same words', async () => {
+  for (const k of COURSES) { const P = packs(k), eng = k > 20; let words = 0;
+    for (let i = 0; i < 25; i++) { const L = (await SC.quizDraw(P, eng, shuffled)).filter(r => !r.q.listen && (r.q.ctx || '').length < 200).map(r => task(r.q)), W = L.map(t => t.replace(/[^a-z]+/g, ' ').trim());
+      assert.deepEqual(L.filter((x, j) => L.indexOf(x) !== j), [], `${k}`); words += W.filter((x, j) => W.indexOf(x) !== j).length; }
+    assert.ok(words / 25 < 1, `${k}: ${words / 25} times a quiz`); }
+});
+test('PLACE-AGAIN-01: a quiz taken again asks other questions; only a place with none left takes one back, the one asked longest ago first', async () => {
+  for (const k of COURSES) { const P = packs(k), eng = k > 20, old = [], met = new Set();
+    for (let t = 0; t < 3; t++) { const D = await SC.quizDraw(P, eng, shuffled, undefined, old); for (const { q } of D) { const w = SC.quizKey(q)[0]; assert.ok(!met.has(w), `${k}, quiz ${t + 1}: ${q.id} again`); met.add(w); old.push(q.id); } } }
+  const P = packs(28).slice(0, 1), L = shuffled(SC.quizSlots(P[0], true).L), D = await SC.quizDraw(P, true, shuffled, undefined, L.map(q => q.id)); assert.equal(D[0].q.id, L[0].id);
 });
 test('PLACE-SOUND-01: a recording that is gone gives its place to another one; none left, its place stays and counts as lost', async () => {
   const P = packs(28), gone = new Set(), tried = new Set(); let D = await SC.quizDraw(P, true, shuffled, async q => { const u = q.id.slice(0, 5); if (!q.listen || tried.has(u)) return true; tried.add(u); gone.add(q.id); return false; });   // in every unit the first one is gone

@@ -342,6 +342,7 @@ ROWS = [
     ("Sit it timed instead", "Làm tính giờ", "أدِّها بوقت محدد", "इसके बजाय समयबद्ध दें", "改为计时作答"),
     ("No review questions have been set yet.", "Chưa có câu hỏi nào cần ôn.", "لم تُحدَّد أسئلة مراجعة بعد.", "अभी कोई पुनरावृत्ति प्रश्न नहीं है।", "目前还没有复习题。"),
     ("Review questions", "Câu hỏi ôn lại", "أسئلة المراجعة", "पुनरावृत्ति प्रश्न", "复习题"),
+    ("Go back to Unit Test {}", "Quay lại bài kiểm tra Unit {}", "عُد إلى اختبار الوحدة {}", "Unit {} के टेस्ट पर वापस जाएँ", "返回单元 {} 测验"),
     ("Take Unit Test {}", "Làm bài kiểm tra Unit {}", "قدّم اختبار الوحدة {}", "Unit {} का टेस्ट दें", "参加单元 {} 测验"),
     ("Practise this grammar", "Luyện ngữ pháp này", "تدرّب على هذه القاعدة", "इस व्याकरण का अभ्यास करें", "练习此语法"),
     ("pages {}", "trang {}", "الصفحات {}", "पृष्ठ {}", "第 {} 页"),

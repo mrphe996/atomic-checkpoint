@@ -558,7 +558,7 @@
     const next = el('section', { class: 'dcont', 'aria-label': 'Continue learning', onclick: e => { if (e.target.closest('a,button')) return; resume(); } },
       dpic('dthumb', pic || (cur.lv ? `<img src="${cur.lv.poster}" alt="">` : '')),
       el('div', { class: 'dcont-txt' }, el('small', {}, after ? `Unit ${U}` : started ? 'Carry on with' : 'Start with'), el('h2', {}, after ? after : [el('b', {}, cur.id), ' ', en('span', {}, cur.title)]),
-        after ? null : el('ol', { class: 'dsteps' }, ...steps.map(([d, t]) => el('li', { class: d ? 'ok' : null }, t))), curLock ? el('p', { class: 'dc-lock' }, '🔒 ' + curLock.reason) : null),
+        after ? null : el('ol', { class: 'dsteps' }, ...steps.map(([d, t]) => el('li', { class: d ? 'ok' : null }, t))), curLock && nx.route !== 'test' ? el('p', { class: 'dc-lock' }, '🔒 ' + curLock.reason) : null),
       el('div', { class: 'dcont-act' }, el('button', { class: 'btn gold', type: 'button', id: 'resumeBtn', onclick: started ? resume : () => go('v-' + R(cur.id)) }, svgI(I.play, 16, '#222', 2.6), started ? (vs.pos > 1 && !cur.lesson && !Core.videoDone(st, cur) ? `Resume at ${fmt(vs.pos)}` : 'Continue learning') : 'Start learning'),
         el('a', { class: 'btn', href: '#ex-' + R(cur.id) }, `Practice ${cur.id}`)));
     const stops = C.sections.map((s, i) => { const lk = Core.secLock(st, s), dn = Core.secDone(st, s); return { id: s.id, name: s.title, say: `${s.id} ${s.title}: ${TR(status(s)[1])}`, pic: pics[i], img: (s.lv || {}).poster, state: lk ? 'shut' : dn ? 'done' : s === cur ? 'here' : 'open',
@@ -3286,7 +3286,7 @@
       // lessons and the unit experiment by the rule of the test itself; the index has no codes of the Core questions, so those are counted
       const sat = (papers || []).filter(a => a.unit === u.id), left = TestRules.missingForTest({ sections: (u.sections || []).map(x => ({ id: x.id, req: [] })) }, state, u.id, sat.length || !papers), films = left.filter(x => x.kind === 'video').length;
       const todo = [films ? `${films} lesson${films === 1 ? '' : 's'}` : '', left.length > films ? 'the unit experiment' : ''].filter(Boolean).join(', ');
-      const done = Core.unitOpen(u.id) || Core.S.tester || (coreDone >= core && !left.length), ts = Core.testState(Object.assign({ rem: {} }, state, { test: { attempts: sat } }), done ? [] : [u], u.n);   // the same words as the unit's own page
+      const done = Core.unitOpen(u.id) || Core.S.tester || (coreDone >= core && !left.length), ts = Core.testState(Object.assign({ rem: {} }, state, { test: { attempts: sat, drafts: (state.test || {}).drafts } }), done ? [] : [u], u.n);   // the same words as the unit's own page
       const ready = !!papers && ts.state === 'ready', waits = ts.state === 'pending', again = ts.state === 'remediate';
       const pctCore = Math.round(Math.min(coreDone, core) / core * 100);
       const status = res ? el('span', { class: 'status done' }, `✓ Passed · ${res.pct.toFixed(1)}%`) : ready ? el('span', { class: 'status cur' }, 'Ready to take') : waits ? el('span', { class: 'status cur' }, '⏳ Awaiting marking') : again ? el('span', { class: 'status cur' }, `Review first · ${ts.left.length} question${ts.left.length === 1 ? '' : 's'}`)
@@ -4409,6 +4409,9 @@
     // shortcut: uses each unit's practice questions (their answers are already public), not the Unit Test papers – those keys stay on the server, and there is no account yet to mark them for
     function placement() {
       const P = F.pl, lv = P.from, pv = lv - 1;
+      // the questions of earlier quizzes on this device: a quiz taken again, or by a brother or sister, asks others (PLACE-AGAIN-01)
+      const OLD = 'camday.quizold', olds = () => { try { return JSON.parse(localStorage.getItem(OLD)) || {}; } catch (x) { return {}; } }, oldOf = k => [].concat(olds()[k] || []);
+      const keepOld = (k, id) => { const o = Object.assign({}, olds(), { [k]: oldOf(k).filter(x => x !== id).concat(id).slice(-800) }); try { localStorage.setItem(OLD, JSON.stringify(o)); } catch (x) { } };
       const visit = k => window.CamTap && CamTap.visit(k);   // the cards of Stages 1–2 speak with the voice of the Stage that is asked
       // results stay with the stage that was asked: another stage chosen later does not take them over (PLACE-STAGE-01)
       const D = (F.quiz = F.quiz || {})[pv] = F.quiz[pv] || {}, any = Object.keys(D).length > 0, left = open(pv).filter(k => !D[k]), split = new Set(Object.values(D).map(r => r.pct < 50)).size > 1;   // split: the subjects point to different stages
@@ -4447,7 +4450,7 @@
       if (P.phase === 'load') {
         T.append(el('h1', {}, `${SUBJ_NAME(P.k)} quiz`), el('p', { class: 'muted', role: 'status' }, 'Getting your questions ready…'));
       } else if (P.phase === 'test') {
-        const i = P.i, { q, n, t } = P.qs[i], L = q.listen, host = el('div', { class: 'qcard pl-q', 'data-qid': q.id }), kid = q.tap && window.CamTap, onAns = r => { P.ans[q.id] = r; };
+        const i = P.i, { q, n, t } = P.qs[i], L = q.listen, host = el('div', { class: 'qcard pl-q', 'data-qid': q.id }), kid = q.tap && window.CamTap, onAns = r => { P.ans[q.id] = r; }; keepOld(P.k, q.id);
         const heard = v => { if (P.heard[q.id] !== true) P.heard[q.id] = v; };   // 'wait': asked for and nothing heard yet; false: it did not come; true: heard once. Not there: nobody has asked for it
         T.append(el('h1', { class: 'pl-qn' }, `Question ${i + 1} of ${P.qs.length}`),
           el('p', { class: 'muted pl-un' }, `Unit ${n}: `, en('span', {}, t)), el('p', { class: 'qp' }, kid && CamTap.ask(q) || SC.quizAsk(q)), host);
@@ -4504,7 +4507,7 @@
           const idx = await (await fetch(`content/stage${k}.json`)).json(), units = idx.units.filter(u => u.ready), mix = l => QE.shuffle(l, String(Math.random()));
           const packs = await Promise.all(units.map(async u => { const r = await fetch(`content/${u.id}.json`); if (!r.ok) throw new Error('content'); return r.json(); }));
           const there = q => !q.listen || fetch(q.listen.audio, { method: 'HEAD' }).then(r => r.ok, () => false);   // a recording that is gone: the next question of its kind is asked instead
-          const rows = (await SC.quizDraw(packs, k > 20, mix, there)).map(r => Object.assign(r, { n: units[r.u].n, t: units[r.u].t }));
+          const rows = (await SC.quizDraw(packs, k > 20, mix, there, oldOf(k))).map(r => Object.assign(r, { n: units[r.u].n, t: units[r.u].t }));
           if (run !== P.run) return;   // closed while it loaded
           P.qs = rows.filter(r => r.q); P.gone = rows.filter(r => !r.q).map(r => Object.assign(r, { s: 'lost' })); if (!P.qs.length) throw new Error('empty');
           Object.assign(P, { ans: {}, heard: {}, lost: {}, i: 0, phase: 'test' });

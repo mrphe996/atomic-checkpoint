@@ -31,6 +31,8 @@
     const ownerOf = lid => Object.values(D.accounts).find(a => a.learners.some(l => l.id === lid));
     const mine = lid => { const a = need(); const l = a.learners.find(x => x.id === lid); if (!l) throw err('not_your_learner'); return l; };
     // the course of this paper is bought, the unit is free to try, or a tester or an admin is looking at it (hasStage, mayTry, isTester and isStaff of api/submit-test.js)
+    // a paper that is open goes on when the plan ends in the middle of it, as in submit-test.js (PLAN-END-02)
+    const testMinutes = unit => (/^ch-/.test(unit) ? ({ 'ch-primary': 45, 'ch-olympiad': 90 }[unit] || 60) : /-final$/.test(unit) ? 60 : /-cp$/.test(unit) ? 45 : TestRules.UNIT_MINUTES), sittingOn = k => { const t = (D.starts || {})[k]; return !!t && Date.now() - Date.parse(t) < (testMinutes(k.split('|')[1]) * 60 + TestRules.GRACE_S) * 1000; };
     const courseOpen = (l, unit) => { const stage = Number((unit.match(/^stage(\d+)/) || [0, 0])[1]); if (stage && !(TestRules.isFreeUnit(unit) && TestRules.mayTry(l, stage)) && !(((D.enrol || {})[l.id]) || []).some(e => e.stage === stage && TestRules.running(e)) && !((D.admin || {}).testers || {})[l.id] && need().profile.role !== 'admin') throw err('not_enrolled'); };
     async function unitGate(learnerId, unit, form, list) {   // may this Unit Test be started or handed in now (the rules of api/submit-test.js)
       const content = await loadPublic(unit);
@@ -270,10 +272,10 @@
         if (old) Object.assign(old, { method: 'test', amount: amount || null, status: 'active', expired_at: null, term: T, expires_at: end(T) });
         else l.push({ stage, method: 'test', amount: amount || null, status: 'active', created_at: new Date().toISOString(), term: T, expires_at: end(T) });
         note(need(), lid, 'billing', `You are enrolled in Cambridge Stage ${stage}`, 'Test checkout – no money was taken.'); save(); return 'ok'; },
-      async startTest({ learnerId, unit, form }) { courseOpen(mine(learnerId), unit); D.starts = D.starts || {}; const k = `${learnerId}|${unit}|${form}`;
+      async startTest({ learnerId, unit, form }) { D.starts = D.starts || {}; const k = `${learnerId}|${unit}|${form}`, l = mine(learnerId); if (!sittingOn(k)) courseOpen(l, unit);
         if (/-unit\d+$/.test(unit)) await unitGate(learnerId, unit, form, ((D.attempts[learnerId] || {})[unit]) || []);   // the end-of-year papers are checked when they are handed in (shortcut of the demo)
-        const minutes = /^ch-/.test(unit) ? ({ 'ch-primary': 45, 'ch-olympiad': 90 }[unit] || 60) : /-final$/.test(unit) ? 60 : /-cp$/.test(unit) ? 45 : TestRules.UNIT_MINUTES;
-        if (!D.starts[k] || Date.parse(D.starts[k]) + minutes * 60000 + TestRules.GRACE_S * 1000 < Date.now()) D.starts[k] = new Date().toISOString(); save();   // same rule as api/start-test: time ran out unsubmitted = a new sitting
+        const minutes = testMinutes(unit);
+        if (!sittingOn(k)) D.starts[k] = new Date().toISOString(); save();   // same rule as api/start-test: time ran out unsubmitted = a new sitting
         return { startedAt: D.starts[k], minutes, deadline: new Date(Date.parse(D.starts[k]) + minutes * 60000).toISOString(), now: new Date().toISOString(), fresh: Date.now() - Date.parse(D.starts[k]) < 10000 }; },
       // Progress Check papers (live: edge function `paper`); the demo keeps the keys in content/demo/papers/ (git-ignored)
       async paper(action, b) { b = b || {}; const full = async id => { const r = await fetch(`content/demo/papers/${id}.json`); if (!r.ok) throw err('no_paper'); return r.json(); };
@@ -324,7 +326,7 @@
       async submitTest({ learnerId, unit, form, answers, clientKey, meta }) { // same rules as api/submit-test.js
         const a = need(); const l = mine(learnerId);
         if ((CFG.billing || 'off') !== 'off' && !subActive(a)) throw err('subscription_required');
-        courseOpen(l, unit);
+        if (!sittingOn(`${learnerId}|${unit}|${form}`)) courseOpen(l, unit);
         const list = ((D.attempts[learnerId] = D.attempts[learnerId] || {})[unit] = D.attempts[learnerId][unit] || []);
         const keys = keyedDemo(unit, await (await fetch(`content/demo/${unit}.tests.json`)).json());
         const same = list.find(x => x.clientKey === clientKey);

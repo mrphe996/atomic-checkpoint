@@ -1,0 +1,56 @@
+"""A plan that ends in the middle of a Unit Test: after a reload the learner is back in front of the paper that runs, hands it in, and no other paper starts (PLAN-END-02; Codex, 31 Dec 2026).
+The server's side of the same rule: tests/unit-gate.test.mjs. Start the preview first, then: python3 tests/e2e_plan_end.py"""
+import json, os, re, sys
+from playwright.sync_api import sync_playwright
+BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
+def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1], flush=True)
+U = json.load(open(os.path.join(os.path.dirname(__file__), '..', 'web/content/stage7-unit02.json')))['tests']
+for f in ('A', 'B'):   # a stand-in for the keys, which are not in every checkout: the first option is right
+    for q in U[f]:
+        if q['type'] == 'mcq': q['options'] = [dict(o, ok=(k == 0)) for k, o in enumerate(q['options'])]
+DRAFT = "(() => { const d = (AtomicApp.st.test.drafts || {}).A; return d ? { n: Object.keys(d.answers).length, deadline: d.deadline } : null; })()"
+def sit(b, plans):   # a learner of Stage 7 with these courses, five minutes into Unit Test 2 of Science 7 with two answers
+    pg = b.new_page(viewport={'width': 1180, 'height': 820}); pg.errs = []; pg.on('pageerror', lambda e: pg.errs.append(str(e)))
+    pg.route('**/content/demo/stage7-unit02.tests.json', lambda r: r.fulfill(status=200, content_type='application/json', body=json.dumps({'unit': 'stage7-unit02', 'pass': U.get('pass', 0.7), 'papers': {'A': U['A'], 'B': U['B']}})))
+    pg.goto(BASE + '?reset=1#home'); pg.wait_for_function('window.Backend && window.Core && Core.C')
+    pg.evaluate("""async plans => { await Backend.signUp({ email: 'end@example.com', password: 'password123', name: 'Nam End', birthYear: 2008, grade: 'Year 7', stage: 7, country: 'VN', schoolOther: 'Camday' }); await Core.boot(Core.C); for (const g of plans) await Core.enrol(g, '0');
+      await Core.switchStage(7); await Core.switchUnit(2); const st = Core.cur(), done = { done: true, ok: true, tries: 1 }; Core.C.sections.forEach(s => { const v = Core.vstate(st, s.id); s.stops.forEach(x => { v.stops[x.id] = done; }); v.completed = true; s.req.forEach(q => { st.items[q.id] = { ...done, score: 1 }; }); }); st.exp = { done: true };
+      Core.persist(); await Core.flush(); location.hash = '#x'; location.hash = '#test'; }""", plans)
+    pg.wait_for_selector('#startTest', timeout=15000); pg.click('#startTest'); pg.wait_for_selector('#pcSheet', timeout=15000); pg.wait_for_timeout(500)
+    for i in range(2): pg.locator('#pcSheet .pcq').nth(i).locator('button.opt').first.click(); pg.wait_for_timeout(150)
+    pg.wait_for_timeout(2500); return pg
+def later(pg, plan_end, start):   # what the server knows: the plan of course 7 ended plan_end minutes ago, the paper was opened start minutes ago. Then nothing more is written by the old page
+    pg.evaluate("""([end, start]) => { const D = JSON.parse(localStorage.getItem('atomic.v2')), at = m => new Date(Date.now() - m * 60000).toISOString(); for (const l of Object.values(D.enrol)) l.forEach(e => { if (e.stage === 7) e.expires_at = at(end); });
+      for (const k in D.starts) D.starts[k] = at(start); for (const u of Object.values(D.progress)) for (const s of Object.values(u)) for (const d of Object.values((s.test || {}).drafts || {})) if (d.deadline) d.deadline = Date.now() + (45 - start) * 60000; localStorage.setItem('atomic.v2', JSON.stringify(D)); Storage.prototype.setItem = () => { }; }""", [plan_end, start])
+load = lambda pg, at='#test': pg.goto(BASE + at)   # the page is loaded again, without the ?reset=1 of the first visit
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path='/usr/bin/google-chrome')
+    pg = sit(b, [7]); d1 = pg.evaluate(DRAFT); later(pg, 1, 6); load(pg); pg.wait_for_selector('#startTest,.lockcard', timeout=20000); pg.wait_for_timeout(600); t = pg.inner_text('#main')
+    ok(d1['n'] == 2 and 'Unit Test 2' in t and pg.query_selector('#draftNote') is not None, f'E1 The plan ended a minute ago, 39 minutes are left: after a reload the paper that runs is there to go on with ({" ".join(t.split())[:70]})')
+    if pg.query_selector('#startTest'): pg.click('#startTest')
+    pg.wait_for_timeout(1500); d2 = pg.evaluate(DRAFT) or {}; clock = pg.inner_text('#examClock') if pg.query_selector('#examClock') else ''
+    ok(d2.get('n') == 2 and bool(re.search(r'3[89]:\d\d', clock)), f'E2 The same answers and the same clock ({d2.get("n")} answers, {clock})')
+    if pg.locator('#backToExam').count(): pg.click('#backToExam'); pg.wait_for_timeout(200)
+    if pg.query_selector('#submitTest'): pg.click('#submitTest'); pg.wait_for_timeout(300); pg.locator('.modal .btn.primary').last.click(); pg.wait_for_timeout(3000)
+    ok(pg.evaluate('location.hash') == '#result' and pg.evaluate('Core.attempts(Core.cur()).length') == 1 and 'No tests taken yet' not in pg.inner_text('#main'), 'E3 It is handed in, marked, and the result can be read')
+    pg.evaluate("location.hash = '#test'"); pg.wait_for_timeout(900); t = pg.inner_text('#main'); again = pg.evaluate("Core.startClock('stage7-unit02', 'B').then(() => 'opened', e => e.code || String(e))")
+    ok('needs the Cambridge' in t and pg.query_selector('#startTest') is None and again == 'not_enrolled', f'E4 After it no other paper of this unit starts ({" ".join(t.split())[:60]}; {again})')
+    pg.evaluate("location.hash = '#home'"); pg.wait_for_timeout(1500); ok(pg.evaluate('Core.freeUnit(Core.UNO)'), 'E5 With nothing running the home page stands at a free unit, as before'); ok(not pg.errs, 'E5b No page errors ' + '; '.join(pg.errs[:2])); pg.close()
+
+    # from the home page, from the list of tests, and in a new tab (which does not know the unit)
+    pg = sit(b, [7]); later(pg, 1, 6); load(pg, '#home'); pg.wait_for_selector('#resumeBtn', timeout=20000); pg.wait_for_timeout(500); t = pg.inner_text('.dcont'); pg.click('#resumeBtn'); pg.wait_for_timeout(900)
+    ok('Go back to Unit Test 2' in t and 'plan' not in t and pg.evaluate('location.hash') == '#test' and pg.query_selector('#draftNote') is not None, f'E6 The home page names the paper that runs, and its button leads there ({" ".join(t.split())[:80]})')
+    pg.evaluate("location.hash = '#tests'"); pg.wait_for_selector('#testsTable'); row = pg.locator('#testsTable .trow').nth(1).inner_text(); other = pg.locator('#testsTable .trow').nth(3).inner_text()
+    ok(('Ready' in row or 'running' in row) and 'With a plan' in other, f'E7 In the list of tests the running one can be opened, the others need a plan ({" ".join(row.split())[:60]} | {" ".join(other.split())[:60]})')
+    pg.evaluate("sessionStorage.clear()"); pg.goto('about:blank'); pg.goto(BASE + '#test'); pg.wait_for_selector('#startTest,.lockcard', timeout=20000); pg.wait_for_timeout(500)
+    ok(pg.query_selector('#draftNote') is not None and 'Unit Test 2' in pg.inner_text('#main'), 'E8 A new tab finds the paper that runs'); pg.close()
+
+    # another subject still runs: the page does not move to it while the paper is open
+    pg = sit(b, [7, 17]); later(pg, 1, 6); load(pg); pg.wait_for_selector('#startTest,.lockcard,#main h1', timeout=20000); pg.wait_for_timeout(900)
+    ok(pg.query_selector('#draftNote') is not None and pg.evaluate('[Core.STAGE, Core.UNO]') == [7, 2], f"E9 Mathematics is still bought, Science ended: the Science paper stays open {pg.evaluate('[Core.STAGE, Core.UNO]')}"); pg.close()
+    # the time of the paper is over as well: nothing goes on
+    pg = sit(b, [7]); later(pg, 30, 50); load(pg); pg.wait_for_timeout(3000); t = pg.inner_text('#main')
+    ok(pg.query_selector('#draftNote') is None and pg.evaluate('Core.freeUnit(Core.UNO)'), 'E10 Plan and paper are both over: the page stands at a free unit, and the old paper does not open'); pg.close()
+    # the plan runs: everything as before
+    pg = sit(b, [7]); load(pg); pg.wait_for_selector('#startTest,.lockcard', timeout=20000); ok(pg.query_selector('#draftNote') is not None and pg.evaluate('Core.UNO') == 2, 'E11 With a plan the running paper is there after a reload, as before'); pg.close(); b.close()
+f = [l for l in LOG if l.startswith('FAIL')]; print(f'{len(LOG)-len(f)}/{len(LOG)} passed'); sys.exit(1 if f else 0)

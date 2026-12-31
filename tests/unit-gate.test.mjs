@@ -37,8 +37,8 @@ for (const old of [true, false]) { setUnits({ [U]: { content: slim(old), papers:
 
 /* ---------- the page, the preview server and the live server: one answer ---------- */
 const read = f => fs.readFileSync(path.join(ROOT, 'web', f), 'utf8'), json = f => JSON.parse(read(`content/${f}.json`)), SCI = 'stage8-unit01', OPEN = 'stage7-unit03';
-async function browser(D, got) {   // the page's own files without a screen; D = what the preview server has kept in this browser; got: lessons that were read before
-  const kept = new Map(D ? [['atomic.v2', JSON.stringify(D)]] : []), none = () => { }, box = { getItem: k => (kept.has(k) ? kept.get(k) : null), setItem: (k, v) => kept.set(k, String(v)), removeItem: k => kept.delete(k) };
+async function browser(D, got, more = {}) {   // the page's own files without a screen; D = what the preview server has kept in this browser; got: lessons that were read before
+  const kept = new Map(Object.entries(more).concat(D ? [['atomic.v2', JSON.stringify(D)]] : [])), none = () => { }, box = { getItem: k => (kept.has(k) ? kept.get(k) : null), setItem: (k, v) => kept.set(k, String(v)), removeItem: k => kept.delete(k) };
   const w = { console, crypto, TextEncoder, setTimeout: none, clearTimeout: none, setInterval: none, addEventListener: none, dispatchEvent: none, document: { addEventListener: none }, localStorage: box, sessionStorage: { getItem: () => null, setItem: none, removeItem: none },
     QE: { TYPE_VI: {} }, fetch: async u => ({ ok: true, json: async () => (u.startsWith('content/demo/') ? { papers: { A: paper, B: paper } } : !got ? JSON.parse(read(u)) : (got[u] = got[u] || JSON.parse(read(u)))) }) };
   w.window = w.self = w; vm.createContext(w); for (const f of ['shared/grade-core.js', 'shared/test-rules.js', 'backend.js', 'core.js', 'exp.js']) vm.runInContext(read(f), w, { filename: f });
@@ -146,5 +146,12 @@ for (const [name, [make, rule]] of Object.entries(PEOPLE)) { let lessons = 0, op
   setUnits({ [unit]: { content: { sections: [], paras: {} }, papers: { A: paper } } });
   const tries = async clocks => { const f = net(D, clocks), g = async (u, o = {}) => (u.endsWith('/attempts') && o.method === 'POST' ? { ok: true, text: async () => JSON.stringify([{ id: 'a1', created_at: days(0), ...JSON.parse(o.body) }]) } : f(u, o)); const [a] = await start(req({}), g), [b, o] = await handle(req({ answers: { t1: 0 }, clientKey: 'k' }), g); return `${a} ${b}${o.error ? ' ' + o.error : ''}`; };
   const got = [await tries(clock(10)), await tries(clock(60)), await tries([])]; check(got.join(' · ') === '200 201 · 402 402 not_enrolled · 402 402 not_enrolled', `a plan that ends in the middle of a test: opened 10 minutes ago ${got[0]}, an hour ago ${got[1]}, never opened ${got[2]}`); }
+// the same on the page and at the preview server: the page is loaded again in a tab that does not know the unit, and stands at the paper that runs; no other unit and no other paper opens (PLAN-END-02)
+{ const D = JSON.parse(JSON.stringify(D0)), l = Object.values(D.accounts)[0].learners[0], unit = 'stage8-unit02', c = json(unit); setUnits({ [unit]: { content: slim(false, c), papers: { A: paper } } });
+  const put = (end, begun) => { Object.assign(l, { stage: 8 }); D.enrol = { [l.id]: plan(8, 'active', -end / 1440) }; D.starts = { [`${l.id}|${unit}|A`]: days(-begun / 1440) }; D.progress = { [l.id]: { [unit]: { ...finished(c), exp: { done: true }, test: { drafts: { A: { answers: { t1: 0 }, deadline: Date.now() + (45 - begun) * 60000 } } } } } }; };
+  const at = async (stage = '8') => { const w = await browser(D, GOT, { 'atomic.stage': stage }), C = w.Core, s = C.testState(C.cur()); return [w, `Unit ${C.UNO} ${s.state}${s.form || ''}`]; };
+  put(1, 6); const [w, page] = await at(), go = await code(w.Core.startClock(unit, 'A')), other = await code(w.Core.startClock('stage8-unit04', 'A')), given = await code(w.Core.submitTest(w.Core.cur(), 'A', { t1: 0 }, 'k')), after = (delete w.Core.cur().test.drafts.A, w.Core.testState(w.Core.cur()).state), second = await code(w.Core.startClock(unit, 'B'));
+  put(1, 60); const [, over] = await at(); D.starts = {}; Object.values(D.progress[l.id])[0].test = { drafts: {} }; const [, none] = await at();
+  const got = [page, go, other, given, after, second, over, none].join(' · '); check(got === 'Unit 2 readyA · opened · not_enrolled · opened · paywall · not_enrolled · Unit 1 locked · Unit 1 locked', `the plan ended a minute ago, the paper of Unit 2 runs: ${got}`); }
 console.log(`${n - bad}/${n} passed`);
 if (process.env.LIB) console.log(bad, 'answers differ from what this branch wants'); else assert.equal(bad, 0);
