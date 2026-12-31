@@ -5,6 +5,7 @@
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.GradeCore = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';   // as the server runs it: a name that is not declared stops here, too, and not only there (STRICT-01)
   const SCOPE_COUNT = { 4: 12, 10: 5, 40: 1.25 };
   function rng(seedStr) { let h = 2166136261; for (const ch of seedStr) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; }; }
   function shuffle(arr, seed) { const r = rng(seed), a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -619,7 +620,7 @@
         const free = q.unit === '×' || !old && !q.unit;
         if (!old && free && /^\s*c\s*$/i.test(u) && /\bcents?\b/i.test(q.prompt || '')) u = 'cents';
         const pk = q.qn == null && free && u && u !== '×' ? physKey(u) : null;
-        if (pk) { const pu = promptUnits(String(q.prompt || '')), low = String(q.prompt || '').toLowerCase(), w = String(u).trim().toLowerCase(); own = [...ownUnits(q, v)].filter(x => PHYS.has(x)); unitOk = pu.count ? false : pu.asked.size ? pu.asked.has(pk) : own.length ? own.includes(pk) : pu.used.has(pk) || (w.length > 2 && low.includes(w)) || (pk === '°c' && inC && !/°\s*F\b/.test(q.prompt)); }
+        if (pk) { const pu = promptUnits(String(q.prompt || '')), low = String(q.prompt || '').toLowerCase(), w = String(u).trim().toLowerCase(), own = [...ownUnits(q, v)].filter(x => PHYS.has(x)); unitOk = pu.count ? false : pu.asked.size ? pu.asked.has(pk) : own.length ? own.includes(pk) : pu.used.has(pk) || (w.length > 2 && low.includes(w)) || (pk === '°c' && inC && !/°\s*F\b/.test(q.prompt)); }
         else if (!unitOk && free && u && u !== '×' && !(q.qn == null && String(u).trim().length < 2 && /[a-z]/i.test(u))) { const w = String(u).trim().toLowerCase(), pr = String(q.prompt || '').toLowerCase(); unitOk = pr.includes(w) || q.qn == null && ownUnit(q, v, u) || (w === '%' && /\bper ?cent/.test(pr)) || (inC && w === '°') || (w === '¢' && /\bcents?\b/.test(pr)) || (w.endsWith('s') && new RegExp('\\b' + esc(w.slice(0, -1)) + '(?![a-z])').test(pr)) || (/^(°|degrees?)$/.test(w) && /\bangles?\b|\bdegrees?\b|°|\bbearing|\bturn/.test(pr)); }
         if (!unitOk && !old && u && u !== '×') { const k = rateKey(u, inC); unitOk = !!k && ratesAsked(q).has(k); }
         // things that are counted, with more or fewer of their words ("6 oxygen atoms" for "atoms"), and a unit as the solution writes it out ("11 percentage points", "4.8 mm per day"). Never one physical unit for another: "28 N" is no moment (OWN-UNIT-01)

@@ -6,6 +6,7 @@
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./report-core.js'));
   else root.MailCore = factory(root.ReportCore);
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (R) {
+  'use strict';
   const INK = '#222222', SOFT = '#575757', LINE = '#D6D6D2', GOOD = '#287C34', LOW = '#C2410C';
   const BAND = { good: '#C9F4C6', info: '#E1E7FC', act: '#FFF0A3', care: '#FBE4EF' };   // the pastel fields of the site: done, to know, to do, a kind word
   const FONT = "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";

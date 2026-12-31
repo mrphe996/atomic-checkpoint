@@ -4,6 +4,7 @@
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.ReportCore = factory();
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
   const PRIOR = 35;   // shortcut: a unit with no Unit Test yet counts as 35% – "if you sat it today" you have not covered it; upgrade to practice-based priors when practice accuracy is stored per unit
   const SUBJ = { 0: ['Science', 'Khoa học'], 1: ['Mathematics', 'Toán'], 2: ['English', 'Tiếng Anh'] };
   const courseName = (code, lang = 'en') => `${SUBJ[Math.floor(code / 10)][lang === 'vi' ? 1 : 0]} Stage ${code % 10}`;

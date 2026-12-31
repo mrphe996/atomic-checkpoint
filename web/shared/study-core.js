@@ -5,6 +5,7 @@
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./practice-levels.js'));
   else root.StudyCore = factory(root.PracticeLevels);
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (PL) {
+  'use strict';
   const GAP = [0, 1, 3, 7, 16, 35];   // days until a card comes back, by box; past box 5 the card is learnt
   const DAILY = 15;                     // cards per day, so a long break does not bring back a wall of cards
   const day = (d = new Date()) => Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5);   // the learner's own calendar day
