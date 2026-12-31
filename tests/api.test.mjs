@@ -185,10 +185,10 @@ test('exam room: the server times the paper from when it was opened', async () =
 test('exam room: answers are taken for the sitting whose clock runs, for a day, and for no other one (SIT-BIND-01, START-OLD-02)', async () => {
   const at = min => new Date(Date.now() - min * 60000).toISOString(), body = { learnerId: KID, unit: 'stage7-unit03', form: 'A', answers: {} };
   for (const [name, begun, mine, wanted] of [['the sitting that runs', 10, 10, 201], ['a page from before this rule', 10, null, 201], ['late, on the same day', 23 * 60, 23 * 60, 201], ['a day later', 25 * 60, 25 * 60, 409], ['a day later, an old page', 25 * 60, null, 409],
-    ['the paper was opened anew since, on another device', 0.1, 60, 409], ['no clock: handed in or left elsewhere', null, 10, 409], ['no clock, an old page', null, null, 409]]) {
+    ['the paper was opened anew since, on another device', 0.1, 60, 409], ['no clock: handed in or left elsewhere', null, 10, 409], ['a start that is no time', 10, { at: 'x' }, 409], ['a start of nought', 10, { at: 0 }, 409], ['an empty start', 10, { at: '' }, 409], ['no clock, an old page', null, null, 409]]) {
     const { T, f } = fakeSupabase(); process.env.BILLING = 'off';
     try { if (begun != null) T.test_starts.push({ learner_id: KID, unit: 'stage7-unit03', form: 'A', started_at: at(begun) }); const before = JSON.stringify(T.test_starts);
-      const [s, b] = await submit.handle(req('POST', 'tA', { ...body, clientKey: 'z1', meta: mine == null ? {} : { at: Date.parse(at(mine)) } }), f);
+      const [s, b] = await submit.handle(req('POST', 'tA', { ...body, clientKey: 'z1', meta: mine == null ? {} : typeof mine === 'object' ? mine : { at: Date.parse(at(mine)) } }), f);
       assert.equal(s, wanted, name); if (s === 201) { assert.equal(T.test_starts.length, 0); assert.ok(Math.abs(b.attempt.duration - begun * 60) < 5, name); assert.equal(b.attempt.overtime, begun > 47, name); }
       else { assert.equal(b.error, 'old_sitting', name); assert.equal(T.attempts.length, 0, name); assert.equal(JSON.stringify(T.test_starts), before, `${name}: the clock of the new sitting goes on`); }
       if (s === 201) assert.equal((await submit.handle(req('POST', 'tA', { ...body, clientKey: 'z1', meta: { at: 1 } }), f))[0], 200, 'the same answers sent twice are answered with the marks that stand');

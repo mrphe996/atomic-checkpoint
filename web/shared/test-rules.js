@@ -12,7 +12,7 @@
   const UNIT_MINUTES = 45, GRACE_S = 120, LATE_S = 86400;   // exam room: 45 minutes per Unit Test (+2 min grace for the network); answers that come late are taken for a day after the start, not for ever (START-OLD-01)
   // may these answers still be handed in? started: when the clock of the paper began, as the server wrote it down; at: the start of the sitting they belong to (a page from before 31 December 2026 does not say).
   // No, when there is no clock (handed in or left in another tab or on another device), when the paper was opened anew since, and a day after the start. The new sitting and its clock stay as they are (SIT-BIND-01, START-OLD-02)
-  const sittingOpen = (started, at) => !!started && Date.now() - Date.parse(started) < LATE_S * 1000 && !(Number(at) && Math.abs(Date.parse(started) - Number(at)) > 1000);
+  const sittingOpen = (started, at) => !!started && Date.now() - Date.parse(started) < LATE_S * 1000 && (at == null || Math.abs(Date.parse(started) - Number(at)) <= 1000);
   const OPEN_UNITS = ['stage7-unit03'];             // test phase: every section and the Unit Test of these units open at once
   // ESL Stages 7–9 (keys 27–29) are a plain Secondary course: no forced order, every section and the Unit Test open
   const isOpen = unit => OPEN_UNITS.includes(unit) || /^stage2[7-9]-/.test(String(unit || ''));
