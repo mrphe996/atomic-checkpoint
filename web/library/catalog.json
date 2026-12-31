@@ -25277,6 +25277,19 @@
    "use": "Art.svg('loudspeaker', size)"
   },
   {
+   "id": "art/mars",
+   "kind": "asset",
+   "set": "art",
+   "name": "mars",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('mars', size)"
+  },
+  {
    "id": "art/nebula",
    "kind": "asset",
    "set": "art",

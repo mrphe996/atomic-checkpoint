@@ -174,7 +174,7 @@ u9s2r8 | In a reaction atoms change partners. Do they change into other atoms?
 u9s2p02 | Read the equation from the start to the end. What does the arrow tell you?
 u9s2p03 | This is neutralisation. Which two products does it always give?
 u9s2p06 | "Di" means two. Two of what?
-u9s2p07 | "Conserved" means it stays the same.
+u9s2p07 | Can any atoms get into the closed flask or out of it?
 u9s2a2 | One product is a gas. How can you keep it in?
 u9s2a4 | Compare the coloured balls with real atoms. What is missing?
 u9s3r1 | The carbon joins with oxygen. The hydrogen in the fuel does too.

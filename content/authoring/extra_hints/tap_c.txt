@@ -49,7 +49,7 @@ s9u03s5r07 | Think of taking too much from the sea.
 s9u03s5r08 | What does a coral reef give to small fish?
 s9u03s5p01 | Animals also need a safe place.
 s9u03s5p02 | It was a cattle disease in Africa. Which wild animal is a close relative of cattle?
-s9u03s5p10 | Do more animals die than usual?
+s9u03s5p10 | Start with 60. Add the births and take away the deaths.
 s9u03s5p14 | With more to eat, do more young survive or fewer?
 s9u03s5a04 | What is missing after a drought? What does that do to the animals?
 s9u03s5a03 | In a small group, how likely is it that some can resist the disease?
@@ -59,7 +59,7 @@ s9u04xq01c | Count the electrons in the outer shell. That gives the group.
 s9u04s1a03 | Alpha particles are positive. What does it mean when they bounce back?
 s9u04s2r06 | The rows are periods. What are the columns?
 s9u04s2r07 | Every Group 1 metal reacts with water in the same way: a hydroxide and a gas.
-s9u04s2r08 | Compare lithium and potassium in water. Which one is more violent?
+s9u04s2r08 | Write the word equation for each metal with water. What are the two products?
 s9u04s2p04 | Lithium melts at 181 °C and sodium at 98 °C. What is the pattern?
 s9u04s2a02 | Each step down adds a shell. What does that do to the outer electron?
 s9u04s2a03 | The number of outer electrons gives the group. The number of shells gives the period.

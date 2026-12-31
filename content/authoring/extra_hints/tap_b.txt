@@ -113,7 +113,7 @@ u14s1p04 | Planets have no light of their own. Where does it come from?
 u14s1p05 | The orbits are not perfect circles. They are slightly stretched.
 u14s1p08 | A satellite is anything that goes round a planet. Did people make this one?
 u14s1p09 | They are the two planets closest to the Sun.
-u14s1a2 | More mass means a stronger pull. How could Earth keep from falling in?
+u14s1a2 | Which movement gives us the day, and which one gives us the year?
 u14s2r5 | The Sun has far more mass. So what makes its effect smaller?
 u14s2r8 | Ships need deep water. When is the port deepest?
 u14s2p02 | The Moon pulls on the water on that side.
@@ -162,7 +162,7 @@ s8u02s1n17 | Which string is at the front of the thigh? What does one muscle do 
 s8u02s1n18 | Two things were different for the two hands. How many times did he test?
 s8u02s2r05 | One is about moving air. The other happens inside every cell.
 s8u02s2r06 | What do cells take in? What do we breathe out?
-s8u02s2r08 | The chest gets smaller. What happens to the air inside?
+s8u02s2r08 | What must sheet D do to make the space inside the jar bigger or smaller?
 s8u02s2p08 | The mist is tiny drops of water. Where did it come from?
 s8u02s2n01 | Which happens first: does the chest get bigger, or does the air rush in?
 s8u02s2n04 | Think of drinking through a very thin straw. Where should the air be going?
@@ -203,7 +203,7 @@ s8u05s2r06 | Which one turns to gas first when you heat them slowly?
 s8u05s2r07 | You can see the stones and there are only a few.
 s8u05s2a04 | You want to keep the water. What happens to it in an open dish?
 s8u05s3r05 | Compare weak and strong squash in the same glass.
-s8u05s3r06 | The volume is about the same, but there is more solute.
+s8u05s3r06 | The solution is clear all the way through. Where are the sugar particles?
 s8u05s3r07 | A fair test changes only one thing. What is the question about?
 s8u05s3r08 | "Super" means above the normal limit. Will it stay like that?
 s8u05s3p13 | The solute is the same, but it is spread through more water.

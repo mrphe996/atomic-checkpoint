@@ -147,7 +147,8 @@
         inp.oninput = () => { resp.v = inp.value; changed(); nshow(); };
         const row = signs(el('div', { class: 'numrow' }, inp), GC.numForm(q) === 'standard');
         const units = q.unit === '×' ? [] : shuffle(q.units, seed + 'u').filter(Boolean);   // units: [""] is a pure number: no menu with an empty line (UNIT-EMPTY-01)
-        if (units.length) {
+        if (units.length && GC.oneUnit(q)) row[/^[$€£]$/.test(q.unit) ? 'prepend' : 'append'](en('span', { class: 'unitlbl' }, q.unit));   // a list with names of one unit only ("min", "minutes"): nothing to choose (UNIT-GIVEN-01)
+        else if (units.length) {
           const sel = el('select', { 'aria-label': 'Unit of measurement' }, el('option', { value: '' }, '– unit –'), ...units.map(u => en('option', { value: u }, u)));
           sel.value = resp.u || ''; sel.onchange = () => { resp.u = sel.value; changed(); }; row.append(sel);
         } else if (q.unit === '×' && !q.bare) row.append(el('span', { class: 'unit' }, '× (no unit)'));

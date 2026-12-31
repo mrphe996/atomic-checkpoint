@@ -2339,6 +2339,7 @@ body.gate .toast{top:76px;bottom:auto}   /* the buttons of these pages stand at 
 button.mclose{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--l-DBDBDB,#DBDBDB);background:var(--b-FFFFFF,#FFFFFF);color:var(--t-222222,#222222);font:700 16px/1 Lexend,sans-serif;cursor:pointer;display:grid;place-items:center}
 button.mclose:hover{border-color:var(--l-222222,#222222)}button.mclose:focus-visible{outline:3px solid var(--l-222222,#222222);outline-offset:2px}
 .modal>.mclose{position:sticky;float:right;top:0;margin:-12px -12px 0 0}
+[dir=rtl] button.mclose{right:auto;left:12px}[dir=rtl] .modal>.mclose{float:left;margin:-12px 0 0 -12px}[dir=rtl] .modal h3{padding-right:0;padding-left:40px}   /* RTL-CLOSE-01: it covered the first letter of the title in Arabic */
 .rpbox,.storybox{position:relative}.storybox{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto}
 
 /* ---------- phones: header logo, home picker, demo steps, unit cards ---------- */

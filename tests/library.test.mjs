@@ -41,12 +41,12 @@ test('the words of Science 3-6 find the drawing they name (vocab-art.js: a sieve
 test('no question a learner sees has one small icon in an empty box, which looked like a picture that did not load (EMPTY-PIC-01); a scene names a place and drawings that exist, and is printed without its ground', () => {
   const g = vm.createContext({ console }); g.window = g; vm.runInContext('globalThis.window = globalThis', g);
   for (const [, a] of fs.readFileSync('web/index.html', 'utf8').matchAll(/src="((?:art|figures)[\w-]*)\.js"/g)) vm.runInContext(fs.readFileSync(`web/${a}.js`, 'utf8'), g);
-  const icon = [], lost = [], look = (o, id) => { if (Array.isArray(o)) return o.forEach(x => look(x, id)); if (!o || typeof o !== 'object') return; id = o.id || id; const f = o.fig;
+  const icon = [], lost = [], mars = [], look = (o, id) => { if (Array.isArray(o)) return o.forEach(x => look(x, id)); if (!o || typeof o !== 'object') return; id = o.id || id; const f = o.fig;
     if (f && f.kind === 'sciCards' && (f.cards || []).length === 1) icon.push(id);
-    if (f && f.kind === 'scene' && f.of) { const s = g.AtomicFig.get('scene', f).svg; if (!s.includes('class="scbg"') || />@/.test(s) || f.of.length > 3) lost.push(id); }
+    if (f && f.kind === 'scene' && f.of) { const s = g.AtomicFig.get('scene', f).svg; if (!s.includes('class="scbg"') || />@/.test(s) || f.of.length > 3) lost.push(id); if (/\bmars\b/i.test(f.t) && f.of.includes('@planet')) mars.push(id); }
     for (const [k, v] of Object.entries(o)) if (!['reserve', 'retired'].includes(k)) look(v, id); };
   for (const f of fs.readdirSync(W)) if (/^stage\d+-unit\d+\.json$/.test(f)) look(J(W + f), f);
-  assert.deepEqual(icon, []); assert.deepEqual(lost, []);
+  assert.deepEqual(icon, []); assert.deepEqual(lost, []); assert.deepEqual(mars, []);   // the planet with rings is no picture of Mars (SCENE-MARS-01)
   assert.match(fs.readFileSync('web/styles.css', 'utf8'), /\.a4 \.scbg\{display:none\}/);   // printed sheets stay white
 });
 

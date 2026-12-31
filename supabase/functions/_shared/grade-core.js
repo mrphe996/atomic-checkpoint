@@ -83,13 +83,16 @@
   const UNITW = { kilo: 'kg', kilos: 'kg', cc: 'cm³', yr: 'year', yrs: 'year', o: '°', oc: '°c', celsius: '°c', 'deg c': '°c', mps: 'm/s', um: 'µm', hectare: 'ha', hectares: 'ha', mi: 'mile', 'n m': 'nm', 'newton metres': 'nm', 'newton metre': 'nm', 'newton meters': 'nm', 'n·m': 'nm', tonne: 't', tonnes: 't', ton: 't', tons: 't', 'km per hour': 'km/h', 'kilometres per hour': 'km/h', kmh: 'km/h', kph: 'km/h', 'km/hr': 'km/h', 'm per s': 'm/s', 'metres per second': 'm/s', deg: '°', degree: '°', degrees: '°', litre: 'l', litres: 'l', liter: 'l', liters: 'l', mins: 'min', minute: 'min', minutes: 'min', hr: 'h', hrs: 'h', hour: 'h', hours: 'h', sec: 's', secs: 's', second: 's', seconds: 's', metres: 'm', metre: 'm', meters: 'm', meter: 'm', grams: 'g', gram: 'g', kilograms: 'kg', kilogram: 'kg', milligrams: 'mg', milligram: 'mg',
     centimetres: 'cm', centimetre: 'cm', centimeters: 'cm', centimeter: 'cm', millimetres: 'mm', millimetre: 'mm', millimeters: 'mm', millimeter: 'mm', kilometres: 'km', kilometre: 'km', kilometers: 'km', kilometer: 'km',
     millilitres: 'ml', millilitre: 'ml', milliliters: 'ml', milliliter: 'ml', degrees: '°', degree: '°', 'degrees c': '°c', 'degree c': '°c', 'degrees celsius': '°c', '° c': '°c', 'degrees per minute': '°c/min', 'degrees each minute': '°c/min',
-    newton: 'n', newtons: 'n', joule: 'j', joules: 'j', kilojoules: 'kj', watt: 'w', watts: 'w', kilowatts: 'kw', amp: 'a', amps: 'a', ampere: 'a', amperes: 'a', milliamps: 'ma', volt: 'v', volts: 'v', ohm: 'ω', ohms: 'ω', hertz: 'hz', decibels: 'db', pascals: 'pa', percent: '%', 'per cent': '%', bpm: 'beat/min', days: 'day', weeks: 'week', months: 'month', years: 'year' };   // spelled-out units (QA-B2-UNITW: "14.3 centimetres", "8.8 degrees" got half)
+    newton: 'n', newtons: 'n', joule: 'j', joules: 'j', kilojoules: 'kj', watt: 'w', watts: 'w', kilowatts: 'kw', amp: 'a', amps: 'a', ampere: 'a', amperes: 'a', milliamps: 'ma', volt: 'v', volts: 'v', ohm: 'ω', ohms: 'ω', hertz: 'hz', decibels: 'db', pascals: 'pa', percent: '%', 'per cent': '%', bpm: 'beat/min', days: 'day', weeks: 'week', months: 'month', years: 'year', dollar: '$', dollars: '$', euro: '€', euros: '€', pound: 'lb', pounds: 'lb', lbs: 'lb', vertex: 'corner', vertices: 'corner', 'parts per million': 'ppm' };   // spelled-out units (QA-B2-UNITW: "14.3 centimetres", "8.8 degrees" got half)
   const unitKey = s => { const k = String(s || '').trim().replace(/\s+/g, ' ').replace(/ ?\^?2$/, '²').replace(/ ?\^?3$/, '³').toLowerCase(), r = k.match(/^(.+?)(?: ?\/ ?| (?:per|each|every) )(.+)$/), p = k.match(/^(square|sq\.?|cubic) (.+)$/) || k.match(/^(?=.* (squared|cubed)$)(.+) /);
     return UNITW[k] || (r ? unitKey(r[1]) + '/' + unitKey(r[2]) : p ? unitKey(p[2]) + (p[1][0] === 'c' ? '³' : '²') : k.replace(/^([a-z][a-z ]*[a-rt-z])s(?=²?$)/, '$1')); };   // "22 pupil" = "22 pupils", "units²" = "square units"; "cm3" = "cm^3" = "cm³" = "cubic centimetres", "Litres" = "l", "g per cm³" = "g/cm³" (MARKER-PER-01)
   const family = (a, b) => CONV.find(f => a in f && b in f);
   // units a learner may type after a bare number: only the unit asked for, or, when none is asked for, one the question uses (MARKER-BAREUNIT-01)
   const PHYS = new Set('µm mm cm m km mg g kg t ha ml l mm² cm² m² km² mm³ cm³ m³ s min h day week month year n j kj w kw a ma v °c °f °c/min km/h m/s'.split(' '));
   const physKey = s => { const k = unitKey(s); return PHYS.has(k) ? k : null; };
+  // nothing is left to choose: the menu has only names of one unit ("min", "minutes"), or the question itself names the unit ("How many litres …?") (UNIT-GIVEN-01)
+  const oneUnit = q => new Set((q.units || []).filter(Boolean).map(u => unitKey(u).replace('°c', '°').replace(/^ml$/, 'cm³'))).size < 2;
+  const unitGiven = q => oneUnit(q) || promptUnits(String(q.prompt || '')).asked.has(physKey(q.unit)) || String(q.unit).length > 2 && new RegExp(`\\b(?:in|how many(?: [a-z]+){0,2}) ${esc(String(q.unit))}(?![a-z²³/])`, 'i').test(q.prompt || '');
   const UTOK = '((?:square |sq\\.? |cubic )?°?[a-zµ]+(?:\\/[a-z]+| per [a-z]+)?(?:\\^?[23²³])?)(?![a-z])';
   function promptUnits(p) {
     if (/temperature|°\s?C\b/i.test(p)) p = p.replace(/\bdegrees?\b(?: Celsius)?/gi, '°C');   // "By how many degrees does its temperature rise?": 20 °C is right (MARKER-DEGREE-01)
@@ -104,7 +107,7 @@
     .filter(m => near(Number(m[2].replace(/[ ,]/g, '')), v, 1e-9) && !/^has$/i.test(m[3]) && !(/^a$/i.test(m[3]) && m[4])).flatMap(m => [m[3], ...m[4].split(' ').slice(1).map((w, i, W) => `${m[3]} ${W.slice(0, i + 1).join(' ')}`)].map(unitKey))), ownUnit = (q, v, u) => ownUnits(q, v).has(unitKey(u));
   /* °C the way learners type it: "20 C", "20 ºC", "20 ℃", "20oC", "20 degrees C" (many keyboards have no ° key). Only where the question is about °C: "20 c" can be cents (MARKER-CELSIUS-01) */
   const aboutC = q => q.unit === '°C' || (/°\s*C\b|\bcelsius\b|\btemperatures?\b/i.test(q.prompt || '') && !/kelvin|\bangles?\b/i.test(q.prompt || ''));
-  const signs = s => lead0(fracs(s)).replace(/℃/g, '°C').replace(/[º˚ᵒ]/g, '°').replace(/°\s+(?=C\b)/g, '°').replace(/\u2126/g, 'Ω').replace(/μ/g, 'µ');   // keyboards have more than one sign for the degree, the ohm and the micro (OHM); ½ and .48 (SHORT-NUMBER-01)
+  const signs = s => lead0(fracs(s)).replace(/℃/g, '°C').replace(/[º˚ᵒ]/g, '°').replace(/°\s+(?=C\b)/g, '°').replace(/\u2126/g, 'Ω').replace(/μ/g, 'µ').replace(/(^|[^\d.,\/ ] ?)(\d+) ?(?:and|&) ?(?=\d+ ?\/ ?\d)/gi, '$1$2 ');   // keyboards have more than one sign for the degree, the ohm and the micro (OHM); ½ and .48 (SHORT-NUMBER-01); "2 and 1/2", but not "1/8 and 5/8" (MIXED-AND-01)
   const degC = s => signs(s).replace(/(\d)\s*o\s*C(?![a-z])/i, '$1 °C').replace(/(\d)\s*(?:°|deg(?:ree)?s?\.?)?\s*(?:c|celsius|celcius|centigrade)(?![a-z])/i, '$1 °C');
   /* a rate typed another way: "km per year" = "km/year", "grams per hour" = "g/h", "20 degrees a minute" where the question asks how many degrees each minute (MARKER-RATE-01) */
   const rateKey = (s, C) => { const m = String(s || '').trim().toLowerCase().replace(/\s+/g, ' ').match(/^(.+?)(?:\s*\/\s*| (?:per|an?|each|every) )(.+)$/); if (!m) return null; const a = unitKey(m[1]), b = unitKey(m[2]).replace(/([a-z]{2}[^s])s$/, '$1'); return (C && a === '°' ? '°c' : a) + '/' + b; };
@@ -647,10 +650,10 @@
           out.fb.push(calc ? 'Work it out and type one number, not a calculation.' : 'Please enter a number.'); out.answered = false; break; }
         if (!old && /^\D?\d+,\d+$/.test(raw)) { if (/,\d{3}$/.test(raw) && !Number.isInteger(q.answer) && near(v / 1000, q.answer, Math.min(q.tol || 0, 0.0005))) v /= 1000; if (!Number.isInteger(v)) raw = raw.replace(',', '.'); }   // "1,331" for 1.331: a decimal comma
         // a unit list is shown and nothing is chosen or typed: Practice asks for it, a test gives the number its half (MARKER-NOUNIT-01)
-        const noUnit = ms(q) && r.u === '' && !typedU && q.unit !== '×' && (q.units || []).length > 1 && !q.units.includes('');
+        const noUnit = ms(q) && r.u === '' && !typedU && q.unit !== '×' && (q.units || []).length > 1 && !q.units.includes('') && !unitGiven(q);
         if (noUnit && !inTest) { out.fb.push('Now choose a unit as well.'); out.answered = false; break; }
         const uk = unitKey(u), qk = unitKey(q.unit), fam = uk !== qk && family(uk, qk);
-        let vInQ = v, unitOk = !noUnit && (u === q.unit || uk === qk || (uk === '°' && qk === '°c'));   // "8.8 degrees" for °C
+        let vInQ = v, unitOk = !noUnit && (u === q.unit || uk === qk || (uk === '°' && qk === '°c') || oneUnit(q) && (q.units || []).includes(u));   // "8.8 degrees" for °C
         // a bare-number answer ("×", or no unit at all): a unit or count word the question itself uses is fine ("60 km/h", "22 pupils")
         const free = q.unit === '×' || !old && !q.unit;
         if (!old && free && /^\s*c\s*$/i.test(u) && /\bcents?\b/i.test(q.prompt || '')) u = 'cents';
@@ -1024,5 +1027,5 @@
   }
   // graph axes: show every k-th tick label so neighbours do not touch (labels ~0.6 em wide per character; vertical labels need a line height)
   const tickEvery = (stepPx, labels, font = 11, vertical = false) => Math.max(1, Math.ceil((vertical ? font + 3 : Math.max(...labels.map(v => String(+(+v).toFixed(3)).length)) * font * 0.6 + 4) / stepPx));
-  return { between, tickEvery, tableText, literal, applyOverrides, paraStats, gapsTyped, keyWords, lev, numShow, grade, answerText, scoreTest, stripKeys, isTick, shuffle, optOrder, rng, parseNum, near, typedOk, normText, expand, exprFn, exprSame, accuracy, numForm, exprForms, TYPE_VI, DIFF, SCOPE_COUNT };
+  return { between, tickEvery, tableText, literal, applyOverrides, paraStats, gapsTyped, keyWords, lev, numShow, grade, answerText, scoreTest, stripKeys, isTick, shuffle, optOrder, oneUnit, rng, parseNum, near, typedOk, normText, expand, exprFn, exprSame, accuracy, numForm, exprForms, TYPE_VI, DIFF, SCOPE_COUNT };
 });
