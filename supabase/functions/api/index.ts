@@ -1,15 +1,15 @@
 // One Edge Function: /api/submit-test, /api/start-test, /api/marking, /api/account, /api/admin, /api/challenge  (+ /api/health self-check)
 // Shared code is imported from the commit-pinned public repo; answer keys come from ./units.js locally, or are unsealed at cold start (sealed.js) when built with EDGE_SEALED=1.
-import { handle as submitTest } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/9effc51c7a85d5359e96b37319e7678e1dae0d65/supabase/functions/_shared/submit-test.js';
-import { handle as marking } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/9effc51c7a85d5359e96b37319e7678e1dae0d65/supabase/functions/_shared/marking.js';
-import { handle as startTest } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/9effc51c7a85d5359e96b37319e7678e1dae0d65/supabase/functions/_shared/start-test.js';
-import { handle as account } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/9effc51c7a85d5359e96b37319e7678e1dae0d65/supabase/functions/_shared/account.js';
-import { handle as admin } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/9effc51c7a85d5359e96b37319e7678e1dae0d65/supabase/functions/_shared/admin.js';
-import { handle as aiMark } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/9effc51c7a85d5359e96b37319e7678e1dae0d65/supabase/functions/_shared/ai-mark.js';
-import { handle as challenge } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/9effc51c7a85d5359e96b37319e7678e1dae0d65/supabase/functions/_shared/challenge.js';
-import { handle as speak } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/9effc51c7a85d5359e96b37319e7678e1dae0d65/supabase/functions/_shared/speak.js';
-import { G, setUnits, getUser } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/9effc51c7a85d5359e96b37319e7678e1dae0d65/supabase/functions/_shared/supa.js';
-import LESSONS from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/9effc51c7a85d5359e96b37319e7678e1dae0d65/supabase/functions/_shared/lessons.js';
+import { handle as submitTest } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/5d3bb51f188a375e3d9461856b426195af3d0ec4/supabase/functions/_shared/submit-test.js';
+import { handle as marking } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/5d3bb51f188a375e3d9461856b426195af3d0ec4/supabase/functions/_shared/marking.js';
+import { handle as startTest } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/5d3bb51f188a375e3d9461856b426195af3d0ec4/supabase/functions/_shared/start-test.js';
+import { handle as account } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/5d3bb51f188a375e3d9461856b426195af3d0ec4/supabase/functions/_shared/account.js';
+import { handle as admin } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/5d3bb51f188a375e3d9461856b426195af3d0ec4/supabase/functions/_shared/admin.js';
+import { handle as aiMark } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/5d3bb51f188a375e3d9461856b426195af3d0ec4/supabase/functions/_shared/ai-mark.js';
+import { handle as challenge } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/5d3bb51f188a375e3d9461856b426195af3d0ec4/supabase/functions/_shared/challenge.js';
+import { handle as speak } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/5d3bb51f188a375e3d9461856b426195af3d0ec4/supabase/functions/_shared/speak.js';
+import { G, setUnits, getUser } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/5d3bb51f188a375e3d9461856b426195af3d0ec4/supabase/functions/_shared/supa.js';
+import LESSONS from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/5d3bb51f188a375e3d9461856b426195af3d0ec4/supabase/functions/_shared/lessons.js';
 import * as KEYS from './sealed.js';
 const { UNITS } = KEYS;
 const openSealed = (KEYS as { openSealed?: (u: string) => Promise<Uint8Array> }).openSealed;   // sealed builds only
