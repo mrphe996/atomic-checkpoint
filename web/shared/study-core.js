@@ -114,22 +114,22 @@
   // [the whole question, its words alone]: courses ask some questions again in another lesson, with the same words and the same choices or answer (PLACE-TWICE-01)
   const flat = s => String(s == null ? '' : s).replace(/^\* Advanced\.\s*/, '').toLowerCase().replace(/[−–]/g, '-').replace(/[\s.,!?…:;()‘’“”"']+/g, ' ').trim();
   const quizKey = q => { const words = flat([q.prompt, (q.tap || {}).show, q.ctx, (q.listen || {}).audio].join(' ')); return [JSON.stringify([words, (q.options || []).map(o => flat(o.t)).sort(), q.pairs, q.items, q.rows, q.answer, q.expr, q.accept, q.pts]), words]; };
-  // the words of a task without its figures ("calculate # × #"), and without its signs ("calculate") (PLACE-MOULD-01)
-  const task = q => { const t = flat([q.prompt, (q.tap || {}).show].join(' ')).replace(/\d[\d ]*/g, '#'); return [t, t.replace(/[^a-z]+/g, ' ')]; };
-  /* a whole quiz: [{ u, k, q }], u the number of the unit in packs, k the letter of its plan. In a unit the questions come from different lessons where it has them. In the quiz none comes twice; the same words, the same task with other figures and the same wording come only when nothing else is left.
-     old: the ids that were asked in earlier quizzes, the last one at the end. They stay out as long as the place has another question; then the one asked longest ago comes back (PLACE-AGAIN-01).
+  // the words of a task without its figures ("calculate # × #"), without its signs ("calculate"), and what it shows: its figure, or on a card the picture to tap (no tick, no cross) (PLACE-MOULD-01)
+  const task = q => { const t = flat([q.prompt, (q.tap || {}).show].join(' ')).replace(/\d[\d ]*/g, '#'), tap = q.tap && ((q.options || []).find(o => o.ok) || {}).e; return [t, t.replace(/[^a-z]+/g, ' '), q.fig && q.fig.kind ? JSON.stringify(q.fig) : /^@sym/.test(tap || '') ? '' : tap || '']; };
+  /* a whole quiz: [{ u, k, q }], u the number of the unit in packs, k the letter of its plan. In a unit the questions come from different lessons where it has them. In the quiz none comes twice; the same words, the same task with other figures, the same wording and the same picture come only when nothing else is left.
+     old: the ids that were asked in earlier quizzes, the last one at the end. They stay out as long as the unit has another question for the place (for a problem or a hard one also an easier one); then the one asked longest ago comes back (PLACE-AGAIN-01).
      there(q): has its recording come? With none left q is null, and the place counts as lost (PLACE-SOUND-01). mix(list): the list in a random order */
   async function quizDraw(packs, english, mix, there = () => true, old = []) {
-    const slots = packs.map(p => quizSlots(p, english)), plan = quizPlan(slots, english, mix), when = new Map(old.map((id, i) => [id, i])), asked = new Map(), seen = [0, 1, 2, 3].map(() => new Set());
+    const slots = packs.map(p => quizSlots(p, english)), plan = quizPlan(slots, english, mix), when = new Map(old.map((id, i) => [id, i])), asked = new Map(), seen = [0, 1, 2, 3, 4].map(() => new Set());
     for (const q of slots.flatMap(s => Object.values(s).flat())) if (when.has(q.id)) { const k = quizKey(q)[0]; asked.set(k, Math.max(when.get(q.id), asked.has(k) ? asked.get(k) : 0)); }
-    const take = async (list, far) => { const L = list.map(q => ({ q, w: quizKey(q).concat(task(q)) })), at = x => asked.get(x.w[0]);
-      for (const part of [L.filter(x => at(x) == null), ...L.filter(x => at(x) != null).sort((a, b) => at(a) - at(b)).map(x => [x])]) for (const [most, least] of [[3, 2], [1, 0]]) for (const near of [false, true]) for (let n = most; n >= least; n--) for (const { q, w } of part) {
-        if (far(q) === near || seen[0].has(w[0]) || seen[n].has(w[n])) continue; w.forEach((x, i) => seen[i].add(x)); if (await there(q)) return q; }
+    const take = async (lists, far) => { const [L, ...spare] = lists.map(l => l.map(q => ({ q, w: quizKey(q).concat(task(q)) }))), at = x => asked.get(x.w[0]), fresh = l => l.filter(x => at(x) == null);
+      for (const part of [fresh(L), ...spare.map(fresh), ...L.filter(x => at(x) != null).sort((a, b) => at(a) - at(b)).map(x => [x])]) for (const [most, least] of [[3, 2], [1, 0]]) for (const near of [false, true]) for (let n = most; n >= least; n--) for (const { q, w } of part) {
+        if (far(q) === near || seen[0].has(w[0]) || seen[n].has(w[n]) || n > 2 && w[4] && seen[4].has(w[4])) continue; w.forEach((x, i) => seen[i].add(x)); if (await there(q)) return q; }
       return null; };
     return (await Promise.all(packs.map(async (p, u) => {
       const lesson = new Map(p.sections.flatMap((s, i) => (s.req || []).concat(s.prac || [], s.adv || [], room(s)).map(q => [q.id, i]))), met = new Set(), rows = [], far = q => !met.has(lesson.get(q.id)), wide = k => new Set(slots[u][k].map(q => lesson.get(q.id))).size;
       for (const [k, i] of [...plan[u]].map((k, i) => [k, i]).sort((a, b) => wide(a[0]) - wide(b[0]))) {   // the kind that only one lesson has chooses first
-        const q = await take(mix(slots[u][k]), far); if (q) met.add(lesson.get(q.id)); rows[i] = { u, k, q }; }
+        const q = await take([k, ...({ M: 'E', H: 'ME' }[k] || '')].map(x => mix(slots[u][x])), far); if (q) met.add(lesson.get(q.id)); rows[i] = { u, k, q }; }
       return rows; }))).flat();
   }
   // rows: [{ n, t, k, s }], k the letter of the plan, s = right, wrong, blank (left open) or lost (a sound or a picture did not come, or it could not be marked: neither for nor against the learner).
@@ -140,7 +140,7 @@
     const all = Object.values(by).sort((a, b) => a.n - b.n), units = all.filter(u => u.total > 1); units.forEach(u => { u.pct = Math.round(u.right / u.total * 100); });
     // English, by skill; off: fewer than half of its questions could be shown and played, so nothing is known about it (PLACE-SKILL-02)
     const skills = ['L', 'R', 'G'].map(k => { const l = rows.filter(r => r.k === k), total = l.filter(r => r.s !== 'lost').length, right = l.filter(r => r.s === 'right').length; return { k, right, total, pct: total ? Math.round(right / total * 100) : 0, off: total * 2 < l.length, n: l.length }; }).filter(x => x.n);
-    return { units, skills, pct: valid ? Math.round(count('right') / valid * 100) : 0, blank, lost, unsure: all.filter(u => u.total < 2).map(u => ({ n: u.n, t: u.t })), enough: valid > 0 && (valid - blank) * 2 >= rows.length && units.length * 2 >= all.length };
+    return { units, skills, n: rows.length, pct: valid ? Math.round(count('right') / valid * 100) : 0, blank, lost, unsure: all.filter(u => u.total < 2).map(u => ({ n: u.n, t: u.t })), enough: valid > 0 && (valid - blank) * 2 >= rows.length && units.length * 2 >= all.length };
   }
   /* what a result says about the next Stage. back: below half; part: a skill could not be checked, so nobody is called ready; gaps: most units are open; more: some units, or a skill, need practice; rest: units that could not be checked; ready */
   function quizSays(R) {

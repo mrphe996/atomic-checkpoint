@@ -61,6 +61,10 @@ t('placement, payment, end of a plan, a pause, welcome', () => {
     r = eng(lang, { pct: 100, units: U(100, 100), skills: [skill('L', 0, 0), skill('R', 9, 9), skill('G', 9, 9)] }); sane(r); has(r, open); assert.ok(!r.text.includes(ready), r.text);
     r = eng(lang, { pct: 74, units: U(100, 67), skills: [skill('L', 2, 9), skill('R', 9, 9), skill('G', 9, 9)] }); has(r, ready, `${ear}: 22%`);
     r = eng(lang, { pct: 55, units: U(50, 50, 100), skills: [] }); has(r, most); assert.ok(!r.text.includes(ready)); }
+  for (const [lang, lost, open, none] of [['en', '4 of 32 questions could not be shown or played. They do not count.', '4 of 32 questions were left open. They count as not known yet.', /shown or played|left open/], ['vi', '4 trong 32 câu không hiện hoặc không phát được, nên không tính.', '4 trong 32 câu để trống, tính là chưa biết.', /không phát được|để trống/]]) {   // the parent reads what the page said under the result (PLACE-MAIL-02)
+    r = eng(lang, { pct: 100, units: U(100, 100), n: 32, lost: 4, blank: 0 }); sane(r); has(r, lost); assert.ok(r.html.includes(lost)); r = eng(lang, { pct: 88, units: U(100, 60), n: 32, lost: 0, blank: 4 }); has(r, open); assert.ok(!r.text.includes(lost));
+    assert.doesNotMatch(eng(lang, { pct: 100, units: U(100, 100), n: 32, lost: 0, blank: 0 }).text, none); }
+  has(eng('en', { pct: 100, units: U(100), lost: 1 }), '1 question could not be shown or played. It does not count.'); has(eng('vi', { pct: 100, units: U(100), blank: 1 }), '1 câu để trống, tính là chưa biết.');   // a result from before the total was kept
   r = eng('en', { pct: 80, units: U(100, 60) }, 8); has(r, 'Ready to start Stage 9'); assert.ok(!r.text.includes('before Stage 8'));   // Stage 8 chosen after its own quiz
   r = M.render('payment_confirmed', { ...base, stages: [14, 4], term: '12m', ends: '2027-12-29T17:00:00Z', amount: '2.300.000đ' }); sane(r); has(r, 'Toán Stage 4 và Khoa học Stage 4', '1 năm, có Tutor Camday', '2.300.000đ', '30/12/2027');
   r = M.render('plan_ending', { ...base, stages: [14], ends: '2027-01-12', left: 3 }); sane(r); has(r, 'còn 3 ngày', '12/1/2027', 'Unit 1 và Unit 3');

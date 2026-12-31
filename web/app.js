@@ -4403,8 +4403,8 @@
     const next = () => { e.textContent = ''; F.step++; draw(); }, back = () => { e.textContent = ''; F.step--; draw(); };
     let at = null;   // the step on the screen
     const open = lv => Core.subjectKeys(lv).filter(k => !Core.stageLocked(k));
-    // the results that go with an account of this stage: of the stage before, or of this one (chosen after its own quiz); of both, the last quiz taken
-    const quizOf = n => ({ v: 2, quiz_stage: n, at: new Date().toISOString(), results: F.quiz[n] }), quizFor = lv => { const n = [F.quizAt, lv - 1, lv].find(x => (x === lv - 1 || x === lv) && Object.keys((F.quiz || {})[x] || {}).length); return n ? { chose_stage: lv, ...quizOf(n) } : null; };
+    // the results that go with an account of this stage: of the stage before, or of this one (chosen after its own quiz); of both, the last quiz taken. F.quizAt: the stages asked, the last one at the end (PLACE-STAGE-02)
+    const quizOf = n => ({ v: 2, quiz_stage: n, at: new Date().toISOString(), results: F.quiz[n] }), quizFor = lv => { const n = (F.quizAt || []).filter(x => x === lv - 1 || x === lv).pop(); return n ? { chose_stage: lv, ...quizOf(n) } : null; };
     // placement quiz after choosing a stage (2–9): questions from the previous stage's units, marked in the browser. What it may ask and how it counts: quizPick and quizResult in shared/study-core.js.
     // shortcut: uses each unit's practice questions (their answers are already public), not the Unit Test papers – those keys stay on the server, and there is no account yet to mark them for
     function placement() {
@@ -4412,6 +4412,7 @@
       // the questions of earlier quizzes on this device: a quiz taken again, or by a brother or sister, asks others (PLACE-AGAIN-01)
       const OLD = 'camday.quizold', olds = () => { try { return JSON.parse(localStorage.getItem(OLD)) || {}; } catch (x) { return {}; } }, oldOf = k => [].concat(olds()[k] || []);
       const keepOld = (k, id) => { const o = Object.assign({}, olds(), { [k]: oldOf(k).filter(x => x !== id).concat(id).slice(-800) }); try { localStorage.setItem(OLD, JSON.stringify(o)); } catch (x) { } };
+      const said = r => r != null && (typeof r === 'object' ? Object.values(r).some(said) : String(r).trim() !== '');
       const visit = k => window.CamTap && CamTap.visit(k);   // the cards of Stages 1–2 speak with the voice of the Stage that is asked
       // results stay with the stage that was asked: another stage chosen later does not take them over (PLACE-STAGE-01)
       const D = (F.quiz = F.quiz || {})[pv] = F.quiz[pv] || {}, any = Object.keys(D).length > 0, left = open(pv).filter(k => !D[k]), split = new Set(Object.values(D).map(r => r.pct < 50)).size > 1;   // split: the subjects point to different stages
@@ -4458,10 +4459,13 @@
           play: rate => { heard('wait'); return Primary.play(L.audio, rate > 0.9 ? 1 : 0.8).then(ok => { if (ok != null) heard(ok); return ok; }); } }));
         if (kid) { T.classList.add('kidq'); host.append(CamTap.testCard(q, P.ans[q.id], onAns, heard)); } else QE.renderBody(q, host, { seed: 'pl' + i, resp: P.ans[q.id], onChange: onAns });
         // what did not come (a recording that never started or was still on its way, a picture on its way) is no answer of the learner
-        const go = f => () => { P.lost[q.id] = P.heard[q.id] === false || P.heard[q.id] === 'wait' || !!host.querySelector('.vfig[data-f]'); visit(P.k); f(); draw(); }, last = i === P.qs.length - 1;
+        const half = () => { const r = P.ans[q.id]; try { const g = said(r) && QE.grade(q, r); return g && !g.answered ? g.fb[0] || 'This answer is not finished yet.' : ''; } catch (x) { return ''; } };   // a number without its unit, a sum that is not worked out: said once, then it may stay open (PLACE-HALF-01)
+        const go = f => () => { P.told = null; P.lost[q.id] = P.heard[q.id] === false || P.heard[q.id] === 'wait' || !!host.querySelector('.vfig[data-f]'); visit(P.k); f(); draw(); }, last = i === P.qs.length - 1;
         T.append(el('div', { class: 'btnrow between' },
           el('button', { class: 'btn ghost', type: 'button', id: 'plBack', onclick: i ? go(() => P.i--) : closeQuiz }, '← Back'),
-          el('button', { class: 'btn primary', type: 'button', id: 'plNext', onclick: go(() => { if (last) mark(); else P.i++; }) }, last ? 'See my results' : 'Next question', el('span', { class: 'arr' }, ' →'))));
+          el('button', { class: 'btn primary', type: 'button', id: 'plNext', onclick: () => { const w = half(), now = q.id + JSON.stringify(P.ans[q.id]);
+            if (w && P.told !== now) { P.told = now; const old = T.querySelector('#plHalf'); if (old) old.remove(); host.after(el('p', { class: 'banner adv', id: 'plHalf', role: 'alert' }, el('b', {}, w), ' ', el('span', {}, 'Or tap the button again to leave this question open.'))); return; }
+            go(() => { if (last) mark(); else P.i++; })(); } }, last ? 'See my results' : 'Next question', el('span', { class: 'arr' }, ' →'))));
       } else if (P.phase === 'few') {
         const R = P.res, open1 = P.qs.findIndex(x => x.s === 'blank'), n = P.qs.length + P.gone.length, said = n - R.blank - R.lost;
         T.append(el('h1', { id: 'plFew' }, `${SUBJ_NAME(P.k)}: no result yet`), el('p', {}, said * 2 < n ? `You answered ${said} of ${n} questions. Half of them are needed for a result.` : `Only ${R.units.length} of ${R.units.length + R.unsure.length} units could be checked. Half of them are needed for a result.`), ...plNotes(R), D[P.k] ? el('p', { id: 'plKept' }, `Your earlier result still counts: ${D[P.k].pct}%.`) : '',
@@ -4515,9 +4519,8 @@
         draw();
       }
       function mark() {
-        const said = r => r != null && (typeof r === 'object' ? Object.values(r).some(said) : String(r).trim() !== '');
         const state = q => { const r = P.ans[q.id]; if (P.lost[q.id]) return 'lost'; if (!said(r)) return 'blank'; try { const g = QE.grade(q, r); return g.ok ? 'right' : g.answered ? 'wrong' : 'blank'; } catch (x) { console.error(x); return 'lost'; } };
-        P.qs.forEach(x => { x.s = state(x.q); }); const R = P.res = SC.quizResult(P.qs.concat(P.gone)); P.phase = R.enough ? 'result' : 'few'; if (R.enough) { D[P.k] = R; F.quizAt = pv; }
+        P.qs.forEach(x => { x.s = state(x.q); }); const R = P.res = SC.quizResult(P.qs.concat(P.gone)); P.phase = R.enough ? 'result' : 'few'; if (R.enough) { D[P.k] = R; F.quizAt = (F.quizAt || []).filter(x => x !== pv).concat(pv); }
         if (window.Sfx) Sfx.play('da-nop', { keep: true });
       }
     }

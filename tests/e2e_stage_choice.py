@@ -47,6 +47,13 @@ with sync_playwright() as p:
     pg.evaluate("Object.assign(Core.S.states.placement, { chose_stage: 4 }); location.hash='map'"); pg.wait_for_timeout(400); pg.evaluate("location.hash='home'"); pg.wait_for_timeout(900)
     ok(pg.query_selector('#gapCard') is None, 'T8 An account that got the result of another stage before the repair does not see its units')
 
+    # three quizzes in one sign-up: of the two results that fit the stage, the later one goes with the account, whatever was asked after it (PLACE-STAGE-02; Codex, 31 Dec 2026)
+    for first, second, final, want in ((8, 9, 8, 8), (9, 8, 8, 7), (7, 8, 7, 7)):   # stages chosen, each with the quiz of the stage before; then the quiz of a stage that does not fit, and back to the last stage
+        about(pg, f'st7{first}{second}@example.com', 'self'); year(pg, Y9); odd = 4
+        for n in (first, second, odd): stage(pg, n); run_quiz(pg, 20 + n - 1); pg.click('#plGo'); pg.wait_for_selector('#suTerms'); pg.click('.gback'); pg.wait_for_selector('.su-stage')
+        stage(pg, final); pg.click('#plSkip'); permissions(pg); got, _ = home(pg, 20 + final)
+        ok(got and got['quiz_stage'] == want and got['chose_stage'] == final, f'T8b Quizzes of Stage {first - 1}, {second - 1} and {odd - 1}, then Stage {final}: the result of Stage {want} counts ({got and got["quiz_stage"]})')
+
     # a second try left open, and results that disagree
     about(pg, 'st5@example.com', 'self'); year(pg, Y9); pg.click('#suNext3'); pg.wait_for_selector('#plSkip'); run_quiz(pg, 28, lambda i: True); was = percent(pg)
     pg.click('#plAgain'); pg.wait_for_selector('#plNext', timeout=30000); [pg.click('#plNext') for _ in range(int(pg.inner_text('.plbox h1').split(' of ')[1]))]; pg.wait_for_selector('#plFew'); t = pg.inner_text('.plbox-body')

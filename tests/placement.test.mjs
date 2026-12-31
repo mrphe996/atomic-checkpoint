@@ -61,11 +61,12 @@ test('PLACE-TWICE-01: a draw asks nothing twice, also not the same words with th
 });
 // the owner, 31 Dec 2026: the questions of the entry quiz must not come again and again
 const task = q => `${q.prompt} ${(q.tap || {}).show || ''}`.toLowerCase().replace(/^\* advanced\.\s*/, '').replace(/\d[\d\s,.]*/g, '#').replace(/[^a-z#+×÷=<>%√°/−-]+/g, ' ').trim();   // what is to be done, without the figures
-test('PLACE-MOULD-01: a quiz does not ask the same task again with other figures, and seldom begins two tasks with the same words', async () => {
-  for (const k of COURSES) { const P = packs(k), eng = k > 20; let words = 0;
-    for (let i = 0; i < 25; i++) { const L = (await SC.quizDraw(P, eng, shuffled)).filter(r => !r.q.listen && (r.q.ctx || '').length < 200).map(r => task(r.q)), W = L.map(t => t.replace(/[^a-z]+/g, ' ').trim());
+const shown = q => (q.fig && q.fig.kind ? JSON.stringify(q.fig) : ((q.tap && q.options.find(o => o.ok)) || {}).e || '').replace(/^@sym.*/, '');
+test('PLACE-MOULD-01: a quiz does not ask the same task again with other figures, and seldom begins two tasks with the same words or shows one picture twice', async () => {
+  for (const k of COURSES) { const P = packs(k), eng = k > 20; let words = 0, pics = 0;
+    for (let i = 0; i < 25; i++) { const D = await SC.quizDraw(P, eng, shuffled), F = D.map(r => shown(r.q)).filter(Boolean); pics += F.length - new Set(F).size; const L = D.filter(r => !r.q.listen && (r.q.ctx || '').length < 200).map(r => task(r.q)), W = L.map(t => t.replace(/[^a-z]+/g, ' ').trim());
       assert.deepEqual(L.filter((x, j) => L.indexOf(x) !== j), [], `${k}`); words += W.filter((x, j) => W.indexOf(x) !== j).length; }
-    assert.ok(words / 25 < 1, `${k}: ${words / 25} times a quiz`); }
+    assert.ok(words / 25 < 1 && pics / 25 < 0.2, `${k}: the same words ${words / 25} times a quiz, the same picture ${pics / 25} times`); }
 });
 test('PLACE-AGAIN-01: a quiz taken again asks other questions; only a place with none left takes one back, the one asked longest ago first', async () => {
   for (const k of COURSES) { const P = packs(k), eng = k > 20, old = [], met = new Set();
