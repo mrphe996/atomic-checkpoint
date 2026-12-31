@@ -4566,7 +4566,7 @@
           const rows = (await SC.quizDraw(packs, k > 20, mix, there, oldOf(k))).map(r => Object.assign(r, { n: units[r.u].n, t: units[r.u].t }));
           if (run !== P.run) return;   // closed while it loaded
           P.qs = rows.filter(r => r.q); P.gone = rows.filter(r => !r.q).map(r => Object.assign(r, { s: 'lost' })); if (!P.qs.length) throw new Error('empty');
-          P.say = k > 20 ? SC.quizRead(packs, mix, oldOf(k)) : []; if (P.say.length) P.sayOf = k;
+          P.say = k > 20 && (window.ATOMIC_CONFIG || {}).env !== 'production' ? SC.quizRead(packs, mix, oldOf(k)) : []; if (P.say.length) P.sayOf = k;   // the owner tries the reading aloud on the trial site first (31 Dec 2026): with his word this condition goes
           Object.assign(P, { ans: {}, heard: {}, lost: {}, said: {}, i: 0, j: 0, phase: P.only ? 'read' : 'test' });
         } catch (x) { if (run !== P.run) return; P.err = true; } finally { clearTimeout(late); }
         draw();

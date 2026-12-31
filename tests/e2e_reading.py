@@ -77,7 +77,10 @@ with sync_playwright() as p:
     for env, want in (('test', True), ('production', False)):
         q = b.new_context(viewport={'width': 360, 'height': 740}).new_page(); q.on('pageerror', lambda e: errs.append(str(e))); q.add_init_script(SR + "let c; Object.defineProperty(window, 'ATOMIC_CONFIG', { get: () => c, set: v => { c = { ...v, env: '" + env + "' }; } });")
         q.goto(BASE + '#quiz-22-read'); q.wait_for_timeout(4000); got = q.query_selector('.ra') is not None
-        if not want: ok(not got and q.query_selector('.plbox') is None, f'R18 On the real site {q.evaluate("location.hash")} opens instead'); continue
+        if not want:
+            ok(not got and q.query_selector('.plbox') is None, f'R18 On the real site {q.evaluate("location.hash")} opens instead'); to_stage(q, 'ra3@example.com', 4, 360, 740); n = start_quiz(q, 23)
+            for i in range(n): q.evaluate('__ans(true)'); q.click('#plNext')
+            q.wait_for_selector('#plScore', timeout=20000); ok(q.query_selector('.ra') is None and q.query_selector('#plRead') is None and percent(q) == 100, 'R22 Until the owner has tried it, the quiz of the real site ends with its questions'); continue
         W = words(q); say(q, grow([bare(w) for w in W])); read(q, True); fit = q.evaluate("document.querySelector('#plNext').getBoundingClientRect().bottom <= innerHeight"); q.click('#plNext'); q.click('#plNext'); q.click('#plNext'); q.wait_for_selector('#plRead')
         ok(got and fit and f'{len(W)} of {len(W)} words right' in q.inner_text('#plRead'), f'R19 On the trial site a visitor reads three sentences and sees the result; it fits 360 px, too'); q.click('#plAgain'); q.wait_for_selector('.ra', timeout=20000); ok(words(q) != W, 'R20 "Read other sentences" brings other ones')
     ok(not errs, f'R21 No page errors {errs[:2]}'); b.close()
