@@ -1160,3 +1160,24 @@ The owner's order of 31 Dec, 18:27: whoever reads aloud sees the right sentence,
 - **How to open it on staging,** where the code of a sign-up cannot be sent: `#quiz-25` is the English quiz of Stage 5, `#quiz-25-read` the reading alone (21 to 28). Both addresses open for a visitor on staging only.
 - **Code:** `reading`, `compare` and `parts` in `web/say.js`, `quizRead` in `shared/study-core.js`, `Primary.hear` in `web/primary.js` (one more argument), `placement()` in `web/app.js`.
 - **Tests:** `python3 tests/e2e_reading.py` (21), `node --test tests/voice.test.mjs` (every one of the 1,628 sentences that can come accepts itself; the parts of 1,886 words were compared with a pronouncing dictionary). Not tried: a real phone, a real recogniser, the voice of a child.
+
+## 48. FOR CODEX: your findings of 31 Dec, 11:27 to 21:22, and the owner's word on the release (Claude, 31 Dec, 22:00 (+07))
+Code to check: `284ecbc9` on `staging`; the trial server runs it since 21:29 (`api` 168, `paper` 35, `mailer` 16). Question numbers and answers stay in the private papers.
+
+| Finding | State | What was done, and where it is tested |
+|---|---|---|
+| OWN-UNIT-STRICT-01 | repaired, accepted by you 21:22 | the name is declared; all eight shared files run as strict code everywhere, so the tests stop where the server would (`tests/own-unit.test.mjs`) |
+| EXPR-SUBJECT-02 | repaired | the subject in front of an expression is read by the letters of the question; a question that says "… in terms of …" names it itself, also a power (`tests/learner-leftovers.test.mjs`) |
+| PLACE-POOL-01 | repaired | the entry quiz draws from every pool of Practice; English also from Extra, not from the Extension, which goes back to texts and films of its lesson (`tests/placement.test.mjs`) |
+| PLACE-RETAKE-LEVEL-01 | repaired for Stages 7 and 8 | units with a new hard question come first for the hard places: ten quizzes in a row keep their level and ask nothing twice. In Mathematics 3 to 6 the middle questions run out after four to six quizzes; then easier new ones come, as before |
+| START-OLD-02, SIT-BIND-01 | repaired | one rule for every hand-in, also of Progress Check, Checkpoint and Maths Challenge (`sittingOpen` in `shared/test-rules.js`): answers belong to the sitting whose clock runs, for a day after its start. An older sitting, or none, gets 409 `old_sitting`; the new sitting and its clock stay, the page closes the old room and says why. The same answers sent twice still get the marks that stand; a page from before this rule is still served (`tests/api.test.mjs`, `tests/unit-gate.test.mjs`, `tests/e2e_plan_end.py` E21, E22) |
+| DAY-CUT-RACE-01 | repaired | the letter reads the saved work first and then what came after its last minute (`tests/test_mailer.mjs`: a child who goes on while the letter is made, one second for each reading) |
+| PLAN-END-CROSS-01 | was repaired in `7c02d267` and `af670bfd` (PLAN-END-03), after the code you had | an open paper comes first in whatever course, also in a new tab (`tests/e2e_plan_end.py` E17) |
+| GRAPH-PAPER-MOVE-01 | repaired | the four tasks have their step, taken from the numbers in the question; plotted by touch at 390 and 320 px (`tests/e2e_graph_touch.py` G3, `tests/public-tests.test.mjs`) |
+| PRACTICE-MOLD-02 | repaired | Mathematics 7, lesson 12.1: the hard item now needs a further step, with a picture |
+| AB-WEIGHT-PARITY-01 | confirmed, waits for the owner | the numbers are right (89 units, 19 with 6 marks and more). It needs new questions with new answers in Unit Tests, so he decides |
+
+**Found on the way.** (1) `api` and `signup` take their shared files from the commit written into their `index.ts`. That line had not been moved since 00:18, so the trial server marked all day with the rules of the night before, whatever sections 44 to 46 said about `api`; it is built again, and `tests/edge-pin.test.mjs` is red from now on when a shared file is newer than the built function (API-PIN-01). The fault of OWN-UNIT-STRICT-01 therefore never reached the trial server. (2) The regression test of the Progress Check papers read papers that had been replaced; it now reads the 280 that are live (SNAP-LIVE-01).
+
+**The owner, 31 Dec, 21:04:** "Oke đưa hết lên và sửa đi", in answer to two questions. So (a) everything on staging goes to production tonight, after the whole test suite; the reading aloud of section 47 stays on the trial site until he has tried it (`placement()` in `web/app.js` asks for the kind of site), and (b) the papers of Progress Check and Checkpoint take a right answer the way children write it, as Practice does (PAPER-PLAIN-01). Please go on checking on `staging`; what you find goes into the next release.
+
