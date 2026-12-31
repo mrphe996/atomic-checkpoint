@@ -3,7 +3,7 @@ go back a stage (after confirming) or carry on; the first home page congratulate
 What it may ask and how it counts: PLACE-ASK-01, PLACE-MARK-01 (the rules themselves: tests/placement.test.mjs)."""
 import json, os, re, sys
 from playwright.sync_api import sync_playwright
-from family_help import account, permissions, LOAD, start_quiz, run_quiz, percent
+from family_help import account, permissions, LOAD, ask, leave, start_quiz, run_quiz, percent
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 def to_stage(pg, email, stage, w=1200):
@@ -127,20 +127,22 @@ with sync_playwright() as p:
     ok(pg.query_selector('#gapAgain') is None and any('English' in x.inner_text() for x in pg.query_selector_all('#gapCard .wrev b')), 'Q22 The dashboard shows the units of the new result'); pg.evaluate("location.hash='quiz-28'"); pg.wait_for_function("location.hash==='#home'")
     ok(pg.query_selector('.plbox') is None, 'Q23 The way there is closed again')
 
-    # a unit that could not be checked is never called secure (Codex, 31 Dec 2026)
-    to_stage(pg, 'pl8@example.com', 9, 1024); GONE = "(document.querySelector('.pl-q').insertAdjacentHTML('beforeend', '<span class=\"vfig\" data-f=\"x\"></span>'), document.querySelector('#plNext').click())"   # a picture that has not come when the learner goes on
-    n = start_quiz(pg, 28); say = []
-    for lost in ([0, 1], [0, 1, 2], []):   # three questions a unit: one left, none left, all there
+    # a unit that could not be checked is never called secure (Codex, 31 Dec 2026). The pictures really do not come: their requests are stopped (PLACE-LOST-01)
+    cut, say, PIC = [], [], "const pic = (q.fig || {}).kind === 'vfig'; "; stop = lambda r: (cut.append(1), r.abort())
+    def pictures(come):   # every question right; the pictures of the library come, or not
+        n = int(pg.inner_text('.plbox-n').split('/')[1])
         for i in range(n):
-            pg.evaluate('__ans(true)'); pg.evaluate(GONE) if i in lost else pg.click('#plNext')
-        pg.wait_for_selector('#plScore'); say.append((pg.inner_text('#plAdvice'), pg.inner_text('.plbox-body'))); pg.click('#plAgain'); pg.wait_for_selector('#plNext', timeout=30000)
-    ok(all('that was checked is secure' in a and 'Every Stage' not in a and 'Not checked this time: Unit 1.' in t for a, t in say[:2]), f'Q24 Two or all questions of Unit 1 lost, the rest right: no word that every unit is secure ({say[0][0]})')
-    ok('Every Stage 8 unit is secure' in say[2][0] and 'Not checked' not in say[2][1], f'Q25 Every question shown and right: every unit is secure ({say[2][0]})'); 
-    pg.click('#plClose'); pg.wait_for_timeout(300); pg.click('.modal button.primary') if pg.query_selector('.modal') else None
-    pg.wait_for_selector('#plSkip'); n = start_quiz(pg, 18); was = ''
-    for i in range(n): u = pg.inner_text('.pl-un'); pg.evaluate('__ans(true)'); pg.evaluate(GONE) if u != was else pg.click('#plNext'); was = u   # the first question of every unit
-    pg.wait_for_selector('#plScore,#plFew'); t = pg.inner_text('.plbox-body')
-    ok(pg.query_selector('#plFew') is not None and pg.query_selector('#plAdvice') is None and 'Only 4 of 16 units could be checked' in t and pg.query_selector('#plAgain') is not None, f'Q26 One question lost in every unit of Maths 8, the others right ({n - 16} of {n}): four units are judged, so there is no result and no advice')
+            if come: pg.wait_for_function("!document.querySelector('.plbox .vfig:empty')", timeout=15000)
+            pg.evaluate('__ans(true)'); pg.click('#plNext')
+        pg.wait_for_selector('#plScore,#plFew'); return pg.inner_text('.plbox-body')
+    for one, come in (("k === 'E' && k", False), ('null', False), ("k === 'E' && k", True)):   # Unit 1 of Science 7: four questions with such a picture, and one without or none; two without in every other unit
+        to_stage(pg, f'pl8{len(say)}@example.com', 8, 1024); ask(pg, f"(q, k, u) => {{ {PIC} return u ? !pic && k !== 'H' && k + u : pic ? q.id : {one}; }}")
+        if not come: pg.route('**/library/vfig/**', stop)
+        start_quiz(pg, 7); t = pictures(come); say.append((pg.inner_text('#plAdvice'), t)); pg.unroute('**/library/vfig/**')
+    ok(len(cut) > 7 and all('that was checked is secure' in a and 'Every Stage' not in a and 'Not checked this time: Unit 1.' in t and '4 questions could not be shown' in t for a, t in say[:2]), f'Q24 The pictures of Unit 1 do not come, one other question or none is left there, all the rest right: no word that every unit is secure ({say[0][0]})')
+    ok('Every Stage 7 unit is secure' in say[2][0] and 'Not checked' not in say[2][1] and 'could not be shown' not in say[2][1], f'Q25 The same quiz with its pictures: every unit is secure ({say[2][0]})')
+    to_stage(pg, 'pl8b@example.com', 8, 1024); ask(pg, f"(q, k, u) => {{ {PIC} return pic ? 'pic' + u : k === 'E' || k === 'M' && u < 4 ? k + u : ''; }}"); pg.route('**/library/vfig/**', stop); n = start_quiz(pg, 7); t = pictures(False); pg.unroute('**/library/vfig/**')
+    ok(pg.query_selector('#plFew') is not None and pg.query_selector('#plAdvice') is None and 'Only 4 of 14 units could be checked' in t and pg.query_selector('#plAgain') is not None, f'Q26 One picture does not come in every unit, the other questions right ({n - 14} of {n}): four units are judged, so there is no result and no advice')
 
     # sound that does not come, comes late, or comes after all (Codex, CD-QA-1231-R2)
     NOVOICE = "Object.defineProperty(window, 'speechSynthesis', { value: undefined, configurable: true })"; note = lambda: [x.inner_text() for x in pg.query_selector_all('.plnote')]
@@ -180,5 +182,161 @@ with sync_playwright() as p:
     ok('Question 1 of' in a[0] and a[1] and 'Question 2 of' in c and 'Question 2 of' in e, 'Q36 Tapped again, it stays open and the quiz goes on; an empty question asks nothing')
     pg.click('#plBack'); pg.select_option('.pl-q select', unit); pg.click('#plNext'); a = half(); pg.click('#plNext'); [(pg.evaluate('__ans(true)'), pg.click('#plNext')) for _ in range(n - 1)]; pg.wait_for_selector('#plScore')
     ok('number' in a and note() == ['1 question was left open. It counts as not known yet.'], f'Q37 Only the unit chosen: the number is asked for, and left open it is a question left open {note()}')
+    ask(pg, "q => q.type === 'num' && q.unit === '×' && 'x' + (q.id.length % 2)"); pg.click('#plAgain'); pg.wait_for_selector('#plNext', timeout=30000); at = here(); pg.fill('.pl-q input', '12'); pg.fill('.pl-q input', ''); pg.click('#plNext')
+    ok(half() == '' and here() != at, f'Q54 A number without a unit typed and taken away again: nothing is asked ({half()!r})')
+
+    # every word of the box can be read, by day and by night (PLACE-DARK-01)
+    DIM = r"""() => { const rgb = s => (s.match(/[\d.]+/g) || []).map(Number), lum = c => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2]); }, over = (a, b) => { const o = a[3] == null ? 1 : a[3]; return [0, 1, 2].map(i => a[i] * o + b[i] * (1 - o)); };
+      const back = e => (!e ? [255, 255, 255] : over(rgb(getComputedStyle(e).backgroundColor), back(e.parentElement))), w = document.createTreeWalker(document.querySelector('.modal-bg') || document.querySelector('.plbox'), NodeFilter.SHOW_TEXT), out = [];
+      while (w.nextNode()) { const e = w.currentNode.parentElement, t = w.currentNode.nodeValue.trim(); if (!t || e.closest('svg,.sr-only,option,[hidden],.fig') || !e.getClientRects().length) continue; const b = back(e), a = lum(over(rgb(getComputedStyle(e).color), b)), c = lum(b), r = (Math.max(a, c) + .05) / (Math.min(a, c) + .05); if (r < 4.5) out.push(r.toFixed(1) + ' ' + t.slice(0, 24)); }
+      return [...new Set(out)]; }"""
+    to_stage(pg, 'pl12@example.com', 9, 390); dim = {}
+    def look(name):
+        for dark in (True, False):
+            pg.evaluate("d => document.documentElement.classList.toggle('dark', d)", dark); pg.wait_for_timeout(250); x = pg.evaluate(DIM)
+            if x: dim[f'{name}, {"dark" if dark else "light"}'] = x[:4]
+    ask(pg, "q => q.type + !!q.ctx + !!q.listen"); start_quiz(pg, 28); look('English 8'); pg.evaluate('__ans(true)'); pg.click('#plClose'); pg.wait_for_selector('.modal'); look('leave?'); pg.click('.modal button:has-text("Leave the quiz")'); pg.wait_for_selector('#plSkip')
+    ask(pg); run_quiz(pg, 28, lambda i: i % 2 == 0); look('result'); pg.click('#plRedo'); look('again?'); pg.click('#plClose'); pg.wait_for_selector('#plSkip')
+    for k in (8, 18):
+        ask(pg, "q => q.type"); n = start_quiz(pg, k)
+        for i in range(n): look(f'{k} ' + pg.evaluate("__Q[document.querySelector('.pl-q').dataset.qid].type")); pg.evaluate('r => __ans(r)', i % 2 == 0); pg.click('#plNext')
+        pg.wait_for_selector('#plScore,#plFew'); look(f'{k} end'); leave(pg)
+    ok(not dim, f'Q38 Light and dark, every word of the quiz has a contrast of 4.5 and more with its paper {dim}')
+
+    # a table to tick: a box left empty is not ticked, as in Practice (PLACE-TICK-01)
+    to_stage(pg, 'pl13@example.com', 5, 390); ask(pg, "q => q.type === 'grid' && GradeCore.isTick(q) && q.id"); n = start_quiz(pg, 4)
+    for i in range(n):   # what is asked for is ticked, nothing else is touched: "Tick the …" has one column of it, "Does it need energy?" (yes | no) one tick in every row
+        pg.evaluate("(() => { const h = document.querySelector('.pl-q'), q = __Q[h.dataset.qid], c = h.querySelectorAll('.cell'); q.rows.forEach((r, i) => r.a.forEach((a, j) => { if (a === '✓' && !(j && /^Tick/.test(q.prompt))) c[i * r.a.length + j].click(); })); })()"); pg.click('#plNext')
+    pg.wait_for_selector('#plScore,#plFew', timeout=3000); ok(n > 20 and pg.query_selector('#plScore') is not None and percent(pg) == 100, f'Q39 {n} tables to tick, the right boxes ticked and the others left empty: all right ({pg.inner_text(".plbox h1")})')
+
+    # an answer that is begun and not finished is named once, whatever its kind; then it may stay open. A whole answer never is, right or wrong (PLACE-HALF-01)
+    to_stage(pg, 'pl14@example.com', 8, 390); told = {}; PART = {   # the first part of an answer, given like a learner gives it
+        'match': lambda: (pg.click('.pl-q .mleft >> nth=0'), pg.click('.pl-q .mchip >> nth=0')), 'grid': lambda: pg.select_option('.pl-q table select >> nth=0', index=1), 'cross': lambda: pg.click('.pl-q .cell >> nth=0'), 'rows': lambda: pg.click('.pl-q .cell >> nth=0'),
+        'label': lambda: pg.select_option('.pl-q .selgrid select >> nth=0', index=1), 'table': lambda: pg.fill('.pl-q .cellin >> nth=0', '5'), 'cloze': lambda: pg.fill('.pl-q .gap >> nth=0', 'mass'), 'graph': lambda: pg.click('.pl-q .opts .opt >> nth=0'), 'multi': lambda: pg.click('.pl-q .opt >> nth=0'),
+        'num': lambda: pg.fill('.pl-q .numin', '-'), 'expr': lambda: (pg.click('.pl-q .mqf'), pg.keyboard.type('3x+'))}
+    KIND = "q => (q.type === 'grid' ? !GradeCore.isTick(q) ? 'grid' : /cross|✗/i.test(q.prompt) ? 'cross' : !/tick/i.test(q.prompt) && 'rows' : q.type === 'multi' ? /\\bTWO\\b/.test(q.prompt) && 'multi' : q.type === 'table' ? q.rows.flat().filter(c => c && c.ans != null).length > 2 && 'table' : q.type === 'cloze' ? q.blanks.length > 1 && 'cloze' : q.type === 'graph' ? q.follow && 'graph' : /^(match|label|num|expr)$/.test(q.type) && q.type)"
+    bad = pg.evaluate(LOAD, 7) or pg.evaluate("Object.values(__Q).filter(q => q.type !== 'mcq' && [true, false].some(ok => QE.unfinished(q, __whole(q, ok)))).map(q => q.id)")
+    for k in (7, 17):
+        ask(pg, KIND); n = start_quiz(pg, k); bad += pg.evaluate("Object.values(__Q).filter(q => q.type !== 'mcq' && [true, false].some(ok => QE.unfinished(q, __whole(q, ok)))).map(q => q.id)")
+        for i in range(n):
+            x = pg.evaluate(f"({KIND})(__Q[document.querySelector('.pl-q').dataset.qid])"); PART[x](); at = here(); pg.click('#plNext'); told[f'{k} {x}'] = half() if here() == at else 'gone on'
+            if here() == at: pg.click('#plNext')
+            if pg.query_selector('.plbox-n') and i < n - 1 and here() == at: told[f'{k} {x}'] += ' and stays'
+        pg.wait_for_selector('#plFew'); t = pg.inner_text('.plbox-body'); told[f'{k} end'] = f'You answered 0 of {n}' in t; leave(pg)
+    ok(len(told) > 12 and all(v is True or 'leave this question open' in str(v) and 'and stays' not in v for v in told.values()), f'Q40 Every kind of answer that is only begun: what is open is said once, then the quiz goes on and counts it as left open {told}')
+    ok(not bad, f'Q41 No whole answer of Science 7 and Mathematics 7, right or wrong, is called unfinished {bad[:5]}')
+
+    # one tap, one step: the second tap of a double tap finds nothing under it, neither the next button nor an answer (PLACE-TAP-01)
+    def twice(sel):
+        e = pg.query_selector(sel); e.scroll_into_view_if_needed(); r = e.bounding_box(); x, y = r['x'] + r['width'] / 2, r['y'] + r['height'] / 2
+        pg.mouse.click(x, y); pg.wait_for_timeout(120); pg.mouse.click(x, y); pg.wait_for_timeout(450)
+    slow = lambda: (pg.evaluate("document.getElementById('quick').remove()"), pg.wait_for_timeout(450))
+    to_stage(pg, 'pl15@example.com', 9, 390); n = start_quiz(pg, 8); slow(); odd = []
+    for i in range(n - 1):
+        pg.evaluate('r => __ans(r)', i % 2 == 0); twice('#plNext'); x = pg.evaluate("[document.querySelector('.pl-qn').textContent.split(' ')[1], document.querySelectorAll('.pl-q .opt.sel').length]")
+        if x != [str(i + 2), 0]: odd.append((i + 2, x))
+        if x[0] != str(i + 2): break
+    if not odd: pg.evaluate('__ans(true)'); twice('#plNext')
+    ok(not odd and pg.query_selector('#plScore') is not None, f'Q42 Every "Next question" tapped twice: each question is seen and nothing is chosen on it, and the results stay on the page {odd[:4]}')
+    if pg.query_selector('#plMore'): pg.click('#plMore')
+    else: leave(pg)
+    ask(pg, "q => q.type === 'match' && q.type"); start_quiz(pg, 18); slow(); PART['match'](); twice('#plNext')
+    ok('Still open' in half(), f'Q43 A double tap under a half answer: the page has said what is missing and waits ({half()[:60]!r})')
+
+    # the keyboard: the focus is in the quiz, on its new question, and never on the X; the quiz with answers in it asks before it goes (PLACE-KEYS-01)
+    AT = "(() => { const a = document.activeElement, w = a.closest('.modal-bg') ? 'window' : a.closest('.pl-q') ? 'question' : a.closest('.plbox') ? 'quiz' : 'behind'; return w + (a.id ? ' #' + a.id : a.tagName === 'H1' ? ' heading' : a.closest('.btnrow') ? ' ' + a.textContent : ''); })()"
+    to_stage(pg, 'pl16@example.com', 8, 1024); ask(pg, "q => q.type"); n = start_quiz(pg, 7); pg.wait_for_timeout(100); first, out, step = [pg.evaluate(AT)], [], []
+    for back in (False, True):
+        for _ in range(30): pg.keyboard.press('Shift+Tab' if back else 'Tab'); out.append(pg.evaluate(AT))
+    for i in range(2, n + 1):   # Enter held a little too long
+        pg.evaluate('__ans(true)'); pg.focus('#plNext'); pg.keyboard.press('Enter'); pg.wait_for_timeout(60); first.append(pg.evaluate(AT)); pg.keyboard.press('Enter'); pg.wait_for_timeout(60); step.append((here().split()[1] == str(i), pg.query_selector('.modal') is None))
+    ok(all(x == 'quiz heading' or x.startswith('question') for x in first) and set(first) > {'quiz heading'} and all(a and c for a, c in step), f'Q44 The focus stands on the new question, whatever its kind, and a second Enter does nothing {sorted(set(first))}')
+    ok(not [x for x in out if x.startswith('behind')] and {'quiz #plClose', 'quiz #plNext'} <= set(out), f'Q45 Tab and Shift+Tab go round inside the quiz {sorted({x for x in out if x.startswith("behind")})[:4]}')
+    pg.click('.plbox .pl-un'); pg.keyboard.press('Escape'); pg.wait_for_selector('.modal', timeout=3000); a = pg.evaluate(AT); ring = []
+    for _ in range(7): pg.keyboard.press('Tab'); ring.append(pg.evaluate(AT))
+    pg.focus('.modal button.primary'); pg.keyboard.press('Enter'); pg.wait_for_timeout(100); c = pg.evaluate(AT), pg.query_selector('.modal') is None, pg.query_selector('.plbox') is not None
+    ok(a == 'window Keep going' and all(x.startswith('window') for x in ring) and not c[0].startswith('behind') and c[1:] == (True, True), f'Q46 Escape asks, "Keep going" has the focus and keeps the quiz, and the focus is in the quiz again {a} {sorted(set(ring))} {c}')
+    leave(pg); ask(pg, "(q, k, u) => k + u"); n = start_quiz(pg, 7)
+    for i in range(n): pg.evaluate('__ans(true)') if i < 5 else None; pg.click('#plNext')
+    pg.wait_for_selector('#plFew'); pg.click('#plClose'); pg.wait_for_timeout(200); a = pg.query_selector('.modal') is not None, pg.query_selector('#plFew') is not None
+    if a[0]: pg.click('.modal button:has-text("Leave the quiz")')
+    pg.wait_for_selector('#plSkip'); start_quiz(pg, 7); pg.click('#plClose'); pg.wait_for_timeout(200); c = pg.query_selector('.modal') is None and pg.query_selector('.plbox') is None
+    ok(a == (True, True) and c, f'Q47 "No result yet" with five answers in it asks before it goes, too; a quiz without an answer just closes {a} {c}')
+
+    # Back and Forward while the questions are on their way, and a host that never answers: a quiz, or a message with a way on, within about twelve seconds (PLACE-LOAD-01)
+    to_stage(pg, 'pl17@example.com', 9, 390); ask(pg); held = []; hold = lambda r: held.append(r); box = lambda: pg.inner_text('.plbox-body') if pg.query_selector('.plbox') else '(no box)'
+    pg.route('**/content/stage28-unit05.json', lambda r: hold(r) if not held else r.continue_()); pg.click('[data-pl="28"]'); pg.wait_for_selector('.plbox'); pg.wait_for_timeout(400); pg.go_back(); pg.wait_for_timeout(500); away = pg.query_selector('.plbox') is None; pg.go_forward(); pg.wait_for_timeout(300); [r.continue_() for r in held]
+    try: pg.wait_for_selector('#plNext', timeout=13000)
+    except Exception: pass
+    ok(away and pg.query_selector('#plNext') is not None, f'Q48 Back and Forward while it loads: the quiz begins ({box()[:60]!r})'); pg.unroute('**/content/stage28-unit05.json'); leave(pg); held.clear()
+    pg.route('**/content/stage18-unit0*.json', hold); pg.click('[data-pl="18"]')
+    try: pg.wait_for_selector('#plTry', timeout=14000)
+    except Exception: pass
+    t = box(); again = pg.query_selector('#plTry') is not None; pg.unroute('**/content/stage18-unit0*.json')
+    if again: pg.click('#plTry'); pg.wait_for_selector('#plNext', timeout=15000)
+    leave(pg); behind = pg.inner_text('.signup .err')
+    ok('could not load' in t and again and behind == '', f'Q49 The host does not answer: the box says so and "Try again" brings the quiz; no old message stays on the page behind ({t[:80]!r}, {behind!r})')
+    pg.route('**/media/practice/s28/*.mp3', lambda r: hold(r) if r.request.method == 'HEAD' else r.continue_()); pg.click('[data-pl="28"]')
+    try: pg.wait_for_selector('#plNext', timeout=15000)
+    except Exception: pass
+    ok(pg.query_selector('#plNext') is not None and pg.inner_text('.plbox-n').endswith('/ 18'), f'Q50 The host of the recordings does not answer: the quiz begins without them ({box()[:60]!r})'); pg.unroute_all(behavior='ignoreErrors')
+
+    # a child who taps faster than the guide speaks: the word is said before the quiz goes on, and the answer counts; only a word that never comes does not (PLACE-WORD-01)
+    for st in (21, 22):
+        to_stage(pg, f'pl18{st}@example.com', st % 10 + 1, 390); ask(pg, "(q, k, u) => u < 3 && q.tap && !/^hello/i.test(q.tap.say) && q.tap.part + u"); n = start_quiz(pg, st); slow()   # "Hello." is what the guide says first in every quiz
+        pg.evaluate("(() => { window.__began = []; const p = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { const c = document.querySelector('.pl-q'); this.addEventListener('playing', () => __began.push([c && c.dataset.qid, this.src.split('/').pop()]), { once: true }); return p.apply(this, arguments); }; })()")
+        words = pg.evaluate("Object.values(__Q).filter(q => (q.tap || {}).part === 'listen').map(q => q.id)"); asked = []
+        for i in range(n): asked.append(pg.get_attribute('.pl-q', 'data-qid')); pg.evaluate('__ans(true)'); pg.click('#plNext'); pg.wait_for_function(f"!document.querySelector('.plbox-n') || document.querySelector('.plbox-n').textContent.trim().startsWith('{i + 2} ')", timeout=9000)
+        pg.wait_for_selector('#plScore'); said = pg.evaluate("__began.filter(x => !/^(listen|read|look)-and-tap|hello/.test(x[1])).map(x => x[0])"); quick = [x for x in asked if x in words]
+        ok(len(quick) == 3 and percent(pg) == 100 and note() == [] and all(x in said for x in quick), f'Q51 English {st % 10}, answer and "Next" at once on every card: each of the {len(quick)} words has been said and every answer counts ({percent(pg)}%, {note()})')
+    pg.evaluate(NOVOICE); bad = re.compile(r'/s22/(?!listen-and-tap|hello)'); pg.route(bad, lambda r: r.abort()); pg.click('#plAgain'); pg.wait_for_selector('#plNext', timeout=30000)
+    for i in range(n): x = pg.get_attribute('.pl-q', 'data-qid') in words; pg.evaluate('r => __ans(r)', not x); pg.click('#plNext'); pg.wait_for_function(f"!document.querySelector('.plbox-n') || document.querySelector('.plbox-n').textContent.trim().startsWith('{i + 2} ')", timeout=12000)
+    pg.wait_for_selector('#plScore,#plFew'); pg.unroute(bad); ok(percent(pg) == 100 and note()[:1] == ['3 questions could not be shown or played. They do not count.'], f'Q52 The words never come: the same quick answers, wrong ones, do not count ({percent(pg)}%, {note()})')
+
+    # easy questions alone do not open the next Stage, also with a few lucky ones beside them (PLACE-LEVEL-01)
+    to_stage(pg, 'pl19@example.com', 5, 390); ask(pg); easy = set(pg.evaluate("(async () => { const idx = await (await fetch('content/stage14.json')).json(); return (await Promise.all(idx.units.filter(u => u.ready).map(async u => StudyCore.quizSlots(await (await fetch(`content/${u.id}.json`)).json(), false).E.map(q => q.id)))).flat(); })()"))
+    n, luck, hard = start_quiz(pg, 14), 0, 0
+    for i in range(n):
+        x = pg.get_attribute('.pl-q', 'data-qid') in easy; hard += not x; lucky = not x and luck < 3; luck += lucky; pg.evaluate('r => __ans(r)', x or lucky); pg.click('#plNext')
+    pg.wait_for_selector('#plScore'); t = pg.inner_text('#plAdvice'); pct = percent(pg); low = 'primary' in pg.get_attribute('#plRedo', 'class'); pg.click('#plMore'); s = pg.inner_text('.signup')
+    ok(pct >= 50 and hard >= n / 2 and 'Stage 4 again first' in t and 'mostly easy questions' in t and 'below 50%' not in t and low and 'mostly easy questions' in s and pg.query_selector('#plSum .low') is not None, f'Q53 All easy questions right and 3 of the {hard} others: {pct}%, and still Stage 4 first, on the result and on the list ({t[:120]!r})')
+
+    # the panel of a recording says Pause, and a pause it is: the same recording goes on from there; on another question it begins again (LISTEN-PAUSE-01)
+    to_stage(pg, 'pl20@example.com', 9, 390); ask(pg, "(q, k, u) => u < 2 && q.listen && 'unit' + u"); start_quiz(pg, 28); clock = lambda: (lambda t: int(t.split(':')[0]) * 60 + int(t.split(':')[1]) if t else -1)(pg.inner_text('.plbox .lstn-time').split(' / ')[0].strip())
+    press = lambda: pg.click('.plbox .lstn-play'); reach = lambda s: pg.wait_for_function("s => { const t = document.querySelector('.plbox .lstn-time').textContent.split(' / ')[0].split(':'); return t.length > 1 && +t[1] >= s; }", arg=s, timeout=30000)
+    press(); reach(4); press(); pg.wait_for_timeout(700); quiet = pg.evaluate('Primary.current()') is None and 'Listen' in pg.inner_text('.plbox .lstn-play'); press(); pg.wait_for_function("document.querySelector('.plbox .lstn-time').textContent", timeout=9000); on = clock()
+    pg.click('#plNext'); press(); pg.wait_for_function("document.querySelector('.plbox .lstn-time').textContent", timeout=9000); other = clock(); pg.click('#plBack'); press(); pg.wait_for_function("document.querySelector('.plbox .lstn-time').textContent", timeout=9000); again = clock()
+    ok(quiet and on >= 4 and other <= 1 and again <= 1, f'Q55 Pause at 4 s and "Listen": it goes on at {on} s; the next question at {other} s, and back at the first one at {again} s')
+
+    # a browser that keeps nothing (its store is full or shut): the quiz taken again still asks others, as long as the page is open (PLACE-OLD-01)
+    to_stage(pg, 'pl21@example.com', 9, 390); ask(pg); pg.evaluate("(() => { const p = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k === 'camday.quizold') throw new DOMException('full', 'QuotaExceededError'); return p.call(this, k, v); }; localStorage.removeItem('camday.quizold'); })()"); met = []
+    for t in range(3):
+        n = start_quiz(pg, 28) if not t else (pg.click('#plAgain'), pg.wait_for_selector('#plNext', timeout=30000), n)[2]
+        for i in range(n): met.append(pg.get_attribute('.pl-q', 'data-qid')); pg.evaluate('__ans(true)'); pg.click('#plNext')
+        pg.wait_for_selector('#plScore')
+    ok(pg.evaluate("localStorage.getItem('camday.quizold')") is None and len(set(met)) == len(met) == 81, f'Q56 Nothing can be kept on the device: three quizzes, {len(set(met))} different questions of {len(met)}')
+
+    # what stands round a question is in the language of the page, also the keys of a phone and what a screen reader says; questions, answers and units stay English (PLACE-LANG-01)
+    ROUND = r'''() => { const own = e => { const x = e.closest('[data-tr], .qp, .opt, .opts, [data-notr]'); return x && !x.matches('[data-tr]') || e.closest('[aria-hidden="true"]'); }, out = new Set(), R = document.querySelector('.modal-bg') || document.querySelector('.plbox'), w = document.createTreeWalker(R, NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) { const p = w.currentNode.parentElement, t = w.currentNode.nodeValue.trim().replace(/\s+/g, ' '); if (/[A-Za-z]{2}/.test(t) && !p.closest('script, style, svg, textarea, input, code, .katex') && !own(p)) out.add(t); }
+      R.querySelectorAll('[placeholder], [aria-label], [title]').forEach(e => ['placeholder', 'aria-label', 'title'].forEach(a => { const t = e.getAttribute(a); if (t && /[A-Za-z]{2}/.test(t) && !own(e)) out.add(t); })); return [...out]; }'''
+    SORT = "q => q.type + (q.type === 'graph' ? GradeCore.between(q).some(Boolean) : q.type === 'num' ? q.unit === '×' : q.type === 'grid' ? GradeCore.isTick(q) : '')"; words = {}
+    for lang in ('en', 'vi', 'ar', 'hi', 'zh'):
+        pg = b.new_context(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True, reduced_motion='reduce').new_page(); pg.on('pageerror', lambda e: errs.append(str(e))); pg.add_init_script(f"try {{ localStorage.setItem('camday.lang', '{lang}') }} catch (e) {{ }}"); W = words[lang] = set()
+        def see(): pg.wait_for_timeout(120); W.update(pg.evaluate(ROUND))
+        for k in (7, 17, 28):
+            to_stage(pg, f'pl22{lang}{k}@example.com', k % 10 + 1, 390); ask(pg, SORT if k < 20 else "q => q.listen && q.type"); n = start_quiz(pg, k)
+            for i in range(n):
+                see(); dot = pg.query_selector('.pl-q .hitc'); box = pg.query_selector('.pl-q .mqf')
+                if dot: dot.dispatch_event('click')
+                if box: box.click(); pg.keyboard.type('3x+')
+                if k == 28: pg.click('.plbox .lstn-play'); pg.wait_for_function("document.querySelector('.plbox .lstn.on:not(.wait)')", timeout=15000)
+                see(); pg.click('#plNext')
+                if pg.query_selector('#plHalf'): see(); pg.click('#plNext')
+            pg.wait_for_selector('#plFew'); see()
+        pg.context.close()
+    TERMS = r'(Unit \d+:|Answer: .*|Labels|× \(no unit\)|space|minus|times|divide|fraction( bar)?|squared|power|square root|times ten to the power)$'   # subject words stay English in every language (owner, 30 Dec 2026)
+    left = {l: sorted(x for x in words['en'] & words[l] if not re.match(TERMS, x)) for l in words if l != 'en'}
+    ok(len(words['en']) > 60 and not any(left.values()), f"Q57 {len(words['en'])} texts round the questions on a phone: but for the terms on the maths keys none stays English in Vietnamese, Arabic, Hindi or Chinese {left}")
     ok(not errs, 'Q34 No page errors ' + '; '.join(errs[:3])); b.close()
 f = [l for l in LOG if l.startswith('FAIL')]; print(f'{len(LOG)-len(f)}/{len(LOG)} passed'); sys.exit(1 if f else 0)

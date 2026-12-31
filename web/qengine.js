@@ -53,6 +53,20 @@
 
   /* ---------------- grading: the one shared marker (shared/grade-core.js), same as the server ---------------- */
   const GC = window.GradeCore; const grade = GC.grade, typedOk = GC.typedOk, answerText = GC.answerText, isTick = GC.isTick;
+  // a table that asks for ticks and not for crosses: a box left empty is not ticked. "Tick the solids" (solid | not solid): a row left empty is the second one (TICK-ONLY-01)
+  const ticksOnly = q => q.type === 'grid' && isTick(q) && !/\bcross|✗/i.test(q.prompt), oneColumn = q => /\btick\b/i.test(q.prompt) && q.cols.length === 2 && q.rows.every(r => r.a.filter(a => a === '✓').length === 1);
+  const whole = (q, r) => (!r || !ticksOnly(q) ? r : r.some(x => x.includes('✓')) ? r.map(x => (oneColumn(q) && !x.includes('✓') ? ['✗', '✓'] : x.map(v => v || '✗'))) : null);
+  // an answer that is begun: what it still lacks, in the words of the marker or counted; '' for a whole one, right or wrong (PLACE-HALF-01)
+  const HOW_MANY = /\b(?:[Ss]elect|[Cc]hoose) (?:the |ALL |all )?(two|three|four|five)\b|\b(TWO|THREE|FOUR|FIVE)\b/;
+  const places = { label: (q, r) => Object.keys(q.spots).map(k => r[k]), match: (q, r) => q.pairs.map(p => r[p.l]), cloze: (q, r) => { const a = GC.gapsTyped(q, r); return q.blanks.map((_, i) => a[i]); },
+    multi: (q, r) => { const m = HOW_MANY.exec(q.prompt); return m ? Array.from({ length: ['two', 'three', 'four', 'five'].indexOf((m[1] || m[2]).toLowerCase()) + 2 }, (_, i) => r[i]) : []; },
+    table: (q, r) => q.rows.flatMap((row, i) => row.flatMap((c, j) => (c && typeof c === 'object' ? [(r[i] || {})[j]] : []))), graph: (q, r) => (q.plot || q.pts).map((_, i) => r.pts[i]).concat(q.follow ? [r.f] : []),
+    grid: (q, r) => (!isTick(q) ? r.map(x => x[0]) : !ticksOnly(q) ? r.flat() : oneColumn(q) || !q.rows.every(x => x.a.includes('✓')) ? [] : r.map(x => x.find(v => v === '✓'))) };
+  function unfinished(q, r) {
+    const g = grade(q, whole(q, r)), said = 'This answer is not finished yet.'; if (g.ok) return ''; if (!g.answered) return g.fb[0] || said;
+    if (q.type === 'expr') return /^Check how you typed it/.test(g.fb[0]) ? said : '';   // "3x+" cannot be read
+    const all = places[q.type] ? places[q.type](q, r) : [], open = all.filter(v => v == null || !String(v).trim()).length; return open ? `${said} Still open: ${open} of ${all.length}.` : '';
+  }
 
   /* ---------------- renderers ---------------- */
   // a table wider than the screen fades at its edge and says that it can be moved (TABLE-WIDE-01)
@@ -118,7 +132,7 @@
         break;
       }
       case 'num': case 'scale': {
-        resp = resp || { v: '', u: q.unit === '×' ? '×' : '' };
+        resp = resp || { v: '', u: '' };
         if (q.type === 'scale') {
           const zoomBtn = el('button', { class: 'btn small', type: 'button' }, '🔍 Zoom in on the scale');
           const { box, f } = figureBox(q.fig.kind, q.fig);
@@ -134,7 +148,7 @@
         const row = signs(el('div', { class: 'numrow' }, inp), GC.numForm(q) === 'standard');
         const units = q.unit === '×' ? [] : shuffle(q.units, seed + 'u').filter(Boolean);   // units: [""] is a pure number: no menu with an empty line (UNIT-EMPTY-01)
         if (units.length) {
-          const sel = el('select', { 'aria-label': 'Unit' }, el('option', { value: '' }, '– unit –'), ...units.map(u => en('option', { value: u }, u)));
+          const sel = el('select', { 'aria-label': 'Unit of measurement' }, el('option', { value: '' }, '– unit –'), ...units.map(u => en('option', { value: u }, u)));
           sel.value = resp.u || ''; sel.onchange = () => { resp.u = sel.value; changed(); }; row.append(sel);
         } else if (q.unit === '×' && !q.bare) row.append(el('span', { class: 'unit' }, '× (no unit)'));
         W.append(row, npv); nshow(); break;
@@ -264,9 +278,7 @@
       }
       case 'grid': {
         const tick = isTick(q); resp = resp || q.rows.map(() => tick ? q.cols.map(() => '') : ['']);
-        // Practice, a table that asks for ticks and not for crosses: a box left empty is not ticked. "Tick the solids" (solid | not solid): a row left empty is the second one (TICK-ONLY-01)
-        const only = ctx.live && tick && !/\bcross|✗/i.test(q.prompt), two = only && /\btick\b/i.test(q.prompt) && q.cols.length === 2 && q.rows.every(r => r.a.filter(a => a === '✓').length === 1);
-        if (only) api.get = () => (resp.some(r => r.includes('✓')) ? resp.map(r => (two && !r.includes('✓') ? ['✗', '✓'] : r.map(v => v || '✗'))) : null);
+        const only = (ctx.live || ctx.marks) && ticksOnly(q); if (only) api.get = () => whole(q, resp);   // marks: a page that marks by itself (whole, unfinished) and tells nothing on the way, the quiz of the sign-up
         const t = en('table', { class: 'grid' }); t.append(el('tr', {}, el('th', {}, ''), ...(tick ? q.cols.map(c => el('th', {}, c)) : [el('th', { 'data-tr': '' }, 'Choose')])));
         q.rows.forEach((row, ri) => {
           const tr = el('tr', {}, el('th', { scope: 'row' }, row.l));
@@ -647,5 +659,5 @@
       out.replaceChildren(el('img', { src: img, alt: 'Your working' }), el('div', {}, el('b', {}, 'Tutor Camday’s note'), el('p', {}, r && r.via === 'ai' ? r.feedback : WMSG[r && r.reason] || WMSG.busy))); };
     btn.extra = [pick, out]; return btn;
   }
-  window.QE = { figure: fig => figureBox(fig.kind, fig).box, contextBox, speak, showIds: false, aiMark: null, working: null, lastWrong: null, picStrip, listenDeck, el, en, setTxt, esc, grade, renderBody, practice, sentences, numbered, chose, answerText, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable };
+  window.QE = { figure: fig => figureBox(fig.kind, fig).box, contextBox, speak, showIds: false, aiMark: null, working: null, lastWrong: null, picStrip, listenDeck, el, en, setTxt, esc, grade, renderBody, practice, sentences, numbered, chose, answerText, whole, unfinished, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable };
 })();

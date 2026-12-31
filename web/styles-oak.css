@@ -2267,13 +2267,14 @@ body.gate .toast{top:76px;bottom:auto}   /* the buttons of these pages stand at 
 /* placement quiz box (Dec 2026): the quiz opens over the sign-up page; X (or Esc) closes it at any time */
 .plbox{position:fixed;inset:0;z-index:90;background:rgba(14,18,48,.62);backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;padding:4vh 16px;overflow-y:auto;overscroll-behavior:contain;animation:plIn .2s ease-out}
 @keyframes plIn{from{opacity:0}to{opacity:1}}
-.plbox-in{position:relative;width:min(860px,100%);background:rgb(255,255,255);border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden;animation:plUp .25s ease-out}
+.plbox:focus{outline:none}.plbox.fresh .plbox-in{pointer-events:none}
+.plbox-in{position:relative;width:min(860px,100%);background:var(--b-FFFFFF,#FFFFFF);border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden;animation:plUp .25s ease-out}
 @keyframes plUp{from{transform:translateY(16px)}to{transform:none}}
 .plbox-top{display:flex;align-items:center;gap:12px;padding:16px 20px 14px 24px;border-bottom:1px solid var(--l-E4E4E4,#E4E4E4);font-size:16px}
 .plbox-top b{flex:1}
 .plbox-ic{width:36px;height:36px;display:grid;place-items:center}
 .plbox-n{font-weight:700;color:var(--t-575757,#575757);font-variant-numeric:tabular-nums}
-.plbox-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--l-CACACA,#CACACA);background:rgb(255,255,255);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.plbox-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--l-CACACA,#CACACA);background:var(--b-FFFFFF,#FFFFFF);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
 .plbox-x:hover{background:var(--b-F2F2F2,#F2F2F2)}
 .plbox-bar{height:6px;background:var(--b-E4E4E4,#E4E4E4)}.plbox-bar i{display:block;height:100%;background:linear-gradient(90deg,rgb(74,222,154),rgb(96,165,250));transition:width .3s}
 .plbox-body{padding:26px 32px 30px}

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
-const req = createRequire(import.meta.url), M = req('../shared/mail-core.js'), TR = req('../shared/test-rules.js');
+const req = createRequire(import.meta.url), M = req('../shared/mail-core.js'), TR = req('../shared/test-rules.js'), R = req('../shared/report-core.js');
 const t = (name, f) => { f(); console.log('ok ' + name); }, now = new Date(2026, 11, 13);
 const base = { lang: 'vi', name: 'Minh', to: 'Trần Thị Mai', site: 'https://x.test', unsub: 'tok-1', stage: 9 };
 const units = [1, 2, 3, 4].map(n => ({ unit: `stage9-unit0${n}`, n, t: 'Unit ' + n }));
@@ -64,13 +64,19 @@ t('placement, payment, end of a plan, a pause, welcome', () => {
   const skill = (k, right, total) => ({ k, right, total, n: 9, pct: total ? Math.round(right / total * 100) : 0, off: total * 2 < 9 }), U = (...p) => p.map((pct, i) => ({ n: i + 1, t: 'Unit', pct })), eng = (lang, res, chose = 9) => M.render('placement_result', { ...base, lang, name: 'Lan', chose_stage: chose, quiz_stage: 8, results: { 28: res } });
   for (const [lang, ear, open, most, ready] of [['en', 'Listening', 'Listening was not checked', 'most Stage 8 units are not secure yet', 'Ready to start'], ['vi', 'Nghe', 'chưa kiểm tra được phần nghe', 'phần lớn unit của Stage 8 chưa vững', 'sẵn sàng học']]) {   // the letter says no more than the page does (PLACE-SKILL-02)
     r = eng(lang, { pct: 100, units: U(100, 100), skills: [skill('L', 0, 0), skill('R', 9, 9), skill('G', 9, 9)] }); sane(r); has(r, open); assert.ok(!r.text.includes(ready), r.text);
-    r = eng(lang, { pct: 74, units: U(100, 67), skills: [skill('L', 2, 9), skill('R', 9, 9), skill('G', 9, 9)] }); has(r, ready, `${ear}: 22%`);
+    r = eng(lang, { pct: 74, units: U(100, 67), skills: [skill('L', 2, 9), skill('R', 9, 9), skill('G', 9, 9)] }); has(r, `${ear}: 22%`); assert.ok(!r.text.includes(ready), r.text);
     r = eng(lang, { pct: 55, units: U(50, 50, 100), skills: [] }); has(r, most); assert.ok(!r.text.includes(ready)); }
   for (const [lang, lost, open, none] of [['en', '4 of 32 questions could not be shown or played. They do not count.', '4 of 32 questions were left open. They count as not known yet.', /shown or played|left open/], ['vi', '4 trong 32 câu không hiện hoặc không phát được, nên không tính.', '4 trong 32 câu để trống, tính là chưa biết.', /không phát được|để trống/]]) {   // the parent reads what the page said under the result (PLACE-MAIL-02)
     r = eng(lang, { pct: 100, units: U(100, 100), n: 32, lost: 4, blank: 0 }); sane(r); has(r, lost); assert.ok(r.html.includes(lost)); r = eng(lang, { pct: 88, units: U(100, 60), n: 32, lost: 0, blank: 4 }); has(r, open); assert.ok(!r.text.includes(lost));
     assert.doesNotMatch(eng(lang, { pct: 100, units: U(100, 100), n: 32, lost: 0, blank: 0 }).text, none); }
   has(eng('en', { pct: 100, units: U(100), lost: 1 }), '1 question could not be shown or played. It does not count.'); has(eng('vi', { pct: 100, units: U(100), blank: 1 }), '1 câu để trống, tính là chưa biết.');   // a result from before the total was kept
   r = eng('en', { pct: 80, units: U(100, 60) }, 8); has(r, 'Ready to start Stage 9'); assert.ok(!r.text.includes('before Stage 8'));   // Stage 8 chosen after its own quiz
+  // one rule for the page, the dashboard and the letter (quizSays): the letter says what the page says, and "ready" only then (PLACE-ADVICE-01)
+  const all = [skill('L', 9, 9), skill('R', 9, 9), skill('G', 9, 9)], CASES = { back: [{ pct: 40, units: U(40, 40) }, { pct: 53, easy: true, units: U(50, 60) }], part: [{ pct: 100, units: U(100), skills: [skill('L', 0, 0), ...all.slice(1)] }], gaps: [{ pct: 55, units: U(50, 50, 100) }],
+    more: [{ pct: 80, units: U(100, 50, 100) }, { pct: 74, units: U(100, 67), skills: [skill('L', 2, 9), ...all.slice(1)] }], rest: [{ pct: 100, units: U(100), unsure: [{ n: 2, t: 'Unit' }] }], ready: [{ pct: 100, units: U(100, 100), skills: all, unsure: [] }] };
+  for (const [lang, words] of [['en', { back: 'We suggest studying Stage 8 first', part: 'not checked this time, so', gaps: 'most Stage 8 units', more: 'A little more practice will help with', rest: 'Every unit that was checked is secure', ready: 'Ready to start Stage 9' }], ['vi', { back: 'học lại Stage 8 trước', part: 'chưa thể nói', gaps: 'phần lớn unit', more: 'Nên luyện thêm một chút', rest: 'Các unit đã kiểm tra đều vững', ready: 'Con đã sẵn sàng học Stage 9' }]])
+    for (const [kind, list] of Object.entries(CASES)) for (const res of list) { assert.equal(R.quizSays(res).kind, kind); r = eng(lang, res); sane(r); for (const [k, w] of Object.entries(words)) assert.equal(r.text.includes(w), k === kind, `${lang} ${kind}, "${w}": ${r.text}`); }
+  has(eng('en', CASES.back[1]), 'mostly easy questions'); assert.ok(!eng('en', CASES.back[0]).text.includes('mostly easy')); has(eng('vi', CASES.back[1]), 'phần lớn là câu dễ'); has(eng('en', CASES.more[0]), 'help with Unit 2.'); has(eng('en', CASES.more[1]), 'help with listening.'); has(eng('vi', CASES.more[1]), 'phần nghe.');
   r = M.render('payment_confirmed', { ...base, stages: [14, 4], term: '12m', ends: '2027-12-29T17:00:00Z', amount: '2.300.000đ' }); sane(r); has(r, 'Toán Stage 4 và Khoa học Stage 4', '1 năm, có Tutor Camday', '2.300.000đ', '30/12/2027');
   r = M.render('plan_ending', { ...base, stages: [14], ends: '2027-01-12', left: 3 }); sane(r); has(r, 'còn 3 ngày', '12/1/2027', 'Unit 1 và Unit 3');
   r = M.render('study_nudge', { ...base, last: '2026-12-25T12:00:00Z', days: 4, current: { unit: 'stage14-unit02', n: 2, t: 'Addition' } }); sane(r); has(r, '25/12/2026', 'Toán Stage 4 · Unit 2: Addition');

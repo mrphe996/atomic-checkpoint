@@ -283,7 +283,7 @@
   // One Unit Test question for Stage 1, in the same look as the practice room (no marking here: the choice is saved and the paper is marked on the server).
   // q.tap.part: listen (book recording), hear (the guide says a word), read (read the words, tap the picture), look (look at the picture, tap the word)
   const TEST_SAY = { listen: 'Listen, and tap the picture.', hear: 'Listen, and tap the picture.', read: 'Read, and tap the picture.', look: 'Look, and tap the word.', gram: 'Look, and tap the word.' };
-  // heard(x): what became of the word to hear – 'wait': asked for, not there yet; true; false: it did not come, and the card says so
+  // heard(x): what became of the word to hear – 'wait': not said yet; true; false: it did not come, and the card says so. card.word() says it at once and is done when it has been said (PLACE-WORD-01)
   function testCard(q, resp, pick, heard = () => { }) {
     const t = q.tap || {}, box = document.createElement('div'); box.className = 'tp-room tp-test';
     const top = `<div class="bar">${btn('spk', 'Listen again', I.spk)}${q.audio ? btn('spk bk', 'Play the recording', I.book) : ''}</div>`;
@@ -295,16 +295,17 @@
     box.innerHTML = `${top}${words}${big}${t.part === 'listen' ? scene(t) : ''}<div class="opts" style="--n:${q.options.length}">${opts}</div>`;
     letters(box);
     if (q.fig && window.QE && QE.figure) { const fb = document.createElement('div'); fb.className = 'tp-fig'; fb.append(QE.figure(q.fig)); box.querySelector('.opts').before(fb); queueMicrotask(() => fit(fb)); }   // measured once the page holds the card
-    let turn = 0;   // a guide who is cut short (the next question, the book button, a second tap) says nothing more
-    const speak = async () => { if (silent()) return voiceQ(q); const my = ++turn, on = () => my === turn && box.isConnected, word = t.say && /^(hear|listen)$/.test(t.part), got = v => { heard(v); const m = box.querySelector('.nosound'); if (v === false && !m) box.prepend(Primary.missed('')); else if (v === true && m) m.remove(); };
+    let turn = 0, first;   // a guide who is cut short (the next question, the book button, a second tap) says nothing more
+    const word = !silent() && t.say && /^(hear|listen)$/.test(t.part); if (word) heard('wait');
+    const speak = async quick => { if (silent()) return voiceQ(q); clearTimeout(first); const my = ++turn, on = () => my === turn && box.isConnected, got = v => { heard(v); const m = box.querySelector('.nosound'); if (v === false && !m) box.prepend(Primary.missed('')); else if (v === true && m) m.remove(); };
       if (word) got('wait');
-      if (on()) { const ok = await say(TEST_SAY[t.part] || TEST_SAY.hear); if (word && ok === false && on()) got(false); }
+      if (on() && quick !== true) { const ok = await say(TEST_SAY[t.part] || TEST_SAY.hear); if (word && ok === false && on()) got(false); }
       if (on() && word) { const ok = await say(t.say, got); if (ok) got(true); else if (on()) got(false); }
       if (on() && t.say && t.part === 'listen' && q.audio) recording(q, box); };
-    box.querySelector('.spk').onclick = speak;
+    box.querySelector('.spk').onclick = speak; box.word = () => speak(true);
     const bk = box.querySelector('.bk'); if (bk) bk.onclick = () => { turn++; hush(); recording(q, box); };
     box.querySelectorAll('.opt').forEach(b => b.onclick = () => { box.querySelectorAll('.opt').forEach(x => x.classList.toggle('sel', x === b)); pick(+b.dataset.i); });
-    if (!silent()) setTimeout(speak, 300);
+    if (!silent()) first = setTimeout(speak, 300);
     return box;
   }
   // the quiz of the sign-up shows the cards of a course that nobody has opened: visit(its Stage), and visit(0) at the end. The guide says a word in the tap that starts it, so an iPhone lets the next ones sound (IOS-VOICE-01)

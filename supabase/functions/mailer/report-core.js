@@ -1,5 +1,5 @@
-/* Camday — the exam estimate and the revision plan (browser + Node + Deno). One source of truth for the dashboard card and the letters.
-   Used by: web/app.js (dashboard), shared/mail-core.js (letters), tests/report-core.test.mjs. */
+/* Camday — the exam estimate, the revision plan and what the placement quiz says about the next Stage (browser + Node + Deno). One source of truth for the pages and the letters.
+   Used by: web/app.js (dashboard, sign-up), shared/mail-core.js (letters), tests/report-core.test.mjs, tests/placement.test.mjs. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.ReportCore = factory();
@@ -36,5 +36,11 @@
     for (let k = 0; k < mock && out.length < weeks; k++) out.push({ week: out.length + 1, mock: true });
     return { weeks: out, todo, mock };
   }
-  return { sessionLabel, estimate, sessions, sessionDate, weeksLeft, plan, courseName, isCheckpoint, PRIOR };
+  /* what a result of the placement quiz (quizResult in study-core.js) says about the next Stage: one rule for the page, the dashboard and the letter (PLACE-ADVICE-01). back: below half, or hardly anything but easy questions right; part: a skill could not be checked, so nobody is called ready;
+     gaps: most units are open; more: some units, or a skill, need practice; rest: units that could not be checked; ready */
+  function quizSays(r) {
+    const units = r.units || [], weak = units.filter(u => u.pct < 60), S = r.skills || [], off = S.filter(s => s.off), low = S.filter(s => !s.off && s.pct < 60);
+    return { kind: r.pct < 50 || r.easy ? 'back' : off.length ? 'part' : weak.length * 2 > units.length ? 'gaps' : weak.length || low.length ? 'more' : (r.unsure || []).length ? 'rest' : 'ready', weak, low: low.length < 3 ? low : [], off };
+  }
+  return { sessionLabel, estimate, sessions, sessionDate, weeksLeft, plan, courseName, isCheckpoint, quizSays, PRIOR };
 });

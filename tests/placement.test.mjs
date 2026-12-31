@@ -4,14 +4,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
-const need = createRequire(import.meta.url), SC = need('../shared/study-core.js'), G = need('../shared/grade-core.js'), PL = need('../shared/practice-levels.js');
+const need = createRequire(import.meta.url), SC = need('../shared/study-core.js'), G = need('../shared/grade-core.js'), PL = need('../shared/practice-levels.js'), { quizSays } = need('../shared/report-core.js');
 const J = f => JSON.parse(fs.readFileSync(new URL('../web/content/' + f, import.meta.url), 'utf8'));
 const COURSES = [1, 2, 3, 4, 5, 6, 7, 8].flatMap(n => [n, 10 + n, 20 + n]);   // the Stage before Stages 2 to 9
 const units = k => J(`stage${k}.json`).units.filter(u => u.ready);
 const skill = q => (q.listen || (q.tap || {}).part === 'listen' ? 'L' : (q.tap || {}).part === 'read' || (q.ctx || '').length >= 200 ? 'R' : 'G');
 const shuffled = l => { l = l.slice(); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
 
-const packs = k => units(k).map(u => J(`${u.id}.json`)), lvl = (pack, q) => { for (const s of pack.sections) for (const p of ['req', 'prac', 'adv']) if ((s[p] || []).includes(q)) return PL.levelOf(q, p); };
+const packs = k => units(k).map(u => J(`${u.id}.json`)), lvl = (pack, q) => { for (const s of pack.sections) for (const p of ['req', 'prac', 'adv']) if ((s[p] || []).includes(q)) { const l = PL.levelOf(q, p); return l === 'E' && !q.lvl && p === 'prac' && q.prompt.length > 59 ? 'M' : l; } };   // Stages 1 to 6 have no levels of their own: a problem in words of their Practice is Medium
 
 const frac = v => { for (let d = 2; d <= 10000; d++) { const n = Math.round(v * d); if (Math.abs(n / d - v) < 1e-9) return `${n < 0 ? '-' : ''}${Math.abs(n)}/${d}`; } };
 const typed = q => { const a = G.accuracy(q), v = a.dp != null ? q.answer.toFixed(a.dp) : a.sf != null ? String(+q.answer.toPrecision(a.sf)) : String(q.answer); return /fraction|simplest/.test(G.numForm(q)) && !Number.isInteger(q.answer) ? frac(q.answer) || v : v; };   // as the question asks for it
@@ -23,7 +23,7 @@ test('PLACE-ASK-01: every question the quiz can ask has its choice, its recordin
       const slots = SC.quizSlots(J(`${u.id}.json`), eng), at = `${k} unit ${u.n}`;
       assert.deepEqual(Object.keys(slots), eng ? ['L', 'R', 'G'] : ['E', 'M', 'H'], at);
       if (eng) { for (const [x, l] of Object.entries(slots)) assert.deepEqual([...new Set(l.map(skill))], [x], `${at}: listening, reading, language`); assert.ok(slots.R.length > 3 && slots.G.length > 5, `${at}: other questions when the quiz is taken again`); }
-      else assert.ok(slots.E.length > 4 && slots.M.length > 2, `${at}: other questions when the quiz is taken again (${slots.E.length}, ${slots.M.length})`);
+      else assert.ok(slots.E.length > 4 && slots.M.length + slots.H.length > 0, `${at}: other questions when the quiz is taken again (${slots.E.length}, ${slots.M.length}, ${slots.H.length})`);
       for (const q of new Set(Object.values(slots).flat())) {
         const w = `${at} ${q.id}`;
         assert.ok(!['say', 'explain', 'para', 'repeat', 'steps', 'sim'].includes(q.type) && !q.teacher && !q.audio, w);
@@ -42,15 +42,20 @@ test('PLACE-ASK-01: every question the quiz can ask has its choice, its recordin
 test('PLACE-SKILL-01: a question about a text that is not there is neither reading nor language', () => {
   for (const k of [21, 22, 23, 24, 25, 26, 27, 28]) for (const p of packs(k)) for (const q of SC.quizSlots(p, true).G) assert.doesNotMatch(q.skill, /^(Reading|Reasoning|Inference|Listening)/, `${k} ${q.id}`);
 });
-test('PLACE-LEVEL-01: every draw has the same easy, medium and hard questions, and the easy ones alone do not open the next Stage', async () => {
+test('PLACE-LEVEL-01: every unit gives an easy question and, where it has one, a medium one (else a hard one); the easy ones alone do not open the next Stage, whatever is lost on the way', async () => {
+  const back = (D, P, lost) => { const R = SC.quizResult(D.map((r, i) => ({ n: r.u + 1, t: '', k: r.k, e: r.e, s: lvl(P[r.u], r.q) === 'E' ? 'right' : lost(i) ? 'lost' : 'wrong' }))); return !R.enough || quizSays(R).kind === 'back'; };
   for (const k of COURSES.filter(k => k < 20)) {
-    const P = packs(k), n = P.length, set = new Set();
+    const P = packs(k), n = P.length, set = new Set(), has = P.map(p => { const real = Object.values(SC.quizSlots(p, false)).flat().map(q => lvl(p, q)); return real.includes('M') ? 'M' : real.includes('H') ? 'H' : 'E'; }), old = [];
     for (let i = 0; i < 40; i++) {
-      const D = await SC.quizDraw(P, false, shuffled), c = { E: 0, M: 0, H: 0 }; D.forEach(r => { assert.ok(r.q, `${k}: a question in every place`); c[r.k]++; if (k % 10 > 6) assert.equal(lvl(P[r.u], r.q), r.k, `${k} ${r.q.id}`); }); set.add(JSON.stringify(c));
-      assert.ok(c.H === Math.round(n / 4) && c.M >= n && c.E >= n && c.E * 2 < D.length, `${k}: ${JSON.stringify(c)}`); assert.ok(P.every((p, u) => D.filter(r => r.u === u).length > 1), `${k}: a unit is judged by two questions or more`);
+      const D = await SC.quizDraw(P, false, shuffled, undefined, i % 4 ? old : []), c = { E: 0, M: 0, H: 0 }, w = r => `${k} ${r.q.id}, quiz ${i % 4 + 1}, place ${r.k}`; if (!(i % 4)) old.length = 0; old.push(...D.map(r => r.q.id));   // four quizzes in a row, each asking others
+      D.forEach(r => { const l = lvl(P[r.u], r.q); c[r.k]++; assert.equal(r.e, l === 'E', w(r)); if (r.k === 'E') assert.equal(l, 'E', w(r)); if (r.k === 'M' && !(i % 4) && D.find(x => x.u === r.u && x.k === 'M') === r) assert.equal(l, has[r.u], w(r)); }); set.add(JSON.stringify(c));
+      assert.ok(c.H === Math.round(n / 4) && c.M >= n && c.E >= n && (i % 4 || D.filter(r => r.e).length * 2 < D.length), `${k}: ${JSON.stringify(c)}, easy: ${D.filter(r => r.e).length}`); assert.ok(P.every((p, u) => D.filter(r => r.u === u).length > 1), `${k}: a unit is judged by two questions or more`);
+      assert.ok(back(D, P, () => false) && back(D, P, j => j % 2) && back(D, P, j => j % 5), `${k}: easy questions alone`);
     }
     assert.equal(set.size, 1, `${k}: ${[...set]}`);
   }
+  const R = right => { const r = SC.quizResult(Array.from({ length: 36 }, (_, i) => ({ n: i % 16 + 1, t: '', k: i < 16 ? 'E' : 'M', e: i < 16, s: i < 16 + right ? 'right' : 'wrong' }))); return [r.pct, quizSays(r).kind]; };
+  assert.deepEqual([R(2), R(4), R(5), R(20)], [[50, 'back'], [56, 'back'], [58, 'gaps'], [100, 'ready']], 'fewer than a quarter of the harder questions right is what guessing gives');
 });
 test('PLACE-TWICE-01: a draw asks nothing twice, also not the same words with the same answer from another lesson, and takes different lessons where the unit has them', async () => {
   for (const k of COURSES) { const P = packs(k), eng = k > 20;
@@ -61,12 +66,13 @@ test('PLACE-TWICE-01: a draw asks nothing twice, also not the same words with th
 });
 // the owner, 31 Dec 2026: the questions of the entry quiz must not come again and again
 const task = q => `${q.prompt} ${(q.tap || {}).show || ''}`.toLowerCase().replace(/^\* advanced\.\s*/, '').replace(/\d[\d\s,.]*/g, '#').replace(/[^a-z#+×÷=<>%√°/−-]+/g, ' ').trim();   // what is to be done, without the figures
-const shown = q => (q.fig && q.fig.kind ? JSON.stringify(q.fig) : ((q.tap && q.options.find(o => o.ok)) || {}).e || '').replace(/^@sym.*/, '');
-test('PLACE-MOULD-01: a quiz does not ask the same task again with other figures, and seldom begins two tasks with the same words or shows one picture twice', async () => {
-  for (const k of COURSES) { const P = packs(k), eng = k > 20; let words = 0, pics = 0;
-    for (let i = 0; i < 25; i++) { const D = await SC.quizDraw(P, eng, shuffled), F = D.map(r => shown(r.q)).filter(Boolean); pics += F.length - new Set(F).size; const L = D.filter(r => !r.q.listen && (r.q.ctx || '').length < 200).map(r => task(r.q)), W = L.map(t => t.replace(/[^a-z]+/g, ' ').trim());
+// the pictures a learner sees: the figure (not its source, nor the name of a scene, which stands nowhere), the drawing beside the question, on a card the picture to tap
+const shown = q => { const f = { ...q.fig }; ['src', 'alt', ...(f.kind === 'scene' ? ['t'] : [])].forEach(x => delete f[x]); return [f.kind && JSON.stringify(f), q.pic, (((q.tap && q.options.find(o => o.ok)) || {}).e || '').replace(/^@sym.*/, '')].filter(Boolean); };
+test('PLACE-MOULD-01, PLACE-PIC-01: a quiz does not ask the same task again with other figures, shows no picture twice, and seldom begins two tasks with the same words', async () => {
+  for (const k of COURSES) { const P = packs(k), eng = k > 20; let words = 0;
+    for (let i = 0; i < 25; i++) { const D = await SC.quizDraw(P, eng, shuffled), F = D.flatMap(r => shown(r.q)); assert.deepEqual(F.filter((x, j) => F.indexOf(x) !== j), [], `${k}: one picture twice`); const L = D.filter(r => !r.q.listen && (r.q.ctx || '').length < 200).map(r => task(r.q)), W = L.map(t => t.replace(/[^a-z]+/g, ' ').trim());
       assert.deepEqual(L.filter((x, j) => L.indexOf(x) !== j), [], `${k}`); words += W.filter((x, j) => W.indexOf(x) !== j).length; }
-    assert.ok(words / 25 < 1 && pics / 25 < 0.2, `${k}: the same words ${words / 25} times a quiz, the same picture ${pics / 25} times`); }
+    assert.ok(words / 25 < 1, `${k}: the same words ${words / 25} times a quiz`); }
 });
 test('PLACE-AGAIN-01: a quiz taken again asks other questions; only a place with none left takes one back, the one asked longest ago first', async () => {
   for (const k of COURSES) { const P = packs(k), eng = k > 20, old = [], met = new Set();
@@ -77,7 +83,7 @@ test('PLACE-SOUND-01: a recording that is gone gives its place to another one; n
   const P = packs(28), gone = new Set(), tried = new Set(); let D = await SC.quizDraw(P, true, shuffled, async q => { const u = q.id.slice(0, 5); if (!q.listen || tried.has(u)) return true; tried.add(u); gone.add(q.id); return false; });   // in every unit the first one is gone
   assert.ok(gone.size === 9 && D.length === 27 && D.every(r => r.q && !gone.has(r.q.id)));
   D = await SC.quizDraw(P, true, shuffled, async q => !q.listen); assert.deepEqual(['L', 'R', 'G'].map(x => D.filter(r => r.k === x && r.q).length), [0, 9, 9]);
-  const R = SC.quizResult(D.map(r => ({ n: r.u + 1, t: '', k: r.k, s: r.q ? 'right' : 'lost' }))); assert.deepEqual([R.pct, R.enough, R.lost, R.skills.filter(s => s.off).map(s => s.k)], [100, true, 9, ['L']]); assert.equal(SC.quizSays(R).kind, 'part');
+  const R = SC.quizResult(D.map(r => ({ n: r.u + 1, t: '', k: r.k, s: r.q ? 'right' : 'lost' }))); assert.deepEqual([R.pct, R.enough, R.lost, R.skills.filter(s => s.off).map(s => s.k)], [100, true, 9, ['L']]); assert.equal(quizSays(R).kind, 'part');
 });
 test('PLACE-MARK-01: only a wrong or an open answer counts against a learner, never what the quiz could not show or mark', () => {
   const rows = (...units) => units.flatMap((s, i) => [...s].map(c => ({ n: i + 1, t: 'Unit', s: { r: 'right', w: 'wrong', b: 'blank', x: 'lost' }[c] })));
@@ -90,11 +96,11 @@ test('PLACE-MARK-01: only a wrong or an open answer counts against a learner, ne
   assert.deepEqual(R('xxx', 'xxx'), [0, false, '', 0, 6, [1, 2]]);
   assert.deepEqual([R('rx', 'rx')[1], R('rr', 'rx', 'rx')[1], R('rr', 'rx')[1], R('rr', 'rr', 'rx', 'xx')[1]], [false, false, true, true], 'half of the units have to be judged, too (PLACE-COVER-01)');
   assert.deepEqual(R('rrrww'), [60, true, '1:3/5=60', 0, 0, []], '60 % is secure');
-  const says = (L, R, G) => SC.quizSays(SC.quizResult([...L].flatMap((_, i) => ['L', 'R', 'G'].map((k, j) => ({ n: i + 1, t: 'Unit', k, s: { r: 'right', w: 'wrong', b: 'blank', x: 'lost' }[[L, R, G][j][i]] })))));
+  const says = (L, R, G) => quizSays(SC.quizResult([...L].flatMap((_, i) => ['L', 'R', 'G'].map((k, j) => ({ n: i + 1, t: 'Unit', k, s: { r: 'right', w: 'wrong', b: 'blank', x: 'lost' }[[L, R, G][j][i]] })))));
   const all = 'rrrrrrrrr', none = 'wwwwwwwww', K = (...x) => { const y = says(...x); return [y.kind, y.low.map(s => s.k).join(''), y.off.map(s => s.k).join('')]; };
   assert.deepEqual([K(all, all, all), K('rrwwwwwww', all, all), K('xxxxxxxxx', all, all), K('xxxxxrrrr', all, all), K('xxxxrrrrr', all, all), K('xxxxxxxxx', none, 'rrrrwwwww'), K('bbbbbbbbb', all, all)],
     [['ready', '', ''], ['more', 'L', ''], ['part', '', 'L'], ['part', '', 'L'], ['ready', '', ''], ['back', 'RG', 'L'], ['more', 'L', '']], 'a skill that nobody could check is no reason to call a learner ready; one that went wrong is named (PLACE-SKILL-02)');
-  assert.equal(SC.quizSays(SC.quizResult(rows('rw', 'rw', 'rw', 'rr'))).kind, 'gaps', 'most units open: the next Stage is not simply recommended');
+  assert.equal(quizSays(SC.quizResult(rows('rw', 'rw', 'rw', 'rr'))).kind, 'gaps', 'most units open: the next Stage is not simply recommended');
   const half = n => SC.quizResult(rows(...Array.from({ length: 9 }, (_, i) => [0, 1, 2].map(j => (i * 3 + j < n ? 'r' : 'w')).join('')))).pct;
   assert.deepEqual([half(13), half(14)], [48, 52], 'the two sides of 50 %');
 });
