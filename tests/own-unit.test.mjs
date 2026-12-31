@@ -30,5 +30,5 @@ test('a word of the solution is no unit: "58.04 has 0 tenths", "12 a week"', () 
 
 test('the shared files run as strict code in every place, as they do on the server (STRICT-01)', () => {
   const dir = new URL('../shared/', import.meta.url);
-  for (const f of fs.readdirSync(dir)) assert.match(fs.readFileSync(new URL(f, dir), 'utf8'), /function \([A-Z]*\) \{\n\s*'use strict';/, f);
+  for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.js'))) assert.match(fs.readFileSync(new URL(f, dir), 'utf8'), /function \([A-Z]*\) \{\n\s*'use strict';/, f);
 });
