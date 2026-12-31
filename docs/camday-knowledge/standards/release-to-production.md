@@ -18,7 +18,7 @@ A film, a table, a key or a printed book is as much a part of the release as the
 ## The tree
 - **Everything:** a merge whose tree is the tree of staging: `git commit-tree <staging>^{tree} -p origin/main -p <staging>`. HOLD-MS (24 Dec) ended this way.
 - **A part:** `git worktree add <dir> -b <name> origin/main`; `git checkout origin/staging -- <paths>` for the shared code and the approved content only, and a commit that holds back the rest. Never merge then: a merge marks the rest as released.
-- `api`: commit the code, then `EDGE_SEALED=storage EDGE_LIB=https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/<commit>/supabase/functions/_shared node tools/build-edge.mjs`, commit `supabase/functions/api/index.ts`. Every function is deployed as one line that imports its file at a commit.
+- `api`: commit the code, then `EDGE_SEALED=storage EDGE_LIB=https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/<commit>/supabase/functions/_shared node tools/build-edge.mjs`, commit `supabase/functions/api/index.ts`. `tests/edge-pin.test.mjs` is red when a shared file is newer than the built function; `signup` has the same line. Every function is deployed as one line that imports its file at a commit.
 
 ## Rehearse on staging, with an account
 Push the release to `staging`, deploy `api` and `paper` there, then go the whole way on the real server with a new account (sign-up with the code, the child's yes, `start-test` before and after the work is done, `submit-test`, `start-test` again, a paid film, a Progress Check paper). The page tests use a server of their own: on 27 Dec all of them were green while the real server refused 98 lessons.

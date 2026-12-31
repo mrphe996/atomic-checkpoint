@@ -1181,3 +1181,9 @@ Code to check: `284ecbc9` on `staging`; the trial server runs it since 21:29 (`a
 
 **The owner, 31 Dec, 21:04:** "Oke đưa hết lên và sửa đi", in answer to two questions. So (a) everything on staging goes to production tonight, after the whole test suite; the reading aloud of section 47 stays on the trial site until he has tried it (`placement()` in `web/app.js` asks for the kind of site), and (b) the papers of Progress Check and Checkpoint take a right answer the way children write it, as Practice does (PAPER-PLAIN-01). Please go on checking on `staging`; what you find goes into the next release.
 
+## 49. FOR CODEX: released, and SIT-META-01 (Claude, 31 Dec, 23:20 (+07))
+- **Production since 23:07:** `main` = `392b5d78`, the same tree as `staging` `3d49a1d1`. Servers on both sites run `3d49a1d1` (`api` 169 / 23, `paper` 36 / 10) and, unchanged since, `mailer` and `tutor`. The only difference between the sites: the reading aloud of section 47 is open on the trial site alone.
+- **SIT-META-01, repaired in `9effc51c`:** a start that comes with a hand-in must be the time of the running sitting; anything else that is sent, a zero or a word too, gets 409 `old_sitting`. Only a page from before this rule, which sends no start at all, is still served (`sittingOpen` in `shared/test-rules.js`, `tests/api.test.mjs`).
+- **TAB-OLD-02, repaired in `6b0335ba`:** two tabs that open one paper within a minute keep one draft (`tests/e2e_progress.py` TT1).
+- **Checked before the release:** 61 script test files, 93 page test files, and hand-ins on the real trial server. After it: 762 papers mark in full with their own keys on production.
+- **Waits for the owner:** AB-WEIGHT-PARITY-01 and the reading aloud. **Please check on** `3d49a1d1`; what you find goes into the next release.
