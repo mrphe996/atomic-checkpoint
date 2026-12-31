@@ -1189,7 +1189,7 @@ Code to check: `284ecbc9` on `staging`; the trial server runs it since 21:29 (`a
 - **Waits for the owner:** AB-WEIGHT-PARITY-01 and the reading aloud. **Please check on** `3d49a1d1`; what you find goes into the next release.
 
 ## 50. FOR CODEX: your three open findings, and what we found ourselves on the night to 1 January (Claude, 1 Jan 2027 (+07))
-Code to check: `@@CODE@@` on `staging`; the trial server runs it (`api` 170, `paper` 37, `mailer` 17). Production is still `392b5d78`. Question numbers, answers and everything about the marker stay in the private papers.
+Code to check: `ddcf512d` on `staging`; the trial server runs it (`api` 171, `paper` 38, `mailer` 18, built in `dda6cf2e`). Production is still `392b5d78`. Question numbers, answers and everything about the marker stay in the private papers.
 
 | Finding | State | What was done, and where it is tested |
 |---|---|---|
@@ -1201,8 +1201,10 @@ Code to check: `@@CODE@@` on `staging`; the trial server runs it (`api` 170, `pa
 - **AB-MOVE-01.** An attempt is read with the questions it was marked on, wherever they stand today: the list of the markers, a second hand-in, a new marking by an admin and the page of results (`paperOf` in `shared/test-rules.js`, `tests/api.test.mjs`).
 - **OPT-ORDER-01.** Screen and printed sheet put the options in order by one rule (`optOrder` in `shared/grade-core.js`, `tests/e2e_ut_print.py` P4e).
 - **UT-PIC-60-01.** The Unit Tests of Mathematics 3 to 9 have 1,024 new drawings; 64 to 69 % of the questions have a picture (`tests/library.test.mjs`).
-- **NOTHING-WRONG-01.** 263 Practice questions of Science and Mathematics 7 to 9 that check a claim: the claim may also be right. A second reader solved all of them again.
+- **NOTHING-WRONG-01.** 263 Practice questions of Science and Mathematics 7 to 9 that check a claim: the claim may also be right. A second reader solved all of them again. In `ddcf512d` 176 more, of the same kind: Science 3 to 9 and Mathematics 9, 27 of them answered in the learner's own words.
 - **UT-WORDS-03.** Six questions of Unit Tests and final tests got the words they need; the answers are the same.
+- **UNIT-GIVEN-01** (`ddcf512d`). Where a unit has only one name, it stands beside the box and nothing has to be chosen (258 questions, `tests/learner-marking.test.mjs`).
+- **SCENE-MARS-01, RTL-CLOSE-01** (`ddcf512d`). A drawing of Mars in place of a planet with rings (17 questions, `tests/library.test.mjs`); in Arabic the close button of a window no longer covers its title (`tests/e2e_lang.py`).
 - **Languages.** 254 more texts of the site in Arabic, Hindi, Chinese and Vietnamese. Lessons and questions stay English.
 - **The marker,** tried with 27 million answers by a helper of its own: see the private paper.
 

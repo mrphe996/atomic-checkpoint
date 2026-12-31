@@ -206,5 +206,14 @@
   "questionsOfTheQuiz": {"science1-8": [1226, 1269, 515, 584, 474, 494, 1662, 1263], "maths1-8": [1354, 1398, 1017, 953, 901, 856, 2008, 1808], "esl1-8": [551, 580, 409, 364, 398, 405, 499, 429]},
   "quizzesInARowWithoutAnOldQuestion": {"science1-8": [26, 26, 14, 23, 13, 16, 20, 19], "maths1-8": [10, 6, 18, 19, 17, 10, 20, 20], "esl1-8": [12, 11, 8, 8, 8, 6, 4, 3]},
   "open": "a real iPhone, iPad and Android phone for the reading aloud and the graphs; more free recordings for English 7 and 8, if the quiz shall be taken more than three or four times"
+ },
+ "nightTo1Jan2027": {
+  "updated": "2027-01-01",
+  "status": "ON THE TRIAL SITE, waits for the owner and for Codex (coordination.md section 50)",
+  "commits": "dcc1a7e4, 5d3bb51f, bd9384d6, ddcf512d",
+  "functionsOnStaging": "api v171, paper v38, mailer v18, built in dda6cf2e",
+  "unitTests": "52 pairs of questions changed places between Paper A and Paper B in 19 units (the answer pack of the trial site too); 1,024 new drawings for Mathematics 3 to 9, 64 to 69 % of the questions of a course have a picture",
+  "practice": "439 questions of Science 3 to 9 and Mathematics 7 to 9 whose claim or option was always of one kind",
+  "open": "new questions for the Unit Tests of Mathematics 3 to 6 (drafts are ready, not in the repo); reading aloud; the release"
  }
 }
