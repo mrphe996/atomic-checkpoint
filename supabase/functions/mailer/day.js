@@ -17,6 +17,8 @@ const alone = q => { const s = String((q && q.prompt) || '').replace(/^\s*\*\s*A
 // answered outside its lesson, on a review card, in Target practice or in "Fix the gaps": the lesson does not know about it, so it finishes nothing and takes no completion away (DAY-APART-01)
 // shortcut: such an answer from before 31 December 2026 carries no mark (apart); in its own unit it still counts as one of the lesson
 const outside = (p, unit) => !!p.apart || p.unit !== unit;
+// was the question of answer p finished by the answers in list: right, or wrong twice and asked from its first try once more (DAY-AGAIN-01)
+const before = (list, p, unit) => list.some(x => x.q === p.q && !outside(x, unit) && (x.ok || x.try > 1 && (p.try || 1) === 1));
 export function dayFacts({ events, states, papers = [], packs, passed = [], early = [] }) {
   const Q = new Map(), L = new Map(), codes = new Map(), count = (c, k = 1) => codes.set(c, (codes.get(c) || 0) + k);
   const lesson = (unit, id) => { const k = `${unit} ${id}`; if (!L.has(k)) L.set(k, { unit, id, own: false, film: false, read: false, q: 0, wrong: [] }); return L.get(k); };   // own: something was done in its unit, not only a review card
@@ -27,8 +29,7 @@ export function dayFacts({ events, states, papers = [], packs, passed = [], earl
     count(code); if (code === u.code) last = p.unit;   // the course of the question: "Fix the gaps" asks about another Stage than the one that is open
     if (l && at.unit === p.unit) l.own = true;
     if (film) { l[e.name === 'video_complete' ? 'film' : 'read'] = true; continue; }
-    // again: done before (right, or wrong twice and asked from its first try once more). That is practice, no lesson is finished by it (DAY-AGAIN-01)
-    const again = !!at && (outside(p, at.unit) || early.some(x => x.q === p.q && !outside(x, at.unit) && (x.ok || x.try > 1 && (p.try || 1) === 1)));
+    const again = !!at && (outside(p, at.unit) || before(early, p, at.unit));   // done before: that is practice, no lesson is finished by it
     if (was) { was.ok = was.ok || !!p.ok; was.again = was.again && again; continue; }   // each question once, by its first answer of the day
     const now = { first: !!p.ok && (p.try || 1) === 1, ok: !!p.ok, at, again }; Q.set(p.q, now);
     if (l) { l.q++; if (!now.first) l.wrong.push({ q: at.q, now }); }
@@ -63,10 +64,16 @@ export async function facts(m, rest, f) {
   const packs = {}, load = async units => { for (const u of units) if (part(u) && !(u in packs) && Object.keys(packs).length < 8) packs[u] = await pack(u); };
   await load(new Set(events.map(e => (e.props || {}).unit)));
   await load(new Set(events.filter(e => e.name === 'answer' && !find(packs[e.props.unit], e.props.q)).sort((a, b) => a.props.ok - b.props.ok).map(e => fileOf(e.props.q))));   // a review card or a gap practice: its lesson is in another unit; what went wrong first, because the letter names it
-  const asked = new Set(events.filter(e => e.name === 'answer').map(e => e.props.q)), need = Object.values(packs).flatMap(p => (p ? p.sections : []).flatMap(s => s.req.map(q => q.id))).filter(id => asked.has(id));
+  // a letter made later than its last minute (the queue waited, or it is sent again) tells the lessons as they stood then: what the child finished after it belongs to the next letter (DAY-CUT-01)
+  const late = await rest(`events?${mine}&at=gt.${enc(d.until)}&name=in.(answer,video_complete,lesson_done)&order=at,id&select=name,props`), of = l => l.filter(e => e.name === 'answer').map(e => e.props || {});
+  const asked = new Set([...of(events), ...of(late)].map(p => p.q)), need = Object.values(packs).flatMap(p => (p ? p.sections : []).flatMap(s => s.req.map(q => q.id))).filter(id => asked.has(id));
   const early = need.length ? (await rest(`events?${mine}&at=lte.${enc(d.from)}&name=eq.answer&props->>q=in.(${need.map(enc).join(',')})&select=props`)).map(e => e.props) : [];
   const units = Object.keys(packs), states = units.length ? Object.fromEntries((await rest(`progress?${mine}&unit=in.(${units.join(',')})&select=unit,state`)).map(p => [p.unit, p.state])) : {};
+  const films = late.filter(e => e.name !== 'answer').map(e => e.props || {}), seen = films.length ? (await rest(`events?${mine}&at=lte.${enc(d.until)}&name=in.(video_complete,lesson_done)&props->>sec=in.(${films.map(p => enc(p.sec)).join(',')})&select=props`)).map(e => e.props) : [], known = [...early, ...of(events)], told = new Set();
+  const undo = (unit, k, id, v) => { const s = states[unit]; if (s && (s[k] || {})[id]) states[unit] = { ...s, [k]: { ...s[k], [id]: { ...s[k][id], ...v } } }; };
+  for (const p of films) if (!seen.some(x => x.unit === p.unit && x.sec === p.sec)) undo(p.unit, 'video', p.sec, { completed: false });
+  for (const p of of(late)) { const k = `${p.unit} ${p.q}`; if (p.apart || told.has(k)) continue; told.add(k); if (!before(known, p, p.unit)) undo(p.unit, 'items', p.q, { done: false }); }   // its first answer after the last minute decides
   const ids = today.filter(a => /^pc-/.test(a.unit)).map(a => a.unit.slice(3)), titles = ids.length ? Object.fromEntries((await rest(`pc_papers?id=in.(${ids.join(',')})&select=id,title`)).map(p => [p.id, p.title])) : {};
   const papers = today.map(a => { const u = part(a.unit), name = PAPERS.find(p => p[0].test(a.unit)); return u ? { code: u.code, n: u.n, t: ((packs[a.unit] || {}).unit || {}).title, pct: Number(a.pct), passed: a.passed } : { code: codeOf(a.unit, d.stage), t: titles[a.unit.slice(3)] || (name ? name[d.lang === 'vi' ? 1 : 2] : 'Camday'), pct: Number(a.pct) }; });
-  return { ...d, ...dayFacts({ events, states, papers, packs, passed: sat.filter(a => a.passed).map(a => a.unit), early }) };
+  return { ...d, ...dayFacts({ events, states, papers, packs, passed: sat.filter(a => a.passed && new Date(a.finalised_at) <= new Date(d.until)).map(a => a.unit), early }) };
 }
