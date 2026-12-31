@@ -199,10 +199,12 @@
  },
  "placementQuizAndReadingAloud": {
   "updated": "2026-12-31",
-  "status": "Codex, 30 Dec 2026: CD-09 to CD-13; repaired on staging on 31 Dec, waiting for Codex (coordination.md section 43). Production still has the old quiz and the old reading aloud",
-  "commits": {"CD-09, 10, 12, 13": "d282e059, 3490e49b, 17727bf9, 414e4911", "CD-11": "b26071aa, 4c9f6300"},
-  "code": "shared/study-core.js (quizSlots, quizPick, quizResult), placement() in web/app.js, readAloud() in web/tap.js, clear() in web/say.js",
-  "questionsOfTheQuiz": {"esl1": 551, "esl2": 580, "esl3": 295, "esl4": 248, "esl5": 234, "esl6": 322, "esl7": 421, "esl8": 363},
-  "open": "a real iPhone, iPad and Android phone for the reading aloud"
+  "status": "Codex, 31 Dec 2026: CD-QA-1231-STAGE, CD-QA-1231-R2 and three points of the placement sheet; repaired on staging on 31 Dec, waiting for Codex (coordination.md section 44). Production still has the old sign-up, the old quiz and the old reading aloud",
+  "owner": "31 Dec, 06:46: the questions of the entry quiz must not come again and again; they may be taken from the Practice of each Stage",
+  "commits": {"sign-up and results": "e669dd56, 08c0be2d", "quiz without repeats": "86a01ebd, 08c0be2d", "units, graphs, matching words": "1247bb33, 8df27779", "reading aloud, three drawings": "7b634101", "Unit Test at the end of a plan": "86a01ebd", "letter of the day": "c85e3a56", "marking of explanations": "cc27c8d1", "the round before": "d282e059, 3490e49b, b26071aa, 4c9f6300, 17727bf9, 414e4911"},
+  "code": "shared/study-core.js (quizSlots, quizDraw, quizResult), placement() and viewSignup() in web/app.js, readAloud() in web/tap.js, ask() in web/family.js, sittingUnit() in web/core.js, facts() in supabase/functions/mailer/day.js",
+  "questionsOfTheQuiz": {"science1-8": [434, 450, 462, 515, 441, 468, 1533, 1167], "maths1-8": [505, 512, 728, 699, 667, 632, 1846, 1671], "esl1-8": [551, 579, 347, 309, 339, 341, 423, 357]},
+  "quizzesInARowWithoutAnOldQuestion": {"science1-8": [18, 15, 15, 23, 12, 15, 19, 17], "maths1-8": [5, 5, 14, 14, 12, 7, 19, 18], "esl1-8": [12, 11, 8, 7, 6, 6, 4, 3]},
+  "open": "a real iPhone, iPad and Android phone for the reading aloud and the graphs; more free recordings for English 7 and 8, if the quiz shall be taken more than three or four times"
  }
 }
