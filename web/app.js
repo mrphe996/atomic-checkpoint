@@ -56,13 +56,13 @@
   const tabRing = (w, ev) => { if (ev.key !== 'Tab') return; const l = [...w.querySelectorAll('a[href],button,input,select,textarea,summary,[tabindex]')].filter(x => !x.disabled && x.tabIndex >= 0 && x.getClientRects().length), at = l.indexOf(document.activeElement);
     if (l.length && (ev.shiftKey ? at < 1 : at === l.length - 1)) { ev.preventDefault(); l[ev.shiftKey ? l.length - 1 : 0].focus(); } };
   function modal(title, body, buttons, gone) {   // gone: told when the window closes, whatever closed it
-    const bg = el('div', { class: 'modal-bg', role: 'dialog', 'aria-modal': 'true', 'aria-label': title });
-    const close = () => { bg.remove(); if (gone) gone(); };
+    const was = document.activeElement, bg = el('div', { class: 'modal-bg', role: 'dialog', tabindex: '-1', 'aria-modal': 'true', 'aria-label': title });   // tabindex: a click on its words keeps the keys in the window, or Escape was dead (WINDOW-KEYS-01)
+    const close = () => { bg.remove(); if (gone) gone(); if (document.activeElement === document.body && was && was.isConnected) was.focus({ preventScroll: true }); };   // back to what opened it, unless the answer has moved the focus
     const box = el('div', { class: 'modal' }, el('button', { type: 'button', class: 'mclose', 'aria-label': 'Close', onclick: close }, AtomicIcons.ic('x', { plain: true, size: 18 })), el('h3', {}, title), typeof body === 'string' ? el('p', {}, body) : body,
       el('div', { class: 'btnrow end' }, ...buttons.map(b => el('button', { class: 'btn small ' + (b.cls || ''), type: 'button', onclick: async ev => { const btn = ev.currentTarget; btn.disabled = true; let keep; try { keep = b.on && await b.on(); } finally { btn.disabled = false; } if (keep !== true) close(); } }, b.t))));
     bg.append(box); document.body.append(bg); const f = box.querySelector('button.primary') || box.querySelector('button'); f && f.focus({ preventScroll: true });   // a long window opens at its start, not at its last button
-    bg.addEventListener('keydown', e => { if (e.key === 'Escape') close(); else tabRing(bg, e); }); bg.addEventListener('click', e => { if (e.target === bg && !box.style.pointerEvents) close(); });
-    box.style.pointerEvents = 'none'; setTimeout(() => { box.style.pointerEvents = ''; }, 400);   // the second tap of a hurried finger is no answer to the window that opens under it; the keyboard may answer at once (MIC-TAP-01)
+    bg.addEventListener('keydown', e => { if (e.key === 'Escape') close(); else if (e.repeat && e.key === 'Enter' && e.target.matches('button')) e.preventDefault(); else tabRing(bg, e); }); bg.addEventListener('click', e => { if (e.target === bg && !box.style.pointerEvents) close(); });
+    box.style.pointerEvents = 'none'; setTimeout(() => { box.style.pointerEvents = ''; }, 400);   // the second tap of a hurried finger is no answer to the window that opens under it; the keyboard may answer at once, but not with a key that is still held (MIC-TAP-01)
     return close;
   }
   // ---- interface languages (Vietnamese, Arabic, Hindi, Chinese): web/i18n/<lang>.json, made by tools/i18n_public.py from tools/i18n/*.py
@@ -1703,7 +1703,7 @@
       el('p', { class: 'muted small', style: 'margin:6px 0 0' }, 'Your browser turns your voice into text. Camday does not record or keep your voice. Do not share your full name, address or school.'));
     m.append(room);
     const bubble = (who, text, fix) => { const b = el('div', { class: 'spb ' + who }, el('small', {}, who === 'a' ? partner() : st.alias || 'You'), el('p', { 'data-notr': '' }, text),
-      who === 'a' ? el('button', { type: 'button', class: 'sphear', 'aria-label': 'Hear it again', onclick: () => QE.speak(text) }, 'Hear again') : null);
+      who === 'a' ? el('button', { type: 'button', class: 'sphear', 'aria-label': 'Hear it again', onclick: () => { drop(); QE.speak(text); } }, 'Hear again') : null);
       chat.append(b); if (fix) chat.append(el('div', { class: 'spfix' }, el('b', {}, 'A better way to say it: '), en('span', {}, fix.better))); chat.scrollTop = chat.scrollHeight; return b; };
     const typing = () => { const t = el('div', { class: 'spb a wait' }, el('small', {}, partner()), el('p', {}, '…')); chat.append(t); chat.scrollTop = chat.scrollHeight; return t; };
     const setBusy = on => { T.busy = on; send.disabled = on; input.disabled = on; if (mic) mic.disabled = on; };
@@ -1737,17 +1737,17 @@
     // whoever has left the room is not heard any more, and no answer sounds on the next page; a hidden tab ends the listening, half a sentence is not sent (SPEAK-LEAVE-01)
     let drop = () => { }; const hide = () => { if (document.hidden) drop(); };
     document.addEventListener('visibilitychange', hide); window.addEventListener('hashchange', () => { document.removeEventListener('visibilitychange', hide); T.over = true; drop(); }, { once: true });
-    if (mic) { let rec = null, on = false;
-      const stop = () => { on = false; mic.classList.remove('on'); mic.setAttribute('aria-pressed', 'false'); try { rec && rec.stop(); } catch (e) { } };
-      mic.addEventListener('click', () => { if (on) return stop();
+    if (mic) { let rec = null, on = false, since = 0; const ready = status.textContent;
+      const stop = () => { if (on) status.textContent = ready; on = false; mic.classList.remove('on'); mic.setAttribute('aria-pressed', 'false'); try { rec && rec.stop(); } catch (e) { } };   // nobody listens any more, so the line does not say it either (SPEAK-LEAVE-02)
+      mic.addEventListener('click', () => { if (on) { if (Date.now() - since > 400) stop(); return; }   // two quick taps are one, as at the other microphones (MIC-TAP-02)
         try { window.speechSynthesis && window.speechSynthesis.cancel(); rec = new SR(); rec.lang = 'en-GB'; rec.interimResults = true; rec.maxAlternatives = 1;
           let fin = '';
           rec.onresult = ev => { let txt = ''; for (let i = 0; i < ev.results.length; i++) { txt += ev.results[i][0].transcript; if (ev.results[i].isFinal) fin = txt; } input.value = txt; };
-          rec.onerror = ev => { status.textContent = ev.error === 'not-allowed' ? 'The microphone is blocked. Allow it in your browser, or type your answer.' : 'I could not hear you. Try again, or type your answer.'; stop(); };
+          rec.onerror = ev => { stop(); status.textContent = ev.error === 'not-allowed' ? 'The microphone is blocked. Allow it in your browser, or type your answer.' : 'I could not hear you. Try again, or type your answer.'; };
           rec.onend = () => { const v = (fin || input.value).trim(); stop(); if (v) say(v); };
-          rec.start(); on = true; mic.classList.add('on'); mic.setAttribute('aria-pressed', 'true'); status.textContent = 'Listening… speak now, then tap the microphone to stop.';
+          rec.start(); on = true; since = Date.now(); mic.classList.add('on'); mic.setAttribute('aria-pressed', 'true'); status.textContent = 'Listening… speak now, then tap the microphone to stop.';
         } catch (e) { status.textContent = 'The microphone did not start. Type your answer instead.'; } });
-      drop = () => { if (rec) rec.onend = rec.onerror = null; stop(); }; }
+      drop = () => { if (!on) return; rec.onend = rec.onerror = rec.onresult = null; stop(); input.value = ''; }; }   // what was begun goes with the turn, or the next try would send it
     drawHead(); setBusy(true); const w0 = typing();
     ask(false).then(r => { w0.remove(); tutorSay(r || script('')); setBusy(false); });
   }
@@ -4408,10 +4408,12 @@
   // A sign-up lives through a reload and a change of language in its tab: what was typed, the stage, the quizzes. It is written down when the page goes and taken out again by the next one (PLACE-KEEP-01).
   // Never the password, the code or what the code opened; and nothing at all of a child who came alone
   const TYPED = { suName: 'name', suEmail: 'email', suChild: 'child', suYear: 'birthYear', suGrade: 'grade', suSchool: 'school', suParent: 'parentEmail' };
-  try { const was = JSON.parse(sessionStorage.getItem('camday.signup')); if (was && was.step && location.hash === '#signup') UI.su = was; } catch (x) { }
+  // Only a reload takes it: whoever comes back to the tab from another site, or types the address again, may be somebody else (PLACE-KEEP-02)
+  try { const was = JSON.parse(sessionStorage.getItem('camday.signup')); if (was && was.step && location.hash === '#signup' && (performance.getEntriesByType('navigation')[0] || {}).type === 'reload') UI.su = was; } catch (x) { }
   addEventListener('pageshow', () => { try { sessionStorage.removeItem('camday.signup'); } catch (x) { } });
   addEventListener('pagehide', () => { const F = UI.su; if (!F || !F.who || F.who === 'child' || location.hash !== '#signup') return; for (const id of Object.keys(TYPED)) { const x = document.getElementById(id); if (x) F[TYPED[id]] = x.value; }
     try { sessionStorage.setItem('camday.signup', JSON.stringify({ ...F, password: undefined, ticket: undefined, ticketFor: undefined, asking: false })); } catch (x) { } });
+  addEventListener('hashchange', () => { if (UI.su && location.hash !== '#signup') UI.su.password = ''; });   // left for another page: the next one who opens the sign-up does not find the password in it (PLACE-KEEP-03)
   // again: the course of an older English quiz that a learner takes once more from the dashboard (#quiz-28). Only the quiz's own box stands there then, and the stage stays as it is
   function viewSignup(again) {
     const m = $main(); const e = errBox(); const F = again ? { step: 3, again, stage: again % 10 + 1, pl: { from: again % 10 + 1, phase: 'offer' } } : UI.su = UI.su || { step: 1 };
@@ -4450,7 +4452,7 @@
       if (inBox) {
         const total = P.qs ? P.qs.length : 0, prog = P.phase === 'test' ? Math.round(P.i / total * 100) : P.phase === 'load' ? 0 : 100;
         // answers that have no result yet: it asks first, and the way back into the quiz has the focus
-        closeQuiz = () => { const from = document.activeElement; if (/^(test|few)$/.test(P.phase) && Object.values(P.ans).some(said)) modal('Leave the quiz?', 'Your answers so far will not be kept. You can take this quiz again later, or skip it.', [{ t: 'Keep going', cls: 'primary' }, { t: 'Leave the quiz', cls: 'ghost', on: quit }], () => from.isConnected && from.focus({ preventScroll: true })); else quit(); };
+        closeQuiz = () => { if (/^(test|few)$/.test(P.phase) && Object.values(P.ans).some(said)) modal('Leave the quiz?', 'Your answers so far will not be kept. You can take this quiz again later, or skip it.', [{ t: 'Keep going', cls: 'primary' }, { t: 'Leave the quiz', cls: 'ghost', on: quit }]); else quit(); };
         const close = el('button', { class: 'plbox-x', type: 'button', id: 'plClose', 'aria-label': 'Close the quiz', title: 'Close the quiz', onclick: closeQuiz }, AtomicIcons.ic('x', { plain: true, size: 18 }));
         T = el('div', { class: 'plbox-body' });
         const box = el('div', { class: 'plbox', role: 'dialog', tabindex: '-1', 'aria-modal': 'true', 'aria-label': `${SUBJ_NAME(P.k)} quiz` },
@@ -4534,9 +4536,11 @@
       }
       async function start(k) {
         P.k = k; P.phase = 'load'; P.err = false; const run = mine = P.run = (P.run || 0) + 1; visit(k); draw();
-        // twelve seconds without any answer of the host: the quiz goes without its recordings, or the box says that it could not load (PLACE-LOAD-01)
-        const stop = new AbortController(), wait = () => setTimeout(() => stop.abort(), 12000); let late = wait();
-        const get = (f, o) => fetch(f, { signal: stop.signal, ...o }).then(r => { clearTimeout(late); late = wait(); return r; }), file = async n => { const r = await get(`content/${n}.json`); if (!r.ok) throw new Error('content'); return r.json(); };
+        // twelve seconds without anything from the host: the quiz goes without its recordings, or the box says that it could not load (PLACE-LOAD-01)
+        const stop = new AbortController(), wait = () => setTimeout(() => stop.abort(), 12000); let late = wait(); const came = x => { clearTimeout(late); late = wait(); return x; };
+        const get = (f, o) => fetch(f, { signal: stop.signal, ...o }).then(came), file = async n => { const r = await get(`content/${n}.json`); if (!r.ok) throw new Error('content');
+          // on a slow line all answers begin at once and their data take long: every piece of them starts the twelve seconds again (PLACE-LOAD-02)
+          const data = r.body.getReader(), text = new TextDecoder(); let s = ''; for (;;) { const { done, value } = came(await data.read()); if (done) return JSON.parse(s + text.decode()); s += text.decode(value, { stream: true }); } };
         try {
           const units = (await file('stage' + k)).units.filter(u => u.ready), mix = l => QE.shuffle(l, String(Math.random())), packs = await Promise.all(units.map(u => file(u.id)));
           const there = q => !q.listen || get(q.listen.audio, { method: 'HEAD' }).then(r => r.ok, () => false);   // a recording that is gone: the next question of its kind is asked instead
@@ -4605,6 +4609,7 @@
                 if (pe && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(pe)) { e.textContent = 'That parent email does not look right – check it or leave it empty.'; return; }
                 if (pe && pe.toLowerCase() === F.email.toLowerCase()) { e.textContent = 'The parent email must be different from your own.'; return; }
                 const sug = (SCHOOL_YEARS.find(([y]) => y === gr.value) || [0, 0])[1];
+                if (F.child && F.child !== child.value.trim() && Number(F.birthYear) !== Number(by.value)) Object.assign(F, { quiz: null, quizAt: null, own: false, agree: null });   // the sign-up goes on for another child: the results, the stage and the permissions of the first one stay behind; a corrected name keeps them (PLACE-CHILD-02)
                 Object.assign(F, { child: child.value.trim(), birthYear: Number(by.value), turned16: !parent, grade: gr.value, school: school.value.trim(), parentEmail: pe });
                 if (!F.own) F.stage = sug && open(sug).length ? sug : null; next(); })));   // it follows the year until the family taps a stage itself (PLACE-STAGE-01)
       } else if (F.step === 3) {
@@ -4894,7 +4899,7 @@
     if (window.Games) Games.stop();
     clearInterval(timer); const seq = ++renderSeq;
     let r = location.hash.slice(1) || (Core.S.me ? 'home' : 'welcome');   // a visitor who is not signed in starts on the introduction
-    if (window.Primary && !(Guard.on && r === Guard.route)) Primary.stop();   // leaving a page silences its recording (the exam room decides per question)
+    if (window.Primary && !(Guard.on && r === Guard.route)) { Primary.stop(); if (window.CamTap && r !== 'signup') CamTap.visit(0); }   // leaving a page silences its recording (the exam room decides per question), and the guide has the voice of the learner's own course again, also when the quiz was left by a link (PLACE-VOICE-01)
     if (Guard.on && r !== Guard.route) { if (Core.cur()) { location.replace('#' + Guard.route); leave('navigate'); return; } guardOff(); }   // Back / links are closed during an exam; a learner who has been signed out is let go, here and in the practice room (KICK-ROOM-01)
     if (Focus.on && r !== Focus.route) {   // leaving an unfinished room (Back button, a link): stay, and ask first
       if (Core.cur() && Focus.left() > 0 && r !== 'signup') { history.replaceState(null, '', '#' + Focus.route); confirmLeave(r); return; }   // a visitor who wants an account goes straight there: the answers come along

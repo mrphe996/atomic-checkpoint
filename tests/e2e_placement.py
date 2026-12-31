@@ -12,9 +12,10 @@ def to_stage(pg, email, stage, w=1200):
     account(pg, 'Linh Pham', email); pg.wait_for_selector('#suYear')
     pg.select_option('#suYear', index=3); pg.select_option('#suGrade', index=3); pg.fill('#suSchool', 'Test School'); pg.click('#suNext2'); pg.wait_for_selector('.su-stage')
     pg.click(f'.su-stage[data-stage="{stage}"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,#suTerms')
-def word(pg):   # a listening card of English 1 and 2 is answered when its word has begun to sound: before that it asks nothing yet
-    if pg.evaluate("__Q[document.querySelector('.pl-q').dataset.qid].tap.part") != 'listen': return
-    pg.evaluate("(() => { window.__w = 0; const P = HTMLMediaElement.prototype, p = window.__play = window.__play || P.play; P.play = function () { if (!/listen-and-tap|hello/.test(this.src)) this.addEventListener('playing', () => { __w = 1; }, { once: true }); return p.apply(this, arguments); }; })()"); pg.wait_for_function('window.__w', timeout=15000); pg.wait_for_timeout(60)
+def word(pg):   # a listening card of English 1 and 2 is answered when its own word has begun to sound: before that it asks nothing yet. One player says everything: a listener left on it by a recording that was cut short must not take the guide of the next card for the word
+    say = pg.evaluate("(q => (q.tap.part === 'listen' ? q.tap.say : ''))(__Q[document.querySelector('.pl-q').dataset.qid])")
+    if not say: return
+    pg.evaluate("own => { window.__w = 0; const P = HTMLMediaElement.prototype, p = window.__play = window.__play || P.play; P.play = function () { const s = this.src; if (s.endsWith(own)) this.addEventListener('playing', () => { if (this.src === s) __w = 1; }, { once: true }); return p.apply(this, arguments); }; }", '/' + re.sub('[^a-z]+', '-', re.sub('[‘’“”]', '', say.lower())).strip('-') + '.mp3'); pg.wait_for_function('window.__w', timeout=15000); pg.wait_for_timeout(60)
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(reduced_motion='reduce'); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
@@ -307,6 +308,23 @@ with sync_playwright() as p:
     press(); reach(4); press(); pg.wait_for_timeout(700); quiet = pg.evaluate('Primary.current()') is None and 'Listen' in pg.inner_text('.plbox .lstn-play'); press(); pg.wait_for_function("document.querySelector('.plbox .lstn-time').textContent", timeout=9000); on = clock()
     pg.click('#plNext'); press(); pg.wait_for_function("document.querySelector('.plbox .lstn-time').textContent", timeout=9000); other = clock(); pg.click('#plBack'); press(); pg.wait_for_function("document.querySelector('.plbox .lstn-time').textContent", timeout=9000); again = clock()
     ok(quiet and on >= 4 and other <= 1 and again <= 1, f'Q55 Pause at 4 s and "Listen": it goes on at {on} s; the next question at {other} s, and back at the first one at {again} s')
+    reach(4); press(); pg.evaluate("() => [true, false].forEach(h => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => h }); document.dispatchEvent(new Event('visibilitychange')); })"); press(); pg.wait_for_function("document.querySelector('.plbox .lstn-time').textContent", timeout=9000); on = clock()
+    ok(on >= 4, f'Q58 Paused at 4 s, then the screen goes off and on: "Listen" goes on at {on} s (LISTEN-PAUSE-02)')
+
+    # the quiz left by a link, not by its X: the guide of the next page has the voice of its own course again (PLACE-VOICE-01)
+    to_stage(pg, 'pl23@example.com', 6, 390); ask(pg); start_quiz(pg, 5); pg.evaluate("location.hash = '#help'"); pg.wait_for_timeout(700); pg.evaluate("Core.switchStage(22)"); pg.wait_for_timeout(500)
+    pg.evaluate("(() => { window.__src = ''; const p = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { __src = this.src; return p.apply(this, arguments); }; CamTap.say('Listen, and say it.'); })()"); pg.wait_for_timeout(300); said = pg.evaluate('__src')
+    ok('/practice/s22/' in said, f'Q59 A quiz of Science 5 left by a link: the guide of English 2 speaks afterwards ({said[-32:]!r})')
+
+    # a slow line: every answer begins at once and its data take long. Each piece starts the twelve seconds again; a line that stops in the middle still ends in the message (PLACE-LOAD-02)
+    to_stage(pg, 'pl24@example.com', 9, 390); ask(pg); pg.evaluate("""() => { const f = window.fetch; window.__cut = false; window.fetch = async (u, o) => { const r = await f(u, o); if (!/stage28-unit/.test(u)) return r; const b = new Uint8Array(await r.arrayBuffer()); let i = 0;
+      return new Response(new ReadableStream({ async pull(c) { await new Promise((go, no) => { o.signal.addEventListener('abort', () => no(o.signal.reason)); if (!i || !__cut) setTimeout(go, i ? 4000 : 0); }); c.enqueue(b.slice(i, i += Math.ceil(b.length / 5))); if (i >= b.length) c.close(); } })); }; }"""); end = []
+    for cut in (False, True):
+        pg.evaluate('c => { __cut = c; }', cut); pg.click('[data-pl="28"]')
+        try: pg.wait_for_selector('#plNext,#plTry', timeout=25000)
+        except Exception: pass
+        end.append('the quiz' if pg.query_selector('#plNext') else box()[:80]); leave(pg)
+    ok(end[0] == 'the quiz' and 'could not load' in end[1],f'Q60 The questions come in five pieces, four seconds apart: the quiz begins; they stop after the first piece: the box says so {end}')
 
     # a browser that keeps nothing (its store is full or shut): the quiz taken again still asks others, as long as the page is open (PLACE-OLD-01)
     to_stage(pg, 'pl21@example.com', 9, 390); ask(pg); pg.evaluate("(() => { const p = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k === 'camday.quizold') throw new DOMException('full', 'QuotaExceededError'); return p.call(this, k, v); }; localStorage.removeItem('camday.quizold'); })()"); met = []

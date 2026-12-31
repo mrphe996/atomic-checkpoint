@@ -154,7 +154,7 @@
     const NO_EAR = { 'not-allowed': 'The microphone is switched off for this site.', 'audio-capture': 'No microphone was found.', network: 'Speech checking needs the internet.', timeout: 'Speech checking does not answer.' };
     const ownWord = why => { state(why, ' ', 'Say it aloud, then tap the star.'); host.querySelector('.tp-star').hidden = false; };
     async function readAloud() {
-      if (ear) { state('Checking…'); return Primary.hearStop(); }   // the second tap: what was said so far counts
+      if (ear) return Primary.hearStop();   // the second tap: what was said so far counts
       if (busy) return; busy = ear = true; const b = host.querySelector('.tp-mic'), star = host.querySelector('.tp-star'), q = Q(), t = q.tap || {}, words = t.show.split(/\s+/), my = ++turn, only = !checks; hush(); state('Get ready');   // the browser may ask about the microphone first, and starts to listen a moment after the tap
       const h = await Primary.hear(only ? 4000 : Math.max(4000, words.length * 900 + 2500), on => { b.classList.toggle('on', on); state(on ? 'Listening… say it, then tap again.' : 'Checking…'); }, only ? 'only' : !noRecorder);   // short phrases: 4 s is enough
       if (my !== turn) return; ear = busy = false; b.classList.remove('on'); state(); if (h.err === 'cut') return;
@@ -237,8 +237,11 @@
     function watch() {
       stop(); const ov = document.createElement('div'); ov.className = 'tp-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Grammar video');
       ov.innerHTML = btn('tp-x', 'Close the video', I.x); const v = o.gram.video(); ov.append(v); host.closest('.tp-room').append(ov);
-      ov.querySelector('.tp-x').onclick = () => { const vid = ov.querySelector('video'); if (vid) vid.pause(); ov.remove(); };
-      const vid = ov.querySelector('video'); if (vid) vid.play().catch(() => { });
+      const was = document.activeElement, x = ov.querySelector('.tp-x'), vid = ov.querySelector('video'); if (vid) vid.play().catch(() => { });
+      x.onclick = () => { if (vid) vid.pause(); ov.remove(); was.focus({ preventScroll: true }); };
+      // the keyboard as in every window: the focus is in it and stays in it, Escape closes it, then the focus is back on the button (WINDOW-KEYS-01)
+      const keys = () => { if (ov.isConnected && !ov.contains(document.activeElement)) x.focus({ preventScroll: true }); };
+      keys(); ov.addEventListener('focusout', () => setTimeout(keys)); ov.onkeydown = e => { if (e.key === 'Escape') x.click(); };
     }
     function pointAt(el) {
       dropHand(); const r = el.getBoundingClientRect(), s = room().querySelector('.spk').getBoundingClientRect();

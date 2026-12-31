@@ -19,7 +19,7 @@
   }
   // resolves true: the recording has started; false: it did not, and the caller shows why (A.missed); null: the learner has moved on. words: the voice of the device reads them instead (NO-SOUND-01)
   function play(src, rate = 1, words) {
-    const t = ++want; if (playing) { try { playing.pause(); } catch (e) { } }
+    A.hearStop('abort'); const t = ++want; if (playing) { try { playing.pause(); } catch (e) { } }   // no recording plays into an open microphone, whatever starts it: a card of the words, "Listen" (MIC-SOUND-01)
     const go = () => { held = null; playing = box; box.playbackRate = rate; return box.play().then(() => true, () => false); };   // after a pause: from there (LISTEN-PAUSE-01)
     const on = held === src ? go() : /^cup:/.test(src) ? window.Backend.audioUrl(src.slice(4)).then(u => t === want && start(u, rate, src), () => false) : start(src, rate, src);   // licensed audio: not started if the learner moved on while it loaded
     const read = () => { if (!words) return false; tell(src, 'play'); return window.QE.speak(words); };
@@ -31,7 +31,7 @@
   A.play = play; A.stop = () => { A.hearStop('abort'); stop(); };   // the microphone, too: whoever has left the card, the page or the tab is not heard any more (MIC-LEAVE-01)
   A.pause = () => { const a = playing; A.stop(); if (a && a.currentTime > 0 && !a.ended) held = a.key; };
   A.current = () => (playing && !playing.paused ? playing.key : null);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) A.stop(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { const h = held; A.stop(); held = h; } });   // what was paused goes on from there, also when the screen went off meanwhile (LISTEN-PAUSE-02)
   window.addEventListener('pagehide', A.stop);
   A.audioBar = function (src, slow) { return window.QE.listenDeck({ key: src, play: r => play(src, r), note: 'Listen as many times as you like.' }); };
 
@@ -63,7 +63,8 @@
     A.stop(); let r, own, alts = [], done = false, tm; const off = how => { try { r[how](); } catch (e) { } };
     const fin = async x => { if (done) return; done = true; ear = null; tell = () => { }; clearTimeout(tm); const url = own && await own(x && x.err === 'cut'); res({ alts, url, ...x }); };
     const limit = t => { clearTimeout(tm); tm = setTimeout(() => { if (!r) return fin(); off('stop'); tm = setTimeout(() => { fin({ err: 'timeout' }); off('abort'); }, 3000); }, t); };
-    ear = { stop: () => (r || own ? limit(0) : ear.abort()), abort: () => { fin({ alts: [], err: 'cut' }); off('abort'); } };
+    // the second of two quick taps is no second tap: it ended the turn that had just begun (MIC-TAP-02)
+    const since = Date.now(); ear = { stop: () => { if (Date.now() - since < 400) return; tell(false); if (r || own) limit(0); else ear.abort(); }, abort: () => { fin({ alts: [], err: 'cut' }); off('abort'); } };
     if (!await CamMic.ask()) return fin({ err: 'not-allowed' });
     if (keep && !done) try { own = await tape(); } catch (e) { if (keep === 'only') fin({ err: { NotAllowedError: 'not-allowed', NotFoundError: 'audio-capture' }[e.name] || 'start' }); }
     if (done) return own && own(true);   // the yes of the browser came after the learner had left
@@ -82,8 +83,7 @@
     const head = el('div', { class: 'qhead' }, el('span', { class: 'tag t-say' }, '🎤 Say the word'), el('span', { class: 'tag d-' + q.diff }, window.QE.DIFF[q.diff] || q.diff), !o.nested && window.QE.showIds ? el('code', {}, q.id + ' · ' + q.obj) : null);   // codes only when the author's view asks for them, as in qengine.js
     host.append(head, el('p', { class: 'qp' }, q.prompt));
     const card = en('div', { class: 'saycard' }, el('span', { class: 'sayemo', 'aria-hidden': 'true' }, q.emoji || '🔤'), el('b', { class: 'sayword' }, q.word), q.meaning ? el('span', { class: 'muted' }, q.meaning) : null);
-    const model = rate => { A.stop(); play(q.audio, rate, q.word); };   // nor does the microphone hear the recording and take it for the learner
-    const hear = el('div', { class: 'audiobar' }, el('button', { type: 'button', class: 'btn small listen', onclick: () => model(1) }, '🔊 Hear it'), el('button', { type: 'button', class: 'btn small ghost', onclick: () => model(0.75) }, '🐢 Slowly'));
+    const hear = el('div', { class: 'audiobar' }, el('button', { type: 'button', class: 'btn small listen', onclick: () => play(q.audio, 1, q.word) }, '🔊 Hear it'), el('button', { type: 'button', class: 'btn small ghost', onclick: () => play(q.audio, 0.75, q.word) }, '🐢 Slowly'));
     const mic = el('button', { type: 'button', class: 'micbtn', 'aria-label': 'Tap and say the word' }, el('span', { class: 'mi', 'aria-hidden': 'true' }, '🎤'), el('span', { class: 'ml' }, 'Tap, then say the word'));
     const tries = el('div', { class: 'saytries', 'aria-hidden': 'true' });
     const fb = el('div', { class: 'fb', 'aria-live': 'polite' }); const typed = el('div');

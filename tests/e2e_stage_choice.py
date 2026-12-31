@@ -118,6 +118,17 @@ with sync_playwright() as p:
     opened(); pg.click('#whoParent'); pg.fill('#suName', 'Linh Pham'); pg.evaluate("location.hash = 'home'"); pg.wait_for_selector('#lpSel'); pg.reload(); pg.wait_for_selector('#lpSel'); pg.evaluate("location.hash = 'signup'"); pg.wait_for_selector('#whoParent'); gone = pg.query_selector('#suName') is None and seen() == ''
     opened(); pg.click('#whoChild'); pg.reload(); pg.wait_for_selector('#whoChild'); child = pg.query_selector('.whocard.on') is None and seen() == ''
     ok(gone and child, f'T23 Nothing is kept when the sign-up was left, or when a child under 16 opened it {(gone, child)}')
+    # only a reload gives back what was typed. After another site in the same tab, by Back or with the address typed again, the next user of the computer finds an empty sign-up (PLACE-KEEP-02)
+    opened(); account(pg, 'Linh Pham', 'keep3@example.com', 'parent'); pg.fill('#suChild', 'An'); ways = []
+    for way in (pg.go_back, lambda: pg.goto(BASE + '#signup')): pg.goto(BASE + 'preview/unit03.html'); way(); pg.wait_for_selector('#whoParent,#suChild'); ways.append(has('#suChild', '#suName', '#suEmail'))
+    ok(ways == [[None] * 3] * 2, f'T26 Another site, then Back or the address again: nothing of the family stands there {ways}')
+    # inside the site the password goes as soon as the sign-up is left; the rest stays, and typed again it is enough (PLACE-KEEP-03)
+    opened(); account(pg, 'Linh Pham', 'keep4@example.com', 'parent'); pg.evaluate("location.hash = 'help'"); pg.wait_for_timeout(500); pg.evaluate("location.hash = 'signup'"); pg.wait_for_selector('#suYear'); pg.click('.signup .gback'); one = has('#suName', '#suEmail', '#suPw'); pg.fill('#suPw', 'password123'); pg.click('#suNext1'); pg.wait_for_selector('#suYear')
+    ok(one == ['Linh Pham', 'keep4@example.com', ''], f'T27 Left for another page and opened again: name and address are there, the password is not {one}')
+    # a sign-up begun for one child that goes on for another: with another name and another year of birth the quiz of the first one stays behind; a corrected name keeps it (PLACE-CHILD-02)
+    def child2(name, i): [pg.click('.signup .gback') for _ in range(4) if not pg.query_selector('#suChild')]; pg.fill('#suChild', name); pg.select_option('#suYear', index=i); pg.click('#suNext2'); pg.wait_for_selector('.su-stage'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip'); return pg.inner_text('.signup h1')
+    pg.fill('#suChild', 'An'); pg.select_option('#suYear', index=5); year(pg, Y9); pg.click('#suNext3'); pg.wait_for_selector('#plSkip'); run_quiz(pg, 28, lambda i: i % 3 > 0); pg.click('#plGo'); pg.wait_for_selector('#suTerms'); one, two = child2('Anh', 5), child2('Binh', 6)
+    ok(one == 'Your quiz results' and two == 'Check your Stage 8 first?' and not pg.evaluate("(AtomicApp.UI.su.quizAt || []).length"), f'T28 An has a quiz: called Anh the result stays, with the name and the year of Binh it does not {(one, two)}')
     opened(); account(pg, 'Linh Pham', 'keep2@example.com'); pg.select_option('#suYear', index=5); year(pg, Y9); stage(pg, 2); ask(pg, "q => (q.tap || {}).part === 'listen' && q.id"); start_quiz(pg, 21); heard = []; pg.on('request', lambda r: heard.append(r.url) if '/media/practice/' in r.url else None)
     pg.reload(); pg.wait_for_timeout(4000); ok(any('/practice/s21/' in x for x in heard), f'T24 A quiz of English 1 loaded again still has the voice of its guide {heard[:2]}')
     ok(not errs, 'T15 No page errors ' + '; '.join(errs[:3])); b.close()

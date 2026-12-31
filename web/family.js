@@ -203,8 +203,8 @@
     }
     const micOff = () => toast(t2('Micro đang tắt. Bật ở Cài đặt → Quyền dữ liệu của con.', 'The microphone is off. Switch it on in Settings → Your child’s data choices.'));
     // a visitor's yes or no, in the words of the speaking card. Nothing is chosen in advance; a window closed without a choice is a no
-    const micAsk = () => new Promise(res => { const was = document.activeElement; modal('Before the microphone opens', el('div', {}, el('p', {}, 'Your browser turns the voice into text, so Google, Apple or Microsoft may receive the sound. Camday does not record or keep it. Under 16, ask a parent first.'), el('p', {}, 'Where you can hear yourself again, the sound stays on this device.')),
-      [{ t: 'Without the microphone', on: () => res(false) }, { t: 'A parent says yes, or I am 16 or over', on: () => res(true) }], () => { if (was && was.isConnected) was.focus({ preventScroll: true }); res(false); }); });
+    const micAsk = () => new Promise(res => modal('Before the microphone opens', el('div', {}, el('p', {}, 'Your browser turns the voice into text, so Google, Apple or Microsoft may receive the sound. Camday does not record or keep it. Under 16, ask a parent first.'), el('p', {}, 'Where you can hear yourself again, the sound stays on this device.')),
+      [{ t: 'Without the microphone', on: () => res(false) }, { t: 'A parent says yes, or I am 16 or over', on: () => res(true) }], () => res(false)));
 
     /* ---------- orders and contracts ---------- */
     const DAY = 864e5, day0 = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; }, TERMS = { '6m': ['6 tháng', '6 months'], '12m': ['1 năm, có Tutor Camday', '1 year, with Tutor Camday'] };

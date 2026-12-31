@@ -90,7 +90,7 @@ with sync_playwright() as p:
     ok(away == [] and g.evaluate(kept) == store, f'S25 Nothing is sent and nothing is kept, only the yes of this visit (problems: {away[:2]})')
 
     # ---- stopping ----
-    mount(g, six); g.evaluate("__hold = true; __heard = 'it drank'; __n.stop = __n.abort = 0"); g.click('.sy-mic'); ok(g.inner_text('.sy-mic') == 'Listening…', 'S26 It says that it listens'); shot(g, 'listening')
+    mount(g, six); g.evaluate("__hold = true; __heard = 'it drank'; __n.stop = __n.abort = 0"); g.evaluate("() => { const m = document.querySelector('.sy-mic'); m.click(); m.click(); }"); g.wait_for_timeout(450); ok(g.inner_text('.sy-mic') == 'Listening…' and g.evaluate('__n.stop') == 0, 'S26 It says that it listens, and the second of two quick taps does not end it (MIC-TAP-02)'); shot(g, 'listening')
     g.click('.sy-mic'); quiet(g); ok(g.evaluate('__n.stop') == 1 and '2 of 6 words clear' in out(g), 'S27 A second tap stops, and what was said so far counts')
     g.click('.sy-mic'); g.click('.sy-hear >> text=Hear it'); g.wait_for_function('Primary.current()', timeout=8000); ok(g.evaluate('__n.abort') == 1 and g.inner_text('.sy-mic') == 'Say it again' and g.evaluate('Primary.current()') == six[0]['audio'], 'S28 "Hear it" closes the microphone first, so that it does not hear the recording')
     g.click('.sy-mic'); ok(g.evaluate('Primary.current()') is None and g.evaluate('__n.start') > 0, 'S29 The microphone silences the recording'); g.evaluate('__card.stop()'); ok(g.evaluate('__n.abort') == 2 and g.query_selector('.sy-mic.on') is None and '2 of 6 words clear' in out(g), 'S30 stop() closes the microphone, a late answer changes nothing')
@@ -114,7 +114,7 @@ with sync_playwright() as p:
     for err, why in (('not-allowed', 'The microphone is switched off for this site.'), ('audio-capture', 'No microphone was found.'), ('network', 'Speech checking needs the internet.'), ('language-not-supported', 'Speech checking is not available here.')):
         mount(g, six); g.evaluate("e => { __err = e }", err); g.click('.sy-mic'); g.wait_for_selector('.sy form input'); ok(g.inner_text('.sy [role=alert]') == why and g.query_selector('.sy-swap') is not None and fits(g), f'T9 {err}: the reason and the typed way')
     type_(g, six[0]['text']); ok('6 of 6 words right' in out(g), 'T10 And there the card goes on')
-    mount(g, six); g.evaluate("__err = ''; __dead = true"); g.click('.sy-mic'); g.click('.sy-mic'); g.wait_for_function("!document.querySelector('.sy-mic.on')", timeout=6000); ok('No words were heard.' in out(g), 'T11 A recogniser that never answers is given up after the second tap'); g.context.close()
+    mount(g, six); g.evaluate("__err = ''; __dead = true"); g.click('.sy-mic'); g.wait_for_timeout(450); g.click('.sy-mic'); g.wait_for_function("!document.querySelector('.sy-mic.on')", timeout=6000); ok('No words were heard.' in out(g), 'T11 A recogniser that never answers is given up after the second tap'); g.context.close()
     g = page(js='delete window.SpeechRecognition; delete window.webkitSpeechRecognition;'); mount(g, six)
     ok('This browser cannot listen to speech' in out(g) and g.query_selector('.sy form input') is not None and g.query_selector('.sy-swap') is None and fits(g), 'T12 A browser without a recogniser starts with the typed way'); g.context.close()
 
