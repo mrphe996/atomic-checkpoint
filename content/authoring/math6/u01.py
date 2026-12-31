@@ -110,7 +110,7 @@ def r5(r):
 def r6(r):
     lo = r.randint(2, 9)
     vals = [round(lo + x / 100, 2) for x in r.sample(range(1, 99), 4)]
-    return GD(f"Does each number round to {lo} or {lo + 1} (nearest whole number)?", "Rounds to", [(fmt(v), str(int(v + 0.5))) for v in vals], o="O2")
+    return GD(f"Does each number round to {lo} or {lo + 1} (nearest whole number)?", "Rounds to", [(fmt(v), str(int(v + 0.5))) for v in vals], o="O2", extra=[str(lo), str(lo + 1)])
 def r7(r):
     p = round(r.uniform(1, 9), 2)
     return MC(f"Which is {fmt(p)} rounded to one decimal place?", f"{p + 1e-9:.1f}", [f"{p:.2f}", str(int(p + 0.5)), f"{p - 0.1:.1f}" if f"{p - 0.1:.1f}" != f"{p + 1e-9:.1f}" else f"{p + 0.2:.1f}"], o="O2")

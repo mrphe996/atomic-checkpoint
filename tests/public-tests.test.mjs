@@ -75,3 +75,9 @@ test('a bar picture beside a multiplier does not show the change it asks for', (
     for (const k of ['A', 'B']) for (const q of T[k] || []) if (q.fig && q.fig.kind === 'bars' && /multipl\w+ (a value |an amount )?by [01]\.\d|is multiplied by/i.test(q.prompt)) { n++; if (q.fig.rows.some(r => r.segs.some(g => /^[−+-]/.test(g.t)))) bad.push(q.id); } }
   assert.ok(n >= 5, 'questions found: ' + n); assert.deepEqual(bad, []);
 });
+// three tables to sort had lost one of the choices that their question names (CLASS-ONE-01)
+test('every course: a table to sort offers two choices or more', () => {
+  let n = 0; const bad = [], walk = x => { if (Array.isArray(x)) return x.forEach(walk); if (!x || typeof x !== 'object') return; if (x.type === 'grid' && x.mode === 'classify') { n++; if (new Set(x.cols).size < 2) bad.push(x.id); } Object.values(x).forEach(walk); };
+  for (const f of fs.readdirSync(DIR).filter(f => /^stage\d+-unit\d+\.json$/.test(f))) walk(JSON.parse(fs.readFileSync(new URL(f, DIR), 'utf8')));
+  assert.ok(n > 500, 'tables found: ' + n); assert.deepEqual(bad, []);
+});
