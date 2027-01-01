@@ -101,7 +101,7 @@
     // practice only: a click when a pair (label on a diagram, match) is put right, a longer one for the last pair
     const pairSound = n => { let had = n(); return () => { const now = n(), all = now === pairAll(); if (now > had && window.Sfx) Sfx.play(all ? 'ghep-xong' : 'ghep'); had = now; }; };
     let pairAll = () => 0;
-    const api = { get: () => resp, lock() { host.classList.add('locked'); host.querySelectorAll('input,select,textarea,button.opt,button.chip,button.mv,button.cell,button.mleft,button.mchip,button.mkey,button.mktog,.numrow button').forEach(x => x.disabled = true); host.querySelectorAll('.pcard .pt[hidden]').forEach(x => { x.hidden = false; x.parentNode.setAttribute('aria-label', x.textContent); }); } };
+    const api = { get: () => resp, lock() { host.classList.add('locked'); host.querySelectorAll('input,select,textarea,button.opt,button.chip,button.mv,button.cell,button.mleft,button.mchip,button.mkey,button.mktog,.numrow button').forEach(x => x.disabled = true); host.querySelectorAll('.mqf').forEach(x => x.setAttribute('aria-readonly', 'true')); host.querySelectorAll('.pcard .pt[hidden]').forEach(x => { x.hidden = false; x.parentNode.setAttribute('aria-label', x.textContent); }); } };
     const W = el('div', { class: 'qbody' }); host.append(W);
     // shared context of a multi-part question (investigation text, diagram, results table) – shown above the question
     if (q.ctx || q.data) {
@@ -181,7 +181,7 @@
         labels.forEach(l => { const c = en('button', { class: 'chip', type: 'button', draggable: 'true', 'data-l': l }, l); c.onclick = () => { picked = picked === l ? null : l; redraw(); }; c.ondragstart = e => e.dataTransfer.setData('text/plain', l); pool.append(c); });
         W.append(el('p', { class: 'muted' }, 'Tap a label, then tap a number on the diagram (or drag and drop, or choose from the lists below).'), pool, box,
           el('div', { class: 'selgrid' }, ...keys.map((k, i) => el('label', {}, el('b', {}, (i + 1) + '. '), selects[k]))));
-        const lk = api.lock; api.lock = () => { lk(); svg.querySelectorAll('.spot').forEach(g => { const c = g.cloneNode(true); c.removeAttribute('tabindex'); c.style.pointerEvents = 'none'; g.replaceWith(c); }); };   // a copy hears no tap, key or drop: an answer that is done stays, also where the picture stands outside the card (CALM-LOCK-FIG-01)
+        const lk = api.lock; api.lock = () => { lk(); svg.querySelectorAll('.spot').forEach(g => { const c = g.cloneNode(true); ['tabindex', 'role', 'aria-label'].forEach(a => c.removeAttribute(a)); c.style.pointerEvents = 'none'; g.replaceWith(c); }); };   // a copy hears no tap, key or drop: an answer that is done stays, also where the picture stands outside the card (CALM-LOCK-FIG-01)
         api.markSpots = () => svg.querySelectorAll('.spot').forEach(g => g.classList.add(resp[g.dataset.k] === q.spots[g.dataset.k] ? 'ok' : 'bad'));
         redraw(); break;
       }

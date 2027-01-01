@@ -262,6 +262,13 @@
    "tests": "e2e_look, e2e_locked (a finished question keeps its answer, CALM-LOCK-FIG-01), e2e_unit79, e2e_calm_room, e2e_landing, e2e_day79, e2e_own79, e2e_tests79, e2e_parts79, e2e_pub, e2e_ux_exam, e2e_ux_play, e2e_ux_roles, e2e_ux_states",
    "notChecked": "Safari, real iPhone and iPad; Arabic, Hindi and Chinese by a native reader"
   },
+  "maths2Jan2027": {
+   "updated": "2027-01-02",
+   "status": "on staging with the sealed pack, waits for the owner's word for production",
+   "what": "section 69: 24 Unit Test questions and 5 Practice questions of Maths 4 and 6 to 9",
+   "tests": "maths_terms.test.mjs",
+   "release": "the whole answer pack of staging, then the page"
+  },
   "science1Jan2027": {
    "updated": "2027-01-02",
    "status": "on staging with the sealed pack (backup of 2027-01-01T16-31-49Z), waits for the owner's word for production",

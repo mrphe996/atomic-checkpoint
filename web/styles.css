@@ -785,7 +785,8 @@ table.grid.data caption { caption-side: top; text-align: left; font-weight: 700;
 .shortin:focus, .gap:focus { outline: 3px solid #F3BF69; border-color: #0149AF; }
 p.cloze { font-size: 18px; line-height: 2.4; white-space: pre-line; }
 .gap { font: inherit; width: 7.5em; padding: 4px 8px; margin: 0 4px; border: 0; border-bottom: 2px solid #0149AF; background: #FFF9EC; border-radius: 6px 6px 0 0; text-align: center; }
-.locked .shortin, .locked .gap { background: #F1F4F8; }
+.locked .shortin, .locked .gap, .locked .mqf { background: #F1F4F8; }
+.locked .mqf { cursor: default; }
 @media print { .qctx { background: none; border: 1.5px solid #333; } }
 /* maths answers */
 .mathin { font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 17px; }
