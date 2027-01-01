@@ -231,7 +231,7 @@
     function result(text, typed) {
       const c = paint(text, true, typed), n = right(c), miss = [...new Map(c.words.filter(x => !x.ok).map(x => [bare(x.w).toLowerCase(), x])).values()], good = pass ? enough(n, words.length) : !miss.length;
       if (pass && !typed) keep(had, c.words.map(x => x.ok));
-      out.replaceChildren(el('b', { class: good ? 'good' : '' }, `${n} of ${words.length} words right` + (pass ? ` · ${Math.floor(100 * n / words.length)}%` : '')), pass && !good ? el('p', {}, 'You need 90% to go on. ', typed ? 'Look at the red words and type them again.' : 'Say the red words again, or the whole sentence.') : '',
+      out.replaceChildren(el('b', { class: good ? 'good' : '' }, `${n} of ${words.length} words right` + (pass ? ` · ${Math.floor(100 * n / words.length)}%` : '')), pass && !good ? el('p', {}, 'You need 90% to go on. ', typed ? 'Look at the red words and type them again.' : `Say the red words again, or ${tries > 2 ? 'type the sentence below' : 'the whole sentence'}.`) : '',
         miss.length ? el('div', { class: 'ra-miss' }, ...miss.map(x => el('button', { type: 'button', class: 'btn', 'aria-label': `${bare(x.w)}: hear this word slowly`, 'data-tr': '', onclick: () => { hush(); QE.speak(bare(x.w)); } },
           art('volume', 22), el('span', english, ...x.parts.flatMap((p, i) => [i ? '·' : '', el('span', { class: p.ok ? 'ok' : 'no' }, p.t)]))))) : '');
       lay(mic && (pass ? !good : tries < 3 && miss.length) ? micB : '', hearB, pass && !good && (!mic || tries > 2) ? keys : '');
