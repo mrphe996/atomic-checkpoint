@@ -2,6 +2,12 @@
 create table public.test_starts (learner_id uuid not null references public.learners (id) on delete cascade, unit text not null, form text not null, started_at timestamptz not null default now(), primary key (learner_id, unit, form));
 grant all on public.test_starts to service_role;
 \ir ../../supabase/migrations/20261215001300_test_starts_expire.sql
+drop table public.attempts;
+\set init `sed -n '/^create table public.attempts/,/^);/p' "$HERE"/../../supabase/migrations/20261120000100_init.sql`
+:init
+\set more `grep '^alter table public.attempts add column' "$HERE"/../../supabase/migrations/20261120000900_exams_enrol.sql`
+:more
+grant all on public.attempts to service_role;
 \ir ../../supabase/migrations/20270101000300_sitting_papers.sql
 \ir ../../supabase/migrations/20270101000300_sitting_papers.sql
 \ir ../../supabase/migrations/20270101000400_open_sitting.sql
@@ -24,15 +30,23 @@ insert into public.test_starts (learner_id, unit, form) values (:kid, 'stage7-un
 select 'a new sitting does not get the questions of the old one', (select count(*) = 0 from public.test_papers) and (select count(*) = 1 from public.test_starts);
 -- the start of a sitting in one step (AB-SNAPSHOT-RACE-01)
 delete from public.test_starts;
-select 'nothing runs: a look starts nothing', public.open_sitting(:kid, 'u', 'A', '47 minutes', null) is null and (select count(*) = 0 from public.test_starts);
-select 'the first start gets its own questions back', public.open_sitting(:kid, 'u', 'A', '47 minutes', '["old"]')->'paper' = '["old"]';
+select 'nothing runs: a look starts nothing', public.open_sitting(:kid, 'u', 'A', '47 minutes', null, 0) is null and (select count(*) = 0 from public.test_starts);
+select 'the first start gets its own questions back', public.open_sitting(:kid, 'u', 'A', '47 minutes', '["old"]', 0)->'paper' = '["old"]';
 select 'the clock and the questions are written', (select count(*) = 1 from public.test_papers) and (select count(*) = 1 from public.test_starts);
-select 'a second one with other questions gets those of the first, and the same clock', public.open_sitting(:kid, 'u', 'A', '47 minutes', '["new"]') = (select jsonb_build_object('at', started_at, 'paper', '["old"]'::jsonb) from public.test_starts);
-update public.test_starts set started_at = now() - interval '46 minutes'; select 'the last minutes still belong to it', public.open_sitting(:kid, 'u', 'A', '47 minutes', '["new"]')->'paper' = '["old"]';
-update public.test_starts set started_at = now() - interval '48 minutes'; select 'its time is over: a look finds nothing', public.open_sitting(:kid, 'u', 'A', '47 minutes', null) is null;
-select 'late answers still find their questions', public.open_sitting(:kid, 'u', 'A', '1 day', null)->'paper' = '["old"]';
-select 'the next start is a new sitting: new clock, new questions', x->'paper' = '["new"]' and (x->>'at')::timestamptz > now() - interval '1 minute' from public.open_sitting(:kid, 'u', 'A', '47 minutes', '["new"]') x;
+select 'a second one with other questions gets those of the first, and the same clock', public.open_sitting(:kid, 'u', 'A', '47 minutes', '["new"]', 0) = (select jsonb_build_object('at', started_at, 'paper', '["old"]'::jsonb) from public.test_starts);
+update public.test_starts set started_at = now() - interval '46 minutes'; select 'the last minutes still belong to it', public.open_sitting(:kid, 'u', 'A', '47 minutes', '["new"]', 0)->'paper' = '["old"]';
+update public.test_starts set started_at = now() - interval '48 minutes'; select 'its time is over: a look finds nothing', public.open_sitting(:kid, 'u', 'A', '47 minutes', null, 0) is null;
+select 'late answers still find their questions', public.open_sitting(:kid, 'u', 'A', '1 day', null, 0)->'paper' = '["old"]';
+select 'the next start is a new sitting: new clock, new questions', x->'paper' = '["new"]' and (x->>'at')::timestamptz > now() - interval '1 minute' from public.open_sitting(:kid, 'u', 'A', '47 minutes', '["new"]', 0) x;
 insert into public.test_starts (learner_id, unit, form) values (:kid, 'u', 'B');
-select 'a clock from before this step has no questions, and none are put in its place', public.open_sitting(:kid, 'u', 'B', '47 minutes', '["new"]')->'paper' = 'null';
+select 'a clock from before this step has no questions, and none are put in its place', public.open_sitting(:kid, 'u', 'B', '47 minutes', '["new"]', 0)->'paper' = 'null';
+-- the hand-in: the clock goes and the marks come in one step, or neither (AB-RENEW-HANDIN-01)
+\set row 'jsonb_build_object(''learner_id'', :kid, ''unit'', ''u'', ''n'', 1, ''form'', ''A'', ''client_key'', ''k1'', ''answers'', ''{"q":"x"}''::jsonb, ''per'', ''{}''::jsonb, ''auto'', 24.5, ''score'', 24.5, ''pct'', 81.67, ''status'', ''final'', ''passed'', true, ''by_obj'', null, ''weak'', ''["O1","O2"]''::jsonb, ''remed'', ''[]''::jsonb, ''finalised_at'', now(), ''started_at'', now(), ''duration_s'', 61, ''overtime'', false, ''leaves'', 2, ''auto_submitted'', true)'
+select 'answers of another sitting: nothing is saved and the clock that runs stays', public.close_sitting(now() - interval '1 hour', :row) is null and (select count(*) = 0 from public.attempts) and (select count(*) = 1 from public.test_starts where unit = 'u' and form = 'A');
+select 'handed in: every field arrives, with a number and a date of its own', x->>'id' is not null and x->>'created_at' is not null and (x - 'id' - 'created_at' - 'finalised_at' - 'started_at' - 'marked_by') = (:row - 'finalised_at' - 'started_at') from public.close_sitting((select started_at from public.test_starts where unit = 'u' and form = 'A'), :row) x;
+select 'the clock and its questions are gone', (select count(*) = 0 from public.test_starts where unit = 'u' and form = 'A') and (select count(*) = 0 from public.test_papers where unit = 'u' and form = 'A') and (select count(*) = 1 from public.attempts);
+select 'a second hand-in of the same sitting finds no clock', public.close_sitting(now(), :row) is null and (select count(*) = 1 from public.attempts);
+select 'a start that was allowed before this paper came in does not begin', public.open_sitting(:kid, 'u', 'A', '47 minutes', '["new"]', 0) = '{"moved": true}' and (select count(*) = 0 from public.test_starts where unit = 'u' and form = 'A');
+select 'one that knows of it does', public.open_sitting(:kid, 'u', 'A', '47 minutes', '["new"]', 1)->'paper' = '["new"]';
 reset role;
-select 'nobody but the server starts or looks', bool_and(not has_function_privilege(r, 'public.open_sitting(uuid, text, text, interval, jsonb)', 'execute')) from unnest('{anon,authenticated}'::name[]) r;
+select 'nobody but the server starts, looks or hands in', bool_and(not has_function_privilege(r, f, 'execute')) from unnest('{anon,authenticated}'::name[]) r, unnest('{"public.open_sitting(uuid, text, text, interval, jsonb, int)","public.close_sitting(timestamptz, jsonb)"}'::text[]) f;

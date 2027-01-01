@@ -61,9 +61,9 @@ export async function gate(user, learner, learnerId, unit, form, pack, f, sent) 
 
 // The sitting that runs, { at, paper }: its clock and the questions it was opened with; null when there is none, or none that young. With a paper a new one begins when none runs, clock and questions in one step:
 // who comes second, from another device or page, gets the questions of the first (AB-SNAPSHOT-RACE-01). paper is null for a sitting from before 1 January 2027
-// the questions are kept as text: as data the database would put the fields of a picture in another order
-export async function sitting(learnerId, unit, form, seconds, f, paper = null) {
-  const s = await db('rpc/open_sitting', { method: 'POST', body: { p_learner: learnerId, p_unit: unit, p_form: form, p_run: seconds + ' seconds', p_paper: paper && JSON.stringify(paper) } }, f);
+// { moved: true }: a paper of this unit has come in since the gate saw seen of them (AB-RENEW-HANDIN-01). The questions are kept as text: as data the database would put the fields of a picture in another order
+export async function sitting(learnerId, unit, form, seconds, f, paper = null, seen = 0) {
+  const s = await db('rpc/open_sitting', { method: 'POST', body: { p_learner: learnerId, p_unit: unit, p_form: form, p_run: seconds + ' seconds', p_paper: paper && JSON.stringify(paper), p_n: seen } }, f);
   return s && { ...s, paper: typeof s.paper === 'string' ? JSON.parse(s.paper) : s.paper };
 }
 
@@ -76,9 +76,9 @@ export async function handle(req, f = fetch) {
   if (!answers || typeof answers !== 'object' || !clientKey || String(clientKey).length > 64) return [400, { error: 'bad_request' }];
   const learner = await ownsLearner(user.id, learnerId, f); if (!learner) return [403, { error: 'not_your_learner' }];
   let pack; try { pack = await loadPack(unit, f); } catch (e) { return [400, { error: 'unknown_unit' }]; }
-  const { no, prev, state } = await gate(user, learner, learnerId, unit, form, pack, f, rows => { const same = rows.find(r => r.client_key === clientKey);
+  const ask = () => gate(user, learner, learnerId, unit, form, pack, f, rows => { const same = rows.find(r => r.client_key === clientKey);
     return same && [200, { attempt: rowToAttempt(same), solutions: Rules.solutions(Rules.paperOf(pack.papers, same.form, same.per).filter(q => (same.per[q.id] || {}).v === Rules.readsAs(q))), duplicate: true }]; });
-  if (no) return no;
+  const { no, prev, state } = await ask(); if (no) return no;
 
   // exam-room timing: from the moment the paper was opened
   const limit = (pack.final ? pack.minutes : Rules.UNIT_MINUTES) * 60;
@@ -105,8 +105,8 @@ export async function handle(req, f = fetch) {
   const row = { learner_id: learnerId, unit, n: a.n, form, client_key: clientKey, answers: a.answers, per: a.per, auto: a.auto,
     score: a.score, pct: a.pct, status: a.status, passed: a.status === 'final' ? a.passed : null, by_obj: a.byObj || null, weak: a.weak || null, remed: a.remed || null,
     finalised_at: a.status === 'final' ? new Date().toISOString() : null, started_at: startedAt, duration_s: duration, overtime: duration > limit + Rules.GRACE_S, leaves, auto_submitted: autoSub };
-  const saved = await db('attempts', { method: 'POST', body: row, prefer: 'return=representation' }, f);
-  await db(`test_starts?learner_id=eq.${learnerId}&unit=eq.${unit}&form=eq.${form}&started_at=eq.${encodeURIComponent(startedAt)}`, { method: 'DELETE' }, f);   // this clock, not one that another device has started meanwhile
-  return [201, { attempt: rowToAttempt(saved[0]), solutions: Rules.solutions(paper) }];
+  // the clock goes and the marks come in one step. Not any more when the paper was handed in meanwhile, here or elsewhere (the same answers sent twice get the marks that stand), or opened anew on another device (AB-RENEW-HANDIN-01)
+  const saved = await db('rpc/close_sitting', { method: 'POST', body: { p_at: startedAt, p_row: row } }, f);
+  return saved ? [201, { attempt: rowToAttempt(saved), solutions: Rules.solutions(paper) }] : (await ask()).no || [409, { error: 'old_sitting' }];
 }
 

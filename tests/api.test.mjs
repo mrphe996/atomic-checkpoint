@@ -51,8 +51,11 @@ function fakeSupabase() {
     if (t === 'rpc/has_subscription') return json(200, T.subscriptions.some(s => s.parent_id === JSON.parse(opt.body).p_parent && ['active', 'trialing'].includes(s.status)));
     if (t === 'rpc/open_sitting') {   // as supabase/migrations/20270101000400_open_sitting.sql (tests/sql/sitting.sh)
       const b = JSON.parse(opt.body), key = { learner_id: b.p_learner, unit: b.p_unit, form: b.p_form }, is = x => Object.keys(key).every(k => x[k] === key[k]), runs = x => Date.now() - Date.parse(x.started_at) <= parseInt(b.p_run, 10) * 1000, was = T.test_starts.find(is);
+      if (b.p_paper && T.attempts.filter(x => x.learner_id === b.p_learner && x.unit === b.p_unit).length !== b.p_n) return json(200, { moved: true });
       if (b.p_paper && !(was && runs(was))) { T.test_starts = T.test_starts.filter(x => x !== was).concat({ ...key, started_at: new Date().toISOString() }); T.test_papers = T.test_papers.filter(x => !is(x)).concat({ ...key, paper: b.p_paper }); }
       const now = T.test_starts.find(is); return json(200, now && runs(now) ? { at: now.started_at, paper: (T.test_papers.find(is) || { paper: null }).paper } : null); }
+    if (t === 'rpc/close_sitting') { const { p_at: at, p_row: r } = JSON.parse(opt.body), is = x => ['learner_id', 'unit', 'form'].every(k => x[k] === r[k]); if (!T.test_starts.some(x => is(x) && x.started_at === at)) return json(200, null);
+      T.test_starts = T.test_starts.filter(x => !is(x)); T.test_papers = T.test_papers.filter(x => !is(x)); const row = { id: crypto.randomUUID(), created_at: new Date().toISOString(), ...r }; T.attempts.push(row); return json(200, row); }
     const rows = T[t]; if (!rows) return json(404, {});
     if (m === 'GET') { let r = rows.filter(x => match(x, u.searchParams)); if (u.searchParams.get('order') === 'n.asc') r = r.sort((a, b) => a.n - b.n); return json(200, r); }
     if (m === 'POST') { const b = JSON.parse(opt.body); const row = { id: crypto.randomUUID(), created_at: new Date().toISOString(), ...b };
@@ -220,15 +223,30 @@ test('exam room: a paper is marked on the questions it was opened with, whatever
     const { T, f } = fakeSupabase(); T.question_overrides = []; clearOverrides(); await start.handle(req('POST', 'tA', body), f); T.test_starts[0].started_at = new Date(Date.now() - 3 * 36e5).toISOString();
     T.question_overrides = [{ unit, question_id: one.id, hidden: false, key_patch: { ...one, prompt: 'Another question?' } }]; clearOverrides(); await start.handle(req('POST', 'tA', body), f);
     assert.deepEqual(T.test_papers.map(x => JSON.parse(x.paper).find(q => q.id === one.id).prompt), ['Another question?'], 'a new sitting gets the questions of today');
-    // while these answers are being marked, their time runs out and another device starts anew: that clock and its questions stay
-    const at2 = T.test_starts[0].started_at, later = new Date(Date.now() + 60000).toISOString(), busy = async (u, o = {}) => { const r = await f(u, o); if (o.method === 'POST' && u.endsWith('/attempts')) T.test_starts[0].started_at = later; return r; };
-    const [s3, b3] = await submit.handle(req('POST', 'tA', { ...body, answers: old, clientKey: 'c2', meta: { at: Date.parse(at2) } }), busy); assert.equal(s3, 201); assert.deepEqual([T.test_starts.map(x => x.started_at), T.test_papers.length], [[later], 1]);
+    const [s3, b3] = await submit.handle(req('POST', 'tA', { ...body, answers: old, clientKey: 'c2', meta: { at: Date.parse(T.test_starts[0].started_at) } }), f); assert.equal(s3, 201);
     // the same answers sent again, because the reply got lost, after one question has been replaced: no solution of the new one (AB-HISTORY-SOLUTION-01)
     T.question_overrides = [{ unit, question_id: one.id, hidden: false, key_patch: { ...one, prompt: 'A third question?' } }]; clearOverrides(); const [s4, b4] = await submit.handle(req('POST', 'tA', { ...body, answers: old, clientKey: 'c2' }), f);
     assert.deepEqual([s4, b4.duplicate, one.id in b3.solutions, one.id in b4.solutions, Object.keys(b4.solutions).length], [200, true, true, false, keys.A.length - 1]);
   } finally { process.env.BILLING = 'on'; clearOverrides(); }
 });
 
+test('exam room: of late answers and a new start on another device, at the same moment, one wins and the other is told (AB-RENEW-HANDIN-01)', async () => {
+  const unit = 'stage7-unit03', body = { learnerId: KID, unit, form: 'A' }, answers = Object.fromEntries(keys.A.map(q => [q.id, right(q)])), late = new Date(Date.now() - 48 * 60000).toISOString(); process.env.BILLING = 'off';
+  const hand = (clientKey, at, f) => submit.handle(req('POST', 'tA', { ...body, answers, clientKey, meta: { at: Date.parse(at) } }), f), at = (f, rpc, go) => { let once = true; return async (u, o) => { if (once && String(u).endsWith(rpc)) { once = false; await go(); } return f(u, o); }; };   // go runs just before this call of the database
+  try {
+    for (const first of ['start', 'answers', 'twice']) {
+      const { T, f } = fakeSupabase(); await start.handle(req('POST', 'tA', body), f); T.test_starts[0].started_at = late; let r, again;
+      if (first === 'start') {   // the new sitting was let in: the old answers are not taken, and its own are
+        r = await hand('k1', late, at(f, 'rpc/close_sitting', () => start.handle(req('POST', 'tA', body), f))); assert.deepEqual([r[0], r[1].error, T.attempts.length, T.test_starts.length, T.test_papers.length], [409, 'old_sitting', 0, 1, 1]);
+        again = await hand('k2', T.test_starts[0].started_at, f); assert.deepEqual([again[0], again[1].attempt.n, again[1].attempt.score], [201, 1, 30]);
+      } else if (first === 'answers') {   // the answers are in: no second clock
+        r = await start.handle(req('POST', 'tA', body), at(f, 'rpc/open_sitting', () => hand('k1', late, f))); assert.deepEqual([r[0], r[1].error, T.attempts.length, T.test_starts.length], [409, 'already_passed', 1, 0]);
+      } else {   // the same answers on their way twice: one attempt, both get its marks
+        r = await hand('k1', late, at(f, 'rpc/close_sitting', async () => { again = await hand('k1', late, f); })); assert.deepEqual([again[0], r[0], r[1].duplicate, r[1].attempt.id === again[1].attempt.id, T.attempts.length], [201, 200, true, true, 1]);
+      }
+    }
+  } finally { process.env.BILLING = 'on'; }
+});
 test('exam room: answers are taken for the sitting whose clock runs, for a day, and for no other one (SIT-BIND-01, START-OLD-02)', async () => {
   const at = min => new Date(Date.now() - min * 60000).toISOString(), body = { learnerId: KID, unit: 'stage7-unit03', form: 'A', answers: {} };
   for (const [name, begun, mine, wanted] of [['the sitting that runs', 10, 10, 201], ['a page from before this rule', 10, null, 201], ['late, on the same day', 23 * 60, 23 * 60, 201], ['a day later', 25 * 60, 25 * 60, 409], ['a day later, an old page', 25 * 60, null, 409],
