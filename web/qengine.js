@@ -658,5 +658,5 @@
       out.replaceChildren(el('img', { src: img, alt: 'Your working' }), el('div', {}, el('b', {}, 'Tutor Camday’s note'), el('p', {}, r && r.via === 'ai' ? r.feedback : WMSG[r && r.reason] || WMSG.busy))); };
     btn.extra = [pick, out]; return btn;
   }
-  window.QE = { figure: fig => figureBox(fig.kind, fig).box, contextBox, speak, showIds: false, aiMark: null, working: null, lastWrong: null, picStrip, listenDeck, el, en, setTxt, esc, grade, renderBody, practice, sentences, numbered, chose, wide, answerText, whole, unfinished, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable };
+  window.QE = { figure: fig => figureBox(fig.kind, fig).box, contextBox, speak, showIds: false, aiMark: null, working: null, lastWrong: null, picStrip, listenDeck, el, en, setTxt, esc, grade, renderBody, practice, sentences, numbered, chose, wide, answerText, whole, unfinished, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable, KIND };
 })();

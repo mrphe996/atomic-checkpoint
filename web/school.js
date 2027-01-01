@@ -249,9 +249,9 @@
           f('Phone (optional)', phone, v => !v || /^[+\d(][\d\s().-]{5,}$/.test(v), 'Write the phone number in digits.'), f('E-mail', email, v => /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v), 'Write your e-mail address, for example hoa@school.edu.vn.'),
           f('Anything else (optional)', note)), e, send);
       const next = fold('What happens next', null, el('ol', { id: 'orgNext' }, ...['Camday sends you a quote by e-mail.', 'After the payment Camday opens your school and gives the manager a login.', 'The manager makes the classes, adds the teachers and pastes the class lists. Every student then has a login.'].map(t => el('li', {}, t))));
-      const item = (icon, t, d) => el('li', {}, el('span', { class: 'sch-i', 'aria-hidden': 'true' }, CamEmoji.el(icon, 26)), el('div', {}, el('h3', {}, t), el('p', {}, d)));
+      const item = (icon, t, d) => el('li', {}, el('span', { class: 'sch-i', 'aria-hidden': 'true' }, CamEmoji.el(icon, 40)), el('div', {}, el('h3', {}, t), el('p', {}, d)));
       m.append(el('section', { id: 'forSchools' },
-        band({ title: 'Camday for your students', sub: 'The full course of their stage for every student, and the whole class in one place. From 50 student accounts.', act: el('button', { type: 'button', class: 'btn gold', onclick: () => { form.scrollIntoView({ block: 'center' }); org.focus({ preventScroll: true }); } }, 'Ask for a quote') }),
+        band({ title: 'Camday for your students', sub: 'The full course of their stage for every student, and the whole class in one place. From 50 student accounts.', who: 'teacher', act: el('button', { type: 'button', class: 'btn', onclick: () => { form.scrollIntoView({ block: 'center' }); org.focus({ preventScroll: true }); } }, 'Ask for a quote') }),
         el('div', { class: 'card schwhat' }, el('ul', { class: 'schlist' }, item('clipboard', 'Logins in one go', 'Paste the class list. Camday makes a login and a password for every student, with slips to print. No student e-mail needed.'),
           item('target', 'See the whole class', 'Practice done, Unit Tests passed and the units the class finds hardest – for each class, with a CSV download.'),
           item('pencil', 'Teachers and classes', 'Add your teachers and choose one for each class. They see only their own students, set units as homework and build class tests.'),

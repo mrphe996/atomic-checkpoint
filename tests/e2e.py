@@ -196,7 +196,7 @@ with sync_playwright() as p:
 
     # ---------- 8. certificate ----------
     # the certificate is awarded when every Unit Test of the course is passed
-    go(pg, 'cert'); ok('Your Cambridge Stage 7 Science certificate' in txt(pg) and pg.query_selector('#certCode') is None and 'pass every Unit Test' in txt(pg), '8a Certificate locked until every Unit Test is passed')
+    go(pg, 'cert'); ok('Your Cambridge Stage 7 Science certificate' in txt(pg) and pg.query_selector('#certCode') is None and 'pass every unit test' in txt(pg).lower(), '8a Certificate locked until every Unit Test is passed')
     go(pg, 'profile'); pg.click('#simOthers'); pg.wait_for_timeout(900)
     go(pg, 'cert'); pg.wait_for_selector('#certCode', timeout=5000); code = pg.inner_text('#certCode')
     ok(code.startswith('AE-S7-'), f'8b Certificate issued with code {code}')

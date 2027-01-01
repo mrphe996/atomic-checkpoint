@@ -1,6 +1,6 @@
 {
  "_note": "Progress Check (exam-style papers). Updated by the lead after each batch. npm run report:progress prints counts.",
- "updated": "2026-12-31",
+ "updated": "2027-01-02",
  "goldenReferenceStage": 8,
  "readOnlyStages": [
   8
@@ -244,5 +244,28 @@
   "unitTests": "57 questions of Science 7 to 9 after the notes of Codex, 15:26 to 17:48 (sections 59 to 61)",
   "open": "a real phone and a real child's voice have not been tried; the speaking room (free talk) is not marked",
   "release": "the whole answer pack of staging, then the page; no database step, no function"
- }
+ },
+  "interface1Jan2027": {
+   "updated": "2027-01-02",
+   "status": "on staging, waits for the owner's word for production",
+   "owner": "1 Jan: refine and keep the look (19:22); all four samples approved (22:31). Stages 1 to 6 keep their islands, teachers and admin: repairs only",
+   "sections": "coordination.md 63, 65, 67",
+   "batches": {
+    "1 repairs": "c5c37db0",
+    "2a films, windows, languages": "028b4c34",
+    "2b exam rooms, games, family, school, staff": "9d6a9a32",
+    "2c unit, lesson, practice room, home page": "ca40b759",
+    "exam room, Escape": "f9578ed6"
+   },
+   "parts": "web/styles.css: UX-kit (.s79 pages of Stages 7 to 9, .pub public pages), then one block a part; web/home.js and web/home.css",
+   "tests": "e2e_look, e2e_unit79, e2e_calm_room, e2e_landing, e2e_day79, e2e_own79, e2e_tests79, e2e_parts79, e2e_pub, e2e_ux_exam, e2e_ux_play, e2e_ux_roles, e2e_ux_states",
+   "notChecked": "Safari, real iPhone and iPad; Arabic, Hindi and Chinese by a native reader"
+  },
+  "science1Jan2027": {
+   "updated": "2027-01-02",
+   "status": "on staging with the sealed pack (backup of 2027-01-01T16-31-49Z), waits for the owner's word for production",
+   "what": "sections 64 and 66: 76 questions of the Unit Tests of Science 7 to 9, two lessons of Science 8 and 9 with their books",
+   "commits": "9f66ec14, 1059b2c6",
+   "release": "the whole answer pack of staging, books s8u06 and s9u03 (copy-in), then the page"
+  }
 }

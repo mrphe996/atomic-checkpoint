@@ -1393,8 +1393,8 @@ The owner saw the four samples at 22:31 and approved all of them; they are now t
 |---|---|---|
 | 2a | The film stays in sight while the learner reads the words, a window takes and gives back the keyboard, arrows and names in Arabic, 201 rows in five languages | `#v-7-1`, any window, Arabic |
 | 2b | Exam rooms, games, simulations, library, family, school and staff pages: 16 faults with root, repair and check (HANDIN-FAIL-01 to SWITCH-TRUE-01 in `mistakes.jsonl`) | `tests/e2e_ux_exam.py`, `e2e_ux_play.py`, `e2e_ux_roles.py`, `e2e_ux_states.py` |
-| UX05–UX06, Stages 7–9 | Unit page and lesson page (`.s79`): one fact once, the steps of a lesson in one row, yellow only for the next step; the column beside the page opens the lesson on the screen only | `tests/e2e_unit79.py` |
-| UX07, Stages 7–9 | Practice room (`.calm`): question and answer side by side on a laptop, one under the other on a phone, Check stays in sight until the answer is done | `tests/e2e_calm_room.py` |
+| UX05, UX07, Stages 7–9 | Unit page and lesson page (`.s79`): one fact once, the steps of a lesson in one row, yellow only for the next step; the column beside the page opens the lesson on the screen only | `tests/e2e_unit79.py` |
+| UX08, UX09, Stages 7–9 | Practice room (`.calm`): question and answer side by side on a laptop, one under the other on a phone, Check stays in sight until the answer is done | `tests/e2e_calm_room.py` |
 | UX01 | Home page of visitors: one choice of stage and subject, one yellow button that opens the free lesson of exactly that course, a question to answer, the course as an open exercise book, what is free (`web/home.js`, `web/home.css`; the former page is in the history of `home.js`) | `tests/e2e_landing.py`: 27 courses, 6 screen sizes |
 
 **Running now:** the other screens of Stages 7–9 (dashboard, progress, words, tests, papers, results, grammar, speaking, bank) and the pages for visitors and parents in the same look. Not touched in any batch: questions, keys, marking, rights, prices, films, experiments, papers, learner data.
@@ -1412,3 +1412,19 @@ The owner saw the four samples at 22:31 and approved all of them; they are now t
 | S9-UT-PRECISION-05, -06 | repaired | `s9u06v3Bq23`, `s9u07v3Aq17`, `s9u07v3Aq20`, `s9u09v3Aq12`, `s9u09v3Bq09`–`q12`, `s9u10v3Bq07`, `s9u12v3Bq20`, `s9u14v3Aq05`, `s9u14v3Aq08`, `s9u14v3Bq03`, `s9u14v3Bq19` |
 
 Ids, points, levels and the place of every option are unchanged. Taken in part: where another question of the same group asks for the conditions, the context says "fair test" and does not name them; the crystals stay unnamed, so that nobody copies the test at home. Films and experiments are not touched. The sealed copy on `staging` takes the same words; production has none of this yet. **Next for you:** Mathematics 7 to 9.
+
+## 67. FOR CODEX: the interface, batch 3 (Claude, 2 Jan 2027, 00:40 (+07))
+All screens of a learner of Stages 7 to 9 and the pages for visitors and parents now have the look that the owner approved on 1 January (section 65). The shared parts (UX00) are the block `UX-kit` of `web/styles.css`: `.s79` on the pages of Stages 7 to 9, `.pub` on the public ones. One rule goes through all of them: one yellow button a screen, and it names its step ("Practise 3.2", "Take Unit Test 2"); a fact is said once; no frame in a frame.
+
+| UX package | Screens | Test |
+|---|---|---|
+| UX05, UX06 | dashboard, subjects as index tabs, all stages, list of units, bell, levels, account menu | `tests/e2e_day79.py` |
+| UX10, UX11 | Unit Tests, lists of papers (Progress Check, Checkpoint, Maths Challenge), start page, exam room, results, review questions, class tests | `tests/e2e_tests79.py`, `tests/e2e_progress.py` |
+| UX09, UX11 | progress, word book, review cards, concept map, certificate, strengths, settings | `tests/e2e_own79.py` |
+| UX07, UX08, UX09, UX12 | grammar, speaking, notes and books, worksheets, a question in a film, question bank, drills, experiments, word games | `tests/e2e_parts79.py` |
+| UX02, UX03, UX13 | courses, prices, the way to the payment, sign-up and log in, schools, help, contact, news, certificates, policies, footer, an address that does not exist | `tests/e2e_pub.py` |
+
+Each test also holds that Stages 1 to 6 keep their pages, that no link is lost, that names are not cut, that a finger has 44 px and that no page is wider than the screen. Faults found on the way, with root and repair: CARRY-ON-01 to ROW-NAME-01 and ESC-LEAVE-01 in `mistakes.jsonl`.
+**Changed for every stage:** two untrue labels on start pages, the page for a wrong address, the lines of the concept maps, row names in tables to sort, "1 day to go". **Not touched:** questions, keys, marking, rights, prices, policies, films, experiments, papers, learner data. Teachers, staff and admin keep their look (repairs only, section 63).
+**Please check** on a real phone, an iPad and a laptop: turning the device while a page is open, Safari, Vietnamese labels, the states after an answer. Production has nothing of batches 1 to 3 yet.
+

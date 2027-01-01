@@ -96,7 +96,6 @@ Mark points ({} needed): ⇒ Ý chấm điểm (cần {} ý):
 Common mistakes: ⇒ Lỗi hay gặp:
 Worksheet {} is locked ⇒ Phiếu {} đang khoá
 This browser blocked printing. ⇒ Trình duyệt đã chặn việc in.
-Full worksheet ⇒ Cả phiếu
 Mark your printed worksheet with a different coloured pen, then read the reasons for anything you got wrong. ⇒ Chấm phiếu đã in bằng bút màu khác, rồi đọc lý do ở những câu bạn làm sai.
 Print / save as PDF ⇒ In hoặc lưu PDF
 Hide answers ⇒ Ẩn đáp án
@@ -152,7 +151,6 @@ Multiple choice ⇒ Trắc nghiệm
 Diagrams & data ⇒ Hình và số liệu
 Other (match, order…) ⇒ Dạng khác (ghép, sắp xếp…)
 Right first try ⇒ Đúng ngay lần đầu
-Right 1st try ⇒ Đúng lần đầu
 Question Bank · {} chosen question ⇒ Ngân hàng câu hỏi · {} câu đã chọn
 Question Bank · {} chosen questions ⇒ Ngân hàng câu hỏi · {} câu đã chọn
 Remove the {t} filter ⇒ Bỏ bộ lọc {}
