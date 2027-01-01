@@ -273,8 +273,57 @@
     vfill = n => { const f = n.getAttribute('data-f'); n.removeAttribute('data-f'); if (!/^sc\d\/[0-9a-f]{12}$/.test(f || '')) return;
     vload(f).then(t => { if (t.startsWith('<svg')) { n.innerHTML = t; return; }   // still nothing: it waits 5 s, or until the network is back
       const again = () => { clearTimeout(w); removeEventListener('online', again); n.setAttribute('data-f', f); }, w = setTimeout(again, 5000); addEventListener('online', again); }); };
+  // on a phone a drawing of 480 units is about 300 px wide and its words 7 to 9 px: words under 11 px grow towards 11.5, as far as they meet no word, line or edge; styles.css shows that on a narrow screen only, so print and a phone on its side keep the drawing (PHONE-WORDS-01)
+  const PICS = '.fig:not(.graph):not(.camscene)>svg,.fig>.vfig>svg';   // a graph to plot and a moving scene have sizes of their own
+  const fonts = () => Promise.all(['400 9px Figtree', '700 9px Figtree'].map(f => document.fonts.load(f).catch(() => 0))).then(() => document.fonts.ready);   // by name too: an older Safari says "ready" when a font has only just been asked for
+  const laid = typeof ResizeObserver === 'function' && new ResizeObserver(es => { if (matchMedia('(max-width:640px)').matches) fonts().then(() => enlarge(es.filter(e => e.contentRect.width))); });
+  function enlarge(es) {   // measured first, then set: one layout. Many pictures at once: a pause after 40 ms. A browser that cannot measure keeps the small words
+    const t0 = Date.now(), big = []; while (es.length && Date.now() - t0 < 40) try { big.push(...grow(es.shift().target)); } catch (x) { }
+    big.forEach(([t, m]) => t.style.setProperty('--big', m)); if (es.length) setTimeout(enlarge, 0, es);
+  }
+  const outline = e => { const n = a => e[a].baseVal.value, t = e.tagName, p = new Path2D(t === 'path' ? e.getAttribute('d') : e.points ? `M${e.getAttribute('points')}${t === 'polygon' ? 'Z' : ''}` : '');
+    if (t === 'line') { p.moveTo(n('x1'), n('y1')); p.lineTo(n('x2'), n('y2')); } else if (t === 'rect') p.rect(n('x'), n('y'), n('width'), n('height')); else if (e.cx) p.ellipse(n('cx'), n('cy'), n(e.r ? 'r' : 'rx'), n(e.r ? 'r' : 'ry'), 0, 0, 7); return p; };
+  const far = (B, x, y) => Math.max(B[0] - x, B[1] - y, x - B[2], y - B[3]);   // from a box [left, top, right, bottom] to a point outside it
+  let pen;
+  function grow(v) {
+    const S = v.getScreenCTM(), k = S.a, q = v.viewBox.baseVal, wide = Math.ceil(q.width * k), high = Math.ceil(q.height * k), home = v.createSVGMatrix().scale(k).translate(-q.x, -q.y).multiply(S.inverse()), on = e => home.multiply(e.getScreenCTM());   // on: from the units of e to px of the picture
+    const box = (m, x, y, w, h) => { const X = m.a * (x + w / 2) + m.c * (y + h / 2) + m.e, Y = m.b * (x + w / 2) + m.d * (y + h / 2) + m.f, W = (Math.abs(m.a) * w + Math.abs(m.c) * h) / 2, H = (Math.abs(m.b) * w + Math.abs(m.d) * h) / 2; return [X - W, Y - H, X + W, Y + H]; };
+    const texts = [...v.querySelectorAll('text')].filter(t => t.textContent.trim() && !t.closest('defs,.lab')), words = []; texts.forEach(t => t.style.removeProperty('--big'));   // .lab: a label of the learner lies on the drawing and keeps its size
+    pen = pen || document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    texts.forEach(t => { const m = on(t), b = t.getBBox(), c = getComputedStyle(t), z = parseFloat(c.fontSize), px = z * Math.hypot(m.a, m.b), s = t.textContent; pen.font = `${c.fontStyle} ${c.fontWeight} 100px ${c.fontFamily}`;
+      const g = pen.measureText(s), up = g.actualBoundingBoxAscent, B = box(m, b.x, b.y + (g.fontBoundingBoxAscent - up) * z / 100, b.width, (up + g.actualBoundingBoxDescent) * z / 100);   // the letters without the air over and under them
+      const [x, y] = box(m, Math.max(b.x, Math.min(b.x + b.width, +t.getAttribute('x') || 0)), b.y + b.height / 2, 0, 0), u = words.find(u => !u.num && Math.abs(u.px - px) < .1 && Math.abs(u.x - x) < 1 && Math.abs(u.end - y) < 1.45 * px);   // u: the line above, when this is the next line of a sentence
+      if (u) { u.T.push([t, m]); u.L.push(B); u.end = y; u.B = u.B.map((n, i) => i < 2 ? Math.min(n, B[i]) : Math.max(n, B[i])); }
+      else words.push({ T: [[t, m]], L: [B], B, x, y, end: y, px, num: /[a-z\d]/i.test(s) && !/[a-z]{3}/i.test(s), art: t.closest('.art') }); });
+    const small = words.filter(w => w.px < 11 && !w.art); if (!small.length) return [];   // the letters in a library drawing belong to the drawing
+    pen.canvas.width = wide; pen.canvas.height = high;   // all outlines on one small canvas, each in a colour of its own: asking a curve for its points takes up to 50 times as long
+    v.querySelectorAll('path,line,rect,circle,ellipse,polygon,polyline').forEach((e, i) => { if (e.closest('defs,clipPath,.scbg')) return; const c = getComputedStyle(e), m = on(e), w = c.stroke === 'none' ? 0 : parseFloat(c.strokeWidth);
+      if (w < 1 && (c.fill === 'none' || c.fillOpacity < 1 || e.tagName === 'line')) return;   // the white ground of a word, a shadow, the hairlines of a grid
+      const p = outline(e);
+      [c.markerStart, c.markerEnd].forEach((k, i) => { if (/url/.test(k)) { const q = e.getPointAtLength(i * e.getTotalLength()); p.moveTo(q.x + 3 * w, q.y); p.arc(q.x, q.y, 3 * w, 0, 7); } });   // the head of an arrow is wider than its line
+      pen.setTransform(m); pen.strokeStyle = `rgb(${i % 51 * 5},${Math.floor(i / 51) % 51 * 5},0)`; pen.lineWidth = Math.max(1 / Math.hypot(m.a, m.b), w); pen.stroke(p); });
+    const ink = pen.getImageData(0, 0, wide, high).data;
+    words.forEach(w => { const [l, t, r, b] = w.N = w.B; w.H = [(w.x - l) / (r - l), 0, 1]; w.mid = (w.y + w.end) / 2; w.V = [(w.mid - t) / (b - t), 0, 1]; });   // a word grows from its anchor and the middle of its lines; where that is shut, away from a side
+    small.forEach(w => { const B = w.B, z = 11.5 / w.px - 1, a = z * (B[2] - B[0]) + 4, b = z * (B[3] - B[1]) + 4, o = w.T[0][0].viewportElement, own = new Set(); w.P = []; w.D = 0; w.G = [4, 3, 4, 3];
+      for (let j = Math.max(0, Math.floor(B[1] - b)); j < Math.min(high, B[3] + b); j++) for (let i = Math.max(0, Math.floor(B[0] - a)); i < Math.min(wide, B[2] + a); i++) { const n = (j * wide + i) * 4; if (ink[n + 3] < 61) continue;
+        const x = i + .5, y = j + .5, D = [B[0] - x, B[1] - y, x - B[2], y - B[3]], d = Math.max(...D), e = Math.round(ink[n] / 5) + 51 * Math.round(ink[n + 1] / 5); w.P.push([x, y, d, e]);
+        if (w.L.some(l => far(l, x, y) < -.5)) { own.add(e); w.D = Math.max(w.D, -d); } else if (D.filter(n => n > 0).length < 2) { const side = D.indexOf(d); w.G[side] = Math.min(w.G[side], d); } }   // own, D: the lines that run through the word, and how deep; G: the room at each of its sides
+      w.P.forEach(p => { p[3] = own.has(p[3]); });
+      w.O = words.filter(o => o !== w).map(o => [o, Math.max(0, o.B[0] - B[2], B[0] - o.B[2]), Math.max(o.B[1] - B[3], B[1] - o.B[3]), o.num && w.num ? 2 : 5]);   // two words in a row stand further apart than two numbers
+      w.E = (o === v ? [0, 0, wide, high] : box(on(o.parentNode), ...['x', 'y', 'width', 'height'].map(a => o[a].baseVal.value))).map((x, i) => i < 2 ? Math.min(x + 1, B[i]) - .01 : Math.max(x - 1, B[i]) + .01); });
+    // g: the gap that stays, or the smaller one that was there. A line that runs through a word already may do so, but not deeper
+    const free = (w, N, s, g) => { const G = N.map((n, i) => n + (i < 2 ? -1 : 1) * Math.min(i % 2 ? g : g + 1, w.G[i])); return Math.abs(N[0] + w.H[0] * (N[2] - N[0]) - w.x) < 12 && Math.abs(N[1] + w.V[0] * (N[3] - N[1]) - w.mid) < 12   // it stays within a letter of its place
+      && N[0] >= w.E[0] && N[1] >= w.E[1] && N[2] <= w.E[2] && N[3] <= w.E[3]
+      && !w.O.some(([o, x, y, e]) => { const X = Math.min(y < 0 ? g + e : g, x) - .01, Y = Math.max(0, Math.min(g, y)) - .01; return N[0] < o.N[2] + X && o.N[0] < N[2] + X && N[1] < o.N[3] + Y && o.N[1] < N[3] + Y; })
+      && !w.P.some(([x, y, d, own]) => own ? far(N, x, y) < -s * w.D - .5 : far(G, x, y) < -.01 && far(N, x, y) < d - .01); };
+    const place = (w, s, g) => { const [l, t, r, b] = w.N, x = s * (w.B[2] - w.B[0]), y = s * (w.B[3] - w.B[1]); return w.V.flatMap(k => w.H.map(f => [l - (x - r + l) * f, t - (y - b + t) * k])).map(([c, d]) => [c, d, c + x, d + y]).find(N => free(w, N, s, g)); };
+    const sets = []; small.forEach(w => { const mine = sets.filter(f => f.some(o => Math.abs(o.px - w.px) < .1 && (o.num && w.num || Math.abs(o.y - w.y) < 1))); mine.forEach(f => sets.splice(sets.indexOf(f), 1)); sets.push([w].concat(...mine)); });   // the numbers of a picture, a row of words: one size, or some of them look special
+    for (let p = 4; p < 12; p += .5) for (const f of sets) { const s = p / f[0].px, was = f.map(w => w.N); if (f.end || s <= 1) continue;   // all of them step by step, so neighbours share the room; the last px only where a wide gap stays
+      if (f.every(w => w.N = place(w, s, p > 10.5 ? 3 : 1))) f.s = s; else { f.end = 1; f.forEach((w, i) => { w.N = was[i]; }); } }
+    return sets.filter(f => f.s).flatMap(f => f.flatMap(w => w.T.map(([t, m]) => { const M = on(t.parentNode).inverse().translate(w.N[0] - f.s * w.B[0], w.N[1] - f.s * w.B[1]).scale(f.s).multiply(m); return [t, `matrix(${[M.a, M.b, M.c, M.d, M.e, M.f]})`]; })));
+  }
   // the attribute is watched too: a picture that waited is asked for although nothing else on the page changes, and only while it is on the page (FIG-RETRY-02)
-  if (typeof MutationObserver === 'function' && typeof document !== 'undefined') new MutationObserver(() => document.querySelectorAll('.vfig[data-f]').forEach(vfill)).observe(document.documentElement, { childList: true, subtree: true, attributeFilter: ['data-f'] });
+  if (typeof MutationObserver === 'function' && typeof document !== 'undefined') new MutationObserver(() => { document.querySelectorAll('.vfig[data-f]').forEach(vfill); if (laid) document.querySelectorAll(PICS).forEach(v => laid.observe(v)); }).observe(document.documentElement, { childList: true, subtree: true, attributeFilter: ['data-f'] });
   F.vfig = (o = {}) => { const f = String(o.f || '').replace(/[^\w/]/g, ''), t = VT[f] || '';   // already loaded: drawn at once, so a printed page can measure it
     return { svg: t.startsWith('<svg') ? `<div class="vfig">${t}</div>` : `<div class="vfig" data-f="${f}"></div>`, a: {} }; };
   F.vfig.load = f => /^sc\d\/[0-9a-f]{12}$/.test(f || '') ? vload(f) : Promise.resolve('');

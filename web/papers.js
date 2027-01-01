@@ -10,6 +10,8 @@ window.AtomicPapers = function (H) {
   const openPdf = async data => (await pdfjs()).getDocument({ data, isEvalSupported: false }).promise;
   const pageText = async (doc, p) => (await (await doc.getPage(p)).getTextContent()).items.map(i => i.str).join(' ').replace(/\s+/g, ' ');
 
+  const shown = (a, q, none) => { const m = (a.marks || {})[q.n]; return m == null ? none : m; };   // the mark of a question, or what stands there without one
+
   /* ---------- reading a paper ---------- */
   // questions [{ n, max, page, end }]: a question starts on the page after the previous one ended (or on that page if it ends there too)
   async function readPaper(buf) {
@@ -129,7 +131,7 @@ window.AtomicPapers = function (H) {
     const qs = p.questions || [];
     const jump = qs.length ? el('nav', { class: 'pp-qs', 'aria-label': 'List of questions' }, ...qs.map(q => el('button', { class: 'ppq', type: 'button', title: `Question ${q.n} · ${q.max} marks`, onclick: () => host.querySelector(`#pp-p${q.page}`).scrollIntoView({ behavior: 'smooth' }) }, String(q.n)))) : null;
     const result = att.status === 'marked' ? el('section', { class: 'card', id: 'ppResult' }, el('h3', { style: 'margin-top:0' }, `Your mark: ${+att.score}${p.total ? ' / ' + p.total : ''}`),
-      qs.length ? el('div', { class: 'adchips' }, ...qs.map(q => el('span', { class: 'tag' }, `Q${q.n}: ${(att.marks || {})[q.n] ?? '–'}/${q.max}`))) : null, att.feedback ? el('p', {}, att.feedback) : null)
+      qs.length ? el('div', { class: 'adchips' }, ...qs.map(q => el('span', { class: 'tag' }, `Q${q.n}: ${shown(att, q, '–')}/${q.max}`))) : null, att.feedback ? el('p', {}, att.feedback) : null)
       : !live ? el('p', { class: 'banner', id: 'ppWaiting' }, 'Handed in – a teacher will mark it.') : null;
     m.append(el('div', { class: 'pp-head' }, el('div', {}, el('span', { class: 'eyebrow' }, p.code || 'PAST PAPER'), el('h1', { style: 'margin:0' }, p.title),
       el('small', { class: 'muted' }, `${p.minutes} minutes${p.total ? ' · ' + p.total + ' marks' : ''} · write your working on the pages`))), result, el('div', { class: 'pp-bar' }, live ? tools : null, jump), host);
@@ -149,7 +151,7 @@ window.AtomicPapers = function (H) {
       if (!r) { msBox.append(el('p', { class: 'muted small' }, 'Its pages were not matched – scroll the mark scheme below.')); for (let i = 1; i <= msDoc.numPages; i++) msBox.append(await msPage(msDoc, i, Math.max(280, msBox.clientWidth - 4))); return; }
       const w = Math.max(280, msBox.clientWidth - 4); for (let i = r[0]; i <= r[1]; i++) msBox.append(await msPage(msDoc, i, w)); };
     const fb = el('textarea', { id: 'ppFeedback', rows: 3, maxlength: 2000, placeholder: 'Feedback for the learner (optional)' }, a.feedback || '');
-    const rows = qs.map(q => { const i = el('input', { type: 'number', min: 0, max: q.max, step: 1, class: 'pp-in', id: 'ppQ' + q.n, value: (a.marks || {})[q.n] ?? '', 'aria-label': `Mark for question ${q.n}` }); inputs[q.n] = i;
+    const rows = qs.map(q => { const i = el('input', { type: 'number', min: 0, max: q.max, step: 1, class: 'pp-in', id: 'ppQ' + q.n, value: shown(a, q, ''), 'aria-label': `Mark for question ${q.n}` }); inputs[q.n] = i;
       return el('div', { class: 'pp-mrow' }, el('button', { class: 'ppq', type: 'button', onclick: () => pick(q) }, 'Q' + q.n), i, el('small', { class: 'muted' }, '/ ' + q.max)); });
     const total = el('b', { id: 'ppTotal' }); const sum = () => { total.textContent = `Total ${qs.reduce((s, q) => s + (Number(inputs[q.n].value) || 0), 0)} / ${p.total || 0}`; }; Object.values(inputs).forEach(i => i.addEventListener('input', sum)); sum();
     const saveB = el('button', { class: 'btn primary small', type: 'button', id: 'ppMarkSave', onclick: async () => {

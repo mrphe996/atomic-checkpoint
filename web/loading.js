@@ -2,6 +2,11 @@
    skeleton placeholders for slow pages and a spinner inside busy buttons. Respects "reduce motion". */
 (function () {
   'use strict';
+  // what an iPad that stays on iOS 12 or 13 does not have, and the rest of the site uses as if it were there (OLD-IPAD-02)
+  if (!Element.prototype.replaceChildren) [Element, Document, DocumentFragment].forEach(C => { C.prototype.replaceChildren = function (...n) { while (this.lastChild) this.removeChild(this.lastChild); this.append(...n); }; });
+  if (!String.prototype.replaceAll) String.prototype.replaceAll = function (a, b) { return a instanceof RegExp ? this.replace(a, b) : this.split(a).join(b); };
+  if (!String.prototype.matchAll) String.prototype.matchAll = function* (r) { const x = new RegExp(r.source, r.flags); let m; while ((m = x.exec(this))) { if (!m[0]) x.lastIndex++; yield m; } };
+  if (!window.ResizeObserver) window.ResizeObserver = class { constructor(f) { this.f = f; } observe(e) { requestAnimationFrame(() => this.f([{ target: e, contentRect: e.getBoundingClientRect() }])); } unobserve() { } disconnect() { } };   // measured once
   const doc = document;
   let active = 0, shown = false, showT = null, doneT = null, w = 0, creep = null;
   const bar = () => {
