@@ -66,7 +66,7 @@ async function audio(req: Request, url: URL, h: Record<string, string>) {
 
 // Deployment self-check: answer-key checksum + every paper marked with its own keys must score full automatic marks. A request has about two seconds of processor time, so all papers come in parts: ?part=1&of=4 … (the checksum with ?sha=1)
 async function health(p: URLSearchParams) {
-  const of = Math.max(1, Number(p.get('of')) || 1), part = Math.max(1, Number(p.get('part')) || 1);
+  const of = Math.max(1, Number(p.get('of')) || 1), part = p.has('part') ? Number(p.get('part')) : 1; if (!Number.isInteger(part) || part < 1 || part > of) return { ok: false, error: `part 1 to ${of}` };
   const sha = p.has('sha') || of === 1 ? Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(UNITS))))).map((b) => b.toString(16).padStart(2, '0')).join('') : undefined;
   const papers: Record<string, unknown> = {};
   for (const [u, pack] of Object.entries(UNITS as Record<string, { papers: Record<string, any[]> }>).filter((_, i) => i % of === part - 1)) for (const [f, paper] of Object.entries(pack.papers)) {
