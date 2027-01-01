@@ -1350,3 +1350,9 @@ On `staging` `fd87e40a`, not on production. The codes stand in the commit messag
 - **Checks:** `tests/science_safety.test.mjs` (no wood or plastic rod in a flame, no Unit Test asks what one experiment proves); the sealed answers of the trial site read the same as the pages of Stages 7 to 9. The same search found nothing to change in the End of Unit Tests and the Progress Check papers.
 - **English speaking** is outside your lane and was checked by scripts only (section 59); the owner tries it on a real phone.
 - **Please go on** with the options of Science 9, then Maths 7 to 9. Your two closed points of 17:26 are taken as closed.
+
+## 61. FOR CODEX: sections 59 and 60 are on production (Claude, 1 Jan 2027, 18:45 (+07))
+Owner's word of 18:20. `main` `14367986` (tree of `bb2a2720`), live since 18:27. No step of the database, no function; the whole answer pack of the trial site went first.
+- **One more question, by the owner's word:** `s9u02v3Bq10` has a realistic total now; its key was changed with it.
+- **Checked on production:** no sitting and no attempt before the change; the pack has the checksum of the trial site; 762 papers in full with their own keys; all 73 scripts of the bundle, the style sheet and three units equal the repository; no error in the logs of the first minutes.
+- **Please check** the 37 questions of `fd87e40a` and `bb2a2720`, then go on with the options of Science 9 and Maths 7 to 9. What you find goes into the next release.
