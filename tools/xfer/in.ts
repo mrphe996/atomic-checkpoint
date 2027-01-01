@@ -66,6 +66,8 @@ Deno.serve(async (req) => {
     const res = await fetch(`${URL0}/storage/v1/object/sealed/units.enc`, { headers: auth }); if (!res.ok) throw new Error('fetch ' + res.status);
     const old64 = await res.text(), raw = b64(old64), dk = await crypto.subtle.importKey('raw', b64(Deno.env.get('UNITS_KEY') || await secret('units_key')), 'AES-GCM', false, ['decrypt', 'encrypt']);
     const put = async (text: string) => {
+      const st = await fetch(`${URL0}/rest/v1/test_starts?select=unit&started_at=gt.${new Date(Date.now() - 864e5).toISOString()}`, { headers: auth }); if (!st.ok) throw new Error('sittings ' + st.status);   // as in repair.ts (AB-LIVE-SITTING-01)
+      const open = (await st.json()).length; if (open) return { open, error: 'a learner has a paper open: nothing was written' };
       const bak = `units.enc.bak-${new Date().toISOString().replace(/[:.]/g, '-')}`;
       const b = await fetch(`${URL0}/storage/v1/object/sealed/${bak}`, { method: 'POST', headers: { ...auth, 'Content-Type': 'text/plain' }, body: old64 }); if (!b.ok) throw new Error('backup ' + b.status);
       const iv = crypto.getRandomValues(new Uint8Array(12)), ngz = new Uint8Array(await new Response(new Blob([text]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());

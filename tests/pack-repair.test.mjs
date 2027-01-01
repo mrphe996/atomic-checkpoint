@@ -1,0 +1,30 @@
+// tools/xfer/repair.ts changes the sealed answers of the Unit Tests. A learner who has a paper open was given the old questions:
+// on 1 Jan 2027 52 pairs had changed places, and such a sitting would have lost the marks of every question that moved (AB-LIVE-SITTING-01).
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import { stripTypeScriptTypes } from 'node:module'; import { webcrypto } from 'node:crypto'; import '../shared/grade-core.js'; import TestRules from '../shared/test-rules.js';
+const q = (id, answer) => ({ id, type: 'num', prompt: `Question ${id}`, pts: 1, unit: '×', units: ['×'], bare: true, answer, tol: 0 }), pack = { 'stage7-unit01': { papers: { A: [q('a1', 5), q('a2', 6)], B: [q('b1', 7)] } } };
+const keyBytes = webcrypto.getRandomValues(new Uint8Array(32)), b64 = b => Buffer.from(b).toString('base64');
+const key = await webcrypto.subtle.importKey('raw', keyBytes, 'AES-GCM', false, ['encrypt', 'decrypt']), iv = new Uint8Array(12);
+const sealed = b64(Buffer.concat([iv, Buffer.from(await webcrypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, await new Response(new Blob([JSON.stringify(pack)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()))]));
+let sittings = [], written = [], handler, page = pack['stage7-unit01'].papers;
+const Deno = { env: { get: n => ({ SUPABASE_URL: 'http://db', SUPABASE_SERVICE_ROLE_KEY: 'x', UNITS_KEY: b64(keyBytes) })[n] }, serve: f => { handler = f; } };
+const fetchStub = async (url, o = {}) => {
+  if (url.includes('/rest/v1/test_starts')) { const p = new URL(url).searchParams, units = p.get('unit').slice(4, -1).split(','), from = Date.parse(p.get('started_at').slice(3)); return Response.json(sittings.filter(s => units.includes(s.unit) && Date.parse(s.started_at) > from)); }
+  if (url.startsWith('http://db/storage')) { if (o.method) written.push(url.split('/').pop()); return new Response(sealed); }
+  return Response.json({ tests: page });
+};
+globalThis.ONCE = 'word'; globalThis.COMMIT = 'c'; globalThis.PATCHES = []; globalThis.MOVES = [{ u: 'stage7-unit01', a: ['a1'], b: ['b1'] }];
+new Function('Deno', 'fetch', stripTypeScriptTypes(fs.readFileSync(new URL('../tools/xfer/repair.ts', import.meta.url), 'utf8')))(Deno, fetchStub);
+const run = async d => { written = []; return (await handler(new Request(`http://f/?do=${d}`, { headers: { 'x-once': 'word' } }))).json(); }, hours = h => new Date(Date.now() - h * 36e5).toISOString();
+test('nothing is written while a learner may still hand in a paper of these units', async () => {
+  for (const [list, open] of [[[{ unit: 'stage7-unit01', started_at: hours(0.2) }], 1], [[{ unit: 'stage7-unit01', started_at: hours(23) }, { unit: 'stage7-unit01', started_at: hours(1) }], 2]]) { sittings = list; const r = await run('write'); assert.equal(r.open, open); assert.equal(r.changed, 2); assert.deepEqual(written, []); }
+});
+test('it is written, with a copy of the old pack, when the sittings are over or belong to another unit', async () => {
+  sittings = [{ unit: 'stage7-unit01', started_at: hours(25) }, { unit: 'stage7-unit02', started_at: hours(0.2) }]; const look = await run('look'); assert.equal(look.open, 0); assert.deepEqual(written, []);
+  const r = await run('write'); assert.equal(r.open, 0); assert.ok(r.backup, JSON.stringify(r)); assert.deepEqual(written, [r.backup, 'units.enc']);
+});
+test('papers whose version on the page is not the one of the pack are named', async () => {
+  globalThis.TestRules = TestRules; const ask = async () => (await handler(new Request('http://f/?do=revs&also=stage7-', { headers: { 'x-once': 'word' } }))).json(), { A, B } = page;
+  page = { A: [B[0], A[1]], B: [A[0]] }; assert.deepEqual(await ask(), { units: 1, out: [] }, 'the page has the questions where the pack will have them'); page.B = [{ ...A[0], prompt: 'Another question' }]; assert.deepEqual(await ask(), { units: 1, out: ['stage7-unit01 B'] }); page = { A, B };
+});
+test('a call without the word gets nothing', async () => assert.equal((await handler(new Request('http://f/?do=write'))).status, 404));
+test('the copy of a whole pack asks the same before it writes', () => { const s = fs.readFileSync(new URL('../tools/xfer/in.ts', import.meta.url), 'utf8'), put = s.indexOf('const put ='), ask = s.indexOf('/rest/v1/test_starts', put); assert.ok(put > 0 && ask > put && ask < s.indexOf('units.enc.bak-', put)); stripTypeScriptTypes(s); });

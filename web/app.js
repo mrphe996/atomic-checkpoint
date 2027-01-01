@@ -3275,7 +3275,7 @@
     if (!UI.testOn) {
       m.append(examIntro({ title: `Unit Test ${Core.UNO} · Paper ${form}${ts.retake ? ' (equivalent paper)' : ''}`, n: utGroup(qs).pop().qn, max: TestRules.paperMax(qs), secs: paperSecs(utGroup(qs)), minutes: TestRules.UNIT_MINUTES, passTxt: '> 70%', resume: running, print: utPrintLink(),
         extra: [`Pass to complete Unit ${Core.UNO}${document.body.classList.contains('plain') ? '' : ' and earn +100 XP'}. ${qs.some(q => q.teacher) ? 'Chosen and typed answers are marked the moment you hand the paper in; written answers are checked against the mark scheme, and a teacher marks them if needed.' : 'Every answer – chosen or typed – is marked automatically the moment you hand the paper in.'}`],
-        start: async ev => { ev.currentTarget.disabled = true; try { const c = await Core.startClock(Core.UNIT, form); sitting(draft, c); Core.persist(); UI.testOn = true; render(); } catch (x) { ev.currentTarget.disabled = false; modal('Could not open the paper', errText(x), [{ t: 'OK', cls: 'primary' }]); } } }));
+        start: async ev => { const btn = ev.currentTarget; btn.disabled = true; try { const c = await Core.startClock(Core.UNIT, form); sitting(draft, c); Core.persist(); UI.testOn = true; render(); } catch (x) { btn.disabled = false; modal('Could not open the paper', errText(x), [{ t: 'OK', cls: 'primary' }]); } } }));
       return;
     }
     const onSubmit = async (answers, key, meta) => { const r = await Core.submitTest(st, form, answers, key, meta); delete st.test.drafts[form]; Core.persist(); Core.flush(); if (r.attempt.status === 'final' && r.attempt.passed) { confetti(); if (window.Sfx && Core.levelOf(Core.STAGE) >= 7) Sfx.once('xong-unit-lon', 'unit:' + st.id + ':' + Core.UNIT, { keep: true }); } };
@@ -3534,8 +3534,8 @@
       m.append(examIntro({ title, n: nQ, max: P.max, minutes: P.minutes, secs: paperSecs(P.items), passTxt: '50%', resume: draft.deadline > Date.now(),
         extra: [[...((P.note || '').match(/[^.!?]+[.!?]+/g) || []).map(t => t.trim()).filter(t => !/Camday/.test(t)), 'Every part is marked when you hand in, and you then see the mark scheme.'].map(t => el('span', {}, t + ' ')),
           ...(P.items.some(q => q.listen) ? ['Turn your sound on first. You can play each recording twice; its words are shown after you hand in.'] : []), ...(P.items.some(q => q.type === 'para') ? ['Your writing gets one mark for each point of the task. A teacher or parent can check the English with the model answer.'] : [])],
-        start: async ev => { ev.currentTarget.disabled = true; try { const c = await Backend.paper('start', { id, learnerId: st.id }); Object.assign(draft, fdLoad(dk)); sitting(draft, { at: Date.parse(c.startedAt), fresh: c.fresh, deadline: Number(c.deadline) - Date.parse(c.now) + Date.now() }); save(); UI.testOn = true; UI.examKey = 'P' + id; render(); }
-          catch (x) { ev.currentTarget.disabled = false; modal('Could not open the paper', errText(x), [{ t: 'OK', cls: 'primary' }]); } } }));
+        start: async ev => { const btn = ev.currentTarget; btn.disabled = true; try { const c = await Backend.paper('start', { id, learnerId: st.id }); Object.assign(draft, fdLoad(dk)); sitting(draft, { at: Date.parse(c.startedAt), fresh: c.fresh, deadline: Number(c.deadline) - Date.parse(c.now) + Date.now() }); save(); UI.testOn = true; UI.examKey = 'P' + id; render(); }
+          catch (x) { btn.disabled = false; modal('Could not open the paper', errText(x), [{ t: 'OK', cls: 'primary' }]); } } }));
       return;
     }
     paperRoom({ key: id, P, title, badge: pcKind(P).toUpperCase(), draft, save, seed: st.id + 'P' + id,
@@ -3886,7 +3886,7 @@
       UI.testOn = false;
       m.append(examIntro({ title, n: qs.length, max: P.max, minutes: P.minutes, passTxt: (CH_AWARDS[id] || CH_AWARDS._).slice(-1)[0][0] + '%', resume: draft.deadline > Date.now(),
         extra: chRules(P, id).concat('One timed attempt per paper. Afterwards you can review every question with its worked solution.'),
-        start: async ev => { ev.currentTarget.disabled = true; try { const c = await Core.startClock(unit, k); Object.assign(draft, fdLoad(dk)); sitting(draft, c); save(); UI.testOn = true; UI.examKey = 'H' + id + k; UI.testIdx = 0; render(); } catch (x) { ev.currentTarget.disabled = false; modal('Could not open the paper', errText(x), [{ t: 'OK', cls: 'primary' }]); } } }));
+        start: async ev => { const btn = ev.currentTarget; btn.disabled = true; try { const c = await Core.startClock(unit, k); Object.assign(draft, fdLoad(dk)); sitting(draft, c); save(); UI.testOn = true; UI.examKey = 'H' + id + k; UI.testIdx = 0; render(); } catch (x) { btn.disabled = false; modal('Could not open the paper', errText(x), [{ t: 'OK', cls: 'primary' }]); } } }));
       const pt = m.querySelector('.stats3 > div:last-child small'); if (pt) pt.textContent = 'for an award';
       return;
     }
@@ -3953,14 +3953,14 @@
     const qq = got && sols[q.id] && q.type === 'mcq' ? { ...q, options: q.options.map(o => ({ ...o, ok: o.t === sols[q.id].answer })) } : q;
     const api = QE.renderBody(qq, card, { seed: st.id + 'P' + id + k, resp, onChange: r => { resp = r; } });
     if (got && sols[q.id]) { api.lock(); if (api.markOpts) api.markOpts(); show(got.ok, sols[q.id], got.answer); }
-    const check = el('button', { class: 'btn primary', type: 'button', id: 'chCheck', hidden: !!got, onclick: async ev => {
+    const check = el('button', { class: 'btn primary', type: 'button', id: 'chCheck', hidden: !!got, onclick: async () => {
       if (resp == null || resp === '' || (typeof resp === 'object' && resp.v != null && !String(resp.v).trim())) { toast('Answer the question first.'); return; }
-      ev.currentTarget.disabled = true;
+      check.disabled = true;
       try { const r = await Backend.challenge({ action: 'check', learnerId: st.id, unit: 'ch-' + id, form: k, qid: q.id, answer: resp });
         done[q.id] = { qid: q.id, form: k, ok: r.ok, answer: r.first != null ? r.first : resp }; sols[q.id] = { answer: r.answer, reason: r.reason };
         api.lock(); if (q.type === 'mcq' && api.markOpts) { q.options.forEach(o => { o.ok = o.t === r.answer; }); api.markOpts(); q.options.forEach(o => { delete o.ok; }); }
         show(r.ok, sols[q.id], done[q.id].answer); check.hidden = true; drawNav(); if (r.ok) toast('✓ Right!');
-      } catch (x) { ev.currentTarget.disabled = false; modal('Could not check', errText(x), [{ t: 'OK', cls: 'primary' }]); } } }, 'Check answer');
+      } catch (x) { check.disabled = false; modal('Could not check', errText(x), [{ t: 'OK', cls: 'primary' }]); } } }, 'Check answer');
     card.append(fbBox, el('div', { class: 'btnrow between', style: 'padding-top:16px;border-top:1px solid #E6EEF8' },
       el('button', { class: 'btn small', type: 'button', disabled: i === 0, onclick: () => { UI.chIdx = i - 1; render(); } }, '← Previous'), check,
       i < qs.length - 1 ? el('button', { class: 'btn small', type: 'button', id: 'chNext', onclick: () => { UI.chIdx = i + 1; render(); } }, 'Next', el('span', { class: 'arr' }, ' →')) : el('a', { class: 'btn small navy', href: '#chl-' + id }, 'Finish')));
@@ -4329,7 +4329,7 @@
   const ERR = { other_device: 'Your account was signed in on another device.', practised: 'You have practised this paper, so it can no longer be sat as a timed paper.', not_taken: 'Sit this paper first to see all its solutions.', wrong_question: 'That question is not on this paper.', locked: 'This course is not open yet.', bad_email: 'Please enter a valid email address.', weak_password: 'Use at least 8 characters for your password.', pwned_password: 'This password has appeared in a data leak on another website. Please choose a different one.', email_taken: 'An account with this email already exists – sign in instead.', no_account: 'There is no Camday account with this address.',
     bad_credentials: 'That email and password do not match.', account_disabled: 'This account has been switched off by Camday. Please contact us via Help & contact.', user_banned: 'This account has been switched off by Camday. Please contact us via Help & contact.', admin_only: 'Only administrators can do this.', own_admin: 'You cannot remove your own administrator role.', own_account: 'You cannot switch off your own account.', sign_in: 'Please sign in again.', parental_consent: 'Please tick the parental consent box.', bad_nickname: 'Use a nickname of 2–24 characters.',
     subscription_required: 'This needs a Camday course plan.', locked: 'Finish every lesson or video and every Core question first.', awaiting_marking: 'Your last test is still being marked.', review_first: 'Finish your review questions first.',
-    already_passed: 'You have already passed this test.', old_sitting: 'This paper was opened again later, or it was started more than a day ago. These answers can no longer be handed in. Please open the paper again.', wrong_paper: 'Please reload the page and try again.', confirm: 'Type the confirmation exactly as shown.', staff_only: 'Staff only.', message: 'Please write a short message.' };
+    already_passed: 'You have already passed this test.', old_sitting: 'This paper was opened again later, or it was started more than a day ago. These answers can no longer be handed in. Please open the paper again.', wrong_paper: 'Please reload the page and try again.', paper_changed: 'Please reload the page and try again.', confirm: 'Type the confirmation exactly as shown.', staff_only: 'Staff only.', message: 'Please write a short message.' };
   const errText = e => ERR[e && e.code] || (e && e.detail) || 'Something went wrong. Please try again.';
   const COUNTRIES = [['GB', 'United Kingdom'], ['SG', 'Singapore'], ['MY', 'Malaysia'], ['TH', 'Thailand'], ['VN', 'Vietnam'], ['ID', 'Indonesia'], ['PH', 'Philippines'], ['XX', 'Another country']];
   const field = (label, input, hint) => el('label', { class: 'field' }, el('span', {}, label), input, hint ? el('small', { class: 'muted' }, hint) : null);
