@@ -86,9 +86,9 @@ export async function handle(req, f = fetch) {
   if (!Rules.sittingOpen(startedAt, (meta || {}).at)) return [409, { error: 'old_sitting' }];
   const duration = Math.round((Date.now() - Date.parse(startedAt)) / 1000);
 
-  // marked on the questions that were given out at the start (AB-LIVE-SITTING-02). One that still reads the same takes the key of today: an admin has put it right.
+  // marked on the questions that were given out at the start (AB-LIVE-SITTING-02). One that still reads the same takes the key of today: an admin has put it right; its goal stays that of the start, as in every attempt (AB-HISTORY-OBJ-OPEN-01).
   // One that is taken away gives its marks to everybody, whatever it reads now; so does one that was away at the start and is back: nobody saw it (WITHDRAW-WORDS-01)
-  const today = pack.papers[form], paper = sit.paper ? sit.paper.map(q => { const x = today.find(x => x.id === q.id); return !x || q.voided ? q : x.voided ? { ...q, voided: true } : Rules.readsAs(x) === Rules.readsAs(q) ? x : q; }) : today;
+  const today = pack.papers[form], paper = sit.paper ? sit.paper.map(q => { const x = today.find(x => x.id === q.id); return !x || q.voided ? q : x.voided ? { ...q, voided: true } : Rules.readsAs(x) === Rules.readsAs(q) ? { ...x, obj: q.obj } : q; }) : today;
   // paragraph questions: marked by AI against the mark scheme; a confident mark is final, otherwise a teacher marks it with the AI suggestion
   const ans = { ...answers }; let marked = paper;
   const paras = paper.filter(q => q.type === 'para' && !q.voided && typeof answers[q.id] === 'string' && answers[q.id].trim());

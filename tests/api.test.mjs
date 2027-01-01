@@ -211,7 +211,7 @@ test('exam room: a paper is marked on the questions it was opened with, whatever
     for (const [name, patches, answers, marks] of [
       ['the options of every question turned round', keys.A.filter(q => q.options).map(q => [q, { options: q.options.slice().reverse() }]), old, 30], ['other numbers', keys.A.filter(q => q.type === 'num').map(q => [q, { prompt: q.prompt + ' (new)', answer: q.answer + 7 }]), old, 30],
       ['the same question with its key put right: today\'s key', [[one, { options: one.options.map((o, i) => ({ ...o, ok: i === other })) }]], { ...old, [one.id]: other }, 30], ['the same, answered by the key that was wrong', [[one, { options: one.options.map((o, i) => ({ ...o, ok: i === other })) }]], old, 30 - one.pts],
-      ['a question taken away: its marks for everybody', [[one, null]], { ...old, [one.id]: null }, 30]]) {
+      ['a question taken away: its marks for everybody', [[one, null]], { ...old, [one.id]: null }, 30], ['the same question for another goal (AB-HISTORY-OBJ-OPEN-01)', [[one, { obj: 'O99' }]], old, 30]]) {
       const { T, f } = fakeSupabase(); T.question_overrides = []; clearOverrides(); const go = rev => start.handle(req('POST', 'tA', { ...body, rev }), f), page = Rules.toShow(keys.A), [, b] = await go(Rules.paperRev(page));
       T.question_overrides = patches.map(([q, p]) => ({ unit, question_id: q.id, hidden: !p, key_patch: p && { ...q, ...p } })); clearOverrides();
       // the page is loaded again: it gets the questions of its sitting, and the clock goes on
@@ -220,6 +220,7 @@ test('exam room: a paper is marked on the questions it was opened with, whatever
       assert.equal(s, 200, name); assert.equal(again.startedAt, b.startedAt, name);
       const [s2, b2] = await submit.handle(req('POST', 'tA', { ...body, answers, clientKey: 'c1', meta: { at: Date.parse(b.startedAt) } }), f); assert.deepEqual([s2, b2.attempt.score], [201, marks], name); assert.equal(T.test_papers.length, 0, `${name}: the kept questions go with the clock`);
       assert.ok(page.every(q => b2.attempt.per[q.id].v === Rules.oneRev(q)), `${name}: the results page can tell whether a question still reads the same`);
+      assert.ok(keys.A.every(q => b2.attempt.per[q.id].obj === q.obj) && !('O99' in T.attempts[0].by_obj), `${name}: the goals are those of the start`);
     }
     const { T, f } = fakeSupabase(); T.question_overrides = []; clearOverrides(); await start.handle(req('POST', 'tA', body), f); T.test_starts[0].started_at = new Date(Date.now() - 3 * 36e5).toISOString();
     T.question_overrides = [{ unit, question_id: one.id, hidden: false, key_patch: { ...one, prompt: 'Another question?' } }]; clearOverrides(); await start.handle(req('POST', 'tA', body), f);

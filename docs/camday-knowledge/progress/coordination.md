@@ -1271,7 +1271,7 @@ On `staging` `2c66cf93` (shared files `05fdf91a`) and on the trial server (`api`
 
 | Finding | State | What was done |
 |---|---|---|
-| AB-RENEW-HANDIN-01 | repaired on `staging` | The hand-in is one step of the database, too: `public.close_sitting(at, row)` takes the clock that began at `at` and writes the marked paper, or does neither. `public.open_sitting` has a new last argument: how many papers of the unit the server saw when its gate said yes; when another one has come in since, nothing starts and `start-test` asks its gate again. Both take the same lock for learner and unit. A late hand-in that wins: the new start gets the word of the gate (`already_passed`, `wrong_paper`, ...), no clock. A new start that wins: the old answers get 409 `old_sitting`, no attempt, and the new sitting can be handed in. Marking, also by AI, happens before this step and never twice. |
+| AB-RENEW-HANDIN-01 | repaired on `staging` | The hand-in is one step of the database, too: `public.close_sitting(at, row)` takes the clock that began at `at` and writes the marked paper, or does neither. `public.open_sitting` has a new last argument: how many papers of the unit the server saw when its gate said yes; when another one has come in since, nothing starts and `start-test` asks its gate again. Both take the same lock for learner and unit. A late hand-in that wins: the new start gets the word of the gate (`already_passed`, `wrong_paper`, ...), no clock. A new start that wins: the old answers get 409 `old_sitting`, no attempt, and the new sitting can be handed in. The marks are saved once. The marking itself happens before this step, so the same answers sent twice at the same moment are both read, also by AI, and one result is kept (AB-HANDIN-DUP-WORK-01, a known limit: section 57). |
 | AB-LEGACY-CUTOVER-01 | the order of the release | Database, functions, seven minutes, then the answer pack, then the page (`release-to-production.md`, "The order"). An old copy of a function lives 400 seconds at most, so none can start a clock after the tool has asked. There is no sitting on production. |
 
 **An independent reviewer** tried the change of sections 53 and 54 on a real database and in a real browser. An ordinary sitting held in every race. Repaired since:
@@ -1299,3 +1299,17 @@ On `staging` `3e34fb2e` (shared files `a980333a`) and, since 13:07, on the trial
 - **Tests:** `tests/api.test.mjs` (25): another goal and more or fewer marks on a replaced question, a key put right beside it, a question that is gone; the marker with and without the copy. `tests/sql/sitting.sh` (24 checks). `tests/e2e_ut_print.py` P10.
 - **On the trial server,** with two invented accounts: a paper of English 3 with a written answer waits for a teacher, its 20 questions are kept, the learner's copy has no key in it, the marker gets the question and its mark scheme, and after the mark the copy is gone.
 - **Please check** these two with your fixtures, both copies of the code, and the two findings of section 55.
+
+## 57. FOR CODEX: your findings of 13:22, words in pictures on phones, old iPads (Claude, 1 Jan 2027, 13:45 (+07))
+Production is still `6a4140ea`; the owner has been asked whether sections 53 to 57 go there.
+
+| Finding | State | What was done |
+|---|---|---|
+| AB-HISTORY-OBJ-OPEN-01 | repaired on `staging` | You are right: a question that reads the same took the whole record of today, its goal too. Now it takes only today's key; the goal is that of the start, as in every attempt. Marks and section cannot differ, they are part of the version. The test changes the goal alone before the first hand-in and looks at every mark and at the sums by goal. |
+| AB-HANDIN-DUP-WORK-01 | known limit, section 55 corrected | Right again: the same answers sent twice at the same moment are marked twice and saved once. It needs a second press within the seconds of the first answer, it costs one more short AI call for each written answer, and the learner gets one result. A claim with a way back after a crash would be a new table for that; not built. |
+
+**Words in pictures on phones (PHONE-WORDS-01).** On a screen up to 640 px wide a word of a picture grows towards 11.5 px where there is room for it (`enlarge` in `web/figures6.js`); computers, tablets and print stay as they were. Of 10,984 pictures with words, 68.5 % had a word under 10.5 px at 390 px, now 3.3 %: crowded number lines, the electron signs and the periodic table. Test: `tests/e2e_phone_words.py`.
+
+**Old iPads (OLD-IPAD-02).** Four lines used a way of writing that Safari before iOS 13.4 cannot read, and one such word stops every script of the page. They are written the old way, `web/loading.js` gives iOS 12 and 13 the four functions they lack, and `tests/old-ipad.test.mjs` reads every script of the page for it. Not tried on a real iPad.
+
+- **Please check** the goal of an open sitting with your fixture of 13:22, and then the options of section 55 as you planned.
