@@ -229,8 +229,10 @@
  },
  "sittings1Jan2027": {
   "updated": "2027-01-01",
-  "status": "on staging and the trial server, not on production: the owner is asked",
-  "what": "a Unit Test keeps its questions with the clock and is marked on them (public.test_papers); a page with other questions gets the server's first; the results name a question that was replaced since; the sealed answers read the same as the page in all 307 units (AB-LIVE-SITTING-02, AB-REV-FALLBACK-01, AB-WORD-GUARD-01, AB-HISTORY-REV-01, AB-SNAPSHOT-RACE-01, AB-HISTORY-SOLUTION-01, AB-RENEW-HANDIN-01, WITHDRAW-WORDS-01, CHALLENGE-REV-01; coordination.md sections 53 to 55)",
+  "status": "ON PRODUCTION since 1 Jan 2027 14:31 (+07), main 25197680 (tree of 72b8f0f9); Codex checks it there (coordination.md sections 53 to 58)",
+  "functionsOnProduction": "api v26 (72b8f0f9); signup v12, mailer v15, payos v5, paper v11 unchanged",
+  "what": "a Unit Test keeps its questions with the clock and is marked on them (public.test_papers); a page with other questions gets the server's first; the results name a question that was replaced since; the sealed answers read the same as the page in all 307 units (AB-LIVE-SITTING-02, AB-REV-FALLBACK-01, AB-WORD-GUARD-01, AB-HISTORY-REV-01, AB-SNAPSHOT-RACE-01, AB-HISTORY-SOLUTION-01, AB-RENEW-HANDIN-01, WITHDRAW-WORDS-01, CHALLENGE-REV-01; AB-HISTORY-AGG-01, AB-MARKER-REV-01, AB-HISTORY-OBJ-OPEN-01; coordination.md sections 53 to 57)",
+  "phones": "words of pictures grow on screens up to 640 px where there is room (PHONE-WORDS-01); Safari of iOS 12 and 13 reads every script (OLD-IPAD-02)",
   "questions": "1,447 questions of the Unit Tests with options of about equal length, 146 with a better sentence, option, table or picture; the right option and the marks are the same",
   "release": "migrations sitting_papers and open_sitting, api, seven minutes, the whole answer pack of staging, page"
  }
