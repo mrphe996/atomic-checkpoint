@@ -71,6 +71,7 @@ ROWS = [
     ("Could not hand in", "Chưa nộp được bài", "تعذر التسليم", "जमा नहीं हो सका", "无法交卷"),
     ("Time is up", "Hết giờ", "انتهى الوقت", "समय समाप्त", "时间到"),
     ("Your paper is being handed in now.", "Bài của bạn đang được nộp.", "يتم تسليم ورقتك الآن.", "आपका पेपर जमा हो रहा है।", "正在交卷。"),
+    ("This question has been changed since you took this paper. Your mark stays as it was.", "Câu này đã được đổi sau khi bạn làm đề. Điểm của bạn giữ nguyên.", "تغيّر هذا السؤال بعد أن أدّيت هذه الورقة. تبقى درجتك كما هي.", "आपके यह प्रश्नपत्र देने के बाद इस प्रश्न को बदला गया है। आपके अंक वही रहेंगे।", "你做完这份试卷后，这道题已更换。你的得分保持不变。"),
     ("Your answers are being submitted now.", "Bài của bạn đang được nộp.", "يتم إرسال إجاباتك الآن.", "आपके उत्तर जमा हो रहे हैं।", "正在提交答案。"),
     ("5 minutes left – check your answers.", "Còn 5 phút, hãy kiểm tra lại bài.", "بقيت 5 دقائق – راجع إجاباتك.", "5 मिनट शेष – अपने उत्तर जाँचें।", "还剩 5 分钟，请检查答案。"),
     ("You left the exam room", "Bạn đã rời phòng thi", "لقد غادرت غرفة الاختبار", "आपने परीक्षा कक्ष छोड़ा", "你离开了考场"),

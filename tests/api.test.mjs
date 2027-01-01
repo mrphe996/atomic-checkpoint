@@ -28,7 +28,7 @@ const PARENT = '00000000-0000-0000-0000-00000000000a', OTHER = '00000000-0000-00
 const KID = '10000000-0000-0000-0000-000000000001';
 function fakeSupabase() {
   const T = { profiles: [{ id: PARENT, role: 'parent', weekly_report: true, display_name: 'Ana' }, { id: OTHER, role: 'parent' }, { id: MARKER, role: 'marker' }],
-    learners: [{ id: KID, parent_id: PARENT, nickname: 'Neutron', stage: 7 }], progress: [], attempts: [], subscriptions: [], consents: [], reports: [], notifications: [], unit_results: [], certificates: [], events: [], deleted: [], test_starts: [], ai_marks: [], paper_attempts: [], bank_txns: [], challenge_practice: [], weekly_snapshots: [], report_days: [], email_outbox: [], push_subs: [], enrolments: [{ learner_id: KID, stage: 7, status: 'active' }] };
+    learners: [{ id: KID, parent_id: PARENT, nickname: 'Neutron', stage: 7 }], progress: [], attempts: [], subscriptions: [], consents: [], reports: [], notifications: [], unit_results: [], certificates: [], events: [], deleted: [], test_starts: [], test_papers: [], attempt_papers: [], ai_marks: [], paper_attempts: [], bank_txns: [], challenge_practice: [], weekly_snapshots: [], report_days: [], email_outbox: [], push_subs: [], enrolments: [{ learner_id: KID, stage: 7, status: 'active' }] };
   const tokens = { tA: PARENT, tB: OTHER, tM: MARKER };
   const split = s => { const out = []; let d = 0, cur = ''; for (const ch of s) { if (ch === '(') d++; if (ch === ')') d--; if (ch === ',' && d === 0) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out; };
   const cond = (row, c) => { const g = /^(and|or)\((.*)\)$/.exec(c); if (g) return g[1] === 'and' ? split(g[2]).every(x => cond(row, x)) : split(g[2]).some(x => cond(row, x));
@@ -49,14 +49,21 @@ function fakeSupabase() {
     const t = u.pathname.replace('/rest/v1/', '');
     if (t === 'rpc/may') return json(200, true);   // the family said yes; tests/test_tutor.mjs and tests/test_signup.mjs cover a no
     if (t === 'rpc/has_subscription') return json(200, T.subscriptions.some(s => s.parent_id === JSON.parse(opt.body).p_parent && ['active', 'trialing'].includes(s.status)));
+    if (t === 'rpc/open_sitting') {   // as supabase/migrations/20270101000400_open_sitting.sql (tests/sql/sitting.sh)
+      const b = JSON.parse(opt.body), key = { learner_id: b.p_learner, unit: b.p_unit, form: b.p_form }, is = x => Object.keys(key).every(k => x[k] === key[k]), runs = x => Date.now() - Date.parse(x.started_at) <= parseInt(b.p_run, 10) * 1000, was = T.test_starts.find(is);
+      if (b.p_paper && T.attempts.filter(x => x.learner_id === b.p_learner && x.unit === b.p_unit).length !== b.p_n) return json(200, { moved: true });
+      if (b.p_paper && !(was && runs(was))) { T.test_starts = T.test_starts.filter(x => x !== was).concat({ ...key, started_at: new Date().toISOString() }); T.test_papers = T.test_papers.filter(x => !is(x)).concat({ ...key, paper: b.p_paper }); }
+      const now = T.test_starts.find(is); return json(200, now && runs(now) ? { at: now.started_at, paper: (T.test_papers.find(is) || { paper: null }).paper } : null); }
+    if (t === 'rpc/close_sitting') { const { p_at: at, p_row: r } = JSON.parse(opt.body), is = x => ['learner_id', 'unit', 'form'].every(k => x[k] === r[k]); if (!T.test_starts.some(x => is(x) && x.started_at === at)) return json(200, null);
+      const row = { id: crypto.randomUUID(), created_at: new Date().toISOString(), ...r }, asked = T.test_papers.find(is); if (r.status === 'pending' && asked) T.attempt_papers.push({ attempt_id: row.id, paper: asked.paper });
+      T.test_starts = T.test_starts.filter(x => !is(x)); T.test_papers = T.test_papers.filter(x => !is(x)); T.attempts.push(row); return json(200, row); }
     const rows = T[t]; if (!rows) return json(404, {});
-    if (m === 'GET') { let r = rows.filter(x => match(x, u.searchParams)); if (u.searchParams.get('order') === 'n.asc') r = r.sort((a, b) => a.n - b.n); return json(200, r); }
+    if (m === 'GET') { let r = rows.filter(x => match(x, u.searchParams)); if (/attempt_papers\(/.test(u.searchParams.get('select'))) r = r.map(x => ({ ...x, attempt_papers: T.attempt_papers.find(p => p.attempt_id === x.id) || null })); if (u.searchParams.get('order') === 'n.asc') r = r.sort((a, b) => a.n - b.n); return json(200, r); }
     if (m === 'POST') { const b = JSON.parse(opt.body); const row = { id: crypto.randomUUID(), created_at: new Date().toISOString(), ...b };
       if (t === 'attempts' && rows.some(r => r.learner_id === b.learner_id && r.client_key === b.client_key)) return json(409, {});
-      if (t === 'test_starts') { const ex = rows.find(r => r.learner_id === b.learner_id && r.unit === b.unit && r.form === b.form); if (ex) return json(201, []); row.started_at = row.created_at; }
       if (t === 'subscriptions') { const i = rows.findIndex(r => r.provider_subscription_id === b.provider_subscription_id); if (i >= 0) { rows[i] = { ...rows[i], ...b }; return json(201, [rows[i]]); } }
       rows.push(row); return json(201, [row]); }
-    if (m === 'DELETE') { const keep = rows.filter(x => !match(x, u.searchParams)); T[t] = keep; return json(200, null); }
+    if (m === 'DELETE') { const keep = rows.filter(x => !match(x, u.searchParams)); T[t] = keep; if (t === 'test_starts') T.test_papers = T.test_papers.filter(x => keep.some(k => k.learner_id === x.learner_id && k.unit === x.unit && k.form === x.form)); return json(200, null); }
     if (m === 'PATCH') { const r = rows.filter(x => match(x, u.searchParams)); r.forEach(x => Object.assign(x, JSON.parse(opt.body))); return json(200, r); }
     return json(405, {});
   };
@@ -182,18 +189,66 @@ test('exam room: the server times the paper from when it was opened', async () =
   } finally { process.env.BILLING = 'on'; }
 });
 
-test('exam room: a page that still shows the questions of before a change does not start the clock (AB-LIVE-SITTING-01)', async () => {
+const plain = x => JSON.parse(JSON.stringify(x));
+test('exam room: a page with other questions than the ones that will be marked gets those first, and no clock starts before (AB-LIVE-SITTING-01, AB-REV-FALLBACK-01)', async () => {
   const { clearOverrides } = await import(base + (EDGE ? 'supa.js' : '_lib/supa.js')), Rules = (await import('../shared/test-rules.js')).default, { T, f } = fakeSupabase(); T.question_overrides = []; process.env.BILLING = 'off'; clearOverrides();
   try {
     const page = JSON.parse(fs.readFileSync(new URL('../web/content/stage7-unit03.json', import.meta.url))).tests, go = rev => start.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit03', form: 'A', rev }), f);
-    for (const [name, qs] of [['other words', page.A.map((q, i) => (i ? q : { ...q, prompt: q.prompt + ' Now.' }))], ['another question', [page.B[0], ...page.A.slice(1)]], ['another option', page.A.map(q => (q.options ? { ...q, options: q.options.map(o => ({ ...o, t: o.t + '.' })) } : q))]]) {
-      const [s, b] = await go(Rules.paperRev(qs)); assert.deepEqual([s, b.error], [409, 'paper_changed'], name); assert.equal(T.test_starts.length, 0, name); }
+    const other = x => page.A.map((q, i) => (i ? q : { ...q, ...x })), had = page.A[0];
+    for (const [name, qs] of [['other words', other({ prompt: had.prompt + ' Now.' })], ['another question', [page.B[0], ...page.A.slice(1)]], ['another order', [...page.A.slice(1), had]], ['another option', page.A.map(q => (q.options ? { ...q, options: q.options.map(o => ({ ...o, t: o.t + '.' })) } : q))],
+      ['another picture', other({ fig: { kind: 'x' } })], ['another text before it', other({ ctx: 'x' })], ['other marks', other({ pts: had.pts + 1 })], ['another unit of the answer', other({ unit: 'x' })], ['another kind', other({ type: 'x' })]]) {
+      const [s, b] = await go(Rules.paperRev(qs)); assert.deepEqual([s, b.error], [409, 'paper_changed'], name); assert.equal(T.test_starts.length + T.test_papers.length, 0, name); assert.deepEqual(plain(b.paper), page.A, `${name}: the questions as the page shows them, without a key`); }
     T.question_overrides.push({ unit: 'stage7-unit03', question_id: page.A[2].id, hidden: true, key_patch: null }); clearOverrides();
     assert.equal((await go(Rules.paperRev(page.A.filter((q, i) => i !== 2))))[0], 200, 'a question that an admin took away stands on no page');
-    T.question_overrides.length = 0; clearOverrides(); assert.equal((await go(Rules.paperRev(page.A)))[0], 200, 'page and server make the same from their own copies'); assert.equal((await go(undefined))[0], 200, 'a page from before this rule does not say');
+    T.question_overrides.length = T.test_starts.length = T.test_papers.length = 0; clearOverrides(); const [s, b] = await go(Rules.paperRev(page.A)); assert.equal(s, 200, 'page and server make the same from their own copies'); assert.ok(!('paper' in b));
+    assert.equal((await go(undefined))[0], 200, 'a page from before this rule does not say');
+  } finally { process.env.BILLING = 'on'; clearOverrides(); }
+});
+test('exam room: a paper is marked on the questions it was opened with, whatever changes meanwhile (AB-LIVE-SITTING-02)', async () => {
+  const { clearOverrides } = await import(base + (EDGE ? 'supa.js' : '_lib/supa.js')), Rules = (await import('../shared/test-rules.js')).default, unit = 'stage7-unit03', body = { learnerId: KID, unit, form: 'A' }; process.env.BILLING = 'off';
+  const old = Object.fromEntries(keys.A.map(q => [q.id, right(q)])), one = keys.A.find(q => q.type === 'mcq'), at = one.options.findIndex(o => o.ok), other = (at + 1) % one.options.length;
+  try {
+    for (const [name, patches, answers, marks] of [
+      ['the options of every question turned round', keys.A.filter(q => q.options).map(q => [q, { options: q.options.slice().reverse() }]), old, 30], ['other numbers', keys.A.filter(q => q.type === 'num').map(q => [q, { prompt: q.prompt + ' (new)', answer: q.answer + 7 }]), old, 30],
+      ['the same question with its key put right: today\'s key', [[one, { options: one.options.map((o, i) => ({ ...o, ok: i === other })) }]], { ...old, [one.id]: other }, 30], ['the same, answered by the key that was wrong', [[one, { options: one.options.map((o, i) => ({ ...o, ok: i === other })) }]], old, 30 - one.pts],
+      ['a question taken away: its marks for everybody', [[one, null]], { ...old, [one.id]: null }, 30], ['the same question for another goal (AB-HISTORY-OBJ-OPEN-01)', [[one, { obj: 'O99' }]], old, 30]]) {
+      const { T, f } = fakeSupabase(); T.question_overrides = []; clearOverrides(); const go = rev => start.handle(req('POST', 'tA', { ...body, rev }), f), page = Rules.toShow(keys.A), [, b] = await go(Rules.paperRev(page));
+      T.question_overrides = patches.map(([q, p]) => ({ unit, question_id: q.id, hidden: !p, key_patch: p && { ...q, ...p } })); clearOverrides();
+      // the page is loaded again: it gets the questions of its sitting, and the clock goes on
+      const now = Rules.paperRev(Rules.toShow(keys.A.map(q => { const x = patches.find(y => y[0] === q); return x ? { ...q, ...(x[1] || { voided: true }) } : q; }))); let [s, again] = await go(now);
+      if (now !== Rules.paperRev(page)) { assert.deepEqual([s, again.error], [409, 'paper_changed'], name); assert.deepEqual(plain(again.paper), plain(page), name); [s, again] = await go(Rules.paperRev(again.paper)); }
+      assert.equal(s, 200, name); assert.equal(again.startedAt, b.startedAt, name);
+      const [s2, b2] = await submit.handle(req('POST', 'tA', { ...body, answers, clientKey: 'c1', meta: { at: Date.parse(b.startedAt) } }), f); assert.deepEqual([s2, b2.attempt.score], [201, marks], name); assert.equal(T.test_papers.length, 0, `${name}: the kept questions go with the clock`);
+      assert.ok(page.every(q => b2.attempt.per[q.id].v === Rules.oneRev(q)), `${name}: the results page can tell whether a question still reads the same`);
+      assert.ok(keys.A.every(q => b2.attempt.per[q.id].obj === q.obj) && !('O99' in T.attempts[0].by_obj), `${name}: the goals are those of the start`);
+    }
+    const { T, f } = fakeSupabase(); T.question_overrides = []; clearOverrides(); await start.handle(req('POST', 'tA', body), f); T.test_starts[0].started_at = new Date(Date.now() - 3 * 36e5).toISOString();
+    T.question_overrides = [{ unit, question_id: one.id, hidden: false, key_patch: { ...one, prompt: 'Another question?' } }]; clearOverrides(); await start.handle(req('POST', 'tA', body), f);
+    assert.deepEqual(T.test_papers.map(x => JSON.parse(x.paper).find(q => q.id === one.id).prompt), ['Another question?'], 'a new sitting gets the questions of today');
+    const [s3, b3] = await submit.handle(req('POST', 'tA', { ...body, answers: old, clientKey: 'c2', meta: { at: Date.parse(T.test_starts[0].started_at) } }), f); assert.equal(s3, 201);
+    // the same answers sent again, because the reply got lost, after one question has been replaced: no solution of the new one (AB-HISTORY-SOLUTION-01)
+    T.question_overrides = [{ unit, question_id: one.id, hidden: false, key_patch: { ...one, prompt: 'A third question?' } }]; clearOverrides(); const [s4, b4] = await submit.handle(req('POST', 'tA', { ...body, answers: old, clientKey: 'c2' }), f);
+    assert.deepEqual([s4, b4.duplicate, one.id in b3.solutions, one.id in b4.solutions, Object.keys(b4.solutions).length], [200, true, true, false, keys.A.length - 1]);
   } finally { process.env.BILLING = 'on'; clearOverrides(); }
 });
 
+test('exam room: of late answers and a new start on another device, at the same moment, one wins and the other is told (AB-RENEW-HANDIN-01)', async () => {
+  const unit = 'stage7-unit03', body = { learnerId: KID, unit, form: 'A' }, answers = Object.fromEntries(keys.A.map(q => [q.id, right(q)])), late = new Date(Date.now() - 48 * 60000).toISOString(); process.env.BILLING = 'off';
+  const hand = (clientKey, at, f) => submit.handle(req('POST', 'tA', { ...body, answers, clientKey, meta: { at: Date.parse(at) } }), f), at = (f, rpc, go) => { let once = true; return async (u, o) => { if (once && String(u).endsWith(rpc)) { once = false; await go(); } return f(u, o); }; };   // go runs just before this call of the database
+  try {
+    for (const first of ['start', 'answers', 'twice']) {
+      const { T, f } = fakeSupabase(); await start.handle(req('POST', 'tA', body), f); T.test_starts[0].started_at = late; let r, again;
+      if (first === 'start') {   // the new sitting was let in: the old answers are not taken, and its own are
+        r = await hand('k1', late, at(f, 'rpc/close_sitting', () => start.handle(req('POST', 'tA', body), f))); assert.deepEqual([r[0], r[1].error, T.attempts.length, T.test_starts.length, T.test_papers.length], [409, 'old_sitting', 0, 1, 1]);
+        again = await hand('k2', T.test_starts[0].started_at, f); assert.deepEqual([again[0], again[1].attempt.n, again[1].attempt.score], [201, 1, 30]);
+      } else if (first === 'answers') {   // the answers are in: no second clock
+        r = await start.handle(req('POST', 'tA', body), at(f, 'rpc/open_sitting', () => hand('k1', late, f))); assert.deepEqual([r[0], r[1].error, T.attempts.length, T.test_starts.length], [409, 'already_passed', 1, 0]);
+      } else {   // the same answers on their way twice: one attempt, both get its marks
+        r = await hand('k1', late, at(f, 'rpc/close_sitting', async () => { again = await hand('k1', late, f); })); assert.deepEqual([again[0], r[0], r[1].duplicate, r[1].attempt.id === again[1].attempt.id, T.attempts.length], [201, 200, true, true, 1]);
+      }
+    }
+  } finally { process.env.BILLING = 'on'; }
+});
 test('exam room: answers are taken for the sitting whose clock runs, for a day, and for no other one (SIT-BIND-01, START-OLD-02)', async () => {
   const at = min => new Date(Date.now() - min * 60000).toISOString(), body = { learnerId: KID, unit: 'stage7-unit03', form: 'A', answers: {} };
   for (const [name, begun, mine, wanted] of [['the sitting that runs', 10, 10, 201], ['a page from before this rule', 10, null, 201], ['late, on the same day', 23 * 60, 23 * 60, 201], ['a day later', 25 * 60, 25 * 60, 409], ['a day later, an old page', 25 * 60, null, 409],
@@ -270,6 +325,50 @@ test('admin: only admins; key overrides and withdrawn questions change the marki
   const [, r3] = await admin.handle({ method: 'POST', headers: { authorization: 'Bearer tM' }, body: { action: 'regrade_unit', unit: 'stage7-unit03' } }, f);
   assert.equal(r3.attempts, 1); assert.equal(T.attempts[0].score, 30, 'a withdrawn question gives everyone full marks');
   assert.ok(T.admin_audit.length >= 2, 'admin actions are logged');
+  // the question was replaced after the paper had been marked: its mark stays; the others follow today's keys (AB-HISTORY-REV-01)
+  const Rules = (await import('../shared/test-rules.js')).default, at = T.attempts[0], two = auto.filter(q => q.type === 'mcq')[1], turn = (q, more) => ({ question_id: q.id, unit: 'stage7-unit03', hidden: false, key_patch: { ...q, options: q.options.map(o => ({ ...o, ok: !o.ok })), ...more } });
+  at.per = Rules.mark(paper, answers, {}).per; paper.forEach(q => { at.per[q.id].v = Rules.readsAs(q); }); at.score = 30; T.question_overrides = [turn(pick, { prompt: 'Another question?' }), turn(two)];
+  await admin.handle({ method: 'POST', headers: { authorization: 'Bearer tM' }, body: { action: 'regrade_unit', unit: 'stage7-unit03' } }, f); assert.deepEqual([at.per[pick.id].pts, at.per[two.id].pts, at.score, at.auto], [pick.pts, 0, 30 - two.pts, 30 - two.pts]);
+});
+
+test('marked again after questions were replaced: total, goals and sections stay those of the paper that was sat (AB-HISTORY-AGG-01)', async () => {
+  const { clearOverrides } = await import(base + (EDGE ? 'supa.js' : '_lib/supa.js')), admin = await import(base + 'admin.js'), unit = 'stage7-unit03', body = { learnerId: KID, unit, form: 'A' }, { T, f } = fakeSupabase(); process.env.BILLING = 'off';
+  const [one, two] = keys.A.filter(q => q.type === 'mcq'), all = Object.fromEntries(keys.A.map(q => [q.id, right(q)])), again = async () => { clearOverrides(); return (await admin.handle({ method: 'POST', headers: { authorization: 'Bearer tM' }, body: { action: 'regrade_unit', unit } }, f))[1]; };
+  const sums = at => [at.score, Math.round(at.pct * 100) / 100, Object.values(at.by_obj).reduce((s, o) => s + o.max, 0), Object.values(at.by_obj).reduce((s, o) => s + o.got, 0)];
+  try {
+    T.question_overrides = []; T.admin_audit = []; T.profiles.find(p => p.id === MARKER).role = 'admin'; clearOverrides(); const [, b] = await start.handle(req('POST', 'tA', body), f); await submit.handle(req('POST', 'tA', { ...body, answers: all, clientKey: 'g1', meta: { at: Date.parse(b.startedAt) } }), f);
+    const at = T.attempts[0], goals = plain(at.by_obj); assert.deepEqual(sums(at), [30, 100, 30, 30]);
+    // one: another question for another goal, with other marks; two: the same question, its key put right
+    const turned = { ...two, options: two.options.map((o, i) => ({ ...o, ok: i === (right(two) + 1) % two.options.length })) };
+    for (const pts of [one.pts + 3, 0.5]) { at.per[two.id].pts = two.pts; at.score = 30; T.question_overrides = [{ unit, question_id: one.id, hidden: false, key_patch: { ...one, prompt: 'Another question?', obj: 'O99', pts } }, { unit, question_id: two.id, hidden: false, key_patch: turned }];
+      const r = await again(); assert.equal(r.changed, 1); assert.deepEqual(sums(at), [30 - two.pts, Math.round((30 - two.pts) / 30 * 1e4) / 100, 30, 30 - two.pts], `the new question counts ${pts}`); assert.deepEqual(Object.fromEntries(Object.entries(at.by_obj).map(([k, v]) => [k, v.max])), Object.fromEntries(Object.entries(goals).map(([k, v]) => [k, v.max])), 'no goal that was not asked'); assert.equal(at.by_obj[one.obj].got + (one.obj === two.obj ? two.pts : 0), goals[one.obj].got); }
+    // a question that stands in no paper any more keeps its marks and its place in the total
+    T.question_overrides = [{ unit, question_id: two.id, hidden: false, key_patch: turned }]; at.per['s7u03tAq99'] = at.per[one.id]; delete at.per[one.id]; at.per[two.id].pts = two.pts; at.score = 30; await again(); assert.deepEqual(sums(at), [30 - two.pts, Math.round((30 - two.pts) / 30 * 1e4) / 100, 30, 30 - two.pts]);
+  } finally { process.env.BILLING = 'on'; clearOverrides(); }
+});
+test('a withdrawn question gives its marks to everybody, whatever else changed in it; one that was away at the start was never seen (WITHDRAW-WORDS-01)', async () => {
+  const { clearOverrides } = await import(base + (EDGE ? 'supa.js' : '_lib/supa.js')), admin = await import(base + 'admin.js'), unit = 'stage7-unit03', body = { learnerId: KID, unit, form: 'A' }; process.env.BILLING = 'off';
+  const one = keys.A.find(q => q.type === 'mcq'), all = Object.fromEntries(keys.A.map(q => [q.id, right(q)])), wrong = { ...all, [one.id]: (right(one) + 1) % one.options.length }, blank = { ...all, [one.id]: undefined }, words = { ...one, prompt: 'Other words?' };
+  const away = { hidden: true, key_patch: null }, awayNew = { hidden: true, key_patch: words }, backNew = { hidden: false, key_patch: words }, boss = b => ({ method: 'POST', headers: { authorization: 'Bearer tM' }, body: b });
+  try {
+    for (const [name, atStart, after, later, answers, score, again] of [
+      ['taken away with other words while the paper is open', null, awayNew, awayNew, wrong, 30, 30], ['the same words', null, away, away, wrong, 30, 30],
+      ['taken away with other words after it was marked', null, null, awayNew, wrong, 30 - one.pts, 30],
+      ['away at the start, put back meanwhile', away, null, null, blank, 30, 30], ['away at the start, put back with other words', away, backNew, backNew, blank, 30, 30],
+      ['away at the start, put back after it was marked', away, away, null, blank, 30, 30]]) {
+      const { T, f } = fakeSupabase(), set = o => { T.question_overrides = o ? [{ unit, question_id: one.id, ...o }] : []; clearOverrides(); }; T.admin_audit = []; T.profiles.find(p => p.id === MARKER).role = 'admin';
+      set(atStart); const [, b] = await start.handle(req('POST', 'tA', body), f); set(after);
+      const [s, r] = await submit.handle(req('POST', 'tA', { ...body, answers, clientKey: 'w1', meta: { at: Date.parse(b.startedAt) } }), f); assert.deepEqual([s, r.attempt.score], [201, score], name);
+      set(later); await admin.handle(boss({ action: 'regrade_unit', unit }), f); assert.equal(T.attempts[0].score, again, `${name}: marked again`);
+    }
+    // the key and the words put right in one step: the mark stays, and the admin is told how many marks stayed
+    const { T, f } = fakeSupabase(); T.admin_audit = []; T.profiles.find(p => p.id === MARKER).role = 'admin'; T.question_overrides = []; clearOverrides();
+    const [, b] = await start.handle(req('POST', 'tA', body), f); await submit.handle(req('POST', 'tA', { ...body, answers: wrong, clientKey: 'w2', meta: { at: Date.parse(b.startedAt) } }), f);
+    T.question_overrides = [{ unit, question_id: one.id, hidden: false, key_patch: { ...words, options: one.options.map((o, i) => ({ ...o, ok: i === wrong[one.id] })) } }]; clearOverrides();
+    const [, r] = await admin.handle(boss({ action: 'regrade_unit', unit }), f); assert.deepEqual([r.attempts, r.changed, r.kept, T.attempts[0].score], [1, 0, 1, 30 - one.pts]);
+    // a written answer still waits for a teacher, and its question has become one that marks itself: the paper goes on waiting
+    const w = T.attempts[0]; w.status = 'pending'; w.per[one.id] = { ...w.per[one.id], pts: null, teacher: true }; await admin.handle(boss({ action: 'regrade', attemptId: w.id }), f); assert.deepEqual([w.status, w.per[one.id].pts], ['pending', null]);
+  } finally { process.env.BILLING = 'on'; clearOverrides(); }
 });
 
 test('ai-mark + paragraph questions: AI marks against the mark scheme, keywords as fallback, unsure test marks go to a teacher', async () => {
@@ -307,6 +406,7 @@ test('ai-mark + paragraph questions: AI marks against the mark scheme, keywords 
     reply = { points: pq.rubric.map((_, i) => i < 5), feedback: 'Add a reliability point.', confidence: 0.92 };
     [s, b] = await sat(req('POST', 'tA', { learnerId: KID, unit: 'stage8-unit07', form: 'A', answers: ans, clientKey: 'p1' }), f);
     assert.equal(s, 201); assert.equal(b.attempt.status, 'final'); assert.equal(b.attempt.per[pq.id].pts, 5); assert.equal(b.attempt.per[pq.id].ai, 'final'); assert.equal(b.attempt.score, 29);
+    { const Rules = (await import('../shared/test-rules.js')).default; assert.ok(Rules.toShow(keys8.A).every(x => b.attempt.per[x.id].v === Rules.oneRev(x)), 'what the page shows of a question, also where the AI gave the mark'); }
     T.attempts.length = 0;
     reply = { points: pq.rubric.map((_, i) => i < 4), feedback: 'Unclear.', confidence: 0.5 };
     [s, b] = await sat(req('POST', 'tA', { learnerId: KID, unit: 'stage8-unit07', form: 'A', answers: ans, clientKey: 'p2' }), f);
@@ -314,10 +414,14 @@ test('ai-mark + paragraph questions: AI marks against the mark scheme, keywords 
     const [, mq] = await marking.handle(req('GET', 'tM'), f);
     const it = mq.queue[0].items.find(x => x.id === pq.id); assert.equal(it.answer, pq.model); assert.equal(it.ai.confidence, 0.5);
     // the paper waits for its mark, and meanwhile the question moves to the other paper (AB-MOVE-01): list, mark and score go on with the questions that were sat
-    const row = T.attempts[0], away = keys8.B.find(x => x.type === 'para'), swap = o => { o[away.id] = o[pq.id]; delete o[pq.id]; }; swap(row.per); swap(row.answers); row.pending = [away.id];
+    const row = T.attempts[0], away = keys8.B.find(x => x.type === 'para'), swap = o => { o[away.id] = o[pq.id]; delete o[pq.id]; }; swap(row.per); delete row.per[away.id].v; swap(row.answers); row.pending = [away.id];
     const [, mq2] = await marking.handle(req('GET', 'tM'), f); assert.deepEqual(mq2.queue[0].items.map(x => [x.id, x.prompt]), [[away.id, away.prompt]]);
     const [s2, b2] = await marking.handle(req('POST', 'tM', { attemptId: row.id, grades: { [away.id]: 6 } }), f);
     assert.equal(s2, 200); assert.deepEqual([b2.attempt.status, b2.attempt.score, b2.attempt.pct], ['final', 30, 100]);
+    // the question has changed since: the marker gets the one that was answered, with its mark scheme, until the paper is marked (MARKER-CHANGED-01, AB-MARKER-REV-01)
+    assert.equal(T.attempt_papers.length, 0, 'marked: the questions of that day are gone'); row.status = 'pending'; row.per[away.id] = { max: 6, teacher: true, pts: null, v: 'other' }; const seen = async () => (await marking.handle(req('GET', 'tM'), f))[1].queue[0].items.find(x => x.id === away.id);
+    let item = await seen(); assert.deepEqual([item.prompt, item.rubric, item.model, item.max], ['This question has changed since it was answered, and its old words were not kept.', [], '', 6], 'never the mark scheme of another question');
+    T.attempt_papers.push({ attempt_id: row.id, paper: JSON.stringify([{ ...away, prompt: 'The old words', rubric: [{ pt: 'old point' }], model: 'old model' }]) }); item = await seen(); assert.deepEqual([item.prompt, item.rubric, item.model, item.max], ['The old words', ['old point'], 'old model', 6]);
     row.status = 'pending'; swap(row.per); row.per.gone = row.per[pq.id] || { max: 6, teacher: true }; const [s3, mq3] = await marking.handle(req('GET', 'tM'), f);
     assert.equal(s3, 200); assert.match(mq3.queue[0].items.find(x => x.id === 'gone').prompt, /no longer in the test/);   // one such paper used to stop the whole list
   } finally { delete process.env.ANTHROPIC_API_KEY; }

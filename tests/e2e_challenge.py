@@ -80,6 +80,17 @@ with sync_playwright() as p:
     ok('"ok"' not in pub and '"reason"' not in pub, 'C17 The published papers carry no answers or solutions')
     pg.set_viewport_size({'width': 390, 'height': 844}); pg.evaluate("location.hash='chl-inter'"); pg.wait_for_timeout(1200)
     ok(pg.evaluate("document.documentElement.scrollWidth <= 392"), 'C18 Paper list fits a phone screen')
+    # a question that was replaced after the paper was marked is not shown with the answer of that day (AB-HISTORY-REV-01)
+    pg.set_viewport_size({'width': 1360, 'height': 1000}); pg.evaluate("location.hash='challenge'"); pg.wait_for_timeout(600)
+    pg.evaluate("""async () => { const Q = (await (await fetch('content/ch-junior.json')).json()).papers['01'], all = await Backend.attempts(Core.cur().id, 'ch-junior'); Q.forEach((q, i) => { all[0].per[q.id].v = i ? TestRules.oneRev(q) : 'old'; }); Backend.attempts = async () => all; location.hash = 'chr-junior-01'; }""")
+    pg.wait_for_selector('.chrev', state='attached', timeout=15000); pg.wait_for_timeout(800); T = pg.evaluate("[...document.querySelectorAll('.chrev')].map(c => c.textContent)")
+    ok(len(T) == 25 and 'has been changed since' in T[0] and 'Solution:' not in T[0] and all('Solution:' in t and 'has been changed' not in t for t in T[1:]), 'C18b The results say which question was replaced since')
+    # the server marks other questions than the page shows (they changed while it was open, or since the sitting began): the paper shows those (AB-LIVE-SITTING-02)
+    pg.evaluate("location.hash='chx-junior-03'"); pg.wait_for_selector('#startTest', timeout=15000)
+    pg.evaluate("""async () => { const P = (await (await fetch('content/ch-junior.json')).json()).papers['03'], go = Backend.startTest; P[0].prompt = 'A question that is new today.'; window.REVS = [];
+      Backend.startTest = async b => { REVS.push(b.rev); if (b.rev !== TestRules.paperRev(P)) throw Object.assign(new Error('paper_changed'), { code: 'paper_changed', paper: P }); return go.call(Backend, b); }; }""")
+    pg.click('#startTest'); pg.wait_for_selector('body.exam-mode', timeout=15000); pg.wait_for_timeout(500); revs = pg.evaluate('REVS')
+    ok('A question that is new today.' in pg.inner_text('body') and len(revs) == 2 and bool(revs[0]) and revs[0] != revs[1], 'C18c The paper shows the questions that the server marks')
     ok(not errs, 'C19 No page errors' + (': ' + errs[0] if errs else ''))
     b.close()
 fails = [l for l in LOG if l.startswith('FAIL')]

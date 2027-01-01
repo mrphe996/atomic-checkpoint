@@ -34,6 +34,14 @@ with sync_playwright() as p:
     # a pause question shows only when the video reaches it, and lesson videos are not in the repository: check the lesson the learner loaded
     seen = pg.evaluate("(Core.sec('1.1').stops || []).map(x => (x.q || x).prompt || '').join(' | ')")
     ok('EDITED CHECK' in seen or 'EDITED CHECK' in pg.inner_text('#main'), 'A4 An edited question reaches the learner')
+    # a question of a Unit Test: its words go to the learner's page and to the server's copy, and the question whether to mark again stays on the screen
+    pg.evaluate("location.hash='admin'"); pg.wait_for_selector('#adTab-content', timeout=15000); pg.click('#adTab-content'); pg.wait_for_selector('#adBody tr:nth-child(2) button', timeout=15000); pg.click('#adBody tr:nth-child(2) button')
+    pg.wait_for_selector('#adPool', timeout=15000); pg.select_option('#adPool', 'Unit Test A'); pg.wait_for_timeout(300); pg.locator('#adBody button', has_text='Edit').first.click(); pg.fill('.modal [data-k=prompt]', 'NEW WORDS'); pg.wait_for_timeout(500)
+    pg.locator('.modal .btnrow.end button', has_text='Save').click(); pg.wait_for_timeout(1500)
+    row = pg.evaluate("Backend.admin.overrides('stage19-unit01').then(r => r.find(x => x.is_test))"); ask = pg.locator('.modal h3').all_inner_texts()
+    ok([row['public_patch']['prompt'], row['key_patch']['prompt']] == ['NEW WORDS', 'NEW WORDS'] and ask == ['Re-mark finished attempts?'], f'A4b New words of a test question reach page and server; the page asks whether to mark again {ask}')
+    pg.locator('.modal button', has_text='Re-mark all').click(); pg.wait_for_timeout(900); ok('attempt(s) checked' in pg.inner_text('body'), 'A4c and does so')
+    pg.evaluate("id => Backend.admin.resetQuestion(id, 'stage19-unit01').then(() => Core.dropCache())", row['question_id']); pg.wait_for_timeout(400)
     # hide a unit, publish an announcement
     pg.evaluate("""(async()=>{ await Backend.admin.setUnit('stage19-unit15', true); await Backend.admin.announce('Maintenance tonight', 'Slow from 21:00.', '19', 'warn'); })()"""); pg.wait_for_timeout(400)
     pg.goto(BASE + '#home'); pg.wait_for_timeout(2500)

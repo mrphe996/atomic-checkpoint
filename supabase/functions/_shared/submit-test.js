@@ -59,6 +59,14 @@ export async function gate(user, learner, learnerId, unit, form, pack, f, sent) 
   return form === expected ? { prev, state } : no('wrong_paper', { expected });
 }
 
+// The sitting that runs, { at, paper }: its clock and the questions it was opened with; null when there is none, or none that young. With a paper a new one begins when none runs, clock and questions in one step:
+// who comes second, from another device or page, gets the questions of the first (AB-SNAPSHOT-RACE-01). paper is null for a sitting from before 1 January 2027
+// { moved: true }: a paper of this unit has come in since the gate saw seen of them (AB-RENEW-HANDIN-01). The questions are kept as text: as data the database would put the fields of a picture in another order
+export async function sitting(learnerId, unit, form, seconds, f, paper = null, seen = 0) {
+  const s = await db('rpc/open_sitting', { method: 'POST', body: { p_learner: learnerId, p_unit: unit, p_form: form, p_run: seconds + ' seconds', p_paper: paper && JSON.stringify(paper), p_n: seen } }, f);
+  return s && { ...s, paper: typeof s.paper === 'string' ? JSON.parse(s.paper) : s.paper };
+}
+
 export async function handle(req, f = fetch) {
   if (req.method !== 'POST') return [405, { error: 'method' }];
   const user = await getUser(req, f); if (!user) return [401, { error: 'sign_in' }];
@@ -68,18 +76,19 @@ export async function handle(req, f = fetch) {
   if (!answers || typeof answers !== 'object' || !clientKey || String(clientKey).length > 64) return [400, { error: 'bad_request' }];
   const learner = await ownsLearner(user.id, learnerId, f); if (!learner) return [403, { error: 'not_your_learner' }];
   let pack; try { pack = await loadPack(unit, f); } catch (e) { return [400, { error: 'unknown_unit' }]; }
-  const { no, prev, state } = await gate(user, learner, learnerId, unit, form, pack, f, rows => { const same = rows.find(r => r.client_key === clientKey);
-    return same && [200, { attempt: rowToAttempt(same), solutions: Rules.solutions(Rules.paperOf(pack.papers, same.form, same.per)), duplicate: true }]; });
-  if (no) return no;
+  const ask = () => gate(user, learner, learnerId, unit, form, pack, f, rows => { const same = rows.find(r => r.client_key === clientKey);
+    return same && [200, { attempt: rowToAttempt(same), solutions: Rules.solutions(Rules.paperOf(pack.papers, same.form, same.per).filter(q => (same.per[q.id] || {}).v === Rules.readsAs(q))), duplicate: true }]; });
+  const { no, prev, state } = await ask(); if (no) return no;
 
   // exam-room timing: from the moment the paper was opened
   const limit = (pack.final ? pack.minutes : Rules.UNIT_MINUTES) * 60;
-  const st = await db(`test_starts?learner_id=eq.${learnerId}&unit=eq.${unit}&form=eq.${form}&select=started_at`, {}, f);
-  const startedAt = st && st[0] ? st[0].started_at : null;
+  const sit = await sitting(learnerId, unit, form, Rules.LATE_S, f), startedAt = sit ? sit.at : null;
   if (!Rules.sittingOpen(startedAt, (meta || {}).at)) return [409, { error: 'old_sitting' }];
   const duration = Math.round((Date.now() - Date.parse(startedAt)) / 1000);
 
-  const paper = pack.papers[form];
+  // marked on the questions that were given out at the start (AB-LIVE-SITTING-02). One that still reads the same takes the key of today: an admin has put it right; its goal stays that of the start, as in every attempt (AB-HISTORY-OBJ-OPEN-01).
+  // One that is taken away gives its marks to everybody, whatever it reads now; so does one that was away at the start and is back: nobody saw it (WITHDRAW-WORDS-01)
+  const today = pack.papers[form], paper = sit.paper ? sit.paper.map(q => { const x = today.find(x => x.id === q.id); return !x || q.voided ? q : x.voided ? { ...q, voided: true } : Rules.readsAs(x) === Rules.readsAs(q) ? { ...x, obj: q.obj } : q; }) : today;
   // paragraph questions: marked by AI against the mark scheme; a confident mark is final, otherwise a teacher marks it with the AI suggestion
   const ans = { ...answers }; let marked = paper;
   const paras = paper.filter(q => q.type === 'para' && !q.voided && typeof answers[q.id] === 'string' && answers[q.id].trim());
@@ -91,12 +100,13 @@ export async function handle(req, f = fetch) {
   }
   const raw = Rules.mark(marked, ans, { n: prev.length + 1, form });
   for (const q of marked) if (q.type === 'para' && ans[q.id] && ans[q.id].ai && raw.per[q.id]) raw.per[q.id].ai = !q.teacher ? 'final' : 'suggest';
+  Rules.stamp(raw.per, paper);
   const a = pack.final ? Rules.finalizeFinal(raw, paper, pack.max, pack.pass) : Rules.finalize(raw, paper, pack.content, state);
   const row = { learner_id: learnerId, unit, n: a.n, form, client_key: clientKey, answers: a.answers, per: a.per, auto: a.auto,
     score: a.score, pct: a.pct, status: a.status, passed: a.status === 'final' ? a.passed : null, by_obj: a.byObj || null, weak: a.weak || null, remed: a.remed || null,
     finalised_at: a.status === 'final' ? new Date().toISOString() : null, started_at: startedAt, duration_s: duration, overtime: duration > limit + Rules.GRACE_S, leaves, auto_submitted: autoSub };
-  const saved = await db('attempts', { method: 'POST', body: row, prefer: 'return=representation' }, f);
-  await db(`test_starts?learner_id=eq.${learnerId}&unit=eq.${unit}&form=eq.${form}`, { method: 'DELETE' }, f);
-  return [201, { attempt: rowToAttempt(saved[0]), solutions: Rules.solutions(paper) }];
+  // the clock goes and the marks come in one step. Not any more when the paper was handed in meanwhile, here or elsewhere (the same answers sent twice get the marks that stand), or opened anew on another device (AB-RENEW-HANDIN-01)
+  const saved = await db('rpc/close_sitting', { method: 'POST', body: { p_at: startedAt, p_row: row } }, f);
+  return saved ? [201, { attempt: rowToAttempt(saved), solutions: Rules.solutions(paper) }] : (await ask()).no || [409, { error: 'old_sitting' }];
 }
 

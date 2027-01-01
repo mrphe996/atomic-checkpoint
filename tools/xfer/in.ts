@@ -59,6 +59,9 @@ Deno.serve(async (req) => {
     if (act === 'papers') {
       const rows = await get('what=papers&from=' + (Number(q.get('from')) || 0) + '&only=' + (q.get('only') || '').replace(/[^a-z0-9*,-]/g, '')); if (!rows.length) return Response.json({ rows: 0 });
       // deno-lint-ignore no-explicit-any
+      const st = await fetch(`${URL0}/rest/v1/test_starts?select=unit&unit=in.(${rows.map((x: any) => 'pc-' + x.id).join()})&started_at=gt.${new Date(Date.now() - 864e5).toISOString()}`, { headers: auth }); if (!st.ok) throw new Error('sittings ' + st.status);
+      const open = (await st.json()).length; if (open) return Response.json({ open, error: 'a learner has one of these papers open: nothing was written' }, { status: 409 });   // shortcut: a paper of Progress Check or Checkpoint keeps no copy with its sitting, as a Unit Test does; keep one (edge/paper-index.ts) when learners sit them at every hour
+      // deno-lint-ignore no-explicit-any
       const r = await fetch(`${URL0}/rest/v1/pc_papers?on_conflict=id`, { method: 'POST', headers: { ...J, Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(rows.map(({ created_at: _c, ...x }: any) => ({ ...x, live: false }))) });
       // deno-lint-ignore no-explicit-any
       return Response.json({ rows: rows.length, ids: rows.map((x: any) => x.id).join(' '), status: r.status, error: r.ok ? '' : (await r.text()).slice(0, 300) });
@@ -66,7 +69,7 @@ Deno.serve(async (req) => {
     const res = await fetch(`${URL0}/storage/v1/object/sealed/units.enc`, { headers: auth }); if (!res.ok) throw new Error('fetch ' + res.status);
     const old64 = await res.text(), raw = b64(old64), dk = await crypto.subtle.importKey('raw', b64(Deno.env.get('UNITS_KEY') || await secret('units_key')), 'AES-GCM', false, ['decrypt', 'encrypt']);
     const put = async (text: string) => {
-      const st = await fetch(`${URL0}/rest/v1/test_starts?select=unit&started_at=gt.${new Date(Date.now() - 864e5).toISOString()}`, { headers: auth }); if (!st.ok) throw new Error('sittings ' + st.status);   // as in repair.ts (AB-LIVE-SITTING-01)
+      const st = await fetch(`${URL0}/rest/v1/test_starts?select=unit,test_papers(unit)&test_papers=is.null&unit=not.like.pc-*&started_at=gt.${new Date(Date.now() - 864e5).toISOString()}`, { headers: auth }); if (!st.ok) throw new Error('sittings ' + st.status);   // as in repair.ts (AB-LIVE-SITTING-01)
       const open = (await st.json()).length; if (open) return { open, error: 'a learner has a paper open: nothing was written' };
       const bak = `units.enc.bak-${new Date().toISOString().replace(/[:.]/g, '-')}`;
       const b = await fetch(`${URL0}/storage/v1/object/sealed/${bak}`, { method: 'POST', headers: { ...auth, 'Content-Type': 'text/plain' }, body: old64 }); if (!b.ok) throw new Error('backup ' + b.status);

@@ -67,7 +67,7 @@
       if (/^(e|es|ed|ing)$/.test(tail) && /[^aeiouyl]l$/.test(c)) return to - 2;   // ta·ble, bot·tles, cy·cling
       if (/^(ing|est)$/.test(tail) && c[n - 1] !== c[n - 2] || c === 'ck' || c === 'x' || /w$/.test(s.slice(0, to)) && /^(er|ers|el)$/.test(tail)) return to;   // walk·ing but run·ning; tick·et, flow·er
       return to - (n > 2 && /s[ckpt]r$/.test(c) ? 3 : n > 2 && /s[kpt]$/.test(c) || /(ch|sh|th|ph|gh|wh|[tdbcfgp]r|[bcfgps]l)$/.test(c) ? 2 : 1); });
-    return [0, ...cuts].map((x, i) => word.slice(x, cuts[i] ?? word.length));
+    return [0, ...cuts].map((x, i) => word.slice(x, i < cuts.length ? cuts[i] : word.length));
   }
 
   /* ---------- the sentence beside what was said ---------- */

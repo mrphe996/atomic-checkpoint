@@ -3731,7 +3731,7 @@
     const q = t => '"' + String(t).replace(/["\\]/g, '') + '"', pageCss = el('style', { id: 'pcPageCss' });
     pageCss.textContent = `@page pcpaper{@bottom-left{content:${q(`${doc} · ${eou ? `${P.subject} · Stage ${Core.stageNo(P.stage)} · ${P.line.split(' · ')[0]}` : tag}${ms ? ' · MS' : ''} · ${info.code} · Copy #${info.serial}`)};font:7.5pt Arial,sans-serif;color:#333;margin-left:14mm;width:160mm;white-space:nowrap}` +
       `@bottom-right{content:"Page " counter(page) " of " counter(pages);font:7.5pt Arial,sans-serif;color:#333;margin-right:14mm}}`;
-    document.getElementById('pcPageCss')?.remove(); document.head.append(pageCss);
+    const old = document.getElementById('pcPageCss'); if (old) old.remove(); document.head.append(pageCss);
     m.append(el('div', { class: 'pcprintbar noprint' }, el('a', { class: 'btn small', href: ut && !pcp ? '#test' : pcp ? '#pc-' + P.course : pcHome(P) }, ut && !pcp ? '← Unit Test' : '← All papers'), eou ? el('a', { class: 'btn small', id: 'eouSwap', href: pcp ? (ms ? '#pcd-' : '#pcms-') + P.id : ms ? '#eou' : '#eouk' }, ms ? 'The paper' : 'Answer key') : null,
       el('button', { class: 'btn small primary', type: 'button', id: 'pcPrintGo', onclick: () => { try { window.print(); } catch (e) { } } }, svgI('download', 16), ms ? (eou ? 'Download answer key (PDF)' : 'Download mark scheme (PDF)') : 'Download paper (PDF)'),
       el('small', { class: 'muted' }, 'Choose "Save as PDF" in the print window.')),
@@ -3886,7 +3886,7 @@
       UI.testOn = false;
       m.append(examIntro({ title, n: qs.length, max: P.max, minutes: P.minutes, passTxt: (CH_AWARDS[id] || CH_AWARDS._).slice(-1)[0][0] + '%', resume: draft.deadline > Date.now(),
         extra: chRules(P, id).concat('One timed attempt per paper. Afterwards you can review every question with its worked solution.'),
-        start: async ev => { const btn = ev.currentTarget; btn.disabled = true; try { const c = await Core.startClock(unit, k); Object.assign(draft, fdLoad(dk)); sitting(draft, c); save(); UI.testOn = true; UI.examKey = 'H' + id + k; UI.testIdx = 0; render(); } catch (x) { btn.disabled = false; modal('Could not open the paper', errText(x), [{ t: 'OK', cls: 'primary' }]); } } }));
+        start: async ev => { const btn = ev.currentTarget; btn.disabled = true; try { const c = await Core.startClock(unit, k, P.papers); Object.assign(draft, fdLoad(dk)); sitting(draft, c); save(); UI.testOn = true; UI.examKey = 'H' + id + k; UI.testIdx = 0; render(); } catch (x) { btn.disabled = false; modal('Could not open the paper', errText(x), [{ t: 'OK', cls: 'primary' }]); } } }));
       const pt = m.querySelector('.stats3 > div:last-child small'); if (pt) pt.textContent = 'for an award';
       return;
     }
@@ -3900,10 +3900,12 @@
     if (typeof v === 'object') return String(v.v || '').trim() || '—';
     return String(v);
   }
-  function chReview(q, i, your, sol, ok, pts) {
+  // replaced since the paper was taken: today's words are not the ones that were answered (AB-HISTORY-REV-01)
+  const replaced = (q, p) => !!(p && p.v) && p.v !== TestRules.oneRev(q), REPLACED = 'This question has been changed since you took this paper. Your mark stays as it was.';
+  function chReview(q, i, your, sol, ok, pts, other) {
     const card = el('div', { class: 'chrev ' + (ok ? 'ok' : your == null || your === '' ? 'blank' : 'no'), id: 'chRev-' + q.id });
     card.append(el('div', { class: 'chrevh' }, el('b', {}, `Question ${i + 1}`), el('span', { class: 'chmark' }, ok ? `✓ ${pts != null ? pts + ' marks' : 'Right'}` : your == null || your === '' ? 'Not answered' : '✗ Not right')),
-      el('p', { class: 'qp' }, q.prompt));
+      el('p', { class: other ? 'muted' : 'qp' }, other ? REPLACED : q.prompt)); if (other) return card;
     const body = el('div'); card.append(body);
     const qq = q.type === 'mcq' && sol ? { ...q, options: q.options.map(o => ({ ...o, ok: o.t === sol.answer })) } : q;
     const api = QE.renderBody(qq, body, { seed: 'rev', resp: your }); api.lock(); if (api.markOpts && sol) api.markOpts();
@@ -3923,7 +3925,7 @@
     m.append(marksCard('Marks by area', byO.map(([o, x]) => markRow(x.got, x.max, x.got * 2 >= x.max, (P.objectives[o] || {}).t || o))));
     let sols = UI.chSol || {}; if (!P.papers[k].every(q => sols[q.id])) { try { sols = Object.assign({}, sols, (await Backend.challenge({ action: 'solutions', learnerId: st.id, unit: 'ch-' + id, form: k })).solutions); UI.chSol = sols; } catch (e) { } }
     const won = q => (a.per[q.id] || {}).pts > 0;
-    m.append(el('section', { class: 'card chsols' }, el('h2', {}, 'Every question, with its solution'), ...inParts(P.papers[k].map((q, i) => chReview(q, i, (a.answers || {})[q.id], sols[q.id], won(q), (a.per[q.id] || {}).pts)), P.papers[k].map((q, i) => [String(i + 1), won(q) ? 'ok' : 'bad']), Math.max(0, P.papers[k].findIndex(q => !won(q))))));
+    m.append(el('section', { class: 'card chsols' }, el('h2', {}, 'Every question, with its solution'), ...inParts(P.papers[k].map((q, i) => chReview(q, i, (a.answers || {})[q.id], sols[q.id], won(q), (a.per[q.id] || {}).pts, replaced(q, a.per[q.id]))), P.papers[k].map((q, i) => [String(i + 1), won(q) ? 'ok' : 'bad']), Math.max(0, P.papers[k].findIndex(q => !won(q))))));
   }
   async function viewChPractice(id, k) {
     const m = $main(); const P = await chPack(id); if (!P.papers[k]) return go('chl-' + id);
@@ -4090,8 +4092,8 @@
       const qs = paperOf(x), no = utGroup(qs).map(q => q.qn + (q.part ? `(${q.part})` : '')); const lost = lostIn(x), miss = qs.filter(lost).length, det = fold(`Solutions – attempt ${x.n} (Paper ${x.form})`, miss ? `${miss} question${miss > 1 ? 's' : ''} to look at again` : null); det.dataset.attempt = String(x.n);
       // every question as it was in the exam room (picture, table, text), with the learner's answer in it; drawn when the card is opened
       const draw = () => { if (det.dataset.on) return; det.dataset.on = '1';
-        det.append(...inParts(qs.map((q, i) => { const p = x.per[q.id] || {}, sol = (st.solutions || {})[q.id] || {}, said = x.answers ? x.answers[q.id] : undefined;
-          const card = el('div', { class: 'sol chrev ' + (p.pts == null ? '' : lost(q) ? 'no' : 'ok'), 'data-id': q.id }, el('div', { class: 'chrevh' }, el('b', {}, `Question ${no[i]}`), el('span', { class: 'chmark' }, p.pts == null ? 'awaiting marking' : `${lost(q) ? '✗' : '✓'} ${+p.pts.toFixed(2)}/${p.max} mark${p.max > 1 ? 's' : ''}`)), el('p', { class: 'qp' }, q.prompt));
+        det.append(...inParts(qs.map((q, i) => { const p = x.per[q.id] || {}, sol = (st.solutions || {})[q.id] || {}, said = x.answers ? x.answers[q.id] : undefined, other = replaced(q, p);
+          const card = el('div', { class: 'sol chrev ' + (p.pts == null ? '' : lost(q) ? 'no' : 'ok'), 'data-id': q.id }, el('div', { class: 'chrevh' }, el('b', {}, `Question ${no[i]}`), el('span', { class: 'chmark' }, p.pts == null ? 'awaiting marking' : `${lost(q) ? '✗' : '✓'} ${+p.pts.toFixed(2)}/${p.max} mark${p.max > 1 ? 's' : ''}`)), el('p', { class: other ? 'muted' : 'qp' }, other ? REPLACED : q.prompt)); if (other) return card;
           const body = el('div'), qq = q.type === 'mcq' && sol.answer ? { ...q, options: q.options.map(o => ({ ...o, ok: o.t === sol.answer })) } : q; card.append(body);
           try { const api = QE.renderBody(qq, body, { seed: 'rev' + x.n, resp: said }); api.lock(); if (api.markOpts && q.type === 'mcq' && sol.answer) api.markOpts(); } catch (e) { body.textContent = ''; }   // a question that cannot be drawn still shows its answers
           card.append(...[x.answers ? el('p', { class: 'pcsaid' }, 'Your answer: ', en('b', {}, pcSaid(q, said))) : null, el('p', {}, el('b', {}, 'Answer: '), sol.answer ? en('span', {}, sol.answer) : 'shown on the device that submitted this attempt'),

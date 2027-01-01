@@ -716,7 +716,7 @@
         if (said && !out.ok && !said.wrong) out.ask = true;
         else if (said && said.wrong && said.fb.length) out.fb.push(...said.fb);
         else if (echo) { out.fb.push('These are the words of the question. Now say why, in your own words.'); }
-        else if (!said && !q.brief && !q.rubric.some(listed) && String(r || '').trim().split(/\s+/).reduce((n, w) => n + (/\d/.test(w) && w.match(/\d+(?:[.,/]\d+)*|[a-z]+|[=+×÷*<>≤≥−-]/gi).length || 1), 0) < 6) {   // brief: an exam part marked point by point (a few words can score)
+        else if (!said && !q.brief && !q.rubric.some(listed) && String(r || '').trim().split(/\s+/).reduce((n, w) => n + (/\d/.test(w) && w.match(/\d+(?:[.,/]\d+)*|[a-z]+|[=+×÷*<>≤≥−-]/gi).length || 1), 0) < (inTest ? 3 : 6)) {   // brief: an exam part marked point by point (a few words can score). A Unit Test gives no second try: "Divide 42 by 6" says it (EXPLAIN-SHORT-01)
          out.ok = false; out.frac = 0; out.fb.push('Your answer is too short – write full sentences using “because” or “so”.'); }
         else if (!out.ok) out.fb.push(`You have ${n} of the ${q.need} points needed. Missing point: ` + q.rubric.filter((p, i) => !hits[i]).map(p => p.pt).slice(0, 1).join(' '));
         if (!said && out.ok && q.follow) { out.ok = false; out.ask = true; }   // a pause question of a film: the key words are there; what is said with them, the learner chooses (KEY-WORDS-01)

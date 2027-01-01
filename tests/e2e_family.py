@@ -5,6 +5,9 @@ sys.path.insert(0, os.path.dirname(__file__))
 from playwright.sync_api import sync_playwright
 from family_help import AGE, Y, learner as about, account, permissions, child_yes
 B = os.environ.get('BASE', 'http://localhost:8765/'); SHOT = os.environ.get('SHOT'); bad = []; n = 0
+def err(pg, words):   # the message is put into Vietnamese a moment after it stands on the page
+    try: pg.wait_for_function("w => { const e = document.querySelector('.err'); return e && e.innerText.includes(w); }", arg=words, timeout=5000); return True
+    except Exception: return False
 def ok(c, t):
     global n; n += 1; print(('ok   ' if c else 'FAIL ') + t); c or bad.append(t)
 def shot(pg, name, full=True):
@@ -32,11 +35,11 @@ with sync_playwright() as p:
     names = "s => [...document.querySelectorAll(s + ' option')].map(o => o.textContent)"
     pg = fresh(b); pg.wait_for_selector('#whoSelf'); ok('email của cha mẹ' in pg.inner_text('#whoSelf') and not pg.query_selector('#suChild'), 'who fills it in is asked first'); shot(pg, 'who'); pg.click('#whoSelf')
     ages = pg.evaluate(names, '#suYear')[1:]; ok(ages == [f'{Y - a} ({a} tuổi)' for a in range(4, 19)], f'the years of birth are those of 4 to 18 years, each with its age {ages[:1]} {ages[-1:]}'); ok(pg.query_selector('#suGrade').is_disabled(), 'the school year waits for the year of birth')
-    pg.click('#suNext2'); ok('họ tên' in pg.inner_text('.err'), 'the full name of the learner is needed'); pg.fill('#suChild', 'Nguyễn Minh An'); pg.click('#suNext2'); ok('năm sinh' in pg.inner_text('.err'), 'and the year of birth')
-    fits = lambda n: (pg.select_option('#suYear', str(Y - AGE(n))), pg.input_value('#suGrade'), [x[:7].strip() for x in pg.evaluate(names, '#suGrade')[1:]])[1:]
+    pg.click('#suNext2'); ok(err(pg, 'họ tên'), 'the full name of the learner is needed'); pg.fill('#suChild', 'Nguyễn Minh An'); pg.click('#suNext2'); ok(err(pg, 'năm sinh'), 'and the year of birth')
+    fits = lambda n: (pg.select_option('#suYear', str(Y - AGE(n))), pg.wait_for_timeout(250), pg.input_value('#suGrade'), [x[:7].strip() for x in pg.evaluate(names, '#suGrade')[1:]])[2:]   # new words are translated a moment later
     ok(fits(2) == ('Year 2 / Grade 1', ['Year 1', 'Year 2', 'Year 3', 'Khác']), f'a child of Stage 2: Year 2 is chosen, a year more or less is offered, no others {fits(2)}'); ok(fits(7)[0] == 'Year 7 / Grade 6', 'another year of birth, another school year'); shot(pg, 'learner')
     pg.click('#suNext2'); pg.wait_for_selector('#suEmail'); ok('cha mẹ' in pg.inner_text('h1') and 'cha mẹ' in pg.inner_text('.form').lower() and not pg.query_selector('#suParent'), 'under 16: name and address of a parent are asked for'); shot(pg, 'parent')
-    pg.fill('#suEmail', 'lan@gmail.com'); pg.fill('#suPw', 'password123'); pg.click('#suNext1'); pg.wait_for_function("document.querySelector('.err').textContent.trim()"); ok('họ tên cha mẹ' in pg.inner_text('.err'), 'no way on without the name of the parent'); pg.fill('#suName', 'Phạm Lan'); pg.fill('#suEmail', 'lan'); pg.click('#suNext1'); ok(pg.inner_text('.err') != '' and not pg.query_selector('#suCode'), 'nor without an address')
+    pg.fill('#suEmail', 'lan@gmail.com'); pg.fill('#suPw', 'password123'); pg.click('#suNext1'); pg.wait_for_function("document.querySelector('.err').textContent.trim()"); ok(err(pg, 'họ tên cha mẹ'), 'no way on without the name of the parent'); pg.fill('#suName', 'Phạm Lan'); pg.fill('#suEmail', 'lan'); pg.click('#suNext1'); ok(pg.inner_text('.err') != '' and not pg.query_selector('#suCode'), 'nor without an address')
     pg.fill('#suEmail', 'lan@gmail.com'); pg.click('#suNext1'); pg.wait_for_selector('#suCode'); ok('Hỏi cha mẹ' in pg.inner_text('h1') and 'đồng ý' in pg.inner_text('#suAskP'), 'the child asks the parent for the code'); shot(pg, 'ask')
     pg.fill('#suCode', '111111'); pg.click('#suCodeOk'); pg.wait_for_function("/chưa đúng/.test(document.querySelector('.codebox .err').textContent)"); ok(not pg.query_selector('.su-stage'), 'a wrong code goes no further')
     pg.fill('#suCode', '123456'); pg.click('#suCodeOk'); pg.wait_for_selector('.su-stage'); shot(pg, 'stages'); pg.click('#suNext3'); pg.click('#plSkip'); pg.wait_for_selector('#suNext4')
@@ -54,8 +57,8 @@ with sync_playwright() as p:
 
     # the parent fills it in: the parent of a 16-year-old is sent the other way
     pg = fresh(b); pg.click('#whoParent'); ok(pg.query_selector('#suSchool') and not pg.query_selector('#suTown') and not pg.query_selector('#suParent'), 'the school is optional, the town is not asked')
-    pg.fill('#suChild', 'Nguyễn Minh An'); pg.select_option('#suYear', str(Y - 16)); pg.click('#suNext2'); ok('16 tuổi chưa' in pg.inner_text('.err'), 'year of 16: asks whether the birthday has passed')
-    pg.select_option('#su16', 'yes'); pg.click('#suNext2'); ok('tự đăng ký' in pg.inner_text('.err'), 'already 16: the learner registers alone'); shot(pg, 'child')
+    pg.fill('#suChild', 'Nguyễn Minh An'); pg.select_option('#suYear', str(Y - 16)); pg.click('#suNext2'); ok(err(pg, '16 tuổi chưa'), 'year of 16: asks whether the birthday has passed')
+    pg.select_option('#su16', 'yes'); pg.click('#suNext2'); ok(err(pg, 'tự đăng ký'), 'already 16: the learner registers alone'); shot(pg, 'child')
     pg.select_option('#suYear', str(Y - AGE(7))); pg.click('#suNext2'); account(pg, 'mai@example.com'); pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.click('#plSkip'); pg.wait_for_selector('#suTerms')
     NONE = "n => { const l = [...document.querySelectorAll('.agbox input')]; return l.length === n && l.every(x => !x.checked); }"; ok(pg.evaluate(NONE, 3), 'three boxes, none ticked in advance'); shot(pg, 'permissions')
     pg.click('#suNext4'); ok('cần để học' in pg.inner_text('.signup > .err'), 'the three needed ones are asked for')

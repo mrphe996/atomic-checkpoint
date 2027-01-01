@@ -150,7 +150,7 @@ with sync_playwright() as p:
     for st, cut in ((21, True), (22, True), (22, False)):
         to_stage(pg, f'pl9{st}{cut}@example.com', st % 10 + 1, 390); pg.evaluate(NOVOICE); bad = re.compile(rf'/s{st}/(?!listen-and-tap|hello)'); hits = []
         pg.route(bad, lambda r: (hits.append(1), r.abort())); n = start_quiz(pg, st); k = 0   # the guide says what to do, the word itself does not come
-        while pg.evaluate("__Q[document.querySelector('.pl-q').dataset.qid].tap.part") != 'listen': pg.evaluate('__ans(true)'); pg.click('#plNext'); k += 1
+        while pg.evaluate("(t => t.part !== 'listen' || t.say === 'Hello.')(__Q[document.querySelector('.pl-q').dataset.qid].tap)"): pg.evaluate('__ans(true)'); pg.click('#plNext'); k += 1   # one card says "Hello.": the greeting of the guide has the same file, which does come
         pg.wait_for_selector('.plbox .nosound', timeout=15000); told = pg.inner_text('.plbox .nosound'); pg.unroute(bad)
         if not cut:   # once more, and now it is there
             pg.click('.plbox .spk'); pg.wait_for_selector('.plbox .nosound', state='detached', timeout=15000)

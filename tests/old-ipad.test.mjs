@@ -7,6 +7,11 @@ test('no look-behind in the scripts of the site', () => {
     assert.deepEqual(L.map(([i]) => `${d}${f}:${i}`), []);
   }
 });
+test('no ?. and no ?? in a script of the page: Safari before 13.1 cannot read them, and on the live site all scripts are one file (OLD-IPAD-02)', () => {
+  const files = [...fs.readFileSync(W + 'index.html', 'utf8').matchAll(/<script src="(?!https?:|vendor\/)([^"]+)"/g)].map(m => m[1]), new20 = /[\w)\]]\?\.[A-Za-z_$([]|[^?]\?\?=? |\|\|=|&&=/; assert.ok(files.length > 50);
+  for (const x of ['a?.b', 'a?.[0]', 'f()?.(1)', 'a ?? b', 'a ??= b', 'a ||= b']) assert.match(x, new20);
+  assert.deepEqual(files.filter(f => f !== 'config.js').flatMap(f => fs.readFileSync(W + f, 'utf8').split('\n').flatMap((l, i) => new20.test(l) ? [`${f}:${i + 1}`] : [])), []);
+});
 test('a selector that an old Safari does not know stands in a rule of its own, or the whole rule is lost (FULL-OLD-IPHONE-01)', () => {
   const css = fs.readFileSync(W + 'styles.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''), bad = [...css.matchAll(/([^{}]+)\{/g)].map(m => m[1].trim()).filter(s => /:fullscreen|:has\(/.test(s) && s.split(/,(?![^(]*\))/).some(x => !/:fullscreen|:has\(/.test(x)));
   assert.deepEqual(bad, []);

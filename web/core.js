@@ -354,13 +354,12 @@
   }
 
   /* ---------- exam room clock (the server keeps the official start time) ---------- */
-  async function startClock(unit, form) {
+  async function startClock(unit, form, T = unit === UNIT() && C.tests || {}) {   // T: the papers as the page holds them
     const was = unit === UNIT() && cur().test.drafts[form], now = was && (((await Backend.loadProgress(cur().id, unit).catch(() => null) || {}).test || {}).drafts || {})[form];
     if (now && (!was.deadline || now.ts > was.ts)) Object.assign(was, now);   // another tab has written answers since this one was loaded: they go on, not the older copy (TAB-OLD-01)
     dirty = true; await flush();   // the server looks at the saved work before it starts the clock: what this page shows, not an older copy another tab has saved (the hand-in sends it too)
-    // the page was open while the questions of this paper changed: it takes the new ones, then the clock starts. Still not the same (an admin's own wording has just changed): the server starts it all the same, nobody is kept out (AB-LIVE-SITTING-01)
-    const go = rev => Backend.startTest({ learnerId: cur().id, unit, form, rev }), rev = () => (unit === UNIT() && (C.tests || {})[form] ? TestRules.paperRev(C.tests[form]) : undefined), changed = x => { if (x.code !== 'paper_changed') throw x; };
-    const r = await go(rev()).catch(async x => { changed(x); await dropCache(); if (!CACHE[UNO]) throw x; return go(rev()).catch(y => { changed(y); return go(); }); });
+    // the server marks the questions it gives out at the start. A page with other ones (open while they changed, or loaded again since) takes the server's; then the clock starts, or goes on (AB-LIVE-SITTING-02)
+    let r; for (let n = 0; !r; n++) try { r = await Backend.startTest({ learnerId: cur().id, unit, form, rev: T[form] ? TestRules.paperRev(T[form]) : undefined }); } catch (x) { if (!x.paper || n > 1) throw x; T[form] = x.paper; }   // twice: during a change two servers may hold different questions
     const skew = r.now ? Date.now() - Date.parse(r.now) : 0;   // the device clock may differ from the server's
     return { at: Date.parse(r.startedAt), deadline: Date.parse(r.deadline) + skew, minutes: r.minutes, fresh: r.fresh != null ? !!r.fresh : Date.parse(r.now) - Date.parse(r.startedAt) < 10000 };   // a sitting that starts now
   }
