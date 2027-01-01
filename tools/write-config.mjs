@@ -28,9 +28,9 @@ const cfg = {
     address: e('COMPANY_ADDRESS', 'Tầng 14, Tòa nhà Việt Á, Số 9, Phố Duy Tân, Phường Cầu Giấy, Thành phố Hà Nội, Việt Nam') },
   // daily study reminders (Web Push): the VAPID public key; empty = the reminder switch is hidden
   vapidPublicKey: e('VAPID_PUBLIC_KEY'),
-  supportEmail: e('SUPPORT_EMAIL', 'support@camday.academy'), legalVersion: '2026-12-27',   // web/legal/<version>.<language>.json
-  // the version to come: the Terms page announces it, and on its day (Vietnam) it counts by itself. On production together with the letter to the families, sent 15 days or more before (family-law.md): this one on 30 Dec 2026
-  legalNext: '2027-01-20',
+  supportEmail: e('SUPPORT_EMAIL', 'support@camday.academy'), legalVersion: '2027-01-01',   // web/legal/<version>.<language>.json
+  // the version to come: the Terms page announces it, and on its day (Vietnam) it counts by itself. On production together with the letter to the families, sent 15 days or more before (family-law.md). None now: 2027-01-20 went into 2027-01-01
+  legalNext: '',
   // accounts of learners under 16 made before the family rules: until this date a reminder, from this date closed until a parent confirms (empty = reminder only)
   familyBy: e('FAMILY_BY'),
   release: (process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7)

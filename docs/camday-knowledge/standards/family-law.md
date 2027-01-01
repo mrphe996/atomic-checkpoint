@@ -1,6 +1,6 @@
 # Family accounts, permissions, orders, policies
 
-Read before touching sign-up, Settings, payments, AI calls, letters or the policy pages. Rules of 24 Dec 2026, on production since 27 Dec 2026. The texts are in force as version 2026-12-27 by the owner's decision of 26 Dec 23:40; no lawyer has read them yet.
+Read before touching sign-up, Settings, payments, AI calls, letters or the policy pages. Rules of 24 Dec 2026, on production since 27 Dec 2026. The texts are in force as version 2027-01-01 by the owner's word of 1 Jan 2027, 08:36 (for accounts opened before that day from 20 Jan 2027: the Terms promise 15 days); no lawyer has read them yet.
 
 ## The rules
 - The account is the learner's: full name (printed on the certificate; the first name is the nickname), year of birth, school year. Camday is for 4 to 18, by the age reached this year; the Stages that can be chosen follow the age, one below and one above the usual one (`shared/signup-core.js`, the same file for page and server; owner, 1 Jan 2027).
@@ -28,7 +28,7 @@ Codes 2 days · a profile waiting for the child 7 days · letters, AI log, page 
 ## On production since 27 Dec 2026
 Database, functions and pages as on staging; `COMPANY_REP` is in `tools/write-config.mjs`. Accounts made before that day only see a reminder to let a parent confirm (`FAMILY_BY` is empty).
 Still open, all with the owner:
-1. A lawyer reads the texts; changes go into a new version file, and the families hear of them 15 days before. Version 2027-01-20 lies ready and is announced on staging, with three changes: the sentence about the 70 %, Units 1 and 3 free to try, the daily letter to the parent. The letter waits for the owner's yes and has to name all three. The sign-up of 1 Jan 2027 (a child who fills it in alone, the full name of the learner, login names for more children) is on staging only: the texts in force still say that the parent registers, so it goes to production together with a new version of the policies.
+1. A lawyer reads the texts; changes go into a new version file, and the families hear of them 15 days before. Version 2027-01-20 was announced on 30 Dec 2026 (letters to 5 accounts) with three changes: the sentence about the 70 %, Units 1 and 3 free to try, the daily letter to the parent. Version 2027-01-01 holds these three and the three of the new sign-up (who fills it in, what is stored, several children), and took its place before its day. The accounts opened before 1 Jan have not been told of the last three yet: that letter waits for the owner's yes and has to go out by 5 Jan.
 2. Someone reads the mailboxes support@, billing@, legal@, privacy@ (the pages promise answers within 1 to 7 working days).
 3. Supabase → Authentication: "Allow new users to sign up" off (our function creates the accounts).
 4. `FAMILY_BY`: the day from which an account of a child without a parent waits for one.
