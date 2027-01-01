@@ -1724,7 +1724,7 @@ s8u03v3Bq04 lab seeds jar
 s8u03v3Bq05 snow mountain door seeds
 s8u03v3Bq07 city factory car
 s8u03v3Bq19 field bee hive
-s8u03v3Bq20 forest nest bee magnifier
+s8u03v3Bq20 forest hive bee magnifier
 s8u03v3Bq21 farm sack river fish
 s8u05s1r05 lab coin magnifier
 s8u05s1r07 kitchen bottle cup
