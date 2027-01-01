@@ -5,11 +5,11 @@
 window.Games = (function () {
   'use strict';
   const GAMES = [
-    { id: 'racer', name: 'Word Racer', icon: '🏎️', color: '#E2463A', about: 'Steer your car into the lane with the right word. The road gets faster every level.' },
+    { id: 'racer', name: 'Word Racer', icon: '🏎️', color: '#DE2F22', about: 'Steer your car into the lane with the right word. The road gets faster every level.' },
     { id: 'balloon', name: 'Balloon Pop', icon: '🎈', color: '#7A4BD1', about: 'Pop the balloon that matches the meaning before it floats away.' },
-    { id: 'memory', name: 'Memory Match', icon: '🃏', color: '#1F9D5C', about: 'Turn the cards over and match each word with its meaning.' },
+    { id: 'memory', name: 'Memory Match', icon: '🃏', color: '#1A864E', about: 'Turn the cards over and match each word with its meaning.' },
     { id: 'spell', name: 'Spell It', icon: '🔤', color: '#0149AF', about: 'Build the word letter by letter. Fewer clues at higher levels.' },
-    { id: 'whack', name: 'Word Whack', icon: '🔨', color: '#D9722A', about: 'Whack the mole holding the right word – quick, before it hides!' }];
+    { id: 'whack', name: 'Word Whack', icon: '🔨', color: '#B55D20', about: 'Whack the mole holding the right word – quick, before it hides!' }];
   const SUBJ = { all: 'All subjects', science: 'Science', maths: 'Maths', english: 'English' };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   function h(tag, attrs, ...kids) {

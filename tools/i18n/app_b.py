@@ -1336,6 +1336,7 @@ ROWS += [
     ("Right first time: {}%", "Đúng ngay lần đầu: {}%", "صحيح من أول مرة: {}%", "पहली बार में सही: {}%", "一次答对：{}%"),
     ("{} of {} questions", "{}/{} câu", "{} من {} أسئلة", "{1} में से {0} प्रश्न", "{}/{} 题"),
     ("Stage badge", "Huy hiệu Stage", "شارة المرحلة", "स्टेज बैज", "年级徽章"),
+    ("No weak topic in this unit. A few answers are still wrong: redo them here.", "Unit này không có chủ đề nào yếu. Vẫn còn vài câu sai: làm lại ở đây nhé.", "لا يوجد موضوع ضعيف في هذه الوحدة. ما زالت بعض الإجابات خاطئة: أعد حلها هنا.", "इस यूनिट में कोई विषय कमज़ोर नहीं है। कुछ उत्तर अभी भी गलत हैं: उन्हें यहाँ फिर से करें।", "本单元没有薄弱的主题。还有几道题答错了：在这里重做。"),
     ("Nothing to repair in this unit so far. Keep going!", "Unit này chưa có gì cần ôn lại. Cứ tiếp tục nhé!", "لا شيء يحتاج إلى مراجعة في هذه الوحدة حتى الآن. واصل!", "इस यूनिट में अभी कुछ दोहराने लायक नहीं है। आगे बढ़ते रहें!", "本单元目前没有需要补习的内容，继续加油！"),
     ("Answer a few questions and we will show the ideas worth revising here.", "Làm vài câu hỏi, những ý cần ôn sẽ hiện ở đây.", "أجب عن بعض الأسئلة وسنعرض هنا الأفكار التي تستحق المراجعة.", "कुछ प्रश्न हल करें, फिर यहाँ दोहराने लायक बातें दिखेंगी।", "做几道题后，这里会显示值得复习的内容。"),
     # the last English sentences around the account in Arabic, Hindi and Chinese (31 Dec 2026): what did not load, open or save

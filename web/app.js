@@ -147,15 +147,16 @@
       [{ t: 'See my progress', on: () => { go('profile'); } }, { t: 'Got it', cls: 'primary' }]);
   }
   let lastXp = null; // kept for older callers
-  function toast(t) { const n = [...document.querySelectorAll('.toast')].reduce((s, x) => s + x.offsetHeight + 12, 0) / 58;   // the next one stands clear of those before it, also when they take two lines on a phone
-    const x = el('div', { class: 'toast', role: 'status', style: `--n:${n}` }, t); document.body.append(x); setTimeout(() => x.remove(), 2700); }
+  // one short message under the header, never over the answers or the microphone (TOAST-COVER-01); the next one stands clear of those before it, also when they take two lines on a phone
+  function toast(t, kind = 'toast', ms = 2700) { const n = [...document.querySelectorAll('.toast,.xptoast,.lvtoast')].reduce((s, x) => s + x.offsetHeight + 12, 0);
+    const x = el('div', { class: kind, role: 'status', style: `--n:${n}px` }, t); document.body.append(x); setTimeout(() => x.remove(), ms); }
   function xpTick() { }
-  let xpAcc = 0, xpT = null;
+  const levelSay = li => `Level ${li.level}, ${li.pct}% of the way to level ${li.level + 1}. How XP works`;
+  let xpAcc = 0, xpT = null, newLevel = 0;
   window.addEventListener('atomic:xp', e => {
-    const d = e.detail; xpAcc += d.gain; clearTimeout(xpT);
-    xpT = setTimeout(() => { if (xpAcc > 0) { const t = el('div', { class: 'xptoast', role: 'status' }, `+${xpAcc} XP`); document.body.append(t); setTimeout(() => t.remove(), 1600); } xpAcc = 0;
-      const p = document.getElementById('levelPill'); if (p) { const li = Core.levelInfo(); p.querySelector('b').textContent = 'Level ' + li.level; p.querySelector('.lvx-badge i').textContent = li.level; p.querySelector('.lvx-pct').textContent = li.pct + '%'; p.querySelector('.lvbar i').style.width = li.pct + '%'; fitTop(); } }, 500);   // "9%" becomes "16%": the line may be too long now
-    if (d.levelUp) setTimeout(() => { confetti(); const t = el('div', { class: 'lvtoast', role: 'status' }, el('b', {}, `⭐ Level ${d.level}!`), el('span', {}, 'Keep going!')); document.body.append(t); setTimeout(() => t.remove(), 4200); }, 600);
+    const d = e.detail; xpAcc += d.gain; if (d.levelUp) newLevel = d.level; clearTimeout(xpT);
+    xpT = setTimeout(() => { if (newLevel) { confetti(); toast([el('b', {}, `⭐ Level ${newLevel}!`), el('span', {}, `+${xpAcc} XP`)], 'lvtoast', 4200); } else if (xpAcc > 0) toast(`+${xpAcc} XP`, 'xptoast', 1600); xpAcc = newLevel = 0;
+      const p = document.getElementById('levelPill'); if (p) { const li = Core.levelInfo(); p.querySelector('b').textContent = 'Level ' + li.level; p.querySelector('.lvx-badge i').textContent = li.level; p.querySelector('.lvx-pct').textContent = li.pct + '%'; p.querySelector('.lvbar i').style.width = li.pct + '%'; p.setAttribute('aria-label', levelSay(li)); fitTop(); } }, 500);   // "9%" becomes "16%": the line may be too long now
   });
   function initialChip(size) { const a = myAvatar(); if (a) return el('span', { class: 'ini avimg', style: `width:${size}px;height:${size}px`, html: a }); return el('span', { class: 'ini', style: `width:${size}px;height:${size}px;font-size:${Math.round(size * .42)}px` }, ((st && st.alias) || '?').slice(0, 1).toUpperCase()); }
   const isGuest = () => !!Core.S.guest;
@@ -197,6 +198,12 @@
     for (const k of ['', 'top-1', 'top-2']) { c.remove('top-1', 'top-2'); if (k) c.add(k); if (end.getBoundingClientRect().right <= document.documentElement.clientWidth - 8) break; }
   }
   addEventListener('resize', fitTop); if (document.fonts) document.fonts.addEventListener('loadingdone', fitTop);
+  // what the two ☰ buttons open starts where the header ends now (there may be a bar above it), one at a time; Escape closes it; every button of a pane says whether it is open (MENU-PLACE-01)
+  const PANES = { 'menu-open': 'mainnav', 'toc-open': 'toc' }, paneBtns = k => [...document.querySelectorAll(`[aria-controls="${PANES[k]}"]`)];
+  function pane(open) { const top = document.querySelector('.top'); if (top) document.documentElement.style.setProperty('--head', `${Math.round(top.getBoundingClientRect().bottom)}px`);
+    for (const k in PANES) { document.body.classList.toggle(k, k === open); paneBtns(k).forEach(b => b.setAttribute('aria-expanded', String(k === open))); } }
+  const opener = k => () => pane(document.body.classList.contains(k) ? '' : k);
+  addEventListener('keydown', e => { const k = e.key === 'Escape' && Object.keys(PANES).find(x => document.body.classList.contains(x)); if (k) { pane(''); const b = paneBtns(k).find(x => x.offsetParent); if (b) b.focus(); } });
   function navLink(href, label, on) { return el('a', { href: '#' + href, class: on ? 'on' : '', 'aria-current': on ? 'page' : null }, label); }
   function shell(opts) {
     const me = Core.S.me, r = location.hash.slice(1) || (me ? 'home' : 'welcome'); const app = document.getElementById('app'); app.innerHTML = '';
@@ -209,7 +216,7 @@
       const s = el('a', { class: 'pill streak', href: isGuest() ? '#home' : '#profile', title: `${sk}-day streak`, 'aria-label': `${sk}-day streak` }); s.innerHTML = FLAME; s.append(String(sk));
       document.body.classList.toggle('plain', Core.STAGE >= 27 && Core.STAGE <= 29);   // ESL 7–9: a plain Secondary course, no XP, levels or rewards
       const li = Core.levelInfo();
-      const lv = el('button', { class: 'lvx', type: 'button', id: 'levelPill', title: 'How XP and levels work', 'aria-label': `Level ${li.level}, ${li.pct}% of the way to level ${li.level + 1}. How XP works`, onclick: xpGuide },
+      const lv = el('button', { class: 'lvx', type: 'button', id: 'levelPill', title: 'How XP and levels work', 'aria-label': levelSay(li), onclick: xpGuide },
         el('span', { class: 'lvx-badge', 'aria-hidden': 'true' }, el('i', {}, String(li.level))),
         el('span', { class: 'lvx-mid' }, el('b', {}, 'Level ' + li.level), el('span', { class: 'lvbar' }, el('i', { style: `width:${li.pct}%` }))),
         el('span', { class: 'lvx-pct' }, li.pct + '%'));
@@ -241,14 +248,14 @@
     if (st || !me) nav.splice(1, 0, stagesMenu());
     nav.push(navMode()); if (me) nav.push(el('div', { class: 'navlang' }, 'Language', langPick(true)));   // phones: the header has no room for it
     const header = el('header', { class: 'top' + (me ? '' : ' guest') }, el('div', { class: 'top-in' },
-      el('button', { class: 'menu-btn', type: 'button', 'aria-label': 'Menu', onclick: () => document.body.classList.toggle('menu-open') }, '☰'),
+      el('button', { class: 'menu-btn', type: 'button', 'aria-label': 'Menu', 'aria-expanded': 'false', 'aria-controls': 'mainnav', onclick: opener('menu-open') }, '☰'),
       el('a', { href: me && !isGuest() ? '#home' : '#welcome', class: 'brand' }, el('picture', {}, el('source', { media: '(max-width: 480px)', srcset: 'camday_icon.svg' }), el('img', { src: 'camday_logo.svg', width: 162, height: 38, alt: 'Camday — home', onload: fitTop }))),   // phones: the square icon (Safari squashes a cropped logo); a window made wider gets the long logo a moment later, and the line is measured again   // signed out: the logo opens the introduction, not the dashboard
-      el('nav', { class: 'mainnav', 'aria-label': 'Main' }, ...nav), right));
+      el('nav', { class: 'mainnav', id: 'mainnav', 'aria-label': 'Main' }, ...nav), right));
     const ENV = (window.ATOMIC_CONFIG || {}).env;
     const demoBar = Backend.mode === 'demo' ? el('div', { class: 'demobar', role: 'note' }, 'Preview mode: accounts, payments and marking are simulated and stored only in this browser.')
       : ENV === 'test' ? el('div', { class: 'demobar test', role: 'note', id: 'envBar' }, 'TEST environment – for trying the course only. Data may be reset at any time.') : null;
     const sub = el('div', { id: 'sub' });
-    const side = el('aside', { class: 'toc', 'aria-label': 'Course contents' }); if (st && opts.toc) side.append(tocBtn('✕ Close'), toc());   // on a phone the list covers the page and its own button
+    const side = el('aside', { class: 'toc', id: 'toc', 'aria-label': 'Course contents' }); if (st && opts.toc) side.append(tocBtn('✕ Close'), toc());   // on a phone the list covers the page and its own button
     const main = el('div', { class: 'content', id: 'main', tabindex: '-1' });
     const wrap = el('div', { class: 'wrap' + (st ? ' mine' : '') + (opts.toc && st ? '' : ' nosidebar'), id: 'wrap' }, el('div', { class: 'layout' }, side, main));
     // the legal company line, from the site settings (only the parts that are set)
@@ -281,7 +288,7 @@
   }
   // a tap beside an open menu closes it; pointerdown, because an iPhone sends no click from an empty place (IOS-MENU-01)
   document.addEventListener('pointerdown', e => document.querySelectorAll('.usermenu:not([hidden]),.stmenu:not([hidden])').forEach(m => { if (m.parentElement.contains(e.target)) return; m.hidden = true; const b = m.parentElement.querySelector('[aria-expanded]'); if (b) b.setAttribute('aria-expanded', 'false'); }));
-  function tocBtn(label = '☰ Course contents') { return el('button', { class: 'btn small ghost tocbtn', type: 'button', 'aria-label': 'Course contents', onclick: () => document.body.classList.toggle('toc-open') }, label); }
+  function tocBtn(label = '☰ Course contents') { return el('button', { class: 'btn small ghost tocbtn', type: 'button', 'aria-label': 'Course contents', 'aria-expanded': 'false', 'aria-controls': 'toc', onclick: opener('toc-open') }, label); }
   // sidebar: every unit can be opened in place to show all its sections (no need to go back to the course page)
   const hrs = sec => { const m = Math.ceil(sec / 60); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}`; };
   const estH = min => `${Math.ceil(min / 60)} h`;   // estimates are always rounded up to whole hours
@@ -317,7 +324,7 @@
       if (C) C.sections.forEach(x => (x.vocab || []).forEach(v => L.push({ k: 'word', t: `${v.emoji || '🔤'} ${v.w}`, sub: `Word · ${x.id} ${x.title}`, n: Core.UNO, to: 'v-' + R(x.id) })));
       return L;
     };
-    const open = it => { inp.value = ''; out.innerHTML = ''; document.body.classList.remove('toc-open');
+    const open = it => { inp.value = ''; out.innerHTML = ''; pane('');
       if (it.n === Core.UNO) go(it.to); else Core.switchUnit(it.n).then(() => go(it.to)).catch(() => toast('Could not open that unit.')); };
     inp.addEventListener('input', () => {
       out.innerHTML = ''; const q = norm(inp.value.trim()); if (q.length < 2) return;
@@ -386,8 +393,8 @@
   /* where am I / what remains / next button (shown on every learning screen) */
   // dotted page header shared by every student page (the "Home 01" look)
   /* ---------- course switcher: Science Stages 7–9 and Mathematics Stage 9 ---------- */
-  const STAGE_N = { 1: 6, 2: 6, 11: 8, 12: 8, 13: 17, 14: 18, 15: 18, 16: 17, 17: 16, 18: 16, 19: 15 };
-  const stagePct = g => Math.round(Object.keys((st && st.results) || {}).filter(k => k.startsWith(`stage${g}-unit`)).length / (STAGE_N[g] || (g >= 20 ? 6 : g >= 10 ? 15 : g <= 6 ? 6 : 14)) * 100);
+  const STAGE_N = { 11: 16, 12: 15, 13: 17, 14: 18, 15: 18, 16: 17, 17: 16, 18: 16, 19: 15 }, unitsOf = g => STAGE_N[g] || (g > 20 ? 9 : g <= 6 ? 6 : 14);   // tests/stats.test.mjs compares them with the courses
+  const stagePct = g => Math.round(Object.keys((st && st.results) || {}).filter(k => k.startsWith(`stage${g}-unit`)).length / unitsOf(g) * 100);
   const stageShort = g => (g >= 10 ? `Stage ${Core.stageNo(g)}` : `Stage ${g}`);
   function stageSoon(g) {
     const m = $main();
@@ -622,7 +629,7 @@
     const objs = Object.entries(C.objectives).map(([k, o]) => { const qs = C.sections.flatMap(s => PracticeLevels.practiceList(s).map(x => x.q)).filter(q => q.obj === k); const tried = qs.filter(q => (st.items[q.id] || {}).done); const first = tried.filter(q => st.items[q.id].ok && (st.items[q.id].tries || 1) === 1).length;
       return { k, t: o.t, n: tried.length, pct: tried.length ? Math.round(first / tried.length * 100) : null }; }).filter(o => o.n >= 2 && o.pct < 80).sort((a, b) => a.pct - b.pct).slice(0, 3);
     const revise = el('section', { class: 'card dbx' }, dhead('🎯', 'Worth revising'),
-      ...(objs.length ? objs.map(o => el('div', { class: 'wrev' }, el('span', { class: 'wt' }, en('span', {}, o.t), el('b', {}, o.pct + '%')), el('div', { class: 'pbar warn' }, el('i', { style: `width:${o.pct}%` })))) : [el('p', { class: 'muted' }, ans.length ? 'Nothing to repair in this unit so far. Keep going!' : 'Answer a few questions and we will show the ideas worth revising here.')]),
+      ...(objs.length ? objs.map(o => el('div', { class: 'wrev' }, el('span', { class: 'wt' }, en('span', {}, o.t), el('b', {}, o.pct + '%')), el('div', { class: 'pbar warn' }, el('i', { style: `width:${o.pct}%` })))) : [el('p', { class: 'muted' }, wl.length ? 'No weak topic in this unit. A few answers are still wrong: redo them here.' : ans.length ? 'Nothing to repair in this unit so far. Keep going!' : 'Answer a few questions and we will show the ideas worth revising here.')]),
       el('button', { class: 'btn small', type: 'button', id: 'tileWrong', onclick: () => wl.length ? startDrill('Redo wrong answers', wl, 'wrong') : go('topic') }, wl.length ? `Redo ${wl.length} question${wl.length === 1 ? '' : 's'} you got wrong` : 'Revise by learning objective'),
       el('a', { class: 'ul', href: '#profile' }, 'See full report →'));
     // the leaderboard, while it is switched on
@@ -3022,7 +3029,7 @@
       const line = el('div', { class: 'lbrow' + (F.sel[q.id] ? ' picked' : ''), 'data-q': q.id });
       cb.addEventListener('change', () => { F.sel[q.id] = cb.checked; line.classList.toggle('picked', cb.checked); bar(); });
       const mk = el('button', { type: 'button', class: 'chip' + (st.marks[q.id] ? ' on' : ''), 'aria-pressed': String(!!st.marks[q.id]), 'aria-label': 'Bookmark question ' + q.id, onclick: e => { e.stopPropagation(); st.marks[q.id] = !st.marks[q.id]; Core.persist(); mk.classList.toggle('on'); mk.setAttribute('aria-pressed', String(!!st.marks[q.id])); } },AtomicIcons.ic('star'));
-      line.append(el('span', {}, cb), el('span', { class: 'c-id qbnum', title: q.id }, String(ALL.indexOf(q) + 1)),
+      line.append(el('label', { class: 'qbtick' }, cb), el('span', { class: 'c-id qbnum', title: q.id }, String(ALL.indexOf(q) + 1)),
         el('span', { style: 'min-width:0' }, en('span', { class: 'qbq' }, q.prompt.replace(/^\* Advanced\.\s*/, '')), el('small', { class: 'qbmeta' }, el('span', {}, `Topic ${SEC[q.id]}`), el('span', { class: 'qblv' }, r.done ? '✓ ' : '', four ? PracticeLevels.NAME[LVL[q.id]] : QE.DIFF[q.diff] || ''), el('span', {}, QE.TYPE_VI[q.type]), four && t === 'req' ? el('span', {}, 'required') : null, four ? null : el('span', { class: 'qbdots' }, dots(q.diff), ` ${QE.DIFF[q.diff] || ''}`))),
         el('span', { class: 'c-set' }, four ? el('span', { class: 'tag ' + ({ E: 'okt', M: 'd-M', H: 'd-H', C: 'adv' })[LVL[q.id]], title: t === 'req' ? 'Required for the lesson' : '' }, PracticeLevels.NAME[LVL[q.id]])
           : el('span', { class: 'tag ' + (t === 'adv' ? 'adv' : t === 'req' ? 'd-M' : '') }, t === 'req' ? 'Core' : t === 'adv' ? '* Advanced' : t === 'ext' ? 'Extreme' : 'Practice')),
@@ -3054,7 +3061,7 @@
       if (on.length || F.q) active.append(el('button', { type: 'button', class: 'qbclear', id: 'bankClear', onclick: () => { Object.assign(F, DEF, { q: '', n: PAGE }); sIn.value = ''; sX.hidden = true; update(); } }, 'Clear all'));
       list = ALL.filter(q => okExcept(q, null)); if (SORT[F.sort]) list = list.slice().sort(SORT[F.sort]);
       tbl.textContent = '';
-      tbl.append(el('div', { class: 'lbrow h' }, el('span', {}, allBox), el('span', { class: 'c-id' }, 'NO.'), el('span', {}, 'QUESTION'), el('span', { class: 'c-set' }, four ? 'LEVEL' : 'SET'), el('span', { class: 'c-st' }, 'STATUS'), el('span', {}, '')));
+      tbl.append(el('div', { class: 'lbrow h' }, el('label', { class: 'qbtick' }, allBox), el('span', { class: 'c-id' }, 'NO.'), el('span', {}, 'QUESTION'), el('span', { class: 'c-set' }, four ? 'LEVEL' : 'SET'), el('span', { class: 'c-st' }, 'STATUS'), el('span', {}, '')));
       list.slice(0, F.n).forEach(q => tbl.append(row(q)));
       if (!list.length) tbl.append(el('div', { class: 'qbempty' }, el('b', { class: 'lex', style: 'font-size:18px' }, 'No questions match these filters'), el('span', { class: 'muted' }, 'Remove a filter or clear them all to see more.'),
         el('button', { type: 'button', class: 'btn small', onclick: () => { Object.assign(F, DEF, { q: '', n: PAGE }); sIn.value = ''; sX.hidden = true; update(); } }, 'Clear all filters')));
