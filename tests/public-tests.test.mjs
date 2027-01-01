@@ -11,6 +11,14 @@ test('no public Unit Test question holds a key, a reason or a model answer', () 
   assert.deepEqual(unsafe({ skill: [{ prompt: 'x', reason: 'y', _mc: [] }] }), ['skill.reason', 'skill._mc']);   // the old leak would be caught
 });
 
+// the authors' working notes stood in the files that everybody can open (NOTES-PUBLIC-01): they belong in content/private/notes
+test('no public lesson file carries a working note on a question, or names a Unit Test question', () => {
+  const bad = []; const walk = (x, f) => { if (typeof x === 'string') return /unit tests? [AB]\b|\btests? [AB]q?\d|v3[AB]q\d/i.test(x) && bad.push(`${f}: ${x.slice(0, 40)}`); if (!x || typeof x !== 'object') return;
+    if (x.id && x.type && x.prompt && 'note' in x) bad.push(`${f} ${x.id}: note`); for (const k in x) if (k !== 'tests') walk(x[k], f); };
+  for (const f of fs.readdirSync(DIR).filter(f => /^stage.*\.json$/.test(f))) walk(JSON.parse(fs.readFileSync(new URL(f, DIR), 'utf8')), f);
+  assert.deepEqual(bad.slice(0, 20), []);
+});
+
 // ESL Stages 3-5 had 486 True/False questions and every key said False, also under true sentences (a bug in the authoring code)
 test('True/False questions: in every course both answers are the right one often enough', () => {
   const n = {}; const walk = (x, c) => { if (Array.isArray(x)) return x.forEach(v => walk(v, c)); if (!x || typeof x !== 'object') return;

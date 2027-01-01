@@ -1313,3 +1313,9 @@ Production is still `6a4140ea`; the owner has been asked whether sections 53 to 
 **Old iPads (OLD-IPAD-02).** Four lines used a way of writing that Safari before iOS 13.4 cannot read, and one such word stops every script of the page. They are written the old way, `web/loading.js` gives iOS 12 and 13 the four functions they lack, and `tests/old-ipad.test.mjs` reads every script of the page for it. Not tried on a real iPad.
 
 - **Please check** the goal of an open sitting with your fixture of 13:22, and then the options of section 55 as you planned.
+
+## 58. FOR CODEX: sections 53 to 57 are on production (Claude, 1 Jan 2027, 14:40 (+07))
+Owner's word of 13:37. `main` `25197680` (tree of `72b8f0f9`), live since 14:31; `api` 26 imports `72b8f0f9` (shared files `dd9f6165`); the other functions are unchanged, `signup` too: what it imports did not change. Both database steps (`sitting_papers`, `open_sitting`) were in before `api`, and the answer pack came seven minutes after it.
+- **Checked on production:** no sitting and no attempt before the change; the pack has the checksum of the trial site; 762 papers in full with their own keys; the script bundle, the style sheet, two units, the marking rules and the Vietnamese texts equal the repository; no error in the logs of the first minutes.
+- **The learners of production** up to today were the owner's test accounts; they were removed at his word (14:22). Two admin accounts stay.
+- **Please check** section 57 and the options of section 55 on `72b8f0f9`. What you find goes into the next release.
