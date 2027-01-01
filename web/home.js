@@ -1,12 +1,12 @@
 /* The introduction page (#welcome), new since 1 January 2027 (chosen by the owner beside the one before, which is in the history of this file).
-   One choice: the stage, then the subject. It shows the first lesson of Unit 3 of exactly that course, and the one yellow button of the page opens it. Below: a question of that lesson to answer here, the course as an open exercise book, what is free.
-   Numbers: content/stats.json; questions: content/home-try.json (both made by tools/build_stats.py); units: content/stage<g>.json. What a visitor may open is decided by the app (Core.PREVIEW, the film gate).
+   One choice: the stage, then the subject. It shows the first lesson of Unit 3 of exactly that course, and the one yellow button of the page opens it. Below: the whole of Unit 3, which is open to everybody, a question to answer here, the course as an open exercise book, what is free.
+   Numbers: content/stats.json; questions: content/home-try.json (both made by tools/build_stats.py); units: content/stage<g>.json. What a visitor may open is decided by shared/test-rules.js (GUEST_UNITS), for the app and for the film gate.
    AtomicHome(helpers of web/app.js) → { view } */
 window.AtomicHome = function ({ UI, go, $main, openPreview, unitIcon, faq, langPick, castOf }) {
   const { el } = QE, emo = (n, size) => CamEmoji.el(n, size), SUBJ = [[0, 'Science', 'microscope'], [10, 'Mathematics', 'ruler'], [20, 'English', 'book']], ALL = [1, 2, 3, 4, 5, 6, 7, 8, 9];
   const name = g => `${SUBJ[Math.floor(g / 10)][1]} Stage ${g % 10}`, num = n => n.toLocaleString(document.documentElement.lang === 'vi' ? 'vi-VN' : 'en-GB'), isOpen = g => Core.STAGES.includes(g) && !Core.stageLocked(g);
   const get = f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.json(); }), cast = g => (g % 10 < 7 ? '' : castOf(g % 10)[Math.floor(g / 10)]);
-  const length = f => { const s = Math.round((f.cover || {}).to || f.dur); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };   // as the course page says it (filmSec in web/app.js)
+  const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`, length = f => clock(Math.round((f.cover || {}).to || f.dur));   // as the course page says it (filmSec in web/app.js)
   const fail = () => [el('p', {}, 'This part did not load.'), el('button', { type: 'button', class: 'btn small', onclick: () => go(location.hash.slice(1) || 'welcome') }, 'Try again')];
   let S = null, TRY = null, live = null, here = false;   // live: the picture game that is running; it falls silent when another course is chosen or the page is left
   const quiet = () => { const x = live; live = null; if (x) x.stop(); if (window.Primary) Primary.stop(); };
@@ -43,14 +43,25 @@ window.AtomicHome = function ({ UI, go, $main, openPreview, unitIcon, faq, langP
       if (!S) return; const { l: [[id, t]], f } = S.courses[g].u3; still.src = f.poster; title.textContent = `${id} ${t}`; time.textContent = length(f); label.textContent = `Open lesson ${id} free`; open.disabled = false; said.textContent = name(g);
     };
 
-    /* ---- below: a question of this lesson, the course, what is free ---- */
-    const ask = el('section'), book = el('section', { class: 'h2-book' }), more = faq(); more.classList.add('h2-faq');
-    m.append(ask, book, ways(), more);
-    const draw = async () => { quiet(); if (!S) return; const g = G(); practise(ask, g); const idx = await get(`content/stage${g}.json`).catch(() => null); if (g === G() && here) course(book, g, idx); };
+    /* ---- below: the open unit, a question of its first lesson, the course, what is free ---- */
+    const all = el('section', { id: 'h2Unit' }), ask = el('section'), book = el('section', { class: 'h2-book' }), more = faq(); more.classList.add('h2-faq');
+    m.append(all, ask, book, ways(), more);
+    const draw = async () => { quiet(); if (!S) return; const g = G(); unit(all, g); practise(ask, g); const idx = await get(`content/stage${g}.json`).catch(() => null); if (g === G() && here) course(book, g, idx); };
     function choose(p) { const g0 = G(); Object.assign(SEL, p); if (!isOpen(G())) SEL.n = ALL.slice().sort((a, b) => Math.abs(a - SEL.n) - Math.abs(b - SEL.n)).find(k => isOpen(SEL.sub + k)) || SEL.n; if (G() !== g0) { tell(); draw(); } keep(); }
     tell();
     (async () => { if (!S) [S, TRY] = await Promise.all([get('content/stats.json'), get('content/home-try.json')]); if (!here) return; tell(); await draw(); if (was && was.y && here) scrollTo(0, was.y); })()
       .catch(e => { console.error('home', e); show.replaceChildren(el('div', { class: 'h2-in' }, el('div', { class: 'h2-fail' }, ...fail()))); });
+  }
+
+  /* ---------- the whole of Unit 3, open to everybody: each lesson with its own picture, as the course shows it, and in Science the experiment ---------- */
+  function unit(sec, g) {
+    const u = S.courses[g].u3, W = Islands.world(g), scene = p => { const one = typeof p === 'string' ? '@' + CamEmoji.name(p) : !p.of && p.art[0][0]; return AtomicFig.get('scene', { ...(one ? { art: [[one, 240, 165, 220]] } : p), h: 330 }).svg; };   // as high as its box, and no words in a picture this small
+    const row = (pic, name, facts, room, id = '3.1') => el('li', {}, el('button', { type: 'button', onclick: () => openPreview(g, id, room) }, pic, el('span', {}, name, el('small', {}, ...facts)), el('span', { 'aria-hidden': 'true' }, '→')));
+    const shot = html => { const b = el('span', { class: 'h2-shot', 'aria-hidden': 'true' }); b.innerHTML = html; return b; };   // innerHTML: the colours of a world and of a scene stay as they are drawn
+    const isle = (id, title, i, p) => Islands.thumb(W, { id, title, unit: 3, idx: u.i + i, vocab: p ? [{ emoji: p }] : [] });
+    sec.replaceChildren(el('div', { class: 'h2-say' }, el('h2', {}, `Unit 3 · ${u.t}`), el('p', {}, 'The whole unit is open, no account needed: the films, the notes and the practice.')),
+      el('ul', { class: 'h2-open' }, ...u.l.map(([id, t, s, n, p], i) => row(shot(W ? isle(id, t, i, p) : scene(p)), el('b', { 'data-notr': '' }, `${id} ${t}`), [el('span', {}, emo('play', 16), ' ', clock(s)), el('span', {}, emo('pencil', 16), ' ', el('span', {}, `${n} questions`))], 'v', id)),
+        u.x ? row(shot(scene('🧪')), el('b', {}, 'Unit experiment'), [el('span', { 'data-notr': '' }, u.x)], 'xp') : null));
   }
 
   /* ---------- one question of lesson 3.1 at a time, in the real question card, the easiest first; Stages 1 and 2 tap the picture ---------- */
@@ -72,7 +83,7 @@ window.AtomicHome = function ({ UI, go, $main, openPreview, unitIcon, faq, langP
     const c = S.courses[g], p = c.pcs, n = g % 10, W = Islands.world(g), isles = W && g < 10, fact = (k, t) => el('span', {}, el('b', {}, num(k)), ' ', el('span', {}, t));
     if (!idx) return sec.replaceChildren(...fail()); let k = 0;
     const units = idx.units.map(u => { const s = u.sections || [], L = s[0] && { id: s[0].id, title: s[0].t, unit: u.n, idx: k, vocab: [] }; k += s.length; const pic = isles && L ? el('span', { class: 'h2-isle', 'aria-hidden': 'true' }) : unitIcon(u.n, g); if (isles && L) pic.innerHTML = Islands.thumb(W, L);   // the islands of Mathematics and English repeat themselves, the drawings of their units do not
-      return el('li', {}, pic, el('span', { 'data-notr': '' }, el('b', {}, String(u.n)), ' ', u.t), u.ready ? null : el('small', {}, 'Soon')); });
+      return el('li', {}, pic, el('span', { 'data-notr': '' }, el('b', {}, String(u.n)), ' ', u.t), u.ready ? (Core.guestUnit(u.n) ? el('small', {}, 'Free') : null) : el('small', {}, 'Soon')); });
     const row = (icon, t, d, link) => el('li', {}, emo(icon, 40), el('span', {}, el('b', {}, t), el('span', {}, d), link || null));
     sec.classList.toggle('sq', !W); sec.classList.toggle('night', g % 10 === 5); sec.style.setProperty('--sea', W ? Islands.theme(W).bg : 'rgb(234,240,255)');
     sec.replaceChildren(el('div', { class: 'h2-page1' }, el('h2', {}, name(g)), el('p', { class: 'h2-facts' }, fact(c.units, 'units'), fact(c.lessons, 'lessons'), fact(c.questions, 'practice questions')), el('ol', { class: 'h2-units' + (isles ? ' isles' : units.length > 9 ? ' two' : '') }, ...units), el('button', { type: 'button', class: 'btn', id: 'h2Course', onclick: () => go('stage-' + g) }, W ? 'Open the whole map' : 'Open the course')),
@@ -88,7 +99,7 @@ window.AtomicHome = function ({ UI, go, $main, openPreview, unitIcon, faq, langP
   /* ---------- what is free, what a plan opens, and schools ---------- */
   function ways() {
     const way = (t, d, a) => el('div', {}, el('h3', {}, t), el('p', {}, d), a || null);
-    return el('section', { class: 'h2-ways', 'aria-label': 'How it works' }, way('Try it now', 'Free, with no account: lessons 1.1 and 3.1 of every course, with their practice.'),
+    return el('section', { class: 'h2-ways', 'aria-label': 'How it works' }, way('Try it now', 'Free, with no account: the whole of Unit 3 of every course.'),
       way('Free account', 'Free: the whole of Units 1 and 3 in all three subjects of your stage, and the first two sets of exam papers. Learners under 16 need a parent’s email.', el('a', { class: 'btn', href: '#signup' }, 'Create a free account')),
       way('Choose a plan', 'Every unit, all Unit Tests and all exam papers of your subjects, for 6 months or 1 year. Nothing renews by itself.', el('a', { class: 'btn', href: '#pricing' }, 'See prices')),
       way('School', 'Makes classes and logins from a list of names, and sees every class. From 50 students.', el('a', { class: 'btn', href: '#schools' }, 'Camday for schools')));

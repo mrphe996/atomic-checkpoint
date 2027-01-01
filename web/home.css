@@ -89,3 +89,11 @@
   .h2-ways>div,.h2-ways>div:nth-child(3){padding:16px;border-inline-start:0;border-top:1px solid var(--l-CACACA,#CACACA)}.h2-ways>div:first-child{border-top:0}.h2-page .h2-faq{padding:16px}
 }
 @media (max-width:359px){.h2-tab{font-size:13px}}   /* "Mathematics" on the smallest phone */
+
+/* Unit 3, open to everybody: one line a lesson, two beside each other where there is room */
+.h2-open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin:0;padding:0;list-style:none;border-top:1px solid var(--l-CACACA,#CACACA)}
+.h2-open button{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;height:100%;padding:12px 4px 12px 0;border:0;border-bottom:1px solid var(--l-CACACA,#CACACA);background:none;color:var(--t-222222,#222222);font:inherit;text-align:start;cursor:pointer}
+.h2-open button:hover b{text-decoration:underline;text-underline-offset:3px}.h2-open b{display:block;font-size:16px;font-weight:600;line-height:24px}
+.h2-open small{display:flex;flex-wrap:wrap;gap:0 16px;color:var(--t-575757,#575757);font-size:14px;line-height:20px}.h2-open small .emo{vertical-align:-3px}
+.h2-shot{display:grid;place-items:center;width:104px;height:72px;overflow:hidden;border:1px solid var(--l-CACACA,#CACACA);border-radius:6px;background:rgb(255,255,255)}.h2-shot>svg{display:block;width:100%;height:100%}
+@media (max-width:760px){.h2-open{grid-template-columns:minmax(0,1fr)}.h2-open button{grid-template-columns:88px minmax(0,1fr) auto;gap:12px}.h2-shot{width:88px;height:64px}}

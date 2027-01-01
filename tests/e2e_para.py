@@ -51,3 +51,4 @@ with sync_playwright() as p:
     ok('"rubric"' not in pub and '"partial"' not in pub and '"model"' not in pub, 'X11 The paper sent to the browser has no mark scheme or examples')
     ok(not errs, 'X12 No page errors ' + '; '.join(errs[:3])); b.close()
 print(f"{sum(1 for l in LOG if l.startswith('PASS'))}/{len(LOG)} passed")
+raise SystemExit(any(l.startswith('FAIL') for l in LOG))

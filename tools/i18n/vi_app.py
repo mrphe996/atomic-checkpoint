@@ -6,7 +6,8 @@ TEXT = """
 Units 1 and 3 open with a free account, the other units with a plan. ⇒ Tài khoản miễn phí mở Unit 1 và 3, các unit khác mở khi có gói học.
 Earth and Space ⇒ Trái Đất và vũ trụ
 Earth and space ⇒ Trái Đất và vũ trụ
-Without an account lessons 1.1 and 3.1 of every course are open. A free account opens Units 1 and 3 and the first two sets of exam papers. A plan opens every unit and all the papers. ⇒ Chưa có tài khoản thì bài 1.1 và 3.1 của mọi khoá đều mở. Tài khoản miễn phí mở Unit 1, Unit 3 và hai bộ đề đầu tiên. Gói học mở mọi unit và mọi đề.
+Without an account Unit 3 of every course is open. A free account opens Units 1 and 3 and the first two sets of exam papers. A plan opens every unit and all the papers. ⇒ Chưa có tài khoản thì trọn Unit 3 của mọi khoá đều mở. Tài khoản miễn phí mở Unit 1, Unit 3 và hai bộ đề đầu tiên. Gói học mở mọi unit và mọi đề.
+Without an account Unit 3 of every course is open. A free account opens Units 1 and 3, a plan opens every unit. ⇒ Chưa có tài khoản thì trọn Unit 3 của mọi khoá đều mở. Tài khoản miễn phí mở Unit 1 và 3, gói học mở mọi unit.
 Your free account opens Units 1 and 3 of your stage. A plan opens every unit and the study tools. ⇒ Tài khoản miễn phí mở Unit 1 và 3 trong Stage của bạn. Gói học mở mọi unit và các công cụ học tập.
 I'm stuck on this question: "{t}". What I tried: ⇒ Em chưa làm được câu này: "{}". Em đã thử:
 Admin console ⇒ Trang quản trị
@@ -19,7 +20,7 @@ Open Staff ⇒ Mở trang nhân viên
 Good morning ⇒ Chào buổi sáng
 Good afternoon ⇒ Chào buổi chiều
 Good evening ⇒ Chào buổi tối
-Lessons 1.1 and 3.1 of every course are open, and your progress is kept on this device only. Sign up free to save it and open Units 1 and 3. ⇒ Bài 1.1 và 3.1 của mọi khoá đang mở, tiến độ chỉ lưu trên máy này. Đăng ký miễn phí để lưu tiến độ và mở Unit 1, Unit 3.
+Unit 3 of every course is open, and your progress is kept on this device only. Sign up free to save it and open Units 1 and 3. ⇒ Unit 3 của mọi khoá đang mở, tiến độ chỉ lưu trên máy này. Đăng ký miễn phí để lưu tiến độ và mở Unit 1, Unit 3.
 The plan has ended, or nobody studied for a year. Renew it to carry on: your progress is kept, and Units 1 and 3 stay open. ⇒ Gói học đã hết, hoặc tài khoản không học trong một năm. Gia hạn để học tiếp: tiến độ vẫn được giữ, Unit 1 và 3 vẫn mở.
 Resume at {t} ⇒ Học tiếp từ {}
 Passed — well done! Your first-pass score counts towards the leaderboard. ⇒ Đã đạt, giỏi lắm! Điểm của lần đạt đầu tiên được tính vào bảng xếp hạng.
@@ -111,7 +112,7 @@ Curriculum strands ⇒ Các mạch kiến thức
 Checkpoint: the test at the end of Stage 9 ⇒ Checkpoint: bài thi cuối Stage 9
 Thank you – we will tell you when it opens. ⇒ Cảm ơn bạn. Camday sẽ báo khi khoá mở.
 Tell me when it opens ⇒ Báo tôi khi khoá mở
-Lessons 1.1 and 3.1 are open: the film and its practice. A free account opens the whole of Units 1 and 3, a plan opens every unit. ⇒ Bài 1.1 và 3.1 đang mở: video và phần luyện tập. Tài khoản miễn phí mở trọn Unit 1 và 3, gói học mở mọi unit.
+The whole of Unit 3 is open. A free account opens the whole of Units 1 and 3, a plan opens every unit. ⇒ Trọn Unit 3 đang mở. Tài khoản miễn phí mở trọn Unit 1 và 3, gói học mở mọi unit.
 Units 1 and 3 are open ⇒ Unit 1 và 3 đang mở
 # the island map
 You explored every {t}. Go and open the treasure! ⇒ Bạn đã khám phá hết. Đi mở kho báu thôi!

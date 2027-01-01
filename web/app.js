@@ -168,12 +168,12 @@
   });
   function initialChip(size) { const a = myAvatar(); if (a) return el('span', { class: 'ini avimg', style: `width:${size}px;height:${size}px`, html: a }); return el('span', { class: 'ini', style: `width:${size}px;height:${size}px;font-size:${Math.round(size * .42)}px` }, ((st && st.alias) || '?').slice(0, 1).toUpperCase()); }
   const isGuest = () => !!Core.S.guest;
-  const GUEST_TWO = Core.PREVIEW.map(u => u + '.1').join(' and ');   // the lessons a visitor may open: "1.1 and 3.1"
+  const GUEST_UNIT = TestRules.GUEST_UNITS.join(' and ');   // the unit a visitor may open, whole: "3"
   const FREE_TWO = Core.PREVIEW.join(' and ');   // the units a free account opens, whole: "1 and 3"
-  function startGuest(n, room = 'v') { const id = typeof n === 'string' ? n : n + '.1'; if (!Core.S.me && !Core.cur()) toast('Welcome! You are previewing as a guest.'); go(room + '-' + R(id)); }   // n: a unit (its first lesson) or a lesson; room: 'v' its film, 'ex' its practice
+  function startGuest(n, room = 'v') { const id = typeof n === 'string' ? n : n + '.1'; if (!Core.S.me && !Core.cur()) toast('Welcome! You are previewing as a guest.'); go(room === 'xp' ? room : room + '-' + R(id)); }   // n: a unit (its first lesson) or a lesson; room: 'v' its film, 'ex' its practice, 'xp' the experiment of its unit
   function guestWall(title) {   // a visitor can sign up; a free account can choose a plan
     const g = isGuest();
-    return lockCard('guestWall', title, el('p', {}, g ? `Without an account lessons ${GUEST_TWO} of every course are open. A free account opens Units ${FREE_TWO} and the first two sets of exam papers. A plan opens every unit and all the papers.` : `Your free account opens Units ${FREE_TWO} of your stage. A plan opens every unit and the study tools.`),
+    return lockCard('guestWall', title, el('p', {}, g ? `Without an account Unit ${GUEST_UNIT} of every course is open. A free account opens Units ${FREE_TWO} and the first two sets of exam papers. A plan opens every unit and all the papers.` : `Your free account opens Units ${FREE_TWO} of your stage. A plan opens every unit and the study tools.`),
       el('div', { class: 'btnrow' }, ...(g ? [el('a', { class: 'btn gold', href: '#signup' }, 'Sign up free'), el('a', { class: 'btn ghost', href: '#signin' }, 'I already have an account')] : [el('a', { class: 'btn gold', href: '#plans' }, 'See plans')])));
   }
   function burst(host) {
@@ -596,7 +596,7 @@
     /* what the learner has to know today */
     if (planEnd) m.append(planEnd);
     if (UI.arrived) { m.append(el('div', { class: 'banner info', id: 'arrivedBanner', role: 'status' }, el('b', {}, `🎉 Congratulations – you have reached the Stage ${UI.arrived} islands! `), 'Your journey starts here. Follow your learning path one step at a time.')); UI.arrived = null; }
-    if (isGuest()) m.append(el('div', { class: 'banner info', id: 'guestBanner' }, el('b', {}, 'You are learning as a guest. '), `Lessons ${GUEST_TWO} of every course are open, and your progress is kept on this device only. Sign up free to save it and open Units ${FREE_TWO}.`, el('a', { class: 'btn small gold', href: '#signup' }, 'Sign up free')));
+    if (isGuest()) m.append(el('div', { class: 'banner info', id: 'guestBanner' }, el('b', {}, 'You are learning as a guest. '), `Unit ${GUEST_UNIT} of every course is open, and your progress is kept on this device only. Sign up free to save it and open Units ${FREE_TWO}.`, el('a', { class: 'btn small gold', href: '#signup' }, 'Sign up free')));
     else if (Core.freeMode()) m.append(Core.expiredCourses().length ? el('div', { class: 'banner info', id: 'freeBanner' }, el('b', {}, 'Your course has expired. '), `The plan has ended, or nobody studied for a year. Renew it to carry on: your progress is kept, and Units ${FREE_TWO} stay open.`, payAll('btn small gold')) : tryNow('freeBanner'));
     if (Backend.mode === 'demo' && !isGuest()) m.append(el('div', { class: 'banner ' + (quiet ? 'info' : 'adv'), id: 'testerNote' }, el('b', {}, 'Trying the preview? '), 'Use the tester tools on the Progress page to unlock sections instantly.', el('a', { class: 'btn small', href: '#profile' }, 'Open tester tools')));
     const phone = innerWidth < 641, plain = document.body.classList.contains('plain'), more = el('div', { class: 'dmore' }), row = (...kids) => el('div', { class: 'drow3' + (kids[0] && kids[0].className === 'dcol' ? ' wide' : '') }, ...kids.filter(Boolean));
@@ -613,7 +613,7 @@
       el('div', { class: 'dt-mid' }, dring(ts.state === 'passed' ? Math.round(R0.pct || 100) : rp, ts.state === 'passed' ? 'score' : 'ready'),
         ts.state === 'passed' ? el('p', {}, LEADERBOARD ? 'Passed — well done! Your first-pass score counts towards the leaderboard.' : 'Passed — well done!')
           : el('ul', {}, el('li', { class: seen === nS ? 'ok' : null }, `Lessons: ${seen} of ${nS}`), el('li', { class: reqN === reqAll ? 'ok' : null }, `${FOUR() ? 'Required' : 'Core'} questions: ${reqN} of ${reqAll}`),
-            el('li', { class: 'say' }, ts.state === 'guest' || ts.state === 'paywall' ? 'Unit Tests open with a plan.' : testWait(ts) || (ts.state === 'ready' || Core.unitOpen(Core.UNIT) ? 'The exam room is open.' : 'Finish these two and the exam room opens.')))),
+            el('li', { class: 'say' }, ts.state === 'guest' && Core.freeUnit(U) ? 'This Unit Test opens with a free account.' : ts.state === 'guest' || ts.state === 'paywall' ? 'Unit Tests open with a plan.' : testWait(ts) || (ts.state === 'ready' || Core.unitOpen(Core.UNIT) ? 'The exam room is open.' : 'Finish these two and the exam room opens.')))),
       el('a', { class: quiet && nx.route !== 'test' ? 'btn' : 'btn gold', href: isGuest() ? '#signup' : ts.state === 'passed' ? '#result' : '#tests', id: 'dashTest' }, isGuest() ? 'Sign up to take the test' : ts.state === 'passed' ? 'See my result' : ts.state === 'ready' ? 'Start the test' : 'Preview the test', el('span', { class: 'arr' }, ' →')));
     /* the lessons of the unit: one bar each, and in words what is left */
     const todo = s => { const n = Core.reqLeft(st, s).length, p = lp(s), v = Core.vstate(st, s.id), np = Object.values(v.stops).filter(x => x.done).length, out = [];
@@ -625,10 +625,10 @@
         return el('a', { class: 'drow ' + c, href: Core.secLock(st, s) ? '#u-' + U : (Core.videoDone(st, s) ? '#ex-' : '#v-') + R(s.id) }, el('b', { class: 'dr-n' }, s.id, quiet && (c === 'done' || t === 'Locked') ? el('i', { 'aria-hidden': 'true' }, c === 'done' ? '✓' : '🔒') : null), el('span', { class: 'dr-t' }, en('b', {}, s.title), el('small', {}, ...todo(s).flatMap((x, i) => [i ? ' · ' : '', x]))),
           el('span', { class: 'dr-p' }, el('span', { class: 'pbar', 'aria-hidden': 'true' }, el('i', { style: `width:${p}%` })), el('small', {}, p + '%')), el('span', { class: 'status ' + c + (quiet ? ' sr-only' : '') }, t)); })));
     /* the whole course: a passport with a stamp for each unit passed */
-    const US = Core.INDEX.units.filter(u => u.ready), res = u => (st.results || {})[u.id || Core.unitId(u.n)], got = US.filter(res).length, shut = u => (isGuest() || Core.freeMode()) && !Core.canOpen(`${u.n}.1`);
+    const US = Core.INDEX.units.filter(u => u.ready), res = u => (st.results || {})[u.id || Core.unitId(u.n)], got = US.filter(res).length, shut = u => isGuest() ? !openUnit(u.n) : Core.freeMode() && !Core.canOpen(`${u.n}.1`);
     const pass = el('section', { class: 'card dbx dpass', id: 'passCard' }, dhead('🧭', Core.stageLabel(), el('span', { class: 'tcount' }, `${got} of ${US.length} units passed`)),
       el('ol', { class: 'stamps', style: `--c:${Math.ceil(US.length / Math.ceil(US.length / (quiet ? 7 : 9)))}` }, ...US.map(u => { const r = res(u), here = u.n === U, x = (Core.S.states || {})[u.id || Core.unitId(u.n)], go1 = !r && !here && x && Object.keys(x.items || {}).length, lk = !r && shut(u);
-        return el('li', { class: r ? 'won' : here ? 'here' : lk ? 'shut' : '' }, el('a', { href: '#u-' + u.n }, el('span', { class: 'st-i' }, unitIcon(u.n), lk ? el('i', { 'aria-hidden': 'true' }, '🔒') : null), r ? el('strong', {}, `${quiet ? '✓ ' : ''}${Math.round(r.pct)}%`) : null, el('b', {}, `Unit ${u.n}`), en('small', { title: u.t }, u.t), el('em', { class: quiet ? 'sr-only' : null }, r ? 'Passed' : here ? 'You are here' : lk ? 'With a plan' : go1 ? 'In progress' : 'Not started'))); })));
+        return el('li', { class: r ? 'won' : here ? 'here' : lk ? 'shut' : '' }, el('a', { href: '#u-' + u.n }, el('span', { class: 'st-i' }, unitIcon(u.n), lk ? el('i', { 'aria-hidden': 'true' }, '🔒') : null), r ? el('strong', {}, `${quiet ? '✓ ' : ''}${Math.round(r.pct)}%`) : null, el('b', {}, `Unit ${u.n}`), en('small', { title: u.t }, u.t), el('em', { class: quiet ? 'sr-only' : null }, r ? 'Passed' : here ? 'You are here' : lk ? opensWith(u.n) : go1 ? 'In progress' : 'Not started'))); })));
     /* level, badges, right first time */
     const li = Core.levelInfo(), best = bestStreak(st.days), goal = [7, 30, 100].find(n => best < n) || 100, ans = Object.entries(statesNow()).filter(([k]) => k.startsWith(`stage${Core.STAGE}-`)).flatMap(([, x]) => Object.values((x && x.items) || {})).filter(r => r && r.done), first = ans.filter(r => r.ok && (r.tries || 1) === 1).length;
     const mini = (pic, title, sub, pct) => el('div', { class: 'lb-row' }, dpic('lb-i', pic), el('span', {}, el('b', {}, title), el('span', { class: 'pbar', 'aria-hidden': 'true' }, el('i', { style: `width:${pct}%` })), el('small', {}, sub)));
@@ -1324,8 +1324,8 @@
   let READIDX = null;
   async function readIndex() { if (!READIDX) { try { READIDX = await (await fetch('media/read/index.json')).json(); } catch (e) { READIDX = {}; } } return READIDX; }
   const hasNotes = () => !!(C && C.sections && C.sections.some(s => (s.lesson || []).length));
-  // the unit's notes and PDF cover every topic: they open only when the whole unit is open (not for a visitor's preview or a locked unit)
-  const readLock = () => (C ? Core.unitLock() : null);
+  // the unit's notes and PDF cover every topic: they open only when the whole unit is open
+  const readLock = () => (C ? Core.bookLock() : null);
   const readGate = () => { const l = readLock(); if (!l) return false;
     modal(l.guest ? 'Create an account to read' : 'Part of the full course', el('p', {}, l.guest ? 'The lesson notes and the PDF are for Camday learners. Create a free account to keep going, and choose a plan to open every unit.' : l.reason),
       [{ t: 'Not now', cls: 'ghost' }, { t: l.guest ? 'Sign up free' : 'See plans', cls: 'primary', on: () => go(l.route) }]); return true; };
@@ -2000,8 +2000,8 @@
     if (!(window.CamExp && CamExp.get(id))) return go('u-' + Core.UNO);
     let def; try { def = await CamExp.load(id); } catch (e) { m.append(el('div', { class: 'card' }, 'The experiment could not load. Check your connection and try again.')); return; }
     if (!def) return go('u-' + Core.UNO);
-    if (location.hash !== '#xp') return;   // moved on while it loaded
-    if (isGuest()) { m.append(guestWall('The experiment opens with an account')); return; }
+    if (location.hash !== '#xp' || !m.isConnected) return;   // moved on, or came back, while it loaded
+    if (isGuest() && !Core.guestUnit(Core.UNO)) { m.append(guestWall('The experiment opens with an account')); return; }
     if (labStop) { try { labStop(); } catch (e) { } labStop = null; }
     roomBar('Unit experiment', tocBtn('☰'));
     if (readLock()) { m.append(guestWall('Opens with a plan')); return; }   // its guide film is closed at the gate too (TRY-RIGHT-01)
@@ -2440,10 +2440,11 @@
     box.append(el('div', { class: 'btnrow' }, st && !isGuest() ? el('button', { class: 'btn gold', type: 'button', id: 'notifyMe', onclick: () => { Backend.track('course_interest', { learner: st.id, course: c.id }); QE.setTxt(msg, '✓ Thank you – we will tell you when it opens.'); } }, '🔔 Tell me when it opens') : null, el('a', { class: 'btn', href: '#courses-' + S0.id }, 'All ' + S0.name + ' courses'), msg));
     m.append(box);
   }
-  // what a visitor may open on a course page: the first lesson of Unit 1 and of Unit 3, side by side (GUEST-TWO-01); in its table each unit says what opens it
-  const freeNow = () => el('section', { class: 'card freenow', id: 'freeNow' }, el('div', {}, el('h2', {}, 'Free now, no account'), el('p', {}, `Lessons ${GUEST_TWO} are open: the film and its practice. A free account opens the whole of Units ${FREE_TWO}, a plan opens every unit.`)),
-    el('div', { class: 'btnrow' }, ...Core.INDEX.units.filter(u => u.ready && Core.PREVIEW.includes(u.n)).flatMap(u => u.sections.filter(s => Core.canOpen(s.id))).map(s => el('a', { class: 'btn gold', href: '#v-' + R(s.id) }, el('b', {}, s.id), ' ', s.t))));
-  const freeUnit = n => !isGuest() && !Core.freeMode() ? null : Core.freeUnit(n) ? el('span', { class: 'status done' }, isGuest() ? `Lesson ${n}.1 free` : 'Free') : el('span', { class: 'status todo' }, 'With a plan');
+  // what a visitor may open on a course page: the whole of Unit 3 (GUEST-UNIT-01); in its table each unit says what opens it
+  const freeNow = () => el('section', { class: 'card freenow', id: 'freeNow' }, el('div', {}, el('h2', {}, 'Free now, no account'), el('p', {}, `The whole of Unit ${GUEST_UNIT} is open. A free account opens the whole of Units ${FREE_TWO}, a plan opens every unit.`)),
+    el('div', { class: 'btnrow' }, ...Core.INDEX.units.filter(u => u.ready && Core.guestUnit(u.n)).map(u => el('a', { class: 'btn', href: '#u-' + u.n }, `Unit ${u.n} · ${u.t}`))));
+  const openUnit = n => (isGuest() ? Core.guestUnit : Core.freeUnit)(n), opensWith = n => (isGuest() && Core.freeUnit(n) ? 'With a free account' : 'With a plan');   // for a visitor and for the free plan
+  const freeUnit = n => !isGuest() && !Core.freeMode() ? null : openUnit(n) ? el('span', { class: 'status done' }, 'Free') : el('span', { class: 'status todo' }, opensWith(n));
   // an account without a plan: what is open now, and the way to pay for the rest, with this course already chosen
   const payAll = (cls = 'btn gold') => el('a', { class: cls, href: '#plans', onclick: () => { if (!Core.enrolled(Core.STAGE)) UI.wiz = Object.assign(UI.wiz || {}, { keys: [Core.STAGE] }); } }, 'Pay now');
   const tryNow = (id = 'tryNow') => el('section', { class: 'card freenow', id }, el('div', {}, el('h2', {}, `Units ${FREE_TWO} are open`), el('p', {}, 'A plan opens every unit.')),
@@ -2453,8 +2454,8 @@
   async function viewStage(g) {
     const m = $main();
     if (g !== Core.STAGE && Core.stageLocked(g)) { stageSoon(g); return; }
-    if (g !== Core.STAGE && isGuest()) {   // a visitor browses any course freely: the two open lessons stand first, the rest shows locked
-      try { await Loading.overlay(`Opening Cambridge ${Core.stageLabel(g)}`, Core.switchStage(g)); C = Core.C; st = Core.cur(); Core.setGuestSec(((Core.INDEX.units.find(u => u.ready) || { n: 1 }).n) + '.1'); return render(); } catch (e) { }
+    if (g !== Core.STAGE && isGuest()) {   // a visitor browses any course freely: its Unit 3 stands first, the rest shows locked
+      try { await Loading.overlay(`Opening Cambridge ${Core.stageLabel(g)}`, Core.switchStage(g)); C = Core.C; st = Core.cur(); Core.setGuestSec(TestRules.GUEST_UNITS[0] + '.1'); return render(); } catch (e) { }
     }
     if (g !== Core.STAGE && (Core.enrolled(g) || Core.S.tester)) {   // an enrolled stage (or any stage for a tester account): open it
       try { const r = await fetch(`content/stage${g}.json`); if (r.ok && (await r.json()).units.some(u => u.ready)) { await Loading.overlay(`Opening Cambridge ${Core.stageLabel(g)}`, Core.switchStage(g)); C = Core.C; st = Core.cur(); return render(); } } catch (e) { }
@@ -2507,7 +2508,7 @@
       (pack.sections || []).forEach(s => { const r = lessonStars(W, s, us), stars = r.v.filter(Boolean).length;
         const objs = (s.objs || []).map(o => ((pack.objectives || {})[o] || {}).t).filter(Boolean);
         const L = { id: s.id, title: s.title, unit: u.n, idx: idx++, stars, v: r.v, open: true, mission: r.mission, done: r.mission && stars >= 3, g: r.g,
-          free: (isGuest() || Core.freeMode()) && Core.canOpen(s.id) ? (isGuest() ? TR('Free') : ' ') : '', home: !!((us.video || {})[s.id] || {}).home, q: (((s.stops || [])[0] || {}).q || {}).prompt || '', obj: objs[0] || '', objs, vocab: s.vocab || [] };
+          free: isGuest() ? (openUnit(u.n) ? TR('Free') : '') : Core.freeMode() && Core.canOpen(s.id) ? ' ' : '', home: !!((us.video || {})[s.id] || {}).home, q: (((s.stops || [])[0] || {}).q || {}).prompt || '', obj: objs[0] || '', objs, vocab: s.vocab || [] };
         if (stars < 2 && !here && u.n === Core.UNO) here = L;   // the boat waits in the unit being studied
         lessons.push(L); });
       const res = (st.results || {})[isleKey(u.n)];
@@ -2560,7 +2561,7 @@
     const closed = u => (isGuest() || Core.freeMode()) && !u.lessons.some(l => l.free), now = treasure.claimed ? last : units.find(u => u.n === (here || units[0].lessons[0]).unit);
     // the guide speaks in two lines, so nothing under them jumps; the loudspeaker opens the introduction of the group and reads it aloud
     const speak = (u, ...words) => speech.replaceChildren(el('p', {}, ...words), el('button', { type: 'button', class: 'gsay', 'aria-label': 'Tap to listen', onclick: () => report(u) }, '🔊'));
-    const tell = u => speak(u, el('b', { 'data-notr': '' }, `Unit ${u.n} · ${u.title}. `), closed(u) ? el('span', { class: 'ih-shut' }, '🔒 Opens with a plan') : '', ' ', el('span', { 'data-notr': '' }, Islands.talk(W, u)));
+    const tell = u => speak(u, el('b', { 'data-notr': '' }, `Unit ${u.n} · ${u.title}. `), closed(u) ? el('span', { class: 'ih-shut' }, '🔒 ' + opensWith(u.n)) : '', ' ', el('span', { 'data-notr': '' }, Islands.talk(W, u)));
     speak(now, el('b', {}, T.guide + ': '), say);
     const chips = el('nav', { class: 'isle-chips' + (units.length > 9 ? ' many' : ''), 'aria-label': 'Unit groups', style: `--n:${units.length + 1};--m:${units.length > 6 && units.length < 10 ? Math.ceil((units.length + 1) / 2) : units.length + 1}` }, ...units.map(u => el('button', { type: 'button', class: 'chip', 'data-group': u.n, 'aria-label': `Unit ${u.n}: ${u.title}`, onclick: () => { show(u.n); tell(u); } },
         el('span', { class: 'cu-n' }, u.testDone ? '✓' : String(u.n)), el('span', { class: 'cu-t', 'data-notr': '' }, u.title), closed(u) ? el('span', { class: 'cu-l', 'aria-hidden': 'true' }, '🔒') : null)),
@@ -2728,9 +2729,9 @@
     }
   }
   // the units of a course, each with its picture and its state: open any of them at any time
-  const unitTiles = () => el('nav', { class: 'utiles', id: 'unitPicker', 'aria-label': `Cambridge ${Core.stageName(Core.STAGE)} units` }, ...Core.INDEX.units.map(u => { const res = (st.results || {})[u.id], off = !u.ready, shut = !res && (isGuest() || Core.freeMode()) && !Core.freeUnit(u.n), n = (u.sections || []).length;
+  const unitTiles = () => el('nav', { class: 'utiles', id: 'unitPicker', 'aria-label': `Cambridge ${Core.stageName(Core.STAGE)} units` }, ...Core.INDEX.units.map(u => { const res = (st.results || {})[u.id], off = !u.ready, shut = !res && (isGuest() || Core.freeMode()) && !openUnit(u.n), n = (u.sections || []).length;
     return el(off ? 'span' : 'a', { class: 'utile' + (u.n === Core.UNO ? ' cur' : '') + (off ? ' off' : ''), href: off ? null : '#u-' + u.n, 'data-unit': off ? null : u.n, 'aria-current': u.n === Core.UNO ? 'true' : null }, unitIcon(u.n),
-      el('span', {}, el('small', {}, `Unit ${u.n}`), el('b', { 'data-notr': '' }, u.t)), res ? el('span', { class: 'ut-s ok' }, `✓ ${res.pct.toFixed(0)}%`) : off ? el('span', { class: 'ut-s' }, 'Soon') : shut ? el('span', { class: 'ut-s', role: 'img', 'aria-label': 'With a plan' }, '🔒') : el('span', { class: 'ut-s' }, Object.keys((statesNow()[u.id] || {}).items || {}).length ? 'In progress' : n === 1 ? '1 lesson' : `${n} lessons`)); }));
+      el('span', {}, el('small', {}, `Unit ${u.n}`), el('b', { 'data-notr': '' }, u.t)), res ? el('span', { class: 'ut-s ok' }, `✓ ${res.pct.toFixed(0)}%`) : off ? el('span', { class: 'ut-s' }, 'Soon') : shut ? el('span', { class: 'ut-s', role: 'img', 'aria-label': opensWith(u.n) }, '🔒') : el('span', { class: 'ut-s' }, Object.keys((statesNow()[u.id] || {}).items || {}).length ? 'In progress' : n === 1 ? '1 lesson' : `${n} lessons`)); }));
   async function stageTable() {
     const tot = Core.totalSeconds();
     const rows = Core.INDEX.units.map(u => { const res = (st.results || {})[u.id], sec = Core.unitSeconds(u.n);
@@ -4453,14 +4454,14 @@
   /* ---------- the introduction page for visitors: web/home.js ---------- */
   // a visitor opens the chosen course at one lesson: its film or its practice; the menu shows what is locked
   async function openPreview(g, n, room) {
-    try { if (g !== Core.STAGE) await Loading.overlay(`Opening Cambridge ${Core.stageLabel(g)}`, Core.switchStage(g)); C = Core.C; } catch (x) { toast('This course is coming soon.'); return; }
+    try { if (g !== Core.STAGE) await Loading.overlay(`Opening Cambridge ${Core.stageLabel(g)}`, Core.switchStage(g)); if (room === 'xp') await Core.switchUnit(parseInt(n)); C = Core.C; } catch (x) { toast('This course is coming soon.'); return; }
     startGuest(n, room);
   }
   const lpMd = t => String(t || '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
   const Home = window.AtomicHome({ UI, go, $main, openPreview, unitIcon, faq, langPick, castOf });
   function faq() {
     const qa = [['Who is Camday for?', 'Learners aged about 4–14 following Cambridge Primary or Lower Secondary Science, Mathematics or English (Stages 1 to 9), at an international or bilingual school or studying at home.'],
-      ['Do I need an account?', 'Not to look around: from the home page you can open the first lesson of Unit 1 or Unit 3 of any course, with its practice. A free account opens the whole of Units 1 and 3 of your stage in all three subjects, with their tests, and Sets A and B of the Progress Check and Checkpoint papers (or Papers 1 and 2). A plan opens every unit and all the papers of your subjects.'],
+      ['Do I need an account?', 'Not to look around: from the home page you can open the whole of Unit 3 of any course, with its practice. A free account opens the whole of Units 1 and 3 of your stage in all three subjects, with their tests, and Sets A and B of the Progress Check and Checkpoint papers (or Papers 1 and 2). A plan opens every unit and all the papers of your subjects.'],
       ['Which stage should I choose?', 'The stage your school year is studying. When you sign up you can take a short quiz on the stage before, per subject, and see which units are not secure yet.'],
       ['Can I study more than one stage?', 'One learner account studies one stage at a time, in one, two or all three subjects. When 70% of its practice is done and 70% of its Unit Tests are passed, you can move on to another stage. Every practice question counts, except the optional ones in English: Reading and Extra in Stages 6 to 9, and the grammar game in Stages 1 and 2.'],
       ['Is it a subscription?', 'No. You pay once for 6 months or for 1 year, for one, two or all three subjects of your stage. Nothing renews by itself. When the plan ends the course closes; your progress is kept, and you can renew at any time.'],
@@ -5072,11 +5073,11 @@
     document.body.classList.remove('menu-open', 'toc-open', 'pc-print', 'ct-print', 'print-ans');
     const me = Core.S.me; if (window.QE) QE.showIds = !!(me && me.profile && ['marker', 'admin'].includes(me.profile.role));
     if (me && me.profile && me.profile.disabled) { try { Core.flush && Core.flush(); } catch (e) { } await Backend.signOut(); await Core.boot(C); st = null; location.replace('#signin'); setTimeout(() => toast(ERR.account_disabled), 300); return; }
-    const needsLearner = !!LEARNER[r] && r !== 'home' || /^(v|rd|ex|ws|lab|gm)-/.test(r) || /^(stage|checkout|fx|fres)-\d+$/.test(r) || /^(pcx|pcr|pcd|pcms)-[a-z0-9-]{3,40}(~\d+)?$/.test(r) || /^(pc(-\d+)?|checkpoint-\d+)$/.test(r) || /^ch[xpr]-[a-z]+-\d{2}$/.test(r) || /^contract-\d+$/.test(r);
-    const freeTopic = /^(v|ex|ws|lab)-(\d+-1|1-0)$/.test(location.hash.slice(1)) || r === 'unit' || /^stage-\d+$/.test(r) || /^u-\d+$/.test(r) || /^(pc|checkpoint)(-\d+)?$/.test(r);   // course pages and the lists of Progress Check and Checkpoint are open to visitors (as a guest)
+    const needsLearner = !!LEARNER[r] && r !== 'home' || /^(v|vw|rd|gr|sp|ex|ws|lab|gm)-/.test(r) || /^(stage|checkout|fx|fres)-\d+$/.test(r) || /^(pcx|pcr|pcd|pcms)-[a-z0-9-]{3,40}(~\d+)?$/.test(r) || /^(pc(-\d+)?|checkpoint-\d+)$/.test(r) || /^ch[xpr]-[a-z]+-\d{2}$/.test(r) || /^contract-\d+$/.test(r);
+    const freeTopic = /^(v|ex|ws|lab)-(\d+-1|1-0)$/.test(location.hash.slice(1)) || /^\w+-\d+-\d+$/.test(r) && Core.FREE_SECTIONS.includes(secFromRoute(r)) || r === 'xp' && Core.guestUnit(Core.UNO) || r === 'unit' || /^stage-\d+$/.test(r) || /^u-\d+$/.test(r) || /^(pc|checkpoint)(-\d+)?$/.test(r);   // course pages and the lists of Progress Check and Checkpoint are open to visitors (as a guest)
     if (['learners', 'add-learner', 'parent'].includes(r)) { location.replace('#home'); return; }
     if (r === 'board' && !LEADERBOARD) { location.replace('#home'); return; }   // old parent-area links
-    if (!me && !st && (ACCOUNT[r] || needsLearner)) { if (freeTopic) { Core.startGuest(); st = Core.cur(); } else { location.replace('#signin'); return; } }  // a link into topic 3.1 starts a guest session
+    if (!me && !st && (ACCOUNT[r] || needsLearner)) { if (freeTopic) { Core.startGuest(); st = Core.cur(); } else { location.replace('#signin'); return; } }  // a link into an open lesson starts a guest session
     if (!me && ACCOUNT[r]) { location.replace('#signin'); return; }
     if (me && !st && needsLearner) { location.replace('#home'); return; }
     if (me && (r === 'signin' || r === 'signup')) { location.replace('#home'); return; }
@@ -5093,7 +5094,7 @@
     const mo = new MutationObserver(recs => { if (skel && recs.some(x => [...x.addedNodes].some(n => n !== skel))) { skel.remove(); skel = null; mo.disconnect(); } }); mo.observe(m, { childList: true });
     try {
       const pm = r.match(/^(stage|checkout|fx|fres)-(\d+)$/); const pcm = r.match(/^(pcx|pcr|pcd|pcms)-([a-z0-9-]{3,40})(?:~(\d+))?$/); const chm = r.match(/^chl-([a-z]+)$/) ? ['', 'chl', r.slice(4)] : r.match(/^(chx|chp|chr)-([a-z]+)-(\d{2})$/);
-      if (st && isGuest() && /^(rd|gr|ws|sp|lab|gm|vw)-/.test(r)) m.append(guestWall('This opens with an account'));   // a guest preview is the lesson and its practice only
+      if (st && isGuest() && /^(rd|gr|ws|sp|lab|gm|vw)-/.test(r) && (/^(ws|sp)-/.test(r) || !Core.canOpen(secFromRoute(r)))) m.append(guestWall('This opens with an account'));   // a visitor sees everything of an open lesson but its worksheet to print and the speaking room
       else if (me && st && needsLearnerPage(r) && Family.gateFor()) Family.gate();
       else if (st && !isGuest() && /^contract-\d+$/.test(r)) await Family.contractPage(r.slice(9));
       else if (r.startsWith('ctest-')) await viewClassTest(r.slice(6));

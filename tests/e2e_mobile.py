@@ -15,15 +15,18 @@ CHECK = r"""
   const vis = e => { if (!e.checkVisibility()) return false; const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && +s.opacity > 0.2; };
   const name = e => (e.id ? '#' + e.id : e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/)[0] : '')) + ' «' + (e.innerText || e.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 24) + '»';
   const scroller = e => { for (let n = e.parentElement; n && n !== document.body; n = n.parentElement) if (/(auto|scroll)/.test(getComputedStyle(n).overflowX)) return n; return null; };
+  const px = (c, k) => parseFloat(c[k]) || 0;
+  const spill = e => { const g = document.createRange(); g.selectNodeContents(e); const r = g.getBoundingClientRect(), q = e.getBoundingClientRect(); return Math.max(r.right - q.right, q.left - r.left); };   // how far the words stick out; scrollWidth also counts the larger touch area (::after) of a small button
   const ctl = [...document.querySelectorAll('a.btn,button,.btn,input,select,header a,header button')].filter(e => vis(e) && !e.closest('.confetti,.toast,.xptoast,.lvtoast,.fig,.player,.a4,.geye'));   // .geye: the eye stands inside the field of the password
   for (const e of ctl) {
     const r = e.getBoundingClientRect();
     if (r.right > vw + 1 && !scroller(e)) bad.push(name(e) + ' runs off the screen');
     const sc = scroller(e); if (sc && !sc.scrollLeft && r.left < sc.getBoundingClientRect().left - 1) bad.push(name(e) + ' starts before its scrolling box: nobody can reach it');   // the Periodic Table began at column 7 (PT-CUT-01)
-    if (/^(A|BUTTON)$/.test(e.tagName) && (e.innerText || '').trim() && e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).overflowX !== 'visible') bad.push(name(e) + ' text is cut off');
+    if (/^(A|BUTTON)$/.test(e.tagName) && (e.innerText || '').trim() && spill(e) > 1 && getComputedStyle(e).overflowX !== 'visible') bad.push(name(e) + ' text is cut off');
   }
+  const looks = e => px(getComputedStyle(e), 'borderTopWidth') || getComputedStyle(e).backgroundColor !== 'rgba(0, 0, 0, 0)';   // a link with a line under it may stand lower than the button beside it
   const fixed = e => { for (let n = e; n && n !== document.body; n = n.parentElement) if (/fixed|sticky/.test(getComputedStyle(n).position)) return true; return false; };
-  const seen = e => { const q = e.getBoundingClientRect(), b = { left: q.left, right: q.right, top: q.top, bottom: q.bottom }; for (let n = e.parentElement; n && n !== document.body; n = n.parentElement) if (getComputedStyle(n).overflowY !== 'visible') { const c = n.getBoundingClientRect(); b.top = Math.max(b.top, c.top); b.bottom = Math.min(b.bottom, c.bottom); } return b; };   // a list with its own scrolling hides the rows above and below its window
+  const seen = e => { const q = e.getBoundingClientRect(), b = { left: q.left, right: q.right, top: q.top, bottom: q.bottom }; for (let n = e.parentElement; n && n !== document.body; n = n.parentElement) if (getComputedStyle(n).overflowY !== 'visible') { const c = n.getBoundingClientRect(); b.top = Math.max(b.top, c.top); b.bottom = Math.min(b.bottom, c.bottom); b.left = Math.max(b.left, c.left); b.right = Math.min(b.right, c.right); } return b; };   // a list with its own scrolling hides the rows above and below its window, a row of chips the ones beside it
   const solid = ctl.filter(e => /^(A|BUTTON|INPUT|SELECT)$/.test(e.tagName) && !fixed(e) && getComputedStyle(e).display !== 'inline').map(e => [e, seen(e)]);
   for (let i = 0; i < solid.length; i++) for (let j = i + 1; j < solid.length; j++) {
     const [a, ra] = solid[i], [b, rb] = solid[j]; if (a.contains(b) || b.contains(a)) continue;
@@ -31,14 +34,14 @@ CHECK = r"""
     if (ox > 4 && oy > 4) bad.push(name(a) + ' overlaps ' + name(b));
   }
   // small things that make a page look unfinished (NEAT-01): a button on the border of its box, uneven buttons side by side, a squeezed tick box
-  const px = (c, k) => parseFloat(c[k]) || 0, boxed = e => { for (let n = e.parentElement; n && n.id !== 'main' && n !== document.body; n = n.parentElement) { const c = getComputedStyle(n); if (['Top', 'Right', 'Bottom', 'Left'].every(k => px(c, `border${k}Width`) >= 1)) return n; } return null; };
-  for (const [e, r] of solid.filter(([e]) => e.matches('#main .btn') && (px(getComputedStyle(e), 'borderTopWidth') || getComputedStyle(e).backgroundColor !== 'rgba(0, 0, 0, 0)'))) {
+  const boxed = e => { for (let n = e.parentElement; n && n.id !== 'main' && n !== document.body; n = n.parentElement) { const c = getComputedStyle(n); if (['Top', 'Right', 'Bottom', 'Left'].every(k => px(c, `border${k}Width`) >= 1)) return n; } return null; };
+  for (const [e, r] of solid.filter(([e]) => e.matches('#main .btn') && looks(e))) {
     const n = boxed(e), c = n && getComputedStyle(n), q = n && n.getBoundingClientRect();
     if (n && Math.min(r.left - q.left - px(c, 'borderLeftWidth'), q.right - r.right - px(c, 'borderRightWidth'), r.top - q.top - px(c, 'borderTopWidth'), q.bottom - r.bottom - px(c, 'borderBottomWidth')) < 3) bad.push(name(e) + ' touches the border of its box');
-    const next = e.nextElementSibling, t = next && next.matches('.btn') && vis(next) && next.getBoundingClientRect();
+    const next = e.nextElementSibling, t = next && next.matches('.btn') && vis(next) && looks(next) && next.getBoundingClientRect();
     if (t && Math.min(r.bottom, t.bottom) - Math.max(r.top, t.top) > 10 && Math.abs(r.bottom - r.top - t.height) > 3) bad.push(name(e) + ' and ' + name(next) + ' stand side by side with different heights');
   }
-  for (const e of document.querySelectorAll('#main input[type=checkbox], #main input[type=radio]')) { const r = e.getBoundingClientRect(); if (vis(e) && Math.abs(r.width - r.height) > 2) bad.push(name(e) + ` is a squeezed tick box: ${Math.round(r.width)} × ${Math.round(r.height)}`); }
+  for (const e of document.querySelectorAll('#main input[type=checkbox], #main input[type=radio]')) { const r = e.getBoundingClientRect(); if (vis(e) && Math.abs(r.width - r.height) > 2 && !(getComputedStyle(e).appearance === 'none' && Math.abs(r.width - 44) + Math.abs(r.height - 26) < 2)) bad.push(name(e) + ` is a squeezed tick box: ${Math.round(r.width)} × ${Math.round(r.height)}`); }
   return [...new Set(bad)].slice(0, 6);
 })()
 """
@@ -112,3 +115,4 @@ with sync_playwright() as p:
     ok(not errs, 'M9 No page errors' + (': ' + errs[0][:120] if errs else ''))
     b.close()
 print(f"{sum(1 for l in LOG if l.startswith('PASS'))}/{len(LOG)} passed")
+raise SystemExit(any(l.startswith('FAIL') for l in LOG))

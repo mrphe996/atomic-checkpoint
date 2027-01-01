@@ -108,7 +108,7 @@ for (const [who, state, prev, page, answer, form, course, stage, unit = 1] of [ 
 /* ---------- who may watch and sit what: the page, the film gate and the two servers of the tests ---------- */
 const { handle: film } = await import(pathToFileURL(path.join(ROOT, 'supabase/functions/media/media.js')).href), GOT = {}, FILMS = {}, D0 = (await learner()).store(), days = d => new Date(Date.now() + d * 864e5).toISOString();
 const plan = (g, status = 'active', d = 90) => [{ stage: g, status, term: '6m', method: 'bank', expires_at: days(d) }], off = g => g % 10 % 9 + 1, mate = g => (g + 10) % 30;   // off: another Stage; mate: another subject of the same Stage
-const FIRST = /^[13]\.1$/, FREE = /^[13]\./, ALL = /./;   // the owner's rule of 29 Dec 2026: the lessons that are open to a visitor, to the learner of the Stage who tries, and with a plan
+const FIRST = /^(1\.1|3\.\d+)$/, FREE = /^[13]\./, ALL = /./;   // the owner's rule of 29 Dec 2026 and 2 Jan 2027: the lessons that are open to a visitor (the whole of Unit 3, and 1.1 as the terms say), to the learner of the Stage who tries, and with a plan
 const PEOPLE = {   // the learner who stands before course g (none: a visitor), and the lessons that are open to them there
   'a visitor': [() => null, FIRST],
   'nothing bought, the own Stage': [g => ({ stage: g % 10 }), FREE],
@@ -141,7 +141,7 @@ for (const [name, [make, rule]] of Object.entries(PEOPLE)) { let lessons = 0, op
       setUnits({ [unit]: { content: { sections: [{ id: '1', stops: [], req: [{ id: 'q' }], prac: [] }], paras: {} }, papers: { A: paper } } });
       const [s, o] = await start({ method: 'POST', headers: { authorization: who ? 'Bearer x' : '' }, body: { learnerId: KID, unit, form: 'A' } }, f), demo = await code(Core.startClock(unit, 'A')), shut = ['not_enrolled', 'sign_in']; tests += whole;
       say(`Unit Test ${u.n}`, whole, !['guest', 'paywall'].includes(Core.testState(st).state), s === 200 || !shut.includes(o.error), !shut.includes(demo));
-      say(`book ${u.n}`, whole, !Core.unitLock(), await may(`books/${key}.pdf`)); if (g < 10) say(`experiment film ${u.n}`, whole || u.n === 1, !Core.unitLock() || u.n === 1, await may(`xp/${key}-guide.mp4`)); } }   // the guide film of the first experiment is on the home page: everybody may see it
+      const read = whole || u.n === 3; say(`book ${u.n}`, read, !Core.bookLock(), await may(`books/${key}.pdf`)); if (g < 10) say(`experiment film ${u.n}`, read || u.n === 1, !Core.bookLock() || u.n === 1, await may(`xp/${key}-guide.mp4`)); } }   // everybody reads the book of Unit 3 and does its experiment (GUEST-UNIT-01), and may see the guide film of the first experiment
   check(!wrong.length, `${name}: ${open} of ${lessons} lessons and ${tests} Unit Tests are open, the same on the page, at the film gate and at both servers; ${wrong.length} differ${wrong.length ? ' · ' + wrong.slice(0, 2).join(' · ') : ''}`); }
 // the plan ends in the middle of a test: the paper that is open goes on after a reload and is handed in, no other one starts (PLAN-END-01)
 { const D = { stage: 8, enrol: plan(18, 'active', -5 / 1440) }, unit = 'stage18-unit02', clock = min => [{ started_at: days(-min / 1440), unit, form: 'A' }], req = body => ({ method: 'POST', headers: { authorization: 'Bearer x' }, body: { learnerId: KID, unit, form: 'A', ...body } });

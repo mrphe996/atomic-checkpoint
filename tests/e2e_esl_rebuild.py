@@ -33,3 +33,4 @@ with sync_playwright() as p:
         b.close()
 fails = [l for l in LOG if l.startswith('FAIL')]
 print(f'{len(LOG) - len(fails)}/{len(LOG)} passed')
+raise SystemExit(any(l.startswith('FAIL') for l in LOG))

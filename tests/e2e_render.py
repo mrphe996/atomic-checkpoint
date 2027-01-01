@@ -17,3 +17,4 @@ with sync_playwright() as p:
     print(('PASS' if not errs else 'FAIL') + '  R2 No page errors')
     print(f"{2 - (1 if bad or res['n'] <= 5000 else 0) - (1 if errs else 0)}/2 passed")
     b.close()
+raise SystemExit(bool(bad or res['n'] <= 5000 or errs))

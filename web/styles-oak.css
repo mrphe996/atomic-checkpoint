@@ -2,7 +2,7 @@
 /* Camday Cambridge Science — Design System v3 (Camday blue · navy · spark gold · science colours) */
 :root{--blue:#222222;--blue7:#000000;--blue5:#575757;--blue3:#CACACA;--blue1:#F2F2F2;--blue05:#F9F9F9;--navy:#222222;--gold:#FFE555;--goldd:#222222;--goldt:#222222;--ink:#222222;--muted:#575757;--line:#CACACA;--line2:#E4E4E4;--ok:#287C34;--okt:#287C34;--okbg:#E8F9E8;--bad:#DD0035;--badt:#DD0035;--badbg:#FDECEC;--warnbg:#FFF7CC;--cream:#FFF7CC}
 *{box-sizing:border-box}
-html,body{margin:0}
+html,body{margin:0}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}   /* an iPhone on its side makes some letters bigger than others unless it is told not to (TEXT-ADJUST-01) */
 /* tally mark and half pictogram symbol: few device fonts have them, so they come from the symbols font (loaded only where used) */
 @font-face{font-family:CamdayPicto;src:url(vendor/lexend/camday-symbols-400.woff2) format('woff2');unicode-range:U+25CF,U+25D0,U+1D378}
 body{font-family:CamdayPicto,Lexend,system-ui,Segoe UI,Arial,sans-serif;background:var(--b-FFFFFF,#FFFFFF);color:var(--t-222222,#222222);font-size:16px;line-height:1.6}
@@ -2138,7 +2138,8 @@ body.exam-mode .tddock{display:none}
 .xp-turn{display:none;margin:0 0 8px;font-size:13px;color:var(--t-575757,#575757)}
 @media (max-width:600px) and (orientation:portrait){.xp-turn{display:block}.xp-bench{margin:0 calc(50% - 50vw);border-radius:0}}
 @media (orientation:landscape) and (max-height:500px){
-body:has(.xp-bench) .top{position:static}
+.top{position:static}   /* a fifth of the window; the film and its buttons need all of it (TURN-01) */
+.pwrap:not(.infs) .player,.xp-video{display:block;width:100%;max-width:calc((100vh - 92px)*16/9);max-width:calc((100dvh - 92px)*16/9);margin-inline:auto}.pwrap:-webkit-full-screen .player{max-width:none}
 .xp-play:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:start;margin-top:12px;overflow-anchor:none}   /* no anchor: the page scrolled by itself, away under the finger, whenever the message beside the bench got longer */
 .xp-grid{display:contents}
 .xp-bench{grid-area:1/1/span 2}.xp-svg{width:auto;height:min(100vh - 16px,(100vw - 240px)/1.6);height:min(100dvh - 16px,(100vw - 240px)/1.6)}   /* 170 px are left for the message */
@@ -2477,7 +2478,7 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .pcms{margin-top:6px;padding:8px 12px;border-left:3px solid #287C34;background:var(--b-F7FBF7,#F7FBF7);border-radius:0}
 @media (max-width:640px){.pcsheet{padding:16px 14px;border-radius:6px}.pcq{grid-template-columns:28px 1fr}.pcpart{grid-template-columns:28px 1fr 30px}}
 /* Progress Check exam tools */
-.pcdrawer{position:fixed;right:24px;top:140px;max-height:calc(100vh - 236px);width:min(760px,calc(100vw - 48px));overflow:auto;z-index:60;background:var(--b-FFFFFF,#FFFFFF);border:2px solid var(--l-222222,#222222);border-radius:6px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.pcdrawer{position:fixed;right:24px;top:140px;max-height:calc(100vh - 236px);max-height:calc(100dvh - 236px);width:min(760px,calc(100vw - 48px));overflow:auto;z-index:60;background:var(--b-FFFFFF,#FFFFFF);border:2px solid var(--l-222222,#222222);border-radius:6px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .pcdrawer[hidden]{display:none}
 .pcdhead{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;position:sticky;top:0;z-index:3;background:var(--b-FFFFFF,#FFFFFF)}   /* Close stays in sight below in a long drawer */
 .pcsave{display:inline-block;margin-top:8px;padding:4px 10px;border:1.5px solid var(--l-CACACA,#CACACA);border-radius:99px;background:var(--b-FFFFFF,#FFFFFF);font:600 13px Lexend,sans-serif;color:var(--t-555555,#555555);cursor:pointer}
@@ -2503,7 +2504,7 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .pcdrawer.ptfull{position:fixed;inset:8px!important;width:auto!important;max-height:none!important;z-index:80}
 /* exam calculator: floating, draggable */
 #main>.calchost{animation:none}   /* an animated parent would hold the fixed calculator inside it */
-.calc{position:fixed;right:24px;bottom:96px;z-index:62;display:flex;flex-direction:column;width:300px;max-height:max(258px,100vh - 228px);background:var(--b-FFFFFF,#FFFFFF);border:2px solid var(--l-222222,#222222);border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:600 15px Lexend,sans-serif}
+.calc{position:fixed;right:24px;bottom:96px;z-index:62;display:flex;flex-direction:column;width:300px;max-height:max(258px,100vh - 228px);max-height:max(258px,100dvh - 228px);background:var(--b-FFFFFF,#FFFFFF);border:2px solid var(--l-222222,#222222);border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:600 15px Lexend,sans-serif}
 .calchead{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;border-bottom:1.5px solid var(--l-E4E4E4,#E4E4E4);cursor:move;touch-action:none;user-select:none}
 .calchead b{flex:1}.calchead .btn{min-width:44px;padding:2px 8px}.calchead .muted{font-size:12px;font-weight:400}
 .calc.min .calcbody{display:none}.calc.min .calchead{border-bottom:0}
@@ -2560,10 +2561,10 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 /* no free margin beside the paper: the tools stand in the bar of the clock, not on marks and answer boxes, however the screen is turned (TOOLS-COVER-01, TURN-COVER-01) */
 @media (max-width:1179px){
   .subbar .pcdock{position:static;flex:none}.subbar .pcfab,.subbar .pcfab:hover,.subbar .pcfab:active{height:44px;box-shadow:none;transform:none}.subbar .pcmenu{position:absolute;top:calc(100% + 6px);inset-inline-end:12px;transform-origin:top right}
-  .pcend{margin-bottom:30px}.calc{bottom:24px;max-height:max(258px,100vh - 160px)}.pcdrawer{max-height:calc(100vh - 164px)}
+  .pcend{margin-bottom:30px}.calc{bottom:24px;max-height:max(258px,100vh - 160px);max-height:max(258px,100dvh - 160px)}.pcdrawer{max-height:calc(100vh - 164px);max-height:calc(100dvh - 164px)}
 }
 @media (max-width:700px){
-  .pcmenu{width:min(300px,calc(100vw - 28px))}.calc{right:8px;bottom:8px;width:min(300px,calc(100vw - 16px));max-height:calc(100vh - 72px)}
+  .pcmenu{width:min(300px,calc(100vw - 28px))}.calc{right:8px;bottom:8px;width:min(300px,calc(100vw - 16px));max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px)}
   .pcdrawer{top:auto;bottom:calc(8px + env(safe-area-inset-bottom));right:6px;left:6px;width:auto;max-height:62vh}
   .pcdrawer.pcdnav{width:auto}
 }
@@ -3104,7 +3105,7 @@ body:has(>.tp-room) .top{visibility:hidden}
 /* UX-b4 */
 /* the page behind a window stays where it is. A browser without :has() lets it move, as before */
 html:has(> body > .modal-bg,> body > .storyov,> body > .rdover,> body > .plbox){overflow:hidden;scrollbar-gutter:stable}
-.pwrap{scroll-margin-top:76px}
+.pwrap{scroll-margin-top:76px}@media (orientation:landscape) and (max-height:500px){.pwrap{scroll-margin-top:8px}}
 /* in the dark: the played part of the film's line (black on black, also in full screen), its marks, and the box "Why it works" (light words on light grey) */
 .pwrap.infs .track{background:rgb(87,87,87)}.pwrap.infs .track .fill,html.dark .track .fill{background:rgb(255,255,255)}html.dark .track .mk:not(.done){border-color:rgb(255,229,85)}html.dark .fb .why{background:rgba(255,255,255,.07)}
 button.mclose::after{content:"";position:absolute;inset:-5px}.cmdrawer{overscroll-behavior:contain}
@@ -3154,7 +3155,7 @@ button.pcsave,.ck,.mkpad .mkey,.navgrid button{position:relative}button.pcsave::
 @media (max-width:1180px),(pointer:coarse){.pcnavq{flex-wrap:wrap;padding-block:0}.pcnavq button{min-width:44px;height:44px;font-size:14px}.mchip{min-width:44px}}
 @media (max-width:380px){.mkpad{grid-template-columns:repeat(4,1fr)}}   /* a question card of a small phone: eight keys in a line were 18 px wide there, as they once were in a paper */
 /* an iPad held upright has a bar of two lines: an open tool stood on the clock and on the button Tools */
-@media (min-width:701px) and (max-width:980px){.pcdrawer{top:176px;max-height:calc(100vh - 200px)}}
+@media (min-width:701px) and (max-width:980px){.pcdrawer{top:176px;max-height:calc(100vh - 200px);max-height:calc(100dvh - 200px)}}
 /* Shift+Tab to a field further up: it stops under the bar of the clock, not behind it */
 body.exam-mode #main :is(input,textarea,select,button,a,.pcpart){scroll-margin-top:76px}
 /* a drawer that is scrolled: nothing shines through above its head or above the words about an element, in the dark either */
@@ -3379,7 +3380,7 @@ body.exam-mode #main :is(input,textarea,select,button,a,.pcpart){scroll-margin-t
 /* speaking: a talk on a page of the book; the microphone is the one yellow thing */
 .s79 .sproom{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:20px 24px;border:2px solid var(--l-222222,#222222)}
 .s79 .sptop{display:flex;flex-wrap:wrap;gap:0 6px;font-size:15px;color:var(--t-575757,#575757)}.s79 .sptop h1{flex:1 0 100%;margin:0 0 4px;font-size:clamp(22px,2.2vw,28px);line-height:1.2;color:var(--t-222222,#222222)}.s79 .spturn{font-weight:600;color:var(--t-222222,#222222)}
-.s79 .sproom .spchat{gap:16px;min-height:200px;max-height:max(220px,calc(100vh - 470px));padding:0 0 12px}.s79 .spb{max-width:60ch;padding:0;background:none}.s79 .spb small{font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--t-575757,#575757)}.s79 .spb p{font-size:17px}.s79 .spb.u{padding:8px 14px 10px;border-radius:6px;background:var(--b-F2F2F2,#F2F2F2);color:var(--t-222222,#222222)}.s79 .sphear{font-weight:400}
+.s79 .sproom .spchat{gap:16px;min-height:200px;max-height:max(220px,calc(100vh - 470px));max-height:max(220px,calc(100dvh - 470px));padding:0 0 12px}.s79 .spb{max-width:60ch;padding:0;background:none}.s79 .spb small{font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--t-575757,#575757)}.s79 .spb p{font-size:17px}.s79 .spb.u{padding:8px 14px 10px;border-radius:6px;background:var(--b-F2F2F2,#F2F2F2);color:var(--t-222222,#222222)}.s79 .sphear{font-weight:400}
 .s79 .spaim{padding-top:12px;border-top:1px solid var(--l-E4E4E4,#E4E4E4)}.s79 .spaim .hl{padding:0;background:none;font-size:14px;font-weight:400;color:var(--t-575757,#575757)}.s79 .spwords{gap:2px 16px;margin:0}.s79 .spw{padding:0;border:0;background:none;font-size:16px;line-height:1.5;color:var(--t-222222,#222222)}.s79 .spw.on{color:var(--t-287C34,#287C34);background:none}
 .s79 .spmic{width:56px;height:56px;border:2px solid rgb(34,34,34);background:rgb(255,229,85);color:rgb(34,34,34)}.s79 .spmic.on{border-color:rgb(221,0,53);background:rgb(221,0,53)}.s79 .sprow input{min-height:48px;font-size:16px}.s79 .sprow .btn{min-height:48px}.s79 .sproom>p{margin:0!important}
 .s79 .spfix,.s79 .spfixes{padding:0;background:none}.s79 .spfix b{color:var(--t-287C34,#287C34)}.s79 .spsum{gap:4px;padding:16px 0 0;border:0;border-top:1px solid var(--l-CACACA,#CACACA);border-radius:0}.s79 .spsum .hl{padding:0;background:none;font-size:14px;font-weight:400;color:var(--t-575757,#575757)}.s79 .spsum h2{font-size:22px}.s79 .spsum .btnrow{margin-top:12px}.s79 .over>.spaim,.s79 .over>.small{display:none}.s79 .over>.spchat{min-height:0;max-height:220px}
