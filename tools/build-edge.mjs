@@ -16,7 +16,7 @@ const wr = (p, s) => { fs.mkdirSync(path.dirname(path.join(F, p)), { recursive: 
 for (const d of ['_shared', 'api', 'signup']) fs.rmSync(path.join(F, d), { recursive: true, force: true });
 
 const handler = (s, lib) => s.replace("from './_lib/supa.js'", `from './${lib}'`).replace("'./_lib/hide.js'", "'./hide.js'").replace(/\nexport default async function handler[\s\S]*$/, '\n');
-wr('_shared/grade-core.js', rd('shared/grade-core.js')); wr('_shared/test-rules.js', rd('shared/test-rules.js'));
+for (const f of ['grade-core.js', 'test-rules.js', 'signup-core.js']) wr('_shared/' + f, rd('shared/' + f));
 wr('_shared/supa.js', rd('edge/supa.js')); wr('_shared/mini.js', rd('edge/mini.js')); wr('_shared/hide.js', rd('api/_lib/hide.js'));
 for (const f of ['submit-test.js', 'start-test.js', 'marking.js', 'account.js', 'admin.js', 'ai-mark.js', 'challenge.js', 'speak.js']) wr('_shared/' + f, handler(rd('api/' + f), 'supa.js'));
 wr('_shared/signup.js', handler(rd('api/signup.js'), 'mini.js'));

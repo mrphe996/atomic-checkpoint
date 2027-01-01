@@ -75,8 +75,8 @@
       const add = (k, id, vi, en, ...more) => { const [c, l] = tick(id, was[k], vi, en, ...more); box[k] = c; need.push(l); };
       if (!self) add('parent', 'suGuardian', 'Tôi đủ 18 tuổi và là cha, mẹ hoặc người giám hộ của học sinh này.', 'I am 18 or over and the parent or guardian of this learner.');
       add('terms', 'suTerms', 'Tôi đồng ý với Điều khoản sử dụng.', 'I agree to the Terms of use.', el('span', { class: 'doclinks' }, link('terms', 'Điều khoản', 'Terms'), link('refund', 'Đổi gói và hoàn tiền', 'Changes and refunds')));
-      add('data', 'suData', self ? 'Tôi đồng ý để Camday dùng tên gọi, năm sinh, lớp và kết quả học của tôi để dạy, chấm bài và báo tiến độ.' : 'Tôi đồng ý để Camday dùng tên gọi, năm sinh, lớp và kết quả học của con để dạy, chấm bài và báo tiến độ.',
-        self ? 'I agree that Camday uses what to call me, my year of birth, school year and results to teach, mark and show progress.' : 'I agree that Camday uses what to call the child, the year of birth, school year and results to teach, mark and show progress.',
+      add('data', 'suData', self ? 'Tôi đồng ý để Camday dùng họ tên, năm sinh, lớp và kết quả học của tôi để dạy, chấm bài và báo tiến độ.' : 'Tôi đồng ý để Camday dùng họ tên, năm sinh, lớp và kết quả học của con để dạy, chấm bài và báo tiến độ.',
+        self ? 'I agree that Camday uses my name, year of birth, school year and results to teach, mark and show progress.' : 'I agree that Camday uses the child’s name, year of birth, school year and results to teach, mark and show progress.',
         el('span', { class: 'doclinks' }, link('privacy', 'Bảo vệ dữ liệu cá nhân', 'Personal data'), link('privacy-kids', 'Bản cho con', 'For learners')));
       // each choice is one line with a switch. What it means opens when it is switched on, or with the ? beside it, so nobody says yes without having read it
       const opts = PURPOSES.map(([k, vi, vd, en, ed]) => { const [c, l] = tick('suOpt-' + k, was[k], vi, en, el('small', { class: 'why2' }, ...bi(vd, ed))), row = el('div', { class: 'agrow' + (c.checked ? ' on' : '') }, l); box[k] = c; c.onchange = () => row.classList.toggle('on', c.checked);
@@ -91,7 +91,8 @@
     /* ---------- six digits by e-mail ---------- */
     const MSG = { bad_code: ['Mã chưa đúng hoặc đã hết hạn. Kiểm tra lại, hoặc gửi mã mới.', 'That code is wrong or has expired. Check it or send a new one.'], code_wait: ['Vừa gửi mã xong. Đợi một phút rồi gửi lại.', 'A code was just sent. Wait a minute, then send again.'],
       code_limit: ['Đã gửi quá nhiều mã cho địa chỉ này. Hãy thử lại sau 24 giờ hoặc gọi 0333 373 106.', 'Too many codes were sent to this address. Try again in 24 hours or call 0333 373 106.'], code_first: ['Email cần được xác nhận lại. Hãy quay lại bước đầu.', 'Please confirm your email address again in the first step.'],
-      parent_first: ['Mục này cần cha mẹ cho phép.', 'A parent has to allow this.'], self_first: ['Từ đủ 16 tuổi, học sinh tự đăng ký. Hãy quay lại bước đầu và chọn “Học sinh từ 16 tuổi”.', 'From 16 the learner registers alone. Go back to the first step and choose “Learner of 16 or over”.'],
+      parent_first: ['Mục này cần cha mẹ cho phép.', 'A parent has to allow this.'], self_first: ['Từ đủ 16 tuổi, học sinh tự đăng ký bằng email của mình. Hãy chọn “Tôi là học sinh” ở trên.', 'From 16 the learner registers with an email of their own. Choose “I am the learner” above.'],
+      bad_birth_year: ['Camday dành cho học sinh từ 4 đến 18 tuổi. Hãy kiểm tra năm sinh.', 'Camday is for learners from 4 to 18. Please check the year of birth.'], bad_stage: ['Stage này không hợp với tuổi. Hãy chọn lại.', 'That Stage does not fit the age. Please choose again.'], bad_nickname: ['Hãy nhập họ tên của học sinh.', 'Please enter the learner’s full name.'],
       agree_first: ['Hãy tích các ô ở phần “Cần để học”.', 'Please tick the boxes under “Needed to learn”.'], confirm_first: ['Cha mẹ cần xác nhận tài khoản này trước.', 'A parent has to confirm this account first.'], bad_parent_email: ['Địa chỉ email chưa đúng.', 'That email address does not look right.'], bad_name: ['Hãy nhập họ tên.', 'Please enter your name.'] };
     const say = e => (MSG[e && e.code] ? t2(...MSG[e.code]) : errText(e));
     // send() → { to?, echo? }; check(code) resolves when it was right. Used at sign-up, by a parent of an older account, and to switch a permission on
@@ -116,18 +117,20 @@
     function quizKept() { const id = learner().id, pl = waits()[id]; if (!pl) return; const S0 = Core.S.states = Core.S.states || {}; S0.placement = S0.placement || pl; Backend.saveProgress(id, 'placement', S0.placement).then(() => quizWaits(id), () => { }); }
 
     /* ---------- the child's own screen (7 to 15, first visit), and the learner's own at 16 ---------- */
+    // what a child says yes to: here, and in the sign-up of a child who fills it in alone
+    const childPoints = () => { const point = (ic, vi, en) => el('li', {}, el('span', { 'aria-hidden': 'true' }, ic), el('span', {}, ...bi(vi, en)));
+      return nt('div', {}, el('ul', { class: 'gatelist' }, point('📒', 'Camday giữ tên, câu trả lời và điểm của con để chấm bài và giúp con.', 'Camday keeps your name, your answers and your marks, to check your work and help you.'),
+        point('🔒', 'Bạn khác không thấy con, trừ khi cha mẹ cho phép và con muốn.', 'Other learners do not see you, unless your parent allows it and you want it.'),
+        point('💬', 'Con đổi ý lúc nào cũng được. Con chỉ cần nói với cha mẹ.', 'You can change your mind at any time. Just tell your parent.')), el('p', { class: 'authalt' }, el('a', { href: '#privacy-kids', target: '_blank' }, ...bi('Đọc thêm, bằng lời dễ hiểu', 'Read more, in simple words')))); };
     function childGate() {
-      const l = learner(), e = errBox(), asked = S.asked === l.id, point = (ic, vi, en) => el('li', {}, el('span', { 'aria-hidden': 'true' }, ic), el('span', {}, ...bi(vi, en)));
+      const l = learner(), e = errBox(), asked = S.asked === l.id;
       const answer = yes => async ev => { const b = ev.currentTarget; b.disabled = true; e.textContent = '';
         try { await Backend.childSays(l.id, yes); if (!yes) { S.asked = l.id; render(); return; }
           await Core.boot(); toast(t2(`Chào mừng ${l.nickname}!`, `Welcome, ${l.nickname}!`)); if (!/^#stage-/.test(location.hash)) go('home'); render(); } catch (x) { b.disabled = false; e.textContent = say(x); } };
       show(nt('section', { class: 'card authcard childgate', id: 'childGate' }, el('h1', {}, ...bi(`Chào ${l.nickname}!`, `Hello ${l.nickname}!`)),
         asked ? el('p', { class: 'banner info', id: 'childAsk' }, ...bi('Không sao cả. Con cứ hỏi cha mẹ điều con muốn biết. Khi nào sẵn sàng, con bấm “Con đồng ý”.', 'That is fine. Ask your parents whatever you want to know. When you are ready, press “Yes, I agree”.'))
           : el('p', { class: 'muted' }, ...bi('Cha mẹ đã mở tài khoản này để con học. Trước khi bắt đầu, Camday muốn hỏi con.', 'Your parent opened this account for you to learn. Before you start, Camday wants to ask you.')),
-        el('ul', { class: 'gatelist' }, point('📒', 'Camday giữ tên gọi, câu trả lời và điểm của con để chấm bài và giúp con.', 'Camday keeps what to call you, your answers and your marks, to check your work and help you.'),
-          point('🔒', 'Bạn khác không thấy con, trừ khi cha mẹ cho phép và con muốn.', 'Other learners do not see you, unless your parent allows it and you want it.'),
-          point('💬', 'Con đổi ý lúc nào cũng được. Con chỉ cần nói với cha mẹ.', 'You can change your mind at any time. Just tell your parent.')),
-        el('p', { class: 'authalt' }, el('a', { href: '#privacy-kids' }, ...bi('Đọc thêm, bằng lời dễ hiểu', 'Read more, in simple words'))),
+        childPoints(),
         el('p', { class: 'muted small' }, ...bi('Con chưa đồng ý thì Camday chưa lưu việc học nào.', 'Until you say yes, Camday saves no learning.'), ' ', t2('Dành cho cha mẹ', 'For the parent'), ': ', el('a', { href: '#plans' }, t2('gói học', 'plans')), ' · ', el('a', { href: '#settings' }, t2('Cài đặt', 'Settings'))),
         el('div', { class: 'btnrow gatebar gask' }, el('p', { class: 'lex' }, ...bi('Con có muốn học trên Camday không?', 'Do you want to learn on Camday?')), e,
           el('button', { class: 'btn primary', type: 'button', id: 'childYes', onclick: answer(true) }, ...bi('Con đồng ý', 'Yes, I agree')), el('button', { class: 'btn ghost', type: 'button', id: 'childNo', onclick: answer(false) }, ...bi('Con muốn hỏi thêm', 'I want to ask first')))));
@@ -256,6 +259,6 @@
     function receipt(r, kind) { const [a, b] = DUE[kind] || [1, 0];
       modal(t2('Đã nhận yêu cầu', 'Request received'), nt('div', { id: 'requestReceipt' }, el('p', {}, ...bi(`Mã yêu cầu: ${String(r && r.id || '').slice(0, 8)}`, `Request number: ${String(r && r.id || '').slice(0, 8)}`)), el('p', {}, ...bi(`Camday trả lời qua email của tài khoản, chậm nhất ngày ${workday(a)}${b > a ? `, và có kết quả chậm nhất ngày ${workday(b)}` : ''} (chưa tính ngày lễ).`, `Camday answers to the email of the account by ${workday(a)}${b > a ? ` and gives the result by ${workday(b)}` : ''} (public holidays not counted).`))), [{ t: t2('Đóng', 'Close'), cls: 'primary' }]); }
 
-    return { reportPage, legalPage, agreeForm, codeBox, say, bi, t2, nt, gate, gateFor, quizWaits, quizKept, banner, confirmPage, sixteenPage, choicesCard, ordersCard, contractPage, orderBox, receipt, micOff, micAsk, unused, needsParent: () => needsParent(learner()), age };
+    return { reportPage, legalPage, agreeForm, childPoints, codeBox, say, bi, t2, nt, gate, gateFor, quizWaits, quizKept, banner, confirmPage, sixteenPage, choicesCard, ordersCard, contractPage, orderBox, receipt, micOff, micAsk, unused, needsParent: () => needsParent(learner()), age };
   };
 })();

@@ -13,6 +13,8 @@
   // may these answers still be handed in? started: when the clock of the paper began, as the server wrote it down; at: the start of the sitting they belong to (a page from before 31 December 2026 does not say).
   // No, when there is no clock (handed in or left in another tab or on another device), when the paper was opened anew since, and a day after the start. The new sitting and its clock stay as they are (SIT-BIND-01, START-OLD-02)
   const sittingOpen = (started, at) => !!started && Date.now() - Date.parse(started) < LATE_S * 1000 && (at == null || Math.abs(Date.parse(started) - Number(at)) <= 1000);
+  // the version of a paper: page and server each make it from their own copy, so a page that was open while the questions changed is noticed before its clock starts (AB-LIVE-SITTING-01). voided: taken away by an admin, stands on no page
+  const paperRev = qs => { let h = 2166136261; for (const c of JSON.stringify(qs.filter(q => !q.voided).map(q => [q.id, q.prompt, (q.options || []).map(o => o.t)]))) h = Math.imul(h ^ c.codePointAt(0), 16777619); return (h >>> 0).toString(36); };
   const OPEN_UNITS = ['stage7-unit03'];             // test phase: every section and the Unit Test of these units open at once
   // ESL Stages 7–9 (keys 27–29) are a plain Secondary course: no forced order, every section and the Unit Test open
   const isOpen = unit => OPEN_UNITS.includes(unit) || /^stage2[7-9]-/.test(String(unit || ''));
@@ -115,5 +117,5 @@
   }
   const isFinal = unit => /-(final|cp)$|^ch-/.test(String(unit));   // ch-*: Maths Challenge papers
 
-  return { paperMax, bySection, PASS, MAX, UNIT_MINUTES, GRACE_S, LATE_S, sittingOpen, OPEN_UNITS, isOpen, FREE_UNITS, isFreeUnit, mayTry, running, FINAL_LEVEL, isPass, MOVE_ON, moveOn, missingForTest, pickRemediation, finalize, finalizeFinal, isFinal, mark, paperOf, solutions, nextForm, pts, xpOfState, xpTotal, xpForLevel, levelOf };
+  return { paperMax, bySection, PASS, MAX, UNIT_MINUTES, GRACE_S, LATE_S, sittingOpen, paperRev, OPEN_UNITS, isOpen, FREE_UNITS, isFreeUnit, mayTry, running, FINAL_LEVEL, isPass, MOVE_ON, moveOn, missingForTest, pickRemediation, finalize, finalizeFinal, isFinal, mark, paperOf, solutions, nextForm, pts, xpOfState, xpTotal, xpForLevel, levelOf };
 });

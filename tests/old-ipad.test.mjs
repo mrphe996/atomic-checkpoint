@@ -27,3 +27,9 @@ test('sheets of paper: drawn smaller on a phone without zoom, less than 297 mm h
   const css = fs.readFileSync(W + 'styles.css', 'utf8'), docs = fs.readFileSync(W + 'docs.js', 'utf8');
   assert.doesNotMatch(css, /\.a4\{[^}]*zoom:/); for (const t of [css, docs]) assert.match(t, /height:296\.8mm/); assert.match(css, /@supports \(hanging-punctuation:first\)\{@media print\{body\.pc-print \.pcsheet,[^}]*display:block/);
 });
+test('a handler keeps the pressed button before it waits: afterwards the browser has forgotten it, the message about a failure never comes and the button stays dead (START-FAIL-01)', () => {
+  const late = s => { const out = []; for (const m of s.matchAll(/async\s*\(?(\w+)\)?\s*=>\s*\{/g)) { let i = m.index + m[0].length, d = 1; const a = i; for (; d && i < s.length; i++) d += (s[i] === '{') - (s[i] === '}');
+    const body = s.slice(a, i), w = body.indexOf('await '); if (w >= 0 && new RegExp(`\\b${m[1]}\\.currentTarget`).test(body.slice(w))) out.push(s.slice(0, a).split('\n').length); } return out; };
+  assert.equal(late("x = async ev => { ev.currentTarget.disabled = true; try { await f(); } catch (x) { ev.currentTarget.disabled = false; } }").length, 1); assert.equal(late("x = async ev => { const b = ev.currentTarget; try { await f(); } catch (x) { b.disabled = false; } }").length, 0);
+  for (const f of fs.readdirSync(W).filter(f => f.endsWith('.js'))) assert.deepEqual(late(fs.readFileSync(W + f, 'utf8')), [], f);
+});

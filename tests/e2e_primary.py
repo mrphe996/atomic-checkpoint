@@ -2,7 +2,7 @@
 Run with the default config: `node tools/write-config.mjs`."""
 import os, sys
 from playwright.sync_api import sync_playwright
-from family_help import account, permissions
+from family_help import sign_up, permissions, child_yes
 from _nostory import nostory, fakevideo
 # lesson videos live in the media bucket, not in git: on a local server a missing lesson video file is not a site fault
 def vhead(pg): return pg.evaluate("(()=>{ const s = Core.C.sections[0], u = (s.lv || s.video).src || ''; return fetch(u, {method:'HEAD'}).then(r => r.status === 404 && %s && /^media[/]mv[/].+[.]mp4/.test(u) ? 200 : r.status); })()" % ('true' if 'localhost' in os.environ.get('BASE', 'http://localhost') else 'false'))
@@ -21,9 +21,8 @@ with sync_playwright() as p:
     pg.add_init_script(FAKE_SR)
     pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#lpSel')
     pg.evaluate("location.hash='signup'"); pg.wait_for_timeout(300)
-    account(pg, 'Pia Primary', 'pia@example.com'); pg.wait_for_selector('#suYear')
-    pg.select_option('#suYear', index=3); pg.select_option('#suGrade', 'Year 7 / Grade 6'); pg.fill('#suSchool', 'Test School'); pg.click('#suNext2'); pg.wait_for_selector('.su-stage')
-    pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,#suTerms'); (pg.click('#plSkip') if pg.query_selector('#plSkip') else None, permissions(pg, 'voice')); pg.wait_for_selector('.su-plan'); pg.click('.su-plan[data-plan="7"]'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'")
+    sign_up(pg, 'Pia Primary', 'pia@example.com', who='parent', school='Test School')
+    pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,#suTerms'); (pg.click('#plSkip') if pg.query_selector('#plSkip') else None, permissions(pg, 'voice')); pg.wait_for_selector('.su-plan'); pg.click('.su-plan[data-plan="7"]'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'"); child_yes(pg)
     ok(pg.query_selector('#stageSwitch .sw[data-stage="6"]') is not None, 'P1 The course switcher offers Primary Science Stage 6')
     pg.evaluate("Backend.devMultiStage(Core.cur().id); Core.S.multiStage = true")   # one stage per learner: this test studies several stages as a tester
     pg.evaluate("location.hash='checkout-6'"); pg.wait_for_timeout(600); pg.click('#payBtn'); pg.wait_for_function("Core.STAGE===6", timeout=10000); pg.wait_for_timeout(600)

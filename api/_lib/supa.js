@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 export const G = require('../../shared/grade-core.js');
 export const Rules = require('../../shared/test-rules.js');
+export const Signup = require('../../shared/signup-core.js');
 
 export const env = (k, d) => (process.env[k] != null && process.env[k] !== '' ? process.env[k] : d);
 // 'off' = test phase: every family gets the full course free. Any other BILLING value turns the paywall on.

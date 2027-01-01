@@ -9,7 +9,7 @@ fn() { awk -v f="create or replace function public.$2(" 'index($0, f) { p = 1 } 
   fn 20261213000100_parent_reports.sql report_to; fn 20261213000100_parent_reports.sql report_lang; fn 20261214000100_plan_terms.sql admin_confirm_payment; fn 20261214000300_sepay_plans.sql bank_auto_confirm
   fn 20261215000300_card_grant.sql card_grant; fn 20261215000700_study_nudges.sql study_nudges; fn 20261229000200_papers_are_no_units.sql record_first_pass; fn 20261214000400_welcome_learner_accounts.sql queue_welcome_email
   echo "create trigger attempts_first_pass after insert or update on public.attempts for each row execute function public.record_first_pass(); create trigger queue_welcome_email after insert on auth.users for each row execute function public.queue_welcome_email();"
-  cat "$M/20261229000400_letters.sql" "$M/20261229000400_letters.sql"; } > "/tmp/$DB.sql"   # twice: it may run again on a database that has it
+  cat "$M/20261229000400_letters.sql" "$M/20261229000400_letters.sql" "$M/20270101000100_family_logins.sql" "$M/20270101000100_family_logins.sql"; } > "/tmp/$DB.sql"   # twice: it may run again on a database that has it
 psql -q -v ON_ERROR_STOP=1 -d "$DB" -f "/tmp/$DB.sql" 2>&1 | grep -v 'NOTICE\|^ *$' || true; rm -f "/tmp/$DB.sql"
 OUT=$(psql -q -t -A -v ON_ERROR_STOP=1 -d "$DB" -f "$HERE/letters_tests.sql" 2>&1) || { echo "$OUT"; exit 1; }
 echo "$OUT" | sed '/^$/d'

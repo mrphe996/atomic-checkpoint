@@ -41,6 +41,20 @@ with sync_playwright() as p:
     os.makedirs('/tmp/align-shots', exist_ok=True); pg.pdf(path='/tmp/align-shots/ut-print.pdf', format='A4', print_background=True)
     pg.evaluate("document.body.classList.remove('pc-print')"); pg.emulate_media(media='screen')
     pg.goto(BASE + '#test'); pg.wait_for_selector('#startTest', timeout=15000)
+    # a page that was open while the questions changed: the server does not know its version, so it takes the new questions before the clock starts; an admin's own wording may differ for good and keeps nobody out (AB-LIVE-SITTING-01)
+    for known, calls in [(True, 2), (False, 3)]:
+        if not known: pg.goto('about:blank'); pg.goto(BASE + '#test'); pg.wait_for_selector('#startTest', timeout=15000)
+        F = pg.evaluate("TestRules.nextForm(AtomicApp.st.test.attempts.length)"); new = json.load(open(os.path.join(os.path.dirname(__file__), '../web/content/stage19-unit10.json'), encoding='utf8')); new['tests'][F][0]['prompt'] = f'This question of Paper {F} is new today.'
+        pg.route('**/content/stage19-unit10.json*', lambda r, _, new=new: r.fulfill(json=new))
+        pg.evaluate("""([P, known]) => { const mine = TestRules.paperRev(P); window.REVS = []; Backend.startTest = async b => { REVS.push(b.rev); if (b.rev && !(known && b.rev === mine)) throw Object.assign(new Error('paper_changed'), { code: 'paper_changed' });
+          const t = Date.now(); return { startedAt: new Date(t).toISOString(), minutes: 45, deadline: new Date(t + 27e5).toISOString(), now: new Date(t).toISOString(), fresh: true }; }; }""", [new['tests'][F], known])
+        pg.click('#startTest'); pg.wait_for_selector('body.exam-mode', timeout=15000); pg.wait_for_timeout(500); revs = pg.evaluate('REVS')
+        ok(f'This question of Paper {F} is new today.' in pg.inner_text('body') and len(revs) == calls and bool(revs[0]), f'P8 questions that changed while the page was open are taken before the clock starts ({"then page and server agree" if known else "page and server never agree"}; {len(revs)} calls)')
+        pg.evaluate("F => { delete AtomicApp.st.test.drafts[F]; Core.persist(); return Core.flush(); }", F); pg.unroute('**/content/stage19-unit10.json*')
+    # the new questions do not come (no network): nothing starts with the old ones
+    pg.goto('about:blank'); pg.goto(BASE + '#test'); pg.wait_for_selector('#startTest', timeout=15000); pg.route('**/content/stage19-unit10.json*', lambda r: r.abort())
+    pg.evaluate("() => { window.REVS = []; Backend.startTest = async b => { REVS.push(b.rev); throw Object.assign(new Error('paper_changed'), { code: 'paper_changed' }); }; }"); pg.click('#startTest'); pg.wait_for_timeout(1500)
+    ok(pg.evaluate('REVS.length') == 1 and not pg.evaluate("document.body.classList.contains('exam-mode')") and 'Please reload the page' in pg.inner_text('body'), 'P9 without the new questions the paper stays shut, and the page says what to do')
     ok(not errs, f'P7 no page errors {errs[:3]}')
     b.close()
 fails = [l for l in LOG if l.startswith('FAIL')]; print(f'{len(LOG) - len(fails)}/{len(LOG)} passed'); raise SystemExit(1 if fails else 0)

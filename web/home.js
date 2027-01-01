@@ -191,12 +191,12 @@ window.AtomicHome = function ({ UI, go, $main, openPreview, videoUrl, gsrc, docU
   function howTo() {
     const step = (n, cls, t, d) => el('div', { class: 'card lift lp-how' }, el('span', { class: 'lp-num ' + cls }, String(n)), el('b', {}, t), el('p', { class: 'muted', style: 'margin:0' }, d));
     return el('section', { class: 'lp-hows', id: 'steps' }, head('HOW IT WORKS', 'Three steps to start'), el('div', { class: 'lp-hgrid' }, step(1, 'b', 'Try it now', 'Free, with no account: lessons 1.1 and 3.1 of every course, with their practice.'),
-        step(2, 'g', 'Create a free account', 'Free: the whole of Units 1 and 3 in all three subjects of your stage, and the first two sets of exam papers. A parent signs up for a child under 16.'), step(3, 'gr', 'Choose a plan', 'Every unit, all Unit Tests and all exam papers of your subjects, for 6 months or 1 year. Nothing renews by itself.')),
+        step(2, 'g', 'Create a free account', 'Free: the whole of Units 1 and 3 in all three subjects of your stage, and the first two sets of exam papers. Learners under 16 need a parent’s email.'), step(3, 'gr', 'Choose a plan', 'Every unit, all Unit Tests and all exam papers of your subjects, for 6 months or 1 year. Nothing renews by itself.')),
       el('div', { style: 'text-align:center' }, signup(), el('a', { class: 'lp-prices', id: 'lpPrices', href: '#pricing' }, 'See prices', arr())));
   }
   /* ---------- who uses Camday (checked against web/school.js and web/core.js) ---------- */
   function people() {
-    return el('section', { class: 'lp-inside', id: 'roles' }, head('FOR FAMILIES AND SCHOOLS', 'Each person sees what they need'), el('div', { class: 'lp-ingrid' }, box('gradcap', 'Learner', 'Lessons, practice, tests and exam papers. Progress is saved on every device.'), box('family', 'Parent', 'Opens the account for a child under 16, chooses the plan, and decides about the AI, the microphone and reports.'),
+    return el('section', { class: 'lp-inside', id: 'roles' }, head('FOR FAMILIES AND SCHOOLS', 'Each person sees what they need'), el('div', { class: 'lp-ingrid' }, box('gradcap', 'Learner', 'Lessons, practice, tests and exam papers. Progress is saved on every device.'), box('family', 'Parent', 'Agrees to the account of a child under 16, chooses the plan, and decides about the AI, the microphone and reports.'),
         box('teacher', 'Teacher', 'Sees only their own classes, sets homework and class tests, and sees which units to revise.'), box('school', 'School', 'Makes classes and logins from a list of names, and sees every class. From 50 students.')),
       el('div', { style: 'text-align:center' }, el('a', { class: 'btn', href: '#schools' }, 'Camday for schools')));
   }

@@ -1,15 +1,14 @@
 """Parent reports in the app (preview mode): placement result e-mail, Fix-the-gaps card and practice, exam estimate card, weekly-report switch, unsubscribe page."""
 import os, sys, json, datetime
 from playwright.sync_api import sync_playwright
-from family_help import account, permissions, child_yes, run_quiz
+from family_help import AGE, sign_up, permissions, child_yes, run_quiz
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg = b.new_page(reduced_motion='reduce', viewport={'width': 1280, 'height': 900}); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#lpSel'); pg.evaluate("location.hash='signup'"); pg.wait_for_selector('#whoParent')
-    account(pg, 'Minh Tran', 'rep1@example.com', 'parent'); pg.fill('#suChild', 'Minh')
-    pg.select_option('#suYear', str(datetime.date.today().year - 10)); pg.select_option('#suGrade', index=3); pg.fill('#suSchool', 'Test School'); pg.click('#suNext2'); pg.wait_for_selector('.su-stage')
+    sign_up(pg, 'Minh', 'rep1@example.com', AGE(5), 'parent', 'Test School')
     pg.click('.su-stage[data-stage="5"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip')
     run_quiz(pg, 4)   # wrong answers: every unit below 60%
     pg.wait_for_selector('#plScore'); pg.click('#plGo'); permissions(pg)

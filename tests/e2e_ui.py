@@ -2,13 +2,12 @@
 Mathematics Stage 9 is locked by the test itself (config.js is patched with lockedStages = [19])."""
 import os, sys
 from playwright.sync_api import sync_playwright
-from family_help import account, permissions
+from family_help import sign_up, permissions
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 def signup(pg):
     pg.evaluate("location.hash='signup'"); pg.wait_for_timeout(300)
-    account(pg, 'Uma Interface', 'ui@example.com'); pg.wait_for_selector('#suYear')
-    pg.select_option('#suYear', index=3); pg.select_option('#suGrade', 'Year 7 / Grade 6'); pg.fill('#suSchool', 'Test School'); pg.click('#suNext2'); pg.wait_for_selector('.su-stage')
+    sign_up(pg, 'Uma Interface', 'ui@example.com', school='Test School')
     pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,#suTerms'); (pg.click('#plSkip') if pg.query_selector('#plSkip') else None, permissions(pg)); pg.wait_for_selector('.su-plan'); pg.click('.su-plan[data-plan="7"]'); pg.click('.su-plan[data-plan="17"]')
     ok(pg.inner_text('#suTotal').strip() == 'US$95' and len(pg.query_selector_all('.su-plan.subj.on')) == 2, 'U27 Two subjects (Science + Mathematics, no ESL) cost US$95')
     pg.click('.su-plan[data-plan="27"]'); ok(pg.inner_text('#suTotal').strip() == 'US$119', 'U28 Ticking all three subjects gives the whole-stage price')

@@ -47,7 +47,7 @@ export async function checkout(auth, origin, body, env, f = fetch, now = Date.no
   const { base, vat } = priceOf(env, stages.length, term), amount = base + vat, order = now;   // the time in ms: one number per order, also when two sites share a channel
   if (Number(body.total) !== amount && !env('SUPABASE_URL').startsWith('https://condufamthngjudcdtgs.')) return [409, { error: 'price_changed' }];   // never charge another sum than the one agreed to (staging takes a small test price)
   const w = await ledger(env, f, '', { txn: `payos:${order}`, learner_id: learner, stages, amount, status: 'ordered', note: term,
-    detail: { buyer: { name: (user.user_metadata || {}).display_name || '', email: user.email || '' }, base, vat, version, agreed_at: new Date(now).toISOString() } });
+    detail: { buyer: { name: (user.user_metadata || {}).display_name || '', email: (user.app_metadata || {}).contact || user.email || '' }, base, vat, version, agreed_at: new Date(now).toISOString() } });
   if (!w.ok) return [500, { error: 'db' }];
   const url = `${siteOf(origin, env)}/?card=back`, signed = { amount, cancelUrl: url, description: 'CAMDAY', orderCode: order, returnUrl: url };   // description: 9 characters at most
   const link = await api(env, f, '', { ...signed, signature: await sign(env('PAYOS_CHECKSUM_KEY'), signed), expiredAt: Math.floor(now / 1000) + 3600,

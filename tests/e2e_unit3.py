@@ -9,7 +9,7 @@
 Start the preview first: node tools/write-config.mjs && node tools/dev-server.mjs &   then: python3 tests/e2e_unit3.py [course ...]"""
 import json, os, sys
 from playwright.sync_api import sync_playwright
-from family_help import account, child_yes, permissions
+from family_help import AGE, sign_up, child_yes, permissions
 from _nostory import fakevideo, nostory
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []; ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 def ok(c, m): LOG.append(bool(c)); print(('PASS  ' if c else 'FAIL  ') + m, flush=True)
@@ -152,8 +152,8 @@ def subjects(pg, courses):   # by clicking on the subjects of its stage, as a ch
     return bad
 
 def signup(pg, n):   # the real way: a parent signs up for a child, closes the payment window, the child says yes
-    pg.evaluate("Backend.buyCourses = async () => { throw { code: 'checkout_closed' }; }; 0"); go(pg, 'signup', '#whoParent'); account(pg, 'Mai Tran', f'unit3-{n}@example.com', who='parent')
-    pg.fill('#suChild', 'Bin'); pg.select_option('#suYear', index=n); pg.select_option('#suGrade', index=n); pg.click('#suNext2'); pg.click(f'.su-stage[data-stage="{n}"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip, #suTerms')
+    pg.evaluate("Backend.buyCourses = async () => { throw { code: 'checkout_closed' }; }; 0"); go(pg, 'signup', '#whoParent'); sign_up(pg, 'Bin', f'unit3-{n}@example.com', AGE(n), 'parent')
+    pg.click(f'.su-stage[data-stage="{n}"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip, #suTerms')
     if pg.query_selector('#plSkip'): pg.click('#plSkip')
     permissions(pg); pg.click(f'.su-plan[data-plan="{n}"]'); pg.click('#suBtn'); pg.wait_for_selector('#childYes, #stageSwitch', timeout=15000)
     if pg.query_selector('#childYes'): child_yes(pg); pg.wait_for_selector('#stageSwitch')   # a child under 7 is not asked

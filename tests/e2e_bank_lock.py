@@ -1,7 +1,7 @@
 """Question Bank: a visitor must log in; a learner without the course must buy it; another stage stays locked until 70 % of the practice and Unit Tests are done."""
 import glob, json, os, re, sys
 from playwright.sync_api import sync_playwright
-from family_help import account, permissions
+from family_help import sign_up, permissions
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 with sync_playwright() as p:
@@ -12,8 +12,7 @@ with sync_playwright() as p:
     pg.evaluate("location.hash='topic'"); pg.wait_for_timeout(500); ok(pg.query_selector('#guestWall') is not None, 'B2 Revise by topic asks a visitor to log in too')
     pg = b.new_context(viewport={'width': 1280, 'height': 900}, reduced_motion='reduce').new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(BASE + '?reset=1#signup'); pg.wait_for_selector('#whoParent')
-    account(pg, 'Bea Bank', 'bea@example.com'); pg.wait_for_selector('#suYear')
-    pg.select_option('#suYear', index=3); pg.select_option('#suGrade', 'Year 7 / Grade 6'); pg.fill('#suSchool', 'Test School'); pg.click('#suNext2'); pg.wait_for_selector('.su-stage')
+    sign_up(pg, 'Bea Bank', 'bea@example.com', school='Test School')
     pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,#suTerms'); (pg.click('#plSkip') if pg.query_selector('#plSkip') else None, permissions(pg))
     pg.wait_for_selector('.su-plan'); pg.click('.su-plan[data-plan="7"]'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'"); pg.wait_for_timeout(1200)
     pg.evaluate("location.hash='bank'"); pg.wait_for_selector('.qbacts', timeout=15000); ok(pg.query_selector('#guestWall,#stageLocked,#addCourse') is None, 'B3 A learner with the course sees the Question Bank')

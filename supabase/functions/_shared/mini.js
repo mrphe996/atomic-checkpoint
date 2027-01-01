@@ -1,4 +1,6 @@
 // Minimal Deno helpers for the sign-up function (no answer keys bundled here).
+import './signup-core.js';
+export const Signup = globalThis.SignupCore;
 export const env = (k, d) => { const v = Deno.env.get(k); return v != null && v !== '' ? v : d; };
 export function send() { throw new Error('not used in the edge runtime'); }
 export async function readJson(req) { return req.body && typeof req.body === 'object' ? req.body : {}; }

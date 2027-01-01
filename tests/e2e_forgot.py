@@ -1,7 +1,8 @@
-"""Forgotten password: the address, the six digits of the letter, a new password, and in. The old password stops working; nobody is told in advance whether an address has an account."""
+"""Forgotten password: the address, the six digits of the letter, a new password, and in. The old password stops working; nobody is told in advance whether an address has an account.
+With several children at one address the family says whose password it is; a login name works like an address (FAMILY-LOGIN-01)."""
 import os, sys
 from playwright.sync_api import sync_playwright
-from family_help import account, permissions
+from family_help import AGE, Y, learner
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); SHOTS = os.environ.get('SHOTS'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 def go(pg, r): pg.evaluate("r=>location.hash=r", r)
@@ -15,7 +16,7 @@ with sync_playwright() as p:
     pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#lpSel')
     pg.evaluate("Backend.signUp({ name: 'Linh Pham', email: 'linh@example.com', password: 'old-password', birthYear: 2010, stage: 6 }).then(() => Backend.signOut())"); pg.goto(BASE); pg.wait_for_selector('#lpSel')
     go(pg, 'signin'); pg.click('a[href="#forgot"]'); pg.wait_for_selector('#fpEmail'); shot(pg, 'forgot-1')
-    pg.fill('#fpEmail', 'linh'); pg.click('#fpSend'); ok('valid email' in pg.inner_text('#forgotCard .err'), 'F1 A half-typed address is refused')
+    pg.fill('#fpEmail', 'linh@'); pg.click('#fpSend'); ok('valid email' in pg.inner_text('#forgotCard .err'), 'F1 A half-typed address is refused')
     pg.fill('#fpEmail', 'an.nguyen@hanoi'); pg.click('#fpSend'); ok('teacher' in pg.inner_text('#forgotCard .err'), 'F2 A school login: the teacher gives a new password')
     pg.fill('#fpEmail', 'nobody@example.com'); pg.press('#fpEmail', 'Enter'); pg.wait_for_selector('#suCode'); ok('nobody@example.com' in pg.inner_text('#codeSent'), 'F3 An unknown address looks like any other until its code is typed')
     pg.fill('#suCode', '123456'); pg.click('#suCodeOk'); pg.wait_for_selector('#fpNone'); ok('no Camday account' in pg.inner_text('#fpNone') and pg.input_value('#fpEmail') == 'nobody@example.com', 'F4 With the code: no account there, the address can be corrected'); shot(pg, 'forgot-none')
@@ -39,8 +40,17 @@ with sync_playwright() as p:
         for r, card in (('forgot', '#forgotCard'), ('signup', '.gatecard, .suwizard, .authcard')):
             pg.evaluate("l => localStorage.setItem('camday.lang', l)", L); pg.goto(BASE + '#' + r); pg.reload()
             if r == 'forgot': pg.wait_for_selector('#fpEmail'); pg.fill('#fpEmail', 'linh@example.com'); pg.click('#fpSend')
-            else: pg.wait_for_selector('#whoParent'); pg.click('#whoParent'); pg.fill('#suName', 'Linh'); pg.fill('#suEmail', 'new@example.com'); pg.fill('#suPw', 'new-password'); pg.click('#suNext1')
+            else: learner(pg, 'An', AGE(7), 'parent'); pg.fill('#suName', 'Linh'); pg.fill('#suEmail', 'new@example.com'); pg.fill('#suPw', 'new-password'); pg.click('#suNext1')
             pg.wait_for_selector('#suCode'); pg.fill('#suCode', '111111'); pg.click('#suCodeOk'); pg.wait_for_function("document.querySelector('.codebox .err').textContent"); pg.wait_for_timeout(500); shot(pg, f'code-{r}-{L}')
             got = pg.evaluate(left, '.codebox') if L != 'vi' else ([] if 'mã 6 số' in pg.inner_text('.codebox') else ['no Vietnamese']); ok(not got and 'example.com' in pg.inner_text('#codeSent'), f'F13 The code step at {r}, {L}: ' + '; '.join(got[:4]))
+    # two children, one address
+    pg.evaluate("localStorage.setItem('camday.lang', 'en')"); names = pg.evaluate("async y => { const g = { parent: true, terms: true, data: true }, f = { who: 'parent', ticket: 'demo', agree: g, name: 'Lan Pham', email: 'lan@gmail.com', password: 'old-password' }; await Backend.signUp({ ...f, child: 'Nguyễn Minh An', birthYear: y - 12, stage: 7 }); const r = await Backend.signUp({ ...f, more: true, child: 'Nguyễn Gia Bảo', birthYear: y - 8, stage: 3 }); await Backend.signOut(); return r.login; }", Y)
+    def change(who, pick, pw):
+        pg.goto('about:blank'); pg.goto(BASE + '#forgot'); pg.wait_for_selector('#fpEmail'); pg.fill('#fpEmail', who); pg.click('#fpSend'); pg.wait_for_selector('#suCode'); told = pg.inner_text('#codeSent'); pg.fill('#suCode', '123456'); pg.click('#suCodeOk'); pg.wait_for_selector('#fpWhich,#fpPw'); kids = pg.eval_on_selector_all('#fpWhich button', 'l => l.map(x => x.dataset.login)')
+        if pick: shot(pg, 'forgot-which'); pg.click(f'#fpWhich [data-login="{pick}"]')
+        pg.fill('#fpPw', pw); pg.click('#fpSave'); pg.wait_for_function("location.hash==='#home'"); me = pg.evaluate("Core.S.learners[0].nickname"); pg.evaluate("Backend.signOut()"); return told, kids, me
+    a = change('lan@gmail.com', names, 'pass-of-bao'); ok(a[1:] == (['lan@gmail.com', names], 'Bảo'), f'F14 The address of two children: the family chooses whose password it is {a[1:]}')
+    c = change(names, None, 'other-of-bao'); ok(c[1:] == ([], 'Bảo') and 'lan@gmail.com' not in c[0], f'F15 With the login name nobody is asked, and the page does not show the address of the parent {c}')
+    ok(pg.evaluate("n => Promise.all([['lan@gmail.com', 'old-password'], [n, 'other-of-bao'], [n, 'old-password']].map(([email, password]) => Backend.signIn({ email, password }).then(() => 1, () => 0)))", names) == [1, 1, 0], 'F16 The other child keeps the password')
     ok(not errs, 'F12 No page errors ' + '; '.join(errs[:3])); b.close()
 bad = [x for x in LOG if x.startswith('FAIL')]; print(f'{len(LOG) - len(bad)}/{len(LOG)} passed'); sys.exit(1 if bad else 0)

@@ -2,7 +2,7 @@
 then both lines are compared word by word, and a long word part by part. The comparison itself: tests/voice.test.mjs. The recogniser here is a stand-in that says what the test tells it (__say)."""
 import os
 from playwright.sync_api import sync_playwright
-from family_help import account, ask, start_quiz, percent, LOAD
+from family_help import AGE, sign_up, ask, start_quiz, percent, LOAD
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 # __say: the turns to come; each turn is the list of what has been heard so far, one step every 90 ms; the last step is the result. A turn that is an error name ends with that error; an empty list hears nothing until it is stopped
@@ -12,7 +12,7 @@ SR = """window.__aloud = true; window.__say = []; window.__log = []; window.webk
   Object.defineProperty(window, 'speechSynthesis', { value: undefined, configurable: true });"""
 def to_stage(pg, email, stage, w=390, h=844):
     pg.set_viewport_size({'width': w, 'height': h}); pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#lpSel'); pg.evaluate("location.hash='signup'"); pg.wait_for_selector('#whoParent')
-    account(pg, 'Linh Pham', email); pg.wait_for_selector('#suYear'); pg.select_option('#suYear', index=3); pg.select_option('#suGrade', index=3); pg.click('#suNext2'); pg.wait_for_selector('.su-stage')
+    sign_up(pg, 'Linh Pham', email, AGE(stage))
     pg.click(f'.su-stage[data-stage="{stage}"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip')
 def words(pg): return pg.evaluate("[...document.querySelectorAll('.ra .sy-text>span')].map(x => x.firstChild.textContent)")
 def marks(pg): return pg.evaluate("[...document.querySelectorAll('.ra .sy-text>span')].map(x => x.className)")

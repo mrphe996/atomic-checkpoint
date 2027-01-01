@@ -3,15 +3,14 @@ go back a stage (after confirming) or carry on; the first home page congratulate
 What it may ask and how it counts: PLACE-ASK-01, PLACE-MARK-01 (the rules themselves: tests/placement.test.mjs)."""
 import json, os, re, sys
 from playwright.sync_api import sync_playwright
-from family_help import account, permissions, LOAD, ask, leave, start_quiz, run_quiz, percent
+from family_help import AGE, sign_up, permissions, LOAD, ask, leave, start_quiz, run_quiz, percent
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 def to_stage(pg, email, stage, w=1200):
     pg.set_viewport_size({'width': w, 'height': 844 if w == 390 else 900})
     pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#lpSel'); pg.evaluate("location.hash='signup'"); pg.wait_for_selector('#whoParent')
-    account(pg, 'Linh Pham', email); pg.wait_for_selector('#suYear')
-    pg.select_option('#suYear', index=3); pg.select_option('#suGrade', index=3); pg.fill('#suSchool', 'Test School'); pg.click('#suNext2'); pg.wait_for_selector('.su-stage')
-    pg.click(f'.su-stage[data-stage="{stage}"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,#suTerms')
+    sign_up(pg, 'Linh Pham', email, AGE(stage), school='Test School')
+    pg.click(f'.su-stage[data-stage="{stage}"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,#suNext4')
 def word(pg):   # a listening card of English 1 and 2 is answered when its own word has begun to sound: before that it asks nothing yet. One player says everything: a listener left on it by a recording that was cut short must not take the guide of the next card for the word
     say = pg.evaluate("(q => (q.tap.part === 'listen' ? q.tap.say : ''))(__Q[document.querySelector('.pl-q').dataset.qid])")
     if not say: return
@@ -48,7 +47,7 @@ with sync_playwright() as p:
     pg.click('#plRedo'); pg.click('#plNo'); permissions(pg)
     ok(pg.query_selector('.su-plan[data-plan="23"]') is not None, 'P10 No: keeps Stage 3')
     to_stage(pg, 'pl3@example.com', 1)
-    ok(pg.query_selector('#plSkip') is None and pg.query_selector('#suTerms') is not None, 'P11 Stage 1: no quiz, straight to the permissions')
+    ok(pg.query_selector('#plSkip') is None and pg.query_selector('#suNext4') is not None, 'P11 Stage 1: no quiz, straight to the permissions')
     to_stage(pg, 'pl4@example.com', 6); pg.click('#plSkip'); permissions(pg)
     ok(pg.query_selector('.su-plan[data-plan="6"]') is not None, 'P12 Skip keeps the chosen stage')
     to_stage(pg, 'pl5@example.com', 5); pg.click('[data-pl="4"]'); pg.wait_for_selector('.plbox #plNext', timeout=20000)

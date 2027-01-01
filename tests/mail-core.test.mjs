@@ -87,6 +87,8 @@ t('placement, payment, end of a plan, a pause, welcome', () => {
 t('a code: both languages, the digits in the subject, what it is for', () => {
   const r = M.render('code', { code: '482915', use: 'reset' }); sane(r); has(r, '482915', 'đặt lại mật khẩu', 'new password'); assert.ok(r.subject.startsWith('482915 là mã đặt lại mật khẩu Camday'));
   assert.ok(M.render('code', { code: '482915', use: 'any' }).subject.startsWith('482915 là mã xác nhận Camday'));
+  const k = M.render('code', { code: '482915', use: 'child', child: 'Nguyễn Minh An', to: 'Trần Thị Mai' }); sane(k); has(k, '482915', 'Kính gửi Trần Thị Mai', 'Nguyễn Minh An', 'đủ 18 tuổi', 'Điều khoản sử dụng', 'họ tên, năm sinh, lớp', 'tài khoản không được mở', 'you agree to the Terms of use', '/#privacy'); assert.ok(!k.subject.includes('482915'), 'the subject asks the parent, the code stands in the letter');
+  has(M.render('welcome', { lang: 'vi', name: 'An', stage: 2, email: 'annm18' }), 'Tên đăng nhập', 'annm18'); has(M.render('welcome', { lang: 'vi', name: 'An', stage: 2, email: 'mai@x.vn' }), 'Email đăng nhập');
 });
 t('names cannot break the page, and a mailbox gets no script, no style sheet and no picture from elsewhere', () => {
   const kinds = { daily_report: daily, weekly_report: week, unit_complete: { ...base, unit: 'stage9-unit01', n: 1, t: 'A', pct: 90, weak: ['<i>g'] }, welcome: { ...base, email: 'e' }, code: { code: '1' } };

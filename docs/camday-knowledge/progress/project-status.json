@@ -209,11 +209,22 @@
  },
  "nightTo1Jan2027": {
   "updated": "2027-01-01",
-  "status": "ON THE TRIAL SITE, waits for the owner and for Codex (coordination.md section 50)",
+  "status": "ON PRODUCTION since 1 Jan 2027 06:21 (+07), main 24b2a2b4 (coordination.md sections 50 and 51)",
   "commits": "dcc1a7e4, 5d3bb51f, bd9384d6, ddcf512d",
   "functionsOnStaging": "api v171, paper v38, mailer v18, built in dda6cf2e",
   "unitTests": "52 pairs of questions changed places between Paper A and Paper B in 19 units (the answer pack of the trial site too); 1,024 new drawings for Mathematics 3 to 9, 64 to 69 % of the questions of a course have a picture",
   "practice": "439 questions of Science 3 to 9 and Mathematics 7 to 9 whose claim or option was always of one kind",
-  "open": "new questions for the Unit Tests of Mathematics 3 to 6 (drafts are ready, not in the repo); reading aloud; the release"
+  "open": "reading aloud"
+ },
+ "day1Jan2027": {
+  "updated": "2027-01-01",
+  "status": "ON THE TRIAL SITE, waits for the owner and for Codex (coordination.md section 51)",
+  "commits": "464a4c93, ed7fdb96, 10fddeb5, 41f84ff5, 3f6d7055, 700fe5e1",
+  "functionsOnStaging": "api v174, signup v16 (b192e81c), mailer v19, payos v6 (18198568), paper v38",
+  "signUp": "the account is the learner's: full name, year of birth (4 to 18), school year; the Stages follow the age; under 16 always with a parent's name, address and code; several children with one address",
+  "unitTests": "834 new questions, 106 small repairs and 637 new pictures in Mathematics 3 to 6, one new question in Science 7 Unit 6",
+  "papers": "22 accept patterns in papers of Progress Check, none in Stage 8",
+  "sittings": "a paper is marked on the questions it was opened with (AB-LIVE-SITTING-01)",
+  "open": "the policy version that goes with the sign-up (at once or with 15 days' notice); reading aloud; the release"
  }
 }

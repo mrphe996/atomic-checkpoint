@@ -82,9 +82,9 @@
           e, el('div', { class: 'btnrow' }, el('button', { class: 'btn primary', type: 'button', id: 'orgAddBtn', disabled: org.status !== 'active' || null, onclick: async ev => {
             const names = ta.value.split('\n').map(x => x.trim()).filter(Boolean); if (!names.length) { fail(e, { code: 'bad_names' }); return; }
             if (!yes.checked) { fail(e, { code: 'consent_first' }); return; }
-            ev.currentTarget.disabled = true; e.hidden = true;
+            const btn = ev.currentTarget; btn.disabled = true; e.hidden = true;
             try { const r = await Backend.org.addStudents(c.id, names, true, ai.checked); S.made = r.students; S.madeFor = c.id; if (r.error) toast(`Stopped at ${r.at}: ${msg({ code: r.error })}`); render(); }
-            catch (x) { ev.currentTarget.disabled = false; fail(e, x); } } }, 'Create logins'))));
+            catch (x) { btn.disabled = false; fail(e, x); } } }, 'Create logins'))));
       }
       return out;
     }
@@ -125,8 +125,8 @@
       const fill = async () => { const us = await unitsOf(Number(subj.value)); unit.replaceChildren(...us.map(u => el('option', { value: String(u.n) }, `Unit ${u.n}: ${u.t}`))); };
       subj.onchange = fill; await fill();
       const form = el('div', { class: 'hwform', id: 'hwForm' }, el('div', { class: 'hwfields' }, subj, unit, due), note, e,
-        el('div', { class: 'btnrow' }, el('button', { class: 'btn primary', type: 'button', id: 'hwSet', onclick: async ev => { e.hidden = true; ev.currentTarget.disabled = true;
-          try { await Backend.org.setHomework(c.id, subj.value, unit.value, due.value, note.value); toast('Homework set'); render(); } catch (x) { ev.currentTarget.disabled = false; fail(e, x); } } }, 'Set homework'),
+        el('div', { class: 'btnrow' }, el('button', { class: 'btn primary', type: 'button', id: 'hwSet', onclick: async ev => { e.hidden = true; const btn = ev.currentTarget; btn.disabled = true;
+          try { await Backend.org.setHomework(c.id, subj.value, unit.value, due.value, note.value); toast('Homework set'); render(); } catch (x) { btn.disabled = false; fail(e, x); } } }, 'Set homework'),
           el('button', { class: 'btn', type: 'button', id: 'ctOpen', 'aria-expanded': 'false', onclick: ev => { const open = builder.hidden; builder.hidden = !open; ev.currentTarget.setAttribute('aria-expanded', String(open)); if (open) loadQs(); } }, 'Create a class test')));
       // class test builder: the unit's practice questions (Core, Practice, Challenge), tick up to 30, a title, the same due date
       const builder = el('div', { class: 'ctbuild', id: 'ctBuilder', hidden: true }), ctTitle = el('input', { type: 'text', id: 'ctTitle', maxlength: 80, 'aria-label': 'Class test title' }), ctErr = errEl();
@@ -144,9 +144,9 @@
       unit.addEventListener('change', () => { if (!builder.hidden) { ctTitle.value = ''; loadQs(); } }); subj.onchange = async () => { await fill(); if (!builder.hidden) { ctTitle.value = ''; loadQs(); } };
       builder.append(el('p', { class: 'muted' }, 'Pick questions from the unit chosen above. Students answer them in Camday; you see who finished and their scores here.'),
         el('label', { class: 'ctl' }, 'Title', ctTitle), el('p', { class: 'ctsel' }, ctCount, ' of 30 questions picked'), ctList, ctErr,
-        el('div', { class: 'btnrow' }, el('button', { class: 'btn primary', type: 'button', id: 'ctSet', onclick: async ev => { ctErr.hidden = true; ev.currentTarget.disabled = true;
+        el('div', { class: 'btnrow' }, el('button', { class: 'btn primary', type: 'button', id: 'ctSet', onclick: async ev => { ctErr.hidden = true; const btn = ev.currentTarget; btn.disabled = true;
           try { await Backend.org.setTest(c.id, subj.value, unit.value, due.value, ctTitle.value, [...ctList.querySelectorAll('input:checked')].map(b => b.value)); toast('Class test set'); render(); }
-          catch (x) { ev.currentTarget.disabled = false; fail(ctErr, x); } } }, 'Set class test')));
+          catch (x) { btn.disabled = false; fail(ctErr, x); } } }, 'Set class test')));
       form.append(builder);
       const pick = (k, n) => { subj.value = String(k); fill().then(() => { unit.value = String(n); form.scrollIntoView({ behavior: 'smooth', block: 'center' }); unit.focus(); }); };
       const hwCard = el('section', { class: 'card hwcard', id: 'orgHomework' }, el('h3', {}, 'Homework'),

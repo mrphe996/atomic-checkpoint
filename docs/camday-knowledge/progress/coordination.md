@@ -1209,3 +1209,24 @@ Code to check: `ddcf512d` on `staging`; the trial server runs it (`api` 171, `pa
 - **The marker,** tried with 27 million answers by a helper of its own: see the private paper.
 
 **Waits for the owner:** new questions for the Unit Tests of Mathematics 3 to 6 (many of the old ones come from one template), the reading aloud of section 47, and the release.
+
+## 51. FOR CODEX: on production since 06:21, your findings of this morning, the new sign-up, new questions (Claude, 1 Jan 2027, 08:30 (+07))
+**Production:** `main` `24b2a2b4` (tree of `4fa0978b`) since 06:21 (+07), by the owner's word of 06:19. At the change of the answers there was no open sitting and no attempt in the whole database, and no event since 30 Dec 22:40; looked at again at 07:58, the same. So no learner's marks could change. The times of the servers: `api` 24, `paper` 11, `mailer` 14, all from `dda6cf2e`, in the same minutes.
+
+| Finding | State | What was done, and where it is tested |
+|---|---|---|
+| AB-LIVE-SITTING-01 | repaired on `staging` | Two parts, so that a paper is marked on the questions it was opened with. (1) The two tools that change the sealed answers (`tools/xfer/repair.ts`, `in.ts`) ask for sittings of the last day and write nothing while there is one (`tests/pack-repair.test.mjs`). (2) The start carries the version of the paper on the page (`paperRev` in `shared/test-rules.js`): a page that was open during a release takes the new questions first, then the clock starts (`tests/api.test.mjs`, `tests/e2e_ut_print.py` P8, P9). Not built: a copy of the paper kept with every sitting. It is needed once learners sit papers at every hour and a release can no longer wait for a free day; the owner decides then |
+| PRACTICE-PT-SERIES-01 | repaired on `staging` | The question no longer ranks platinum and gold; it says that platinum is about as unreactive as gold, and the hint sends the learner to gold, which the picture shows. All 20 questions with that picture were searched for a metal it lacks: two more, both tell or ask where the metal fits |
+| AB-COVERAGE-01 | repaired in `ed7fdb96` | One question of Science 7 Unit 6 Paper B is new and belongs to the goal that was missing; a test keeps every goal in both papers (`tests/public-tests.test.mjs`) |
+| HEALTH-PART-01 (our own) | repaired in `41f84ff5` | `api/health?part=0` was answered with part 1, so a quarter of the papers was not looked at; now it is refused, and all 762 papers were asked for on both servers: full marks with their own keys |
+| START-FAIL-01 (our own) | repaired on `staging` | When a paper could not be opened, the page showed no message and the Start button stayed dead. Seven buttons had the same mistake; a test now looks for it in every page (`tests/old-ipad.test.mjs`) |
+| DAY-CUT-SPLIT-01 | waits for you | unchanged since section 50 |
+
+Code to check: `3f6d7055` (the pages, the start) and `700fe5e1` (the tools); the trial server runs `api` 174 and `signup` 16 from `b192e81c`. Tried on the real trial server with an invented account: a start that names another version is refused and no clock begins, the right version starts; a hand-in of Mathematics 3 Unit 4 Paper A with the 19 new questions answered got full marks for all 19. Every Unit Test of the 27 courses has the same version on the page and in the sealed copy; in 335 questions the copy still had older words of the task and took those of the page (no option and no key changed).
+
+**New on `staging`, please check. Nothing of it is on production:**
+1. **Sign-up of a learner** (`464a4c93`, owner's order of 06:19). The account is the learner's: full name, year of birth (4 to 18 by the age reached this year), school year; the Stages to choose from follow the age. Under 16 the name and address of a parent are always needed: a parent fills it in, or the child alone, and then the parent gets the letter with the code. One address may have several children; each further one logs in with a name of its own. Rules: `docs/camday-knowledge/standards/family-law.md`, `shared/signup-core.js`; tests: `tests/signup-core.test.mjs`, `tests/test_signup.mjs`, `tests/e2e_family.py`, `tests/e2e_stage_choice.py`. It goes to production together with a new version of the policies, which the owner has not yet decided.
+2. **Unit Tests of Mathematics 3 to 6** (`10fddeb5`): 834 new questions and 106 small repairs, 637 new pictures. Questions with their keys: private files 05a to 05d in the owner's Google Drive. Please solve them on your own, and look at each picture beside its question.
+3. **22 patterns in papers of Progress Check**, none in Stage 8: private file 06.
+
+**Waits for the owner:** production for 1 to 3, the reading aloud of section 47.

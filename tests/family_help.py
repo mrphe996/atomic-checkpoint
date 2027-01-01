@@ -1,12 +1,23 @@
-"""Sign-up steps shared by the browser tests. account(): who signs up, name, e-mail, password and the code of the preview (123456);
-permissions(): the boxes needed to learn, then the choices; child_yes(): the child's own answer on the first visit;
+"""Sign-up steps shared by the browser tests. AGE(stage): the usual age of a Stage; learner(): who fills it in, then the learner; account(): the parent (or the learner of 16) with e-mail, password and the code of the preview (123456);
+sign_up(): both, from the first step to the Stages; permissions(): the boxes needed to learn, then the choices, or the one question of a child who fills it in alone; child_yes(): the child's own answer on the first visit;
 start_quiz(), run_quiz(), percent(): the placement quiz, its questions answered right or wrong by their own marks; ask(): which questions it takes; leave(): out of it."""
-def account(pg, name, email, who='self', password='password123'):
+import datetime
+Y = datetime.date.today().year
+AGE = lambda stage: stage + (5 if datetime.date.today().month < 8 else 4)   # reached during this calendar year; the school year begins in August
+def learner(pg, name, age, who='self', school=None):   # the page chooses the usual school year by itself
     pg.wait_for_selector('#whoParent'); pg.click('#whoSelf' if who == 'self' else '#whoParent')
-    pg.fill('#suName', name); pg.fill('#suEmail', email); pg.fill('#suPw', password); pg.click('#suNext1')
-    pg.wait_for_selector('#suCode'); pg.fill('#suCode', '123456'); pg.click('#suCodeOk'); pg.wait_for_selector('#suYear')
+    pg.fill('#suChild', name); pg.select_option('#suYear', str(Y - age))
+    if age == 16: pg.select_option('#su16', 'yes' if who == 'self' else 'no')
+    if school: pg.fill('#suSchool', school)
+    pg.click('#suNext2'); pg.wait_for_selector('#suEmail')
+def account(pg, email, parent='Trần Thị Mai'):   # the parent is asked only under 16
+    if pg.query_selector('#suName'): pg.fill('#suName', parent)
+    pg.fill('#suEmail', email); pg.fill('#suPw', 'password123'); pg.click('#suNext1')
+    pg.wait_for_selector('#suCode'); pg.fill('#suCode', '123456'); pg.click('#suCodeOk'); pg.wait_for_selector('.su-stage,#suTaken')
+def sign_up(pg, name, email, age=AGE(7), who='self', school=None): learner(pg, name, age, who, school); account(pg, email)
 def permissions(pg, *extra):
-    pg.wait_for_selector('#suTerms')
+    pg.wait_for_selector('#suNext4')
+    if not pg.query_selector('#suTerms'): pg.click('#suNext4'); pg.wait_for_selector('.su-plan'); return
     for i in ('#suGuardian', '#suTerms', '#suData'):
         if pg.query_selector(i): pg.check(i)
     pg.click('#suNext4'); pg.wait_for_selector('#suNext5')

@@ -95,10 +95,11 @@ test('options are mixed by one rule for screen and paper: letters in order, a fi
   assert.ok(seen.every(n => n > 60 && n < 140), 'each place is used about equally: ' + seen);
 });
 // a learner weak in one objective could pass one paper and fail the other: 19 units asked an objective for 6 to 12 marks more in one of them (AB-WEIGHT-PARITY-01)
-test('Science and Mathematics 7 to 9: Paper A and Paper B of a unit give each objective about the same marks', () => {
+test('Science and Mathematics 7 to 9: Paper A and Paper B of a unit give each objective about the same marks, and both ask every goal of the unit', () => {
   const marks = P => P.reduce((o, q) => ({ ...o, [q.obj]: (o[q.obj] || 0) + q.pts }), {}), far = [];
-  for (const f of fs.readdirSync(DIR).filter(f => /^stage1?[789]-unit\d+\.json$/.test(f))) { const { A, B } = JSON.parse(fs.readFileSync(new URL(f, DIR), 'utf8')).tests, a = marks(A), b = marks(B);
-    const shift = Object.keys({ ...a, ...b }).reduce((s, o) => s + Math.abs((a[o] || 0) - (b[o] || 0)), 0) / 2; if (shift > 5 || A.length !== 25 || B.length !== 25) far.push(`${f}: ${shift}`); }
+  for (const f of fs.readdirSync(DIR).filter(f => /^stage1?[789]-unit\d+\.json$/.test(f))) { const { objectives, tests: { A, B } } = JSON.parse(fs.readFileSync(new URL(f, DIR), 'utf8')), a = marks(A), b = marks(B);
+    const shift = Object.keys({ ...a, ...b }).reduce((s, o) => s + Math.abs((a[o] || 0) - (b[o] || 0)), 0) / 2; if (shift > 5 || A.length !== 25 || B.length !== 25) far.push(`${f}: ${shift}`);
+    const lost = Object.keys(objectives).filter(o => !a[o] || !b[o]); if (lost.length) far.push(`${f}: a paper does not ask ${lost}`); }   // Science 7 Unit 6, Paper B asked nothing about how the particle model developed (GOAL-LOST-01)
   assert.deepEqual(far, []);
 });
 // an option that says that nothing is wrong was only a filler (NOTHING-WRONG-01)

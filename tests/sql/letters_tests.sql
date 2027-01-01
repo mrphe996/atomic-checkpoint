@@ -69,3 +69,17 @@ select 'a pause in learning', public.study_nudges() = 1; select 'says how long a
 select 'what a letter is about never fails for its facts', (select count(*) = 0 from public.email_outbox where learner_id is not null and not data ? 'name');
 insert into public.email_outbox (to_email, kind, subject, body) values ('x@x.vn', 'test', 's', 'b'); select 'a letter without a learner stays as it is', data is null from public.email_outbox where kind = 'test';
 select 'the evening job runs once a day', count(*) = 1 and max(schedule) = '7 14 * * *' from cron.job where jobname = 'daily-parent-reports';
+
+-- one parent, several children (20270101000100_family_logins.sql): the second child's login name has no mailbox, its letters go to the parent (FAMILY-LOGIN-01)
+\set bro '''00000000-0000-0000-0000-0000000000d1'''
+insert into auth.users (id, email, raw_app_meta_data) values (:bro, 'minhtb20@home.camday.academy', '{"contact": "mai@x.vn"}'); insert into public.profiles (id, display_name, country) values (:bro, 'Trần Thị Mai', 'VN');
+insert into public.learners (user_id, nickname, stage, birth_year, consent_status, country) values (:bro, 'Minh', 1, 2023, 'approved', 'VN'); select 'a child of four has a place', birth_year = 2023 from public.learners where user_id = :bro;
+insert into public.consents (parent_id, learner_id, kind, version, given, actor, who) select :bro, id, 'parental_consent', 'v', true, 'parent', 'Trần Thị Mai <mai@x.vn>' from public.learners where user_id = :bro;
+select 'the family behind an address', jsonb_path_query_array(public.family_of('MAI@x.vn'), '$[*].login') @> '["mai@x.vn", "minhtb20"]' and jsonb_array_length(public.family_of('mai@x.vn')) = 2;
+select 'a login name leads to one child and to the mailbox of the parent', jsonb_array_length(f) = 1 and f -> 0 @> '{"name": "Minh", "to": "mai@x.vn"}' from (select public.family_of('minhtb20@home.camday.academy') f) x;
+select 'a stranger has no family here', public.family_of('nobody@x.vn') = '[]'; delete from public.email_outbox;
+insert into public.email_outbox (learner_id, to_email, kind, subject) select id, 'Minhtb20@home.camday.academy', 'payment_confirmed', 'p' from public.learners where user_id = :bro;
+select 'a letter to the login name goes to the parent, by name', to_email = 'mai@x.vn' and data @> '{"name": "Minh", "to": "Trần Thị Mai", "self": false}' from public.email_outbox where kind = 'payment_confirmed';
+insert into public.email_outbox (to_email, kind, subject, status, created_at) values ('minhtb20@home.camday.academy', 'code', 'c', 'sent', now());
+select 'a code too', to_email = 'mai@x.vn' from public.email_outbox where subject = 'c';
+select 'the page cannot ask who belongs together', not has_function_privilege('authenticated', 'public.family_of(text)', 'execute') and not has_function_privilege('anon', 'public.family_of(text)', 'execute');

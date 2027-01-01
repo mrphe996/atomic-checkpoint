@@ -129,7 +129,7 @@ for ids, f in [   # Unit Tests A and B
     ("s7u06v3Bq08", PART(("mixture", "sea water"))),
     ("s7u06v3Bq17", {"kind": "sciDiffuse", "stage": 0.5}),
     ("s7u06v3Bq18 s7u06v3Bq19", CARD("ice", "Ice in a sealed bag on a balance")), ("s7u06v3Bq20", dict(PART(("solid", "ice"), ("liquid", "water")), n=15)),
-    ("s7u06v3Bq21", PT()), ("s7u06v3Bq24", CARD("magnifier", "Smoke particles seen through a microscope")),
+    ("s7u06v3Bq21", PT()),
 ]:
     for i in ids.split(): FIGS[i] = f
 FIGS["u6s1r8"] = {"kind": "scene", "h": 230, "art": [["@microscope", 240, 98, 160]], "text": [["Pollen grains in water, seen through a microscope", 240, 206, 17]]}

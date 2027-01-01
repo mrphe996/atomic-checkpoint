@@ -38,7 +38,7 @@ VI = [
     "Họ tên và email, Stage và các môn học. Bài kiểm tra đầu vào ngắn giúp chọn đúng Stage. Email phụ huynh là không bắt buộc.",
     "Học, giữ chuỗi ngày học, vượt qua bài kiểm tra", "Bài học, luyện tập và bài kiểm tra Unit cho từng chủ đề. Học một chút mỗi ngày để kéo dài chuỗi ngày học.",
     "Tạo tài khoản miễn phí", "Xem bảng giá", "Câu hỏi thường gặp", "Camday dành cho ai?",
-    "Học sinh khoảng 5–14 tuổi học chương trình Cambridge Tiểu học hoặc THCS môn Khoa học, Toán hoặc Tiếng Anh (Stage 1 đến 9), ở trường quốc tế, trường song ngữ hoặc tự học ở nhà.",
+    "Học sinh khoảng 4–14 tuổi học chương trình Cambridge Tiểu học hoặc THCS môn Khoa học, Toán hoặc Tiếng Anh (Stage 1 đến 9), ở trường quốc tế, trường song ngữ hoặc tự học ở nhà.",
     "Tôi có cần tài khoản không?",
     "Để xem thử thì không: từ trang chủ, bạn mở được bài đầu tiên của Unit 1 hoặc Unit 3 ở bất kỳ khoá học nào, kèm luyện tập. Tài khoản miễn phí mở trọn Unit 1 và Unit 3 trong Stage của con ở cả ba môn, có cả bài kiểm tra, cùng bộ đề A và B của Progress Check và Checkpoint (hoặc đề 1 và 2). Gói học mở mọi unit và tất cả các đề của môn đã chọn.",
     "Nên chọn Stage nào?",

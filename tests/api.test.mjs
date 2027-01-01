@@ -182,6 +182,18 @@ test('exam room: the server times the paper from when it was opened', async () =
   } finally { process.env.BILLING = 'on'; }
 });
 
+test('exam room: a page that still shows the questions of before a change does not start the clock (AB-LIVE-SITTING-01)', async () => {
+  const { clearOverrides } = await import(base + (EDGE ? 'supa.js' : '_lib/supa.js')), Rules = (await import('../shared/test-rules.js')).default, { T, f } = fakeSupabase(); T.question_overrides = []; process.env.BILLING = 'off'; clearOverrides();
+  try {
+    const page = JSON.parse(fs.readFileSync(new URL('../web/content/stage7-unit03.json', import.meta.url))).tests, go = rev => start.handle(req('POST', 'tA', { learnerId: KID, unit: 'stage7-unit03', form: 'A', rev }), f);
+    for (const [name, qs] of [['other words', page.A.map((q, i) => (i ? q : { ...q, prompt: q.prompt + ' Now.' }))], ['another question', [page.B[0], ...page.A.slice(1)]], ['another option', page.A.map(q => (q.options ? { ...q, options: q.options.map(o => ({ ...o, t: o.t + '.' })) } : q))]]) {
+      const [s, b] = await go(Rules.paperRev(qs)); assert.deepEqual([s, b.error], [409, 'paper_changed'], name); assert.equal(T.test_starts.length, 0, name); }
+    T.question_overrides.push({ unit: 'stage7-unit03', question_id: page.A[2].id, hidden: true, key_patch: null }); clearOverrides();
+    assert.equal((await go(Rules.paperRev(page.A.filter((q, i) => i !== 2))))[0], 200, 'a question that an admin took away stands on no page');
+    T.question_overrides.length = 0; clearOverrides(); assert.equal((await go(Rules.paperRev(page.A)))[0], 200, 'page and server make the same from their own copies'); assert.equal((await go(undefined))[0], 200, 'a page from before this rule does not say');
+  } finally { process.env.BILLING = 'on'; clearOverrides(); }
+});
+
 test('exam room: answers are taken for the sitting whose clock runs, for a day, and for no other one (SIT-BIND-01, START-OLD-02)', async () => {
   const at = min => new Date(Date.now() - min * 60000).toISOString(), body = { learnerId: KID, unit: 'stage7-unit03', form: 'A', answers: {} };
   for (const [name, begun, mine, wanted] of [['the sitting that runs', 10, 10, 201], ['a page from before this rule', 10, null, 201], ['late, on the same day', 23 * 60, 23 * 60, 201], ['a day later', 25 * 60, 25 * 60, 409], ['a day later, an old page', 25 * 60, null, 409],
