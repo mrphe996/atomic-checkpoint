@@ -1,15 +1,15 @@
 // One Edge Function: /api/submit-test, /api/start-test, /api/marking, /api/account, /api/admin, /api/challenge  (+ /api/health self-check)
 // Shared code is imported from the commit-pinned public repo; answer keys come from ./units.js locally, or are unsealed at cold start (sealed.js) when built with EDGE_SEALED=1.
-import { handle as submitTest } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/464a4c93849bfa89763565ed82dbc2e6a8145470/supabase/functions/_shared/submit-test.js';
-import { handle as marking } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/464a4c93849bfa89763565ed82dbc2e6a8145470/supabase/functions/_shared/marking.js';
-import { handle as startTest } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/464a4c93849bfa89763565ed82dbc2e6a8145470/supabase/functions/_shared/start-test.js';
-import { handle as account } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/464a4c93849bfa89763565ed82dbc2e6a8145470/supabase/functions/_shared/account.js';
-import { handle as admin } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/464a4c93849bfa89763565ed82dbc2e6a8145470/supabase/functions/_shared/admin.js';
-import { handle as aiMark } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/464a4c93849bfa89763565ed82dbc2e6a8145470/supabase/functions/_shared/ai-mark.js';
-import { handle as challenge } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/464a4c93849bfa89763565ed82dbc2e6a8145470/supabase/functions/_shared/challenge.js';
-import { handle as speak } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/464a4c93849bfa89763565ed82dbc2e6a8145470/supabase/functions/_shared/speak.js';
-import { G, setUnits, getUser } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/464a4c93849bfa89763565ed82dbc2e6a8145470/supabase/functions/_shared/supa.js';
-import LESSONS from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/464a4c93849bfa89763565ed82dbc2e6a8145470/supabase/functions/_shared/lessons.js';
+import { handle as submitTest } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/41f84ff52a543e2e2fac50fe36a9836a16054161/supabase/functions/_shared/submit-test.js';
+import { handle as marking } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/41f84ff52a543e2e2fac50fe36a9836a16054161/supabase/functions/_shared/marking.js';
+import { handle as startTest } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/41f84ff52a543e2e2fac50fe36a9836a16054161/supabase/functions/_shared/start-test.js';
+import { handle as account } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/41f84ff52a543e2e2fac50fe36a9836a16054161/supabase/functions/_shared/account.js';
+import { handle as admin } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/41f84ff52a543e2e2fac50fe36a9836a16054161/supabase/functions/_shared/admin.js';
+import { handle as aiMark } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/41f84ff52a543e2e2fac50fe36a9836a16054161/supabase/functions/_shared/ai-mark.js';
+import { handle as challenge } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/41f84ff52a543e2e2fac50fe36a9836a16054161/supabase/functions/_shared/challenge.js';
+import { handle as speak } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/41f84ff52a543e2e2fac50fe36a9836a16054161/supabase/functions/_shared/speak.js';
+import { G, setUnits, getUser } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/41f84ff52a543e2e2fac50fe36a9836a16054161/supabase/functions/_shared/supa.js';
+import LESSONS from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/41f84ff52a543e2e2fac50fe36a9836a16054161/supabase/functions/_shared/lessons.js';
 import * as KEYS from './sealed.js';
 const { UNITS } = KEYS;
 const openSealed = (KEYS as { openSealed?: (u: string) => Promise<Uint8Array> }).openSealed;   // sealed builds only
@@ -66,7 +66,7 @@ async function audio(req: Request, url: URL, h: Record<string, string>) {
 
 // Deployment self-check: answer-key checksum + every paper marked with its own keys must score full automatic marks. A request has about two seconds of processor time, so all papers come in parts: ?part=1&of=4 … (the checksum with ?sha=1)
 async function health(p: URLSearchParams) {
-  const of = Math.max(1, Number(p.get('of')) || 1), part = Math.max(1, Number(p.get('part')) || 1);
+  const of = Math.max(1, Number(p.get('of')) || 1), part = p.has('part') ? Number(p.get('part')) : 1; if (!Number.isInteger(part) || part < 1 || part > of) return { ok: false, error: `part 1 to ${of}` };
   const sha = p.has('sha') || of === 1 ? Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(UNITS))))).map((b) => b.toString(16).padStart(2, '0')).join('') : undefined;
   const papers: Record<string, unknown> = {};
   for (const [u, pack] of Object.entries(UNITS as Record<string, { papers: Record<string, any[]> }>).filter((_, i) => i % of === part - 1)) for (const [f, paper] of Object.entries(pack.papers)) {
