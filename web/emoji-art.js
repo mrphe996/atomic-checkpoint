@@ -146,7 +146,7 @@
     const h = Art.svg(n, 96, label || n);
     tpl.innerHTML = /#(?!222\b)[0-9a-f]{3,8}\b/i.test(h) ? h : h.replace(/#222\b/g, 'currentColor');   // a sign drawn in one dark colour (menu bars, arrows) takes the colour of its text: else it is lost in dark mode and on dark buttons
     const s = tpl.content.firstChild;
-    s.setAttribute('width', size); s.setAttribute('height', size); s.classList.add('artstill'); if (cls) cls.split(' ').forEach(c => c && s.classList.add(c));
+    s.setAttribute('width', size); s.setAttribute('height', size); s.classList.add('artstill'); if (n === 'symarrow' || n === 'arrowleft') s.classList.add('turns'); /* in Arabic it points the other way (styles.css) */ if (cls) cls.split(' ').forEach(c => c && s.classList.add(c));
     if (!label) { s.setAttribute('aria-hidden', 'true'); s.removeAttribute('aria-label'); s.removeAttribute('role'); }
     return s;
   }

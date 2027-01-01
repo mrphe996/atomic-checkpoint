@@ -439,7 +439,6 @@ ROWS = [
     ("Hear again", "Nghe lại", "استمع مجددًا", "फिर सुनें", "再听一遍"),
     ("Hear it again", "Nghe lại", "استمع إليها مجددًا", "इसे फिर सुनें", "再听一遍"),
     ("A better way to say it:", "Cách nói hay hơn:", "طريقة أفضل لقولها:", "कहने का बेहतर तरीका:", "更好的说法："),
-    ("Tap the microphone and speak, or type here", "Chạm micro rồi nói, hoặc gõ vào đây", "اضغط الميكروفون وتحدّث، أو اكتب هنا", "माइक्रोफ़ोन दबाकर बोलें, या यहाँ लिखें", "点麦克风说话，或在这里打字"),
     ("Type your answer here", "Gõ câu trả lời vào đây", "اكتب إجابتك هنا", "अपना जवाब यहाँ लिखें", "在这里输入你的答案"),
     ("Speak your answer", "Nói câu trả lời", "قل إجابتك", "अपना जवाब बोलें", "说出你的答案"),
     ("Tap the microphone, speak, then stop. You can also type.", "Chạm micro, nói, rồi chạm để dừng. Bạn cũng có thể gõ chữ.", "اضغط الميكروفون وتحدّث ثم أوقفه. يمكنك أيضًا الكتابة.", "माइक्रोफ़ोन दबाएँ, बोलें, फिर रोकें। आप लिख भी सकते हैं।", "点麦克风，说话，然后停止。也可以打字。"),
