@@ -2311,7 +2311,7 @@
   let CATALOG = null;
   async function loadCatalog() { if (!CATALOG) { try { const r = await fetch('content/catalog.json'); CATALOG = r.ok ? await r.json() : null; } catch (e) { CATALOG = null; } } return CATALOG; }
   const subjTag = (S0) => el('span', { class: 'subjtag', style: `--sc:${S0.color}` }, S0.icon + ' ' + S0.name);
-  const ageOf = n => `Ages ${n + 4}–${n + 5}`;   // Cambridge Stage n is the school year for ages n+4 to n+5
+  const ageOf = n => `Ages ${n === 1 ? 4 : n + 4}–${n + 5}`;   // Cambridge Stage n is the school year for ages n+4 to n+5; Stage 1 is for children of 4, too (owner, 1 Jan 2027)
   // the characters of the course pages: each stage's island guide (Stages 1–6), a library character for Stages 7–9 and a host for the page;
   // no character appears twice, on one page or across the three subjects
   const CAST = { science: { host: 'explorer', 7: 'inventor', 8: 'detective', 9: 'astronaut' }, maths: { host: 'instructor', 7: 'architect', 8: 'engineer', 9: 'accountant' },
@@ -4370,7 +4370,7 @@
   const lpMd = t => String(t || '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
   const Home = window.AtomicHome({ UI, go, $main, openPreview, videoUrl, gsrc, docUrl, gameCtx, noteBlock, unitIcon, faq, langPick, coverFilm, TR });
   function faq() {
-    const qa = [['Who is Camday for?', 'Learners aged about 5–14 following Cambridge Primary or Lower Secondary Science, Mathematics or English (Stages 1 to 9), at an international or bilingual school or studying at home.'],
+    const qa = [['Who is Camday for?', 'Learners aged about 4–14 following Cambridge Primary or Lower Secondary Science, Mathematics or English (Stages 1 to 9), at an international or bilingual school or studying at home.'],
       ['Do I need an account?', 'Not to look around: from the home page you can open the first lesson of Unit 1 or Unit 3 of any course, with its practice. A free account opens the whole of Units 1 and 3 of your stage in all three subjects, with their tests, and Sets A and B of the Progress Check and Checkpoint papers (or Papers 1 and 2). A plan opens every unit and all the papers of your subjects.'],
       ['Which stage should I choose?', 'The stage your school year is studying. When you sign up you can take a short quiz on the stage before, per subject, and see which units are not secure yet.'],
       ['Can I study more than one stage?', 'One learner account studies one stage at a time, in one, two or all three subjects. When 70% of its practice is done and 70% of its Unit Tests are passed, you can move on to another stage. Every practice question counts, except the optional ones in English: Reading and Extra in Stages 6 to 9, and the grammar game in Stages 1 and 2.'],
