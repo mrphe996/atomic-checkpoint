@@ -116,6 +116,12 @@ for (const [n, name] of [[17, 'Mathematics 7'], [18, 'Mathematics 8'], [19, 'Mat
   for (const f of fs.readdirSync(DIR).filter(f => new RegExp(`^stage${n}-unit\\d+\\.json$`).test(f))) for (const s of JSON.parse(fs.readFileSync(new URL(f, DIR), 'utf8')).sections) for (const p of ['req', 'prac', 'more', 'adv', 'ext']) for (const q of s[p] || []) if (q.type === 'mcq') for (const o of q.options) if (says.test(o.t)) c[+!!o.ok]++;
   assert.ok(c[0] + c[1] > 20 && c[1] >= (c[0] + c[1]) / 5, 'wrong and right: ' + c);
 });
+// the options of a question are written alike, so their length says nothing (OPTIONS-ALIKE-01)
+for (const n of [3, 4, 5, 6, 7, 8, 9]) test(`Science ${n}: the options of a Practice question are alike in length`, () => {
+  const c = [0, 0]; for (const f of fs.readdirSync(DIR).filter(f => new RegExp(`^stage${n}-unit\\d+\\.json$`).test(f))) for (const s of JSON.parse(fs.readFileSync(new URL(f, DIR), 'utf8')).sections) for (const p of ['req', 'prac', 'more', 'adv']) for (const q of s[p] || []) {
+    if (q.type !== 'mcq' || q.options.filter(o => o.ok).length !== 1) continue; const L = ok => q.options.filter(o => !!o.ok === ok).map(o => o.t.replace(/<[^>]+>/g, '').length), [a] = L(true), b = Math.max(...L(false)); if (Math.max(a, b) > 12) { c[0]++; c[1] += a > b; } }
+  assert.ok(c[0] > 200 && c[1] <= c[0] * .4, 'questions and those where one stands out: ' + c);
+});
 test('a row of squares begins with four sticks, and a sequence with two gaps tells its rule (UT-WORDS-03)', () => {
   const off = [], walk = o => { if (!o || typeof o !== 'object') return; const p = typeof o.prompt === 'string' ? o.prompt : ''; if (/\b1 square (?:uses |needs )?(\d+)/.test(p) && !/\b1 square (?:uses |needs )?4\b/.test(p) || /☐, ☐/.test(p) && !/rule|same number|linear|each time|equally spaced/i.test(p)) off.push(o.id); Object.values(o).forEach(walk); };
   for (const f of fs.readdirSync(DIR).filter(f => /^stage1\d-/.test(f))) walk(JSON.parse(fs.readFileSync(new URL(f, DIR), 'utf8')));

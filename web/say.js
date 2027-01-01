@@ -13,39 +13,52 @@
   const spell = n => n < 20 ? ONES[n] : n < 100 ? TENS[Math.floor(n / 10) - 2] + (n % 10 ? ' ' + ONES[n % 10] : '') : n < 1000 ? ONES[Math.floor(n / 100)] + ' hundred' + (n % 100 ? ' and ' + spell(n % 100) : '') : spell(Math.floor(n / 100)) + ' ' + spell(n % 100);
   const NTH = { one: 'first', two: 'second', three: 'third', five: 'fifth', eight: 'eighth', nine: 'ninth', twelve: 'twelfth' }, nth = n => spell(n).replace(/[a-z]+$/, w => NTH[w] || w.replace(/y$/, 'ie') + 'th');   // 3rd is third, 21st is twenty first
   const digits = t => t.replace(/(\d+)(?:st|nd|rd|th)\b/gi, (_, d) => ` ${nth(+d)} `).replace(/\d+/g, d => ` ${spell(+d)} `);
-  const SOUND = 'to two too|for four|one won|eight ate|by bye buy|see sea|sun son|hear here|right write|blue blew|red read|bee be b|see c|you u|are r|i eye|no know|their there|meet meat|flower flour|hi high|grey gray|its itis|air heir|ant aunt|bear bare|been bin|board bored|brake break|cell sell|cent sent scent|close clothes|colour color|coloured colored|dear deer|fair fare|flew flu|guest guessed|hair hare|harbour harbor|heard herd|hole whole|hour our|knight night|knot not|knew new|made maid|mail male|metre meter|metres meters|mist missed|nose knows|pair pear|pairs pears|passed past|paws pause|peace piece|plain plane|rain reign|real reel|road rode|role roll|sail sale|scene seen|side sighed|so sew|some sum|steal steel|story storey|straight strait|tail tale|their theyare|threw through|tide tied|toe tow|wait weight|war wore|waste waist|way weigh|weak week|wear where|weather whether|which witch|whose whois|wood would|your youare'.split('|').map(x => x.split(' '));   // the browser hears a sound and picks one spelling
+  // Words that sound the same: the browser hears a sound and picks one spelling. The list goes through every word of the sentences and the Science words, checked against a pronouncing dictionary (British English)
+  const SOUND = 'to two too|for four fore|one won|eight ate|by bye buy|see sea c|sun son|hear here|right write|blue blew|red read|read reed|be bee b|you u|are r|i eye|oh owe o|or ore oar awe|no know|their there theyare|meet meat|flower flour|hi high|its itis|air heir|ant aunt|aunts arent|band banned|bear bare|been bin|berry bury|board bored|born borne|brake break|bread bred|build billed|but butt|ceiling sealing|cell sell|cells sells|cent sent scent|claws clause|close clothes|cocoa coco|dear deer|died dyed|draw drawer|fair fare|father farther|feet feat|find fined|finish finnish|flew flu|floor flaw|fourth forth|guest guessed|gym jim|hair hare|hall haul|heard herd|heart hart|higher hire|him hymn|hole whole|hour our|hours ours|in inn|key quay|knight night|knights nights|knot not|knew new|least leased|lesson lessen|lie lye|light lite|lock loch|made maid|mail male|mind mined|missed mist|morning mourning|mum mom|nil zero|nose knows|packed pact|pair pear|pairs pears|passed past|paws pause pores|peace piece|plain plane|please pleas|pole poll|poles polls|poor pour pore paw|prey pray|queue cue|rain reign rein|raining reigning|rains reigns reins|raise rays|real reel|reeds reads|road rode rowed|rock roc|role roll|root route|roots routes|sail sale|saw sore soar|scene seen|seek sikh|side sighed|sink sync|so sew sow|socks sox|some sum|source sauce|stairs stares|steal steel|story storey|straight strait|sunny sonny|sweet suite|sweets suites|tail tale|talk torque|tea tee t|threw through thru|tide tied|toe tow|vein vain vane|wait weight|waited weighted|waits weights|war wore|waste waist|waved waived|way weigh|ways weighs|weak week|wear where ware|weather whether|whales wales|which witch|whose whois|wood would|wrap rap|your youare'.split('|').map(x => x.split(' '));
+  const us = w => w.length < 5 ? w : w.replace(/our(?=s?$|ed$|ful|ite|hood|ing)/, 'or').replace(/is(?=(e[ds]?|ing|ations?)$)/, 'iz').replace(/^(trave|cance|jewe)ll/, '$1l').replace(/([bt])re(?=s?$)/, '$1er').replace(/practic/, 'practis').replace(/^oe/, 'e').replace(/^gray/, 'grey');   // colour and color, travelled and traveled
   // a phone writes a date and a time its own way: "3 June", "June 3rd" for the third of June, "3:00" for three o'clock
   const MON = '(January|February|March|April|May|June|July|August|September|October|November|December)';
-  const phone = t => t.replace(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?(?: of)? ${MON}\\b`, 'gi'), (_, d, m) => `the ${nth(+d)} of ${m}`).replace(new RegExp(`\\b${MON} (\\d{1,2})(?:st|nd|rd|th)?\\b`, 'gi'), (_, m, d) => `the ${nth(+d)} of ${m}`).replace(/\b(\d{1,2}):00\b/g, "$1 o'clock");
+  const phone = t => t.replace(/\b(g)onna\b/gi, '$1oing to').replace(/\b(w)anna\b/gi, '$1ant to').replace(/\b(g)otta\b/gi, '$1ot to').replace(/(\d) ?(km|kg|m|g)\b/g, (_, d, u) => d + { km: ' kilometres', kg: ' kilos', m: ' metres', g: ' grams' }[u]).replace(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?(?: of)? ${MON}\\b`, 'gi'), (_, d, m) => `the ${nth(+d)} of ${m}`).replace(new RegExp(`\\b${MON} (\\d{1,2})(?:st|nd|rd|th)?\\b`, 'gi'), (_, m, d) => `the ${nth(+d)} of ${m}`).replace(/\b(\d{1,2}):00\b/g, "$1 o'clock").replace(/(\d) ?[-–] ?0\b/g, '$1 nil');
+  // what stands for two things is tried both ways, and the one that fits the sentence better is taken: "2468" is a number or two, four, six, eight; "he's" is he is or he has, "I'd" I would or I had; 2:30 two thirty or half past two; 100 one or a hundred
+  const WAYS = [t => t, t => t.replace(/\d{3,}/g, d => [...d].join(' ')), t => t.replace(/[’']s\b/g, ' has').replace(/[’']d\b/g, ' had'), t => t.replace(/[’']d\b/, ' had'), t => t.replace(/\b(\d{1,2}):30\b/g, 'half past $1').replace(/\b100\b/g, 'a hundred')];
   // a browser writes "10" for "ten" and "I would" for "I'd", so the sentence and what was heard are both written out the long way: "I'd" → i, would
-  const plain = w => digits(GradeCore.expand(w.replace(/\blet[’']s\b/i, 'let us')).replace(/'/g, '')).split(/[^a-z]+/).filter(Boolean);
-  /* The words that stand in what was heard, in the order of the sentence: [number of the word, place in what was heard, how many pieces of it]. The letters have to be the same, also when the browser writes two words as one ("sandhills") or one as two;
-     a small slip is forgiven only in a word of eight letters or more, because in a short word one letter makes another word: light, right.
-     soft (the tap room of Stages 1–2): a missing or extra s and one letter in a word of five or more are forgiven too.
-     soft 'sound' (a sentence that is read aloud, READ-CHECK-01): only words that sound the same are forgiven: whole, hole */
-  function match(words, heard, typed, soft) {
-    if (!typed) heard = phone(soft === true ? heard.replace(/\d{3,}/g, d => [...d].join(' ')) : heard);   // soft: "2468" is two, four, six, eight
-    const T = heard.split(/\s+/).filter(Boolean), P = T.map(plain), H = P.flat(), W = words.map(w => [plain(w).join(''), bare(w).toLowerCase().replace(/[^a-z]/g, '')]), memo = {};   // "it's": itis, or its
-    const same = (w, h) => w === h || !typed && (w.length > 7 || soft === true) && Primary.heardOk(w, [h]) || soft && SOUND.some(p => p.includes(w) && p.includes(h));
+  const plain = w => digits(GradeCore.expand(w.replace(/\blet[’']s\b/i, 'let us')).replace(/%/g, ' per cent').replace(/'/g, '')).split(/[^a-z]+/).filter(Boolean);
+  // no browser knows these names, so any word that is heard in the place of one is right. A test finds a name of the sentences that is not here
+  const NAME = /^(ali|ben|da|ellie|eva|huy|kim|lan|lat|leo|liz|lucy|mai|marco|marcus|minh|nam|nour|omar|quito|raj|sara|taupo|tom)$/;
+  /* The words that stand in what was heard, in the order of the sentence: [number of the word, place in what was heard, how many pieces of it]. Right is the same word or one that sounds the same (whole, hole), also when the browser writes two words as one ("sandhills")
+     or one as two; one letter more or less is another word: light, right. typed: only the same word (SAY-90-01).
+     had: the numbers of the words that were right in an earlier try. Then a few words are the red ones said again, and are looked for among them */
+  function fit(words, heard, typed) {
+    const T = heard.split(/\s+/).filter(Boolean), P = T.map(plain), H = P.flat(), W = words.map((w, i) => [plain(w).join(''), bare(w).toLowerCase().replace(/[^a-z]/g, ''), plain(w + ' ' + (words[i + 1] || '')).join('')].map((x, k) => (k < 2 ? x : x.slice(0, x.length - plain(words[i + 1] || '').join('').length)))), memo = {};   // "it's": itis, or its; "who's been": whohas
+    const name = words.map(w => !typed && NAME.test(bare(w).toLowerCase().replace(/[’']s$/, ''))), same = (w, h) => w === h || us(w) === us(h) || !typed && SOUND.some(p => p.includes(w) && p.includes(h));
     const best = (i, j) => {
       if (i === W.length || j >= H.length) return []; const k = i + ' ' + j; if (memo[k]) return memo[k];
       const all = [best(i + 1, j), best(i, j + 1)];
       for (const like of [(w, h) => w === h, same]) for (const n of [1, 2, 3, 4]) if (W[i].some(w => like(w, H.slice(j, j + n).join('')))) all.push([[i, j, n], ...best(i + 1, j + n)]);   // the very word before one that is only like it: "it is" for "it's", not "it" alone
-      if (W[i + 1] && W[i][0] + W[i + 1][0] === H[j]) all.push([[i, j, 1], [i + 1, j, 0], ...best(i + 2, j + 1)]);
+      if (name[i]) all.push([[i, j, 1], ...best(i + 1, j + 1)]);
+      if (W[i + 1] && (W[i][0] + W[i + 1][0] === H[j] || name[i] && name[i + 1])) all.push([[i, j, 1], [i + 1, j, 0], ...best(i + 2, j + 1)]);
       return memo[k] = all.reduce((a, b) => (b.length > a.length ? b : a));
     };
     return { H, hits: best(0, 0), T, P };
   }
+  function match(words, heard, typed, had) {
+    const ways = typed ? [heard] : [...new Set(WAYS.map(f => f(phone(heard))))], look = list => ways.map(t => fit(list, t, typed)).reduce((a, b) => (b.hits.length > a.hits.length ? b : a)), all = look(words);
+    const red = [...words.keys()].filter(i => !had || !had.has(i)); if (red.length === words.length || all.H.length > red.length + 1) return all;
+    const few = look(red.map(i => words[i])); return { ...few, hits: few.hits.map(([i, ...at]) => [red[i], ...at]) };
+  }
   const clear = (...a) => match(...a).hits.map(h => h[0]);
-  /* The rule of the tap rooms. ok: each word of the sentence, heard or not; fits: this was the sentence. One little word may be swallowed, but another word in its place, or one word more, makes another sentence:
+  const enough = (right, all) => right * 10 >= all * 9;   // nine words in ten let the learner go on (SAY-90-01)
+  const keep = (had, ok) => { if (ok.filter(Boolean).length * 2 >= ok.length) ok.forEach((x, i) => x && had.add(i)); };   // what was right stays right, when it was this sentence: half of it at least. One word that fits by chance is not kept
+  /* The rule of the tap rooms and of "Say the word". ok: each word, heard now or in an earlier try (had), or not; fits: nine in ten were. Another word in the place of one, or one word more, makes another sentence:
      "under" for "on", "can't" for "can" (WORD-SWAP-01). When no word is missing, a word said again or an article too many changes nothing; "um" never does */
-  const ARTICLE = /^(an?|the)$/, LITTLE = /^(is|it|to|in|on|at|my|and|of)$/, HUM = /^(u[mh]+|erm?|[ao]h|h?mm+)$/;
-  function read(words, said) {
-    const { H, hits } = match(words, said, false, true), ok = words.map((w, i) => !/[a-z\d]/i.test(w) || hits.some(h => h[0] === i)), miss = words.filter((w, i) => !ok[i]).map(w => bare(w).toLowerCase());
-    const taken = H.map((_, j) => hits.some(([, at, n]) => j >= at && j < at + n)); let j = 0; const again = (_, k) => !taken.slice(j, j + k + 1).includes(true) && H.slice(j, j + k + 1).join() === H.slice(j + k + 1, j + 2 * k + 2).join();
-    while (j < H.length) { const n = taken[j] || HUM.test(H[j]) || !miss.length && ARTICLE.test(H[j]) ? 1 : !miss.length && H.findIndex(again) + 1; if (!n) break; j += n; }
-    const more = j < H.length; if (more && !miss.length) ok[(hits.filter(h => h[1] < j).pop() || hits[0])[0]] = false;   // the word before the one too many is to be read again
-    return { ok, fits: !more && (!miss.length || miss.length === 1 && words.length > 1 && (ARTICLE.test(miss[0]) || words.length > 3 && LITTLE.test(miss[0]))) };
+  const ARTICLE = /^(an?|the)$/, HUM = /^(u[mh]+|erm?|[ao]h|h?mm+)$/;
+  const tooMany = (H, hits) => { const taken = H.map((_, j) => hits.some(([, at, n]) => j >= at && j < at + n)), out = []; let j = 0; const again = (_, k) => !taken.slice(j, j + k + 1).includes(true) && H.slice(j, j + k + 1).join() === H.slice(j + k + 1, j + 2 * k + 2).join();
+    while (j < H.length) { const n = taken[j] || HUM.test(H[j]) || ARTICLE.test(H[j]) ? 1 : H.findIndex(again) + 1; if (!n) out.push(j); j += n || 1; } return out; };   // the places of the words too many
+  const before = (hits, j) => (hits.filter(h => h[1] < j).pop() || hits[0])[0];   // the word before a word too many is to be read again
+  function read(words, said, had = new Set()) {
+    const { H, hits } = match(words, said, false, had), ok = words.map((w, i) => !/[a-z\d]/i.test(w) || hits.some(h => h[0] === i)), more = ok.includes(false) ? [] : tooMany(H, hits);
+    if (more.length) ok[before(hits, more[0])] = false;
+    const now = ok.map((x, i) => x || had.has(i)); return { ok: now, fits: enough(now.filter(Boolean).length, now.length) };
   }
 
   /* ---------- the parts of a word: el·e·phant, walk·ing ---------- */
@@ -72,11 +85,12 @@
 
   /* ---------- the sentence beside what was said ---------- */
   // words: each word of the sentence, ok or not, by: the word that was said in its place, parts: its parts, ok or not; said: each word that was heard, ok when it belongs to the sentence (READ-CHECK-01)
-  function compare(words, heard, soft) {
-    const { H, hits, T, P } = match(words, heard, false, soft || 'sound'), used = H.map((_, j) => hits.some(([, at, n]) => j >= at && j < at + n)), free = used.map(x => !x), low = w => bare(w).toLowerCase().replace(/[^a-z]/g, '');
+  function compare(words, heard, typed, had) {
+    const { H, hits, T, P } = match(words, heard, typed, had), used = H.map((_, j) => hits.some(([, at, n]) => j >= at && j < at + n)), free = used.map(x => !x), low = w => bare(w).toLowerCase().replace(/[^a-z]/g, '');
     const like = (a, b) => { const M = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0)), keep = new Set(); for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) M[i][j] = a[i] === b[j] ? M[i + 1][j + 1] + 1 : Math.max(M[i + 1][j], M[i][j + 1]);
       for (let i = 0, j = 0; i < a.length && j < b.length;) if (a[i] === b[j]) { keep.add(i); i++; j++; } else if (M[i + 1][j] >= M[i][j + 1]) i++; else j++; return keep; };   // the letters of a that stand in b, in their order
-    const out = words.map((w, i) => ({ w, ok: hits.some(h => h[0] === i) })), gap = i => [Math.max(0, ...hits.filter(h => h[0] < i).map(h => h[1] + h[2])), Math.min(H.length, ...hits.filter(h => h[0] > i).map(h => h[1]))];
+    const not = hits.length ? tooMany(H, hits).filter(j => H[j] === 'not').map(j => before(hits, j)) : [];   // "he is not" for "he is": other words too many are only shown
+    const out = words.map((w, i) => ({ w, ok: hits.some(h => h[0] === i) && !not.includes(i) || !!had && had.has(i) })), gap = i => [Math.max(0, ...hits.filter(h => h[0] < i).map(h => h[1] + h[2])), Math.min(H.length, ...hits.filter(h => h[0] > i).map(h => h[1]))];
     out.forEach((x, i) => { const t = low(x.w); let keep = new Set();
       if (!x.ok) { const [from, to] = gap(i), there = H.map((_, j) => j).filter(j => j >= from && j < to && free[j]), alone = there.length === 1 && out.filter((y, k) => !y.ok && gap(k)[0] === from).length === 1;
         const [j, k] = there.map(j => [j, like(t, H[j])]).sort((a, b) => b[1].size - a[1].size)[0] || []; if (j != null && (alone || k.size * 2 >= Math.max(t.length, H[j].length))) { free[j] = false; x.by = H[j]; keep = k; } }
@@ -185,33 +199,43 @@
     if (items.length) { host.replaceChildren(root); show(); addEventListener('hashchange', hush, { once: true }); }
     return { stop: hush };
   }
-  /* ---------- a sentence read aloud, in the entry quiz ---------- */
+  /* ---------- a sentence read aloud: in the entry quiz and in "Listen and repeat" ---------- */
   const sentence = text => text.split(/\s+(?=\S*[\p{L}\p{N}])/u);   // its words; a dash between two words belongs to the first one
   // both lines: the words of the sentence with a tick or a cross, and the words that were heard. done: the turn is over, so what is not green is red
   const above = (c, done) => c.words.flatMap((x, i) => [i ? ' ' : '', el('span', x.ok ? { class: 'ok' } : done ? { class: 'no' } : {}, x.w, x.ok || done ? mark(x.ok ? 'check' : 'x') : '')]);
   const below = (c, done) => c.said.flatMap((x, i) => [i ? ' ' : '', done && !x.ok ? el('mark', {}, x.t) : x.t]);
   const right = c => c.words.filter(x => x.ok).length, SKIP = 'You can go on without this part.';
   // what was read, for the page of the result: rows of { text, said }
-  const report = (rows, soft) => el('ul', { class: 'ra-list' }, ...rows.map(r => { const c = compare(sentence(r.text), r.said, soft); return el('li', {}, el('p', { class: 'sy-text', ...english }, ...above(c, true)), el('p', { class: 'ra-heard' }, 'You said', ': ', el('span', english, ...below(c, true)))); }));
+  const report = rows => el('ul', { class: 'ra-list' }, ...rows.map(r => { const c = compare(sentence(r.text), r.said); return el('li', {}, el('p', { class: 'sy-text', ...english }, ...above(c, true)), el('p', { class: 'ra-heard' }, 'You said', ': ', el('span', english, ...below(c, true)))); }));
   /* The sentence always stands at the top. While the learner reads, the words that are heard are written under it, and each word of the sentence turns green as soon as it was said. Then both lines are compared: a word that is missing, or was another word, is red, and shows which of its parts was heard.
-     Three tries, the best one counts. was: the best reading so far, when the learner comes back; change(best) tells the quiz a better one: { ok, all, said } (READ-CHECK-01) */
-  function reading(host, it, soft, was, change) {
-    const words = sentence(it.text), line = el('p', { class: 'sy-text', ...english }), said = el('p', { class: 'ra-said' }), out = el('div', { class: 'sy-out', role: 'status' }), foot = el('div', { class: 'sy-talk' });
-    let turn = 0, on = false, ended = false, tries = 0, best = was;
-    const micB = el('button', { type: 'button', class: 'sy-mic', id: 'raMic', onclick: () => listen() }, el('span', { class: 'sy-dot' }, art('microphone', 50)), el('b', {}, ''));
-    const drawMic = () => { micB.classList.toggle('on', on); micB.lastChild.textContent = on ? 'Listening… tap to finish' : best ? 'Read it again' : 'Tap and read'; };
+     Three tries, the best one counts. was: the best reading so far, when the learner comes back; change(best) tells the quiz a better one: { ok, all, said } (READ-CHECK-01)
+     pass(how): a lesson, where nine words in ten have to be right before the learner goes on. A word that was right stays green, so the red ones may be said alone. After three tries, or where nobody can listen, the sentence may be typed: nine words in ten, too. how: 'ok' (said) or 'typed' (SAY-90-01) */
+  function reading(host, it, was, change, pass) {
+    const words = sentence(it.text), line = el('p', { class: 'sy-text', ...english }), said = el('p', { class: 'ra-said' }), you = el('b', {}, 'You said'), out = el('div', { class: 'sy-out', role: 'status' }), foot = el('div', { class: 'sy-talk' }), had = new Set();
+    let turn = 0, on = false, ended = false, tries = 0, best = was, over = false, mic = true;
+    const look = (text, typed) => compare(words, text, typed, pass && !typed ? had : null);
+    const micB = el('button', { type: 'button', class: 'sy-mic', ...(pass ? {} : { id: 'raMic' }), onclick: () => listen() }, el('span', { class: 'sy-dot' }, art('microphone', 50)), el('b', {}, ''));
+    const drawMic = () => { micB.classList.toggle('on', on); micB.lastChild.textContent = on ? 'Listening… tap to finish' : pass ? (tries ? 'Say it again' : 'Tap and say it') : best ? 'Read it again' : 'Tap and read'; };
     const hush = () => { turn++; on = false; Primary.stop(); drawMic(); };
     const model = () => { hush(); return it.audio ? Primary.play(it.audio, 1, it.text) : CamTap.say(it.text); };   // Stages 1 and 2: the guide has a clip of every sentence
-    function paint(text, done) {
-      const c = compare(words, text, soft); line.replaceChildren(...above(c, done));
+    const inp = el('input', { type: 'text', class: 'tin', maxlength: 200, autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', lang: 'en' });
+    const keys = el('form', { class: 'ra-keys', onsubmit: e => { e.preventDefault(); if (!inp.value.trim()) return inp.focus(); hush(); result(inp.value, true); } }, el('label', {}, 'Or type the sentence', inp), el('button', { class: 'btn' }, 'Check'));
+    function paint(text, done, typed) {
+      const c = look(text, typed); line.replaceChildren(...above(c, done)); you.textContent = typed ? 'You typed' : 'You said';
       said.replaceChildren(c.said.length ? el('span', english, ...below(c, done)) : el('span', { class: 'muted' }, on ? 'Listening…' : 'Your words appear here while you read.')); return c;
     }
     const tell = (...t) => { paint('', false); out.replaceChildren(el('p', {}, ...t)); };
-    function result(text) {
-      const c = paint(text, true), miss = [...new Map(c.words.filter(x => !x.ok).map(x => [bare(x.w).toLowerCase(), x])).values()], keys = document.activeElement === micB;
-      out.replaceChildren(el('b', { class: miss.length ? '' : 'good' }, `${right(c)} of ${words.length} words right`), miss.length ? el('div', { class: 'ra-miss' }, ...miss.map(x => el('button', { type: 'button', class: 'btn', 'aria-label': `${bare(x.w)}: hear this word slowly`, 'data-tr': '', onclick: () => { hush(); QE.speak(bare(x.w)); } },
-        art('volume', 22), el('span', english, ...x.parts.flatMap((p, i) => [i ? '·' : '', el('span', { class: p.ok ? 'ok' : 'no' }, p.t)]))))) : '');
-      foot.replaceChildren(tries < 3 && miss.length ? micB : '', button('btn', 'Hear the sentence', model, art('volume', 24))); if (keys) (micB.isConnected ? micB : foot.lastChild).focus({ preventScroll: true });
+    const hearB = button('btn', 'Hear the sentence', model, art('volume', 24));
+    const lay = (...list) => { const held = foot.contains(document.activeElement) && document.activeElement; foot.replaceChildren(...list); const to = held && (held.isConnected ? held : foot.querySelector('button')); if (to) to.focus({ preventScroll: true }); };
+    const noEar = why => { mic = false; tell(why, ' ', pass ? 'Type the sentence here instead.' : SKIP); lay(...(pass ? [hearB, keys] : [])); };
+    function result(text, typed) {
+      const c = paint(text, true, typed), n = right(c), miss = [...new Map(c.words.filter(x => !x.ok).map(x => [bare(x.w).toLowerCase(), x])).values()], good = pass ? enough(n, words.length) : !miss.length;
+      if (pass && !typed) keep(had, c.words.map(x => x.ok));
+      out.replaceChildren(el('b', { class: good ? 'good' : '' }, `${n} of ${words.length} words right` + (pass ? ` · ${Math.floor(100 * n / words.length)}%` : '')), pass && !good ? el('p', {}, 'You need 90% to go on. ', typed ? 'Look at the red words and type them again.' : `Say the red words again, or ${tries > 2 ? 'type the sentence below' : 'the whole sentence'}.`) : '',
+        miss.length ? el('div', { class: 'ra-miss' }, ...miss.map(x => el('button', { type: 'button', class: 'btn', 'aria-label': `${bare(x.w)}: hear this word slowly`, 'data-tr': '', onclick: () => { hush(); QE.speak(bare(x.w)); } },
+          art('volume', 22), el('span', english, ...x.parts.flatMap((p, i) => [i ? '·' : '', el('span', { class: p.ok ? 'ok' : 'no' }, p.t)]))))) : '');
+      lay(mic && (pass ? !good : tries < 3 && miss.length) ? micB : '', hearB, pass && !good && (!mic || tries > 2) ? keys : '');
+      if (pass && good && !over) { over = true; pass(typed ? 'typed' : 'ok'); }
     }
     async function listen() {
       if (on) { ended = true; return Primary.hearStop(); }   // the second tap: what was said so far counts
@@ -220,17 +244,18 @@
       // A slow reader pauses, and the browser takes a pause for the end: it listens on, seven seconds at a time, until the last word was said or about as many words as stand there. A tap ends it, and so does the moment when every word is green
       const live = alts => { if (my === turn && paint(all(alts[0]), false).words.every(x => x.ok)) { ended = true; Primary.hearStop(); } };
       for (let more = true; more;) {
-        h = await Primary.hear(got ? 7000 : 15000, undefined, null, live); if (my !== turn) return;
-        if (h.alts.length) got = h.alts.map(all).reduce((a, b) => (right(compare(words, b, soft)) > right(compare(words, a, soft)) ? b : a));   // of up to five readings the one nearest to the sentence
-        const c = compare(words, got, soft); more = h.alts.length && !h.err && !ended && !c.words[words.length - 1].ok && c.said.length < words.length - 1 && Date.now() < till;
+        h = await Primary.hear(!got ? 15000 : had.size ? 4000 : 7000, undefined, null, live); if (my !== turn) return;
+        if (h.alts.length) got = h.alts.map(all).reduce((a, b) => (right(look(b)) > right(look(a)) ? b : a));   // of up to five readings the one nearest to the sentence
+        const c = look(got); more = h.alts.length && !h.err && !ended && (had.size ? c.words.some(x => !x.ok) : !c.words[words.length - 1].ok) && c.said.length < words.length - 1 && Date.now() < till;
       }
       on = false; drawMic(); if (h.err === 'cut') return best ? result(best.said) : paint('', false);   // the tab was hidden: ready for the next try
-      if (!got) return !h.err || ['no-speech', 'aborted', 'timeout'].includes(h.err) ? tell('No words were heard. Tap the microphone and read it again.') : (micB.remove(), tell(WHY[h.err] || 'Speech checking is not available here.', ' ', SKIP));
-      tries++; const ok = right(compare(words, got, soft)); if (!best || ok >= best.ok) change(best = { ok, all: words.length, said: got }); drawMic(); result(got); out.scrollIntoView({ block: 'nearest' });
+      if (!got && h.err && !['no-speech', 'aborted', 'timeout'].includes(h.err)) return noEar(WHY[h.err] || 'Speech checking is not available here.');
+      if (!got) { if (pass) { tries++; drawMic(); lay(micB, hearB, tries > 2 ? keys : ''); } return tell(pass ? 'No words were heard. Tap the microphone and say it again.' : 'No words were heard. Tap the microphone and read it again.'); }   // a microphone that hears nothing: after the third time the sentence may be typed
+      tries++; const ok = right(look(got)); if (!best || ok >= best.ok) change(best = { ok, all: words.length, said: got }); drawMic(); result(got); out.scrollIntoView({ block: 'nearest' });
     }
-    host.replaceChildren(el('div', { class: 'ra-box std' }, el('b', {}, 'Read this aloud'), line), el('div', { class: 'ra-box' }, el('b', {}, 'You said'), said), out, foot);
-    if (best) result(best.said); else if (canHear()) { paint('', false); foot.append(micB); drawMic(); } else tell(NO_EAR, ' ', SKIP);
+    host.replaceChildren(el('div', { class: 'ra-box std' }, el('b', {}, pass ? 'Say this aloud' : 'Read this aloud'), line), el('div', { class: 'ra-box' }, you, said), out, foot);
+    if (best) result(best.said); else if (canHear()) { paint('', false); lay(micB); drawMic(); } else noEar(NO_EAR);
     return { stop: hush };
   }
-  window.CamSay = { mount, reading, report, canHear, clear, read, compare, parts };
+  window.CamSay = { mount, reading, report, canHear, clear, read, compare, enough, keep, parts, NAME };
 })();

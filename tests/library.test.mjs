@@ -39,6 +39,14 @@ test('the words of Science 3-6 find the drawing they name (vocab-art.js: a sieve
   assert.ok(['pour', 'vinegar', 'juice', 'oil', 'card'].every(k => ['cardboard', k].includes(g.CamVocabArt.SCI[k])) && words.length > 100, String(words.length));
 });
 
+test('two answers of a question in Science 3-6 never show one drawing: a child could not tell them apart (SAME-PICTURE-01)', () => {
+  const g = vm.createContext({ console, Response, fetch: async () => new Response('{}') }); g.window = g; vm.runInContext('globalThis.window = globalThis', g); const run = a => vm.runInContext(fs.readFileSync(`web/${a}.js`, 'utf8'), g); for (const [, a] of fs.readFileSync('web/index.html', 'utf8').matchAll(/src="(art[\w-]*)\.js"/g)) run(a);
+  run('vocab-art'); const node = { style: {}, append() { }, setAttribute() { } }; g.document = { createElement: () => node, head: node, addEventListener() { } }; run('emoji-art');
+  const draw = e => /^@/.test(e) ? e.slice(1) : (String(e).match(g.CamEmoji.RE) || [e]).map(x => g.CamEmoji.name(x) || x).join('+'), same = []; let n = 0;   // the table of words (vocab-art.js) goes before the picture of the file, so new words can change a picture
+  for (const f of fs.readdirSync(W).filter(f => /^stage[3-6]-unit\d+\.json$/.test(f))) { const d = J(W + f); g.CamVocabArt.sci(d); for (const s of d.sections) for (const k of ['req', 'prac', 'adv', 'more']) for (const q of s[k] || []) if (q.type === 'mcq' && q.options.every(o => o.e)) { n++; if (new Set(q.options.map(o => draw(o.e))).size < q.options.length) same.push(q.id); } }
+  assert.deepEqual(same, []); assert.ok(n > 900, String(n));
+});
+
 test('no question a learner sees has one small icon in an empty box, which looked like a picture that did not load (EMPTY-PIC-01); a scene names a place and drawings that exist, and is printed without its ground', () => {
   const g = vm.createContext({ console }); g.window = g; vm.runInContext('globalThis.window = globalThis', g);
   for (const [, a] of fs.readFileSync('web/index.html', 'utf8').matchAll(/src="((?:art|figures)[\w-]*)\.js"/g)) vm.runInContext(fs.readFileSync(`web/${a}.js`, 'utf8'), g);

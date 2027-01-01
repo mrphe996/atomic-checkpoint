@@ -38,8 +38,8 @@ R The muscles work in pairs. When the front muscle contracts and gets shorter, t
 H A joint is where two bones meet. What must the muscle pull on?
 R To bend a joint, a muscle must go across it. It pulls one bone towards the other bone. A muscle on only one bone cannot do that.
 = It cannot pull on the next bone. | Correct. A muscle must go across the joint. | 🙅
-- It is too strong. | A strong muscle pulls harder. That is not the problem. | 💪
-- It can only push. | Muscles pull. They never push. | 🫸
+- It needs to be much stronger. | It is a strong muscle already. That is not the problem. | 💪
+- It can only push, never pull. | Muscles pull. They never push. | 🫸
 
 @ stage4-unit01 1.4 O4
 ? Reasoning | Animal X has eight legs and a hard outside skeleton. Animal Y has no legs, but it has a backbone. Which one is a vertebrate?
@@ -59,9 +59,9 @@ R The hard skeleton protects the crab. While the new one is soft, other animals 
 ? Reasoning | Mia washes her hands. Then she touches a dirty door handle. Then she eats an apple. Why can she still get ill?
 H Look at the order. What did she touch after she washed?
 R Washing takes the germs off. But the door handle put new germs on her hands. She should wash again just before she eats.
-- Apples have no germs. | The problem is what came onto her hands. | 🍎
+- Germs live inside all apples. | The apple is not the problem. Think about the door handle. | 🍎
 = New germs got on her hands. | Correct. She must wash again before she eats. | 🦠
-- Soap makes germs. | Soap takes germs off your skin. | 🧼
+- Soap puts germs on your hands. | Soap takes germs off your skin. | 🧼
 ? Data | A class counts people with a cold. Then the school asks everyone to wash their hands more. Look at the table. What does it show?
 D Week;People with a cold | 1 (before);24 | 2 (before);26 | 3 (more washing);14 | 4 (more washing);9
 H Compare the weeks before with the weeks after.
@@ -124,8 +124,8 @@ R With no plants, the small fish have no food. Then there are fewer small fish, 
 H What does a producer make, and what does it use?
 R A producer makes its own food with energy from sunlight. The mushroom takes food from dead leaves, so it is not a producer.
 = It does not make its own food. | Correct. It takes food from dead leaves. | 🍂
-- It is too small. | A tiny water plant is a producer too. Size does not matter. | 🤏
-- It cannot move. | Plants stay in one place too, and they are producers. | 📌
+- It is too small to be a producer. | A tiny water plant is a producer too. Size does not matter. | 🤏
+- Producers can move, and it cannot. | Plants stay in one place too, and they are producers. | 📌
 
 @ stage4-unit03 3.1 O1
 ? Prediction | You pull the end of an empty syringe to fill it with air. You close the hole and push. The air gets smaller. Now you fill it with water and push. What happens?
@@ -137,8 +137,8 @@ R The particles in a gas are far apart, so you can push them closer. The particl
 ? Reasoning | Someone opens a bottle of perfume in a corner. Why can you soon smell it across the room?
 H What do the particles of a gas do?
 R Some perfume becomes a gas. Its particles move in all directions and spread out through the air, so they reach your nose.
-- The bottle moves to you. | The bottle stays in the corner. | 🧴
-- Your nose makes the smell. | Something must reach your nose. | 👃
+- The liquid flows across the room. | The liquid stays in the bottle in the corner. | 🧴
+- Your nose pulls the smell to you. | Your nose only takes in the air next to it. | 👃
 = The perfume particles spread out. | Correct. Gas particles move all over the room. | @spread
 
 @ stage4-unit03 3.2 O2
@@ -153,7 +153,7 @@ R A liquid changes its shape, but not how much there is. No juice is lost, so th
 H Put oil in a square box. What shape does it take?
 R Oil flows and takes the shape of its container, so it is a liquid. Some liquids flow slowly.
 = Oil takes the shape of its cup. | Correct. That is what a liquid does. | 🫙
-- Oil is yellow. | A colour does not make it a liquid or a solid. | 🟡
+- Oil is yellow, so it is not a solid. | A colour does not make it a liquid or a solid. | 🟡
 - Oil keeps its own shape. | A solid does that. Look at oil in a bottle. | 🧱
 
 @ stage4-unit03 3.3 O3
@@ -161,9 +161,9 @@ R Oil flows and takes the shape of its container, so it is a liquid. Some liquid
 D Time;In the cup | 0 minutes;only ice | 10 minutes;ice and water | 20 minutes;ice and water | 30 minutes;only water
 H There is still some ice at 20 minutes. What is there at 30 minutes?
 R There is ice at 20 minutes and no ice at 30 minutes. So the last ice melted between these two times.
-- Before 10 minutes | There is still ice at 10 minutes. | 🧊
+- Between 10 and 20 minutes | There is still ice at 20 minutes. | 🧊
 = Between 20 and 30 minutes | Correct. There is no ice left at 30 minutes. | 💧
-- After 30 minutes | At 30 minutes there is only water. | ⏰
+- Between 30 and 40 minutes | At 30 minutes there is only water. | ⏰
 ? Reasoning | A gold ring is melted. The gold is poured into a mould and cools. Now it is a small star. Is it still gold?
 H Did a new material form? What changed?
 R Melting and cooling changed only the shape. No new material was made, so it is still gold.
@@ -197,8 +197,8 @@ R It gets 25 °C hotter for each kilometre. 90 + 25 = 115, so it could be about 
 H How thick is the shell? How thick is the crust compared with the whole Earth?
 R The shell is thin and hard, and it is on the outside of the egg. The crust is a thin, hard layer on the outside of the Earth.
 = Both are thin and on the outside. | Correct. The crust is a thin outside layer. | 🥚
-- Both are white. | The model shows size and place, not colour. | ⚪
-- You can eat both. | You cannot eat rock. | 🍽️
+- Both are white and smooth. | The crust is not white, and mountains are not smooth. | ⚪
+- Both are flat, like a dinner plate. | An egg shell is curved, and so is the crust. | 🍽️
 
 @ stage4-unit04 4.2 O2
 ? Prediction | A cut through the ground near a volcano shows layers: ash, then lava rock on the ash, then ash again on top. What does this tell us?
@@ -263,8 +263,8 @@ R The candle was the only light source. A mirror and a white cup only reflect li
 H Light goes between the teeth of the comb. Does it bend?
 R Light travels in straight lines. It goes between the teeth, and the teeth block it. So you see light lines and dark lines.
 = Light lines and dark lines | Correct. The light goes straight between the teeth. | @lightstripes
-- One big dark square | Light can go between the teeth of the comb. | ⬛
-- Only light | The teeth of the comb block some light. | 🔆
+- One dark shape with no gaps | Light can go between the teeth of the comb. | ⬛
+- One bright patch of light | The teeth of the comb block some light. | 🔆
 ? Reasoning | You hold a square card in front of a small lamp. The shadow on the wall is square too, with straight sides. What does this show about light?
 H Light goes past the sides of the card. Does it bend behind the card?
 R Light travels in straight lines. It goes past the sides of the card and does not bend behind it, so the shadow has the shape of the card.
@@ -276,9 +276,9 @@ R Light travels in straight lines. It goes past the sides of the card and does n
 ? Reasoning | A lake is like a mirror in the morning. Then the wind makes small waves, and the picture of the trees is not clear. Why?
 H Is the top of the water still smooth?
 R Smooth water sends the light back in an ordered way, so you see a clear picture. Waves send the light in many directions.
-- The trees moved away. | The trees are in the same place. | 🌳
-= The water is not smooth now. | Correct. Waves send the light in many directions. | 🌊
-- The Sun went out. | It is still day. What did the wind change? | 🌑
+- The trees are too far away from the lake. | The trees are in the same place as before the wind. | 🌳
+= The top of the water is not smooth now. | Correct. Waves send the light in many directions. | 🌊
+- There is not enough light on the lake now. | It is still day. What did the wind change? | 🌑
 ? Prediction | Hoa wants to read a sign in a dark room. She has only a small torch. She points it at a sheet near the sign. Which sheet sends the most light to the sign?
 H Which of these reflects the most light?
 R White paper reflects a lot of light. Black card and brown wood take in most of the light.
@@ -296,9 +296,9 @@ R Venus is a planet. It reflects light from the Sun. It looks very bright becaus
 ? Prediction | You fly in a rocket away from the Sun, past all the planets. You look back at the Sun. How does it look?
 H A thing looks smaller when it is far away.
 R The Sun does not change. But you are much further away, so it looks smaller and less bright. It looks like the other stars.
-- Bigger | Things look bigger when you go near them. | 🌞
+- Bigger, like a huge ball of fire | Things look bigger when you go near them. | 🌞
 = Smaller, like the other stars | Correct. It is a star, and now it is far away. | ⭐
-- It looks the same. | You are much further away now. | 🟰
+- The same as it looks from Earth | You are much further away now. | 🟰
 
 @ stage4-unit05 5.5 O5
 ? Prediction | It is 12 o’clock midday in Hanoi. Your aunt lives on the other side of the Earth. You phone her now. What is she most likely doing?
@@ -347,23 +347,23 @@ R Bath water can conduct electricity. If the hairdryer falls in, the electricity
 ? Reasoning | Pots for a cooker have a metal bottom. A cable has metal inside. Why does a cable need a plastic cover, but the wire inside must be metal?
 H Which part must carry electricity? Which part do you touch?
 R Metal lets electricity go through, so it is inside. Plastic does not, so it is outside where you touch the cable.
-- Plastic carries the electricity. | Plastic is an insulator. | 🧴
-- Metal is prettier. | The reason is about electricity, not looks. | ✨
+- Plastic conducts and metal keeps us safe. | Plastic is an insulator. It carries no electricity. | 🧴
+- Metal carries light and plastic keeps it in. | A cable carries electricity, not light. | ✨
 = Metal conducts and plastic keeps us safe. | Correct. Each material does its own job. | 🔌
 ? Prediction | Someone makes a plug with a metal cover, not a plastic one. A wire inside comes loose and touches the cover. A person holds the plug. What can happen?
 H Can electricity go through a metal cover?
 R Metal conducts. The electricity can go from the loose wire to the cover and into the person. So covers are made of insulators.
-- Nothing, metal is safe. | Metal conducts electricity. | 👍
-= The person gets an electric shock. | Correct. Electricity goes through the metal cover. | ⚡
-- The plug turns to plastic. | Metal does not turn to plastic. | 🧴
+- The person is safe, as metal is strong. | Metal is strong, but it conducts electricity. | @strong
+= The person gets a bad electric shock. | Correct. Electricity goes through the metal cover. | ⚡
+- The cover stops electricity, like plastic. | Metal is not like plastic. It lets electricity through. | 🧴
 
 @ stage4-unit06 6.4 O4
 ? Prediction | A house has one switch for the kitchen lamp and one switch for the bedroom lamp. Each lamp has its own circuit. You open the kitchen switch. What happens?
 H Which circuit has a gap now?
 R An open switch makes a gap in the kitchen circuit only. The bedroom circuit has no gap, so its lamp stays on.
 = Only the kitchen lamp goes out. | Correct. Only that circuit has a gap. | 🍳
-- Both lamps go out. | The bedroom lamp has its own circuit. | 🌑
-- Both lamps get brighter. | A gap does not give more energy. | 🔆
+- Both lamps in the house go out. | The bedroom lamp has its own circuit. | 🌑
+- The bedroom lamp gets brighter. | Nothing changes in the bedroom circuit. | 🔆
 ? Reasoning | A lamp is on. You could turn it off by pulling a wire out. Why is a switch a better idea?
 H Both ways make a gap. Which way is safe and easy?
 R Both ways make a gap in the circuit. A switch does it safely, because you touch only plastic and not a bare wire.

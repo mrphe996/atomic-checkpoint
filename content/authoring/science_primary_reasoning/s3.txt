@@ -8,8 +8,8 @@ R Living things grow. New leaves show that the plant is growing. A thing that is
 ? Reasoning | Ella finds a dry, brown seed. It does not move. How can she find out if it is alive?
 H Think about what a living seed can do when it gets what it needs.
 R A living seed can start to grow when it gets water and warmth. Its colour and its sound do not tell us.
-- Shake it and listen | A stone makes a sound too. Think about what a seed can do. | 🔊
-- Look at its colour | Living things can be brown or green. Colour does not tell us. | 🎨
+- Shake it and listen for a sound | A stone makes a sound too. Think about what a seed can do. | 🔊
+- Look closely at its colour | Living things can be brown or green. Colour does not tell us. | 🎨
 = Plant it, water it and wait | Correct. If it grows, it is alive. | 💧
 
 @ stage3-unit01 1.2 O2
@@ -66,8 +66,8 @@ R Water is a liquid. It takes the shape of the box. The bead is a solid, so it k
 ? Reasoning | Paper is stuck inside the bottom of a glass. You push the glass straight down into water, top side down. The paper stays dry. Why?
 H The glass looks empty. Is there really nothing in it?
 R The glass is full of air. Air is a gas and it takes up space. The air keeps the water away from the paper.
-- The glass drinks the water. | Glass does not take in water. | 🥛
-- Paper never gets wet. | Paper gets wet very easily. Something keeps the water away. | 📄
+- The glass takes in the water first. | Glass does not take in water. | 🥛
+- The paper is stuck, so it cannot get wet. | Paper gets wet very easily, even when it is stuck. | 📄
 = Air in the glass keeps the water out. | Correct. Air takes up space. | 🌬️
 
 @ stage3-unit02 2.2 O2
@@ -109,7 +109,7 @@ R Salt dissolves, so it goes through the paper with the water. Sand does not dis
 H Think about what a magnet can pull.
 R A magnet pulls iron. Sand has no iron in it, so the magnet cannot pull it.
 - The sand is too small. | A magnet can pull very small bits of iron. | 🤏
-- The sand is too heavy. | One grain of sand is very light. | 🪨
+- The sand is much too heavy. | One grain of sand is very light. | 🪨
 = A magnet does not pull sand. | Correct. Sand is not magnetic. | 🧲
 
 @ stage3-unit03 3.1 O1
@@ -173,9 +173,9 @@ R Clear glass is transparent. It lets in light, but people can see in too. A tra
 ? Prediction | Sam runs a race. His heart beats very fast. Then he sits down and rests for ten minutes. What does his heart do?
 H Do his muscles need as much blood when he rests?
 R When Sam rests, his muscles need less blood. So his heart beats more slowly again.
-= It beats more slowly. | Correct. His muscles need less blood now. | 🐢
-- It beats faster. | That happens when he runs. | 🏃
-- It stops. | Your heart beats all the time, even when you sleep. | 🛑
+= It beats more slowly again. | Correct. His muscles need less blood now. | 🐢
+- It beats as fast as in the race. | His muscles work hard in the race. Now they rest. | 🏃
+- It stops to have a rest. | Your heart beats all the time, even when you sleep. | 🛑
 ? Reasoning | When you run, you breathe faster too. Why?
 H What do your lungs take in? What do your muscles need when they work hard?
 R Your muscles work hard when you run. They need more oxygen from the air. So your lungs take in more air.
@@ -221,9 +221,9 @@ R A big, heavy animal makes big, deep prints. Footprints do not show colour or s
 ? Prediction | A shell is in mud. The mud slowly turns to rock. Then water takes the shell away. What is in the rock now?
 H Think of a shell that you press into play dough. What do you see when you take it out?
 R The shell has gone, but the rock keeps its shape. A shape like this in rock is a fossil too.
-- Nothing | The mud was pressed round the shell. What does that leave? | ⭕
-- A living shell | The animal died a very long time ago. | 🐌
-= The shape of the shell | Correct. The rock keeps the shape. | 🐚
+- Plain rock with no marks in it | Soft mud keeps a mark, just like play dough. | @rock
+- The old shell, as hard as rock | Read again: the water takes the shell away. | @shell
+= The shape that the shell left | Correct. The rock keeps the shape. | @fossil
 
 @ stage3-unit05 5.1 O1
 ? Prediction | A toy car rolls to the right. You give it a small push to the left. What does the car do first?
@@ -328,8 +328,8 @@ R The Moon moves for three days while the rocket flies. So the rocket must fly t
 H Which part of the Moon do you see: the lit part or the dark part?
 R The Moon is always a whole sphere. We cannot see the other half well because it is dark.
 = It is there, but it is dark. | Correct. The Moon is still a whole ball. | 🌓
-- It is broken. | The Moon does not lose any parts. | 💥
-- A cloud eats it. | Clouds do not make the phases. | ☁️
+- It broke off and will grow back. | The Moon does not lose any parts. | 💥
+- Clouds always cover that half. | You see half of it on a clear night too. | ☁️
 ? Prediction | You draw the Moon. One week ago it was a full moon. Tonight you see about half. What will you see a few days from now?
 H Is the bright part getting bigger or smaller?
 R After a full moon, the bright part gets smaller each night. After half comes a thin crescent.
