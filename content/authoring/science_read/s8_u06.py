@@ -124,7 +124,7 @@ READ["6.3"] = L(
     I("Data: temperature rise with acid",
       "Equal masses of four metal powders were added, in turn, to the same volume of dilute hydrochloric acid.",
       fig={"kind": "barchart", "labels": ["magnesium", "zinc", "iron", "copper"], "values": [16, 7, 3, 0], "ymax": 20, "step": 4, "ylabel": "temperature rise (°C)", "xlabel": "metal"},
-      then=["In this test the more reactive metals reacted faster and gave a bigger temperature rise. Copper gave no rise – it did not react."]),
+      then=["In this test the more reactive metals gave a bigger temperature rise. Copper gave no rise – it did not react."]),
     Y("Fair test",
       mcq("s8u06r32", "In this investigation, which must be kept the same for a fair test?",
           [("the mass of metal and the volume and concentration of acid", True, "Yes – only the type of metal should change."), ("the type of metal", False, "That is the variable being changed."),

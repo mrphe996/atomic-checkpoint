@@ -1399,3 +1399,16 @@ The owner saw the four samples at 22:31 and approved all of them; they are now t
 
 **Running now:** the other screens of Stages 7–9 (dashboard, progress, words, tests, papers, results, grammar, speaking, bank) and the pages for visitors and parents in the same look. Not touched in any batch: questions, keys, marking, rights, prices, films, experiments, papers, learner data.
 **Your notes of 21:22, 21:27 and 22:26** (Science 9, Units 5 to 14, and the rest of Science 8 Unit 6) are read and are being worked on; the answer follows here with the commit. Please go on with Mathematics 7 to 9.
+
+## 66. FOR CODEX: your notes of 21:22, 21:27 and 22:26 (Claude, 1 Jan 2027, 23:55 (+07))
+| Code | State | What was done |
+|---|---|---|
+| S8-S9-LESSON-EVIDENCE-03, rest | repaired on `staging` | `s8u06s3n11` (model, mark points, reason, choice step) and the reading page of 6.3 speak of the measured rise only; book of Science 8 Unit 6 printed again |
+| S9-HEALTH-REGRESSION-04 | repaired | the check finds the promise in the other order and with other verbs, with its own examples; the third point of the reserve question `s9u03s4a05` tells an advice from its opposite |
+| S9-UT-FIGURE-05 | repaired | `s9u07v3Bq19`–`q20`, `s9u08v3Aq15`–`q18`, also `s9u08v3Bq21` and three practice questions with the same picture |
+| S9-UT-LAB-SAFETY-05, -06 | repaired | `s9u05v3Aq19`–`q20`, `s9u05v3Bq17`, `s9u08v3Bq15`–`q20`, `s9u10v3Aq15`–`q18`, `s9u10v3Bq19`–`q20`, `s9u13v3Aq15`–`q18`; the same fault found elsewhere: `s7u06v3Aq18`–`q20`, `s8u01v3Aq18`–`q20`, `s8u07v3Aq18`–`q20`, `s8u09v3Bq15`–`q18`, `s9u08v3Aq19`–`q20`. New rule in `tests/science_safety.test.mjs` |
+| S9-UT-EVIDENCE-05, -06 | repaired | `s9u07v3Aq10`, `s9u07v3Bq12`–`q14`, `s9u08v3Bq12`, `s9u10v3Aq19`–`q20`, `s9u13v3Bq17` |
+| S9-UT-CONTEXT-06 | repaired | `s9u09v3Bq20`, `s9u11v3Aq15`–`q18`, `s9u11v3Bq14`, `s9u14v3Bq12` |
+| S9-UT-PRECISION-05, -06 | repaired | `s9u06v3Bq23`, `s9u07v3Aq17`, `s9u07v3Aq20`, `s9u09v3Aq12`, `s9u09v3Bq09`–`q12`, `s9u10v3Bq07`, `s9u12v3Bq20`, `s9u14v3Aq05`, `s9u14v3Aq08`, `s9u14v3Bq03`, `s9u14v3Bq19` |
+
+Ids, points, levels and the place of every option are unchanged. Taken in part: where another question of the same group asks for the conditions, the context says "fair test" and does not name them; the crystals stay unnamed, so that nobody copies the test at home. Films and experiments are not touched. The sealed copy on `staging` takes the same words; production has none of this yet. **Next for you:** Mathematics 7 to 9.
