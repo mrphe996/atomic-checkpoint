@@ -61,7 +61,11 @@ export async function gate(user, learner, learnerId, unit, form, pack, f, sent) 
 
 // The sitting that runs, { at, paper }: its clock and the questions it was opened with; null when there is none, or none that young. With a paper a new one begins when none runs, clock and questions in one step:
 // who comes second, from another device or page, gets the questions of the first (AB-SNAPSHOT-RACE-01). paper is null for a sitting from before 1 January 2027
-export const sitting = (learnerId, unit, form, seconds, f, paper = null) => db('rpc/open_sitting', { method: 'POST', body: { p_learner: learnerId, p_unit: unit, p_form: form, p_run: seconds + ' seconds', p_paper: paper } }, f);
+// the questions are kept as text: as data the database would put the fields of a picture in another order
+export async function sitting(learnerId, unit, form, seconds, f, paper = null) {
+  const s = await db('rpc/open_sitting', { method: 'POST', body: { p_learner: learnerId, p_unit: unit, p_form: form, p_run: seconds + ' seconds', p_paper: paper && JSON.stringify(paper) } }, f);
+  return s && { ...s, paper: typeof s.paper === 'string' ? JSON.parse(s.paper) : s.paper };
+}
 
 export async function handle(req, f = fetch) {
   if (req.method !== 'POST') return [405, { error: 'method' }];
@@ -82,8 +86,9 @@ export async function handle(req, f = fetch) {
   if (!Rules.sittingOpen(startedAt, (meta || {}).at)) return [409, { error: 'old_sitting' }];
   const duration = Math.round((Date.now() - Date.parse(startedAt)) / 1000);
 
-  // marked on the questions that were given out at the start (AB-LIVE-SITTING-02). One that still reads the same takes the key of today: an admin has put it right, or taken it away
-  const today = pack.papers[form], paper = sit.paper ? sit.paper.map(q => today.find(x => x.id === q.id && Rules.readsAs(x) === Rules.readsAs(q)) || q) : today;
+  // marked on the questions that were given out at the start (AB-LIVE-SITTING-02). One that still reads the same takes the key of today: an admin has put it right.
+  // One that is taken away gives its marks to everybody, whatever it reads now; so does one that was away at the start and is back: nobody saw it (WITHDRAW-WORDS-01)
+  const today = pack.papers[form], paper = sit.paper ? sit.paper.map(q => { const x = today.find(x => x.id === q.id); return !x || q.voided ? q : x.voided ? { ...q, voided: true } : Rules.readsAs(x) === Rules.readsAs(q) ? x : q; }) : today;
   // paragraph questions: marked by AI against the mark scheme; a confident mark is final, otherwise a teacher marks it with the AI suggestion
   const ans = { ...answers }; let marked = paper;
   const paras = paper.filter(q => q.type === 'para' && !q.voided && typeof answers[q.id] === 'string' && answers[q.id].trim());

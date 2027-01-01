@@ -11,9 +11,9 @@ export async function handle(req, f = fetch) {
     const queue = await Promise.all(rows.map(async row => {
       const { papers } = await loadPack(row.unit, f);
       const items = Object.keys(row.per).filter(k => row.per[k].teacher).map(id => {
-        const q = Rules.paperOf(papers, row.form, row.per).find(x => x.id === id && (!row.per[id].v || row.per[id].v === Rules.readsAs(x))) || { prompt: 'This question is no longer in the test.', pts: row.per[id].max, rubric: [], model: '' };   // one paper must not stop the whole list
+        const now = Rules.paperOf(papers, row.form, row.per).find(x => x.id === id), q = now || { prompt: 'This question is no longer in the test.' }, v = row.per[id].v;   // one paper must not stop the whole list
         const a = row.answers[id]; const ai = a && typeof a === 'object' && a.ai ? { points: a.ai, confidence: a.conf, feedback: a.fb } : null;
-        return { id, prompt: q.prompt, max: q.pts, answer: (a && typeof a === 'object' ? a.text : a) || '', rubric: q.rubric.map(p => p.pt), model: q.model, suggest: row.per[id].suggest, ai };
+        return { id, prompt: (now && v && v !== Rules.readsAs(now) ? 'This question has changed since it was answered. Today it is: ' : '') + q.prompt, max: row.per[id].max, answer: (a && typeof a === 'object' ? a.text : a) || '', rubric: (q.rubric || []).map(p => p.pt), model: q.model || '', suggest: row.per[id].suggest, ai };
       });
       return { attemptId: row.id, unit: row.unit, n: row.n, form: row.form, submitted: row.created_at, learner: 'Learner ' + row.learner_id.slice(0, 4), items };
     }));

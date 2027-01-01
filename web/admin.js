@@ -29,6 +29,7 @@
     const { modal, toast, errText, $main, render } = H;
     const B = () => Backend.admin;
     const busy = async (fn, ok) => { try { const r = await fn(); if (ok) toast(ok); return r; } catch (e) { console.error(e); toast(errText(e)); throw e; } };
+    const remarked = r => toast(`${r.attempts} attempt(s) checked, ${r.changed} changed` + (r.kept ? `. ${r.kept} mark(s) stayed, because the words of their question have changed. To give marks for a wrong key: put back the old words, save the right key, mark again, then save the new words.` : ''));
     const table = (head, rows, cls) => el('div', { class: 'tablewrap' }, el('table', { class: 'grid admintable ' + (cls || '') }, el('tr', {}, ...head.map(h => el('th', {}, h))), ...rows));
     const tag = (t, kind) => el('span', { class: 'tag ' + (kind || '') }, t);
     const stat = (big, small, href) => el(href ? 'a' : 'div', { class: 'card adstat', href: href || null }, el('b', {}, String(big)), el('small', {}, small));
@@ -174,7 +175,7 @@
       us.onchange = () => { A.examUnit = us.value; load(); }; ss.onchange = () => { A.examStatus = ss.value; load(); };
       await fillUnits(); await load();
       const regAll = el('button', { class: 'btn small', type: 'button', id: 'adRegradeUnit', onclick: () => { if (!A.examUnit) return toast('Choose one unit or exam first.'); modal('Re-mark every attempt?', `Every marked attempt of ${unitLabel(A.examUnit)} is marked again with the current answer keys (edited and withdrawn questions included). Teacher marks for written answers are kept.`,
-        [{ t: 'Cancel', cls: 'ghost' }, { t: 'Re-mark all', cls: 'primary', on: () => busy(() => B().regradeUnit(A.examUnit)).then(r => { toast(`${r.attempts} attempt(s) checked, ${r.changed} changed`); load(); }) }]); } }, 'Re-mark all in this unit');
+        [{ t: 'Cancel', cls: 'ghost' }, { t: 'Re-mark all', cls: 'primary', on: () => busy(() => B().regradeUnit(A.examUnit)).then(r => { remarked(r); load(); }) }]); } }, 'Re-mark all in this unit');
       return [el('div', { class: 'btnrow' }, cs, us, ss, regAll), out];
     }
 
@@ -200,7 +201,7 @@
         ['req', 'prac', 'adv', 'reserve'].forEach(k => (s[k] || []).forEach(q => items.push({ pool: { req: 'Core', prac: 'Practice', adv: 'Advanced', reserve: 'Reserve (not in Practice)' }[k], sec: s.id, q, test: false })));
       });
       const papers = (keyed && keyed.papers) || pub.papers || pub.tests || {};
-      Object.entries(papers).forEach(([k, list]) => (list || []).forEach(q => items.push({ pool: pub.papers ? `Paper ${k}` : `Unit Test ${k}`, sec: '', q, test: true, keyed: !!(keyed && keyed.papers) })));
+      Object.entries(papers).forEach(([k, list]) => Array.isArray(list) && list.forEach(q => items.push({ pool: pub.papers ? `Paper ${k}` : `Unit Test ${k}`, sec: '', q, test: true, keyed: !!(keyed && keyed.papers) })));
       return { pub, items, ov };
     }
     async function questionList(unit) {
@@ -257,7 +258,7 @@
         if (!keyless) fields.append(text('Worked solution / reason shown after answering', 'reason', 2), text('Hint', 'hint', 1));
       };
       const preview = () => { prev.innerHTML = ''; try { const host = el('div', {}); QE.practice(JSON.parse(JSON.stringify(q)), host, { rec: {}, seed: 'admin-preview', save: () => { }, onDone: () => { } }); prev.append(el('span', { class: 'eyebrow' }, 'PREVIEW – try answering'), host); window.AtomicMath && AtomicMath.typeset(prev); } catch (e) { prev.append(el('p', { class: 'err' }, 'Preview failed: ' + e.message)); } };
-      json.oninput = () => { try { const v = JSON.parse(json.value); if (v.id !== base.id) throw new Error('the id cannot change'); q = v; json.classList.remove('bad'); drawFields(); preview(); } catch (e) { json.classList.add('bad'); } };
+      json.oninput = () => { try { const v = JSON.parse(json.value); if (v.id !== base.id || item.test && v.type !== base.type) throw new Error('the id, and the type of a test question, cannot change'); q = v; json.classList.remove('bad'); drawFields(); preview(); } catch (e) { json.classList.add('bad'); } };
       drawFields(); syncJson(); preview();
       const body = el('div', { class: 'adeditor' }, el('div', { class: 'adcols' }, el('div', {}, fields, el('details', {}, el('summary', {}, 'Full question (JSON, advanced)'), json)), prev),
         el('label', { class: 'adtoggle' }, hidden, item.test ? ' Withdraw this question (every learner gets its marks)' : ' Hide this question from learners'));
@@ -269,12 +270,12 @@
           const full = JSON.parse(JSON.stringify(q));
           if (!keyless) { const chk = checkKey(full); if (chk) { toast(chk); return true; } }
           let pub, key;
-          if (item.test) { pub = GradeCore.stripKeys(full); delete pub.id; key = keyless ? null : full; if (keyless) { pub = { prompt: full.prompt, ctx: full.ctx }; } }
+          if (item.test) { pub = GradeCore.stripKeys(full); delete pub.id; key = full; if (keyless) [pub, key] = ['public_patch', 'key_patch'].map(k => ({ ...(o && o[k]), prompt: full.prompt, ctx: full.ctx })); }   // the words go to the server's copy, too: that is the one a learner gets at the start
           else { pub = full; key = full; }
           await busy(() => B().saveQuestion(full.id, unit, item.test, hidden.checked, pub, key), 'Question saved');
           Core.dropCache && await Core.dropCache();
-          if (item.test) modal('Re-mark finished attempts?', 'Learners who already sat this paper keep their old marks until you re-mark them.', [{ t: 'Not now', cls: 'ghost' }, { t: 'Re-mark all', cls: 'primary', on: () => busy(() => B().regradeUnit(unit)).then(r => toast(`${r.attempts} checked, ${r.changed} changed`)) }]);
-          render();
+          render();   // first: a dialog never outlives its page
+          if (item.test) modal('Re-mark finished attempts?', 'Learners who already sat this paper keep their old marks until you re-mark them.', [{ t: 'Not now', cls: 'ghost' }, { t: 'Re-mark all', cls: 'primary', on: () => busy(() => B().regradeUnit(unit)).then(remarked) }]);
         } }
       ].filter(Boolean));
       document.querySelector('.modal') && document.querySelector('.modal').classList.add('wide');

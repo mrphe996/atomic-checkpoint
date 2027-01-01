@@ -16,16 +16,19 @@ async function regradeRow(row, f) {
   const a = Rules.mark(paper, row.answers || {}, { n: row.n, form: row.form });
   // keep marks a teacher already gave to written answers
   for (const id of a.pending) if (old.per[id] && old.per[id].pts != null) a.per[id].pts = old.per[id].pts;
-  // a question that reads otherwise today was not the one answered: its mark stays (AB-HISTORY-REV-01)
-  for (const q of paper) { const was = old.per[q.id], now = a.per[q.id]; now.v = Rules.readsAs(q); if (was && was.v && was.v !== now.v) { a.auto += (was.pts || 0) - (now.pts || 0); a.per[q.id] = was; } }
+  // a mark stays when its question reads otherwise today: that was not the one answered (AB-HISTORY-REV-01); and when it was away at the start: nobody saw it. One that is away today gives its marks to everybody (WITHDRAW-WORDS-01)
+  let kept = 0;   // marks that today's key would change: the admin is told, a key and its words may have been put right in one step
+  for (const q of paper) { const was = old.per[q.id], now = a.per[q.id]; now.v = Rules.readsAs(q);
+    if (!was || q.voided || !(was.v && was.v !== now.v) && !(was.voided && (row.answers || {})[q.id] == null)) continue;
+    if (was.pts !== now.pts) kept++; a.auto += (was.pts || 0) - (now.pts || 0); a.per[q.id] = was; if (was.pts == null && !a.pending.includes(q.id)) a.pending.push(q.id); }
   if (pack.final) Rules.finalizeFinal(a, paper, pack.max, pack.pass);
   else { const prog = await db(`progress?learner_id=eq.${row.learner_id}&unit=eq.${row.unit}&select=state`, {}, f); Rules.finalize(a, paper, pack.content, (prog[0] && prog[0].state) || {}); }
   const changed = a.score !== old.score || a.passed !== old.passed || a.status !== old.status;
-  if (!changed) return { id: row.id, changed: false, score: a.score };
+  if (!changed) return { id: row.id, changed: false, score: a.score, kept };
   await db(`attempts?id=eq.${row.id}`, { method: 'PATCH', body: { per: a.per, auto: a.auto, score: a.score, pct: a.pct, status: a.status, passed: a.status === 'final' ? a.passed : null,
     by_obj: a.byObj || null, weak: a.weak || null, remed: a.remed || null, finalised_at: a.status === 'final' ? new Date().toISOString() : null } }, f);
   if (old.passed && !a.passed) await db(`unit_results?attempt_id=eq.${row.id}`, { method: 'DELETE' }, f);
-  return { id: row.id, changed: true, from: old.score, to: a.score, passed: a.passed };
+  return { id: row.id, changed: true, from: old.score, to: a.score, passed: a.passed, kept };
 }
 
 export async function handle(req, f = fetch) {
@@ -57,7 +60,7 @@ export async function handle(req, f = fetch) {
     const out = []; for (const row of rows || []) out.push(await regradeRow(row, f));
     const changed = out.filter(x => x.changed);
     await audit(user.id, 'regrade_unit', unit, { attempts: out.length, changed: changed.length }, f);
-    return [200, { attempts: out.length, changed: changed.length, results: changed }];
+    return [200, { attempts: out.length, changed: changed.length, kept: out.reduce((n, x) => n + (x.kept || 0), 0), results: changed }];
   }
   return [400, { error: 'bad_action' }];
 }

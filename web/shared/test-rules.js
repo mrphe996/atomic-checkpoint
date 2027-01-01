@@ -17,7 +17,8 @@
   const sorted = (_, v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1))) : v);
   const paperRev = qs => { let h = 2166136261; for (const c of JSON.stringify(qs, sorted)) h = Math.imul(h ^ c.codePointAt(0), 16777619); return (h >>> 0).toString(36); };
   const toShow = paper => paper.filter(q => !q.voided).map(G.stripKeys);   // without the keys. voided: taken away by an admin, stands on no page
-  const readsAs = q => paperRev([G.stripKeys(q)]);   // one question with its keys: what a learner reads of it
+  const oneRev = ({ diff, obj, skill, ...q }) => paperRev([q]);   // the version of one question, without what a learner does not see; the page asks it with its own copy
+  const readsAs = q => oneRev(G.stripKeys(q));   // the same from a question with its keys
   const OPEN_UNITS = ['stage7-unit03'];             // test phase: every section and the Unit Test of these units open at once
   // ESL Stages 7–9 (keys 27–29) are a plain Secondary course: no forced order, every section and the Unit Test open
   const isOpen = unit => OPEN_UNITS.includes(unit) || /^stage2[7-9]-/.test(String(unit || ''));
@@ -120,5 +121,5 @@
   }
   const isFinal = unit => /-(final|cp)$|^ch-/.test(String(unit));   // ch-*: Maths Challenge papers
 
-  return { paperMax, bySection, PASS, MAX, UNIT_MINUTES, GRACE_S, LATE_S, sittingOpen, paperRev, toShow, readsAs, OPEN_UNITS, isOpen, FREE_UNITS, isFreeUnit, mayTry, running, FINAL_LEVEL, isPass, MOVE_ON, moveOn, missingForTest, pickRemediation, finalize, finalizeFinal, isFinal, mark, paperOf, solutions, nextForm, pts, xpOfState, xpTotal, xpForLevel, levelOf };
+  return { paperMax, bySection, PASS, MAX, UNIT_MINUTES, GRACE_S, LATE_S, sittingOpen, paperRev, toShow, oneRev, readsAs, OPEN_UNITS, isOpen, FREE_UNITS, isFreeUnit, mayTry, running, FINAL_LEVEL, isPass, MOVE_ON, moveOn, missingForTest, pickRemediation, finalize, finalizeFinal, isFinal, mark, paperOf, solutions, nextForm, pts, xpOfState, xpTotal, xpForLevel, levelOf };
 });

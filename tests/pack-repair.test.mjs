@@ -34,13 +34,14 @@ test('papers that do not read the same on the page and in the pack are named, wi
 });
 test('the sealed copy takes what the learner reads from the page and keeps its keys; where the options differ, too, nothing is taken', async () => {
   const was = page;
-  page = { A: [{ ...was.B[0], prompt: 'Better words', fig: { kind: 'x' } }, { ...was.A[1], prompt: 'Other', options: [{ t: 'x' }] }], B: [was.A[0]] }; written = []; const r = await handler(new Request('http://f/?do=words&also=stage7-', { headers: { 'x-once': 'word' } })); page = was;
+  page = { A: [{ ...was.B[0], prompt: 'Better words', fig: { kind: 'x' } }, { ...was.A[1], prompt: 'Other', options: [{ t: 'x' }] }], B: [was.A[0]] }; written = []; const words = sure => handler(new Request('http://f/?do=words&also=stage7-' + sure, { headers: { 'x-once': 'word' } }));
+  assert.deepEqual([(await (await words('')).json()).took, written.length], [['b1 prompt, fig'], 0], 'first the list, to be read beside the keys: other numbers in a text or a picture need another key'); const r = await words('&sure=1'); page = was;
   const P = (await open(last))['stage7-unit01'].papers; assert.equal(written.length, 2, await r.text()); assert.deepEqual(P.A.map(q => [q.id, q.prompt, q.answer, q.fig]), [['b1', 'Better words', 7, { kind: 'x' }], ['a2', 'Question a2', 6, undefined]]);
 });
 test('pictures of the options, the card of the youngest and a recording are taken, too; the right option, the answer picture and the words that are read aloud stay', async () => {
   const secret = { id: 'a1', type: 'mcq', prompt: 'Which?', pts: 1, options: [{ t: 'cat', e: '@old', ok: true }, { t: 'dog' }], tap: { part: 'look', show: 'old', pic: '@cat' }, listen: { title: 'T', audio: 'x', lines: [['A', 'It is a cat.']], pics: [] } };
   const was = page, full = { 'stage7-unit01': { papers: { A: [secret], B: [q('b1', 7)] } } }, kept = GradeCore.stripKeys(secret); moves.length = 0; sealed = await seal(full);
-  page = { A: [{ ...kept, options: [{ t: 'cat' }, { t: 'dog', e: '@dog' }], tap: { part: 'look', show: 'new' }, listen: { ...kept.listen, pics: ['@cat'] } }], B: [read(q('b1', 7))] }; const r = await (await handler(new Request('http://f/?do=words&also=stage7-', { headers: { 'x-once': 'word' } }))).json(); page = was;
+  page = { A: [{ ...kept, options: [{ t: 'cat' }, { t: 'dog', e: '@dog' }], tap: { part: 'look', show: 'new' }, listen: { ...kept.listen, pics: ['@cat'] } }], B: [read(q('b1', 7))] }; const r = await (await handler(new Request('http://f/?do=words&also=stage7-&sure=1', { headers: { 'x-once': 'word' } }))).json(); page = was;
   assert.equal(r.changed, 1); assert.deepEqual((await open(last))['stage7-unit01'].papers.A, [{ ...secret, options: [{ t: 'cat', ok: true }, { t: 'dog', e: '@dog' }], tap: { ...secret.tap, show: 'new' }, listen: { ...secret.listen, pics: ['@cat'] } }]);
 });
 test('a call without the word gets nothing', async () => assert.equal((await handler(new Request('http://f/?do=write'))).status, 404));

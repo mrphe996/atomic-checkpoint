@@ -215,11 +215,11 @@ test('exam room: a paper is marked on the questions it was opened with, whatever
       if (now !== Rules.paperRev(page)) { assert.deepEqual([s, again.error], [409, 'paper_changed'], name); assert.deepEqual(plain(again.paper), plain(page), name); [s, again] = await go(Rules.paperRev(again.paper)); }
       assert.equal(s, 200, name); assert.equal(again.startedAt, b.startedAt, name);
       const [s2, b2] = await submit.handle(req('POST', 'tA', { ...body, answers, clientKey: 'c1', meta: { at: Date.parse(b.startedAt) } }), f); assert.deepEqual([s2, b2.attempt.score], [201, marks], name); assert.equal(T.test_papers.length, 0, `${name}: the kept questions go with the clock`);
-      assert.ok(page.every(q => b2.attempt.per[q.id].v === Rules.paperRev([q])), `${name}: the results page can tell whether a question still reads the same`);
+      assert.ok(page.every(q => b2.attempt.per[q.id].v === Rules.oneRev(q)), `${name}: the results page can tell whether a question still reads the same`);
     }
     const { T, f } = fakeSupabase(); T.question_overrides = []; clearOverrides(); await start.handle(req('POST', 'tA', body), f); T.test_starts[0].started_at = new Date(Date.now() - 3 * 36e5).toISOString();
     T.question_overrides = [{ unit, question_id: one.id, hidden: false, key_patch: { ...one, prompt: 'Another question?' } }]; clearOverrides(); await start.handle(req('POST', 'tA', body), f);
-    assert.deepEqual(T.test_papers.map(x => x.paper.find(q => q.id === one.id).prompt), ['Another question?'], 'a new sitting gets the questions of today');
+    assert.deepEqual(T.test_papers.map(x => JSON.parse(x.paper).find(q => q.id === one.id).prompt), ['Another question?'], 'a new sitting gets the questions of today');
     // while these answers are being marked, their time runs out and another device starts anew: that clock and its questions stay
     const at2 = T.test_starts[0].started_at, later = new Date(Date.now() + 60000).toISOString(), busy = async (u, o = {}) => { const r = await f(u, o); if (o.method === 'POST' && u.endsWith('/attempts')) T.test_starts[0].started_at = later; return r; };
     const [s3, b3] = await submit.handle(req('POST', 'tA', { ...body, answers: old, clientKey: 'c2', meta: { at: Date.parse(at2) } }), busy); assert.equal(s3, 201); assert.deepEqual([T.test_starts.map(x => x.started_at), T.test_papers.length], [[later], 1]);
@@ -311,6 +311,31 @@ test('admin: only admins; key overrides and withdrawn questions change the marki
   await admin.handle({ method: 'POST', headers: { authorization: 'Bearer tM' }, body: { action: 'regrade_unit', unit: 'stage7-unit03' } }, f); assert.deepEqual([at.per[pick.id].pts, at.per[two.id].pts, at.score, at.auto], [pick.pts, 0, 30 - two.pts, 30 - two.pts]);
 });
 
+test('a withdrawn question gives its marks to everybody, whatever else changed in it; one that was away at the start was never seen (WITHDRAW-WORDS-01)', async () => {
+  const { clearOverrides } = await import(base + (EDGE ? 'supa.js' : '_lib/supa.js')), admin = await import(base + 'admin.js'), unit = 'stage7-unit03', body = { learnerId: KID, unit, form: 'A' }; process.env.BILLING = 'off';
+  const one = keys.A.find(q => q.type === 'mcq'), all = Object.fromEntries(keys.A.map(q => [q.id, right(q)])), wrong = { ...all, [one.id]: (right(one) + 1) % one.options.length }, blank = { ...all, [one.id]: undefined }, words = { ...one, prompt: 'Other words?' };
+  const away = { hidden: true, key_patch: null }, awayNew = { hidden: true, key_patch: words }, backNew = { hidden: false, key_patch: words }, boss = b => ({ method: 'POST', headers: { authorization: 'Bearer tM' }, body: b });
+  try {
+    for (const [name, atStart, after, later, answers, score, again] of [
+      ['taken away with other words while the paper is open', null, awayNew, awayNew, wrong, 30, 30], ['the same words', null, away, away, wrong, 30, 30],
+      ['taken away with other words after it was marked', null, null, awayNew, wrong, 30 - one.pts, 30],
+      ['away at the start, put back meanwhile', away, null, null, blank, 30, 30], ['away at the start, put back with other words', away, backNew, backNew, blank, 30, 30],
+      ['away at the start, put back after it was marked', away, away, null, blank, 30, 30]]) {
+      const { T, f } = fakeSupabase(), set = o => { T.question_overrides = o ? [{ unit, question_id: one.id, ...o }] : []; clearOverrides(); }; T.admin_audit = []; T.profiles.find(p => p.id === MARKER).role = 'admin';
+      set(atStart); const [, b] = await start.handle(req('POST', 'tA', body), f); set(after);
+      const [s, r] = await submit.handle(req('POST', 'tA', { ...body, answers, clientKey: 'w1', meta: { at: Date.parse(b.startedAt) } }), f); assert.deepEqual([s, r.attempt.score], [201, score], name);
+      set(later); await admin.handle(boss({ action: 'regrade_unit', unit }), f); assert.equal(T.attempts[0].score, again, `${name}: marked again`);
+    }
+    // the key and the words put right in one step: the mark stays, and the admin is told how many marks stayed
+    const { T, f } = fakeSupabase(); T.admin_audit = []; T.profiles.find(p => p.id === MARKER).role = 'admin'; T.question_overrides = []; clearOverrides();
+    const [, b] = await start.handle(req('POST', 'tA', body), f); await submit.handle(req('POST', 'tA', { ...body, answers: wrong, clientKey: 'w2', meta: { at: Date.parse(b.startedAt) } }), f);
+    T.question_overrides = [{ unit, question_id: one.id, hidden: false, key_patch: { ...words, options: one.options.map((o, i) => ({ ...o, ok: i === wrong[one.id] })) } }]; clearOverrides();
+    const [, r] = await admin.handle(boss({ action: 'regrade_unit', unit }), f); assert.deepEqual([r.attempts, r.changed, r.kept, T.attempts[0].score], [1, 0, 1, 30 - one.pts]);
+    // a written answer still waits for a teacher, and its question has become one that marks itself: the paper goes on waiting
+    const w = T.attempts[0]; w.status = 'pending'; w.per[one.id] = { ...w.per[one.id], pts: null, teacher: true }; await admin.handle(boss({ action: 'regrade', attemptId: w.id }), f); assert.deepEqual([w.status, w.per[one.id].pts], ['pending', null]);
+  } finally { process.env.BILLING = 'on'; clearOverrides(); }
+});
+
 test('ai-mark + paragraph questions: AI marks against the mark scheme, keywords as fallback, unsure test marks go to a teacher', async () => {
   const aiMark = await import(base + 'ai-mark.js');
   const s8 = JSON.parse(fs.readFileSync(new URL('../web/content/stage8-unit07.json', import.meta.url)));
@@ -346,7 +371,7 @@ test('ai-mark + paragraph questions: AI marks against the mark scheme, keywords 
     reply = { points: pq.rubric.map((_, i) => i < 5), feedback: 'Add a reliability point.', confidence: 0.92 };
     [s, b] = await sat(req('POST', 'tA', { learnerId: KID, unit: 'stage8-unit07', form: 'A', answers: ans, clientKey: 'p1' }), f);
     assert.equal(s, 201); assert.equal(b.attempt.status, 'final'); assert.equal(b.attempt.per[pq.id].pts, 5); assert.equal(b.attempt.per[pq.id].ai, 'final'); assert.equal(b.attempt.score, 29);
-    { const Rules = (await import('../shared/test-rules.js')).default; assert.ok(Rules.toShow(keys8.A).every(x => b.attempt.per[x.id].v === Rules.paperRev([x])), 'what the page shows of a question, also where the AI gave the mark'); }
+    { const Rules = (await import('../shared/test-rules.js')).default; assert.ok(Rules.toShow(keys8.A).every(x => b.attempt.per[x.id].v === Rules.oneRev(x)), 'what the page shows of a question, also where the AI gave the mark'); }
     T.attempts.length = 0;
     reply = { points: pq.rubric.map((_, i) => i < 4), feedback: 'Unclear.', confidence: 0.5 };
     [s, b] = await sat(req('POST', 'tA', { learnerId: KID, unit: 'stage8-unit07', form: 'A', answers: ans, clientKey: 'p2' }), f);
@@ -358,6 +383,9 @@ test('ai-mark + paragraph questions: AI marks against the mark scheme, keywords 
     const [, mq2] = await marking.handle(req('GET', 'tM'), f); assert.deepEqual(mq2.queue[0].items.map(x => [x.id, x.prompt]), [[away.id, away.prompt]]);
     const [s2, b2] = await marking.handle(req('POST', 'tM', { attemptId: row.id, grades: { [away.id]: 6 } }), f);
     assert.equal(s2, 200); assert.deepEqual([b2.attempt.status, b2.attempt.score, b2.attempt.pct], ['final', 30, 100]);
+    // the picture or the words of the question have changed since: the marker still gets it with its mark scheme, and is told so (MARKER-CHANGED-01)
+    row.status = 'pending'; row.per[away.id] = { max: 6, teacher: true, pts: null, v: 'other' }; const [, mq4] = await marking.handle(req('GET', 'tM'), f), item = mq4.queue[0].items.find(x => x.id === away.id);
+    assert.equal(item.prompt, 'This question has changed since it was answered. Today it is: ' + away.prompt); assert.deepEqual([item.rubric.length, item.model, item.max], [away.rubric.length, away.model, 6]);
     row.status = 'pending'; swap(row.per); row.per.gone = row.per[pq.id] || { max: 6, teacher: true }; const [s3, mq3] = await marking.handle(req('GET', 'tM'), f);
     assert.equal(s3, 200); assert.match(mq3.queue[0].items.find(x => x.id === 'gone').prompt, /no longer in the test/);   // one such paper used to stop the whole list
   } finally { delete process.env.ANTHROPIC_API_KEY; }
