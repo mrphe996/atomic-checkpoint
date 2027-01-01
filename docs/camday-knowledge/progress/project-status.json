@@ -230,7 +230,7 @@
  "sittings1Jan2027": {
   "updated": "2027-01-01",
   "status": "on staging and the trial server, not on production: the owner is asked",
-  "what": "a Unit Test keeps its questions with the clock and is marked on them (public.test_papers); a page with other questions gets the server's first; the results name a question that was replaced since; the sealed answers read the same as the page in all 307 units (AB-LIVE-SITTING-02, AB-REV-FALLBACK-01, AB-WORD-GUARD-01, AB-HISTORY-REV-01; coordination.md section 53)",
-  "release": "migration sitting_papers, the whole answer pack of staging, api, page"
+  "what": "a Unit Test keeps its questions with the clock and is marked on them (public.test_papers); a page with other questions gets the server's first; the results name a question that was replaced since; the sealed answers read the same as the page in all 307 units (AB-LIVE-SITTING-02, AB-REV-FALLBACK-01, AB-WORD-GUARD-01, AB-HISTORY-REV-01, AB-SNAPSHOT-RACE-01, AB-HISTORY-SOLUTION-01; coordination.md sections 53 and 54)",
+  "release": "migrations sitting_papers and open_sitting, the whole answer pack of staging, api, page"
  }
 }
