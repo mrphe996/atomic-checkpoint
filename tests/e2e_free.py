@@ -2,15 +2,15 @@
 The course of the first subject opens at once: Units 1 and 3 with everything in them, the Unit Test too, in all three subjects of the stage; every other unit asks for a plan (FREE-PROMISE-01, owner 29 Dec 2026).
 A family with one subject can try the others the same way. Every step of the sign-up starts at its top with the focus on its heading, and the last one says there that trying is free (STEP-TOP-01).
 python3 tests/e2e_free.py  (needs `node tools/dev-server.mjs`)"""
-import sys, os, re, datetime
+import sys, os, re
 sys.path.insert(0, os.path.dirname(__file__))
 from playwright.sync_api import sync_playwright
-from family_help import account, permissions, child_yes
-B = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []; Y = datetime.date.today().year
+from family_help import AGE, Y, learner, account, sign_up, permissions, child_yes
+B = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
 def go(pg, r): pg.evaluate(f"location.hash = '{r}'"); pg.wait_for_timeout(700)
 def signup(pg, email, stage):
-    pg.goto(B + '?reset=1#signup'); account(pg, 'Trần Thị Mai', email, 'parent'); pg.fill('#suChild', 'An'); pg.select_option('#suYear', str(Y - 9)); pg.select_option('#suGrade', index=4); pg.click('#suNext2')
+    pg.goto(B + '?reset=1#signup'); sign_up(pg, 'An', email, AGE(stage), 'parent')
     pg.click(f'.su-stage[data-stage="{stage}"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,#suTerms')
     if pg.query_selector('#plSkip'): pg.click('#plSkip')
     permissions(pg)
@@ -68,18 +68,17 @@ with sync_playwright() as p:
     for w, h in ((390, 664), (1280, 800)):
         ctx = b.new_context(viewport={'width': w, 'height': h}, reduced_motion='reduce'); pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e))); low = []
         def step(sel, name): pg.wait_for_selector(sel); pg.wait_for_timeout(250); low.append(name) if not pg.evaluate(AT) else None
-        pg.goto(B + '?reset=1#signup'); account(pg, 'Trần Thị Mai', f'top{w}@example.com', 'parent'); step('#suYear', 'the child'); pg.fill('#suChild', 'An'); pg.select_option('#suYear', str(Y - 9)); pg.select_option('#suGrade', index=4); pg.click('#suNext2')
+        pg.goto(B + '?reset=1#signup'); step('#whoParent', 'who'); learner(pg, 'An', AGE(4), 'parent'); step('#suEmail', 'the parent'); account(pg, f'top{w}@example.com')
         step('.su-stage', 'the stage'); pg.click('.su-stage[data-stage="4"]'); pg.click('#suNext3'); step('#plSkip', 'the quiz'); pg.click('#plSkip'); step('#suTerms', 'the permissions'); permissions(pg); step('#suFree', 'the plan')
         ok(pg.evaluate(BOX), f'F14 {w} px: the last step fits the screen: the words about trying, the subjects, the two plans, the total and the two ways'); ok(pg.evaluate(TICKS) == 0, f'F15 {w} px: no tick on a subject before it is chosen'); pg.click('.su-plan[data-plan="4"]'); ok(pg.evaluate(TICKS) == 1, f'F15 {w} px: one tick after one choice')
-        pg.click('.gback'); step('#suNext5', 'back to the choices'); pg.click('.gback'); step('#suTerms', 'back to what is needed'); pg.click('.gback'); step('.su-stage', 'back to the stage'); pg.click('.gback'); step('#suYear', 'back to the child')
+        pg.click('.gback'); step('#suNext5', 'back to the choices'); pg.click('.gback'); step('#suTerms', 'back to what is needed'); pg.click('.gback'); step('.su-stage', 'back to the stage'); pg.click('.gback'); step('#suEmail', 'back to the parent'); pg.click('.gback'); step('#suYear', 'back to the child')
         ok(not low, f'F16 {w} px: every step starts at its top with the focus on its heading, forward and back {low}'); ctx.close()
     # one step is one screen (owner, 29 Dec 2026 22:41): nobody scrolls between the question and its button, on a phone and on a laptop (ONE-SCREEN-01)
     for w, h in ((390, 690), (1280, 752)):   # 26 and 32 px of it are the bar of the preview
         ctx = b.new_context(viewport={'width': w, 'height': h}, reduced_motion='reduce'); pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e))); tall = []
         def fits(sel, name): pg.wait_for_selector(sel); pg.wait_for_timeout(200); over = pg.evaluate("document.documentElement.scrollHeight - innerHeight"); tall.append((name, over)) if over > 0 or pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1") else None
-        pg.goto(B + '?reset=1#signin'); pg.evaluate("localStorage.setItem('camday.lang', 'vi')"); pg.reload(); fits('#siEmail', 'log in'); pg.goto(B + '#forgot'); fits('#fpEmail', 'forgotten password'); pg.goto(B + '#signup'); fits('#whoParent', 'who'); pg.click('#whoParent'); fits('#suName', 'account')
-        pg.fill('#suName', 'Trần Thị Mai'); pg.fill('#suEmail', f'one{w}@example.com'); pg.fill('#suPw', 'password123'); pg.click('#suNext1'); fits('#suCode', 'code'); pg.fill('#suCode', '123456'); pg.click('#suCodeOk'); fits('#suYear', 'child')
-        pg.fill('#suChild', 'An'); pg.select_option('#suYear', str(Y - 9)); pg.select_option('#suGrade', index=4); pg.click('#suNext2'); fits('.su-stage', 'stage'); pg.click('#suNext3'); fits('#plSkip', 'quiz'); pg.click('#plSkip'); fits('#suTerms', 'needed')
+        pg.goto(B + '?reset=1#signin'); pg.evaluate("localStorage.setItem('camday.lang', 'vi')"); pg.reload(); fits('#siEmail', 'log in'); pg.goto(B + '#forgot'); fits('#fpEmail', 'forgotten password'); pg.goto(B + '#signup'); fits('#whoParent', 'who'); pg.click('#whoParent'); pg.fill('#suChild', 'An'); pg.select_option('#suYear', str(Y - 16)); fits('#su16', 'child, 16'); pg.select_option('#suYear', str(Y - AGE(4))); pg.click('#suNext2'); fits('#suName', 'account')
+        pg.fill('#suName', 'Trần Thị Mai'); pg.fill('#suEmail', f'one{w}@example.com'); pg.fill('#suPw', 'password123'); pg.click('#suNext1'); fits('#suCode', 'code'); pg.fill('#suCode', '123456'); pg.click('#suCodeOk'); fits('.su-stage', 'stage'); pg.click('#suNext3'); fits('#plSkip', 'quiz'); pg.click('#plSkip'); fits('#suTerms', 'needed')
         for i in ('#suGuardian', '#suTerms', '#suData'): pg.check(i)
         pg.click('#suNext4'); fits('#suNext5', 'choices'); pg.click('#suNext5'); pg.wait_for_selector('.su-plan'); pg.click('.su-plan[data-plan="4"]'); ok(pg.evaluate(BOX), f'F32 {w} px: the subjects, the plans, the total and both buttons are on the screen together')
         pg.click('#suFree'); fits('#childYes', 'the child says yes'); ok(not tall, f'F33 {w} px, Vietnamese: every step from the login to the child’s own yes fits one screen {tall}'); ctx.close()
@@ -87,8 +86,7 @@ with sync_playwright() as p:
     ENG = r"""() => { const out = [], w = document.createTreeWalker(document.querySelector('#main'), NodeFilter.SHOW_TEXT); while (w.nextNode()) { const n = w.currentNode, p = n.parentElement; if (!p.getClientRects().length || p.closest('[data-notr],option,#gapCard,.dcont-txt p,.isle-map')) continue; if (/(?<!\p{L})(you|your|the|please|choose|with|every|for|are|is|to)(?!\p{L})/iu.test(n.nodeValue)) out.push(n.nodeValue.trim().slice(0, 60)); } return out; }"""
     ctx = b.new_context(viewport={'width': 1180, 'height': 900}, reduced_motion='reduce'); pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e))); left = []
     def eng(): pg.wait_for_timeout(400); left.extend(x for x in pg.evaluate(ENG) if x not in left)
-    pg.goto(B + '?reset=1#signup'); pg.evaluate("localStorage.setItem('camday.lang', 'vi')"); pg.reload(); pg.wait_for_selector('#whoParent'); eng(); account(pg, 'Trần Thị Mai', 'vi@example.com', 'parent'); pg.click('#suNext2'); eng()
-    pg.fill('#suChild', 'An'); pg.select_option('#suYear', str(Y - 9)); pg.select_option('#suGrade', index=4); pg.click('#suNext2'); pg.wait_for_selector('.su-stage'); eng(); pg.click('.su-stage[data-stage="4"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip'); eng(); pg.click('#plSkip'); permissions(pg); eng(); pg.click('.su-plan[data-plan="4"]'); eng()
+    pg.goto(B + '?reset=1#signup'); pg.evaluate("localStorage.setItem('camday.lang', 'vi')"); pg.reload(); pg.wait_for_selector('#whoParent'); eng(); pg.click('#whoParent'); pg.click('#suNext2'); eng(); learner(pg, 'An', AGE(4), 'parent'); eng(); account(pg, 'vi@example.com'); eng(); pg.click('.su-stage[data-stage="4"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip'); eng(); pg.click('#plSkip'); permissions(pg); eng(); pg.click('.su-plan[data-plan="4"]'); eng()
     pg.click('#suFree'); pg.wait_for_function("Core.S.me && location.hash === '#stage-4'", timeout=20000); child_yes(pg); go(pg, 'home'); pg.wait_for_selector('#freeBanner'); eng(); ok(not left, f'F17 In Vietnamese no English sentence is left from the sign-up to the first page {left[:6]}'); days = pg.eval_on_selector_all('#weekStrip small', 'l => l.map(x => x.textContent)'); ok(days == ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'], f'F17b The days of the week are Vietnamese {days}')
     pg.set_viewport_size({'width': 390, 'height': 664}); pg.click('.menu-btn'); ok(pg.locator('.mainnav .navlang select').is_visible(), 'F17c The phone menu of an account has the languages'); pg.set_viewport_size({'width': 1180, 'height': 900}); pg.evaluate("document.body.classList.remove('menu-open')")
     left = []; go(pg, 'home'); pg.click('#stageSwitch .sw[data-stage="24"]'); pg.wait_for_function("Core.STAGE === 24 && location.hash === '#stage-24'", timeout=20000)

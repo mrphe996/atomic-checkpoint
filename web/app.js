@@ -4402,7 +4402,8 @@
     m.append(el('section', { class: 'card rmcard' }, el('span', { class: 'rmlab big' }, 'Roadmap'), el('h2', {}, 'What is live, and what comes next'), tl));
   }
   // ---- sign-up (B2C): account → about you and your school → choose ONE stage → choose a plan (one subject or the whole stage) ----
-  const SCHOOL_YEARS = [['Year 1 / Kindergarten', 1], ['Year 2 / Grade 1', 2], ['Year 3 / Grade 2', 3], ['Year 4 / Grade 3', 4], ['Year 5 / Grade 4', 5], ['Year 6 / Grade 5', 6], ['Year 7 / Grade 6', 7], ['Year 8 / Grade 7', 8], ['Year 9 / Grade 8', 9], ['Year 10 / Grade 9', 9], ['Other', 0]];
+  // [name, Stage, age when it begins]: the sign-up offers those within a year of the learner's age (shared/signup-core.js)
+  const SCHOOL_YEARS = [['Reception / Kindergarten', 1, 4], ['Year 1 / Kindergarten', 1, 5], ['Year 2 / Grade 1', 2, 6], ['Year 3 / Grade 2', 3, 7], ['Year 4 / Grade 3', 4, 8], ['Year 5 / Grade 4', 5, 9], ['Year 6 / Grade 5', 6, 10], ['Year 7 / Grade 6', 7, 11], ['Year 8 / Grade 7', 8, 12], ['Year 9 / Grade 8', 9, 13], ['Year 10 / Grade 9', 9, 14], ['Year 11 / Grade 10', 9, 15], ['Year 12 / Grade 11', 9, 16], ['Year 13 / Grade 12', 9, 17], ['Other', 0, 0]];
   const SUBJ_NAME = k => (k >= 20 ? 'English (ESL)' : k >= 10 ? 'Mathematics' : 'Science'), SHORT_NAME = k => (k >= 20 ? 'English' : SUBJ_NAME(k)), SUBJ_ICON = k => (k >= 20 ? '🗣' : k >= 10 ? '📐' : '🔬');
   const priceNum = s => Number(String(s).replace(/[^\d.]/g, '')) || 0;
   const money = (n, like) => { const m = String(like).match(/^(\D*)[\d.,]+(.*)$/) || ['', '', '']; return m[1] + n.toLocaleString('en-GB') + m[2]; };
@@ -4411,12 +4412,13 @@
   const priceFor = n => (n <= 0 ? '–' : n === 1 ? PRICE : n === 2 ? PAIR() : BUNDLE());   // 1 subject, 2 subjects, 3 subjects (whole stage)
   const lvName = lv => (lv <= 6 ? 'Cambridge Primary' : 'Cambridge Lower Secondary');
   // A sign-up lives through a reload and a change of language in its tab: what was typed, the stage, the quizzes. It is written down when the page goes and taken out again by the next one (PLACE-KEEP-01).
-  // Never the password, the code or what the code opened; and nothing at all of a child who came alone
+  // Never the password, the code or what the code opened; and nothing at all of a child who came alone, until a parent has said yes with the code
   const TYPED = { suName: 'name', suEmail: 'email', suChild: 'child', suYear: 'birthYear', suGrade: 'grade', suSchool: 'school', suParent: 'parentEmail' };
   // Only a reload takes it: whoever comes back to the tab from another site, or types the address again, may be somebody else (PLACE-KEEP-02)
   try { const was = JSON.parse(sessionStorage.getItem('camday.signup')); if (was && was.step && location.hash === '#signup' && (performance.getEntriesByType('navigation')[0] || {}).type === 'reload') UI.su = was; } catch (x) { }
   addEventListener('pageshow', () => { try { sessionStorage.removeItem('camday.signup'); } catch (x) { } });
-  addEventListener('pagehide', () => { const F = UI.su; if (!F || !F.who || F.who === 'child' || location.hash !== '#signup') return; for (const id of Object.keys(TYPED)) { const x = document.getElementById(id); if (x) F[TYPED[id]] = x.value; }
+  addEventListener('pagehide', () => { const F = UI.su; if (!F || !F.who || location.hash !== '#signup') return; for (const id of Object.keys(TYPED)) { const x = document.getElementById(id); if (x) F[TYPED[id]] = x.value; }
+    if (F.who === 'self' && F.ticketUse !== 'child' && !(F.birthYear && !SignupCore.under16(Number(F.birthYear), F.turned16))) return;
     try { sessionStorage.setItem('camday.signup', JSON.stringify({ ...F, password: undefined, ticket: undefined, ticketFor: undefined, asking: false })); } catch (x) { } });
   addEventListener('hashchange', () => { if (UI.su && location.hash !== '#signup') UI.su.password = ''; });   // left for another page: the next one who opens the sign-up does not find the password in it (PLACE-KEEP-03)
   // again: the course of an older English quiz that a learner takes once more from the dashboard (#quiz-28). Only the quiz's own box stands there then, and the stage stays as it is
@@ -4424,7 +4426,9 @@
     const m = $main(); const e = errBox(); const F = again ? { step: 3, again, stage: again % 10 + 1, pl: { from: again % 10 + 1, phase: 'offer', only } } : UI.su = UI.su || { step: 1 };
     const card = el('section', { class: 'card signup authcard' }), G = again ? { set() { } } : gateShell(card, 'signup'); if (!again) m.append(G.node);
     const { bi, t2, nt } = Family;
-    const PLACES = () => ['Account', F.who === 'self' ? 'About you' : 'Your child', 'Stage', 'Permissions', 'Subjects'];
+    const PLACES = () => ['Learner', 'Account', 'Stage', 'Permissions', 'Subjects'];
+    // the account is the learner's, whoever fills it in. young: under 16, a parent stands behind it; alone: such a child fills it in, and the parent's yes comes with the code (CHILD-SIGNUP-01)
+    const young = () => !F.birthYear || SignupCore.under16(Number(F.birthYear), F.turned16), alone = () => F.who === 'self' && young(), kid = () => SignupCore.given(F.child || ' ');
     const dots = () => gateTab(`Step ${F.step} of 5`, PLACES()[F.step - 1]), go1 = (id, on, text = 'Next') => el('button', { class: 'btn primary', type: 'button', id, onclick: on }, text, el('span', { class: 'arr' }, ' →'));
     const next = () => { e.textContent = ''; F.step = F.back || F.step + 1; F.back = 0; draw(); }, back = () => { e.textContent = ''; F.step--; draw(); };   // F.back: the step from which the family was sent to the first one, only to confirm the address again
     let at = null, mine = 0;   // the step on the screen; the run of the quiz that this view has begun or taken over
@@ -4581,77 +4585,89 @@
     function draw() {
       card.innerHTML = ''; card.classList.remove('su-form4'); m.querySelectorAll('.plbox').forEach(b => b.remove()); G.set({ at: F.step, lv: F.stage, stage: F.stage, names: PLACES(), who: [0] });
       if (F.step === 3 && F.pl) placement();
-      else if (F.step === 1 && F.who && F.asking) {
-        card.append(dots(), el('h1', {}, ...bi('Xác nhận email', 'Confirm your email address')), Family.codeBox({ to: F.email, back: () => { F.asking = false; draw(); }, send: () => Backend.signupCode(F.email),
-          check: async code => { const r = await Backend.signupCheck(F.email, code); if (r.taken) { F.asking = false; draw(); const t = el('p', { class: 'banner adv', id: 'suTaken' }, ...bi('Email này đã có tài khoản Camday. ', 'This address already has a Camday account. '), el('a', { href: '#signin' }, t2('Đăng nhập', 'Log in')), ' · ', el('a', { href: '#forgot' }, t2('Quên mật khẩu', 'Forgotten password'))); card.append(t); t.scrollIntoView({ block: 'nearest' }); return; }
-            Object.assign(F, { ticket: r.ticket, ticketFor: F.email, asking: false }); next(); } }));
-      } else if (F.step === 1) {
-        // who is opening the account comes first: a child under 16 is told to fetch a parent and nothing at all is kept
-        const who = (v, id, ic, name, what, short) => el('button', { type: 'button', class: 'whocard w-' + v + (F.who === v ? ' on' : ''), id, 'aria-pressed': String(F.who === v), onclick: () => { if (F.who !== v) Object.assign(F, { who: v, asking: false, agree: null, birthYear: null, back: 0 }); draw(); } }, el('span', { class: 'whopic', 'aria-hidden': 'true' }, artIcon(ic, 56)),
-          F.who ? el('b', {}, short) : el('span', {}, el('b', {}, name), el('small', {}, what)));   // once one is chosen the three become a small switch over the fields
-        card.append(dots(), el('h1', {}, 'Create your account'), F.who ? '' : el('p', { class: 'muted' }, 'Who is signing up?'), el('div', { class: 'whogrid' + (F.who ? ' mini' : ''), role: 'group', 'aria-label': 'Who is signing up?' },
-          who('parent', 'whoParent', 'family', 'Parent or guardian', 'For a child under 16', 'Parent'), who('self', 'whoSelf', 'backpack', 'Learner of 16 or over', 'For myself', '16 or over'), who('child', 'whoChild', 'boy', 'Learner under 16', 'Ask a parent', 'Under 16')));
-        if (F.who === 'child') {
-          const link = location.origin + location.pathname + '#signup', ok = el('span', { class: 'muted', 'aria-live': 'polite' });
-          card.append(el('div', { class: 'form', id: 'askParent' }, el('p', {}, ...bi('Con dưới 16 tuổi thì cha, mẹ hoặc người giám hộ mở tài khoản cho con. Con đưa máy cho cha mẹ, hoặc gửi đường dẫn này. Camday không lưu gì về con ở bước này.', 'If you are under 16, a parent or guardian opens the account. Hand them this device, or send them this link. Camday keeps nothing about you here.')),
-            el('div', { class: 'btnrow' }, el('button', { class: 'btn primary', type: 'button', id: 'askCopy', onclick: async () => { try { if (navigator.share) await navigator.share({ title: 'Camday', url: link }); else { await navigator.clipboard.writeText(link); ok.textContent = t2('Đã chép đường dẫn.', 'Link copied.'); } } catch (x) { ok.textContent = link; } } }, ...bi('Gửi đường dẫn cho cha mẹ', 'Send the link to a parent')), ok),
-            el('p', {}, el('a', { href: '#home' }, ...bi('Trong lúc chờ, con xem thử một bài', 'While you wait, try one lesson')))));
-        } else if (F.who) {
-          const parent = F.who === 'parent', name = el('input', { type: 'text', id: 'suName', autocomplete: 'name', value: F.name || '', maxlength: 80 }), email = el('input', { type: 'email', id: 'suEmail', autocomplete: 'email', value: F.email || '' }), pw = el('input', { type: 'password', id: 'suPw', autocomplete: 'new-password', value: F.password || '' });
-          card.append(el('div', { class: 'form' }, field('Your full name', name, parent ? 'yours, not the child’s' : 'for your certificate'), field('Email', email, 'Camday sends a code there'), eyeField('Password', pw, 'At least 8 characters.'), e),
-            gateBar(null, go1('suNext1', () => {
-              if (name.value.trim().length < 2) { e.textContent = 'Please enter your name.'; return; }
-              if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { e.textContent = ERR.bad_email; return; }
-              if (pw.value.length < 8) { e.textContent = ERR.weak_password; return; }
-              Object.assign(F, { name: name.value.trim(), email: email.value.trim(), password: pw.value });
-              if (F.ticket && F.ticketFor === F.email) { next(); return; } F.asking = true; e.textContent = ''; draw(); })));
-        } else card.append(el('p', { class: 'authswap' }, 'Already have an account? ', el('a', { href: '#signin', class: 'btn small ghost' }, 'Log in')));
+      else if (F.step === 1) {
+        const parent = F.who === 'parent', now = new Date().getFullYear();
+        const who = (v, id, ic, name, what, short) => el('button', { type: 'button', class: 'whocard w-' + v + (F.who === v ? ' on' : ''), id, 'aria-pressed': String(F.who === v), onclick: () => { if (F.who !== v) Object.assign(F, { who: v, asking: false, agree: null, kids: null, back: 0 }); draw(); } }, el('span', { class: 'whopic', 'aria-hidden': 'true' }, artIcon(ic, 56)),
+          F.who ? el('b', {}, short) : el('span', {}, el('b', {}, name), el('small', {}, what)));   // once one is chosen the two become a small switch over the fields
+        card.append(dots(), el('h1', {}, 'Create a learner’s account'), F.who ? '' : el('p', { class: 'muted' }, 'Who is filling this in?'), el('div', { class: 'whogrid' + (F.who ? ' mini' : ''), role: 'group', 'aria-label': 'Who is filling this in?' },
+          who('self', 'whoSelf', 'backpack', 'I am the learner', 'Under 16: have a parent’s email ready', 'I am the learner'), who('parent', 'whoParent', 'family', 'I am a parent or guardian', 'For my child', 'I am a parent')));
+        if (!F.who) card.append(el('p', { class: 'authswap' }, 'Already have an account? ', el('a', { href: '#signin', class: 'btn small ghost' }, 'Log in')));
+        else {
+          const child = el('input', { type: 'text', id: 'suChild', maxlength: 80, value: F.child || '', autocomplete: parent ? 'off' : 'name' }), school = el('input', { type: 'text', id: 'suSchool', maxlength: 120, value: F.school || '', autocomplete: 'organization' });
+          const by = el('select', { id: 'suYear' }, el('option', { value: '' }, 'Choose…'), ...SignupCore.years().map(y => el('option', { value: y }, t2(`${y} (${now - y} tuổi)`, `${y} (age ${now - y})`)))), gr = el('select', { id: 'suGrade' });
+          // only the year is asked; in the year of the 16th birthday one more question settles who decides
+          const s16 = el('select', { id: 'su16' }, el('option', { value: '' }, t2('Chọn…', 'Choose…')), el('option', { value: 'no' }, t2('Chưa', 'Not yet')), el('option', { value: 'yes' }, t2('Rồi, đã đủ 16', 'Yes, already 16'))), box16 = el('div', {}, field(t2('Đã qua sinh nhật 16 tuổi chưa?', 'Has the 16th birthday passed?'), s16));
+          by.value = F.birthYear || ''; s16.value = F.turned16 === true ? 'yes' : F.turned16 === false ? 'no' : '';
+          // the school years that fit the age, the usual one chosen; another year of birth chooses again (AGE-STAGE-01)
+          const fit = () => { const y = Number(by.value), a = y && Math.max(4, SignupCore.atSchool(y)), L = y ? SCHOOL_YEARS.filter(([, , at]) => !at || Math.abs(at - a) <= 1) : [], was = y === Number(F.birthYear) && L.some(([n]) => n === F.grade) ? F.grade : (L.find(([, , at]) => at === a) || [''])[0];
+            gr.replaceChildren(el('option', { value: '' }, y ? 'Choose…' : 'Year of birth first'), ...L.map(([n]) => el('option', { value: n }, n))); gr.disabled = !y; gr.value = was; box16.hidden = y !== now - 16; };
+          by.onchange = fit; fit();
+          card.append(el('div', { class: 'form gtwo' }, field('Learner’s full name', child, 'for the certificate'), field('Year of birth', by), field('School year', gr), box16, field('School', school, 'optional'), e),
+            gateBar(null, go1('suNext2', () => {
+              const name = child.value.trim().replace(/\s+/g, ' '), y = Number(by.value);
+              if (name.length < 2) { e.textContent = 'Please enter the learner’s full name.'; return; }
+              if (!y) { e.textContent = t2('Hãy chọn năm sinh.', 'Please choose the year of birth.'); return; }
+              if (!box16.hidden && !s16.value) { e.textContent = t2('Hãy cho biết đã đủ 16 tuổi chưa.', 'Please say whether the 16th birthday has passed.'); return; }
+              const turned = box16.hidden ? null : s16.value === 'yes';
+              if (parent && !SignupCore.under16(y, turned)) { e.textContent = Family.say({ code: 'self_first' }); return; }
+              if (!gr.value) { e.textContent = 'Please choose the school year.'; return; }
+              if (F.child && F.child !== name && Number(F.birthYear) !== y) Object.assign(F, { quiz: null, quizAt: null, own: false, agree: null });   // the sign-up goes on for another child: the results, the stage and the permissions of the first one stay behind; a corrected name keeps them (PLACE-CHILD-02)
+              Object.assign(F, { child: name, birthYear: y, turned16: turned, grade: gr.value, school: school.value.trim() });
+              const [low, high] = SignupCore.stages(y), sug = (SCHOOL_YEARS.find(([n]) => n === gr.value) || [0, 0])[1] || SignupCore.usual(y);
+              if (F.stage && (F.stage < low - 1 || F.stage > high)) Object.assign(F, { stage: null, own: false });   // the year was corrected
+              if (!F.own) F.stage = open(sug).length ? Math.min(high, Math.max(low, sug)) : null; next(); })));   // it follows the year until the family taps a stage itself (PLACE-STAGE-01)
+        }
+      } else if (F.step === 2 && F.asking) {
+        const mine = alone(), use = mine ? 'child' : undefined;
+        card.append(dots(), el('h1', {}, mine ? 'Ask your parent for the code' : 'Confirm your email address'), mine ? el('p', { class: 'muted', id: 'suAskP' }, 'The letter tells your parent that you want to learn on Camday. If they agree, they read the code to you.') : '',
+          Family.codeBox({ to: F.email, back: () => { F.asking = false; draw(); }, send: () => Backend.signupCode(F.email, mine ? { use, child: F.child, name: F.name } : undefined),
+            check: async code => { const r = await Backend.signupCheck(F.email, code, use); F.asking = false;
+              if (r.taken && !young()) { draw(); const t = el('p', { class: 'banner adv', id: 'suTaken' }, ...bi('Email này đã có tài khoản Camday. ', 'This address already has a Camday account. '), el('a', { href: '#signin' }, t2('Đăng nhập', 'Log in')), ' · ', el('a', { href: '#forgot' }, t2('Quên mật khẩu', 'Forgotten password'))); card.append(t); t.scrollIntoView({ block: 'nearest' }); return; }
+              Object.assign(F, { ticket: r.ticket, ticketFor: F.email, ticketUse: use, kids: r.taken ? r.kids || [] : null, more: false }); if (r.taken) draw(); else next(); } }));
+      } else if (F.step === 2 && F.kids && !F.more) {   // the parent's address opens the account of a brother or sister: this child gets a login name (FAMILY-LOGIN-01)
+        const L = F.kids, one = L.length < 2;
+        card.append(dots(), el('h1', {}, 'This email is in use already'), el('p', { id: 'suTaken' }, L.length ? `${L.join(', ')} already ${one ? 'learns' : 'learn'} with ${F.email}.` : 'A learner uses this email already.'),
+          el('p', {}, `${kid()} gets an account of their own: own results, own password and a login name. Camday shows the login name at the end of the sign-up and in the letter to this address.`),
+          gateBar(() => { F.kids = null; F.ticket = null; draw(); }, go1('suMore', () => { F.more = true; next(); }, 'Register another child')),
+          el('p', { class: 'authalt' }, 'Not another child? ', el('a', { href: '#signin' }, 'Log in'), ' · ', el('a', { href: '#forgot' }, 'Forgotten password')));
       } else if (F.step === 2) {
-        const now = new Date().getFullYear(), parent = F.who === 'parent', years = parent ? Array.from({ length: 12 }, (_, i) => now - 5 - i) : Array.from({ length: now - 16 - 2004 }, (_, i) => now - 16 - i);
-        const by = el('select', { id: 'suYear' }, el('option', { value: '' }, 'Choose…'), ...years.map(y => el('option', { value: y }, `${y} (age ~${now - y})`)));
-        const gr = el('select', { id: 'suGrade' }, el('option', { value: '' }, 'Choose…'), ...SCHOOL_YEARS.map(([y]) => el('option', { value: y }, y)));
-        const child = el('input', { type: 'text', id: 'suChild', maxlength: 24, value: F.child || '', autocomplete: 'off' });
-        const school = el('input', { type: 'text', id: 'suSchool', maxlength: 120, value: F.school || '', autocomplete: 'organization' });
-        const mum = el('input', { type: 'email', id: 'suParent', autocomplete: 'off', value: F.parentEmail || '' });
-        by.value = F.birthYear || ''; gr.value = F.grade || '';
-        // only the year is asked; in the year of the 16th birthday one more question settles who decides
-        const s16 = el('select', { id: 'su16' }, el('option', { value: '' }, t2('Chọn…', 'Choose…')), el('option', { value: 'no' }, t2('Chưa', 'Not yet')), el('option', { value: 'yes' }, t2('Rồi, đã đủ 16', 'Yes, already 16'))), box16 = el('div', {}, field(t2('Đã qua sinh nhật 16 tuổi chưa?', 'Has the 16th birthday passed?'), s16));
-        const show16 = () => { box16.hidden = Number(by.value) !== now - 16; }; by.onchange = show16; show16();
-        card.append(dots(), el('h1', {}, parent ? 'About your child' : 'About you'), el('p', { class: 'muted' }, 'Camday only asks what it needs to choose suitable work. Nobody else sees it.'),
-          el('div', { class: 'form gtwo' }, parent ? field('What to call your child', child, 'a nickname is fine') : null, field('Year of birth', by), field('School year', gr), box16, field('School', school, 'optional'),
-            parent ? null : field('A parent’s email', mum, 'if you want reports sent'), e),
-            gateBar(back, go1('suNext2', () => {
-                if (parent && child.value.trim().length < 2) { e.textContent = ERR.bad_nickname; return; }
-                if (!by.value) { e.textContent = t2('Hãy chọn năm sinh.', 'Please choose the year of birth.'); return; }
-                if (!box16.hidden && !s16.value) { e.textContent = t2('Hãy cho biết đã đủ 16 tuổi chưa.', 'Please say whether the 16th birthday has passed.'); return; }
-                if (!box16.hidden && parent === (s16.value === 'yes')) { e.textContent = Family.say({ code: parent ? 'self_first' : 'parent_first' }); return; }
-                if (!gr.value) { e.textContent = 'Please choose your school year.'; return; }
-                const pe = mum.value.trim();
-                if (pe && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(pe)) { e.textContent = 'That parent email does not look right – check it or leave it empty.'; return; }
-                if (pe && pe.toLowerCase() === F.email.toLowerCase()) { e.textContent = 'The parent email must be different from your own.'; return; }
-                const sug = (SCHOOL_YEARS.find(([y]) => y === gr.value) || [0, 0])[1];
-                if (F.child && F.child !== child.value.trim() && Number(F.birthYear) !== Number(by.value)) Object.assign(F, { quiz: null, quizAt: null, own: false, agree: null });   // the sign-up goes on for another child: the results, the stage and the permissions of the first one stay behind; a corrected name keeps them (PLACE-CHILD-02)
-                Object.assign(F, { child: child.value.trim(), birthYear: Number(by.value), turned16: !parent, grade: gr.value, school: school.value.trim(), parentEmail: pe });
-                if (!F.own) F.stage = sug && open(sug).length ? sug : null; next(); })));   // it follows the year until the family taps a stage itself (PLACE-STAGE-01)
+        const y = young(), mine = alone(), name = el('input', { type: 'text', id: 'suName', autocomplete: mine ? 'off' : 'name', value: F.name || '', maxlength: 80 }), email = el('input', { type: 'email', id: 'suEmail', autocomplete: mine ? 'off' : 'email', value: F.email || '' });
+        const pw = el('input', { type: 'password', id: 'suPw', autocomplete: 'new-password', value: F.password || '' }), mum = el('input', { type: 'email', id: 'suParent', autocomplete: 'off', value: F.parentEmail || '' });
+        card.append(dots(), el('h1', {}, mine ? 'Your parent’s details' : y ? 'Your details as the parent' : 'Your login'),
+          el('p', { class: 'muted' }, mine ? 'Under 16, a parent has to agree. Camday sends them a letter with six digits. Ask them for the digits.' : y ? 'The account is the learner’s. You agree to it, and the letters come to you.' : 'Camday sends a code to your email.'),
+          el('div', { class: 'form' }, y ? field(mine ? 'Full name of your mother, father or guardian' : 'Your full name', name) : null, field(mine ? 'Email of your parent' : 'Your email', email, 'for example name@gmail.com'), eyeField(mine || !y ? 'Choose a password' : 'Password for the learner', pw, 'At least 8 characters.'),
+            y ? null : field('A parent’s email', mum, 'optional, if you want reports sent'), e),
+          gateBar(back, go1('suNext1', () => {
+            const n = name.value.trim(), m = email.value.trim(), pe = y ? '' : mum.value.trim(), OK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (y && n.length < 2) { e.textContent = mine ? 'Please enter the name of your parent.' : 'Please enter your name.'; return; }
+            if (!OK.test(m)) { e.textContent = ERR.bad_email; return; }
+            if (pw.value.length < 8) { e.textContent = ERR.weak_password; return; }
+            if (pe && !OK.test(pe)) { e.textContent = 'That parent email does not look right – check it or leave it empty.'; return; }
+            if (pe && pe.toLowerCase() === m.toLowerCase()) { e.textContent = 'The parent email must be different from your own.'; return; }
+            Object.assign(F, { name: n, email: m, password: pw.value, parentEmail: pe }); e.textContent = '';
+            if (F.ticket && F.ticketFor === m && F.ticketUse === (mine ? 'child' : undefined)) { if (F.kids && !F.more) draw(); else next(); return; }
+            Object.assign(F, { ticket: null, kids: null, more: false, asking: true }); draw(); })));
       } else if (F.step === 3) {
-        const sug = (SCHOOL_YEARS.find(([y]) => y === F.grade) || [0, 0])[1];
+        const [low, high] = SignupCore.stages(F.birthYear), last = SignupCore.atSchool(F.birthYear) > 13, sug = Math.min(high, Math.max(low, (SCHOOL_YEARS.find(([y]) => y === F.grade) || [0, 0])[1] || SignupCore.usual(F.birthYear)));
         const grid = el('div', { class: 'su-stages', role: 'radiogroup', 'aria-label': 'Stage' });
-        const own = el('p', { class: 'muted', id: 'suOwn', role: 'status' }), note = () => { own.textContent = sug && F.stage && F.stage !== sug ? `You chose Stage ${F.stage}. Stage ${sug} is usual for ${F.grade}.` : ''; }; note();
+        const own = el('p', { class: 'muted', id: 'suOwn', role: 'status' }), note = () => { own.textContent = F.stage && F.stage !== sug ? `You chose Stage ${F.stage}. Stage ${sug} is usual for ${F.grade}.` : ''; }; note();
         const pick = lv => { F.stage = lv; F.own = true; F.plan = null; note(); G.set({ lv, stage: lv }); grid.querySelectorAll('.su-stage').forEach(b => { const on = Number(b.dataset.stage) === lv; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); }); };
         for (let lv = 1; lv <= 9; lv++) {
-          const ks = open(lv), ok = ks.length > 0;
-          grid.append(el('button', { type: 'button', class: 'su-stage' + (F.stage === lv ? ' on' : '') + (ok ? '' : ' off'), role: 'radio', 'aria-checked': String(F.stage === lv), 'data-stage': lv, disabled: !ok, onclick: () => pick(lv) },
-            worldPic(lv), el('b', {}, `Stage ${lv}`), el('small', {}, ok ? ageOf(lv) : 'coming soon'),
+          const there = open(lv).length > 0, ok = there && (lv >= low && lv <= high || lv === F.stage);   // F.stage: the entry quiz may have led one Stage lower
+          grid.append(el('button', { type: 'button', class: 'su-stage' + (F.stage === lv ? ' on' : '') + (ok ? '' : ' off'), role: 'radio', 'aria-checked': String(F.stage === lv), 'data-stage': lv, disabled: !there, 'aria-disabled': ok ? null : 'true', onclick: () => { if (ok) pick(lv); else own.textContent = `Stage ${lv} does not fit the age. For another stage, write to support@camday.academy.`; } },
+            worldPic(lv), el('b', {}, `Stage ${lv}`), el('small', {}, there ? ageOf(lv) : 'coming soon'),
             lv === sug ? el('span', { class: 'su-tag' }, 'Suggested') : null));
         }
-        card.append(dots(), el('h1', {}, 'Choose your stage'), el('p', { class: 'muted' }, 'One stage at a time. The next one opens when 70% of its practice and Unit Tests are done.'), grid, own, e,
+        card.append(dots(), el('h1', {}, 'Choose your stage'), el('p', { class: 'muted', id: 'suFit' }, last ? 'IGCSE and A Level are not open yet. Stage 9 is the highest stage open now.' : 'One stage at a time. The next one opens when 70% of its practice and Unit Tests are done.'), grid, own, e,
           gateBar(back, go1('suNext3', () => { if (!F.stage) { e.textContent = 'Please choose your stage.'; return; }
             if (F.stage > 1 && open(F.stage - 1).length) { F.pl = { phase: 'offer', from: F.stage }; draw(); } else next(); })));
+      } else if (F.step === 4 && alone()) {   // the parent has agreed with the code; now the learner is asked, in the words of the first visit (Family.childGate)
+        card.append(dots(), el('h1', {}, 'One question for you'), Family.childPoints(), el('p', { class: 'lex' }, ...bi('Con có muốn học trên Camday không?', 'Do you want to learn on Camday?')), e, gateBar(back, go1('suNext4', () => { F.agree = { child: true }; next(); }, t2('Con đồng ý', 'Yes, I agree'))));
       } else if (F.step === 4) {
         const A = Family.agreeForm({ self: F.who === 'self', was: F.agree || {} }), self = F.who === 'self';   // two screens: what is needed to learn, then the choices
-        if (!F.opt) card.append(dots(), nt('h1', {}, ...(self ? bi('Bạn đồng ý với điều gì', 'What you agree to') : bi(`Dữ liệu của ${F.child}`, `${F.child}’s data`))), nt('p', { class: 'muted' }, ...bi('Ba điều này cần có để mở tài khoản.', 'These are needed to open the account.')), A.need, e,
+        if (!F.opt) card.append(dots(), nt('h1', {}, ...(self ? bi('Bạn đồng ý với điều gì', 'What you agree to') : bi(`Dữ liệu của ${kid()}`, `${kid()}’s data`))), nt('p', { class: 'muted' }, ...bi('Ba điều này cần có để mở tài khoản.', 'These are needed to open the account.')), A.need, e,
           gateBar(back, go1('suNext4', () => { F.agree = { ...F.agree, ...A.read() }; if (A.missing()) { e.textContent = A.missing(); return; } F.opt = true; e.textContent = ''; draw(); })));
-        else card.append(dots(), nt('h1', {}, ...(self ? bi('Phần bạn tự chọn', 'Your choices') : bi(`Phần bạn chọn cho ${F.child}`, `Your choices for ${F.child}`))), nt('p', { class: 'muted' }, ...bi('Không bật vẫn học đủ. Bạn đổi lúc nào cũng được trong Cài đặt.', 'Learning works fully without them. You can change them at any time in Settings.')), A.opts,
+        else card.append(dots(), nt('h1', {}, ...(self ? bi('Phần bạn tự chọn', 'Your choices') : bi(`Phần bạn chọn cho ${kid()}`, `Your choices for ${kid()}`))), nt('p', { class: 'muted' }, ...bi('Không bật vẫn học đủ. Bạn đổi lúc nào cũng được trong Cài đặt.', 'Learning works fully without them. You can change them at any time in Settings.')), A.opts,
           gateBar(() => { F.agree = A.read(); F.opt = false; draw(); }, go1('suNext5', () => { F.agree = A.read(); next(); })));
       } else {
         // the guides of the chosen subjects gather in the picture. One tap chooses a subject, a second one takes it out; on a computer a subject can be dragged into the picture too
@@ -4681,16 +4697,17 @@
           const first = chosen()[0], courses = free ? [] : chosen(), all = !free && isAll(), amount = `${courses.length > 1 ? `Stage ${lv} · ${courses.length} subjects ` : ''}${planPrice(courses.length, TERM())} · ${TERM_NAME[TERM()]}`;
           try {
             if (!F.password) throw { code: 'code_first' };   // the page was loaded again meanwhile
-            await Backend.signUp({ who: F.who, ticket: F.ticket, agree: F.agree, name: F.name, email: F.email, password: F.password, child: F.child, birthYear: F.birthYear, turned16: F.turned16, grade: F.grade, stage: lv, schoolOther: F.school || null, parentEmail: F.parentEmail || null, country: LANG === 'vi' ? 'VN' : 'XX' });
+            const { login } = await Backend.signUp({ who: alone() ? 'child' : F.who, ticket: F.ticket, agree: F.agree, name: young() ? F.name : F.child, email: F.email, password: F.password, child: F.child, more: F.more === true, birthYear: Number(F.birthYear), turned16: F.turned16 === true, grade: F.grade, stage: lv, schoolOther: F.school || null, parentEmail: F.parentEmail || null, country: LANG === 'vi' ? 'VN' : 'XX' });
             const hadGuest = isGuest(); UI.su = null; await Core.boot(C); st = Core.cur();
             let paid = !later && !free; if (paid) { try { await Core.buy(courses, amount, TERM()); } catch (x) { paid = false; } }
             if (paid) { try { await Core.ensureOwnStage(); } catch (x) { } C = Core.C; st = Core.cur(); }
             if (!paid) { try { await Core.ensureOwnStage(true); if (free) await Core.switchStage(first); } catch (x) { } C = Core.C; st = Core.cur(); }
             const pl = quizFor(lv); if (pl && st && st.id) { if (st.learner && st.learner.consent_status === 'pending') Family.quizWaits(st.id, pl); else { (Core.S.states = Core.S.states || {}).placement = pl; Backend.saveProgress(st.id, 'placement', pl).catch(() => { }); } }   // placement quiz results, shown to staff in Admin › Users
             toast(paid ? `Welcome to Camday! You are enrolled in ${all ? 'the whole of Stage ' + lv : courses.map(SUBJ_NAME).join(' and ') + ' Stage ' + lv}.` : (hadGuest ? 'Account created – your guest progress is saved! ' : 'Account created! ') + `Units ${FREE_TWO} are open, with everything in them.`);
-            if (later && !free) { UI.vqrKeys = courses; go('plans'); return; }
-            confetti(); if (free) { go('stage-' + Core.STAGE); return; } UI.arrived = F.stage; go('home');
-          } catch (x) { b.disabled = false; if (x && ['email_taken', 'code_first', 'self_first', 'parent_first'].includes(x.code)) { F.back = x.code === 'code_first' ? F.step : 0; F.step = 1; F.ticket = null; draw(); } e.textContent = Family.say(x); e.scrollIntoView({ block: 'nearest' }); }
+            const tell = () => { if (login) modal(`The login name of ${kid()}`, el('div', {}, el('p', { class: 'loginname', id: 'suLogin', 'data-notr': '1' }, el('b', {}, login)), el('p', {}, 'Log in with this name and the password you have just chosen.'), el('p', { class: 'muted' }, `Write it down. It is also in the letter to ${F.email}.`)), [{ t: 'I have written it down', cls: 'primary' }]); };
+            if (later && !free) { UI.vqrKeys = courses; go('plans'); setTimeout(tell, 400); return; }
+            confetti(); setTimeout(tell, 400); if (free) { go('stage-' + Core.STAGE); return; } UI.arrived = F.stage; go('home');
+          } catch (x) { b.disabled = false; const c = x && x.code; if (['email_taken', 'code_first'].includes(c)) { F.back = c === 'code_first' ? F.step : 0; F.step = 2; F.ticket = null; draw(); } else if (['self_first', 'parent_first', 'bad_birth_year', 'bad_stage', 'bad_nickname'].includes(c)) { F.back = 0; F.step = 1; draw(); } e.textContent = Family.say(x); e.scrollIntoView({ block: 'nearest' }); }
         };
         const b = el('button', { class: 'btn gold', type: 'button', id: 'suBtn', onclick: () => create(b) }, 'Pay now'), bf = el('button', { class: 'btn', type: 'button', id: 'suFree', onclick: () => create(bf, true) }, 'I have not paid yet and want to try more');
         card.classList.add('su-form4'); card.append(dots(), el('h1', {}, `Choose your Stage ${lv} subjects`), el('p', { class: 'muted', id: 'suLead' }, `Try Units ${FREE_TWO} free first, or pay now.`), opts, terms,
@@ -4714,8 +4731,8 @@
     pw.addEventListener('keydown', ev => { if (ev.key === 'Enter') b.click(); });
     const G = gateShell(el('section', { class: 'card authcard', id: 'loginCard' }, el('h1', {}, 'Log in'),
       UI.kicked ? el('div', { class: 'banner adv', id: 'deviceKick', role: 'alert' }, el('b', {}, 'Signed in on another device. '), 'Your account was just signed in on another device. Each account can be used on one device at a time. Your saved work is kept – log in again here to carry on, and the other device will be signed out.') : null,
-      el('div', { class: 'form' }, field('Email', email), el('div', { class: 'gforgot' }, eyeField('Password', pw), el('a', { href: '#forgot' }, 'Forgotten your password?')), e, b),
-      el('p', { class: 'muted authlead', id: 'siSchoolHint' }, 'A student of a school: use the login on your slip, for example ', el('b', {}, 'an.nguyen@school'), '.'),
+      el('div', { class: 'form' }, field('Email or login name', email), el('div', { class: 'gforgot' }, eyeField('Password', pw), el('a', { href: '#forgot' }, 'Forgotten your password?')), e, b),
+      el('p', { class: 'muted authlead', id: 'siSchoolHint' }, 'A student of a school: use the login on your slip, for example ', el('b', {}, 'an.nguyen@school'), '. A second child of a family: use the login name in the welcome letter.'),
       el('p', { class: 'authswap' }, 'New to Camday? ', el('a', { href: '#signup', class: 'btn small ghost' }, 'Sign up free')))); m.append(G.node); G.set({});
   }
   // forgotten password: the address, the six digits sent there, a new password, and straight on to the lessons
@@ -4726,18 +4743,21 @@
     const enter = (inp, b) => inp.addEventListener('keydown', ev => { if (ev.key === 'Enter') b.click(); });
     function address(note) {
       const e = errBox(), inp = el('input', { type: 'text', inputmode: 'email', id: 'fpEmail', autocomplete: 'username', autocapitalize: 'none', spellcheck: 'false', value: F.email || '' }), b = el('button', { class: 'btn primary', type: 'button', id: 'fpSend' }, 'Send me a code');
-      b.onclick = () => { const v = inp.value.trim(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { e.textContent = /^[a-z0-9._-]+@[a-z0-9]{3,20}$/i.test(v) ? 'This is a school login. Ask your teacher for a new password.' : ERR.bad_email; return; } F.email = v; digits(); }; enter(inp, b);
-      step('Forgotten your password?', 'Type the email address of your account. We send six digits there, and you choose a new password.', note, el('div', { class: 'form' }, field('Email', inp), e, b),
+      b.onclick = () => { const v = inp.value.trim().toLowerCase(); if (!/^([^\s@]+@[^\s@]+\.[^\s@]{2,}|[a-z0-9.]{3,24})$/.test(v)) { e.textContent = /^[a-z0-9._-]+@[a-z0-9]{3,20}$/i.test(v) ? 'This is a school login. Ask your teacher for a new password.' : ERR.bad_email; return; } F.email = v; F.login = null; digits(); }; enter(inp, b);
+      step('Forgotten your password?', 'Type the email address or the login name of your account. We send six digits by email, and you choose a new password.', note, el('div', { class: 'form' }, field('Email or login name', inp), e, b),
         el('p', { class: 'muted authlead' }, 'A student of a school: ask your teacher for a new password.'), el('p', { class: 'authalt' }, el('a', { href: '#signin' }, 'Back to log in')));
     }
     function digits() {
-      step('Type the code', null, Family.codeBox({ to: F.email, back: () => address(), send: () => Backend.resetCode(F.email),
-        check: async code => { const r = await Backend.signupCheck(F.email, code, 'reset'); if (!r.taken) return address(el('p', { class: 'banner adv', id: 'fpNone' }, 'There is no Camday account with this address. ', el('a', { href: '#signup' }, 'Sign up free'))); F.ticket = r.ticket; fresh(); } }),
+      step('Type the code', null, Family.codeBox({ to: F.email.includes('@') ? F.email : Family.t2('email của cha mẹ', 'the parent’s email'), back: () => address(), send: () => Backend.resetCode(F.email),
+        check: async code => { const r = await Backend.signupCheck(F.email, code, 'reset'); if (!r.taken) return address(el('p', { class: 'banner adv', id: 'fpNone' }, 'There is no Camday account with this address. ', el('a', { href: '#signup' }, 'Sign up free'))); F.ticket = r.ticket; if (r.logins) which(r.logins); else fresh(); } }),
         el('p', { class: 'muted authlead' }, 'No letter? Your account may use another address, for example the one of your parent.'));
+    }
+    function which(L) {   // several children learn with this address
+      step('For which child?', 'Choose whose password you want to change.', el('div', { class: 'btncol', id: 'fpWhich' }, ...L.map(x => el('button', { class: 'btn', type: 'button', 'data-login': x.login, onclick: () => { F.login = x.login; fresh(); } }, el('b', { 'data-notr': '1' }, x.name || x.login), x.name ? el('small', { 'data-notr': '1' }, ' ' + x.login) : ''))));
     }
     function fresh() {
       const e = errBox(), inp = el('input', { type: 'password', id: 'fpPw', autocomplete: 'new-password' }), b = el('button', { class: 'btn primary', type: 'button', id: 'fpSave' }, 'Save and log in');
-      b.onclick = press(b, e, async () => { if (inp.value.length < 8) throw { code: 'weak_password' }; if (F.saved !== inp.value) { await Backend.resetSave({ email: F.email, ticket: F.ticket, password: inp.value }); F.saved = inp.value; } await Backend.signIn({ email: F.email, password: inp.value }); await Core.boot(C); st = Core.cur(); toast('Your new password is saved.'); go('home'); }); enter(inp, b);
+      b.onclick = press(b, e, async () => { if (inp.value.length < 8) throw { code: 'weak_password' }; if (F.saved !== inp.value) { await Backend.resetSave({ email: F.email, ticket: F.ticket, password: inp.value, login: F.login || undefined }); F.saved = inp.value; } await Backend.signIn({ email: F.login || F.email, password: inp.value }); await Core.boot(C); st = Core.cur(); toast('Your new password is saved.'); go('home'); }); enter(inp, b);
       step('Choose a new password', 'Every device that was logged in with the old password is logged out.', el('div', { class: 'form' }, el('input', { type: 'text', autocomplete: 'username', value: F.email, hidden: true }), eyeField('New password', inp, 'At least 8 characters.'), e, b));
       inp.focus({ preventScroll: true });
     }
@@ -4762,9 +4782,11 @@
     const board = async on => { try { await Backend.setChoice(l.id, l.consent_status === 'not_required' && !Family.needsParent() ? 'leaderboard' : 'child_board', on); await Core.refreshChoices(); await Core.refreshAccount(); st.learner = Core.S.learners.find(x => x.id === l.id); } catch (x) { lb.checked = !on; toast(Family.say(x)); } };
     lb.disabled = !lb.checked && !Core.may('leaderboard') && !(l.consent_status === 'not_required' && !Family.needsParent() && !l.org_id);
     lb.onchange = () => { if (lb.checked) modal('Show me on the leaderboard?', 'Your nickname and ranking score will be visible to other Camday learners. Nothing else is shown. You can switch this off at any time.', [{ t: 'Keep me hidden', cls: 'ghost', on: () => { lb.checked = false; } }, { t: 'Show my nickname', cls: 'primary', on: () => board(true) }]); else board(false); };
-    pageHero('Settings', `Signed in as ${Core.S.me.user.email}`);
+    pageHero('Settings', `Signed in as ${Core.S.me.user.login}`);
     m.append(el('div', { class: 'setgrid' }, ...[
-      el('section', { class: 'card' }, el('h2', {}, 'Profile'), el('div', { class: 'form two' }, field('Nickname', nick, LEADERBOARD ? 'Shown in the app and, if you switch it on, on the leaderboard.' : 'Shown in the app.'), field('Full name for the certificate', full), field('School year', gr), field('Your school', school)), el('div', { class: 'btnrow' }, save, msg), e),
+      el('section', { class: 'card' }, el('h2', {}, 'Profile'), el('div', { class: 'form two' }, field('Nickname', nick, LEADERBOARD ? 'Shown in the app and, if you switch it on, on the leaderboard.' : 'Shown in the app.'), field('Full name for the certificate', full), field('School year', gr), field('Your school', school)), el('div', { class: 'btnrow' }, save, msg), e,
+        // a parent stands behind this account: the next child begins with the parent's name and address filled in (FAMILY-LOGIN-01)
+        !l.org_id && l.consent_status !== 'not_required' ? el('p', { id: 'moreKids' }, 'Another child in the family gets an account of their own. ', el('button', { class: 'btn small ghost', type: 'button', onclick: async () => { const { profile, user } = Core.S.me; Core.flush(); await Backend.signOut(); await Core.boot(C); st = null; UI.su = { step: 1, who: 'parent', name: profile.display_name, email: user.mailbox }; go('signup'); } }, 'Register another child')) : null),
       window.Sfx ? (() => { const c = el('input', { type: 'checkbox', id: 'setSfx' }); c.checked = Sfx.enabled(); c.onchange = () => { Sfx.set(c.checked); if (c.checked) Sfx.play('dung', { wait: 0 }); };
         return el('section', { class: 'card' }, el('h2', {}, 'Sound'), el('label', { class: 'switch' }, c, el('span', {}, el('b', {}, 'Sound effects'), el('br'), el('small', { class: 'muted' }, 'Short sounds for right and wrong answers, stars and finished lessons. Listening tracks, videos, words read aloud and your recordings always play.')))); })() : '',
       el('section', { class: 'card' }, el('h2', {}, 'Leaderboards'), el('label', { class: 'switch' }, lb, el('span', {}, el('b', {}, 'Show my nickname on leaderboards'), el('br'), el('small', { class: 'muted' }, 'Off by default: others see you as “Camday learner”. When it is on, only your nickname and score are shown (Progress Check papers).'))), lb.disabled ? el('p', { class: 'muted', 'data-notr': '1' }, ...Family.bi('Cha mẹ cần cho phép ở mục “Quyền dữ liệu của con” trước.', 'A parent has to allow this first, under “Your child’s data choices”.')) : null),

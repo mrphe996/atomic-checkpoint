@@ -1,7 +1,7 @@
 """payOS checkout as production has it (no card payment; the old VietQR account is still in the settings). The test gives the page this config itself. Server on :8765."""
 import os, sys
 from playwright.sync_api import sync_playwright
-from family_help import account, permissions
+from family_help import sign_up, permissions
 from _nostory import config
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1])
@@ -57,9 +57,8 @@ with sync_playwright() as p:
     # a new family picks its courses at sign-up and lands on payOS, also where the international card is open (staging)
     for card in ('off', 'dodo'):
         config(pg, **PROD, CARD_PAY=card)
-        pg.goto(BASE + f'?reset=1&card_is={card}#signup'); pg.wait_for_selector('#whoParent'); account(pg, 'Minh Tran', card + '@example.com')
-        pg.wait_for_selector('#suYear'); pg.select_option('#suYear', index=6); pg.select_option('#suGrade', index=6); pg.fill('#suSchool', 'Test School'); pg.click('#suNext2')
-        pg.wait_for_selector('.su-stage'); pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip'); pg.click('#plSkip'); permissions(pg); pg.wait_for_selector('.su-plan[data-plan="17"]')
+        pg.goto(BASE + f'?reset=1&card_is={card}#signup'); pg.wait_for_selector('#whoParent'); sign_up(pg, 'Minh Tran', card + '@example.com')
+        pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip'); pg.click('#plSkip'); permissions(pg); pg.wait_for_selector('.su-plan[data-plan="17"]')
         pg.evaluate("document.querySelectorAll('.su-plan.on').forEach(x => x.click())"); pg.click('.su-plan[data-plan="17"]'); told = pg.query_selector('#suBank') is not None; pg.click('#suBtn')
         pg.wait_for_selector('#payosPay', timeout=15000)
         ok(pg.evaluate('ATOMIC_CONFIG.cardPay') == card and told and pg.evaluate("location.hash") == '#plans-4' and pg.inner_text('#vqrTotal') == '1.375.000đ' and not pg.evaluate('Core.enrolled(17)') and clean(), f'Y15 Sign-up with one subject (card {card}): the account, then the payOS step; nothing is open yet')

@@ -1,12 +1,12 @@
 """One language on a screen (ONE-LANG-01): the English page shows no Vietnamese, the Vietnamese page shows no English of the interface. Questions, lessons, names of units and experiments are taught in English and are left out
 (whatever stands in the loaded course is not counted). The other way round (COURSE-EN-01): a lesson, a question and a paper whose words are also words of the interface stay English on a translated page, and a page nobody touches is not
 translated again and again (TR-LOOP-01). python3 tests/e2e_lang.py [en|vi|ar]  (needs `node tools/dev-server.mjs`; ar: only these last two)"""
-import json, os, re, sys, datetime
+import json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from playwright.sync_api import sync_playwright
-from family_help import account, permissions, child_yes, LOAD
+from family_help import AGE, Y, learner, account, permissions, child_yes, LOAD
 from _nostory import testkeys
-B = os.environ.get('BASE', 'http://localhost:8765/'); n = 0; bad = []; Y = datetime.date.today().year
+B = os.environ.get('BASE', 'http://localhost:8765/'); n = 0; bad = []
 def ok(c, t):
     global n; n += 1; print(('ok   ' if c else 'FAIL ') + t, flush=True); c or bad.append(t)
 LEFT = r"""L => {
@@ -46,11 +46,17 @@ def walk(b, L):
     pg = fresh(b, L); look(pg, L, 'home of a visitor')
     for r in 'v-1-1 ex-1-1 u-1 bank tests pc courses pricing help contact schools verify login forgot leaderboard terms privacy refund checkpoint'.split(): go(pg, L, r, 'visitor ' + r)
     # a parent signs up a child, step by step, and pays by bank transfer
-    go(pg, L, 'signup', 'sign-up 1'); pg.click('#whoChild'); pg.wait_for_selector('#askParent'); look(pg, L, 'a child alone'); pg.evaluate("location.hash = 'home'"); pg.wait_for_timeout(500); go(pg, L, 'signup', 'sign-up 1 again')
-    pg.click('#whoParent'); look(pg, L, 'sign-up 2'); pg.click('#suNext1'); look(pg, L, 'sign-up 2, nothing filled in')
+    go(pg, L, 'signup', 'sign-up 1'); learner(pg, 'An', AGE(6)); look(pg, L, 'a child alone'); pg.click('#suNext1'); look(pg, L, 'a child alone, nothing filled in'); account(pg, 'lan@example.com'); pg.click('#suNext3'); pg.click('#plSkip'); pg.wait_for_selector('#suNext4'); look(pg, L, 'the question to a child alone')
+    # a second child with the same address: whose account it is, the login name, and whose password was forgotten
+    pg.click('#suNext4'); pg.click('.su-plan[data-plan="6"]'); pg.click('#suFree'); pg.wait_for_function("Core.S.me && location.hash.startsWith('#stage-')"); go(pg, L, 'settings', 'settings of a child alone'); pg.evaluate("document.querySelector('#moreKids button').click()")
+    learner(pg, 'Bo', AGE(1), 'parent'); account(pg, 'lan@example.com'); look(pg, L, 'a second child'); pg.click('#suMore'); pg.click('#suNext3'); permissions(pg); pg.click('.su-plan[data-plan="1"]'); pg.click('#suFree'); pg.wait_for_selector('#suLogin'); pg.evaluate("document.querySelectorAll('#main > *, .modal-bg:not(:has(#suLogin))').forEach(x => x.remove())"); look(pg, L, 'the login name')   # the window alone: behind it stand the map and the story, whose names stay English
+    pg.evaluate('Backend.signOut()'); pg.goto('about:blank'); pg.goto(B + '#forgot'); pg.fill('#fpEmail', 'lan@example.com'); pg.click('#fpSend'); pg.fill('#suCode', '123456'); pg.click('#suCodeOk'); pg.wait_for_selector('#fpWhich'); look(pg, L, 'for which child')
+    again = lambda: (pg.goto('about:blank'), pg.goto(B + '?reset=1#signup'))
+    again(); pg.click('#whoParent'); pg.click('#suNext2'); look(pg, L, 'sign-up 1, nothing filled in'); pg.fill('#suChild', 'An'); pg.select_option('#suYear', str(Y - 16)); look(pg, L, 'about the child'); pg.click('#suNext2'); look(pg, L, '16 or not'); pg.select_option('#su16', 'yes'); pg.click('#suNext2'); look(pg, L, 'already 16')
+    pg.click('#whoSelf'); pg.fill('#suChild', 'An'); pg.select_option('#suYear', str(Y - 17)); pg.click('#suNext2'); pg.wait_for_selector('#suEmail'); look(pg, L, 'a learner of 17'); account(pg, 'an17@example.com'); look(pg, L, 'the Stages of 17'); pg.click('.su-stage[data-stage="3"]', force=True); look(pg, L, 'a Stage that does not fit')
+    again(); learner(pg, 'An', AGE(6), 'parent'); look(pg, L, 'sign-up 2'); pg.click('#suNext1'); look(pg, L, 'sign-up 2, nothing filled in')
     pg.fill('#suName', 'Mai Tran'); pg.fill('#suEmail', 'mai@example.com'); pg.fill('#suPw', 'password123'); pg.click('#suNext1'); pg.wait_for_selector('#suCode'); look(pg, L, 'the code')
-    pg.fill('#suCode', '111111'); pg.click('#suCodeOk'); pg.wait_for_timeout(500); look(pg, L, 'a wrong code'); pg.fill('#suCode', '123456'); pg.click('#suCodeOk'); pg.wait_for_selector('#suYear')
-    pg.fill('#suChild', 'An'); pg.select_option('#suYear', str(Y - 16)); look(pg, L, 'about the child'); pg.select_option('#suYear', str(Y - 9)); pg.select_option('#suGrade', index=4); pg.click('#suNext2'); pg.wait_for_selector('.su-stage'); look(pg, L, 'the Stage')
+    pg.fill('#suCode', '111111'); pg.click('#suCodeOk'); pg.wait_for_timeout(500); look(pg, L, 'a wrong code'); pg.fill('#suCode', '123456'); pg.click('#suCodeOk'); pg.wait_for_selector('.su-stage'); look(pg, L, 'the Stage')
     pg.click('.su-stage[data-stage="7"]'); look(pg, L, 'another Stage than the usual one'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip'); look(pg, L, 'the quiz offer'); quizzes(pg, L); pg.click('#plSkip'); pg.wait_for_selector('#suTerms'); pg.click('#suNext4'); look(pg, L, 'what is agreed')
     permissions(pg); look(pg, L, 'free or pay now'); pg.click('.su-plan[data-plan="17"]'); pg.click('#suBtn'); pg.wait_for_selector('#orderBox'); look(pg, L, 'the order')
     pg.click('#payosPay'); look(pg, L, 'the order without the tick'); pg.check('#orderAgree'); pg.click('#payosPay'); pg.wait_for_selector('#paidWelcome', timeout=20000); look(pg, L, 'paid')

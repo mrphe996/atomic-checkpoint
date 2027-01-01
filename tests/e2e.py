@@ -2,7 +2,7 @@
 Run: python3 /home/claude/web/test/rangeserver.py web &  then  python3 tests/e2e.py"""
 import json, os, re, sys
 from playwright.sync_api import sync_playwright
-from family_help import account, permissions
+from family_help import AGE, Y, account, child_yes, permissions, sign_up
 from _nostory import testkeys
 
 BASE = os.environ.get('BASE', 'http://localhost:8765/')
@@ -51,12 +51,8 @@ def no_vi(pg):   # the language picker names each language in its own language; 
     for c in pg.eval_on_selector_all('footer .fco', 'els => els.map(e => e.innerText)'): t = t.replace(c, '')
     return not VI.search(t)
 
-def signup(pg, email, name='Mai Tran', country='SG', parent=None, school=True):
-    go(pg, 'signup'); account(pg, name, email)
-    pg.wait_for_selector('#suYear'); pg.select_option('#suYear', index=4); pg.select_option('#suGrade', 'Year 7 / Grade 6')
-    pg.fill('#suSchool', 'Singapore International School' if school else 'Home learner')
-    if parent: pg.fill('#suParent', parent)
-    pg.click('#suNext2'); pg.wait_for_selector('.su-stage'); pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip,#suTerms'); (pg.click('#plSkip') if pg.query_selector('#plSkip') else None, permissions(pg)); pg.wait_for_selector('.su-plan'); pg.click('.su-plan[data-plan="7"]')
+def signup(pg, email, name):   # a learner who fills it in alone
+    go(pg, 'signup'); sign_up(pg, name, email, school='Home learner'); pg.click('.su-stage[data-stage="7"]'); pg.click('#suNext3'); pg.wait_for_selector('#plSkip'); pg.click('#plSkip'); permissions(pg); pg.click('.su-plan[data-plan="7"]')
     pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home' && !!document.getElementById('resumeBtn')"); pg.wait_for_timeout(300)
 
 with sync_playwright() as p:
@@ -103,20 +99,17 @@ with sync_playwright() as p:
     go(pg, 'home'); ok(pg.query_selector('#guestBanner') is not None and pg.query_selector('.dcont') is not None and pg.query_selector('#weekStrip') is not None, '1n Guest dashboard shows the guest banner, continue card and this-week streak')
     pg.screenshot(path=f'{SHOTS}/02_guest_home.png', full_page=True)
 
-    # ---------- 2. four-step student sign-up: account → about you and your school → ONE stage → plan ----------
-    go(pg, 'signup'); pg.click('#whoSelf'); pg.fill('#suName', 'Mai Tran'); pg.fill('#suEmail', 'bad'); pg.fill('#suPw', 'password123'); pg.click('#suNext1'); pg.wait_for_timeout(200)
-    ok('valid email' in pg.inner_text('.err'), '2a Step 1 checks the email')
-    account(pg, 'Mai Tran', 'mai@example.com')
-    pg.click('#suNext2'); pg.wait_for_timeout(200); ok('year of birth' in pg.inner_text('.err'), '2b Step 2 needs year of birth and school year')
-    pg.select_option('#suYear', index=4); pg.select_option('#suGrade', 'Year 7 / Grade 6')
-    ok(pg.query_selector('#suCountry') is None and pg.get_attribute('#suSchool', 'type') == 'text', '2c The student types their school if they like (no country or school list)')
-    pg.fill('#suSchool', 'Hanoi International School'); pg.fill('#suParent', 'mai@example.com'); pg.click('#suNext2'); pg.wait_for_timeout(200)
-    ok('different from your own' in pg.inner_text('.err'), '2d Parent email must differ from the student email')
-    pg.fill('#suParent', 'mum@example.com'); pg.click('#suNext2'); pg.wait_for_selector('.su-stage')
+    # ---------- 2. five-step sign-up of a learner, filled in by a parent: learner → parent and code → ONE stage → permissions → plan (a child alone, 16 and over, a second child: tests/e2e_family.py) ----------
+    go(pg, 'signup'); pg.click('#whoParent'); pg.click('#suNext2'); ok('full name' in pg.inner_text('.err'), '2a Step 1 needs the full name of the learner')
+    pg.fill('#suChild', 'Mai Tran'); pg.click('#suNext2'); ok('year of birth' in pg.inner_text('.err'), '2b Step 1 needs the year of birth')
+    pg.select_option('#suYear', str(Y - AGE(7))); ok(pg.query_selector('#suCountry') is None and pg.get_attribute('#suSchool', 'type') == 'text' and pg.input_value('#suGrade') == 'Year 7 / Grade 6', '2c The school year follows the age; the school is typed if the family likes (no country or school list)')
+    pg.fill('#suSchool', 'Hanoi International School'); pg.click('#suNext2'); pg.fill('#suName', 'Lan Tran'); pg.fill('#suEmail', 'bad'); pg.fill('#suPw', 'password123'); pg.click('#suNext1'); pg.wait_for_timeout(200)
+    ok('valid email' in pg.inner_text('.err'), '2d Step 2 checks the email')
+    account(pg, 'mum@example.com', 'Lan Tran')
     ok(pg.eval_on_selector('.su-stage.on', 'e=>e.dataset.stage') == '7' and len(pg.query_selector_all('.su-stage')) == 9, '2c2 Step 3 offers Stages 1–9 and suggests Stage 7 for Year 7 / Grade 6')
     pg.click('#suNext3'); pg.wait_for_selector('#plSkip,#suTerms'); (pg.click('#plSkip') if pg.query_selector('#plSkip') else None, permissions(pg, 'weekly_report', 'ai_text')); pg.wait_for_selector('.su-plan')
     ok(pg.query_selector('.su-plan[data-plan="7"]') is not None and pg.inner_text('#suTotal').strip() != '', '2c3 Step 4 shows the plans with a price and total')
-    pg.click('.su-plan[data-plan="7"]'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home' && !!document.getElementById('resumeBtn')"); pg.wait_for_timeout(400)
+    pg.click('.su-plan[data-plan="7"]'); pg.click('#suBtn'); pg.wait_for_function("location.hash==='#home'"); child_yes(pg); pg.wait_for_selector('#resumeBtn'); pg.wait_for_timeout(400)
     learner = pg.evaluate('Core.cur().learner')
     ok(learner['parent_email'] == 'mum@example.com' and 'Hanoi International School' in (learner['school_other'] or '') and learner['grade'] == 'Year 7 / Grade 6' and learner['stage'] == 7 and pg.evaluate('Core.myCourses()') == [7], '2e Learner saved with the typed school, school year, Stage 7, the Science 7 course and parent email')
     ok(not pg.evaluate('Core.enrolled(8)') and not pg.evaluate('Core.enrolled(17)'), '2e2 Every other course is locked (one stage per learner)')
@@ -231,7 +224,7 @@ with sync_playwright() as p:
     ok(pg.query_selector('.modal') is not None and 'Type the confirmation' in txt(pg), '10d Delete needs the exact typed confirmation')
     pg.fill('#delConfirm', 'DELETE MY ACCOUNT'); pg.click('.modal .btn.primary'); pg.wait_for_timeout(800)
     ok(pg.evaluate('Backend.me()') is None and pg.query_selector('#lpSel') is not None, '10e Account deleted and signed out')
-    go(pg, 'signin'); pg.fill('#siEmail', 'mai@example.com'); pg.fill('#siPw', 'password123'); pg.click('#siBtn'); pg.wait_for_timeout(500)
+    go(pg, 'signin'); pg.fill('#siEmail', 'mum@example.com'); pg.fill('#siPw', 'password123'); pg.click('#siBtn'); pg.wait_for_timeout(500)
     ok('do not match' in txt(pg), '10f Deleted account can no longer sign in')
 
     # ---------- 11. language, errors, mobile ----------
@@ -239,7 +232,7 @@ with sync_playwright() as p:
     ctx2, mp = newpage(b, mobile=True)
     mp.goto(BASE); mp.wait_for_selector('#lpSel'); mp.screenshot(path=f'{SHOTS}/07_mobile_landing.png', full_page=True)
     sw = mp.evaluate('document.documentElement.scrollWidth'); ok(sw <= 392, f'11b Mobile landing has no sideways scroll ({sw}px)')
-    signup(mp, 'kim@example.com', 'Kim Lee', 'XX', school=False)
+    signup(mp, 'kim@example.com', 'Kim Lee')
     langs = []
     for r in ['home', 'unit3', 'v-3-1', 'ex-3-1', 'bank', 'profile', 'board', 'map', 'pricing', 'help', 'settings', 'terms']:
         go(mp, r); langs.append((r, no_vi(mp)))

@@ -10,7 +10,7 @@ const BY_LEARNER = ['progress', 'attempts', 'unit_results', 'certificates', 'eve
 export async function handle(req, f = fetch) {
   const user = await getUser(req, f); if (!user) return [401, { error: 'sign_in' }];
   if (req.method === 'GET') {
-    const out = { exported_at: new Date().toISOString(), account: { id: user.id, email: user.email } };
+    const out = { exported_at: new Date().toISOString(), account: { id: user.id, email: user.email, contact: (user.app_metadata || {}).contact } };
     for (const [t, col] of TABLES) out[t] = await db(`${t}?${col}=eq.${user.id}`, {}, f);
     if (!out.learners.length) out.learners = await db(`learners?user_id=eq.${user.id}`, {}, f); // a student's own profile
     const ids = out.learners.map(l => l.id);

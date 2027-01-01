@@ -193,10 +193,11 @@ from app_policy import ROWS as POLICY
 from app_family import ROWS as FAMILY
 from app_home import ROWS as HOME
 from app_exam import ROWS as EXAM
+from app_signup import ROWS as SIGNUP
 from patterns import PATTERNS
 from vi_app import ROWS as VI_APP
 assert len(VI) == len(ROWS), (len(VI), len(ROWS))
-ALL = [(r[0], v, r[1], r[2], r[3]) for r, v in zip(ROWS, VI)] + A + B + POLICY + FAMILY + HOME + EXAM + PATTERNS   # (English, vi, ar, hi, zh)
+ALL = [(r[0], v, r[1], r[2], r[3]) for r, v in zip(ROWS, VI)] + A + B + POLICY + FAMILY + HOME + EXAM + SIGNUP + PATTERNS   # (English, vi, ar, hi, zh)
 seen = {}
 for r in ALL:
     assert len(r) == 5 and all(x and x == x.strip() for x in r), r[0][:50]   # the page looks a text up without the spaces around it ("Still to do: " was never found)

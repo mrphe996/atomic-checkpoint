@@ -14,7 +14,6 @@ ROWS = [
     ("A student of a school: use the login on your slip, for example", "Học sinh của trường: dùng tên đăng nhập trên phiếu, ví dụ", "طالب في مدرسة؟ استخدم اسم الدخول المكتوب على بطاقتك، مثلًا", "स्कूल के विद्यार्थी: अपनी पर्ची पर लिखा लॉगिन इस्तेमाल करें, जैसे", "学校的学生：请使用登录卡上的账号，例如"),
     ("Hello!", "Xin chào!", "مرحبًا!", "नमस्ते!", "你好！"),
     ("Reset your password", "Đặt lại mật khẩu", "إعادة تعيين كلمة المرور", "पासवर्ड रीसेट करें", "重置密码"),
-    ("Type the email address of your account. We send six digits there, and you choose a new password.", "Nhập email của tài khoản. Camday gửi tới đó một mã 6 số, rồi bạn chọn mật khẩu mới.", "اكتب البريد الإلكتروني لحسابك. نرسل إليه رمزًا من ستة أرقام، ثم تختار كلمة مرور جديدة.", "अपने खाते का ईमेल पता लिखें। हम वहाँ छह अंकों का कोड भेजते हैं, फिर आप नया पासवर्ड चुनते हैं।", "请输入您账户的邮箱地址。我们会发送六位验证码，然后您可以设置新密码。"),
     ("Send me a code", "Gửi mã cho tôi", "أرسلوا لي رمزًا", "मुझे कोड भेजें", "给我发送验证码"),
     ("This is a school login. Ask your teacher for a new password.", "Đây là tên đăng nhập của trường. Hãy nhờ giáo viên cấp mật khẩu mới.", "هذا اسم دخول مدرسي. اطلب من معلمك كلمة مرور جديدة.", "यह स्कूल का लॉगिन है। नए पासवर्ड के लिए अपने शिक्षक से कहें।", "这是学校的登录名。请向老师索取新密码。"),
     ("A student of a school: ask your teacher for a new password.", "Học sinh của trường: hãy nhờ giáo viên cấp mật khẩu mới.", "طالب في مدرسة؟ اطلب من معلمك كلمة مرور جديدة.", "स्कूल के विद्यार्थी: नए पासवर्ड के लिए अपने शिक्षक से कहें।", "学校的学生：请向老师索取新密码。"),

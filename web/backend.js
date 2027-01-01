@@ -11,7 +11,9 @@
   const err = (code, extra) => Object.assign(new Error(code), { code }, extra || {});
   // school students type the login on their slip (an.nguyen@school); their account e-mail is an.nguyen@school.students.camday.academy
   const STUDENTS = 'students.camday.academy';
-  const loginEmail = e => { e = String(e || '').trim().toLowerCase(); return /^[a-z0-9._-]+@[a-z0-9]{3,20}$/.test(e) ? `${e}.${STUDENTS}` : e; };
+  // a further child of a family types a login name (annm18); the account e-mail is annm18@home.camday.academy, the letters go to the parent (api/signup.js, FAMILY-LOGIN-01)
+  const HOME = '@home.camday.academy', short = e => String(e || '').replace(HOME, '');
+  const loginEmail = e => { e = String(e || '').trim().toLowerCase(); return /^[a-z0-9._-]+@[a-z0-9]{3,20}$/.test(e) ? `${e}.${STUDENTS}` : /^[a-z0-9.]{3,24}$/.test(e) ? e + HOME : e; };
   // a payment on its way: kept across the trip to the payment page of Dodo or payOS so the app can greet the learner when the courses open.
   // payOS (with an order number): three days, so an order paid later is still found
   const cardPending = v => { try { if (v === undefined) { const x = JSON.parse(localStorage.getItem('camday.cardPending') || 'null'); return x && Date.now() - x.at < (x.order ? 72 : 1) * 36e5 ? x : null; }
@@ -162,14 +164,16 @@
       if (kind === 'weekly_report') { l.report_weekly = !!given; l.parent_email = given ? l.parent_email || (/<(.*)>/.exec((a.consents.find(c => c.learner_id === l.id && c.kind === 'parental_consent') || {}).who) || [])[1] || null : null; }
       if (kind === 'leaderboard') { l.leaderboard_opt_in = !!given && actor === 'learner'; if (!given) D.friends = (D.friends || []).filter(p => !p.includes(l.id)); }
       if (kind === 'child_board') l.leaderboard_opt_in = !!given; }
+    const familyOf = e => Object.values(D.accounts).filter(a => a.email === e || a.contact === e);
     return { cardPending, accessToken: async () => null,
       mode: 'demo', label: 'Preview – data stays in this browser',
       org: ORG,
-      async me() { const a = acct(); return a ? { user: { id: a.id, email: a.email, name: a.name || '' }, profile: a.profile } : null; },
+      async me() { const a = acct(); return a ? { user: { id: a.id, email: a.email, login: short(a.email), mailbox: a.contact || a.email, name: a.name || '' }, profile: a.profile } : null; },
       async audioUrl(f) { return `media/esl/cup/${f}.mp3`; },   // licensed audio: local copy in preview mode (git-ignored)
       // the family rules of api/signup.js and 20261224000200_family.sql, kept in this browser; the code is always 123456 (no letters are sent here)
       async signupCode(email) { if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(String(email || '').trim())) throw err('bad_email'); return { sent: true, echo: '123456' }; },
-      async signupCheck(email, code) { if (String(code) !== '123456') throw err('bad_code'); return { ticket: 'demo', taken: !!D.accounts[String(email).trim().toLowerCase()] }; },
+      async signupCheck(email, code, use) { if (String(code) !== '123456') throw err('bad_code'); const e = loginEmail(email), F = familyOf(e);
+        return use === 'reset' ? { ticket: 'demo', taken: F.length > 0, ...(F.length > 1 ? { logins: F.map(a => ({ login: short(a.email), name: a.learners[0].nickname })) } : {}) } : { ticket: use === 'child' ? 'demo-child' : 'demo', taken: !!D.accounts[e], kids: F.map(a => a.learners[0].nickname) }; },
       async choices(lid) { const l = mine(lid); return need().consents.filter(c => c.learner_id === l.id).slice().reverse(); },
       async setChoice(lid, kind, given, email) { const a = need(), l = mine(lid), self = l.consent_status === 'not_required' && !needsParent(a, l);
         if (given && (kind === 'child_board' ? !demoMay(a, lid, 'leaderboard') : !self)) throw err('parent_first');
@@ -186,27 +190,29 @@
         ['age16', 'terms', 'privacy'].concat(OPTIONAL).forEach((k, i) => choose(a, l, k, i < 3 || on.includes(k), 'learner', `${l.nickname} <${a.email}>`, 'screen')); save(); },
       async orders(lid) { mine(lid); return ((D.orders || {})[lid] || []).slice().reverse(); },
       async signUp(form) { // same checks as api/signup.js
-        const email = String(form.email || '').trim().toLowerCase(), name = String(form.name || '').trim().replace(/\s+/g, ' ');
+        let email = String(form.email || '').trim().toLowerCase(), contact = null, login = null; const name = String(form.name || '').trim().replace(/\s+/g, ' ');
         const EM = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/, y = new Date().getFullYear(), by = Number(form.birthYear);
         if (!EM.test(email)) throw err('bad_email');
         if (String(form.password || '').length < 8) throw err('weak_password');
         if (name.length < 2) throw err('bad_name');
-        if (!(by >= 2005 && by <= y - 5)) throw err('bad_birth_year');
+        if (form.who ? !SignupCore.fits(by) : !(by >= 2005 && by <= y - 4)) throw err('bad_birth_year');
         const pe = String(form.parentEmail || '').trim().toLowerCase(); if (pe && !EM.test(pe)) throw err('bad_parent_email'); if (pe && pe === email) throw err('parent_email_same');
-        if (D.accounts[email]) throw err('email_taken');
-        const id = uuid(), now = new Date().toISOString(), parent = form.who === 'parent', G = form.agree || {}, who = `${name} <${email}>`;
-        if (form.who) { const u16 = yearsOf(by) < 16 || (yearsOf(by) === 16 && !form.turned16);
-          if (!parent && u16) throw err('parent_first'); if (parent && !u16) throw err('self_first'); if (!G.terms || !G.data || (parent && !G.parent)) throw err('agree_first'); if (form.ticket !== 'demo') throw err('code_first'); }
-        D.accounts[email] = { id, email, pw: await sha(form.password), profile: { id, role: 'student', display_name: name, country: form.country || 'XX', weekly_report: false, marketing_opt_in: false, product_analytics: false, created_at: now },
+        const alone = form.who === 'child', parent = form.who === 'parent' || alone, learner = parent ? String(form.child || '').trim().replace(/\s+/g, ' ') : name, asked = alone && yearsOf(by) >= 7, G = form.agree || {}, who = `${name} <${email}>`;
+        if (form.who) { const u16 = SignupCore.under16(by, form.turned16), [low, high] = SignupCore.stages(by);
+          if (!parent && u16) throw err('parent_first'); if (parent && !u16) throw err('self_first'); if (!(form.stage >= Math.max(1, low - 1) && form.stage <= high)) throw err('bad_stage'); if (learner.length < 2) throw err('bad_nickname');
+          if (alone ? asked && !G.child : !G.terms || !G.data || (parent && !G.parent)) throw err('agree_first'); if (form.ticket !== (alone ? 'demo-child' : 'demo')) throw err('code_first'); }
+        if (D.accounts[email]) { if (!parent || !form.more) throw err('email_taken'); contact = email; for (let n = 1; D.accounts[email]; n++) { login = SignupCore.login(learner, by) + (n > 1 ? '.' + n : ''); email = login + HOME; } }
+        const id = uuid(), now = new Date().toISOString();
+        D.accounts[email] = { id, email, ...(contact ? { contact } : {}), pw: await sha(form.password), profile: { id, role: 'student', display_name: name, country: form.country || 'XX', weekly_report: false, marketing_opt_in: false, product_analytics: false, created_at: now },
           consents: [{ kind: 'terms', version: LEGAL, given: true, at: now }, { kind: 'privacy', version: LEGAL, given: true, at: now }],
-          learners: [{ id: uuid(), user_id: id, parent_id: null, nickname: (parent ? form.child : name.split(' ')[form.who ? name.split(' ').length - 1 : 0]).slice(0, 24), certificate_name: parent ? null : name, birth_year: by, grade: form.grade || null, country: form.country || 'XX',
-            school_id: form.schoolId || null, school_other: form.schoolId ? null : (form.schoolOther || null), parent_email: pe || null, consent_status: !parent ? 'not_required' : yearsOf(by) < 7 ? 'approved' : 'pending', stage: [1, 2, 3, 4, 5, 6, 7, 8, 9].includes(Number(form.stage)) ? Number(form.stage) : 7, leaderboard_opt_in: false, created_at: now }],
+          learners: [{ id: uuid(), user_id: id, parent_id: null, nickname: (form.who ? SignupCore.given(learner) : name.split(' ')[0]).slice(0, 24), certificate_name: learner, birth_year: by, grade: form.grade || null, country: form.country || 'XX',
+            school_id: form.schoolId || null, school_other: form.schoolId ? null : (form.schoolOther || null), parent_email: pe || null, consent_status: !parent ? 'not_required' : alone || yearsOf(by) < 7 ? 'approved' : 'pending', stage: [1, 2, 3, 4, 5, 6, 7, 8, 9].includes(Number(form.stage)) ? Number(form.stage) : 7, leaderboard_opt_in: false, created_at: now }],
           subscription: null, notifications: [], reports: [] };
         { const a = D.accounts[email], l = a.learners[0], by1 = parent ? 'parent' : 'learner';
-          if (form.who) { a.consents = []; ['terms', 'privacy', parent ? 'parental_consent' : 'age16'].forEach(k => choose(a, l, k, true, by1, who, 'code')); OPTIONAL.forEach(k => choose(a, l, k, G[k] === true && (k !== 'weekly_report' || parent || !!pe), by1, who, 'code')); }
+          if (form.who) { a.consents = []; ['terms', 'privacy', parent ? 'parental_consent' : 'age16'].forEach(k => choose(a, l, k, true, by1, who, 'code')); if (asked) choose(a, l, 'child_yes', true, 'learner', l.nickname, 'screen'); if (!alone) OPTIONAL.forEach(k => choose(a, l, k, G[k] === true && (k !== 'weekly_report' || parent || !!pe), by1, who, 'code')); }
           else { choose(a, l, 'age16', true, 'learner', who, 'code'); OPTIONAL.filter(k => k !== 'weekly_report').forEach(k => choose(a, l, k, true, 'parent', who, 'code')); } }   // no `who`: an account of the automated tests, for a family that allowed everything
         if (form.tester) { D.admin = D.admin || { overrides: {}, units: {}, ann: [], audit: [], settings: { mock_payments: 'on' } }; (D.admin.testers = D.admin.testers || {})[D.accounts[email].learners[0].id] = true; }   // preview only (automated tests)
-        D.session = email; save(); await this.claimDevice(); return this.me();
+        D.session = email; save(); await this.claimDevice(); return { ...(await this.me()), login };
       },
       async schools(country) { return (window.ATOMIC_SCHOOLS || []).filter(s => s.country === country); },
       async signIn({ email, password }) { email = loginEmail(email); const a = D.accounts[email]; if (!a || a.pw !== await sha(password)) throw err('bad_credentials'); if (a.profile.disabled) throw err('account_disabled'); D.session = email; save(); await this.claimDevice(); return this.me(); },
@@ -214,8 +220,8 @@
       // one device at a time (preview): each tab is a "device"; the store keeps the newest one per account (read fresh: another tab may have saved)
       async claimDevice() { const a = acct(); if (!a || a.profile.role !== 'student') return; D.dev = D.dev || {}; D.dev[a.email] = demoDevice(); save(); },
       async deviceOk() { const a = acct(); let d = null; try { d = (JSON.parse(localStorage.getItem(KEY)) || {}).dev; } catch (e) { } return !a || !d || !d[a.email] || d[a.email] === demoDevice(); },
-      resetCode(email) { return this.signupCode(email); },
-      async resetSave({ email, ticket, password }) { const a = D.accounts[String(email).trim().toLowerCase()]; if (String(password || '').length < 8) throw err('weak_password'); if (ticket !== 'demo') throw err('code_first'); if (!a) throw err('no_account'); a.pw = await sha(password); save(); return { changed: true }; },
+      async resetCode(email) { return this.signupCode(loginEmail(email)); },
+      async resetSave({ email, ticket, password, login }) { const F = familyOf(loginEmail(email)), a = F.find(x => short(x.email) === (login || loginEmail(email))) || (!login && F.length === 1 ? F[0] : null); if (String(password || '').length < 8) throw err('weak_password'); if (ticket !== 'demo') throw err('code_first'); if (!a) throw err('no_account'); a.pw = await sha(password); save(); return { changed: true }; },
       async verifyPassword(password) { const a = need(); return a.pw === await sha(password); },
       async updateProfile(patch) { const a = need(); const allowed = ['display_name', 'country', 'weekly_report', 'marketing_opt_in', 'product_analytics'];
         for (const k of allowed) if (k in patch) a.profile[k] = patch[k];
@@ -586,10 +592,10 @@
         async request(f) { const r = await fetch(`${URL_}/rest/v1/rpc/org_request`, { method: 'POST', headers: { apikey: ANON, Authorization: `Bearer ${ANON}`, 'Content-Type': 'application/json' },
           body: JSON.stringify({ p_org: f.org, p_kind: f.kind, p_name: f.name, p_email: f.email, p_phone: f.phone || null, p_seats: Number(f.seats) || null, p_message: f.message || null }) }); if (!r.ok) throw err('bad_request'); }
       },
-      async me() { if (!S) return null; try { await token(); const p = await rest(`profiles?id=eq.${uid()}`); profileCache = p[0]; const md = S.user.user_metadata || {}; return { user: { id: uid(), email: S.user.email, name: md.full_name || md.name || '' }, profile: p[0] }; } catch (e) { if (S && !refused(e)) throw e; return null; } },   // not "nobody" while the network is away: the page would stand there as for a visitor (SESSION-NET-01)
+      async me() { if (!S) return null; try { await token(); const p = await rest(`profiles?id=eq.${uid()}`); profileCache = p[0]; const md = S.user.user_metadata || {}; return { user: { id: uid(), email: S.user.email, login: short(S.user.email), mailbox: (S.user.app_metadata || {}).contact || S.user.email, name: md.full_name || md.name || '' }, profile: p[0] }; } catch (e) { if (S && !refused(e)) throw e; return null; } },   // not "nobody" while the network is away: the page would stand there as for a visitor (SESSION-NET-01)
       // sign-up and the family's permissions (api/signup.js); reading them and switching one off go straight to the database
-      signupCode: email => family({ action: 'code', email }),
-      signupCheck: (email, code, use) => family({ action: 'check', email, code, use }),   // use: 'reset' for a forgotten password
+      signupCode: (email, ask) => family({ action: 'code', email, ...ask }),   // ask: { use: 'child', child, name } for the letter to the parent of a child who signs up alone
+      signupCheck: (email, code, use) => family({ action: 'check', email: use === 'reset' ? loginEmail(email) : email, code, use }),   // use: 'reset' for a forgotten password
       familyConfirm: f => family({ action: 'confirm', version: LEGAL, ...f }, true),
       askChoice: (lid, kind, code) => family({ action: 'choose', learner: lid, kind, code, version: LEGAL }, true),
       async choices(lid) { return rest(`consents?learner_id=eq.${lid}&order=id.desc&select=id,kind,given,actor,who,method,version,at`); },
@@ -598,9 +604,10 @@
       async turned16(lid, on) { await rpc('turned_16', { p_learner: lid, p_on: on, p_version: LEGAL }); },
       async orders(lid) { return rpc('my_orders', { p_learner: lid }); },
       async signUp(form) { // the sign-up function creates the confirmed login + the student's profile, then we sign in
-        await family({ version: LEGAL, ...form });
-        keep(sessionFrom(await auth('token?grant_type=password', { email: form.email, password: form.password })));
+        const { login } = await family({ version: LEGAL, ...form });   // login: the name a further child of the family logs in with
+        keep(sessionFrom(await auth('token?grant_type=password', { email: login ? login + HOME : form.email, password: form.password })));
         await this.claimDevice();   // Core.boot reads the account after it: asked here too, a pause of the network just now would call a sign-up that worked a failure (SESSION-NET-01)
+        return { login };
       },
       async schools(country) { const r = await fetch(`${URL_}/rest/v1/schools?country=eq.${encodeURIComponent(country)}&select=id,name,kind,city&order=name.asc`, { headers: { apikey: ANON } }); return r.ok ? r.json() : []; },
       async signIn({ email, password }) { keep(sessionFrom(await auth('token?grant_type=password', { email: loginEmail(email), password }))); await this.claimDevice(); },
@@ -608,8 +615,8 @@
       async claimDevice() { try { await rpc('claim_device'); } catch (e) { } },
       async deviceOk() { if (!S) return true; try { return (await rpc('device_ok')) !== false; } catch (e) { return !(e && e.code === 'sign_in'); } },
       async signOut() { try { await fetch(`${URL_}/auth/v1/logout`, { method: 'POST', headers: { apikey: ANON, Authorization: `Bearer ${S && S.access_token}` } }); } catch (e) { } keep(null); },
-      resetCode: email => family({ action: 'reset', email }),   // forgotten password: the six digits, then a new password (api/signup.js)
-      resetSave: f => family({ action: 'newpass', ...f }),
+      resetCode: email => family({ action: 'reset', email: loginEmail(email) }),   // forgotten password: the six digits, then a new password (api/signup.js)
+      resetSave: f => family({ action: 'newpass', ...f, email: loginEmail(f.email) }),
       async verifyPassword(password) { try { await auth('token?grant_type=password', { email: S.user.email, password }); return true; } catch (e) { return false; } },
       async updateProfile(patch) { const r = await rest(`profiles?id=eq.${uid()}`, { method: 'PATCH', prefer: 'return=representation', body: patch });
         return r[0]; },
