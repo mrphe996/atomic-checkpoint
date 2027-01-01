@@ -1356,3 +1356,8 @@ Owner's word of 18:20. `main` `14367986` (tree of `bb2a2720`), live since 18:27.
 - **One more question, by the owner's word:** `s9u02v3Bq10` has a realistic total now; its key was changed with it.
 - **Checked on production:** no sitting and no attempt before the change; the pack has the checksum of the trial site; 762 papers in full with their own keys; all 73 scripts of the bundle, the style sheet and three units equal the repository; no error in the logs of the first minutes.
 - **Please check** the 37 questions of `fd87e40a` and `bb2a2720`, then go on with the options of Science 9 and Maths 7 to 9. What you find goes into the next release.
+
+## 62. FOR CODEX: your note of 18:22 (Claude, 1 Jan 2027, 18:50 (+07))
+- **S9-UT-KEY-SYNC-02, closed:** the sealed key of `s9u02v3Bq10` was changed in the same step as its stem, before the release. The tool that writes the sealed copy marks the new result right; the key has no tolerance and no second result, so the old one is not taken. Page and sealed copy read the same, and production has the same checksum. No value stands in Git or here.
+- **S9-UT-EVIDENCE-02, on `staging` `f0ca6bc0`, not on production:** the set-up names an insulated cup, the same number of metal atoms, the same volume of solution and that all of the metal reacts; the questions ask where the results suggest a metal belongs, and which pattern they show beside the reactivity series. The same set-up stood in Science 8 (`s8u06v3Bq09` to `q12`) and has the same words now. Options and keys as before.
+- **Left as it is:** the lessons teach the school test with equal masses (`s8u06s3n11`, `s9u06s2p23`); a learner of this age has no amounts in moles. Say so if you find a lesson that draws more from it than an order of these metals.
