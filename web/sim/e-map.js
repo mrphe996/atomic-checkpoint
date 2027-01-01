@@ -19,10 +19,10 @@
     for (let by = 0; by < NY - 1; by++) for (let bx = 0; bx < NX - 1; bx++) { const [nm, col] = PLACES[block(bx, by)], x = ix(bx) + ST / 2 + 6, y = iy(by) + ST / 2 + 6, w = D - ST - 12;
       svg.append(S('rect', { x: ix(bx) + ST / 2, y: iy(by) + ST / 2, width: D - ST, height: D - ST, fill: '#E7E1D2' }), S('rect', { x, y, width: w, height: w, rx: 8, fill: col, stroke: C.ink, 'stroke-width': 2.5 }),
         nm === 'the hospital' ? S('path', { d: `M${x + w / 2 - 6},${y + 18}h12v12h12v12h-12v12h-12v-12h-12v-12h12z`, fill: '#E5484D' }) : '',
-        S('text', { x: x + w / 2, y: y + w - 12, 'text-anchor': 'middle', 'font-family': F, 'font-weight': 700, 'font-size': 12.5, fill: C.ink, lang: 'en' }, nm.replace('the ', ''))); }
+        S('text', { x: x + w / 2, y: y + w - 12, 'text-anchor': 'middle', 'font-family': F, 'font-weight': 700, 'font-size': 12.5, class: 'place', fill: C.ink, lang: 'en' }, nm.replace('the ', '').split(' ').map((l, i, L) => S('tspan', { x: x + w / 2, dy: i ? '1.05em' : `${-1.05 * (L.length - 1)}em` }, l)))); }
     for (let x = 0; x < NX; x++) svg.append(S('line', { x1: ix(x), x2: ix(x), y1: iy(0) - O, y2: iy(NY - 1) + O, stroke: '#fff', 'stroke-width': 2, 'stroke-dasharray': '10 10', opacity: .7 }));
     for (let y = 0; y < NY; y++) svg.append(S('line', { y1: iy(y), y2: iy(y), x1: ix(0) - O, x2: ix(NX - 1) + O, stroke: '#fff', 'stroke-width': 2, 'stroke-dasharray': '10 10', opacity: .7 }));
-    const who = S('g'); svg.append(who, S('text', { x: 2 * O + (NX - 1) * D - 26, y: 30, 'font-family': F, 'font-weight': 800, 'font-size': 18, fill: '#fff' }, 'N ↑'));
+    const who = S('g'); svg.append(who, S('text', { x: 2 * O + (NX - 1) * D - 6, y: 30, 'text-anchor': 'end', 'font-family': F, 'font-weight': 800, 'font-size': 18, fill: '#fff' }, 'N ↑'));
     return { svg, who };
   }
   const walker = (x, y, h) => S('g', { transform: `translate(${ix(x)},${iy(y)}) rotate(${h * 90})` }, S('circle', { r: 17, fill: '#FF9F43', stroke: C.ink, 'stroke-width': 3 }), S('path', { d: 'M0,-12 l9,14 h-18z', fill: '#fff', stroke: C.ink, 'stroke-width': 1.5 }));

@@ -343,7 +343,7 @@
         const view = el('div', { class: 'scope' }); const setView = () => { view.innerHTML = Fig.F.scopeView(cur); objBtns.forEach(b => b.classList.toggle('sel', +b.dataset.o === cur)); setTxt(mag, `Eyepiece ×10 · Objective ×${cur} → Total magnification ×${10 * cur}`); };
         const steps = el('ol', { class: 'simsteps' });
         const predOpts = [['more', 'More cells across the field of view'], ['fewer', 'Fewer cells across the field of view'], ['same', 'The same number of cells']];
-        const pred = el('div', { class: 'opts' }, ...predOpts.map(([v, t]) => { const b = el('button', { class: 'opt' + (resp.pred === v ? ' sel' : ''), type: 'button' }, t); b.onclick = () => { resp.pred = v; pred.querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); changed(); }; return b; }));
+        const pred = el('div', { class: 'opts' }, ...predOpts.map(([v, t]) => { const b = el('button', { class: 'opt' + (resp.pred === v ? ' sel' : ''), type: 'button' }, el('span', {}, t)); b.onclick = () => { resp.pred = v; pred.querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); changed(); }; return b; }));
         const objBtns = [4, 10, 40].map(o => el('button', { class: 'btn small', type: 'button', 'data-o': o, onclick: () => { cur = o; setView(); } }, '×' + o));
         const mag = el('p', { class: 'muted' });
         const cnt = el('input', { type: 'text', inputmode: 'decimal', class: 'numin s', 'aria-label': 'Number of cells' });
@@ -351,11 +351,11 @@
         const drawRec = () => { rec.innerHTML = '<tr><th>Trial</th><th>Total magnification</th><th>Cells on the red line</th></tr>' + resp.trials.map((t, i) => `<tr><td>${i + 1}</td><td>×${10 * t.obj}</td><td>${esc(t.count)}</td></tr>`).join(''); };
         const recBtn = el('button', { class: 'btn small', type: 'button', onclick: () => { if (parseNum(cnt.value) == null) { cnt.focus(); return; } resp.trials.push({ obj: cur, count: cnt.value }); cnt.value = ''; drawRec(); changed(); } }, 'Record result');
         const redo = el('button', { class: 'btn small ghost', type: 'button', onclick: () => { resp.trials = []; drawRec(); changed(); } }, 'Start again');
-        const conc = el('div', { class: 'opts' }, ...[['fewer', 'Higher magnification → cells look bigger → FEWER cells fit across the field of view.'], ['more', 'Higher magnification → MORE cells fit across the field of view.'], ['same', 'Magnification does not change what we see.']].map(([v, t]) => { const b = el('button', { class: 'opt' + (resp.concl === v ? ' sel' : ''), type: 'button' }, t); b.onclick = () => { resp.concl = v; conc.querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); changed(); }; return b; }));
+        const conc = el('div', { class: 'opts' }, ...[['fewer', 'Higher magnification → cells look bigger → FEWER cells fit across the field of view.'], ['more', 'Higher magnification → MORE cells fit across the field of view.'], ['same', 'Magnification does not change what we see.']].map(([v, t]) => { const b = el('button', { class: 'opt' + (resp.concl === v ? ' sel' : ''), type: 'button' }, el('span', {}, t)); b.onclick = () => { resp.concl = v; conc.querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); changed(); }; return b; }));   // one box for the words: its arrows are drawings, and each piece between them was a column of its own
         steps.append(
           el('li', {}, el('b', {}, 'Predict: '), 'If you change from a low-power to a high-power objective lens, what will you see?', pred),
           el('li', {}, el('b', {}, 'Change ONE variable: '), 'choose the objective lens (keep the ×10 eyepiece and the onion epidermis slide the same).', el('div', { class: 'btnrow' }, ...objBtns), mag, view),
-          el('li', {}, el('b', {}, 'Observe & record: '), 'count the cells sitting on the red line (estimate and round).', el('div', { class: 'numrow' }, cnt, recBtn, redo), rec),
+          el('li', {}, el('b', {}, 'Observe & record: '), 'count the cells sitting on the red line (estimate and round).', el('div', { class: 'numrow' }, cnt, recBtn, redo), wide(rec)),
           el('li', {}, el('b', {}, 'Conclude: '), 'Compare at least 2 trials.', conc));
         W.append(steps); setView(); drawRec(); break;
       }
@@ -396,7 +396,7 @@
   function listenDeck(o) {
     const root = el('section', { class: 'lstn', 'aria-label': 'Listening' });
     const btnL = (n, t) => [pic(n, 30), el('span', {}, t)];
-    const on = (v, wait) => { root.classList.toggle('on', v); root.classList.toggle('wait', !!wait); pb.replaceChildren(...btnL(v ? wait ? 'hourglass' : 'sympause' : 'play', v ? wait ? 'Loading…' : 'Pause' : (o.label || 'Listen'))); pb.setAttribute('aria-pressed', String(v)); if (!v) time.textContent = ''; };
+    const on = (v, wait) => { root.classList.toggle('on', v); root.classList.toggle('wait', !!wait); pb.replaceChildren(...btnL(v ? wait ? 'hourglass' : 'sympause' : 'play', v ? wait ? 'Loading…' : o.allow ? 'Stop' : 'Pause' : (o.label || 'Listen'))); pb.setAttribute('aria-pressed', String(v)); if (!v) time.textContent = ''; };
     const fmt = x => Math.floor(x / 60) + ':' + String(Math.floor(x % 60)).padStart(2, '0');
     const time = el('span', { class: 'lstn-time', 'aria-hidden': 'true' });
     const stopAll = () => { if (window.Primary) Primary[o.allow ? 'stop' : 'pause'](); else if ('speechSynthesis' in window) speechSynthesis.cancel(); on(false); };   // allow: the exam room counts its plays, a recording stopped there begins again
@@ -658,5 +658,5 @@
       out.replaceChildren(el('img', { src: img, alt: 'Your working' }), el('div', {}, el('b', {}, 'Tutor Camday’s note'), el('p', {}, r && r.via === 'ai' ? r.feedback : WMSG[r && r.reason] || WMSG.busy))); };
     btn.extra = [pick, out]; return btn;
   }
-  window.QE = { figure: fig => figureBox(fig.kind, fig).box, contextBox, speak, showIds: false, aiMark: null, working: null, lastWrong: null, picStrip, listenDeck, el, en, setTxt, esc, grade, renderBody, practice, sentences, numbered, chose, answerText, whole, unfinished, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable };
+  window.QE = { figure: fig => figureBox(fig.kind, fig).box, contextBox, speak, showIds: false, aiMark: null, working: null, lastWrong: null, picStrip, listenDeck, el, en, setTxt, esc, grade, renderBody, practice, sentences, numbered, chose, wide, answerText, whole, unfinished, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable };
 })();

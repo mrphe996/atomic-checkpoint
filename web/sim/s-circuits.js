@@ -96,7 +96,7 @@
       g.append(draw({ type: 'bulb' }, on ? Math.sqrt(V_BAT * V_BAT / R_BULB / R_BULB) : 0, 300, 80, 400, 80));
       g.append(S('circle', { cx: 300, cy: 250, r: 9, fill: '#E5484D', stroke: C.ink, 'stroke-width': 2 }), S('circle', { cx: 460, cy: 250, r: 9, fill: C.ink }));
       if (cur) g.append(S('rect', { x: 300, y: 235, width: 160, height: 30, rx: 8, fill: cur[2] ? '#B9C2CF' : '#F2C38B', stroke: C.ink, 'stroke-width': 2 }), S('text', { x: 380, y: 300, 'text-anchor': 'middle', 'font-family': F, 'font-weight': 700, fill: C.ink }, cur[1]));
-      else g.append(S('text', { x: 380, y: 300, 'text-anchor': 'middle', 'font-family': F, fill: C.mut }, 'Đặt một vật vào chỗ hở'));
+      else g.append(S('text', { x: 380, y: 300, 'text-anchor': 'middle', 'font-family': F, 'font-size': 15, fill: C.mut }, 'Đặt một vật vào chỗ hở'));
       read.innerHTML = ''; if (cur) read.append(t.h('b', {}, cur[2] ? 'Đèn sáng: vật dẫn điện' : 'Đèn tắt: vật cách điện'));
       tbl.innerHTML = ''; tbl.append(t.h('b', {}, 'Bảng kết quả'), ...[...seen].map(([n, c]) => t.h('span', {}, `${c ? '💡' : '⚫'} ${n}`)));
     }

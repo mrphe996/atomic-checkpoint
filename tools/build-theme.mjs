@@ -149,8 +149,8 @@ const dark = `
 /* ---------- dark mode: values for the themed colours (generated) ---------- */
 html.dark{color-scheme:dark;${Object.entries(T.defs).map(([n, d]) => n + ':' + d).join(';')}}
 html.dark body{background:#14171B;color:#ECEBE7}
-/* printed pages (worksheets, certificates), the benches of the experiments, the island map, the concept map and the practice room of Stages 1-2 stay light in dark mode: their colours fall back to the light values (DARK-PAPER-01) */
-html.dark .a4,html.dark .xp-svg,html.dark .isle-map,html.dark .cmsvg,html.dark .tp-room{color-scheme:light;${Object.keys(T.defs).map(n => n + ':initial').join(';')}}
+/* printed pages (worksheets, certificates, exam papers), the benches of the experiments, the island map, the concept map and the practice room of Stages 1-2 stay light in dark mode: their colours fall back to the light values (DARK-PAPER-01) */
+html.dark .a4,html.dark .pcprint,html.dark .xp-svg,html.dark .isle-map,html.dark .cmsvg,html.dark .tp-room{color-scheme:light;${Object.keys(T.defs).map(n => n + ':initial').join(';')}}
 html.dark .brand img,html.dark .authmark img,html.dark .fbrand>img{background:#FBFAF6;border-radius:6px;padding:2px 6px}
 html.dark .fig,html.dark .pfig,html.dark .qfig,html.dark .scope,html.dark .cmap svg,html.dark .ws{background:#F3F1EB;border-radius:6px;color:#222}
 html.dark .fig *{color:#222}

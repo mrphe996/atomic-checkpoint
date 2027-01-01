@@ -9,11 +9,11 @@
   const at = (P, tm) => { for (let i = 1; i < P.length; i++) if (tm <= P[i][0]) { const [a, d0] = P[i - 1], [b, d1] = P[i]; return d0 + (d1 - d0) * (tm - a) / (b - a || 1); } return P[P.length - 1][1]; };
 
   function graph(P, now, TM = 60, DM = 1200) {
-    const W = 600, H = 260, O = 60, X = t => O + t / TM * W, Y = d => 20 + H - d / DM * H, svg = S('svg', { viewBox: `0 0 ${W + O + 20} ${H + 70}`, class: 'board', 'aria-label': 'Đồ thị quãng đường – thời gian' });
+    const W = 568, H = 260, O = 92, X = t => O + t / TM * W, Y = d => 20 + H - d / DM * H, svg = S('svg', { viewBox: `0 0 ${W + O + 20} ${H + 70}`, class: 'board', 'aria-label': 'Đồ thị quãng đường – thời gian' });
     for (let t = 0; t <= TM; t += 10) svg.append(S('line', { x1: X(t), x2: X(t), y1: Y(0), y2: Y(DM), stroke: '#E2E8F0' }), S('text', { x: X(t), y: Y(0) + 20, 'text-anchor': 'middle', 'font-family': F, 'font-size': 12, fill: C.mut }, t));
     for (let d = 0; d <= DM; d += 200) svg.append(S('line', { x1: X(0), x2: X(TM), y1: Y(d), y2: Y(d), stroke: '#E2E8F0' }), S('text', { x: X(0) - 6, y: Y(d) + 4, 'text-anchor': 'end', 'font-family': F, 'font-size': 12, fill: C.mut }, d));
     svg.append(S('line', { x1: X(0), x2: X(TM), y1: Y(0), y2: Y(0), stroke: C.ink, 'stroke-width': 2 }), S('line', { x1: X(0), x2: X(0), y1: Y(0), y2: Y(DM), stroke: C.ink, 'stroke-width': 2 }),
-      S('text', { x: X(TM / 2), y: Y(0) + 42, 'text-anchor': 'middle', 'font-family': F, 'font-size': 14 }, 'Thời gian (phút)'), S('text', { x: 14, y: Y(DM / 2), 'font-family': F, 'font-size': 14, transform: `rotate(-90 14 ${Y(DM / 2)})`, 'text-anchor': 'middle' }, 'Cách nhà (m)'));
+      S('text', { x: X(TM / 2), y: Y(0) + 42, 'text-anchor': 'middle', 'font-family': F, 'font-size': 14 }, 'Thời gian (phút)'), S('text', { x: 21, y: Y(DM / 2), 'font-family': F, 'font-size': 14, transform: `rotate(-90 21 ${Y(DM / 2)})`, 'text-anchor': 'middle' }, 'Cách nhà (m)'));
     const shown = P.filter(p => p[0] <= now).concat(now < P[P.length - 1][0] ? [[now, at(P, now)]] : []);
     svg.append(S('polyline', { points: shown.map(([t, d]) => `${X(t)},${Y(d)}`).join(' '), fill: 'none', stroke: '#E5484D', 'stroke-width': 4, 'stroke-linejoin': 'round' }));
     return svg;

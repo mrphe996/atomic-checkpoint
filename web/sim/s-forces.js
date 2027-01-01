@@ -48,7 +48,7 @@
       ph = ph || { fr: 0, net: 0 }; g.innerHTML = ''; const off = ((-pos % 120) + 120) % 120;
       g.append(S('rect', { x: 0, y: 0, width: 900, height: 200, fill: C.sky }), S('rect', { x: 0, y: 200, width: 900, height: 120, fill: SURF[surf][2] }));
       for (let x = -120; x < 1020; x += 120) g.append(S('rect', { x: x + off, y: 200, width: 8, height: 120, fill: 'rgba(0,0,0,.08)' }), S('path', { d: `M${x + off + 40},200 l20,-60 l20,60z`, fill: '#7CC36B', stroke: C.ink }));
-      const bw = 50 + m * .4; g.append(S('rect', { x: 450 - bw / 2, y: 200 - bw, width: bw, height: bw, fill: '#C98B2B', stroke: C.ink, 'stroke-width': 3 }), S('text', { x: 450, y: 205 - bw / 2, 'text-anchor': 'middle', 'font-family': F, 'font-weight': 800, fill: '#fff' }, m + ' kg'));
+      const bw = 50 + m * .4; g.append(S('rect', { x: 450 - bw / 2, y: 200 - bw, width: bw, height: bw, fill: '#C98B2B', stroke: C.ink, 'stroke-width': 3 }), S('text', { x: 450, y: 205 - bw / 2, 'text-anchor': 'middle', 'font-family': F, 'font-size': 15, 'font-weight': 800, fill: '#fff' }, m + ' kg'));
       g.append(arrow(Fa > 0 ? 450 - bw / 2 - Fa * .25 : 450 + bw / 2 - Fa * .25, 200 - bw / 2, Fa * .25, '#FF9F43', Fa ? `Lực đẩy ${Math.abs(Fa)} N` : '', 8),
         arrow(450, 225, ph.fr * .25, '#E5484D', Math.round(ph.fr) ? `Ma sát ${Math.abs(Math.round(ph.fr))} N` : ''));
       read.innerHTML = ''; read.append(t.h('span', {}, 'Tốc độ: ', t.h('b', {}, Math.abs(v).toFixed(1) + ' m/s')), t.h('span', {}, `Hợp lực: ${Math.round(ph.net)} N`),

@@ -555,7 +555,8 @@
       const h = { apikey: ANON, Authorization: `Bearer ${await token()}`, 'Content-Type': 'application/json' }; if (prefer) h.Prefer = prefer;
       const b = body == null ? undefined : JSON.stringify(body);   // keepalive: a save sent as the page closes still arrives (browsers allow it up to 64 KB)
       const r = await fetch(`${URL_}/rest/v1/${path}`, { method, headers: h, body: b, keepalive: !!b && b.length < 60000 });
-      const t = await r.text(); if (!r.ok) throw err('db', { status: r.status, detail: t.slice(0, 200) }); return t ? JSON.parse(t) : null;
+      const t = await r.text(); if (!r.ok) { const m = (/"message"\s*:\s*"([^"\\]+)"/.exec(t) || [])[1] || ''; throw err(/^[a-z_]+$/.test(m) ? m : 'db', { status: r.status, detail: m || t.slice(0, 200) }); }   // raise exception 'bad_due': the page has a sentence for it, the person saw the whole answer of the database (DB-WORD-01)
+      return t ? JSON.parse(t) : null;
     }
     const rpc = (fn, args) => rest(`rpc/${fn}`, { method: 'POST', body: args || {} });
     const anonRpc = async (fn, args) => { const r = await fetch(`${URL_}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: ANON, Authorization: `Bearer ${ANON}`, 'Content-Type': 'application/json' }, body: JSON.stringify(args) }); if (!r.ok) throw err('db', { status: r.status }); return r.json(); };

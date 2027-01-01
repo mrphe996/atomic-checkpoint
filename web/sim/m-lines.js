@@ -42,8 +42,8 @@
       const [[x1, y1], [x2, y2]] = P, run = x2 - x1, rise = y2 - y1; g.innerHTML = '';
       if (run) { const m = rise / run; g.append(line(m, y1 - m * x1, C.pri)); } else g.append(S('line', { x1: px(x1), x2: px(x1), y1: py(R), y2: py(-R), stroke: C.pri, 'stroke-width': 4 }));
       g.append(S('path', { d: `M${px(x1)},${py(y1)}H${px(x2)}V${py(y2)}`, fill: 'none', stroke: '#2EAD6B', 'stroke-width': 3, 'stroke-dasharray': '6 4' }),
-        S('text', { x: (px(x1) + px(x2)) / 2, y: py(y1) + (rise >= 0 ? 18 : -8), 'text-anchor': 'middle', 'font-family': F, 'font-weight': 700, fill: '#2EAD6B' }, `ngang ${run}`),
-        S('text', { x: px(x2) + 8, y: (py(y1) + py(y2)) / 2, 'font-family': F, 'font-weight': 700, fill: '#2EAD6B' }, `dọc ${rise}`));
+        S('text', { x: (px(x1) + px(x2)) / 2, y: py(y1) + (rise >= 0 ? 18 : -8), 'text-anchor': 'middle', 'font-family': F, 'font-size': 15, 'font-weight': 700, fill: '#2EAD6B' }, `ngang ${run}`),
+        S('text', { x: px(x2) + 8, y: (py(y1) + py(y2)) / 2, 'font-family': F, 'font-size': 15, 'font-weight': 700, fill: '#2EAD6B' }, `dọc ${rise}`));
       hs.forEach((hd, i) => { hd.innerHTML = ''; hd.append(S('circle', { cx: px(P[i][0]), cy: py(P[i][1]), r: 11, fill: i ? '#FF9F43' : '#B26BD9', stroke: C.ink, 'stroke-width': 2 })); });
       const c = run ? y1 - rise / run * x1 : 0, cs = run ? (Number.isInteger(c) ? c : NaN) : 0;
       read.innerHTML = ''; read.append(t.h('span', {}, `A(${x1}, ${y1})  B(${x2}, ${y2})`), t.h('span', {}, 'Hệ số góc = dọc ÷ ngang = ', t.h('b', {}, run ? fracStr(rise, run) : 'không xác định')),

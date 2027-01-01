@@ -34,7 +34,7 @@
     P.start = function () { if (micOk()) return start.apply(this, arguments); const no = error => { if (this.onerror) this.onerror({ error }); if (this.onend) this.onend({}); };
       ask().then(yes => { if (!yes) return no('not-allowed'); try { start.call(this); } catch (e) { no('start'); } }); }; }
 
-  window.AtomicFamily = function ({ gateShell, LANG, modal, toast, errText, field, errBox, $main, render, go, vnd, courseNames, deleteFlow }) {
+  window.AtomicFamily = function ({ gateShell, LANG, modal, toast, errText, field, errBox, wrong, $main, render, go, vnd, courseNames, deleteFlow }) {
     const VI = LANG === 'vi', S = {};
     const bi = (vi, en) => [VI ? vi : en];
     const t2 = (vi, en) => (VI ? vi : en), LOC = VI ? 'vi-VN' : 'en-GB';
@@ -68,7 +68,7 @@
         row(vi ? 'Người đại diện theo pháp luật:' : 'Legal representative:', c.rep || (vi ? 'đang bổ sung' : 'to be added')), row(vi ? 'Đường dây nóng:' : 'Hotline:', el('a', { href: 'tel:' + String(c.phone || '').replace(/\s/g, '') }, c.phone || '')))]; };
 
     /* ---------- permissions: two (three) needed to learn, five that are not. Nothing is ticked in advance ---------- */
-    const tick = (id, on, vi, en, ...more) => { const c = el('input', { type: 'checkbox', id }); c.checked = !!on; return [c, el('label', { class: 'check' }, c, el('span', {}, ...bi(vi, en), ...more))]; };
+    const tick = (id, on, vi, en, ...more) => { const c = el('input', { type: 'checkbox', id }); c.checked = !!on; return [c, el('label', { class: 'check' }, c, el('span', {}, ...bi(vi, en), ' ', ...more))]; };
     const link = (r, vi, en) => el('a', { href: '#' + r, target: '_blank' }, t2(vi, en));
     function agreeForm({ self, was = {} }) {
       const box = {}, need = [];
@@ -85,7 +85,7 @@
       const node = nt('div', { class: 'agree', id: 'agreeForm' }, el('h2', {}, ...bi('Cần để học', 'Needed to learn')), needs,
         el('h2', {}, ...bi('Tuỳ bạn: bật mục nào cũng được, không bật vẫn học đủ', 'Your choice: learning works fully without them')), free,
         el('p', { class: 'muted' }, ...bi('Bạn đổi ý lúc nào cũng được ở Cài đặt → Quyền dữ liệu của con.', 'You can change your mind at any time in Settings → Your child’s data choices.')));
-      return { node, need: needs, opts: free, read: () => Object.fromEntries(Object.keys(box).map(k => [k, box[k].checked])), missing: () => (box.terms.checked && box.data.checked && (self || box.parent.checked) ? '' : t2('Hãy tích đủ các ô cần để học.', 'Please tick every box that is needed to learn.')) };
+      return { node, need: needs, opts: free, read: () => Object.fromEntries(Object.keys(box).map(k => [k, box[k].checked])), missing: () => { const open = [box.parent, box.terms, box.data].find(c => c && !c.checked); if (!open) return ''; open.focus(); return t2('Hãy tích đủ các ô cần để học.', 'Please tick every box that is needed to learn.'); } };
     }
 
     /* ---------- six digits by e-mail ---------- */
@@ -98,7 +98,7 @@
     // send() → { to?, echo? }; check(code) resolves when it was right. Used at sign-up, by a parent of an older account, and to switch a permission on
     function codeBox({ to, send, check, back }) {
       const e = errBox(), inp = el('input', { type: 'text', id: 'suCode', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: 6, placeholder: '000000', 'aria-label': t2('Mã 6 số', 'Six-digit code') }), sent = el('p', { class: 'muted', id: 'codeSent' }), test = el('p', { class: 'banner info', id: 'codeEcho', hidden: true });
-      const busy = (b, f) => async () => { e.textContent = ''; b.disabled = true; try { await f(); } catch (x) { e.textContent = say(x); } b.disabled = false; };
+      const busy = (b, f) => async () => { e.textContent = ''; b.disabled = true; try { await f(); } catch (x) { e.textContent = say(x); if (x && x.code === 'bad_code') inp.focus(); } b.disabled = false; };
       const fire = async () => { const r = await send(); sent.replaceChildren(...bi(`Camday đã gửi mã 6 số tới ${r.to || to}. Mã dùng được trong 10 phút. Không thấy thư thì xem mục thư rác.`, `Camday sent a six-digit code to ${r.to || to}. It works for 10 minutes. If you cannot see it, look in spam.`));
         if (r.echo || r.trial) { test.hidden = false; test.textContent = r.echo ? t2(`Bản thử, không gửi thư thật. Mã là ${r.echo}.`, `Test site, no real letter. The code is ${r.echo}.`)
           : t2('Bản thử, không gửi thư thật. Mã chỉ hiện ở đây với tài khoản mới mở trong 24 giờ.', 'Test site, no real letter. The code shows here only for an account made in the last 24 hours.'); } inp.focus({ preventScroll: true }); };
@@ -157,7 +157,7 @@
           el('p', {}, ...bi(`Tài khoản của ${l.nickname} được mở trước khi có quy định mới. Học sinh dưới 16 tuổi cần cha, mẹ hoặc người giám hộ đứng tên và đồng ý. Kết quả học của con được giữ nguyên.`, `The account of ${l.nickname} was opened before the new rules. For a learner under 16 a parent or guardian has to stand behind it and agree. All results are kept.`)),
           el('div', { class: 'form' }, field(t2('Họ tên cha, mẹ hoặc người giám hộ', 'Name of the parent or guardian'), name), field(t2('Email của người đó', 'Their email address'), email), A.node, e,
             el('button', { class: 'btn primary', type: 'button', id: 'cfNext', onclick: () => { Object.assign(F, { name: name.value.trim(), email: email.value.trim(), agree: A.read() });
-              if (F.name.length < 2) { e.textContent = say({ code: 'bad_name' }); return; } if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(F.email)) { e.textContent = say({ code: 'bad_parent_email' }); return; } if (A.missing()) { e.textContent = A.missing(); return; }
+              e.textContent = ''; if (F.name.length < 2) { wrong(name, say({ code: 'bad_name' })); return; } if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(F.email)) { wrong(email, say({ code: 'bad_parent_email' })); return; } if (A.missing()) { e.textContent = A.missing(); return; }
               card.replaceChildren(el('h1', {}, ...bi('Xác nhận email', 'Confirm the email address')), codeBox({ to: F.email, back: form, send: () => Backend.signupCode(F.email),
                 check: async code => { const t = await Backend.signupCheck(F.email, code); await Backend.familyConfirm({ learner: l.id, name: F.name, email: F.email, agree: F.agree, ticket: t.ticket }); S.conf = null; await Core.boot(); toast(t2('Cảm ơn bạn. Tài khoản đã được xác nhận.', 'Thank you. The account is confirmed.')); go('home'); render(); } })); } }, ...bi('Tiếp', 'Next')),
             el('p', { class: 'muted' }, ...bi('Con đã đủ 16 tuổi? ', 'Already 16? '), age(l.birth_year) === 16 ? el('a', { href: '#sixteen' }, t2('Tự xác nhận ở đây', 'Confirm it here')) : t2('Viết cho privacy@camday.academy để sửa năm sinh.', 'Write to privacy@camday.academy to correct the year of birth.')))); };
@@ -177,9 +177,9 @@
       if (l.consent_status === 'not_required') {   // 16 or over: decides alone
         if (k !== 'weekly_report') return save(true, () => Backend.setChoice(l.id, k, true));
         const inp = el('input', { type: 'email', id: 'chMail', value: l.parent_email || '' }), e = errBox();
-        modal(title, nt('div', { class: 'form' }, field(t2('Gửi báo cáo tới địa chỉ', 'Send the reports to'), inp), e), [{ t: t2('Thôi', 'Cancel'), cls: 'ghost', on: back }, { t: t2('Bật', 'Switch on'), cls: 'primary', on: async () => { try { await Backend.setChoice(l.id, k, true, inp.value.trim()); } catch (x) { e.textContent = say(x); return true; } save(true, async () => { }); } }]); return; }
+        modal(title, nt('div', { class: 'form' }, field(t2('Gửi báo cáo tới địa chỉ', 'Send the reports to'), inp), e), [{ t: t2('Thôi', 'Cancel'), cls: 'ghost' }, { t: t2('Bật', 'Switch on'), cls: 'primary', on: async () => { try { await Backend.setChoice(l.id, k, true, inp.value.trim()); } catch (x) { e.textContent = say(x); return true; } save(true, async () => { }); } }], back); return; }   // back: also after Escape or the X, or the switch stood at "on" and nothing was on (SWITCH-TRUE-01)
       const close = modal(title, nt('div', {}, el('p', {}, ...bi('Để bật mục này, cha mẹ nhập mã gửi tới email của mình.', 'To switch this on, the parent types the code sent to their email.')),
-        codeBox({ send: () => Backend.askChoice(l.id, k), check: async code => { await Backend.askChoice(l.id, k, code); close(); await save(true, async () => { }); } })), [{ t: t2('Thôi', 'Cancel'), cls: 'ghost', on: back }]);
+        codeBox({ send: () => Backend.askChoice(l.id, k), check: async code => { await Backend.askChoice(l.id, k, code); close(); await save(true, async () => { }); } })), [{ t: t2('Thôi', 'Cancel'), cls: 'ghost' }], back);
     }
     function choicesCard() {
       const l = learner(), org = !!l.org_id, wait = needsParent(l), log = Core.S.choices || [], self = l.consent_status === 'not_required' && !org && !wait;
@@ -200,7 +200,7 @@
     const letters = () => (window.MailCore ? Promise.resolve(window.MailCore) : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'shared/mail-core.js?v=' + (window.CAMDAY_BUILD || ''); s.onload = () => ok(window.MailCore); s.onerror = no; document.head.append(s); }));
     // the report by its link (public.report_view): no login, so a child who is learning or sitting a test is not signed out
     async function reportPage(token) {
-      const m = $main(); let h = null; try { const d = await Backend.reportView(token); if (d) h = (await letters()).render('weekly_report', { ...d, live: true }).html; } catch (e) { }
+      const m = $main(), d = await Backend.reportView(token), h = d && (await letters()).render('weekly_report', { ...d, live: true }).html;   // no answer is not "switched off": the page then says that it could not load (REPORT-NET-01)
       m.append(h ? nt('div', { id: 'reportView', html: new DOMParser().parseFromString(h, 'text/html').body.innerHTML })
         : nt('section', { class: 'card narrow' }, el('h1', {}, ...bi('Đường dẫn này không còn dùng được', 'This link no longer works')), el('p', {}, ...bi('Báo cáo đã tắt hoặc đường dẫn đã đổi. Cha mẹ lấy đường dẫn mới ở Cài đặt → Quyền dữ liệu của con.', 'The reports are off or the link has changed. A parent finds the new link in Settings → Your child’s data choices.'))));
     }
@@ -225,8 +225,8 @@
     }
     const orderTable = rows => el('table', { class: 'legaltab ordertab' }, ...rows.map(([[vi, en], v]) => el('tr', {}, el('th', { scope: 'row' }, ...bi(vi, en)), el('td', {}, v))));
     async function ordersCard() {
-      const l = learner(), box = nt('section', { class: 'card', id: 'ordersCard' }, el('h2', {}, ...bi('Đơn hàng và hợp đồng', 'Orders and contracts'))); let rows = []; try { rows = await Backend.orders(l.id); } catch (e) { }
-      box.append(rows.length ? el('ul', { class: 'orderlist' }, ...rows.map(o => el('li', {}, el('span', {}, el('b', {}, courseNames(o.stages)), ` · ${(TERMS[o.term] || TERMS['6m'])[VI ? 0 : 1]} · ${vnd(Number(o.amount))}`, el('br'), el('small', { class: 'muted' }, `${t2('Mã đơn', 'Order')} ${o.ord} · ${date(o.at)} · `, o.paid_at ? t2(`đã trả, học đến ${date(o.ends)}`, `paid, open until ${date(o.ends)}`) : t2('chưa trả tiền', 'not paid'))), el('a', { class: 'btn small', href: '#contract-' + o.ord }, ...(o.paid_at ? bi('Xem hợp đồng', 'Contract') : bi('Xem đơn hàng', 'Order'))))))
+      const l = learner(), box = nt('section', { class: 'card', id: 'ordersCard' }, el('h2', {}, ...bi('Đơn hàng và hợp đồng', 'Orders and contracts'))); let rows = null; try { rows = await Backend.orders(l.id) || []; } catch (e) { }
+      box.append(!rows ? el('p', { class: 'err', role: 'alert' }, t2('Chưa tải được danh sách này. Hãy tải lại trang.', 'This list could not load. Please load the page again.')) : rows.length ? el('ul', { class: 'orderlist' }, ...rows.map(o => el('li', {}, el('span', {}, el('b', {}, courseNames(o.stages)), ` · ${(TERMS[o.term] || TERMS['6m'])[VI ? 0 : 1]} · ${vnd(Number(o.amount))}`, el('br'), el('small', { class: 'muted' }, `${t2('Mã đơn', 'Order')} ${o.ord} · ${date(o.at)} · `, o.paid_at ? t2(`đã trả, học đến ${date(o.ends)}`, `paid, open until ${date(o.ends)}`) : t2('chưa trả tiền', 'not paid'))), el('a', { class: 'btn small', href: '#contract-' + o.ord }, ...(o.paid_at ? bi('Xem hợp đồng', 'Contract') : bi('Xem đơn hàng', 'Order'))))))
         : el('p', { class: 'muted' }, ...bi('Chưa có đơn hàng nào.', 'No orders yet.')));
       return box;
     }

@@ -3156,6 +3156,8 @@
     const upd = () => { pb.disabled = left() <= 0 && !deck.classList.contains('on'); info.textContent = left() > 0 ? `Plays left: ${left()} of 2.` : 'You have heard the recording twice.'; }; upd();
     return deck;
   }
+  // an answer that was typed and taken away again is none: the bar, the list of questions and the window before the hand-in count alike (the value of a number or of a working is its v)
+  const given = r => (r == null ? false : typeof r !== 'object' ? String(r).trim() !== '' : 'v' in r ? given(r.v) : Object.values(r).some(given));
   function examRoom(X) {   // X: { title, badge, qs, max, minutes, draft, save, seed, deadline, onSubmit(answers) }
     const m = $main(); const qs = X.qs, draft = X.draft; const route = location.hash.slice(1);
     if (!Guard.on || Guard.route !== route) {
@@ -3168,7 +3170,7 @@
     const clock = el('span', { class: 'examclock', id: 'examClock', role: 'timer', 'aria-live': 'off' });
     subbar('', el('span', { class: 'ttl' }, X.title), el('span', { class: 'exam-badge' }, X.badge || 'EXAM ROOM'), clock);
     const i = Math.min(UI.testIdx || 0, qs.length - 1), q = qs[i];
-    const answered = x => draft.answers[x.id] != null && draft.answers[x.id] !== '' && !(Array.isArray(draft.answers[x.id]) && !draft.answers[x.id].length);
+    const answered = x => given(draft.answers[x.id]);
     let warned = false, done = false;
     const tick = () => { const left = X.deadline - Date.now(); clock.textContent = '⏱ ' + mmss(left) + ' left'; clock.classList.toggle('warn', left < 5 * 60000); clock.classList.toggle('crit', left < 60000);
       if (left < 5 * 60000 && !warned) { warned = true; toast('5 minutes left – check your answers.'); }
@@ -3200,7 +3202,7 @@
       draft.key = draft.key || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()); X.save();
       const wait = modal('Marking…', 'Please keep this page open.', []);
       try { clearInterval(timer); const meta = { leaves: draft.leaves || 0, auto: reason !== 'student', reason, at: draft.at }; guardOff(); await X.onSubmit(draft.answers, draft.key, meta); if (window.Sfx) Sfx.once('da-nop', 'sub:' + draft.key, { keep: true }); UI.testOn = false; UI.testIdx = 0; UI.flags = {}; wait(); }
-      catch (x) { wait(); if (sittingOver(x)) return; guardOn(route, draft, X.save); Guard.submit = r => send(r); modal('Could not submit', errText(x) + ' Your answers are saved as a draft – try again.', [{ t: 'OK', cls: 'primary' }]); }
+      catch (x) { wait(); if (sittingOver(x)) return; guardOn(route, draft, X.save); Guard.submit = r => send(r); timer = setInterval(tick, 1000); tick(); modal('Could not submit', errText(x) + ' Your answers are saved as a draft – try again.', [{ t: 'OK', cls: 'primary' }]); }
       finally { UI.submitting = false; }
     }
     function finish(timeUp) {
@@ -3532,13 +3534,14 @@
       el('button', { type: 'button', class: 'ck sd', id: 'calcSD', 'aria-pressed': String(S.frac), onclick: ev => { put('SD'); ev.currentTarget.setAttribute('aria-pressed', String(S.frac)); } }, 'S⇔D  fraction / decimal'));
     const head = el('div', { class: 'calchead' }, el('b', {}, 'Scientific calculator'), el('span', { class: 'muted' }, 'degrees'),
       el('button', { type: 'button', class: 'btn small ghost', id: 'calcMin', 'aria-label': 'Make the calculator small', onclick: () => { S.min = !S.min; box.classList.toggle('min', S.min); } }, '–'),
-      el('button', { type: 'button', class: 'btn small ghost', id: 'calcClose', 'aria-label': 'Close the calculator', onclick: () => { S.open = false; box.remove(); } }, '✕'));
+      el('button', { type: 'button', class: 'btn small ghost', id: 'calcClose', 'aria-label': 'Close the calculator', onclick: () => { S.open = false; box.remove(); const t = document.getElementById('pcTools'); if (t && document.activeElement === document.body) t.focus({ preventScroll: true }); } }, '✕'));
     const box = el('div', { class: 'calc' + (S.min ? ' min' : ''), id: 'pcCalc', role: 'dialog', 'aria-label': 'Scientific calculator', tabindex: '-1' }, head, el('div', { class: 'calcbody' }, scr, res, keys));
     const place = () => Object.assign(box.style, { left: `min(${S.x}px, 100vw - 300px)`, top: `min(${S.y}px, 100vh - 60px)`, right: 'auto', bottom: 'auto' }); if (S.x != null) place();   // min: still in reach when the screen has been turned
     head.addEventListener('pointerdown', ev => { if (ev.target.closest('button')) return; const r = box.getBoundingClientRect(), dx = ev.clientX - r.left, dy = ev.clientY - r.top; head.setPointerCapture(ev.pointerId);
       const mv = e => { S.x = Math.max(0, Math.min(innerWidth - r.width, e.clientX - dx)); S.y = Math.max(0, Math.min(innerHeight - 40, e.clientY - dy)); place(); };
       const up = () => { head.removeEventListener('pointermove', mv); head.removeEventListener('pointerup', up); }; head.addEventListener('pointermove', mv); head.addEventListener('pointerup', up); });
-    box.addEventListener('keydown', e => { const m = { Enter: '=', '=': '=', Backspace: 'DEL', Escape: 'AC', '*': '×', '/': '÷', '^': '^' }[e.key] || (/^[\d.+\-()%]$/.test(e.key) ? e.key : null); if (!m || e.target.closest('input,textarea')) return; e.preventDefault(); put(m); });
+    box.addEventListener('keydown', e => { if (e.key === 'Escape' && !S.expr) return;   // nothing to clear: the exam room closes it
+      const m = { Enter: '=', '=': '=', Backspace: 'DEL', Escape: 'AC', '*': '×', '/': '÷', '^': '^' }[e.key] || (/^[\d.+\-()%]$/.test(e.key) ? e.key : null); if (!m || e.target.closest('input,textarea')) return; e.preventDefault(); put(m); });
     S.open = true; draw(); return box;
   }
   async function viewPcExam(id) {
@@ -3572,27 +3575,27 @@
     const clock = el('span', { class: 'examclock', id: 'examClock', role: 'timer', 'aria-live': 'off' }), saved = el('span', { class: 'muted', 'aria-live': 'polite' });
     subbar('', el('span', { class: 'ttl' }, title), el('span', { class: 'exam-badge' }, X.badge), clock);
     let warned = false, done = false;
-    const answered = q => { const r = draft.answers[q.id]; return r != null && r !== '' && !(Array.isArray(r) && !r.some(x => x != null && String(x).trim() !== '')) && !(r && typeof r === 'object' && !Array.isArray(r) && 'v' in r && !String(r.v).trim()); };
+    const answered = q => given(draft.answers[q.id]);
     const prog = el('div', { class: 'exprog', role: 'progressbar', 'aria-label': 'Parts answered', 'aria-valuemin': '0', 'aria-valuemax': String(P.items.length) }, el('i'), el('span'));
     const drawProg = () => { const n = P.items.filter(answered).length; prog.firstChild.style.width = (n / P.items.length * 100) + '%'; prog.lastChild.textContent = `${n} of ${P.items.length} parts answered`; prog.setAttribute('aria-valuenow', String(n)); };
-    const N = pcNotes(), drawer = el('aside', { class: 'pcdrawer', id: 'pcDrawer', hidden: true, 'aria-live': 'polite' });
-    const openDrawer = (title, body, cls) => { drawer.className = 'pcdrawer' + (cls ? ' ' + cls : ''); drawer.innerHTML = ''; drawer.append(el('div', { class: 'pcdhead' }, el('b', {}, title), el('button', { class: 'btn small ghost', type: 'button', 'aria-label': 'Close', onclick: () => { drawer.hidden = true; } }, 'Close')), body); drawer.hidden = false; };
+    const N = pcNotes(), drawer = el('aside', { class: 'pcdrawer', id: 'pcDrawer', hidden: true, tabindex: '-1', 'aria-live': 'polite' });
+    const shut = () => { if (drawer.contains(document.activeElement)) document.getElementById('pcTools').focus({ preventScroll: true }); drawer.hidden = true; };   // the focus goes back to the button Tools, unless the learner has gone on
+    const openDrawer = (title, body, cls) => { drawer.className = 'pcdrawer' + (cls ? ' ' + cls : ''); drawer.innerHTML = ''; drawer.append(el('div', { class: 'pcdhead' }, el('b', {}, title), el('button', { class: 'btn small ghost', type: 'button', 'aria-label': 'Close', onclick: shut }, 'Close')), body); drawer.hidden = false; drawer.focus({ preventScroll: true }); };
     const wordsList = () => { const mine = N.words.filter(w => w.paper === id); return mine.length ? el('ul', { class: 'pcwords' }, ...mine.map(w => el('li', {}, en('b', {}, w.w), w.ctx ? en('small', {}, w.ctx) : null,
       el('button', { class: 'btn small ghost', type: 'button', 'aria-label': 'Remove ' + w.w, onclick: () => { N.words.splice(N.words.indexOf(w), 1); pcNotesSave(N); drawTools(); showWords(); } }, 'Remove')))) : el('p', { class: 'muted' }, 'No words yet. Select a word in the paper and press "Save word", or type it here.'); };
     const addWord = (w, ctx) => { w = String(w || '').trim().replace(/^[^\w]+|[^\w]+$/g, '').slice(0, 40); if (!w || N.words.some(x => x.paper === id && x.w.toLowerCase() === w.toLowerCase())) return false;
       N.words.push({ w, ctx: String(ctx || '').trim().slice(0, 160), paper: id, at: Date.now() }); pcNotesSave(N); drawTools(); return true; };
     const showWords = () => { const inp = el('input', { type: 'text', id: 'pcWordIn', placeholder: 'Type a word to learn', maxlength: '40' });
-      openDrawer('My words', el('div', {}, el('form', { class: 'pcwordadd', onsubmit: ev => { ev.preventDefault(); if (addWord(inp.value)) { inp.value = ''; showWords(); } } }, inp, el('button', { class: 'btn small primary', type: 'submit' }, 'Save')), wordsList())); };
+      openDrawer('My words', el('div', {}, el('form', { class: 'pcwordadd', onsubmit: ev => { ev.preventDefault(); if (addWord(inp.value)) { showWords(); document.getElementById('pcWordIn').focus(); } } }, inp, el('button', { class: 'btn small primary', type: 'submit' }, 'Save')), wordsList())); };
     const savedN = () => Object.values(N.qs).filter(x => x.paper === id).length;
     // the dock: always on screen (beside the paper on a wide screen, else in the bar of the clock), so no tool needs scrolling to
     const dock = el('nav', { class: 'pcdock', id: 'pcDock', 'aria-label': 'Exam tools' });
-    const answeredPart = q => { const r = draft.answers[q.id]; return r != null && r !== '' && !(Array.isArray(r) && !r.some(x => x != null && String(x).trim() !== '')); };
-    const jump = q => { if (Q.show) Q.show(pageOf(q)); const t = document.getElementById('pcp-' + q.id); if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); const f = t.querySelector('input,textarea'); if (f) setTimeout(() => f.focus({ preventScroll: true }), 400); } if (window.innerWidth < 700) drawer.hidden = true; };
+    const jump = q => { if (Q.show) Q.show(pageOf(q)); const t = document.getElementById('pcp-' + q.id); if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); t.tabIndex = -1; setTimeout(() => (t.querySelector('input:not([type=hidden]),textarea') || t).focus({ preventScroll: true }), 400); } if (window.innerWidth < 700) drawer.hidden = true; };
     // compact picker: one small tile per part, two questions to a row; a single-part question shows its number, not a tick
-    const showNav = () => { const n = P.items.filter(answeredPart).length;
+    const showNav = () => { const n = P.items.filter(answered).length;
       openDrawer('List of questions', el('div', {}, el('p', { class: 'pcnavsum' }, el('b', {}, String(n)), ` of ${P.items.length} parts answered`, el('span', { class: 'pcnavbar' }, el('i', { style: `width:${n / P.items.length * 100}%` }))),
-        el('div', { class: 'pcnav' }, ...pcGroups(P.items).map(g => el('div', { class: 'pcnavq' + (g.parts.every(answeredPart) ? ' done' : '') }, el('b', {}, String(g.qn)),
-          ...g.parts.map(q => el('button', { type: 'button', class: (answeredPart(q) ? 'ans' : '') + (N.qs[q.id] ? ' saved' : ''), 'aria-label': `Question ${q.qn}${g.parts.length > 1 ? '(' + q.part + ')' : ''}${answeredPart(q) ? ', answered' : ''}${N.qs[q.id] ? ', saved for later' : ''}`, onclick: () => jump(q) }, g.parts.length > 1 ? q.part : '•'))))),
+        el('div', { class: 'pcnav' }, ...pcGroups(P.items).map(g => el('div', { class: 'pcnavq' + (g.parts.every(answered) ? ' done' : '') }, el('b', {}, String(g.qn)),
+          ...g.parts.map(q => el('button', { type: 'button', class: (answered(q) ? 'ans' : '') + (N.qs[q.id] ? ' saved' : ''), 'aria-label': `Question ${q.qn}${g.parts.length > 1 ? '(' + q.part + ')' : ''}${answered(q) ? ', answered' : ''}${N.qs[q.id] ? ', saved for later' : ''}`, onclick: () => jump(q) }, g.parts.length > 1 ? q.part : '•'))))),
         el('p', { class: 'pcnavkey' }, el('span', {}, el('i', { class: 'ans' }), 'answered'), el('span', {}, el('i', { class: 'saved' }), 'saved'), el('span', {}, el('i'), 'not yet'))), 'pcdnav'); };
     const showNotes = () => { const ta = el('textarea', { id: 'pcNotesPad', rows: 10, placeholder: 'Rough work and notes. This is not marked and is deleted when you hand in.' }); ta.value = draft.notes || '';
       ta.oninput = () => { draft.notes = ta.value; save(); }; openDrawer('Rough notes', ta); setTimeout(() => ta.focus(), 50); };
@@ -3605,11 +3608,14 @@
     const pcSvg = ic => { const t = el('span', { class: 'pcdi' }); t.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PCI[ic]}</svg>`; return t; };
     // one Tools button; the list opens above it, and picking a tool closes the list
     let toolsOpen = false; const setTools = v => { toolsOpen = v; dock.classList.toggle('open', v); const f = document.getElementById('pcTools'); if (f) f.setAttribute('aria-expanded', String(v)); };
-    const dockBtn = (idn, ic, label, on, extra, cls, hint) => el('button', { type: 'button', id: idn, class: 'pcdbtn t-' + ic + (cls || ''), role: 'menuitem', onclick: () => { setTools(false); on(); } }, pcSvg(ic), el('span', { class: 'pcdl' }, label, hint ? el('small', {}, hint) : null), extra || null);
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && toolsOpen) setTools(false); else if (e.key === 'Escape' && !drawer.hidden && !e.target.closest('#pcCalc')) drawer.hidden = true; });
+    const dockBtn = (idn, ic, label, on, extra, cls, hint) => el('button', { type: 'button', id: idn, class: 'pcdbtn t-' + ic + (cls || ''), role: 'menuitem', onclick: () => { setTools(false); document.getElementById('pcTools').focus({ preventScroll: true }); on(); } }, pcSvg(ic), el('span', { class: 'pcdl' }, label, hint ? el('small', {}, hint) : null), extra || null);
+    // Escape closes what lies on top: the list of tools, the drawer, the calculator (one with a calculation in it is cleared first)
+    const esc = e => { if (!dock.isConnected) return document.removeEventListener('keydown', esc); if (e.key !== 'Escape' || e.defaultPrevented || e.target.closest('.modal-bg')) return; const c = document.getElementById('calcClose');
+      if (toolsOpen) { setTools(false); document.getElementById('pcTools').focus({ preventScroll: true }); } else if (!drawer.hidden && !e.target.closest('#pcCalc')) shut(); else if (c) c.click(); };
+    document.addEventListener('keydown', esc);
     document.addEventListener('click', e => { if (toolsOpen && !dock.contains(e.target)) setTools(false); });
     const calcHost = el('div', { class: 'calchost' }); if ((ExamTools.calcAllowed(P) || P.calculator) && UI.calc && UI.calc.id === id && UI.calc.open) calcHost.append(calcPanel(id));   // reopened after a re-render with its working kept
-    const drawTools = () => { dock.innerHTML = ''; const nW = N.words.filter(w => w.paper === id).length, menu = el('div', { class: 'pcmenu', role: 'menu', 'aria-label': 'Exam tools' });
+    const drawTools = () => { const had = dock.contains(document.activeElement); dock.innerHTML = ''; const nW = N.words.filter(w => w.paper === id).length, menu = el('div', { class: 'pcmenu', role: 'menu', 'aria-label': 'Exam tools' });
       menu.append(dockBtn('pcNav', 'nav', 'List of questions', showNav, savedN() ? el('em', { id: 'pcSavedN' }, String(savedN())) : null, ''));
       if (P.subject === 'Science') menu.append(dockBtn('pcPeriodic', 'pt', 'Periodic table', () => openDrawer('Periodic Table', periodicTable(drawer), 'pcdpt'), null, '', '118 elements'));
       if (/^Math/.test(P.subject) || P.calculator) { const ok = ExamTools.calcAllowed(P) || !!P.calculator, cb = dockBtn('pcCalcBtn', 'calc', 'Open the calculator', () => { if (!document.getElementById('pcCalc')) calcHost.append(calcPanel(id)); document.getElementById('pcCalc').focus(); }, null, '', ok ? 'Allowed in this paper' : `Not allowed in Paper ${P.number || 1}`);
@@ -3617,8 +3623,8 @@
       menu.append(dockBtn('pcWords', 'words', 'My words', showWords, nW ? el('em', {}, String(nW)) : null, ''), dockBtn('pcNotes', 'notes', 'Rough notes', showNotes, null, ''),
         Object.assign(dockBtn('pcBig', 'big', big ? 'Normal text' : 'Bigger text', () => { big = !big; try { localStorage.setItem('atomic.pcbig', big ? '1' : '0'); } catch (e) { } sheet.classList.toggle('pcbig', big); drawTools(); }, null, big ? ' on' : ''), { ariaPressed: String(big) }),
         X.quit ? dockBtn('pcQuitTop', 'leave', 'Leave the paper', () => quit(), null, '') : '');
-      const fab = el('button', { type: 'button', id: 'pcTools', class: 'pcfab', 'aria-haspopup': 'menu', 'aria-expanded': String(toolsOpen), onclick: e => { e.stopPropagation(); setTools(!toolsOpen); } }, pcSvg('tools'), el('span', {}, 'Tools'), savedN() + nW ? el('em', {}, String(savedN() + nW)) : null);
-      dock.append(menu, fab); dock.classList.toggle('open', toolsOpen); };
+      const fab = el('button', { type: 'button', id: 'pcTools', class: 'pcfab', 'aria-haspopup': 'menu', 'aria-expanded': String(toolsOpen), onclick: e => { e.stopPropagation(); setTools(!toolsOpen); if (toolsOpen) menu.firstChild.focus({ preventScroll: true }); } }, pcSvg('tools'), el('span', {}, 'Tools'), savedN() + nW ? el('em', {}, String(savedN() + nW)) : null);
+      dock.append(menu, fab); dock.classList.toggle('open', toolsOpen); if (had) fab.focus({ preventScroll: true }); };
     drawTools();
     // on a phone one question at a time under its numbers; a laptop keeps the whole paper on one page, like the printed test (ONE-BY-ONE-01)
     const pages = pcPages(P), pageOf = q => pages.findIndex(p => p.some(g => g.parts.includes(q))), tone = p => p.every(g => g.parts.every(answered)) ? 'has' : ''; let Q = [];
@@ -3641,9 +3647,9 @@
       if (UI.submitting) return; UI.submitting = true; reason = typeof reason === 'string' ? reason : 'student';
       draft.key = draft.key || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()); save();
       const wait = modal('Marking…', 'Please keep this page open.', []);
-      try { clearInterval(timer); guardOff(); pick.remove(); if (window.Primary) Primary.stop(); await X.submit(draft.answers, draft.key, { leaves: draft.leaves || 0, auto: reason !== 'student', reason, at: draft.at });
-        UI.testOn = false; UI.examKey = null; wait(); X.done(); }
-      catch (x) { wait(); if (sittingOver(x)) return; guardOn(route, draft, save); Guard.submit = r => send(r); modal('Could not hand in', errText(x) + ' Your answers are saved on this device – try again.', [{ t: 'OK', cls: 'primary' }]); }
+      try { clearInterval(timer); guardOff(); pick.hidden = true; if (window.Primary) Primary.stop(); await X.submit(draft.answers, draft.key, { leaves: draft.leaves || 0, auto: reason !== 'student', reason, at: draft.at });
+        pick.remove(); UI.testOn = false; UI.examKey = null; wait(); X.done(); }
+      catch (x) { wait(); if (sittingOver(x)) return; guardOn(route, draft, save); Guard.submit = r => send(r); timer = setInterval(tick, 1000); tick(); modal('Could not hand in', errText(x) + ' Your answers are saved on this device – try again.', [{ t: 'OK', cls: 'primary' }]); }
       finally { UI.submitting = false; }
     }
     Guard.submit = r => send(r); if ((draft.leaves || 0) >= EXAM_MAX_LEAVES) setTimeout(() => send('leaves'), 50);
@@ -4023,7 +4029,7 @@
     el('div', {}, el('b', { class: 'rc-k' }, r.head), el('h2', { id: r.scoreId || null }, r.score), r.facts && r.facts.some(Boolean) ? el('p', { class: 'rc-f' }, ...r.facts.filter(Boolean).map(f => el('span', {}, f))) : null, ...(r.more || []).filter(Boolean)), el('div', { class: 'btnrow noprint', id: r.actsId || null }, ...r.acts.filter(Boolean)));
   const markRow = (got, max, ok, text, act) => el('div', { class: 'wk' }, el('b', { class: ok ? 'ok' : null }, `${+got.toFixed(2)}/${max}`), el('span', {}, text), act || null);
   const marksCard = (title, rows, id) => el('section', { class: 'card weakcard', id: id || null }, el('h2', {}, title), el('div', { class: 'weak' }, ...rows));
-  function ring(pct, ok) { const r = 46, c = 2 * Math.PI * r; const s = document.createElement('span'); s.className = 'ring'; s.innerHTML = `<svg viewBox="0 0 110 110" width="110" height="110"><circle cx="55" cy="55" r="${r}" fill="none" stroke="#DCE8FA" stroke-width="12"/><circle cx="55" cy="55" r="${r}" fill="none" stroke="${ok ? '#1E8E4E' : '#C93A3A'}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c * pct / 100} ${c}" transform="rotate(-90 55 55)"/><text x="55" y="62" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="22" fill="#1C2A3A">${Math.round(pct)}%</text></svg>`; return s; }
+  function ring(pct, ok) { const r = 46, c = 2 * Math.PI * r; const s = document.createElement('span'); s.className = 'ring'; s.innerHTML = `<svg viewBox="0 0 110 110" width="110" height="110"><circle cx="55" cy="55" r="${r}" fill="none" stroke="#DCE8FA" stroke-width="12"/><circle cx="55" cy="55" r="${r}" fill="none" stroke="${ok ? '#1E8E4E' : '#C93A3A'}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c * pct / 100} ${c}" transform="rotate(-90 55 55)"/><text x="55" y="62" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="22" fill="currentColor">${Math.round(pct)}%</text></svg>`; return s; }
   // a passed Unit Test on a world map: the expedition badge; the last one ends the journey (the guide's celebration on the map)
   function journeyResult(m) {
     const W = window.Islands && Islands.world(Core.STAGE); if (!W) return;
@@ -4354,6 +4360,12 @@
   const COUNTRIES = [['GB', 'United Kingdom'], ['SG', 'Singapore'], ['MY', 'Malaysia'], ['TH', 'Thailand'], ['VN', 'Vietnam'], ['ID', 'Indonesia'], ['PH', 'Philippines'], ['XX', 'Another country']];
   const field = (label, input, hint) => el('label', { class: 'field' }, el('span', {}, label), input, hint ? el('small', { class: 'muted' }, hint) : null);
   const errBox = () => el('p', { class: 'err', role: 'alert' });
+  // a mistake stands at its own field, which gets the focus; the next letter takes it away (FIELD-ERR-01)
+  function wrong(inp, t) {
+    const id = inp.id + 'Err', old = document.getElementById(id), note = el('small', { class: 'err', role: 'alert', id }, t); if (old) old.remove();
+    (inp.closest('.geyebox') || inp).after(note); inp.setAttribute('aria-invalid', 'true'); inp.setAttribute('aria-describedby', id); inp.focus({ preventScroll: true }); inp.scrollIntoView({ block: 'center' });   // clear of the header and of the bar with the buttons
+    inp.addEventListener('input', () => { note.remove(); inp.removeAttribute('aria-invalid'); inp.removeAttribute('aria-describedby'); }, { once: true });
+  }
   const narrow = (...kids) => el('section', { class: 'card narrow' }, ...kids);
   /* ---------- log in, sign up, forgotten password: the way into Camday. The picture is a world of the courses; the five steps of the sign-up are five places in it, and the guide stands at the one on the screen ---------- */
   const castOf = lv => (lv < 7 ? null : ['science', 'maths', 'esl'].map(x => Art.svg(CAST[x][lv], 96, '').replace(CAST[x][lv] === 'astronaut' ? /<rect[^>]*>/ : /$^/, '')));   // the astronaut comes with a night sky of his own
@@ -4437,10 +4449,11 @@
   // Only a reload takes it: whoever comes back to the tab from another site, or types the address again, may be somebody else (PLACE-KEEP-02)
   try { const was = JSON.parse(sessionStorage.getItem('camday.signup')); if (was && was.step && location.hash === '#signup' && (performance.getEntriesByType('navigation')[0] || {}).type === 'reload') UI.su = was; } catch (x) { }
   addEventListener('pageshow', () => { try { sessionStorage.removeItem('camday.signup'); } catch (x) { } });
-  addEventListener('pagehide', () => { const F = UI.su; if (!F || !F.who || location.hash !== '#signup') return; for (const id of Object.keys(TYPED)) { const x = document.getElementById(id); if (x) F[TYPED[id]] = x.value; }
+  const typed = F => { for (const id of Object.keys(TYPED)) { const x = document.getElementById(id); if (x) F[TYPED[id]] = x.value; } };
+  addEventListener('pagehide', () => { const F = UI.su; if (!F || !F.who || location.hash !== '#signup') return; typed(F);
     if (F.who === 'self' && F.ticketUse !== 'child' && !(F.birthYear && !SignupCore.under16(Number(F.birthYear), F.turned16))) return;
     try { sessionStorage.setItem('camday.signup', JSON.stringify({ ...F, password: undefined, ticket: undefined, ticketFor: undefined, asking: false })); } catch (x) { } });
-  addEventListener('hashchange', () => { if (UI.su && location.hash !== '#signup') UI.su.password = ''; });   // left for another page: the next one who opens the sign-up does not find the password in it (PLACE-KEEP-03)
+  addEventListener('hashchange', () => { if (UI.su && location.hash !== '#signup') { typed(UI.su); UI.su.password = ''; } });   // left for another page: the next one who opens the sign-up does not find the password in it (PLACE-KEEP-03)
   // again: the course of an older English quiz that a learner takes once more from the dashboard (#quiz-28). Only the quiz's own box stands there then, and the stage stays as it is
   function viewSignup(again, only) {   // only: the reading aloud of an English quiz without its questions, on the trial site
     const m = $main(); const e = errBox(); const F = again ? { step: 3, again, stage: again % 10 + 1, pl: { from: again % 10 + 1, phase: 'offer', only } } : UI.su = UI.su || { step: 1 };
@@ -4450,7 +4463,7 @@
     // the account is the learner's, whoever fills it in. young: under 16, a parent stands behind it; alone: such a child fills it in, and the parent's yes comes with the code (CHILD-SIGNUP-01)
     const young = () => !F.birthYear || SignupCore.under16(Number(F.birthYear), F.turned16), alone = () => F.who === 'self' && young(), kid = () => SignupCore.given(F.child || ' ');
     const dots = () => gateTab(`Step ${F.step} of 5`, PLACES()[F.step - 1]), go1 = (id, on, text = 'Next') => el('button', { class: 'btn primary', type: 'button', id, onclick: on }, text, el('span', { class: 'arr' }, ' →'));
-    const next = () => { e.textContent = ''; F.step = F.back || F.step + 1; F.back = 0; draw(); }, back = () => { e.textContent = ''; F.step--; draw(); };   // F.back: the step from which the family was sent to the first one, only to confirm the address again
+    const next = () => { e.textContent = ''; F.step = F.back || F.step + 1; F.back = 0; draw(); }, back = () => { const pw = document.getElementById('suPw'); typed(F); if (pw) F.password = pw.value; e.textContent = ''; F.step--; draw(); };   // what was typed waits for the way forward (BACK-KEEP-01). F.back: the step from which the family was sent to the first one, only to confirm the address again
     let at = null, mine = 0;   // the step on the screen; the run of the quiz that this view has begun or taken over
     const open = lv => Core.subjectKeys(lv).filter(k => !Core.stageLocked(k));
     // the results that go with an account of this stage: of the stage before, or of this one (chosen after its own quiz); of both, the last quiz taken. F.quizAt: the stages asked, the last one at the end (PLACE-STAGE-02)
@@ -4625,12 +4638,13 @@
           card.append(el('div', { class: 'form gtwo' }, field('Learner’s full name', child, 'for the certificate'), field('Year of birth', by), field('School year', gr), box16, field('School', school, 'optional'), e),
             gateBar(null, go1('suNext2', () => {
               const name = child.value.trim().replace(/\s+/g, ' '), y = Number(by.value);
-              if (name.length < 2) { e.textContent = 'Please enter the learner’s full name.'; return; }
-              if (!y) { e.textContent = t2('Hãy chọn năm sinh.', 'Please choose the year of birth.'); return; }
-              if (!box16.hidden && !s16.value) { e.textContent = t2('Hãy cho biết đã đủ 16 tuổi chưa.', 'Please say whether the 16th birthday has passed.'); return; }
+              e.textContent = '';
+              if (name.length < 2) { wrong(child, 'Please enter the learner’s full name.'); return; }
+              if (!y) { wrong(by, t2('Hãy chọn năm sinh.', 'Please choose the year of birth.')); return; }
+              if (!box16.hidden && !s16.value) { wrong(s16, t2('Hãy cho biết đã đủ 16 tuổi chưa.', 'Please say whether the 16th birthday has passed.')); return; }
               const turned = box16.hidden ? null : s16.value === 'yes';
-              if (parent && !SignupCore.under16(y, turned)) { e.textContent = Family.say({ code: 'self_first' }); return; }
-              if (!gr.value) { e.textContent = 'Please choose the school year.'; return; }
+              if (parent && !SignupCore.under16(y, turned)) { wrong(box16.hidden ? by : s16, Family.say({ code: 'self_first' })); return; }
+              if (!gr.value) { wrong(gr, 'Please choose the school year.'); return; }
               if (F.child && F.child !== name && Number(F.birthYear) !== y) Object.assign(F, { quiz: null, quizAt: null, own: false, agree: null });   // the sign-up goes on for another child: the results, the stage and the permissions of the first one stay behind; a corrected name keeps them (PLACE-CHILD-02)
               Object.assign(F, { child: name, birthYear: y, turned16: turned, grade: gr.value, school: school.value.trim() });
               const [low, high] = SignupCore.stages(y), sug = (SCHOOL_YEARS.find(([n]) => n === gr.value) || [0, 0])[1] || SignupCore.usual(y);
@@ -4659,12 +4673,13 @@
             y ? null : field('A parent’s email', mum, 'optional, if you want reports sent'), e),
           gateBar(back, go1('suNext1', () => {
             const n = name.value.trim(), m = email.value.trim(), pe = y ? '' : mum.value.trim(), OK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (y && n.length < 2) { e.textContent = mine ? 'Please enter the name of your parent.' : 'Please enter your name.'; return; }
-            if (!OK.test(m)) { e.textContent = ERR.bad_email; return; }
-            if (pw.value.length < 8) { e.textContent = ERR.weak_password; return; }
-            if (pe && !OK.test(pe)) { e.textContent = 'That parent email does not look right – check it or leave it empty.'; return; }
-            if (pe && pe.toLowerCase() === m.toLowerCase()) { e.textContent = 'The parent email must be different from your own.'; return; }
-            Object.assign(F, { name: n, email: m, password: pw.value, parentEmail: pe }); e.textContent = '';
+            e.textContent = '';
+            if (y && n.length < 2) { wrong(name, mine ? 'Please enter the name of your parent.' : 'Please enter your name.'); return; }
+            if (!OK.test(m)) { wrong(email, ERR.bad_email); return; }
+            if (pw.value.length < 8) { wrong(pw, ERR.weak_password); return; }
+            if (pe && !OK.test(pe)) { wrong(mum, 'That parent email does not look right – check it or leave it empty.'); return; }
+            if (pe && pe.toLowerCase() === m.toLowerCase()) { wrong(mum, 'The parent email must be different from your own.'); return; }
+            Object.assign(F, { name: n, email: m, password: pw.value, parentEmail: pe });
             if (F.ticket && F.ticketFor === m && F.ticketUse === (mine ? 'child' : undefined)) { if (F.kids && !F.more) draw(); else next(); return; }
             Object.assign(F, { ticket: null, kids: null, more: false, asking: true }); draw(); })));
       } else if (F.step === 3) {
@@ -4746,7 +4761,7 @@
   function viewSignin() {
     const m = $main(); const e = errBox(); setTimeout(() => { UI.kicked = false; }, 0); /* the notice shows once */
     const email = el('input', { type: 'text', inputmode: 'email', id: 'siEmail', autocomplete: 'username', autocapitalize: 'none', spellcheck: 'false' }), pw = el('input', { type: 'password', id: 'siPw', autocomplete: 'current-password' });
-    const b = el('button', { class: 'btn primary', type: 'button', id: 'siBtn', onclick: async () => { e.textContent = ''; b.disabled = true; b.classList.add('busy');
+    const b = el('button', { class: 'btn primary', type: 'button', id: 'siBtn', onclick: async () => { e.textContent = ''; if (!email.value.trim()) return wrong(email, 'Please type your email or login name.'); if (!pw.value) return wrong(pw, 'Please type your password.'); b.disabled = true; b.classList.add('busy');
       try { await Backend.signIn({ email: email.value, password: pw.value }); await Core.boot(C); st = Core.cur(); go('home'); } catch (x) { e.textContent = errText(x); b.disabled = false; b.classList.remove('busy'); } } }, 'Log in');
     pw.addEventListener('keydown', ev => { if (ev.key === 'Enter') b.click(); });
     const G = gateShell(el('section', { class: 'card authcard', id: 'loginCard' }, el('h1', {}, 'Log in'),
@@ -4763,7 +4778,7 @@
     const enter = (inp, b) => inp.addEventListener('keydown', ev => { if (ev.key === 'Enter') b.click(); });
     function address(note) {
       const e = errBox(), inp = el('input', { type: 'text', inputmode: 'email', id: 'fpEmail', autocomplete: 'username', autocapitalize: 'none', spellcheck: 'false', value: F.email || '' }), b = el('button', { class: 'btn primary', type: 'button', id: 'fpSend' }, 'Send me a code');
-      b.onclick = () => { const v = inp.value.trim().toLowerCase(); if (!/^([^\s@]+@[^\s@]+\.[^\s@]{2,}|[a-z0-9.]{3,24})$/.test(v)) { e.textContent = /^[a-z0-9._-]+@[a-z0-9]{3,20}$/i.test(v) ? 'This is a school login. Ask your teacher for a new password.' : ERR.bad_email; return; } F.email = v; F.login = null; digits(); }; enter(inp, b);
+      b.onclick = () => { const v = inp.value.trim().toLowerCase(); if (!/^([^\s@]+@[^\s@]+\.[^\s@]{2,}|[a-z0-9.]{3,24})$/.test(v)) { wrong(inp, /^[a-z0-9._-]+@[a-z0-9]{3,20}$/i.test(v) ? 'This is a school login. Ask your teacher for a new password.' : ERR.bad_email); return; } F.email = v; F.login = null; digits(); }; enter(inp, b);
       step('Forgotten your password?', 'Type the email address or the login name of your account. We send six digits by email, and you choose a new password.', note, el('div', { class: 'form' }, field('Email or login name', inp), e, b),
         el('p', { class: 'muted authlead' }, 'A student of a school: ask your teacher for a new password.'), el('p', { class: 'authalt' }, el('a', { href: '#signin' }, 'Back to log in')));
     }
@@ -4777,7 +4792,7 @@
     }
     function fresh() {
       const e = errBox(), inp = el('input', { type: 'password', id: 'fpPw', autocomplete: 'new-password' }), b = el('button', { class: 'btn primary', type: 'button', id: 'fpSave' }, 'Save and log in');
-      b.onclick = press(b, e, async () => { if (inp.value.length < 8) throw { code: 'weak_password' }; if (F.saved !== inp.value) { await Backend.resetSave({ email: F.email, ticket: F.ticket, password: inp.value, login: F.login || undefined }); F.saved = inp.value; } await Backend.signIn({ email: F.login || F.email, password: inp.value }); await Core.boot(C); st = Core.cur(); toast('Your new password is saved.'); go('home'); }); enter(inp, b);
+      const save = press(b, e, async () => { if (F.saved !== inp.value) { await Backend.resetSave({ email: F.email, ticket: F.ticket, password: inp.value, login: F.login || undefined }); F.saved = inp.value; } await Backend.signIn({ email: F.login || F.email, password: inp.value }); await Core.boot(C); st = Core.cur(); toast('Your new password is saved.'); go('home'); }); b.onclick = () => (inp.value.length < 8 ? wrong(inp, ERR.weak_password) : save()); enter(inp, b);
       step('Choose a new password', 'Every device that was logged in with the old password is logged out.', el('div', { class: 'form' }, el('input', { type: 'text', autocomplete: 'username', value: F.email, hidden: true }), eyeField('New password', inp, 'At least 8 characters.'), e, b));
       inp.focus({ preventScroll: true });
     }
@@ -4793,15 +4808,17 @@
     const school = el('input', { type: 'text', id: 'setSchool', value: l.school_other || '', maxlength: 120, placeholder: 'Type the name of your school' });
     const save = el('button', { class: 'btn primary', type: 'button', id: 'setSave', onclick: async () => {
       e.textContent = ''; msg.textContent = '';
-      if (nick.value.trim().length < 2) { e.textContent = ERR.bad_nickname; return; }
+      if (nick.value.trim().length < 2) { wrong(nick, ERR.bad_nickname); return; }
+      save.disabled = true;
       try { await Backend.updateLearner(l.id, { nickname: nick.value.trim(), certificate_name: full.value.trim() || null, grade: gr.value || null, school_id: null, school_other: school.value.trim() || null });
         await Core.refreshAccount(); const nl = Core.S.learners.find(x => x.id === l.id); if (nl) { st.learner = nl; st.alias = nl.nickname; st.name = nl.certificate_name || nl.nickname; } QE.setTxt(msg, 'Saved ✓'); } catch (x) { e.textContent = errText(x); }
+      save.disabled = false;
     } }, 'Save changes');
     const lb = el('input', { type: 'checkbox', id: 'setBoard' }); lb.checked = !!l.leaderboard_opt_in;
     // a child's own switch: it works once the parent has allowed the nickname to be seen (Family.choicesCard)
     const board = async on => { try { await Backend.setChoice(l.id, l.consent_status === 'not_required' && !Family.needsParent() ? 'leaderboard' : 'child_board', on); await Core.refreshChoices(); await Core.refreshAccount(); st.learner = Core.S.learners.find(x => x.id === l.id); } catch (x) { lb.checked = !on; toast(Family.say(x)); } };
     lb.disabled = !lb.checked && !Core.may('leaderboard') && !(l.consent_status === 'not_required' && !Family.needsParent() && !l.org_id);
-    lb.onchange = () => { if (lb.checked) modal('Show me on the leaderboard?', 'Your nickname and ranking score will be visible to other Camday learners. Nothing else is shown. You can switch this off at any time.', [{ t: 'Keep me hidden', cls: 'ghost', on: () => { lb.checked = false; } }, { t: 'Show my nickname', cls: 'primary', on: () => board(true) }]); else board(false); };
+    lb.onchange = () => { if (lb.checked) modal('Show me on the leaderboard?', 'Your nickname and ranking score will be visible to other Camday learners. Nothing else is shown. You can switch this off at any time.', [{ t: 'Keep me hidden', cls: 'ghost' }, { t: 'Show my nickname', cls: 'primary', on: () => board(true) }], () => { lb.checked = !!(Core.S.learners.find(x => x.id === l.id) || {}).leaderboard_opt_in; }); else board(false); };
     pageHero('Settings', `Signed in as ${Core.S.me.user.login}`);
     m.append(el('div', { class: 'setgrid' }, ...[
       el('section', { class: 'card' }, el('h2', {}, 'Profile'), el('div', { class: 'form two' }, field('Nickname', nick, LEADERBOARD ? 'Shown in the app and, if you switch it on, on the leaderboard.' : 'Shown in the app.'), field('Full name for the certificate', full), field('School year', gr), field('Your school', school)), el('div', { class: 'btnrow' }, save, msg), e,
@@ -4881,7 +4898,8 @@
     const msg = el('textarea', { rows: 5, id: 'helpMsg' });
     pageHero('How can we help?');
     m.append(el('div', { class: 'helpgrid' }, faq(), el('section', { class: 'card' }, el('h2', {}, 'Contact us'),
-        Core.S.me ? el('div', { class: 'form' }, field('Topic', kind), field('Message', msg), e, el('button', { class: 'btn primary', type: 'button', id: 'helpSend', onclick: async () => { try { const r = await Backend.report({ kind: kind.value, message: msg.value.trim() }); msg.value = ''; ok.textContent = 'Thanks – we have your message and will reply by email.'; Family.receipt(r, kind.value); } catch (x) { e.textContent = errText(x); } } }, 'Send'), ok)
+        Core.S.me ? el('div', { class: 'form' }, field('Topic', kind), field('Message', msg), e, el('button', { class: 'btn primary', type: 'button', id: 'helpSend', onclick: async ev => { const b = ev.currentTarget; e.textContent = ok.textContent = ''; if (msg.value.trim().length < 3) return wrong(msg, ERR.message); b.disabled = true;
+          try { const r = await Backend.report({ kind: kind.value, message: msg.value.trim() }); msg.value = ''; ok.textContent = 'Thanks – we have your message and will reply by email.'; Family.receipt(r, kind.value); } catch (x) { e.textContent = errText(x); } b.disabled = false; } }, 'Send'), ok)
           : el('p', {}, 'Email ', el('b', {}, ((window.ATOMIC_CONFIG || {}).supportEmail) || 'support@example.com'), ' or ', el('a', { href: '#signin' }, 'sign in'), ' to send a message from here.'),
         el('p', { class: 'muted' }, 'Hotline: ', el('a', { href: 'tel:0333373106' }, '0333 373 106'), ' · ', el('a', { href: '#contact' }, 'All contact details'), ' · ', el('a', { href: '#refund' }, 'Refund and after-sales policy')))));
   }
@@ -4894,13 +4912,16 @@
 
   /* ---------- certificate verification (public) ---------- */
   function viewVerify() {
-    const m = $main(); const code = el('input', { type: 'text', id: 'vfCode', placeholder: 'AE-S7-2026-XXXXXXXX' }); const out = el('div', { 'aria-live': 'polite' });
-    m.append(band({ title: 'Verify a certificate', sub: 'Enter the code printed on a Camday certificate.' }), narrow(el('div', { class: 'form' }, field('Certificate code', code),
-      el('button', { class: 'btn primary', type: 'button', id: 'vfBtn', onclick: async () => { const r = await Backend.verifyCertificate(code.value); out.innerHTML = ''; out.append(r ? el('div', { class: 'banner ok' }, `✓ Genuine: ${r.name_on_certificate} completed the Camday course for Cambridge ${Core.stageLabel(r.stage)} on ${String(r.issued_at).slice(0, 10)}.`) : el('div', { class: 'banner adv' }, 'No certificate has this code.')); } }, 'Check'), out)));
+    const m = $main(); const code = el('input', { type: 'text', id: 'vfCode', placeholder: 'AE-S7-2026-XXXXXXXX', 'aria-describedby': 'vfErr' }); const out = el('div', { 'aria-live': 'polite' }), miss = el('small', { class: 'err', id: 'vfErr', role: 'alert' });
+    const check = async ev => { ev.preventDefault(); const c = code.value.trim(); out.innerHTML = ''; miss.textContent = c ? '' : 'Enter the code printed on a Camday certificate.'; code.setAttribute('aria-invalid', String(!c)); if (!c) { code.focus(); return; }
+      let r; try { r = await Backend.verifyCertificate(c); } catch (e) { miss.textContent = 'Check the internet, then try again.'; return; }
+      out.append(r ? el('div', { class: 'banner ok' }, `✓ Genuine: ${r.name_on_certificate} completed the Camday course for Cambridge ${Core.stageLabel(r.stage)} on ${String(r.issued_at).slice(0, 10)}.`) : el('div', { class: 'banner adv' }, 'No certificate has this code.')); };
+    m.append(band({ title: 'Verify a certificate', sub: 'Enter the code printed on a Camday certificate.' }), narrow(el('form', { class: 'form', novalidate: true, onsubmit: check }, el('div', {}, field('Certificate code', code), miss),
+      el('button', { class: 'btn primary', type: 'submit', id: 'vfBtn' }, 'Check'), out)));
   }
 
   /* ---------- the family: permissions, codes, contracts and the policy pages (web/family.js, texts in web/legal) ---------- */
-  const Family = window.AtomicFamily({ gateShell, LANG, modal, toast, errText: e => errText(e), field, errBox, $main, render: () => render(), go, vnd: n => vnd(n),
+  const Family = window.AtomicFamily({ gateShell, LANG, modal, toast, errText: e => errText(e), field, errBox, wrong, $main, render: () => render(), go, vnd: n => vnd(n),
     courseNames: (ks, vi = LANG === 'vi') => `${ks.map(k => (vi ? ['Khoa học', 'Toán', 'Tiếng Anh'] : ['Science', 'Mathematics', 'English'])[Math.floor(k / 10)]).join(', ')} Stage ${Core.levelOf(ks[0])}`, deleteFlow: () => deleteAccountFlow() });
   const legalView = k => () => Family.legalPage(k);
 
@@ -4909,20 +4930,22 @@
     const m = $main(); const role = Core.S.me && Core.S.me.profile.role;
     if (!['marker', 'admin'].includes(role)) { m.append(narrow(el('h1', {}, 'Staff area'), el('p', {}, 'This area is for Camday markers and administrators.'), Backend.demo ? el('button', { class: 'btn small', type: 'button', id: 'becomeStaff', onclick: () => { Backend.demo.setRole('admin'); Core.refreshAccount().then(render); } }, 'Preview: make this account an administrator') : null)); return; }
     const tab = UI.staffTab === 'papers' && !PP ? 'marking' : UI.staffTab || 'marking';
-    m.append(el('h1', { style: 'margin:0' }, 'Staff'), el('div', { class: 'btnrow', role: 'tablist' }, ...[['marking', 'Marking queue'], ...(PP ? [['papers', 'Past papers']] : []), ['reports', 'Question reports'], ['items', 'Question statistics']].map(([k, t]) => el('button', { class: 'chip' + (tab === k ? ' on' : ''), type: 'button', role: 'tab', onclick: () => { UI.staffTab = k; render(); } }, t))));
+    m.append(el('h1', { style: 'margin:0' }, 'Staff'), el('div', { class: 'btnrow', role: 'tablist' }, ...[['marking', 'Marking queue'], ...(PP ? [['papers', 'Past papers']] : []), ['reports', 'Question reports'], ['items', 'Question statistics']].map(([k, t]) => el('button', { class: 'chip' + (tab === k ? ' on' : ''), type: 'button', role: 'tab', 'aria-selected': String(tab === k), onclick: () => { UI.staffTab = k; render(); } }, t))));
     if (tab === 'papers' && PP) { await PP.staffTab(m); return; }
     if (tab === 'marking') {
-      const q = await Backend.markingQueue();
+      const q = await Backend.markingQueue(), by = Core.S.me.user.id, M = UI.marks = UI.marks && UI.marks.by === by ? UI.marks : { by };   // marks that are typed and not saved stay when the tab, the page or another paper comes between, for this marker only (MARK-DRAFT-01)
       if (!q.length) { m.append(el('p', { class: 'muted', id: 'noPending' }, 'Nothing is waiting to be marked.')); return; }
-      q.forEach(a => { const inputs = {};
+      q.forEach(a => { const inputs = [], D = M[a.attemptId] = M[a.attemptId] || {}, e = errBox();
         const box = el('section', { class: 'card' }, el('h3', {}, `${a.learner} · Paper ${a.form} · attempt ${a.n}`), el('small', { class: 'muted' }, 'Submitted ' + new Date(a.submitted).toLocaleString('en-GB')));
-        a.items.forEach(it => { const inp = el('input', { type: 'number', min: 0, max: it.max, step: 0.5, class: 'numin s', value: it.suggest }); inputs[it.id] = inp;
-          box.append(el('div', { class: 'sol' }, el('p', {}, el('b', {}, it.prompt)), el('blockquote', {}, it.answer || '(left blank)'), el('ul', {}, ...it.rubric.map(r => el('li', {}, r))), el('p', { class: 'muted' }, 'Model: ' + it.model), it.ai ? el('p', { class: 'muted' }, `AI check (${Math.round((it.ai.confidence || 0) * 100)}% sure): points ${it.ai.points.map((x, i) => (x ? '✓' : '✗') + (i + 1)).join(' ')}${it.ai.feedback ? ' — ' + it.ai.feedback : ''}`) : '', el('label', {}, `Mark (0–${it.max}; suggested${it.ai ? ' by the AI check' : ' from key words'}): `, inp))); });
-        box.append(el('button', { class: 'btn primary small', type: 'button', onclick: async () => { const g = {}; for (const k in inputs) g[k] = Number(inputs[k].value); await Backend.markAttempt(a.attemptId, g); toast('Mark saved'); render(); } }, 'Save final mark'));
+        a.items.forEach(it => { const inp = el('input', { type: 'number', id: `mark-${a.attemptId}-${it.id}`, min: 0, max: it.max, step: 0.5, class: 'numin s', placeholder: '–', value: it.id in D ? D[it.id] : it.suggest, oninput: () => { D[it.id] = inp.value; } }); inputs.push([it, inp]);
+          box.append(el('div', { class: 'sol' }, el('p', {}, el('b', {}, it.prompt)), el('blockquote', {}, it.answer || '(left blank)'), el('ul', {}, ...it.rubric.map(r => el('li', {}, r))), el('p', { class: 'muted' }, 'Model: ' + it.model), it.ai ? el('p', { class: 'muted' }, `AI check (${Math.round((it.ai.confidence || 0) * 100)}% sure): points ${it.ai.points.map((x, i) => (x ? '✓' : '✗') + (i + 1)).join(' ')}${it.ai.feedback ? ' — ' + it.ai.feedback : ''}`) : '', el('label', {}, `Mark (0–${it.max}${it.suggest == null ? '' : it.ai ? '; suggested by the AI check' : '; suggested from key words'}): `, inp))); });
+        box.append(e, el('button', { class: 'btn primary small', type: 'button', 'data-mark': a.attemptId, onclick: async ev => { const b = ev.currentTarget, open = inputs.find(x => !x[1].value || !x[1].validity.valid); e.textContent = '';
+          if (open) return wrong(open[1], `Give a mark from 0 to ${open[0].max}, in whole or half marks.`);   // an empty box was saved as 0 (MARK-EMPTY-01)
+          b.disabled = true; try { await Backend.markAttempt(a.attemptId, Object.fromEntries(inputs.map(([it, i]) => [it.id, Number(i.value)]))); delete M[a.attemptId]; toast('Mark saved'); render(); } catch (x) { b.disabled = false; e.textContent = errText(x); } } }, 'Save the final marks and tell the learner'));
         m.append(box); });
     } else if (tab === 'reports') {
       const r = await Backend.reports();
-      m.append(el('div', { class: 'card lbtable' }, ...(r.length ? r.map(x => el('div', { class: 'lbrow', style: 'grid-template-columns:110px 1fr 2.4fr 120px' }, el('code', {}, x.question_id || x.kind), el('span', { class: 'tag' }, x.kind.replace('_', ' ')), el('span', {}, x.message), el('span', {}, x.status === 'open' ? el('button', { class: 'btn small', type: 'button', onclick: async () => { await Backend.setReportStatus(x.id, 'fixed'); render(); } }, 'Mark fixed') : el('span', { class: 'status done' }, x.status)))) : [el('p', { class: 'muted', style: 'padding:16px 24px' }, 'No reports.')])));
+      m.append(el('div', { class: 'card lbtable' }, ...(r.length ? r.map(x => el('div', { class: 'lbrow strep' }, el('code', {}, x.question_id || x.kind), el('span', { class: 'tag' }, x.kind.replace('_', ' ')), el('span', {}, x.message), el('span', {}, x.status === 'open' ? el('button', { class: 'btn small', type: 'button', onclick: async ev => { ev.currentTarget.disabled = true; try { await Backend.setReportStatus(x.id, 'fixed'); } catch (e) { toast(errText(e)); } stay(); } }, 'Mark fixed') : el('span', { class: 'status done' }, x.status)))) : [el('p', { class: 'muted', style: 'padding:16px 24px' }, 'No reports.')])));
     } else {
       const s = await Backend.itemStats(Core.UNIT);
       m.append(el('p', { class: 'muted' }, 'First-try correct rate from learners’ answers. Below 30% may be too hard or wrongly keyed; above 95% may be too easy.'),
@@ -4935,8 +4958,10 @@
   const TOC_ROUTES = r => r.startsWith('v-') || r.startsWith('gr-') || r.startsWith('rd-') || r.startsWith('sp-') || r.startsWith('ex-') || r.startsWith('ws-') || r.startsWith('lab-') || /^u-\d+$/.test(r) || ['map', 'xp', 'result', 'remedial', 'topic', 'drill', 'cert', 'unit', 'words'].includes(r);
   const PUBLIC = { schools: () => School && School.forSchools(), news: viewNews, home: () => viewHome(), welcome: () => Home.view(), signin: viewSignin, signup: viewSignup, forgot: viewForgot, pricing: viewPricing, help: viewHelp, privacy: legalView('privacy'), 'privacy-kids': legalView('kids'), terms: legalView('terms'), payment: legalView('payment'), refund: legalView('refund'), contact: legalView('contact'), cookies: legalView('cookies'), verify: viewVerify, challenge: viewChallenge, games: viewGames };
   const PUBLIC_ALWAYS = Object.fromEntries(['schools', 'news', 'welcome', 'pricing', 'help', 'privacy', 'privacy-kids', 'terms', 'payment', 'refund', 'contact', 'cookies', 'verify'].map(k => [k, 1]));
-  const viewAdmin = window.AtomicAdmin ? window.AtomicAdmin({ modal, toast, errText: e => errText(e), $main, render: () => render() }) : null;
-  const School = window.AtomicSchool ? window.AtomicSchool({ modal, toast, errText: e => errText(e), $main, render: () => render(), band, fold }) : null;   // web/school.js
+  // drawn again after one of its rows has changed: the same place, and the focus back in that row (ROW-STAY-01)
+  const stay = async sel => { const y = scrollY; await render(); scrollTo(0, y); const b = sel && !document.querySelector('.modal-bg') && document.querySelector(sel); if (b) b.focus({ preventScroll: true }); };
+  const viewAdmin = window.AtomicAdmin ? window.AtomicAdmin({ modal, toast, errText: e => errText(e), wrong, $main, render: () => render(), stay }) : null;
+  const School = window.AtomicSchool ? window.AtomicSchool({ modal, toast, errText: e => errText(e), wrong, $main, render: () => render(), stay, band, fold, printQ }) : null;   // web/school.js
   window.CamdaySchool = School;   // the admin console's Schools tab
   const PAPERS_ON = false;   // past papers paused (10 Dec 2026): tab and #pp-/#ppm- pages hidden; code, tables and files kept
   const PP = PAPERS_ON && window.AtomicPapers ? window.AtomicPapers({ modal, toast, errText: e => errText(e), $main, render: () => render(), go }) : null;

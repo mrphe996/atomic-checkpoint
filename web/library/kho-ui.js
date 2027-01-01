@@ -2,13 +2,13 @@
    Uses the helpers app.js passes in (h, fold, M). Only the previews on the current page are drawn. */
 window.KhoUI = (function () {
   let U; const st = { q: '', subject: '', stage: '', fam: '', kind: '', status: 'counted', page: 0 }, cache = {};
-  const load = async id => cache[id] = cache[id] || await (await fetch(`kho/${id}.json`, { cache: 'no-store' })).json();
+  const load = async id => cache[id] = cache[id] || await U.get(`kho/${id}.json`);
   const KIND_VI = { input: 'nhập đáp án', tap: 'chọn trong tranh', choice: 'chọn đáp án', order: 'sắp xếp trình tự', 'drag-level': 'kéo mực nước', 'drag-point': 'kéo điểm', 'drag-shape': 'kéo hình', 'drag-marker': 'kéo vạch đo', 'tap-tick': 'chạm vạch' };
   const kinds = f => f.interact ? [f.interact.kind, f.interact.also].filter(Boolean) : [];
 
   async function store(H) {
     U = H; const { h, M } = U; M.innerHTML = '';
-    const S = await (await fetch('kho/summary.json', { cache: 'no-store' })).json(), F = Object.values(CamKho.FAM);
+    const S = await U.get('kho/summary.json'), F = Object.values(CamKho.FAM);
     const tile = (label, n, act) => h('button', { class: 'stat' + (act ? '' : ' plain'), onclick: act || null }, h('b', {}, (n || 0).toLocaleString('vi-VN')), h('span', {}, label));
     const go = (patch) => () => { Object.assign(st, patch, { page: 0 }); draw(); };
     M.append(h('h1', {}, 'Kho hình CamDay'),
@@ -22,16 +22,17 @@ window.KhoUI = (function () {
       sel('subject', 'Môn', [['Maths', 'Maths'], ['Science', 'Science'], ['ESL', 'ESL']]), sel('stage', 'Stage', [...Array(9)].map((_, i) => [String(i + 1), 'Stage ' + (i + 1)])),
       sel('fam', 'Nhóm hình', F.filter(f => f.kind !== 'asset').map(f => [f.id, f.title.vi])), sel('kind', 'Dạng tương tác', Object.entries(KIND_VI)),
       h('label', {}, 'Trạng thái', h('select', { onchange: e => { st.status = e.target.value; st.page = 0; draw(); } }, ...[['counted', 'Đã render, được tính'], ['dupes', 'Trùng, bị loại'], ['failed', 'Lỗi render'], ['approved', 'Đã duyệt học thuật']].map(([v, t]) => h('option', { value: v, selected: st.status === v }, t)))));
-    draw();
+    await draw();
   }
   const $ = s => document.querySelector(s);
   async function draw() {
-    const { h, fold } = U, T = $('#kt'); if (!T) return; T.innerHTML = 'Đang tải…';
+    const { h, fold } = U, T = $('#kt'), my = st.turn = (st.turn || 0) + 1; if (!T) return; T.innerHTML = 'Đang tải…';
     const q = fold(st.q).split(/\s+/).filter(Boolean), F = Object.values(CamKho.FAM).filter(f => f.kind !== 'asset' && (!st.subject || f.subject === st.subject) && (!st.stage || f.stages.includes(+st.stage)) && (!st.fam || f.id === st.fam) && (!st.kind || kinds(f).includes(st.kind)));
     const rows = [];
     for (const f of F) { const famText = fold([f.id, f.title.en, f.title.vi, f.topic, f.context.en, f.context.vi, f.action.en, f.action.vi].join(' ')); const K = await load(f.id), all = CamKho.list(f.id);
       const idx = st.status === 'dupes' ? K.dupes.map(d => d[0]) : st.status === 'failed' ? K.bad.map(d => d[0]) : st.status === 'approved' ? [] : K.hash.map((x, i) => x ? i : -1).filter(i => i >= 0);
       for (const i of idx) { if (q.length && !q.every(w => famText.includes(w) || fold(f.purpose(all[i])).includes(w))) continue; rows.push([f, i]); } }
+    if (my !== st.turn) return;   // the filter was changed while the families were on the way: the newer list stands
     const N = 24, pages = Math.max(1, Math.ceil(rows.length / N)), P = Math.min(st.page, pages - 1); T.innerHTML = '';
     T.append(h('p', {}, `${rows.length.toLocaleString('vi-VN')} biến thể`));
     const g = h('div', { class: 'kgrid' }); T.append(g);
@@ -63,14 +64,14 @@ window.KhoUI = (function () {
   /* Hình rời: describe in words (Vietnamese or English) and see every CamDay drawing that fits, or pick each part */
   const ast = { q: '', sel: {}, page: 0, lang: 'vi' };
   async function assets(H) {
-    U = H; const { h, M, fold } = U; M.innerHTML = ''; const f = CamKho.FAM[ast.fam || 'r-person'], S = await (await fetch('kho/summary.json', { cache: 'no-store' })).json(), K = await load(f.id).catch(() => ({ dupes: [], bad: [] })), dup = new Set(K.dupes.map(d => d[0])), bad = new Set(K.bad.map(d => d[0]));
+    U = H; const { h, M, fold } = U; M.innerHTML = ''; const f = CamKho.FAM[ast.fam || 'r-person'], S = await U.get('kho/summary.json'), K = await load(f.id).catch(() => ({ dupes: [], bad: [] })), dup = new Set(K.dupes.map(d => d[0])), bad = new Set(K.bad.map(d => d[0]));
     const fam = S.families[f.id] || {};
     M.append(h('h1', {}, 'Hình rời'), h('p', { class: 'muted' }, 'Mỗi hình là một bản vẽ CamDay riêng, gọi được bằng lời tả. Gõ mô tả (tiếng Việt hoặc tiếng Anh), ví dụ: “bé gái tóc dài màu đỏ đang vẫy tay, đeo kính” hoặc “a sad grandpa reading a book”.'),
       h('div', { class: 'stats' }, h('div', { class: 'stat' }, h('b', {}, (S.assets || 0).toLocaleString('vi-VN')), h('span', {}, 'hình rời đã render')), h('div', { class: 'stat' }, h('b', {}, (fam.dupes || 0).toLocaleString('vi-VN')), h('span', {}, 'trùng bị loại')),
         h('div', { class: 'stat' }, h('b', {}, Art.names().length), h('span', {}, 'hình vẽ tay')), h('div', { class: 'stat goal' }, h('b', {}, `${Math.round(100 * (S.assets || 0) / 500000)}%`), h('span', {}, 'của mốc 500.000'))),
-      h('div', { class: 'seg', role: 'group', 'aria-label': 'Loại hình rời' }, ...[['r-person', 'Người'], ['r-animal', 'Con vật'], ['r-object', 'Đồ vật'], ['b-place', 'Bối cảnh']].map(([id, t]) => h('button', { 'aria-pressed': String(id === f.id), onclick: () => { ast.fam = id; ast.q = ''; ast.page = 0; assets(H); } }, t))),
+      h('div', { class: 'seg', role: 'group', 'aria-label': 'Loại hình rời' }, ...[['r-person', 'Người'], ['r-animal', 'Con vật'], ['r-object', 'Đồ vật'], ['b-place', 'Bối cảnh']].map(([id, t]) => h('button', { 'aria-pressed': String(id === f.id), onclick: () => { ast.fam = id; ast.q = ''; ast.sel = {}; ast.page = 0; H.again(); assets(H); } }, t))),
       h('div', { class: 'filters' }, h('input', { type: 'search', value: ast.q, placeholder: 'Tả hình cần tìm…', 'aria-label': 'Tả hình cần tìm', oninput: e => { ast.q = e.target.value; ast.page = 0; parse(); clearTimeout(ast.t); ast.t = setTimeout(draw, 200); } }),
-        h('label', {}, 'Ngôn ngữ mô tả', h('select', { onchange: e => { ast.lang = e.target.value; draw(); } }, h('option', { value: 'vi' }, 'Tiếng Việt'), h('option', { value: 'en' }, 'English')))),
+        h('label', {}, 'Ngôn ngữ mô tả', h('select', { onchange: e => { ast.lang = e.target.value; draw(); } }, h('option', { value: 'vi' }, 'Tiếng Việt'), h('option', { value: 'en', selected: ast.lang === 'en' }, 'English')))),
       h('div', { class: 'filters', id: 'facets' }), h('div', { id: 'ag' }), h('h2', {}, 'Hình vẽ tay'), h('div', { class: 'filters' }, h('input', { type: 'search', id: 'artq', placeholder: 'Tìm hình vẽ tay bằng từ tiếng Anh: lighthouse, football, friend…', 'aria-label': 'Tìm hình vẽ tay', oninput: () => drawArts() })), h('p', { class: 'muted', id: 'artn' }), h('div', { class: 'agrid', id: 'arts' }));
     // a description fixes the parts it names; a part named twice (e.g. two colours) keeps both
     function parse() { if (!f.dims) return; const q = ' ' + fold(ast.q) + ' '; ast.sel = {};
@@ -97,11 +98,11 @@ window.KhoUI = (function () {
         c.append(h('div', { class: 'meta' }, h('span', {}, f.describe(p, ast.lang)), h('code', {}, CamKho.vid(f, p)), dup.has(i) ? h('i', { class: 'badge st-fix' }, 'trùng, không tính') : bad.has(i) ? h('i', { class: 'badge st-fix' }, 'lỗi') : '')); grid.append(c); }
       G.append(h('div', { class: 'ctrl' }, h('button', { disabled: P === 0, onclick: () => { ast.page = P - 1; draw(); } }, 'Trang trước'), h('span', {}, `Trang ${P + 1} / ${pages.toLocaleString('vi-VN')}`), h('button', { disabled: P >= pages - 1, onclick: () => { ast.page = P + 1; draw(); } }, 'Trang sau'))); }
     // hand drawings: found by name or by any English word they are used for (catalog.json, written by tools/build-library.mjs)
-    const KEY = Object.fromEntries((await (await fetch('catalog.json')).json()).assets.map(x => [x.name, x.keywords.join(' ')]));
+    const KEY = Object.fromEntries((await U.get('catalog.json', {})).assets.map(x => [x.name, x.keywords.join(' ')]));
     function drawArts() { const q = fold($('#artq').value).trim(), L = Art.names().filter(n => !q || n.includes(q.replace(/ /g, '')) || (' ' + (KEY[n] || '')).includes(' ' + q)), A = $('#arts'); A.innerHTML = ''; $('#artn').textContent = `${L.length.toLocaleString('vi-VN')} hình`;
       L.forEach(n => { const c = h('figure', {}, h('div', { class: 'pic' }), h('figcaption', {}, h('code', {}, n))); c.firstChild.innerHTML = Art.svg(n, 120); A.append(c); }); }
     drawArts();
-    parse(); draw();
+    facets(); draw();
   }
 
 
@@ -119,7 +120,7 @@ window.KhoUI = (function () {
   }
   async function terms(H) {
     U = H; const { h, M, fold } = U; M.innerHTML = '';
-    const T = await (await fetch('terms.json', { cache: 'no-store' })).json(); T.forEach(t => { t.m = termMatch(t); });
+    const T = await U.get('terms.json'); T.forEach(t => { t.m = termMatch(t); });
     const done = T.filter(t => t.m).length, byStage = [...Array(9)].map((_, i) => { const s = T.filter(t => t.stage === i + 1); return [s.length, s.filter(t => t.m).length]; });
     M.append(h('h1', {}, 'Hình minh hoạ thuật ngữ'), h('p', { class: 'muted' }, 'Mỗi từ vựng ESL trong bài, nghĩa của nó, hình đang dùng (lấy sẵn) và hình CamDay thay thế. Từ chưa có hình là một yêu cầu vẽ mới – hệ thống không tự lấy emoji hay ảnh ngoài để lấp chỗ trống.'),
       h('div', { class: 'stats' }, h('div', { class: 'stat' }, h('b', {}, T.length.toLocaleString('vi-VN')), h('span', {}, 'từ trong bài (theo bài)')), h('button', { class: 'stat', onclick: () => { tst.status = 'ok'; tst.page = 0; draw(); } }, h('b', {}, done.toLocaleString('vi-VN')), h('span', {}, 'đã có hình CamDay')),
@@ -127,7 +128,7 @@ window.KhoUI = (function () {
         ...byStage.map(([n, d], i) => h('button', { class: 'stat', onclick: () => { tst.stage = String(i + 1); tst.page = 0; draw(); } }, h('b', {}, `${d}/${n}`), h('span', {}, `Stage ${i + 1}`)))),
       h('div', { class: 'filters', id: 'tf' }), h('div', { id: 'tt' }));
     const tf = $('#tf');
-    tf.append(h('input', { type: 'search', placeholder: 'Tìm từ hoặc nghĩa…', 'aria-label': 'Tìm từ', oninput: e => { tst.q = e.target.value; tst.page = 0; draw(); } }),
+    tf.append(h('input', { type: 'search', value: tst.q, placeholder: 'Tìm từ hoặc nghĩa…', 'aria-label': 'Tìm từ', oninput: e => { tst.q = e.target.value; tst.page = 0; draw(); } }),
       h('label', {}, 'Stage', h('select', { id: 'tstage', onchange: e => { tst.stage = e.target.value; tst.page = 0; draw(); } }, h('option', { value: '' }, 'Tất cả'), ...[...Array(9)].map((_, i) => h('option', { value: String(i + 1) }, 'Stage ' + (i + 1))))),
       h('label', {}, 'Trạng thái', h('select', { id: 'tstat', onchange: e => { tst.status = e.target.value; tst.page = 0; draw(); } }, h('option', { value: '' }, 'Tất cả'), h('option', { value: 'ok' }, 'Đã có hình CamDay'), h('option', { value: 'req' }, 'Yêu cầu vẽ mới'))));
     function draw() { $('#tstage').value = tst.stage; $('#tstat').value = tst.status; const q = fold(tst.q);
@@ -195,8 +196,8 @@ window.KhoUI = (function () {
   const qst = { course: '17', unit: '', kind: '', q: '', page: 0 };
   async function qfigs(H, course) {
     U = H; const { h, M, fold } = U; M.innerHTML = ''; if (course) qst.course = course;
-    const IX = await (await fetch('qfigs/index.json', { cache: 'no-store' })).json();
-    const D = cache['qf' + qst.course] = cache['qf' + qst.course] || await (await fetch(`qfigs/stage${qst.course}.json`, { cache: 'no-store' })).json();
+    const IX = await U.get('qfigs/index.json');
+    const D = cache['qf' + qst.course] = cache['qf' + qst.course] || await U.get(`qfigs/stage${qst.course}.json`);
     const P = D.pictures, kinds = [...new Set(P.map(p => p.kind))].sort(), units = [...new Set(P.map(p => p.unit))].sort((a, b) => a - b);
     const draw = () => { const q = fold(qst.q), L = P.filter(p => (!qst.unit || p.unit === +qst.unit) && (!qst.kind || p.kind === qst.kind) && (!q || fold(p.description + ' ' + p.topic + ' ' + p.id + ' ' + p.usedBy.map(u => u.q).join(' ')).includes(q)));
       const pages = Math.max(1, Math.ceil(L.length / 48)); qst.page = Math.min(qst.page, pages - 1); grid.innerHTML = '';

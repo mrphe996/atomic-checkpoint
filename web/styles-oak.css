@@ -252,7 +252,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .chips .chip.used{opacity:.45;border-style:dashed}
 .selgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;font-size:14px}
 .selgrid select{width:100%;margin-top:2px}
-input[type=text],input[type=password],input[type=number],select,textarea{border:1.5px solid var(--l-575757,#575757);border-radius:6px;padding:10px 14px;min-height:48px;background:var(--b-FFFFFF,#FFFFFF)}
+input[type=text],input[type=password],input[type=number],input[type=date],input:not([type]),select,textarea{border:1.5px solid var(--l-575757,#575757);border-radius:6px;padding:10px 14px;min-height:48px;background:var(--b-FFFFFF,#FFFFFF)}
 textarea{width:100%;resize:vertical}
 .numrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
 .numin{width:160px}.numin.s{width:84px}
@@ -263,7 +263,7 @@ textarea{width:100%;resize:vertical}
 .order li{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid var(--l-CACACA,#CACACA);border-radius:6px;padding:6px 8px 6px 14px;background:var(--b-FFFFFF,#FFFFFF);box-shadow:0 0 0 transparent;counter-increment:o}
 .order li::before{content:counter(o);font-family:Lexend,system-ui,sans-serif;font-weight:800;color:var(--t-222222,#222222);width:22px}
 .order li>span:first-of-type{flex:1}
-.mv{width:44px;height:42px;border-radius:6px;border:1.5px solid var(--l-CACACA,#CACACA);background:var(--b-F9F9F9,#F9F9F9);cursor:pointer;color:var(--t-222222,#222222)}
+.mv{width:44px;height:44px;margin-block:-1px;border-radius:6px;border:1.5px solid var(--l-CACACA,#CACACA);background:var(--b-F9F9F9,#F9F9F9);cursor:pointer;color:var(--t-222222,#222222)}
 .match{display:flex;flex-direction:column;gap:10px}
 .mrow{display:grid;grid-template-columns:210px 1fr;gap:12px;align-items:center}
 .mrow select{width:100%}
@@ -986,7 +986,7 @@ code.mwork{font-family:inherit;font-size:1em;font-weight:600;background:var(--b-
 .admintable .adq{max-width:420px}
 .admintable .nowrap{white-space:nowrap}
 .admintable .nowrap .btn{margin:0 4px 4px 0}
-.adsearch{min-width:320px;flex:1}
+.adsearch{flex:1 1 280px;min-width:0;min-height:48px;padding:10px 14px;border:1.5px solid var(--l-575757,#575757);border-radius:6px;background:var(--b-FFFFFF,#FFFFFF)}
 .aduser h2{font-size:24px}
 .adlearner{border-top:1px solid var(--l-E4E4E4,#E4E4E4);margin-top:14px;padding-top:10px}
 .adlearner h4{margin:12px 0 6px}
@@ -1508,7 +1508,7 @@ a.stm-it:hover{background:var(--b-F2F2F2,#F2F2F2)}
 .mkey:hover{background:var(--b-F2F2F2,#F2F2F2)}.mkey:active{transform:translateY(1px)}
 .mkey.num{background:var(--b-FFFFFF,#FFFFFF)}.mkey.op{background:var(--b-FFFFFF,#FFFFFF)}.mkey.var{background:var(--b-FFF7CC,#FFF7CC);font-style:italic;font-family:KaTeX_Math,serif}
 .mkey.nav{background:var(--b-EDEDED,#EDEDED);font-size:14px}
-.mkey .katex{font-size:1.15em}
+.mkey .katex{font-size:1.15em;pointer-events:none}   /* the hidden struts of a formula reach over the key above it: a press on ")" wrote a root */
 .signs{display:inline-flex;gap:6px}.signs .mkey{min-width:44px;min-height:44px;padding:4px 10px;font-size:18px}.signs .mkey:last-child{font-size:14px}.locked .signs{display:none}   /* minus, fraction bar and space beside a number box on a phone */
 @media (max-width:600px){.mkpad{grid-template-columns:repeat(6,1fr)}}
 .mathprev:not(.on){display:none}
@@ -1556,7 +1556,7 @@ a.stm-it:hover{background:var(--b-F2F2F2,#F2F2F2)}
 .chfolder{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:6px;background:var(--b-FFFFFF,#FFFFFF);border:2px solid var(--l-CACACA,#CACACA);border-top:6px solid var(--c);text-decoration:none;color:var(--t-222222,#222222);transition:transform .15s,box-shadow .15s}
 .chfolder:hover,.chfolder:focus-visible{transform:translateY(-3px);box-shadow:0 12px 28px rgba(92,92,92,.12)}
 .chico{font-size:34px;line-height:1}.chico.big{font-size:56px}
-.chft{display:flex;flex-direction:column}.chft b{font-family:Lexend,system-ui,sans-serif;font-size:20px;color:var(--c)}.chft small{color:var(--t-575757,#575757)}
+.chft{display:flex;flex-direction:column}.chft b{font-family:Lexend,system-ui,sans-serif;font-size:20px}.chft small{color:var(--t-575757,#575757)}
 .chfa{font-size:14px;color:var(--t-575757,#575757);border-top:1px solid var(--l-E4E4E4,#E4E4E4);padding-top:10px;flex:1}
 .chfp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;font-weight:700;color:var(--t-575757,#575757)}
 .chaward{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:var(--b-F3F3F3,#F3F3F3);color:var(--t-575757,#575757)}
@@ -2436,6 +2436,7 @@ body:has(.xp-bench) .top{position:static}
 .xp-table caption{text-align:left;font-weight:800;padding:0 0 4px}
 .xp-table th,.xp-table td{padding:5px 8px;border-bottom:1px solid var(--l-E4E4E4,#E4E4E4);text-align:left}
 .xp-sw{display:inline-block;width:22px;height:16px;border-radius:4px;vertical-align:middle}
+@media (max-width:360px){.xp-side{overflow-x:auto}.xp-table th,.xp-table td{padding:5px 3px}}   /* Science 7, Unit 7: four columns made the page 31 px wider than a phone of 320 */
 .xp-note{margin:0;font-size:14px;color:var(--t-575757,#575757)}
 .xp-ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--b-FFFFFF,#FFFFFF);border:1px solid var(--l-CACACA,#CACACA);border-radius:6px;padding:10px}
 .xp-ctrl b{width:100%}
@@ -2540,12 +2541,12 @@ body:has(.xp-bench) .top{position:static}
 /* Camday for schools (web/school.js) */
 .orgclasses{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 .orgclass{display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:16px}.orgclass b{font-size:18px}
-.orgform{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:8px 0 12px}.orgform label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px}
-.orgform input,.orgform input[type],.orgform select,#orgAddNames,#orgReqMsg{font:inherit;font-weight:400;padding:9px 11px;border:1.5px solid var(--l-CACACA,#CACACA);border-radius:6px;background:var(--b-FFFFFF,#FFFFFF);color:inherit}
+.orgform{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:8px 0 12px}.orgform label{display:flex;flex-direction:column;gap:4px;min-width:0;font-weight:600;font-size:14px}
+.orgform input,.orgform input[type],.orgform select,#orgAddNames,#orgReqMsg{font:inherit;font-weight:400;padding:9px 11px;border:1.5px solid var(--l-575757,#575757);border-radius:6px;background:var(--b-FFFFFF,#FFFFFF);color:inherit}
 #orgAddNames,#orgReqMsg{width:100%;box-sizing:border-box;margin:8px 0}
 .orgseats{font-size:15px;color:var(--t-575757,#575757)}.orgseats b{font-size:20px;color:var(--t-222222,#222222)}
 .orgbar{display:inline-block;width:70px;height:8px;border-radius:6px;background:var(--b-CACACA,#CACACA);vertical-align:middle;background-image:linear-gradient(var(--green,#2EAD6B),var(--green,#2EAD6B));background-size:var(--p) 100%;background-repeat:no-repeat}
-.orgacts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.orgmove{font:inherit;font-size:13px;padding:5px 6px;border-radius:6px;border:1px solid var(--l-CACACA,#CACACA)}
+.orgacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.orgmove{font:inherit;font-size:13px;padding:5px 6px;border-radius:6px;border:1px solid var(--l-CACACA,#CACACA)}
 .orgmade{border:2px solid var(--l-222222,#222222);margin:0 0 16px}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .btn.danger{color:var(--t-DD0035,#DD0035)}.chk{display:inline-flex;gap:4px;align-items:center;font-size:14px}
@@ -2698,11 +2699,11 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .hwnote{margin:0;font-size:14px;color:var(--t-575757,#575757)}
 .hwbar{display:flex;height:10px;border-radius:99px;background:var(--b-F2F2F2,#F2F2F2);overflow:hidden}.hwbar i{display:block;height:100%;transform-origin:left;animation:draw .8s cubic-bezier(.2,.7,.2,1) both}.hwbar i.p{background:#287C34}.hwbar i.s{background:var(--b-FFE555,#FFE555)}
 .hwrow details summary{cursor:pointer;font-size:13px;font-weight:600}.hwrow details p{margin:6px 0 0;font-size:14px}
-.hwform{border-top:1px solid var(--l-E4E4E4,#E4E4E4);padding-top:12px;display:flex;flex-direction:column;gap:8px}.hwfields{display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px}.hwfields select,.hwfields input,.hwform>input{min-width:0}
+.hwform{border-top:1px solid var(--l-E4E4E4,#E4E4E4);padding-top:12px;display:flex;flex-direction:column;gap:8px}.hwfields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hwfields>#hwUnit{grid-column:1/-1}@media (min-width:1181px){.hwfields{grid-template-columns:minmax(150px,1fr) minmax(160px,1fr) 2fr}.hwfields>#hwUnit{grid-column:auto}}.hwfields select,.hwfields input,.hwform>input{min-width:0}
 .gaprow{display:grid;grid-template-columns:minmax(0,1fr) 72px 72px auto;gap:10px;align-items:center;padding:10px 0 10px 12px;border-bottom:1px solid var(--l-E4E4E4,#E4E4E4);border-left:4px solid var(--l-E4E4E4,#E4E4E4);animation:rise .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0)*60ms)}
 .gaprow:last-child{border-bottom:0}.gaprow.weak{border-left-color:var(--l-F08A4B,#F08A4B)}.gaprow.ok{border-left-color:var(--l-FFE555,#FFE555)}.gaprow.strong{border-left-color:#287C34}
 .gapnum{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}.gapnum b{font:700 18px Lexend,system-ui,sans-serif}.gapnum small{font-size:11px;color:var(--t-575757,#575757)}
-@media (max-width:640px){.hwfields{grid-template-columns:1fr}.gaprow{grid-template-columns:minmax(0,1fr) 60px 60px}.gaprow .btn{grid-column:1/-1;justify-self:start}}
+@media (max-width:1180px){.gaprow{grid-template-columns:minmax(0,1fr) 60px 60px}.gaprow .btn{grid-column:1/-1;justify-self:start}}
 /* homework on the learner's Today list */
 .todo li.hw .tt small b{color:var(--t-DD0035,#DD0035)}
 
@@ -2737,7 +2738,7 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .ctbuild{margin-top:14px;padding:14px;border:1px dashed var(--l-CACACA,#CACACA);border-radius:6px;background:var(--b-FFFFFF,#FFFFFF);animation:rise .4s cubic-bezier(.2,.7,.2,1) both}
 .ctl{display:flex;flex-direction:column;gap:4px;font-weight:600;margin:6px 0 10px}.ctl input{font:inherit;font-weight:400}
 .ctsel{margin:0 0 6px}.ctsel b{display:inline-block;min-width:22px;text-align:center;background:var(--b-FFE555,#FFE555);border-radius:6px;padding:0 4px}
-.ctlist{display:flex;flex-direction:column;gap:6px;max-height:360px;overflow:auto;padding-right:4px}
+.ctlist{display:flex;flex-direction:column;gap:6px;max-height:70vh;overflow:auto;padding-right:4px}
 .ctq{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--l-E4E4E4,#E4E4E4);border-radius:6px;cursor:pointer;line-height:1.35;transition:border-color .2s,background .2s}
 .ctq:hover{border-color:var(--l-222222,#222222)}.ctq:has(input:checked){background:var(--b-E8F9E8,#E8F9E8);border-color:#287C34}.ctq input{margin-top:3px;width:20px;height:20px;flex:none}
 @media (prefers-reduced-motion:reduce){.ctbuild{animation:none}}
@@ -2792,22 +2793,22 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 .ptel.mini{display:inline-block;width:14px;height:14px;min-height:14px;padding:0;cursor:default}
 .f-alkali{background:var(--b-FFD9D9,#FFD9D9)}.f-alkaline{background:var(--b-FFF7CC,#FFF7CC)}.f-transition{background:var(--b-FFF4B8,#FFF4B8)}.f-lanthanoid{background:var(--b-F7DDF6,#F7DDF6)}.f-actinoid{background:var(--b-E7D9FB,#E7D9FB)}
 .f-metal{background:var(--b-E6E6E6,#E6E6E6)}.f-metalloid{background:var(--b-D6F1EA,#D6F1EA)}.f-nonmetal{background:var(--b-DFF5D6,#DFF5D6)}.f-halogen{background:var(--b-DBDBDB,#DBDBDB)}.f-noble{background:var(--b-E9E3FA,#E9E3FA)}
-.ptbar{margin:0 0 14px}.pcdrawer .ptinfo{position:sticky;top:48px;z-index:2;background:var(--b-FFFFFF,#FFFFFF);box-shadow:0 -14px var(--l-FFFFFF,#FFFFFF)}.ptinfo{display:flex;gap:12px;align-items:center;min-height:52px;margin:0 0 6px;font-size:14px}
+.ptbar{margin:0 0 14px}.pcdrawer .ptinfo{position:sticky;top:48px;z-index:2;background:var(--b-FFFFFF,#FFFFFF)}.ptinfo{display:flex;gap:12px;align-items:center;min-height:52px;margin:0 0 6px;font-size:14px}
 .ptbig{display:inline-flex;flex:none;align-items:center;justify-content:center;width:48px;height:48px;border:1.5px solid var(--l-222222,#222222);border-radius:6px;font-size:22px}
 .ptkey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--t-444444,#444444);margin:8px 0 0}.ptkey span{display:inline-flex;align-items:center;gap:5px}
 .pcdrawer.pcdpt{width:min(1040px,calc(100vw - 48px))}
 .pcdrawer.ptfull{position:fixed;inset:8px!important;width:auto!important;max-height:none!important;z-index:80}
 /* exam calculator: floating, draggable */
 #main>.calchost{animation:none}   /* an animated parent would hold the fixed calculator inside it */
-.calc{position:fixed;right:24px;bottom:96px;z-index:62;width:300px;background:var(--b-FFFFFF,#FFFFFF);border:2px solid var(--l-222222,#222222);border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:600 15px Lexend,sans-serif}
+.calc{position:fixed;right:24px;bottom:96px;z-index:62;display:flex;flex-direction:column;width:300px;max-height:max(258px,100vh - 228px);background:var(--b-FFFFFF,#FFFFFF);border:2px solid var(--l-222222,#222222);border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:600 15px Lexend,sans-serif}
 .calchead{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;border-bottom:1.5px solid var(--l-E4E4E4,#E4E4E4);cursor:move;touch-action:none;user-select:none}
-.calchead b{flex:1}.calchead .btn{min-width:36px;padding:2px 8px}.calchead .muted{font-size:12px;font-weight:400}
+.calchead b{flex:1}.calchead .btn{min-width:44px;padding:2px 8px}.calchead .muted{font-size:12px;font-weight:400}
 .calc.min .calcbody{display:none}.calc.min .calchead{border-bottom:0}
-.calcbody{padding:10px}
+.calcbody{display:flex;flex-direction:column;min-height:0;padding:10px;overflow-y:auto}   /* a window lower than the calculator (the keyboard of a phone is open): lower keys, then they scroll; the head with Close stays on the screen */
 .calcexpr{min-height:22px;font-size:14px;color:var(--t-555555,#555555);text-align:right;word-break:break-all}
 .calcout{font-size:26px;text-align:right;min-height:34px;margin-bottom:8px;overflow-x:auto;white-space:nowrap}
-.calckeys{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
-.ck{height:40px;border:1.5px solid var(--l-CACACA,#CACACA);border-radius:6px;background:var(--b-F4F4F4,#F4F4F4);font:600 14px Lexend,sans-serif;color:var(--t-222222,#222222);cursor:pointer}
+.calckeys{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:minmax(26px,40px);gap:5px;min-height:212px}
+.ck{border:1.5px solid var(--l-CACACA,#CACACA);border-radius:6px;background:var(--b-F4F4F4,#F4F4F4);font:600 14px Lexend,sans-serif;color:var(--t-222222,#222222);cursor:pointer}
 .ck.n{background:var(--b-FFFFFF,#FFFFFF)}.ck.eq{background:var(--b-FFE555,#FFE555);border-color:var(--l-222222,#222222)}.ck.cl{background:var(--b-FFEAF5,#FFEAF5)}
 .ck.sd{grid-column:1/-1}.ck.sd[aria-pressed=true]{background:var(--b-E8F9E8,#E8F9E8);border-color:#287C34}
 .ck:focus-visible{outline:3px solid var(--l-222222,#222222);outline-offset:1px}
@@ -2858,16 +2859,16 @@ body.focus-mode .tddock{z-index:960}   /* the practice room (.froom, 900) used t
 /* no free margin beside the paper: the tools stand in the bar of the clock, not on marks and answer boxes, however the screen is turned (TOOLS-COVER-01, TURN-COVER-01) */
 @media (max-width:1179px){
   .subbar .pcdock{position:static;flex:none}.subbar .pcfab,.subbar .pcfab:hover,.subbar .pcfab:active{height:44px;box-shadow:none;transform:none}.subbar .pcmenu{position:absolute;top:calc(100% + 6px);inset-inline-end:12px;transform-origin:top right}
-  .pcend{margin-bottom:30px}.calc{bottom:24px}.pcdrawer{max-height:calc(100vh - 164px)}
+  .pcend{margin-bottom:30px}.calc{bottom:24px;max-height:max(258px,100vh - 160px)}.pcdrawer{max-height:calc(100vh - 164px)}
 }
 @media (max-width:700px){
-  .pcmenu{width:min(300px,calc(100vw - 28px))}.calc{right:8px;bottom:8px;width:min(300px,calc(100vw - 16px))}
+  .pcmenu{width:min(300px,calc(100vw - 28px))}.calc{right:8px;bottom:8px;width:min(300px,calc(100vw - 16px));max-height:calc(100vh - 72px)}
   .pcdrawer{top:auto;bottom:calc(8px + env(safe-area-inset-bottom));right:6px;left:6px;width:auto;max-height:62vh}
   .pcdrawer.pcdnav{width:auto}
 }
 /* ---- Progress Check: design system pass (Lexend, ink #222222, yellow #FFE555, mint, cream, sky, orange, lines #E4E4E4) ---- */
 .pctag{display:inline-block;padding:3px 10px;border-radius:99px;font:700 11px/1.4 Lexend,sans-serif;letter-spacing:.06em;background:var(--b-FFE555,#FFE555);color:var(--t-222222,#222222)}
-.pctag.sci{background:var(--b-BEF2BD,#BEF2BD)}.pctag.mat{background:var(--b-E3F5FA,#E3F5FA)}.pctag.eng{background:var(--b-FFEAF5,#FFEAF5)}
+.pctag.sci{background:rgb(190,242,189)}.pctag.mat{background:rgb(227,245,250)}.pctag.eng{background:rgb(255,234,245)}   /* rgb: light in the dark, too, like the yellow one; its words are dark */
 .pcpapers{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:0 0 18px}
 .pcpaper{background:var(--b-FFFFFF,#FFFFFF);border:2px solid var(--l-222222,#222222);border-radius:6px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 0 0 transparent}
 .pcptop{display:flex;justify-content:space-between;align-items:center}.pcpno{font:600 13px Lexend,sans-serif;color:var(--t-555555,#555555)}
@@ -3432,7 +3433,7 @@ nav.fqs .fq:has(small)::after{display:none}
 @media (min-width:541px) and (max-width:960px) and (max-height:500px){
   body.exam-mode .top{display:none}nav.fqs{scroll-margin-top:62px}.subbar .pcmenu{grid-template-columns:repeat(2,minmax(0,1fr));width:min(540px,calc(100vw - 24px))}
   #main:has(>.pcdrawer:not([hidden])),#main:has(.calc:not(.min)){padding:0 calc(min(420px,54vw) + 8px) 0 0}.pcdrawer:not(.ptfull),.calc{inset:62px 8px 8px auto!important;width:min(420px,54vw);max-height:none}.calc.min{bottom:auto!important}
-  .calc{display:flex;flex-direction:column}.calcbody{flex:1;min-height:0;display:grid;grid:auto minmax(0,1fr)/1fr 1fr;gap:4px;padding:4px 8px 8px}.calcexpr{align-self:center;text-align:start}.calcout{margin:0}.calckeys{grid-column:1/-1;grid-template:repeat(4,minmax(0,1fr))/repeat(8,minmax(0,1fr))}
+  .calc{display:flex;flex-direction:column}.calcbody{flex:1;min-height:0;display:grid;grid:auto minmax(0,1fr)/1fr 1fr;gap:4px;padding:4px 8px 8px}.calcexpr{align-self:center;text-align:start}.calcout{margin:0}.calckeys{grid-column:1/-1;min-height:0;grid-template:repeat(4,minmax(0,1fr))/repeat(8,minmax(0,1fr))}
   .ck{height:auto}.ck:nth-child(n+11){grid-row:1}.ck:nth-child(n+16){grid-row:2}.ck:nth-child(n+21){grid-row:3}.ck:nth-child(n+26){grid-row:4}.ck.sd{grid-area:4/7/5/9;padding:0;font-size:12px;line-height:1.1}
 }
 @media (max-width:640px){.freenow .btn{padding:3px 8px;white-space:normal;line-height:1.2}}
@@ -3468,6 +3469,51 @@ button.mclose::after{content:"";position:absolute;inset:-5px}.cmdrawer{overscrol
 :lang(ar) .btnrow.between,:lang(ar) .ffoot,:lang(ar) .rdparts,:lang(ar) .bd-links,:lang(ar) .docnav,:lang(ar) .wiznav,:lang(ar) .gforgot,:lang(ar) .foot,:lang(ar) .qnum>span{direction:rtl}:lang(ar) .foot .langpill,:lang(ar) .foot .dmca{direction:ltr}:lang(ar) .fcopy b{unicode-bidi:plaintext}:lang(ar) .dstat>span{text-align:right}
 :lang(ar) input:placeholder-shown,:lang(ar) textarea:placeholder-shown{direction:rtl}
 /* UX-b4 end */
+/* UX-b3 */
+/* a mistake at its field; the field with the focus stands clear of the bar with the buttons */
+.field .err,.orgform .err,.ctl .err,.sol .err{display:block;font-size:14px;font-weight:600;line-height:1.35}.authcard .field>.err{grid-row:3;grid-column:1/-1;text-align:start;font-size:14px;font-weight:600}
+.geyebox+.err{margin-top:-6px!important;font-size:14px;font-weight:600}.gatebox input,.gatebox select{scroll-margin:84px 0 96px}
+#sixteen .why2{display:block;margin-top:2px;font-size:13.5px;line-height:1.45;color:var(--t-575757,#575757)}   /* the title of a choice ran into its explanation */
+@media (max-width:980px) and (max-height:480px){.gart{display:none}.gtab{margin-top:8px}}   /* with the keyboard open the picture makes room for the button */
+::placeholder{color:var(--t-707070,#707070);opacity:1}   /* Safari draws them paler than Chrome does */
+/* long addresses without a space stay in their card */
+.orgclass span,.bd-txt p,.adbody li code,.adhead>div{min-width:0;word-break:break-word}
+/* the nickname stands under the cover: white letters on the sea (dark mode) and black ones on the night sky could not be read */
+.profname{align-self:flex-start;padding:42px 0 0}@media (max-width:640px){.profname{padding-top:31px}}
+/* the tables of schools and admins: the column that says whose row it is stays in sight while the others slide under it */
+.admintable tr>:first-child,.who2 tr>:nth-child(2),#adOrgReqs tr>:nth-child(2){position:sticky;left:0;z-index:1}.admintable.who2 tr>:first-child,.admintable.who0 tr>:first-child,#adOrgReqs tr>:first-child{position:static}
+.admintable td{background:var(--b-FFFFFF,#FFFFFF)}table.admintable{overflow:visible}.admintable tr:first-child>:first-child{border-top-left-radius:5px}.admintable tr:first-child>:last-child{border-top-right-radius:5px}.admintable tr:last-child>:first-child{border-bottom-left-radius:5px}.admintable tr:last-child>:last-child{border-bottom-right-radius:5px}   /* a table that cuts at its corners is a scroller of its own: nothing could stay in sight in it */
+@media (max-width:1180px){
+  .who1 tr>:first-child,#orgStudents tr>:first-child,#orgTeachers tr>:first-child,#adOrgs tr>:first-child,.who2 tr>:nth-child(2),#adOrgReqs tr>:nth-child(2){min-width:min(42vw,170px);max-width:min(50vw,340px);word-break:break-word}.who1 tr>:first-child{min-width:min(42vw,250px)}
+  .admintable .adq{min-width:260px}.adcourses>div,.orgacts{flex-wrap:nowrap;white-space:nowrap}.orgacts>*{flex:none}.orgacts .orgmove{width:130px;max-width:none}
+}
+/* questions reported: the words of the learner have the whole width of a phone */
+.lbrow.strep{grid-template-columns:minmax(132px,auto) auto minmax(0,1fr) auto}.strep code,.strep .tag{justify-self:start}
+@media (max-width:640px){.lbtable .lbrow.strep:not(.trow):not(.srow2){grid-template-columns:auto minmax(0,1fr) auto}.strep>:nth-child(3){grid-column:1/-1;order:1}}
+/* the question picker: the question as on paper, without the lines to write on */
+.ctq>span{flex:1;min-width:0}.ctw .lines,.ctw .pts{display:none}.ctw .pq{margin:2px 0 0}.ctw .pfig,.ctw .fig{max-width:360px}.ctw table.grid{min-width:0}.hwgrid:has(#ctBuilder:not([hidden])){grid-template-columns:minmax(0,1fr)}
+.adbody .btnrow>label,.adbody input{min-width:0;max-width:100%}#adNewsTitle{width:100%;margin-bottom:8px}.adtick{display:inline-grid;place-items:center}#adUserDetail:focus{outline:none}#adUserDetail>.btnrow.end{justify-content:flex-end}
+@media (max-width:1180px),(pointer:coarse){
+  .adtoggle,.chk,.adtick{min-height:44px}.adtick{min-width:44px;margin:-8px -12px}.adtoggle input,.chk input,.adtick input{width:20px;height:20px;flex:none}.adlearner .btnrow{row-gap:0}
+  .hwrow summary{padding-block:12px}.hwrow details{margin-block:-3px}.hwhead .frx{min-width:44px;min-height:44px;margin:-12px -14px -12px -6px}
+  .doclinks a{min-width:44px;padding-block:12px;margin-block:-12px}.orderbox .doclinks{row-gap:24px}.orderbox .btnrow .btn{min-height:44px;margin-block:-4px}.agbox .check,.su-plan.bundle{min-height:44px}.agmore::before{inset:-11px}   /* beside a link stands a box that gives a permission: a slip ticked it */
+  #orgAddNames~.check{padding-block:10px}.admintable .nowrap .btn{margin:0 8px 8px 0}
+}
+/* UX-b3 end */
+/* UX-b1 */
+/* the exam room under a finger: only the area that takes the touch grows */
+button.pcsave,.ck,.mkpad .mkey,.navgrid button{position:relative}button.pcsave::after,.ck::after,.mkpad .mkey::after,.navgrid button::after{content:"";position:absolute;inset:-3.5px}button.pcsave::after{inset:-11px 0 -9px}.mkpad .mkey::after{inset:-3px}.navgrid button::after{inset:0 -6px}
+@media (max-width:1180px),(pointer:coarse){.pcnavq{flex-wrap:wrap;padding-block:0}.pcnavq button{min-width:44px;height:44px;font-size:14px}.mchip{min-width:44px}}
+@media (max-width:380px){.mkpad{grid-template-columns:repeat(4,1fr)}}   /* a question card of a small phone: eight keys in a line were 18 px wide there, as they once were in a paper */
+/* an iPad held upright has a bar of two lines: an open tool stood on the clock and on the button Tools */
+@media (min-width:701px) and (max-width:980px){.pcdrawer{top:176px;max-height:calc(100vh - 200px)}}
+/* Shift+Tab to a field further up: it stops under the bar of the clock, not behind it */
+body.exam-mode #main :is(input,textarea,select,button,a,.pcpart){scroll-margin-top:76px}
+/* a drawer that is scrolled: nothing shines through above its head or above the words about an element, in the dark either */
+.pcdhead::before,.pcdrawer .ptinfo::before{content:"";position:absolute;inset:-14px 0 100%;background:var(--b-FFFFFF,#FFFFFF)}
+/* the preview of a printed paper on a phone: a table to fill in made the page up to 485 px wide, unless a worksheet had been opened before; what does not fit scrolls in its own box. Only on the screen: the printed page stays as it is */
+@media screen and (max-width:700px){.pcprint{max-width:100%}.pcprint .pcprompt{overflow-wrap:anywhere}.pcprint .cd-wbox{max-width:100%}.pcprint .pcfill :is(td,th){white-space:normal;padding:5px}.pcprint .pcpbody,.pcprint .pcsheet.pcms{overflow-x:auto}}
+/* UX-b1 end */
 
 /* ---------- Design system B (generated: edit tools/build-theme.mjs) ---------- */
 :root{--band:#F4F4F1;--sh:0 1px 2px rgba(34,34,34,.10),0 10px 24px rgba(34,34,34,.12);--bd:1px solid #D6D6D2}
@@ -3596,10 +3642,10 @@ html.theme-oak #splash .sp-in{color:var(--t-222222,#222222)}
 .pcpbody input[type=text]:focus,.pcpbody textarea:focus{border-color:var(--l-222222,#222222);background:var(--b-FFFFFF,#FFFFFF)}
 
 /* ---------- dark mode: values for the themed colours (generated) ---------- */
-html.dark{color-scheme:dark;--b-FFFFFF:#1F2329;--t-222222:#ECEBE7;--t-000000:#FFFFFF;--l-FFE555:#6A6339;--b-CACACA:#3B424B;--t-575757:#B7BBC2;--l-222222:#8A919B;--b-F2F2F2:#2B3038;--b-FFF7CC:#3A3417;--l-CACACA:#3F4650;--b-222222:#39404A;--b-FFE555:#544A16;--b-7FD3A1:#1E482F;--b-E98A8A:#481E1E;--l-FFFFFF:#40464F;--t-808080:#8F959E;--l-F2F2F2:#40464F;--l-BEF2BD:#3A6A39;--b-E8F9E8:#1B3024;--l-F0B4B4:#6A3939;--b-FFF8F8:#332025;--b-000000:#4A525E;--l-575757:#6B737E;--b-FDECEC:#3D2026;--t-DD0035:#FF8094;--t-287C34:#7FD88D;--b-F3F3F3:#22262B;--b-F9F9F9:#252A31;--l-E4E4E4:#333A43;--t-145C34:#8AE5B3;--t-8F2424:#E28D8D;--l-D9D9D9:#40464F;--l-F3F3F3:#40464F;--b-F0F0F0:#23272D;--l-8D8D8D:#40464F;--b-F4F4F4:#22252B;--l-D6D6D6:#40464F;--l-E9E9E9:#40464F;--t-111111:#EDEDED;--l-999999:#40464F;--b-CCCCCC:#31373F;--l-666666:#9198A1;--t-555555:#CCCCCC;--b-F08A4B:#482E1E;--l-F3C2C2:#6A3939;--l-D6D6D2:#333A43;--l-8FD0AA:#396A4D;--b-F1FAF4:#1E482C;--l-EBA9A9:#6A3939;--l-000000:#A3AAB4;--l-D0D0D0:#40464F;--t-939393:#A7A7A7;--l-939393:#40464F;--l-DADADA:#40464F;--l-ABABAB:#40464F;--l-333333:#9198A1;--b-FFF7F7:#481E1E;--b-F6F6F6:#21242A;--b-EEF8F1:#1E482A;--b-F1EAFD:#2D1E48;--t-5B33B0:#A990DF;--t-6E6E6E:#BDBDBD;--b-FBE3E3:#481E1E;--t-9B1C1C:#E98686;--b-ECECEC:#25292F;--l-DEDEDE:#40464F;--b-575757:#4A525E;--b-E4E4E4:#323840;--b-F0A3A3:#481E1E;--b-F0646B:#481E20;--b-A5A5A5:#414852;--l-9BD2A4:#396A41;--b-EAF7EC:#1E4824;--l-BABABA:#40464F;--t-C2410C:#EDA182;--t-B3261E:#EB8A85;--l-C7C7C7:#40464F;--t-949494:#A6A6A6;--t-1E7D4F:#8CE3B9;--b-FFEAF5:#481E34;--b-E3F5FA:#1E3F48;--b-EFEFEF:#24282D;--l-D3D3D3:#40464F;--l-E5E5E5:#40464F;--b-EDEDED:#24282E;--t-989898:#A4A4A4;--b-F1F1F1:#23272C;--b-F8E3D3:#48301E;--t-7A3F12:#EDB083;--l-A7A7A7:#40464F;--b-EAF7EF:#1E482E;--b-FDF0F0:#481E1E;--b-989898:#464E59;--b-E8F5E9:#1F4722;--l-E6E6E6:#40464F;--b-BEF2BD:#1F3B2A;--b-F5E9F2:#46203D;--b-FDE3E3:#481E1E;--b-FAFAF7:#3F3F27;--l-B9B2A0:#6A5C39;--b-F1EEE6:#413A25;--t-5B5340:#C4BDAB;--l-C9C9C9:#40464F;--l-DEB7D5:#6A395F;--l-9FDC9D:#3B6A39;--b-E6F7F1:#1E4839;--l-A5A5A5:#40464F;--l-A9A9A9:#40464F;--l-AEAEAE:#40464F;--b-EEF9F2:#1E482D;--l-E7E7E7:#40464F;--l-DDE7E2:#396A52;--l-D4D4D4:#40464F;--t-1F7A55:#8DE2C0;--t-555566:#C7C7C7;--b-8ED8EC:#1E3F48;--l-BDBDB8:#4A525E;--t-1E6B2A:#8FE09C;--t-9B2C20:#E79289;--b-7BD389:#1E4824;--b-EAF8EF:#1E482D;--l-DFDFDF:#40464F;--l-DDDDDD:#40464F;--t-B4471F:#EAA085;--l-E0E0E0:#40464F;--t-7E7E7E:#B3B3B3;--l-E4E4E0:#40464F;--l-DBDBDB:#40464F;--t-B4002B:#ED829C;--l-555555:#9198A1;--l-F08A4B:#6A4C39;--l-8ED8EC:#39606A;--t-666666:#C2C2C2;--t-444444:#D6D6D6;--l-F5C2D9:#6A394F;--b-F7FBF7:#224422;--l-989898:#40464F;--t-333333:#E0E0E0;--b-FFD9D9:#481E1E;--b-FFF4B8:#48421E;--b-F7DDF6:#481E47;--b-E7D9FB:#2F1E48;--b-E6E6E6:#272C32;--b-D6F1EA:#1E483D;--b-DFF5D6:#2A481E;--b-DBDBDB:#2B3037;--b-E9E3FA:#291E48;--b-FFF5F8:#481E2A;--b-F7F7F7:#202429;--l-E3F5FA:#395F6A;--b-F7C9A6:#48301E;--b-FFFDF2:#48421E;--t-1D6B2A:#8FE19C;--t-B0002B:#ED829C;--t-888888:#ADADAD;--b-ECE6FB:#2A1E48;--b-FFF1F2:#481E21;--b-F4F4F1:#14171B;--b-D6D6D2:#2E333B;--b-EEEEEE:#24282E;--l-A3A3A3:#40464F;--t-0149AF:#8DB6FF;--t-013A8C:#B1CDFF;--l-0149AF:#5E97F5;--b-0149AF:#2F6FD6;--b-013A8C:#3B7BE2;--b-808080:#5B6470;--l-808080:#40464F;--l-FFF7CC:#6A6239;--l-E8F9E8:#396A39;--b-E3E9FB:#1E2848;--l-A0B6F2:#39466A;--b-C6D1EF:#1E2948;--b-B0E2DE:#1E4845}
+html.dark{color-scheme:dark;--b-FFFFFF:#1F2329;--t-222222:#ECEBE7;--t-000000:#FFFFFF;--l-FFE555:#6A6339;--b-CACACA:#3B424B;--t-575757:#B7BBC2;--l-222222:#8A919B;--b-F2F2F2:#2B3038;--b-FFF7CC:#3A3417;--l-CACACA:#3F4650;--b-222222:#39404A;--b-FFE555:#544A16;--b-7FD3A1:#1E482F;--b-E98A8A:#481E1E;--l-FFFFFF:#40464F;--t-808080:#8F959E;--l-F2F2F2:#40464F;--l-BEF2BD:#3A6A39;--b-E8F9E8:#1B3024;--l-F0B4B4:#6A3939;--b-FFF8F8:#332025;--b-000000:#4A525E;--l-575757:#6B737E;--b-FDECEC:#3D2026;--t-DD0035:#FF8094;--t-287C34:#7FD88D;--b-F3F3F3:#22262B;--b-F9F9F9:#252A31;--l-E4E4E4:#333A43;--t-145C34:#8AE5B3;--t-8F2424:#E28D8D;--l-D9D9D9:#40464F;--l-F3F3F3:#40464F;--b-F0F0F0:#23272D;--l-8D8D8D:#40464F;--b-F4F4F4:#22252B;--l-D6D6D6:#40464F;--l-E9E9E9:#40464F;--t-111111:#EDEDED;--l-999999:#40464F;--b-CCCCCC:#31373F;--l-666666:#9198A1;--t-555555:#CCCCCC;--b-F08A4B:#482E1E;--l-F3C2C2:#6A3939;--l-D6D6D2:#333A43;--l-8FD0AA:#396A4D;--b-F1FAF4:#1E482C;--l-EBA9A9:#6A3939;--l-000000:#A3AAB4;--l-D0D0D0:#40464F;--t-939393:#A7A7A7;--l-939393:#40464F;--l-DADADA:#40464F;--l-ABABAB:#40464F;--l-333333:#9198A1;--b-FFF7F7:#481E1E;--b-F6F6F6:#21242A;--b-EEF8F1:#1E482A;--b-F1EAFD:#2D1E48;--t-5B33B0:#A990DF;--t-6E6E6E:#BDBDBD;--b-FBE3E3:#481E1E;--t-9B1C1C:#E98686;--b-ECECEC:#25292F;--l-DEDEDE:#40464F;--b-575757:#4A525E;--b-E4E4E4:#323840;--b-F0A3A3:#481E1E;--b-F0646B:#481E20;--b-A5A5A5:#414852;--l-9BD2A4:#396A41;--b-EAF7EC:#1E4824;--l-BABABA:#40464F;--t-C2410C:#EDA182;--t-B3261E:#EB8A85;--l-C7C7C7:#40464F;--t-949494:#A6A6A6;--t-1E7D4F:#8CE3B9;--b-FFEAF5:#481E34;--b-E3F5FA:#1E3F48;--b-EFEFEF:#24282D;--l-D3D3D3:#40464F;--l-E5E5E5:#40464F;--b-EDEDED:#24282E;--t-989898:#A4A4A4;--b-F1F1F1:#23272C;--b-F8E3D3:#48301E;--t-7A3F12:#EDB083;--l-A7A7A7:#40464F;--b-EAF7EF:#1E482E;--b-FDF0F0:#481E1E;--b-989898:#464E59;--b-E8F5E9:#1F4722;--l-E6E6E6:#40464F;--b-BEF2BD:#1F3B2A;--b-F5E9F2:#46203D;--b-FDE3E3:#481E1E;--b-FAFAF7:#3F3F27;--l-B9B2A0:#6A5C39;--b-F1EEE6:#413A25;--t-5B5340:#C4BDAB;--l-C9C9C9:#40464F;--l-DEB7D5:#6A395F;--l-9FDC9D:#3B6A39;--b-E6F7F1:#1E4839;--l-A5A5A5:#40464F;--l-A9A9A9:#40464F;--l-AEAEAE:#40464F;--b-EEF9F2:#1E482D;--l-E7E7E7:#40464F;--l-DDE7E2:#396A52;--l-D4D4D4:#40464F;--t-1F7A55:#8DE2C0;--t-555566:#C7C7C7;--b-8ED8EC:#1E3F48;--l-BDBDB8:#4A525E;--t-1E6B2A:#8FE09C;--t-9B2C20:#E79289;--b-7BD389:#1E4824;--b-EAF8EF:#1E482D;--l-DFDFDF:#40464F;--l-DDDDDD:#40464F;--t-B4471F:#EAA085;--l-E0E0E0:#40464F;--t-7E7E7E:#B3B3B3;--l-E4E4E0:#40464F;--l-DBDBDB:#40464F;--t-B4002B:#ED829C;--l-555555:#9198A1;--l-F08A4B:#6A4C39;--l-8ED8EC:#39606A;--t-666666:#C2C2C2;--t-444444:#D6D6D6;--l-F5C2D9:#6A394F;--b-F7FBF7:#224422;--l-989898:#40464F;--t-333333:#E0E0E0;--b-FFD9D9:#481E1E;--b-FFF4B8:#48421E;--b-F7DDF6:#481E47;--b-E7D9FB:#2F1E48;--b-E6E6E6:#272C32;--b-D6F1EA:#1E483D;--b-DFF5D6:#2A481E;--b-DBDBDB:#2B3037;--b-E9E3FA:#291E48;--b-FFF5F8:#481E2A;--b-F7F7F7:#202429;--l-E3F5FA:#395F6A;--b-F7C9A6:#48301E;--b-FFFDF2:#48421E;--t-1D6B2A:#8FE19C;--t-B0002B:#ED829C;--t-888888:#ADADAD;--b-ECE6FB:#2A1E48;--b-FFF1F2:#481E21;--b-F4F4F1:#14171B;--b-D6D6D2:#2E333B;--b-EEEEEE:#24282E;--l-A3A3A3:#40464F;--t-707070:#BCBCBC;--t-0149AF:#8DB6FF;--t-013A8C:#B1CDFF;--l-0149AF:#5E97F5;--b-0149AF:#2F6FD6;--b-013A8C:#3B7BE2;--b-808080:#5B6470;--l-808080:#40464F;--l-FFF7CC:#6A6239;--l-E8F9E8:#396A39;--b-E3E9FB:#1E2848;--l-A0B6F2:#39466A;--b-C6D1EF:#1E2948;--b-B0E2DE:#1E4845}
 html.dark body{background:#14171B;color:#ECEBE7}
-/* printed pages (worksheets, certificates), the benches of the experiments, the island map, the concept map and the practice room of Stages 1-2 stay light in dark mode: their colours fall back to the light values (DARK-PAPER-01) */
-html.dark .a4,html.dark .xp-svg,html.dark .isle-map,html.dark .cmsvg,html.dark .tp-room{color-scheme:light;--b-FFFFFF:initial;--t-222222:initial;--t-000000:initial;--l-FFE555:initial;--b-CACACA:initial;--t-575757:initial;--l-222222:initial;--b-F2F2F2:initial;--b-FFF7CC:initial;--l-CACACA:initial;--b-222222:initial;--b-FFE555:initial;--b-7FD3A1:initial;--b-E98A8A:initial;--l-FFFFFF:initial;--t-808080:initial;--l-F2F2F2:initial;--l-BEF2BD:initial;--b-E8F9E8:initial;--l-F0B4B4:initial;--b-FFF8F8:initial;--b-000000:initial;--l-575757:initial;--b-FDECEC:initial;--t-DD0035:initial;--t-287C34:initial;--b-F3F3F3:initial;--b-F9F9F9:initial;--l-E4E4E4:initial;--t-145C34:initial;--t-8F2424:initial;--l-D9D9D9:initial;--l-F3F3F3:initial;--b-F0F0F0:initial;--l-8D8D8D:initial;--b-F4F4F4:initial;--l-D6D6D6:initial;--l-E9E9E9:initial;--t-111111:initial;--l-999999:initial;--b-CCCCCC:initial;--l-666666:initial;--t-555555:initial;--b-F08A4B:initial;--l-F3C2C2:initial;--l-D6D6D2:initial;--l-8FD0AA:initial;--b-F1FAF4:initial;--l-EBA9A9:initial;--l-000000:initial;--l-D0D0D0:initial;--t-939393:initial;--l-939393:initial;--l-DADADA:initial;--l-ABABAB:initial;--l-333333:initial;--b-FFF7F7:initial;--b-F6F6F6:initial;--b-EEF8F1:initial;--b-F1EAFD:initial;--t-5B33B0:initial;--t-6E6E6E:initial;--b-FBE3E3:initial;--t-9B1C1C:initial;--b-ECECEC:initial;--l-DEDEDE:initial;--b-575757:initial;--b-E4E4E4:initial;--b-F0A3A3:initial;--b-F0646B:initial;--b-A5A5A5:initial;--l-9BD2A4:initial;--b-EAF7EC:initial;--l-BABABA:initial;--t-C2410C:initial;--t-B3261E:initial;--l-C7C7C7:initial;--t-949494:initial;--t-1E7D4F:initial;--b-FFEAF5:initial;--b-E3F5FA:initial;--b-EFEFEF:initial;--l-D3D3D3:initial;--l-E5E5E5:initial;--b-EDEDED:initial;--t-989898:initial;--b-F1F1F1:initial;--b-F8E3D3:initial;--t-7A3F12:initial;--l-A7A7A7:initial;--b-EAF7EF:initial;--b-FDF0F0:initial;--b-989898:initial;--b-E8F5E9:initial;--l-E6E6E6:initial;--b-BEF2BD:initial;--b-F5E9F2:initial;--b-FDE3E3:initial;--b-FAFAF7:initial;--l-B9B2A0:initial;--b-F1EEE6:initial;--t-5B5340:initial;--l-C9C9C9:initial;--l-DEB7D5:initial;--l-9FDC9D:initial;--b-E6F7F1:initial;--l-A5A5A5:initial;--l-A9A9A9:initial;--l-AEAEAE:initial;--b-EEF9F2:initial;--l-E7E7E7:initial;--l-DDE7E2:initial;--l-D4D4D4:initial;--t-1F7A55:initial;--t-555566:initial;--b-8ED8EC:initial;--l-BDBDB8:initial;--t-1E6B2A:initial;--t-9B2C20:initial;--b-7BD389:initial;--b-EAF8EF:initial;--l-DFDFDF:initial;--l-DDDDDD:initial;--t-B4471F:initial;--l-E0E0E0:initial;--t-7E7E7E:initial;--l-E4E4E0:initial;--l-DBDBDB:initial;--t-B4002B:initial;--l-555555:initial;--l-F08A4B:initial;--l-8ED8EC:initial;--t-666666:initial;--t-444444:initial;--l-F5C2D9:initial;--b-F7FBF7:initial;--l-989898:initial;--t-333333:initial;--b-FFD9D9:initial;--b-FFF4B8:initial;--b-F7DDF6:initial;--b-E7D9FB:initial;--b-E6E6E6:initial;--b-D6F1EA:initial;--b-DFF5D6:initial;--b-DBDBDB:initial;--b-E9E3FA:initial;--b-FFF5F8:initial;--b-F7F7F7:initial;--l-E3F5FA:initial;--b-F7C9A6:initial;--b-FFFDF2:initial;--t-1D6B2A:initial;--t-B0002B:initial;--t-888888:initial;--b-ECE6FB:initial;--b-FFF1F2:initial;--b-F4F4F1:initial;--b-D6D6D2:initial;--b-EEEEEE:initial;--l-A3A3A3:initial;--t-0149AF:initial;--t-013A8C:initial;--l-0149AF:initial;--b-0149AF:initial;--b-013A8C:initial;--b-808080:initial;--l-808080:initial;--l-FFF7CC:initial;--l-E8F9E8:initial;--b-E3E9FB:initial;--l-A0B6F2:initial;--b-C6D1EF:initial;--b-B0E2DE:initial}
+/* printed pages (worksheets, certificates, exam papers), the benches of the experiments, the island map, the concept map and the practice room of Stages 1-2 stay light in dark mode: their colours fall back to the light values (DARK-PAPER-01) */
+html.dark .a4,html.dark .pcprint,html.dark .xp-svg,html.dark .isle-map,html.dark .cmsvg,html.dark .tp-room{color-scheme:light;--b-FFFFFF:initial;--t-222222:initial;--t-000000:initial;--l-FFE555:initial;--b-CACACA:initial;--t-575757:initial;--l-222222:initial;--b-F2F2F2:initial;--b-FFF7CC:initial;--l-CACACA:initial;--b-222222:initial;--b-FFE555:initial;--b-7FD3A1:initial;--b-E98A8A:initial;--l-FFFFFF:initial;--t-808080:initial;--l-F2F2F2:initial;--l-BEF2BD:initial;--b-E8F9E8:initial;--l-F0B4B4:initial;--b-FFF8F8:initial;--b-000000:initial;--l-575757:initial;--b-FDECEC:initial;--t-DD0035:initial;--t-287C34:initial;--b-F3F3F3:initial;--b-F9F9F9:initial;--l-E4E4E4:initial;--t-145C34:initial;--t-8F2424:initial;--l-D9D9D9:initial;--l-F3F3F3:initial;--b-F0F0F0:initial;--l-8D8D8D:initial;--b-F4F4F4:initial;--l-D6D6D6:initial;--l-E9E9E9:initial;--t-111111:initial;--l-999999:initial;--b-CCCCCC:initial;--l-666666:initial;--t-555555:initial;--b-F08A4B:initial;--l-F3C2C2:initial;--l-D6D6D2:initial;--l-8FD0AA:initial;--b-F1FAF4:initial;--l-EBA9A9:initial;--l-000000:initial;--l-D0D0D0:initial;--t-939393:initial;--l-939393:initial;--l-DADADA:initial;--l-ABABAB:initial;--l-333333:initial;--b-FFF7F7:initial;--b-F6F6F6:initial;--b-EEF8F1:initial;--b-F1EAFD:initial;--t-5B33B0:initial;--t-6E6E6E:initial;--b-FBE3E3:initial;--t-9B1C1C:initial;--b-ECECEC:initial;--l-DEDEDE:initial;--b-575757:initial;--b-E4E4E4:initial;--b-F0A3A3:initial;--b-F0646B:initial;--b-A5A5A5:initial;--l-9BD2A4:initial;--b-EAF7EC:initial;--l-BABABA:initial;--t-C2410C:initial;--t-B3261E:initial;--l-C7C7C7:initial;--t-949494:initial;--t-1E7D4F:initial;--b-FFEAF5:initial;--b-E3F5FA:initial;--b-EFEFEF:initial;--l-D3D3D3:initial;--l-E5E5E5:initial;--b-EDEDED:initial;--t-989898:initial;--b-F1F1F1:initial;--b-F8E3D3:initial;--t-7A3F12:initial;--l-A7A7A7:initial;--b-EAF7EF:initial;--b-FDF0F0:initial;--b-989898:initial;--b-E8F5E9:initial;--l-E6E6E6:initial;--b-BEF2BD:initial;--b-F5E9F2:initial;--b-FDE3E3:initial;--b-FAFAF7:initial;--l-B9B2A0:initial;--b-F1EEE6:initial;--t-5B5340:initial;--l-C9C9C9:initial;--l-DEB7D5:initial;--l-9FDC9D:initial;--b-E6F7F1:initial;--l-A5A5A5:initial;--l-A9A9A9:initial;--l-AEAEAE:initial;--b-EEF9F2:initial;--l-E7E7E7:initial;--l-DDE7E2:initial;--l-D4D4D4:initial;--t-1F7A55:initial;--t-555566:initial;--b-8ED8EC:initial;--l-BDBDB8:initial;--t-1E6B2A:initial;--t-9B2C20:initial;--b-7BD389:initial;--b-EAF8EF:initial;--l-DFDFDF:initial;--l-DDDDDD:initial;--t-B4471F:initial;--l-E0E0E0:initial;--t-7E7E7E:initial;--l-E4E4E0:initial;--l-DBDBDB:initial;--t-B4002B:initial;--l-555555:initial;--l-F08A4B:initial;--l-8ED8EC:initial;--t-666666:initial;--t-444444:initial;--l-F5C2D9:initial;--b-F7FBF7:initial;--l-989898:initial;--t-333333:initial;--b-FFD9D9:initial;--b-FFF4B8:initial;--b-F7DDF6:initial;--b-E7D9FB:initial;--b-E6E6E6:initial;--b-D6F1EA:initial;--b-DFF5D6:initial;--b-DBDBDB:initial;--b-E9E3FA:initial;--b-FFF5F8:initial;--b-F7F7F7:initial;--l-E3F5FA:initial;--b-F7C9A6:initial;--b-FFFDF2:initial;--t-1D6B2A:initial;--t-B0002B:initial;--t-888888:initial;--b-ECE6FB:initial;--b-FFF1F2:initial;--b-F4F4F1:initial;--b-D6D6D2:initial;--b-EEEEEE:initial;--l-A3A3A3:initial;--t-707070:initial;--t-0149AF:initial;--t-013A8C:initial;--l-0149AF:initial;--b-0149AF:initial;--b-013A8C:initial;--b-808080:initial;--l-808080:initial;--l-FFF7CC:initial;--l-E8F9E8:initial;--b-E3E9FB:initial;--l-A0B6F2:initial;--b-C6D1EF:initial;--b-B0E2DE:initial}
 html.dark .brand img,html.dark .authmark img,html.dark .fbrand>img{background:#FBFAF6;border-radius:6px;padding:2px 6px}
 html.dark .fig,html.dark .pfig,html.dark .qfig,html.dark .scope,html.dark .cmap svg,html.dark .ws{background:#F3F1EB;border-radius:6px;color:#222}
 html.dark .fig *{color:#222}

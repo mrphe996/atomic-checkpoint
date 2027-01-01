@@ -36,7 +36,7 @@
       g.append(S('rect', { x: 250, y: 320, width: 400, height: 14, fill: '#BFD9F2', stroke: C.ink, 'stroke-width': 2 }), S('rect', { x: 250, y: 334, width: 400, height: 8, fill: '#9AA5B8' }),
         S('line', { x1: 450, x2: 450, y1: 60, y2: 320, stroke: C.mut, 'stroke-dasharray': '6 5', 'stroke-width': 2 }), label(450, 50, 'pháp tuyến', C.mut, 12),
         ray(src[0], src[1], P[0], P[1]), ray(P[0], P[1], P[0] + 380 * Math.cos(-a * RAD), P[1] + 380 * Math.sin(-a * RAD)),
-        arc(450, 320, 70, -90, -90 - (90 - a), '#FF9F43'), arc(450, 320, 70, -90, -a, C.pri), label(410, 230, `i = ${90 - a}°`, '#FF9F43'), label(492, 230, `r = ${90 - a}°`, C.pri),
+        arc(450, 320, 70, -90, -90 - (90 - a), '#FF9F43'), arc(450, 320, 70, -90, -a, C.pri), label(385, 230, `i = ${90 - a}°`, '#FF9F43'), label(515, 230, `r = ${90 - a}°`, C.pri),
         S('g', { transform: `translate(${src[0]},${src[1]}) rotate(${a})` }, torch(0, 0)));
       read.innerHTML = ''; read.append(t.h('span', {}, 'Góc tới i = ', t.h('b', {}, (90 - a) + '°')), t.h('span', {}, 'Góc phản xạ r = ', t.h('b', {}, (90 - a) + '°')), t.h('b', {}, 'Góc tới luôn bằng góc phản xạ.'),
         t.h('span', { class: 'tonly' }, 'Đo góc so với pháp tuyến (đường vuông góc với gương), không so với mặt gương.'));
