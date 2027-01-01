@@ -175,9 +175,9 @@ READ["8.3"] = L(
 # 8.4 Neutralisation · 7Cc.04
 # =====================================================================================================
 READ["8.4"] = L(
-    H("A bee sting and a wasp sting",
-      "Old remedies say: put baking soda on a bee sting but vinegar on a wasp sting.",
-      "Bee stings are slightly acidic and wasp stings slightly alkaline. Can you see the idea behind the remedies?"),
+    H("Acid on the bench",
+      "A teacher spills a little dilute acid on the bench. She shakes baking soda over it. It fizzes for a while and then stops. Now she can wipe it up safely.",
+      "Baking soda is a weak alkali. What do you think it did to the acid?"),
     I("Neutralisation",
       "When an acid and an alkali react, they cancel each other out. This is **neutralisation**.",
       table=[["Reactants", "", "Products"], ["**acid + alkali**", "→", "**salt + water**"], ["hydrochloric acid + sodium hydroxide", "→", "sodium chloride + water"],
@@ -221,7 +221,7 @@ READ["8.4"] = L(
          Ex("Explain why farmers add lime to some fields.", ans="The soil is too acidic for crops; lime is a base that neutralises the acid."),
          Ex("Quick quiz.", ("Blue litmus is dipped into lemon juice. What colour does it turn?", "red"), ("A solution has pH 9. Acidic, neutral or alkaline?", "alkaline"),
             ("What are the products of neutralisation?", "a salt and water"), ("How do we test for hydrogen?", "a lighted splint gives a squeaky pop")),
-         Ex("Why do the old bee and wasp sting remedies make sense? Use the word neutralise.", ans="Baking soda (alkaline) neutralises the acidic bee sting; vinegar (acidic) neutralises the alkaline wasp sting.", think=True)],
+         Ex("A teacher shakes baking soda over spilt acid before she wipes it up. Why? Use the word neutralise.", ans="Baking soda is a weak alkali. It neutralises the acid, so the spill is safer to wipe up.", think=True)],
         ["describe neutralisation and write word equations", "describe how pH changes during neutralisation", "give everyday uses of neutralisation"],
         look=["the pH graph and its jump at 25 cm³", "everyday uses of neutralisation"],
         note="Read it after the video: neutralisation, the pH curve and everyday uses, plus a quick quiz (answers at the back)."),
