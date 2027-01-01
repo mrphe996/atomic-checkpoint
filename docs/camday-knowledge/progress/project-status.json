@@ -272,7 +272,7 @@
   "science1Jan2027": {
    "updated": "2027-01-02",
    "status": "on staging with the sealed pack (backup of 2027-01-01T16-31-49Z), waits for the owner's word for production",
-   "what": "sections 64, 66 and 68: 81 questions of the Unit Tests of Science 7 to 9, two lessons of Science 8 and 9 with their books",
+   "what": "sections 64, 66 and 68: 76 questions of the Unit Tests of Science 7 to 9, two lessons of Science 8 and 9 with their books",
    "commits": "9f66ec14, 1059b2c6",
    "release": "the whole answer pack of staging, books s8u06 and s9u03 (copy-in), then the page"
   }
