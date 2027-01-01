@@ -3,7 +3,7 @@
 // and this file at the commit; every call carries the word in the header x-once and goes through net.http_post in the SQL editor, so no key leaves the database. Afterwards the function becomes a 410 stub.
 // PATCHES = [{ u: unit, id, set: { field: new value, null takes it away }, opt: { place: words or { t, e } } or full: the whole question with its keys, or sort: true (the options P, Q, R in the order of the picture, each with its key), ans: the right answer as a learner gives it }]
 // stands only in the deployed text, never in git. do=look says what would change, which `ans` the key does not take (wrong), which questions of the units differ from web/content at COMMIT, and the
-// explanations of the questions whose words changed (they may speak of the old ones); do=write backs the pack up and writes it when nothing is wrong and no learner has one of the units open; do=scan&also=stage13-,stage14-: ids of questions whose picture does not fit the key. do=revs&also=…: papers whose version on the page and in the pack is not the same.
+// explanations of the questions whose words changed (they may speak of the old ones); do=write backs the pack up and writes it when nothing is wrong and no learner has one of the units open; do=scan&also=stage13-,stage14-: ids of questions whose picture does not fit the key. do=revs&also=…: papers whose version on the page and in the pack is not the same. do=words&also=…: the sealed copy takes the wording of the page (the sentence of the task only).
 // deno-lint-ignore-file no-explicit-any
 const PATCHES: any[] = (globalThis as any).PATCHES || [];
 // MOVES = [{ u: unit, a: [ids of Paper A], b: [ids of Paper B] }]: a[i] and b[i] change places, with their keys; a second run finds nothing to move and writes nothing.
@@ -34,6 +34,8 @@ Deno.serve(async (req) => {
       for (const u of more.filter((u) => U[u].papers && /-unit\d+$/.test(u))) { const T = (await page(u)).tests; for (const F in U[u].papers) if (R.paperRev(U[u].papers[F]) !== R.paperRev(T[F] || [])) out.push(`${u} ${F}`); } return Response.json({ units: more.length, out }); }
     if (ask.get('do') === 'places') { const out: Record<string, number[]> = {};   // how evenly the options are used, by course: numbers only
       for (const u in U) for (const q of all(U[u].papers || {})) if (q.type === 'mcq') { const o = out[u.split('-')[0]] ||= [0, 0, 0, 0, 0, 0]; o[q.options.findIndex((x: any) => x.ok)]++; } return Response.json(out); }
+    if (ask.get('do') === 'words') for (const u of more) { const T = Object.fromEntries(all((await page(u)).tests || {}).map((q) => [q.id, q]));   // the wording of the page, where only the sentence of the task differs; no key is touched
+      for (const p of all(U[u].papers || {})) { const q = T[p.id]; if (q && p.prompt !== q.prompt && pub({ ...p, prompt: q.prompt }) === pub(q)) { p.prompt = q.prompt; changed++; } } }
     for (const u of new Set([...PATCHES, ...MOVES].map((p) => p.u).concat(more))) { const c = await page(u);
       for (const F of ['A', 'B']) if (MOVES.length && c.tests && ids(c.tests[F]) !== ids(U[u].papers[F])) differ.push(`${u} Paper ${F}`);   // the page and the pack hold the same questions in the same order
       for (const q of all(c.tests || c.papers || {})) { const p = all(U[u].papers || {}).find((x) => x.id === q.id); if (!p || pub(p) !== pub(q) || mine.has(q.id) && flat(G.stripKeys(p)) !== flat(q)) { differ.push(q.id); if (p) { const s = G.stripKeys(p); apart[q.id] = pub(p) === pub(q) ? Object.keys({ ...s, ...q }).filter((f) => flat(s[f]) !== flat(q[f])).map((f) => `${f}: ${flat(s[f])} | ${flat(q[f])}`.slice(0, 300)) : [pub(p), pub(q)]; } } } }
@@ -44,7 +46,7 @@ Deno.serve(async (req) => {
     const st = await fetch(`${URL0}/rest/v1/test_starts?select=unit&started_at=gt.${new Date(Date.now() - 864e5).toISOString()}&unit=in.(${[...new Set([...PATCHES, ...MOVES].map((p) => p.u))].join()})`, { headers: auth }); if (!st.ok) throw new Error('sittings ' + st.status);
     const open = (await st.json()).length;
     const out = { units: Object.keys(U).length, open, changed, missing: Object.keys(found).filter((k) => found[k] < 0), same: Object.keys(found).filter((k) => !found[k]), wrong, differ, ...(ask.get('do') === 'look' ? { read, apart, key: Object.fromEntries(PATCHES.filter((p) => wrong.includes(p.id)).map((p) => [p.id, find(p.u, p.id)])) } : {}) };   // key: the question as it lies in the pack, only where the answer and the key do not agree
-    if (ask.get('do') !== 'write' || !changed || wrong.length || out.missing.length || open) return Response.json(out);
+    if (!['write', 'words'].includes(ask.get('do') || '') || !changed || wrong.length || out.missing.length || open) return Response.json(out);
     const bak = `units.enc.bak-${new Date().toISOString().replace(/[:.]/g, '-')}`, T = { ...auth, 'Content-Type': 'text/plain' };
     const b = await fetch(S + bak, { method: 'POST', headers: T, body: old }); if (!b.ok) throw new Error('backup ' + b.status);
     const iv = crypto.getRandomValues(new Uint8Array(12)), gz = new Uint8Array(await new Response(new Blob([JSON.stringify(U)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
