@@ -19,7 +19,7 @@
     pulse: 'heartrate', windpipe: 'partwindpipe', diaphragm: 'partdiaphragm', respiratorysystem: 'respiratory', seriescircuit: 'circuitseries', parallelcircuit: 'circuitparallel', circuitdiagram: 'circuit', ray: 'symarrow', rusting: 'rustynail',
     light: 'bulb', organ: 'bodyorgans', metal: 'cogwheel', translucent: 'lamp', see: 'observe', aluminium: 'can', aluminiumdrinkscans: 'can', gap: 'circuitgap',   // these had the picture of another answer of the same question
     card: 'cardboard', thecard: 'cardboard', orangejuice: 'juice', cookingoil: 'oil', onlyoil: 'oil', acoffeefilter: 'filter', asieve: 'sieve', thesieve: 'sieve', sieves: 'sieve', agardensieve: 'sieve', useasieve: 'sieve', shakingoutpebbles: 'sieve',
-    carpet: 'rug', aroughcarpet: 'rug', fridgemagnet: 'magnet', thefridgemagnet: 'magnet', cracks: 'groundcrack' };
+    carpet: 'rug', aroughcarpet: 'rug', fridgemagnet: 'fridge', thefridgemagnet: 'fridge', cracks: 'groundcrack' };
   // the library drawing has the word's own name
   'root seed seeds healthy pale wilt sieve sugar sand filter muddy funnel material tadpole foodchain fossil extinct pull forcemeter gravity orbit shadow skeleton skull ribs backbone producer consumer particles layer circuit socket corner erupt ash earthquake lava muscle infection spores pollen nectar evaporate oxygen carbondioxide magneticfield bloodvessels artery vein sperm virus disease infectious foodweb herbivore sink erosion pesticide compost clay angle prism refraction container reflect pour vinegar oil juice clingfilm'
     .split(' ').forEach(w => { SCI[w] = w; });

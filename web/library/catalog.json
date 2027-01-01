@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31",
+ "generated": "2027-01-01",
  "layers": [
   "bg",
   "char",
@@ -25522,6 +25522,19 @@
    ],
    "animated": true,
    "use": "Art.svg('crystal', size)"
+  },
+  {
+   "id": "art/paperball",
+   "kind": "asset",
+   "set": "art",
+   "name": "paperball",
+   "keywords": [],
+   "size": [
+    120,
+    120
+   ],
+   "animated": true,
+   "use": "Art.svg('paperball', size)"
   },
   {
    "id": "art/labtrolley",
