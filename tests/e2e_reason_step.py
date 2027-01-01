@@ -46,6 +46,13 @@ with sync_playwright() as p:
     pg.evaluate("QE.aiMark = async () => ({ ok: true, frac: 1, hits: [true, true], via: 'ai' })"); typed('The light takes another way out of the water to us.'); s = state(); ok(s['done'] == 1 and s['score'] == 0.5, 'the AI has read it: its word counts'); pg.evaluate('QE.aiMark = window.keepAi')
     blood = ['stage8-unit02', 's8u02v3k7q']; pg.evaluate(SHOW, blood); typed('O positive is O negative'); s = state(); ok(s['tries'] == 0 and s['done'] == 0 and not s['step'] and 'more than one answer' in s['t'], 'two blood groups: asked which one, no try is used'); typed('O negative'); s = state(); ok(s['done'] == 1 and s['score'] == 1, 'one of them: full marks on the first try')
     pg.evaluate(SHOW, tank); typed('Tank B is shallow so I take the other one.'); s = state(); ok(s['step'] and s['tries'] == 0 and 'Choose the tank' in s['t'], '"the other one" is no name: the step asks for the tank as well')
+    # the old remedies for a sting: the idea and the doctors' no are two parts, and who praises a remedy does not get past the second (S7-UT-SAFETY-01)
+    sting = pg.evaluate("async () => (await (await fetch('content/stage7-unit08.json')).json()).sections.flatMap(s => s.adv).find(q => q.id === 'u8s4n16')"); good, bad = pg.evaluate("q => [true, false].map(w => q.follow.lines.map(l => l.options.find(o => !!o.ok === w).t))", sting)
+    for t in ('so put a lot of both on the skin.', 'so the remedies work very well.', 'and doctors are wrong.'):
+        pg.evaluate(SHOW, [sting, 0]); typed('Baking soda neutralises the acid of a bee sting and vinegar neutralises the alkali of a wasp sting. The venom is under the skin, ' + t); a = state(); pick(good[0]); pick(bad[1]); check(); s = state()
+        ok(a['step'] and a['tries'] == 0 and s['tries'] == 1 and s['done'] == 0, f'the sting, "{t}": all the key words, and the wrong "no" is not right')
+    pg.screenshot(path='/tmp/sting.png', full_page=True); pick(good[1]); check(); s = state(); ok(s['done'] == 1 and s['score'] == 0.5 and s['hit'] == 3, 'then both parts right: done, half')
+    pg.evaluate(SHOW, [sting, 0]); typed(pg.evaluate('R.q.model')); [pick(t) for t in good]; check(); s = state(); ok(s['done'] == 1 and s['score'] == 1 and s['hit'] == 3, 'the model answer and both right parts: full marks')
     # who is meant
     pg.evaluate(SHOW, tank); typed('It’s A because it is deeper.'); s = state(); ok(s['done'] == 1 and s['score'] == 1 and not s['step'], 'a curly apostrophe changes nothing: full marks at once')
     for t in ('A is wrong, I choose B', 'It isn’t A, it’s B because it is wider', 'B because the water is deeper in A'):

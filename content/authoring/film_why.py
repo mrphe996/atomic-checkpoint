@@ -3,7 +3,7 @@ The marker of a typed explanation looks for key words. "Her mass changes, her we
 It costs no try and needs no AI. The first sentence is the right one, the other two turn it round or hold a common mistake, each with the words the learner reads after choosing it.
   python3 content/authoring/film_why.py            puts them into the lessons (web/content/stage5-9-unitNN.json, q.follow)
   python3 content/authoring/film_why.py --check    is every lesson as written here, and has every typed explanation of a film, of Stages 5-6 and of the required questions its sentences
-The rows of Practice stand in practice_why.py; 13 questions there have two or three sentences to finish instead, kept in the lesson itself (FOLLOW-TURN-01).
+The rows of Practice stand in practice_why.py; 14 questions there have two or three sentences to finish instead, kept in the lesson itself (FOLLOW-TURN-01).
 Not here: s7u01v3k3q asks for an opinion (any of four risks); s7u11v3k7q is read sentence by sentence (maths_video/says.py)."""
 from practice_why import PRACTICE
 ASK = "Your answer has the key words. Now choose the sentence that says what you mean."
