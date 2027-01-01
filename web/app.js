@@ -1538,7 +1538,7 @@
         } }, 'Check my sentences'), f3));
       box.append(el('div', { class: 'btnrow', style: 'margin-top:14px' },
         i > 0 ? el('button', { type: 'button', class: 'btn small', onclick: () => { i--; draw(); } }, '← Previous word') : null,
-        i < words.length - 1 ? el('button', { type: 'button', class: 'btn small gold', onclick: () => { i++; draw(); } }, 'Next word →') : el('span', { class: 'muted' }, 'That was the last word.')));
+        i < words.length - 1 ? el('button', { type: 'button', class: `btn small${calm() ? '' : ' gold'}`, onclick: () => { i++; draw(); } }, 'Next word →') : el('span', { class: 'muted' }, 'That was the last word.')));
     };
     draw(); return box;
   }
@@ -3259,7 +3259,7 @@
       quiet ? null : facts,
       t.secs && t.secs.length ? el('div', { class: 'exsecs', id: 'examSecs' }, ...t.secs.map(x => el('span', { class: 'exsec' }, el('b', {}, x.name), ` · Q${x.from === x.to ? x.from : `${x.from}–${x.to}`} · ${x.marks} marks`))) : null,
       el('ul', { class: 'exrules' }, rule('clock', '#2EAD6B', 'The clock keeps running', 'It starts when you press Start, even if you leave the page. At 0:00 your answers are handed in.'),
-        rule('flag', '#E0A800', t.flag ? 'Flag and come back' : 'Save for later', 'No hints or videos during the paper. Answers are saved as you go.'),   // as the button in the room is called
+        rule('flag', '#E0A800', t.flag ? 'Flag and come back' : 'Save for later', 'Mark a question and come back to it. No hints or videos during the paper. Answers are saved as you go.'),   // as the button in the room is called
         rule('help-circle', '#E5484D', 'Exam conditions', `The paper opens full screen and the rest of the site is closed. After ${EXAM_MAX_LEAVES - 1} warnings for leaving, the ${EXAM_MAX_LEAVES === 3 ? 'third' : EXAM_MAX_LEAVES + 'th'} time hands your paper in.`),
         ...(quiet ? [rule('trophy', '', 'Marking', (t.extra || []).map(x => el('p', {}, ...[].concat(x))))] : (t.extra || []).map(x => rule('trophy', '#9B5DE5', 'Marking', x)))),
       t.resume ? el('div', { class: 'banner info', id: 'draftNote' }, 'This paper is already running – carry on where you stopped. The clock has not stopped.') : null,

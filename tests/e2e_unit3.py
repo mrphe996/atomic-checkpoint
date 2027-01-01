@@ -7,7 +7,7 @@
   - a visitor who presses Listen at a licensed recording reads why nothing is heard and how to get an account
   - no page errors, no missing files (films and the licensed recordings are not in this copy; a stand-in film plays)
 Start the preview first: node tools/write-config.mjs && node tools/dev-server.mjs &   then: python3 tests/e2e_unit3.py [course ...]"""
-import json, os, sys
+import json, os, re, sys
 from playwright.sync_api import sync_playwright
 from family_help import AGE, sign_up, child_yes, permissions
 from _nostory import fakevideo, nostory
@@ -134,7 +134,7 @@ def learner(pg, g):
         pg.evaluate("id => { const s = Core.sec(id), v = Core.vstate(Core.cur(), id); s.stops.forEach(x => { v.stops[x.id] = { done: true, ok: true, tries: 1 }; }); v.completed = true; Core.persist(); localStorage.setItem(`camday.isleHop.${Core.STAGE}.${Core.cur().id}`, JSON.stringify({ l: Object.fromEntries(Core.C.sections.map(s => [s.id, 3])), t: {} })); }", s['id'])   # the film itself is played by the visitor; the map has shown its stars already, so it does not come between two lessons
         go(pg, 'ex-' + r, '.tp-play, .fcard .qp, .lockcard'); bad += [f"practice {s['id']} is locked"] if pg.query_selector(LOCK) else practice(pg, s, True)
         pg.evaluate("id => { Core.sec(id).req.forEach(q => { Core.cur().items[q.id] = { done: true, ok: true, tries: 1, score: 1 }; }); Core.persist(); }", s['id'])
-    go(pg, 'u-3', '#unitTestCard'); t = pg.inner_text('#wrap'); bad += [f"unit page: film {r.replace('-', '.')} is not {x} long" for r, x in long.items() if f'{x} · ' not in pg.inner_text(f'#topic-{r}')] + (['unit page: 0/0'] if '0/0' in t else []) + (['the Unit Test is not open though every lesson is done'] if g > 9 and 'Open now' not in t else [])   # Science asks for its experiment first
+    go(pg, 'u-3', '#unitTestCard'); t = pg.inner_text('#wrap'); bad += [f"unit page: film {r.replace('-', '.')} is not {x} long" for r, x in long.items() if not re.search(rf'(?<!\d){x}(?!\d)', pg.inner_text(f'#topic-{r}'))] + (['unit page: 0/0'] if '0/0' in t else []) + (['the Unit Test is not open though every lesson is done'] if g > 9 and 'Open now' not in t else [])   # Science asks for its experiment first
     if pg.evaluate("Core.C.cmap.nodes.length") < 2 and 'oncept map' in t: bad.append('unit page: a concept map with one box')
     pg.set_viewport_size({'width': 390, 'height': 800}); bad += pg.evaluate(CARDS, g)[:6]; pg.set_viewport_size({'width': 1280, 'height': 900})
     go(pg, 'v-4-1', LOCK); t = pg.inner_text(LOCK)

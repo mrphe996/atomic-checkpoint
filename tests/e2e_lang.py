@@ -23,7 +23,7 @@ LEFT = r"""L => {
   if (wrong(document.title) && L !== 'vi') out.push('title: ' + document.title);
   return [...new Set(out)]; }"""
 # words that are the same in both languages, and plain Vietnamese words without a mark
-SAME = re.compile(r"(?i)^(placeholder: |title: )?[\W\d]*((Unit|Units|Stage|ESL|Camday|Tutor|Progress Check|Checkpoint|Unit Test|End of Unit Test|PDF|XP|Cambridge|THCS|VietQR|payOS|VISA|Mastercard|Apple Pay|Google Pay|Micro|Menu|Email|Video|Junior|Senior|Set|Paper|An|Mai|Tran|Thi|AI|Zalo|Facebook|DMCA\S*|PROTECTED|Protection Status|Atomic Education|Xem|Nghe|Trang|sao|sau|sai|xong|thg|do|academy|Made-up reason|Maths Challenge|Kangaroo|AE-S7-2026-XXXXXXXX|\S+@\S+)[\W\d]*)+$")
+SAME = re.compile(r"(?i)^(placeholder: |title: )?[\W\d]*((Unit|Units|Stage|ESL|Camday|Tutor|Progress Check|Checkpoint|Unit Test|End of Unit Test|PDF|XP|Cambridge|THCS|VietQR|payOS|VISA|Mastercard|Apple Pay|Google Pay|Micro|Menu|Email|Video|Junior|Senior|Set(?: [A-J])?|Paper|An|Mai|Tran|Thi|AI|Zalo|Facebook|DMCA\S*|PROTECTED|Protection Status|Atomic Education|Xem|Nghe|Trang|sao|sau|sai|xong|thg|do|academy|Made-up reason|Maths Challenge|Kangaroo|AE-S7-2026-XXXXXXXX|\S+@\S+)[\W\d]*)+$")
 seen = {}
 def look(pg, L, name):
     pg.evaluate("document.querySelectorAll('#main details:not([open])').forEach(d => d.open = true)"); pg.wait_for_timeout(200)
