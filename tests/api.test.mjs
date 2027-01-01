@@ -49,15 +49,17 @@ function fakeSupabase() {
     const t = u.pathname.replace('/rest/v1/', '');
     if (t === 'rpc/may') return json(200, true);   // the family said yes; tests/test_tutor.mjs and tests/test_signup.mjs cover a no
     if (t === 'rpc/has_subscription') return json(200, T.subscriptions.some(s => s.parent_id === JSON.parse(opt.body).p_parent && ['active', 'trialing'].includes(s.status)));
+    if (t === 'rpc/open_sitting') {   // as supabase/migrations/20270101000400_open_sitting.sql (tests/sql/sitting.sh)
+      const b = JSON.parse(opt.body), key = { learner_id: b.p_learner, unit: b.p_unit, form: b.p_form }, is = x => Object.keys(key).every(k => x[k] === key[k]), runs = x => Date.now() - Date.parse(x.started_at) <= parseInt(b.p_run, 10) * 1000, was = T.test_starts.find(is);
+      if (b.p_paper && !(was && runs(was))) { T.test_starts = T.test_starts.filter(x => x !== was).concat({ ...key, started_at: new Date().toISOString() }); T.test_papers = T.test_papers.filter(x => !is(x)).concat({ ...key, paper: b.p_paper }); }
+      const now = T.test_starts.find(is); return json(200, now && runs(now) ? { at: now.started_at, paper: (T.test_papers.find(is) || { paper: null }).paper } : null); }
     const rows = T[t]; if (!rows) return json(404, {});
     if (m === 'GET') { let r = rows.filter(x => match(x, u.searchParams)); if (u.searchParams.get('order') === 'n.asc') r = r.sort((a, b) => a.n - b.n); return json(200, r); }
     if (m === 'POST') { const b = JSON.parse(opt.body); const row = { id: crypto.randomUUID(), created_at: new Date().toISOString(), ...b };
       if (t === 'attempts' && rows.some(r => r.learner_id === b.learner_id && r.client_key === b.client_key)) return json(409, {});
-      if (t === 'test_starts') { const ex = rows.find(r => r.learner_id === b.learner_id && r.unit === b.unit && r.form === b.form); if (ex) return json(201, []); row.started_at = row.created_at; }
-      if (t === 'test_papers') T.test_papers = T.test_papers.filter(r => !(r.learner_id === b.learner_id && r.unit === b.unit && r.form === b.form));
       if (t === 'subscriptions') { const i = rows.findIndex(r => r.provider_subscription_id === b.provider_subscription_id); if (i >= 0) { rows[i] = { ...rows[i], ...b }; return json(201, [rows[i]]); } }
-      T[t].push(row); return json(201, [row]); }
-    if (m === 'DELETE') { const keep = rows.filter(x => !match(x, u.searchParams)); T[t] = keep; if (t === 'test_starts') T.test_papers = T.test_papers.filter(x => !match(x, u.searchParams)); return json(200, null); }
+      rows.push(row); return json(201, [row]); }
+    if (m === 'DELETE') { const keep = rows.filter(x => !match(x, u.searchParams)); T[t] = keep; if (t === 'test_starts') T.test_papers = T.test_papers.filter(x => keep.some(k => k.learner_id === x.learner_id && k.unit === x.unit && k.form === x.form)); return json(200, null); }
     if (m === 'PATCH') { const r = rows.filter(x => match(x, u.searchParams)); r.forEach(x => Object.assign(x, JSON.parse(opt.body))); return json(200, r); }
     return json(405, {});
   };
@@ -218,6 +220,12 @@ test('exam room: a paper is marked on the questions it was opened with, whatever
     const { T, f } = fakeSupabase(); T.question_overrides = []; clearOverrides(); await start.handle(req('POST', 'tA', body), f); T.test_starts[0].started_at = new Date(Date.now() - 3 * 36e5).toISOString();
     T.question_overrides = [{ unit, question_id: one.id, hidden: false, key_patch: { ...one, prompt: 'Another question?' } }]; clearOverrides(); await start.handle(req('POST', 'tA', body), f);
     assert.deepEqual(T.test_papers.map(x => x.paper.find(q => q.id === one.id).prompt), ['Another question?'], 'a new sitting gets the questions of today');
+    // while these answers are being marked, their time runs out and another device starts anew: that clock and its questions stay
+    const at2 = T.test_starts[0].started_at, later = new Date(Date.now() + 60000).toISOString(), busy = async (u, o = {}) => { const r = await f(u, o); if (o.method === 'POST' && u.endsWith('/attempts')) T.test_starts[0].started_at = later; return r; };
+    const [s3, b3] = await submit.handle(req('POST', 'tA', { ...body, answers: old, clientKey: 'c2', meta: { at: Date.parse(at2) } }), busy); assert.equal(s3, 201); assert.deepEqual([T.test_starts.map(x => x.started_at), T.test_papers.length], [[later], 1]);
+    // the same answers sent again, because the reply got lost, after one question has been replaced: no solution of the new one (AB-HISTORY-SOLUTION-01)
+    T.question_overrides = [{ unit, question_id: one.id, hidden: false, key_patch: { ...one, prompt: 'A third question?' } }]; clearOverrides(); const [s4, b4] = await submit.handle(req('POST', 'tA', { ...body, answers: old, clientKey: 'c2' }), f);
+    assert.deepEqual([s4, b4.duplicate, one.id in b3.solutions, one.id in b4.solutions, Object.keys(b4.solutions).length], [200, true, true, false, keys.A.length - 1]);
   } finally { process.env.BILLING = 'on'; clearOverrides(); }
 });
 

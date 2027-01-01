@@ -20,11 +20,13 @@ const PROFILES = {
   'one Core question of 2.2 left': [{ video: video({ completed: true, stops: { '2.2-k1': ok, '2.2-k2': ok } }), items: Object.fromEntries(Object.entries(done).filter(([id]) => id !== C.sections.find(s => s.id === '2.2').req[4].id)) }, 'core'],
   'one question answered, lesson not finished': [{ video: video({ completed: false, stops: { '2.2-k1': ok } }), items: done }, 'video']
 };
+// public.open_sitting (supabase/migrations/20270101000400_open_sitting.sql): a start with questions writes a clock when none runs; without them it only looks
+const sitting = (clocks, { p_unit: unit, p_form: form, p_run: run, p_paper: paper }) => { const runs = c => c.unit === unit && c.form === form && Date.now() - Date.parse(c.started_at) <= parseInt(run, 10) * 1000; if (paper && !clocks.some(runs)) clocks.push({ started_at: new Date().toISOString(), unit, form, paper }); const c = clocks.find(runs); return c ? { at: c.started_at, paper: c.paper || null } : null; };
 async function ask(state, saved, clocks, unit = U, form = 'A', course = 22, stage = 2) {
   const f = async (url, { method = 'GET', body } = {}) => { const [t] = url.split('/').pop().split('?'), give = x => ({ ok: true, json: async () => x, text: async () => JSON.stringify(x) });
     if (url.includes('/auth/v1/user')) return give({ id: PARENT });
     if (method === 'POST' && t === 'attempts') { const row = { id: 'a1', created_at: new Date().toISOString(), ...JSON.parse(body) }; saved.push(row); return give([row]); }
-    if (t === 'test_starts') { if (method === 'POST') clocks.push({ started_at: new Date().toISOString(), ...JSON.parse(body) }); return give(clocks); }
+    if (t === 'open_sitting') return give(sitting(clocks, JSON.parse(body))); if (t === 'test_starts') return give(clocks);
     return give({ learners: [{ id: KID, nickname: 'Trial', stage }], enrolments: course ? [{ stage: course }] : [], progress: [{ state }], profiles: [{ role: 'parent' }], attempts: saved }[t] || []); };
   const req = body => ({ method: 'POST', headers: { authorization: 'Bearer x' }, body: { learnerId: KID, unit, form, ...body } });
   return [await start(req({}), f), clocks.length, await handle(req({ answers: { t1: 0 }, clientKey: 'k1' }), f)];
@@ -127,8 +129,8 @@ const PEOPLE = {   // the learner who stands before course g (none: a visitor), 
   'a tester': [g => ({ stage: off(g), tester: true }), ALL]
 };
 const TOK = 'Bearer x.' + Buffer.from(JSON.stringify({ iss: vars.SUPABASE_URL + '/auth/v1' })).toString('base64url') + '.s';
-const net = (who, clocks = []) => async (url, { method, body } = {}) => { const [t, q = ''] = url.split('/').pop().split('?'); if (t === 'test_starts' && method === 'POST') clocks.push({ started_at: days(0), ...JSON.parse(body) }); const on = ((who || {}).enrol || []).filter(e => e.status === 'active'), give = x => ({ ok: true, json: async () => x, text: async () => JSON.stringify(x) });   // media_access: as in supabase/migrations/20261215000600_media_access.sql
-  return give({ user: () => ({ id: PARENT }), learners: () => [{ id: KID, stage: who.stage, org_id: who.org_id || null }], testers: () => (who.tester ? [{ learner_id: KID }] : []), enrolments: () => (who.enrol || []).filter(e => q.includes(`&stage=eq.${e.stage}&`)), media_access: () => !!who.tester || on.some(e => e.stage === JSON.parse(body).p_stage && !(Date.parse(e.expires_at) <= Date.now())), test_starts: () => clocks.filter(c => q.includes(`unit=eq.${c.unit}&`)) }[t]?.() || []); };
+const net = (who, clocks = []) => async (url, { method, body } = {}) => { const [t, q = ''] = url.split('/').pop().split('?'); const on = ((who || {}).enrol || []).filter(e => e.status === 'active'), give = x => ({ ok: true, json: async () => x, text: async () => JSON.stringify(x) });   // media_access: as in supabase/migrations/20261215000600_media_access.sql
+  return give({ user: () => ({ id: PARENT }), learners: () => [{ id: KID, stage: who.stage, org_id: who.org_id || null }], testers: () => (who.tester ? [{ learner_id: KID }] : []), enrolments: () => (who.enrol || []).filter(e => q.includes(`&stage=eq.${e.stage}&`)), media_access: () => !!who.tester || on.some(e => e.stage === JSON.parse(body).p_stage && !(Date.parse(e.expires_at) <= Date.now())), open_sitting: () => sitting(clocks, JSON.parse(body)), test_starts: () => clocks.filter(c => q.includes(`unit=eq.${c.unit}&`)) }[t]?.() ?? (t === 'open_sitting' ? null : [])); };
 for (const [name, [make, rule]] of Object.entries(PEOPLE)) { let lessons = 0, open = 0, tests = 0; const wrong = [];
   for (const g of base.Core.STAGES) { const who = make(g), D = JSON.parse(JSON.stringify(D0)), l = Object.values(D.accounts)[0].learners[0], f = net(who);
     if (who) { Object.assign(l, { stage: who.stage, org_id: who.org_id }); D.enrol = { [l.id]: who.enrol || [] }; D.admin = { testers: who.tester ? { [l.id]: true } : {} }; } else D.session = null;

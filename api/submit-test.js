@@ -59,6 +59,10 @@ export async function gate(user, learner, learnerId, unit, form, pack, f, sent) 
   return form === expected ? { prev, state } : no('wrong_paper', { expected });
 }
 
+// The sitting that runs, { at, paper }: its clock and the questions it was opened with; null when there is none, or none that young. With a paper a new one begins when none runs, clock and questions in one step:
+// who comes second, from another device or page, gets the questions of the first (AB-SNAPSHOT-RACE-01). paper is null for a sitting from before 1 January 2027
+export const sitting = (learnerId, unit, form, seconds, f, paper = null) => db('rpc/open_sitting', { method: 'POST', body: { p_learner: learnerId, p_unit: unit, p_form: form, p_run: seconds + ' seconds', p_paper: paper } }, f);
+
 export async function handle(req, f = fetch) {
   if (req.method !== 'POST') return [405, { error: 'method' }];
   const user = await getUser(req, f); if (!user) return [401, { error: 'sign_in' }];
@@ -69,19 +73,17 @@ export async function handle(req, f = fetch) {
   const learner = await ownsLearner(user.id, learnerId, f); if (!learner) return [403, { error: 'not_your_learner' }];
   let pack; try { pack = await loadPack(unit, f); } catch (e) { return [400, { error: 'unknown_unit' }]; }
   const { no, prev, state } = await gate(user, learner, learnerId, unit, form, pack, f, rows => { const same = rows.find(r => r.client_key === clientKey);
-    return same && [200, { attempt: rowToAttempt(same), solutions: Rules.solutions(Rules.paperOf(pack.papers, same.form, same.per)), duplicate: true }]; });
+    return same && [200, { attempt: rowToAttempt(same), solutions: Rules.solutions(Rules.paperOf(pack.papers, same.form, same.per).filter(q => (same.per[q.id] || {}).v === Rules.readsAs(q))), duplicate: true }]; });
   if (no) return no;
 
   // exam-room timing: from the moment the paper was opened
   const limit = (pack.final ? pack.minutes : Rules.UNIT_MINUTES) * 60;
-  const st = await db(`test_starts?learner_id=eq.${learnerId}&unit=eq.${unit}&form=eq.${form}&select=started_at`, {}, f);
-  const startedAt = st && st[0] ? st[0].started_at : null;
+  const sit = await sitting(learnerId, unit, form, Rules.LATE_S, f), startedAt = sit ? sit.at : null;
   if (!Rules.sittingOpen(startedAt, (meta || {}).at)) return [409, { error: 'old_sitting' }];
   const duration = Math.round((Date.now() - Date.parse(startedAt)) / 1000);
 
   // marked on the questions that were given out at the start (AB-LIVE-SITTING-02). One that still reads the same takes the key of today: an admin has put it right, or taken it away
-  const kept = (await db(`test_papers?learner_id=eq.${learnerId}&unit=eq.${unit}&form=eq.${form}&select=paper`, {}, f))[0], today = pack.papers[form];
-  const paper = kept ? kept.paper.map(q => today.find(x => x.id === q.id && Rules.readsAs(x) === Rules.readsAs(q)) || q) : today;
+  const today = pack.papers[form], paper = sit.paper ? sit.paper.map(q => today.find(x => x.id === q.id && Rules.readsAs(x) === Rules.readsAs(q)) || q) : today;
   // paragraph questions: marked by AI against the mark scheme; a confident mark is final, otherwise a teacher marks it with the AI suggestion
   const ans = { ...answers }; let marked = paper;
   const paras = paper.filter(q => q.type === 'para' && !q.voided && typeof answers[q.id] === 'string' && answers[q.id].trim());
@@ -99,7 +101,7 @@ export async function handle(req, f = fetch) {
     score: a.score, pct: a.pct, status: a.status, passed: a.status === 'final' ? a.passed : null, by_obj: a.byObj || null, weak: a.weak || null, remed: a.remed || null,
     finalised_at: a.status === 'final' ? new Date().toISOString() : null, started_at: startedAt, duration_s: duration, overtime: duration > limit + Rules.GRACE_S, leaves, auto_submitted: autoSub };
   const saved = await db('attempts', { method: 'POST', body: row, prefer: 'return=representation' }, f);
-  await db(`test_starts?learner_id=eq.${learnerId}&unit=eq.${unit}&form=eq.${form}`, { method: 'DELETE' }, f);
+  await db(`test_starts?learner_id=eq.${learnerId}&unit=eq.${unit}&form=eq.${form}&started_at=eq.${encodeURIComponent(startedAt)}`, { method: 'DELETE' }, f);   // this clock, not one that another device has started meanwhile
   return [201, { attempt: rowToAttempt(saved[0]), solutions: Rules.solutions(paper) }];
 }
 
