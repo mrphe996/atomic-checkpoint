@@ -20,7 +20,7 @@ LOOK = r"""([finger, full, root]) => {
     if (!vis(e) || e.disabled || e.closest('.toast,.xptoast,.lvtoast,.confetti,.a4,.geye,[aria-hidden="true"]')) continue;
     if (!pinned(e)) e.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
     const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, t = document.elementFromPoint(x, y);
-    if (hit(e, x, y) === false && !t.contains(e) && !e.matches('.mk,#lpWorld *')) say('covered', name(e) + ' under ' + name(t));
+    if (hit(e, x, y) === false && !t.contains(e) && !e.matches('.mk')) say('covered', name(e) + ' under ' + name(t));
     if (!finger || cs(e).display === 'inline' || e.matches('.mk,.cmn')) continue;
     const q = /checkbox|radio/.test(e.type || '') && e.closest('label') ? e.closest('label').getBoundingClientRect() : r;
     if (!(q.height >= 43.5 || (hit(e, x, y - 21) && hit(e, x, y + 21))) || !(q.width >= 43.5 || (hit(e, x - 21, y) && hit(e, x + 21, y)))) say('small', name(e) + ` ${Math.round(q.width)} × ${Math.round(q.height)}`);
@@ -58,7 +58,7 @@ with sync_playwright() as p:
             if pg.query_selector('#leaveAnyway'): pg.click('#leaveAnyway'); pg.wait_for_timeout(300); pg.evaluate(f"location.hash='{r}'"); pg.wait_for_timeout(600)
             if pg.evaluate('location.hash').startswith('#stage-') and not r.startswith('stage-'): pg.evaluate(f"location.hash='{r}'"); pg.wait_for_timeout(600)
         def look(who, r, touch=True, full=True): go(r); bad = pg.evaluate(LOOK, [finger and touch, full, '']); ok(not bad, f'L1 {size}: {who} #{r}' + (': ' + '; '.join(bad[:6]) + (f' … {len(bad)} in all' if len(bad) > 6 else '') if bad else ''))
-        pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#lpSel'); pg.evaluate(f"AtomicTheme.setMode('{theme}')"); look('guest', 'welcome', touch=False, full=False)
+        pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#lpSel'); pg.evaluate(f"AtomicTheme.setMode('{theme}')"); look('guest', 'welcome', touch=False)
         for r in GUEST: look('guest', r)
         pg.evaluate("(async () => { await Backend.signUp({ email: 'look@example.com', password: 'password123', name: 'Sam Look', birthYear: new Date().getFullYear() - 12, grade: 'Year 7', country: 'VN', schoolOther: 'Camday', tester: true }); await Core.boot(Core.C); })()"); pg.wait_for_timeout(1500); pg.evaluate(f"AtomicTheme.setMode('{theme}')")
         for stage, unit, routes in ROOMS:

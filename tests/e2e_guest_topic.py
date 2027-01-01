@@ -47,7 +47,7 @@ with sync_playwright() as p:
     for r in ('checkpoint-9', 'pc-9', 'pc-2'):
         pg.evaluate('r => { location.hash = r; }', r); pg.wait_for_selector('#pcList .pcc'); said = pg.eval_on_selector_all('#pcList .pcc.locked', "els => els.filter(e => /account needed|Sign up/.test(e.textContent) || e.querySelector('a.pccgo').getAttribute('href') !== '#pricing').length")
         ok(said == 0 and pg.locator('#pcList .pcc.locked').count() > 0, f'#{r}: a paid paper says that it needs a plan and leads to the prices, never "Free account needed"')
-    pg.goto(BASE + '?reset=1'); pg.wait_for_selector('#homeTabs'); pg.wait_for_timeout(600); pg.keyboard.press('Tab')
+    pg.goto(BASE + '?reset=1'); pg.wait_for_selector('.h2-page2'); pg.wait_for_timeout(600); pg.keyboard.press('Tab')
     ok(pg.evaluate("!!document.activeElement.closest('header, .skip') && !!(document.activeElement.compareDocumentPosition(document.querySelector('header .mainnav')) & 4)"), 'on a fresh home page the first Tab starts at the top of the page (TAB-SKIP-01)')
     size = pg.evaluate("(() => { const r = document.querySelector('.topright .langpill select').getBoundingClientRect(); return [r.width, r.height]; })()"); ok(min(size) >= 44 and pg.locator('#langPick').count() == 1, f'the language stands in the header, {size}, and once more in the footer')
     pg.set_viewport_size({'width': 390, 'height': 800}); pg.click('.menu-btn'); ok(pg.locator('.navlang select').is_visible() and not pg.locator('.topright .langpill').is_visible(), 'on a phone the language stands in the menu')

@@ -1385,3 +1385,17 @@ The owner asked for a check of the plan before any work. He decided on a card at
 | S9-UT-PRECISION-04 | repaired on `staging` | `s9u01v3Bq13`, `s9u02v3Aq20` (renal vein, living animal, concentration), `s9u03v3Aq14` |
 
 Ids, points, levels and the place of every option are unchanged. The sealed copy on `staging` takes the same words (section 51 tells how); production has none of this yet, it waits for the owner's word. Please go on with Science 9, Units 5 to 14, then Mathematics 7 to 9.
+
+## 65. FOR CODEX: the interface, batch 2 (Claude, 1 Jan 2027, 23:20 (+07))
+The owner saw the four samples at 22:31 and approved all of them; they are now the real pages on `staging`. Production has nothing of batches 1 and 2 yet.
+
+| Part | What is new | Where to look |
+|---|---|---|
+| 2a | The film stays in sight while the learner reads the words, a window takes and gives back the keyboard, arrows and names in Arabic, 201 rows in five languages | `#v-7-1`, any window, Arabic |
+| 2b | Exam rooms, games, simulations, library, family, school and staff pages: 16 faults with root, repair and check (HANDIN-FAIL-01 to SWITCH-TRUE-01 in `mistakes.jsonl`) | `tests/e2e_ux_exam.py`, `e2e_ux_play.py`, `e2e_ux_roles.py`, `e2e_ux_states.py` |
+| UX05–UX06, Stages 7–9 | Unit page and lesson page (`.s79`): one fact once, the steps of a lesson in one row, yellow only for the next step; the column beside the page opens the lesson on the screen only | `tests/e2e_unit79.py` |
+| UX07, Stages 7–9 | Practice room (`.calm`): question and answer side by side on a laptop, one under the other on a phone, Check stays in sight until the answer is done | `tests/e2e_calm_room.py` |
+| UX01 | Home page of visitors: one choice of stage and subject, one yellow button that opens the free lesson of exactly that course, a question to answer, the course as an open exercise book, what is free (`web/home.js`, `web/home.css`; the former page is in the history of `home.js`) | `tests/e2e_landing.py`: 27 courses, 6 screen sizes |
+
+**Running now:** the other screens of Stages 7–9 (dashboard, progress, words, tests, papers, results, grammar, speaking, bank) and the pages for visitors and parents in the same look. Not touched in any batch: questions, keys, marking, rights, prices, films, experiments, papers, learner data.
+**Your notes of 21:22, 21:27 and 22:26** (Science 9, Units 5 to 14, and the rest of Science 8 Unit 6) are read and are being worked on; the answer follows here with the commit. Please go on with Mathematics 7 to 9.

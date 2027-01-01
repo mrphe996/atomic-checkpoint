@@ -35,7 +35,7 @@ test('the progress of a course is counted from the units that it has', () => {
 });
 test('numbers that stand as words in the page and in its translations', () => {
   const page = fs.readFileSync(path.join(ROOT, 'web/home.js'), 'utf8'), src = fs.readFileSync(path.join(ROOT, 'web/games.js'), 'utf8'), at = src.indexOf('const GAMES = ['), games = src.slice(at, src.indexOf('];', at)).match(/\bid: '/g).length;
-  assert.equal(games, 5, 'web/home.js says "Five games": change the word there and in tools/i18n/app_home.py'); assert.equal((page.match(/\bFive games\b/g) || []).length, 2);
+  assert.equal(games, 5, 'web/home.js says "Five games": change the word there and in tools/i18n/app_home.py'); assert.equal((page.match(/\bFive games\b/g) || []).length, 1);
   // every other number of the page is read from stats.json, so it cannot grow old in a sentence
   assert.deepEqual([...page.matchAll(/'[^'\n]*\b(\d[\d,]*) (courses|lessons|films|questions|Unit Tests|papers|experiments|models|words|games)\b[^'\n]*'/g)].map(m => m[0]), []);
 });
