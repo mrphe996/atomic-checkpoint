@@ -1,5 +1,5 @@
 // Sign-up and the family's permissions (rules in signup.js). Generated with tools/build-edge.mjs from api/signup.js.
-import { handle } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/9dae60ae63fe49354510560ac7568008df070d74/supabase/functions/_shared/signup.js';
+import { handle } from 'https://raw.githubusercontent.com/mrphe996/atomic-checkpoint/464a4c93849bfa89763565ed82dbc2e6a8145470/supabase/functions/_shared/signup.js';
 const H = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, content-type, apikey, x-client-info', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
 Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: H });
