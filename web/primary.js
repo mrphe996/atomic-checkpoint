@@ -39,13 +39,6 @@
   const norm = s => String(s || '').toLowerCase().replace(/iz(e|ed|ing|ation)/g, 'is$1').replace(/[^a-z ]+/g, ' ').replace(/\s+/g, ' ').trim();
   function lev(a, b) { const m = a.length, n = b.length; if (!m) return n; if (!n) return m; const d = Array.from({ length: m + 1 }, (_, i) => [i]); for (let j = 1; j <= n; j++) d[0][j] = j;
     for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[m][n]; }
-  // a word counts as said when every part of it is in what the browser heard (small slips allowed for long words)
-  function heardOk(target, alts) {
-    const t = norm(target).split(' ');
-    return alts.some(alt => { const a = norm(alt); if (!a) return false; if ((' ' + a + ' ').includes(' ' + t.join(' ') + ' ')) return true;
-      const toks = a.split(' '); return t.every(w => toks.some(x => x === w || x === w + 's' || w === x + 's' || (w.length >= 5 && lev(x, w) <= Math.floor(w.length / 5)))); });
-  }
-  A.heardOk = heardOk;
   const SR = () => window.SpeechRecognition || window.webkitSpeechRecognition;
   // the learner's own voice, on this device only: opens the microphone and records. What it gives closes the microphone at once and tells the address of the recording (drop: there is none)
   async function tape() {
@@ -97,17 +90,18 @@
       fb.innerHTML = '';
       if (ok) { rec.ok = true; rec.done = true; rec.score = rec.tries === 1 ? 1 : rec.tries === 2 ? 0.5 : 0.25; fb.className = 'fb ok'; fb.append(el('b', {}, rec.tries === 1 ? '✓ Perfect! You said it clearly.' : '✓ Well done – you said it!')); drawTries(); finish(); return; }
       rec.wrong = (rec.wrong || 0) + 1; rec.everWrong = true; drawTries();
-      // the word must be said right before moving on: after three tries the teacher says it slowly and the learner keeps trying
-      if (rec.tries >= MAX) { rec.assisted = true; fb.className = 'fb guide';
-        fb.append(el('b', {}, heard ? `I heard “${heard}”. Let's listen together.` : 'Let\'s listen together.'), el('p', {}, `Listen slowly to “${q.word}”, then tap the microphone and say it again.`)); play(q.audio, 0.75, q.word); o.save(rec); return; }
-      fb.className = 'fb bad'; fb.append(el('b', {}, heard ? `I heard “${heard}”.` : 'Not quite.'), el('p', {}, `Listen again, then say “${q.word}”.`)); play(q.audio, 0.85, q.word); o.save(rec);
+      // the word must be said right before moving on: after three tries the teacher says it slowly, and the learner says it again or types it, nine letters in ten right (SAY-90-01)
+      if (rec.tries >= MAX) { rec.assisted = true; fb.className = 'fb guide'; if (!typed.firstChild) typeBox('Still not heard right?');
+        fb.append(el('b', {}, heard ? `I heard “${heard}”. Let's listen together.` : 'Let\'s listen together.'), el('p', {}, `Listen slowly to “${q.word}”, then ${rec.mode === 'typed' ? 'type it' : 'tap the microphone and say it'} again.`)); play(q.audio, 0.75, q.word); o.save(rec); return; }
+      fb.className = 'fb bad'; fb.append(el('b', {}, heard ? `I heard “${heard}”.` : 'Not quite.'), el('p', {}, `Listen again, then ${rec.mode === 'typed' ? 'type' : 'say'} “${q.word}”.`)); play(q.audio, 0.85, q.word); o.save(rec);
     }
     // no microphone or no speech recognition in this browser: listen and type the word instead
-    function typeMode(why) {
-      rec.mode = 'typed'; mic.remove(); typed.innerHTML = '';
+    function typeMode(why) { rec.mode = 'typed'; mic.remove(); typeBox(why); }
+    function typeBox(why) {
+      typed.innerHTML = '';
       const inp = el('input', { type: 'text', class: 'numin', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Type the word you hear' });
       const chk = el('button', { type: 'button', class: 'btn primary small' }, 'Check');
-      chk.onclick = () => { const v = inp.value.trim(); if (!v) { inp.focus(); return; } result(norm(v) === norm(q.word) || (q.word.length >= 6 && lev(norm(v), norm(q.word)) <= 1), null); if (rec.done) { inp.disabled = true; chk.disabled = true; } else inp.select(); };
+      chk.onclick = () => { const v = inp.value.trim(); if (!v) { inp.focus(); return; } result(lev(norm(v), norm(q.word)) * 10 <= norm(q.word).length, null); if (rec.done) { inp.disabled = true; chk.disabled = true; } else inp.select(); };
       inp.addEventListener('keydown', e => { if (e.key === 'Enter') chk.click(); });
       typed.append(el('div', { class: 'banner info' }, el('b', {}, why + ' '), 'Listen to the word, then type it.'), el('div', { class: 'numrow' }, inp, chk));
     }
@@ -118,7 +112,7 @@
     mic.onclick = async () => {
       if (busy) return A.hearStop();   // the second tap: what was said so far counts
       busy = true; draw(); const { alts, err } = await A.hear(8000); busy = false; draw(); if (err === 'cut') return;
-      if (alts.length) result(heardOk(q.word, alts), alts[0]);
+      if (alts.length) result(alts.some(a => CamSay.read(q.word.split(/\s+/), a).fits), alts[0]);
       else if (['not-allowed', 'service-not-allowed'].includes(err)) typeMode('The microphone is switched off for this site.');
       else if (err === 'audio-capture') typeMode('No microphone was found.');
       else if (err === 'network') typeMode('Speech checking needs the internet.');

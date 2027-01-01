@@ -50,24 +50,23 @@ with sync_playwright() as p:
         ok('third form' in fb, f'G5 {name}: "has break" gets the break–broke–broken feedback')
         # --- listen and repeat with no microphone
         open_q(pg, '1.1', 'req', "q => q.type === 'repeat'")
-        ok(pg.query_selector('.lrseg .lrt').is_hidden(), f'L1 {name}: the words stay hidden until the first listen')
+        ok(pg.query_selector('.lrseg .sy-text').is_hidden(), f'L1 {name}: the words stay hidden until the first listen')
         for k, ans in enumerate(['a storm', 'nervous', 'a moment ago', "I've drawn a boat"]):
             seg = pg.query_selector_all('.lrseg')[k]
             seg.query_selector('.listen').click(); pg.wait_for_timeout(150)
-            if k == 0: ok(seg.query_selector('.lrt').is_visible(), f'L2 {name}: after one listen the words appear')
-            if k == 1:
-                seg.query_selector('text=Record yourself').click() if seg.query_selector('text=Record yourself') else None; pg.wait_for_timeout(400)
-                ok('No microphone' in seg.inner_text(), f'L3 {name}: with no microphone the learner is told to say it aloud and carry on')
-            seg.query_selector('text=I said it aloud').click()
-            if k == 2: seg.query_selector('input.tin').fill('tomorrow'); seg.query_selector('button:text("Check")').click(); pg.wait_for_timeout(200)   # this part is right only at the second try
-            seg.query_selector('input.tin').fill(ans); seg.query_selector('button:text("Check")').click(); pg.wait_for_timeout(200)
+            if k == 0: ok(seg.query_selector('.sy-text').is_visible() and seg.query_selector('input[aria-label]').is_hidden(), f'L2 {name}: after one listen the words appear, the question waits until they are right')
+            seg.query_selector('.sy-mic').click(); pg.wait_for_function("k => document.querySelectorAll('.lrseg')[k].querySelector('.ra-keys')", arg=k, timeout=25000)   # the browser of this test has no speech service
+            if k == 1: ok('Type the sentence here instead' in seg.inner_text(), f'L3 {name}: with no microphone the learner is told why and types the sentence')
+            seg.query_selector('.ra-keys input').fill(seg.query_selector('.sy-text').inner_text()); seg.query_selector('.ra-keys button').click(); pg.wait_for_timeout(200)
+            if k == 2: seg.query_selector('input[aria-label]').fill('tomorrow'); seg.query_selector('.btnrow button:text("Check")').click(); pg.wait_for_timeout(200)   # this part is right only at the second try
+            seg.query_selector('input[aria-label]').fill(ans); seg.query_selector('.btnrow button:text("Check")').click(); pg.wait_for_timeout(200)
             if k == 1:  # reload mid-task: progress is kept
                 reload(pg); open_q(pg, '1.1', 'req', "q => q.type === 'repeat'")
                 ok(len(pg.query_selector_all('.lrseg')) == 2, f'L4 {name}: after a reload the learner resumes at part 2')
                 seg = pg.query_selector_all('.lrseg')[1]
             seg.query_selector('button.btn.primary').click(); pg.wait_for_timeout(250)
         txt = pg.inner_text('.qcard')
-        ok('understood 4 of 4' in txt and 'recorded yourself in 4 of 4' in txt, f'L5 {name}: understanding and speaking are counted separately (4/4, 4/4)')
+        ok('understood 4 of 4' in txt and 'You said 0 of 4 sentences aloud' in txt, f'L5 {name}: understanding and speaking are counted separately (4/4, 0/4: typed)')
         log = pg.evaluate("(q => JSON.parse(localStorage.getItem('atomic.v2')).events.filter(e => e.name === 'answer' && e.props.q === q).map(e => [e.props.ok, e.props.try]))(Core.sec('1.1').req.find(q => q.type === 'repeat').id)")
         rec = pg.evaluate("(r => [r.ok, r.tries, r.score])(Core.cur().items[Core.sec('1.1').req.find(q => q.type === 'repeat').id])")
         ok(log == [[True, 2]] and rec == [True, 1, 1], f'L6 {name}: it is written down once as answered, right after a second try where one part needed it: the letter of the day reads that ({log}); points and score as before ({rec})')   # REPEAT-LOG-01, REPEAT-TRY-01

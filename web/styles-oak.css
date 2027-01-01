@@ -3128,6 +3128,8 @@ html.dark .sy-mic:not(.on) .sy-dot{--b-FFE555:#FFE555;--b-FFF7CC:#FFF7CC;--t-222
 #plRead{margin:20px 0}#plRead h2{margin:0 0 4px;font-size:21px}
 .ra-list{display:grid;gap:10px;margin:12px 0 0;padding:0;list-style:none}.ra-list li{padding:8px 14px 10px;border:1px solid var(--l-CACACA,#CACACA);border-radius:6px}.ra-list p{margin:0}.ra-list .sy-text{margin:0 -4px;font-size:21px;line-height:1.7}
 .ra-heard{color:var(--t-575757,#575757)}
+.ra-keys{display:flex;flex-wrap:wrap;align-items:end;gap:8px 10px;width:100%}.ra-keys label{display:grid;gap:4px;flex:1 1 240px;font-weight:600}.ra-keys .tin{box-sizing:border-box;width:100%;max-width:none}
+.lrseg .ra{display:flex;flex-direction:column;gap:10px;margin:10px 0}.lrseg .ra+.btnrow{justify-content:center}.lrseg .ra[hidden]{display:none}.lrseg .ra .lrt{margin:0}
 @media (max-width:480px){.ra .sy-dot{width:84px;height:84px}.ra-said{font-size:19px}.ra-row{flex-wrap:nowrap!important}.ra-row .btn{padding-inline:16px}}
 /* say:end */
 /* unit3:start */

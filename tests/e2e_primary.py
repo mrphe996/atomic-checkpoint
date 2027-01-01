@@ -74,7 +74,7 @@ with sync_playwright() as p:
     for i in range(3): core(i)
     ok(pg.evaluate("[0,1,2].every(i => (Core.cur().items[Core.C.sections[0].req[i].id]||{}).ok)"), 'P10 The three listening questions can be answered and are marked')
     # say-the-word: right word first time
-    w = pg.evaluate("Core.C.sections[0].req[3].word"); pg.evaluate(f"window.__heard = 'my {w}'")
+    w = pg.evaluate("Core.C.sections[0].req[3].word"); pg.evaluate(f"window.__heard = 'the {w}'")
     ok(pg.query_selector('.micbtn') is not None and pg.inner_text('.sayword') == w, f'P11 Say-the-word shows the word “{w}” and a microphone button')
     # the family said no to the microphone (the default): the learner types, and nothing asks for the microphone again (MIC-OFF-01)
     pg.evaluate("Core.may0 = Core.may; Core.may = () => false"); pg.click('.micbtn'); pg.wait_for_timeout(400)
@@ -86,7 +86,7 @@ with sync_playwright() as p:
     pg.click('#nextQ'); pg.wait_for_timeout(500); pg.evaluate("window.__heard = 'banana'")
     for _ in range(3): pg.click('.micbtn'); pg.wait_for_timeout(400)
     r = pg.evaluate("Core.cur().items[Core.C.sections[0].req[4].id]")
-    ok(not r.get('done') and r.get('assisted') and r['tries'] == 3 and 'Listen' in pg.inner_text('.qcard .fb') and pg.query_selector('.micbtn:not([disabled])') is not None, 'P13 After 3 tries the word is read slowly and the learner must say it again')
+    ok(not r.get('done') and r.get('assisted') and r['tries'] == 3 and 'Listen' in pg.inner_text('.qcard .fb') and pg.query_selector('.micbtn:not([disabled])') is not None and pg.query_selector('.qcard input[type=text]') is not None, 'P13 After 3 tries the word is read slowly, and the learner says it again or types it')
     pg.evaluate("window.__heard = Core.C.sections[0].req[4].word"); pg.click('.micbtn'); pg.wait_for_timeout(400)
     r = pg.evaluate("Core.cur().items[Core.C.sections[0].req[4].id]")
     ok(r['done'] and r['ok'] and r['score'] == 0.25, 'P13b Saying it right at last passes it (a quarter mark)')
@@ -101,7 +101,7 @@ with sync_playwright() as p:
     core(7); pg.wait_for_timeout(100)
     ok(pg.evaluate("[6,7].every(i => (Core.cur().items[Core.C.sections[0].req[i].id]||{}).ok) && Core.secLock(Core.cur(), Core.C.sections[1]) === null"), 'P16 Finishing the word checks and the two reasoning questions unlocks lesson 1.2')
     ok(pg.query_selector('.froom .fdone') is not None and pg.query_selector('#go-prac') is not None and pg.query_selector('#finishRoom') is not None, 'P63 Finishing the Easy (Core) questions shows: try Medium, experiment or exit')
-    ok(pg.evaluate("Primary.heardOk('fertilisation', ['fertilization']) && Primary.heardOk('breathing rate', ['my breathing rate']) && !Primary.heardOk('heart', ['hat'])"), 'P17 Speech matching accepts US spelling and extra words, rejects a different word')
+    ok(pg.evaluate("[['fertilisation', 'fertilization', true], ['breathing rate', 'the breathing rate', true], ['heart', 'heat', false], ['flowering plant', 'non flowering plant', false]].every(([t, h, yes]) => CamSay.read(t.split(' '), h).fits === yes)"), 'P17 Speech matching accepts US spelling and an article, rejects another word and another term (SAY-90-01)')
     # lesson labs are retired: the unit experiment replaces them
     pg.evaluate("location.hash='lab-1-2'"); pg.wait_for_timeout(800)
     if pg.query_selector('#leaveAnyway'): pg.click('#leaveAnyway'); pg.wait_for_timeout(800)   # the practice room asks before leaving

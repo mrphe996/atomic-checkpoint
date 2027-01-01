@@ -4510,7 +4510,7 @@
         // an English quiz ends with three sentences to read aloud. They are not part of the score: a browser may mishear a child, and not everybody has a microphone (READ-CHECK-01)
         const x = P.say[P.j], last = P.j === P.say.length - 1, host = el('div', { class: 'qcard pl-q ra' }), nextB = el('b', {}), label = () => { const done = !!P.said[x.id]; nextB.textContent = !done ? 'Skip' : !last ? 'Next sentence' : P.only ? 'See how you read' : 'See my results'; onB.classList.toggle('primary', done); onB.classList.toggle('ghost', !done); }; keepOld(P.k, x.id);
         T.append(el('h1', { class: 'pl-qn' }, `Read aloud: sentence ${P.j + 1} of ${P.say.length}`), host);
-        const R = CamSay.reading(host, x, P.k < 23, P.said[x.id], got => { P.said[x.id] = got; label(); });
+        const R = CamSay.reading(host, x, P.said[x.id], got => { P.said[x.id] = got; label(); });
         const go = f => () => { R.stop(); visit(P.k); f(); draw(); }, first = P.j === 0;
         const onB = el('button', { class: 'btn', type: 'button', id: 'plNext', onclick: go(() => { if (!last && CamSay.canHear()) P.j++; else if (P.only) P.j = P.say.length; else mark(); }) }, nextB, el('span', { class: 'arr' }, ' →')); label();
         T.append(el('div', { class: 'btnrow between ra-row' }, el('button', { class: 'btn ghost', type: 'button', id: 'plBack', onclick: !first ? go(() => P.j--) : P.only ? closeQuiz : go(() => { P.phase = 'test'; }) }, '← Back'), onB));
@@ -4558,7 +4558,7 @@
       // the sentences that were read, each word with its tick or its cross
       function aloudRows(head) {
         const rows = P.say.filter(x => P.said[x.id]).map(x => ({ text: x.text, ...P.said[x.id] })), sum = k => rows.reduce((a, r) => a + r[k], 0); if (!rows.length) return null;
-        return el('section', { id: 'plRead' }, head ? el('h2', {}, 'Reading aloud') : '', el('p', {}, el('b', {}, `${sum('ok')} of ${sum('all')} words right`), '. ', head ? 'This part does not change your score.' : ''), CamSay.report(rows, P.k < 23));
+        return el('section', { id: 'plRead' }, head ? el('h2', {}, 'Reading aloud') : '', el('p', {}, el('b', {}, `${sum('ok')} of ${sum('all')} words right`), '. ', head ? 'This part does not change your score.' : ''), CamSay.report(rows));
       }
       async function start(k) {
         P.k = k; P.phase = 'load'; P.err = false; const run = mine = P.run = (P.run || 0) + 1; visit(k); draw();

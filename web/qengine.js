@@ -573,8 +573,8 @@
     if (rec.why && q.follow) { askWhy(grade(q, rec.resp).sure, rec.why); if (rec.tries === 1) lastBad = given(); }   // left in the middle of the reason step: it goes on there
     return rec;
   }
-  /* Listen and repeat (q.segs): for each part hear the model, read the words, record yourself and play it back (optional: no microphone
-     needed), then show you understood by typing a short answer. Speaking (rec.spoke) and understanding (rec.comp) are kept apart. */
+  /* Listen and repeat (q.segs): for each part hear the model and say it; each word is checked, and with nine in ten right (web/say.js, SAY-90-01) the question opens that shows you understood.
+     Speaking (rec.spoke: 'ok', or 'typed' where nobody could listen; 'rec' and 'said' are older) and understanding (rec.comp, the marks) are kept apart. */
   function repeat(q, host, o, rec) {
     const S = q.segs; rec.spoke = rec.spoke || []; rec.comp = rec.comp || []; rec.ans = rec.ans || []; rec.seg = rec.seg || 0;
     const play = (src, txt, rate) => { if (src && window.Primary) return window.Primary.play(src, rate, txt); return speak(txt); };
@@ -584,32 +584,29 @@
     const list = el('div'); host.append(list);
     const done = () => { rec.done = true; const n = rec.comp.filter(Boolean).length; rec.ok = n === S.length; rec.score = n / S.length; rec.tries = 1; o.onCheck && o.onCheck({ ok: rec.ok, frac: rec.score, fb: [], answered: true, try: rec.hinted ? 2 : 1 }, rec);   // written down like every other answer: a lesson that ended with it was in no letter of the day (REPEAT-LOG-01); not as right first time where a part needed its hint (REPEAT-TRY-01)
       o.save && o.save(rec); o.onDone && o.onDone(rec);
-      list.append(el('div', { class: 'fb ok' }, fbHead('ok', `Finished: you understood ${n} of ${S.length} parts`, `You recorded yourself in ${rec.spoke.filter(Boolean).length} of ${S.length} parts.`))); };
+      list.append(el('div', { class: 'fb ok' }, fbHead('ok', `Finished: you understood ${n} of ${S.length} parts`, `You said ${rec.spoke.filter(x => x && x !== 'typed').length} of ${S.length} sentences aloud.`))); };
     const part = i => {
       const g = S[i], box = el('div', { class: 'lrseg on' }), fb = el('div', { class: 'fb', 'aria-live': 'polite' });
-      let heard = !!rec.ans[i] || rec.comp[i] != null, tries = 0, url = null;
-      const words = en('p', { class: 'lrt', hidden: !heard }, '“' + g.text + '”');
-      const recArea = el('div', { class: 'btnrow', hidden: !heard });
-      const listen = listenDeck({ key: g.audio, part: `Part ${i + 1} of ${S.length}`, pics: g.pics, play: r => { const p = play(g.audio, g.text, r); if (!heard) { heard = true; words.hidden = false; recArea.hidden = false; } return p; } });
-      // recording: MediaRecorder when allowed; otherwise the learner says it aloud and taps "I said it"
+      const through = rec.comp[i] != null || /^(ok|typed)$/.test(rec.spoke[i]); let tries = 0, url = null;   // said before: it is not asked again
+      const words = el('div', { class: 'ra', hidden: !through }), recArea = el('div', { class: 'btnrow', hidden: true }), ask = el('div', { hidden: !through });
+      const listen = listenDeck({ key: g.audio, part: `Part ${i + 1} of ${S.length}`, pics: g.pics, play: r => { words.hidden = false; return play(g.audio, g.text, r); } });
+      // the learner's own voice, when the sentence has been said right: nobody has to
       const mine = el('button', { type: 'button', class: 'btn small', hidden: true, onclick: () => play(url) }, '▶ Hear yourself');
-      const said = el('button', { type: 'button', class: 'btn small ghost', onclick: () => { rec.spoke[i] = rec.spoke[i] || 'said'; said.textContent = '✓ I said it'; o.save && o.save(rec); } }, '🗣 I said it aloud');
-      const micMsg = el('small', { class: 'muted' });
       let taping = false;
       const recBtn = el('button', { type: 'button', class: 'btn small', onclick: async () => {
         if (taping) return Primary.hearStop();
         taping = true; const h = await Primary.hear(15000, () => { recBtn.textContent = '⏹ Stop'; }, 'only'); taping = false;
-        if (h.err && h.err !== 'cut') { recBtn.remove(); micMsg.textContent = 'No microphone allowed – that is fine: say the words aloud, then tap “I said it aloud”.'; return; }
-        if (h.url) { url = h.url; mine.hidden = false; rec.spoke[i] = 'rec'; o.save && o.save(rec); play(url); }
+        if (h.err && h.err !== 'cut') return recBtn.remove();
+        if (h.url) { url = h.url; mine.hidden = false; play(url); }
         recBtn.textContent = url ? '🔁 Record again' : '🎤 Record yourself';
       } }, '🎤 Record yourself');
-      if (canRec) recArea.append(recBtn, mine); else micMsg.textContent = 'No microphone on this device – say the words aloud, then tap “I said it aloud”.';
-      recArea.append(said, micMsg);
+      recArea.append(recBtn, mine);
+      if (through) words.append(en('p', { class: 'lrt' }, '“' + g.text + '”'));
+      else window.CamSay.reading(words, { text: g.text, audio: g.audio }, null, () => { }, how => { rec.spoke[i] = how; o.save && o.save(rec); recArea.hidden = how !== 'ok' || !canRec; ask.hidden = false; ask.scrollIntoView({ block: 'nearest' }); });
       // understanding: a short typed answer, two tries, then the answer is shown
       const inp = grows(en('input', { type: 'text', class: 'tin', 'aria-label': g.ask, autocomplete: 'off', spellcheck: 'false', value: rec.ans[i] || '' }));
       const next = el('button', { type: 'button', class: 'btn primary', hidden: rec.comp[i] == null, onclick: () => { box.classList.replace('on', 'done'); next.remove(); if (i + 1 < S.length) { rec.seg = i + 1; o.save && o.save(rec); part(i + 1); } else done(); } }, i + 1 < S.length ? 'Next part →' : 'Finish');
       const chk = el('button', { type: 'button', class: 'btn', onclick: () => {
-        if (!heard) { fb.className = 'fb warn'; fb.textContent = 'Listen first.'; return; }
         const v = inp.value; if (!v.trim()) { fb.className = 'fb warn'; fb.textContent = 'Type your answer in the box.'; return; }
         tries++; rec.ans[i] = v; if (tries > 1) rec.hinted = true; const ok = typedOk(v, g.accept, true);
         if (window.Sfx) Sfx.play(ok ? (tries > 1 ? 'sua-dung' : 'dung') : 'sai');
@@ -618,7 +615,7 @@
         o.save && o.save(rec);
       } }, 'Check');
       if (rec.comp[i] != null) { chk.remove(); inp.disabled = true; }
-      box.append(listen, words, recArea, el('p', { class: 'qp', style: 'margin-top:8px' }, g.ask), el('div', { class: 'btnrow' }, inp, chk), fb, next);
+      ask.append(el('p', { class: 'qp', style: 'margin-top:8px' }, g.ask), el('div', { class: 'btnrow' }, inp, chk), fb, next); box.append(listen, words, recArea, ask);
       list.append(box);
     };
     for (let i = 0; i <= Math.min(rec.seg, S.length - 1); i++) part(i);
