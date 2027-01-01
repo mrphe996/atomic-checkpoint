@@ -6,6 +6,7 @@ H  a hand-in that failed stopped the clock: it showed a wrong time and the paper
 A  a number or a table that was typed and taken away again still counted as answered
 L  the button of an exam recording said Pause, but it ends the recording and the next press costs the second play
 C  the names of two competitions could not be read
+X  Escape closed the calculator and left the full screen as well, and that counted as leaving the exam
 The papers are fixtures (tests/fixtures): no real paper and no private file is needed. Usage: BASE=http://localhost:8765/ python3 tests/e2e_ux_exam.py"""
 import json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, os.path.join(ROOT, 'tests'))
@@ -25,6 +26,7 @@ SMALL = """([root, sel]) => [...document.querySelectorAll(root + ' :is(' + sel +
   const on = (a, b) => { const t = document.elementFromPoint(a, b); return !!t && (t === e || e.contains(t)); }, good = on(x, y) && (r.height >= 43.5 || on(x, y - 21) && on(x, y + 21)) && (r.width >= 43.5 || on(x - 21, y) && on(x + 21, y)); return good ? [] : [`${e.getAttribute('aria-label') || e.innerText} ${Math.round(r.width)} × ${Math.round(r.height)}`]; })"""
 def open_page(b, w, h, stage):
     pg = nostory(b.new_context(viewport={'width': w, 'height': h}, is_mobile=w < 700, has_touch=w < 1200, reduced_motion='reduce').new_page()); pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.add_init_script("window.__esc = []; Object.defineProperty(navigator, 'keyboard', { value: { lock: k => { __esc.push(String(k)); return Promise.resolve(); }, unlock: () => __esc.push('off') } });")
     pg.route('**/content/demo/papers/index.json', lambda r: r.fulfill(json=CARDS)); pg.route('**/content/demo/papers/*-zz-p1.json', lambda r: r.fulfill(json=P[r.request.url.split('/')[-1][:-5]])); pg.route('**/media/papers/*-zz-p1/*', lambda r: r.fulfill(content_type='image/svg+xml', body=SVG))
     pg.goto(BASE + '?reset=1'); pg.wait_for_function('window.Backend && window.Core')
     pg.evaluate("(async () => { await Backend.signUp({ email: 'uxe@example.com', password: 'password123', name: 'Una Exam', birthYear: 2014, grade: 'Year 7', country: 'VN', schoolOther: 'Camday', tester: true }); await Core.boot(Core.C); })()"); pg.wait_for_timeout(900); course(pg, stage)
@@ -81,7 +83,7 @@ with sync_playwright() as p:
         pg.click('#submitTest'); pg.click('.modal .btn.primary'); pg.wait_for_selector('.modal :text("try again")', timeout=15000); pg.wait_for_timeout(450); pg.click('.modal .btn.primary'); a = left(pg); pg.wait_for_timeout(2600); return a - left(pg)
     start(pg, 'pcx-sci7-zz-p1', '#pcSheet'); at(pg, '#pcSheet input').fill('flower'); d = fails('Hand in'); kept = at(pg, '#pcSheet input').input_value()
     ok(2 <= d <= 4 and kept == 'flower' and pg.locator('#pcPick').count() == 1, f'H1 Progress Check: after a hand-in that failed the clock goes on ({d} s in 2.6 s), the answer and "Save word" are there ({kept!r})')
-    pg.evaluate('DOWN = false'); pg.click('#submitTest'); pg.click('.modal .btn.primary'); pg.wait_for_selector('#pcScore', timeout=15000); ok(pg.locator('#pcPick').count() == 0, 'H2 The second try is marked')
+    pg.evaluate('DOWN = false'); pg.click('#submitTest'); pg.click('.modal .btn.primary'); pg.wait_for_selector('#pcScore', timeout=15000); ok(pg.locator('#pcPick').count() == 0, 'H2 The second try is marked'); k = pg.evaluate('__esc'); ok(k[0] == 'Escape' and k[-1] == 'off', f'X1 In full screen Escape belongs to the windows of the exam room, from the start to the hand-in (ESC-LEAVE-01) {k}')
     pg.evaluate('DOWN = true; SHORT = true'); start(pg, 'pcx-sci7-zz-p1', '#pcSheet'); pg.click('#submitTest'); pg.click('.modal .btn.primary'); pg.wait_for_selector('.modal :text("try again")', timeout=9000); pg.evaluate('DOWN = false')
     try: pg.wait_for_selector('#pcScore', timeout=20000); own = True
     except Exception: own = False

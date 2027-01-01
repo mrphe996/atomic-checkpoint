@@ -3145,10 +3145,10 @@
   function sittingOver(x) { if (x.code !== 'old_sitting') return false; UI.testOn = false; UI.testIdx = 0; UI.flags = {}; render(); modal('This sitting is over', errText(x), [{ t: 'OK', cls: 'primary' }]); return true; }
   // An iPad leaves the full screen by itself (a swipe down, its own warning while the learner types), and every time counted as leaving the exam room: there only another tab or app counts (EXAM-IPAD-01). An iPad says it is a Mac, but a Mac has no touch screen.
   const IPAD = navigator.maxTouchPoints > 1 && /^(Mac|iPad|iPhone)/.test(navigator.platform);
-  function fsOn() { const d = document.documentElement; Guard.last = Date.now(); try { if (!IPAD && !document.fullscreenElement && d.requestFullscreen) d.requestFullscreen({ navigationUI: 'hide' }).catch(() => { }); } catch (e) { } }
+  function fsOn() { const d = document.documentElement; Guard.last = Date.now(); try { if (!IPAD && !document.fullscreenElement && d.requestFullscreen) d.requestFullscreen({ navigationUI: 'hide' }).then(() => navigator.keyboard && navigator.keyboard.lock && navigator.keyboard.lock(['Escape'])).catch(() => { }); } catch (e) { } }   // the lock (Chrome, Edge): Escape closes the calculator or a window; held for two seconds it still leaves the full screen (ESC-LEAVE-01)
   function guardOn(route, draft, save) { Guard.on = true; Guard.route = route; Guard.draft = draft; Guard.save = save; document.body.classList.add('exam-mode'); }
   function guardOff() {
-    Guard.on = false; Guard.draft = null; Guard.submit = null; document.body.classList.remove('exam-mode'); document.querySelectorAll('.leavewarn').forEach(x => x.remove());
+    Guard.on = false; Guard.draft = null; Guard.submit = null; document.body.classList.remove('exam-mode'); if (navigator.keyboard && navigator.keyboard.unlock) navigator.keyboard.unlock(); document.querySelectorAll('.leavewarn').forEach(x => x.remove());
     if (document.fullscreenElement && document.exitFullscreen) { Guard.exiting = true; document.exitFullscreen().catch(() => { }).finally(() => { setTimeout(() => { Guard.exiting = false; }, 300); }); }
   }
   function leaveWarn(d) {
