@@ -1,0 +1,91 @@
+/* SAMPLE (1 January 2027): the second introduction page, #welcome-2 (web/home2.js). Loaded with that address only, and every rule starts at a class of its own, so no other page changes.
+   --b-, --t-, --l- are the pairs of the site (light and dark) for grounds, words and lines. rgb() stays the same in the dark: the worlds, the squared paper, the yellow disc */
+.h2-bar #signUpLink{background:var(--b-FFFFFF,#FFFFFF);color:inherit}   /* yellow is the lesson on this page, and nothing else */
+.h2-top svg,.h2-top svg *{animation:none!important}   /* a shop window that bobs takes the eye from the choice */
+.h2-pick,.h2-in{box-sizing:border-box;max-width:1320px;margin:0 auto;padding:24px 24px 0}
+.h2-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.h2-head h1{margin:0;color:var(--t-222222,#222222);font:700 30px/36px Lexend,system-ui,sans-serif;letter-spacing:-.01em}
+.h2-head p{grid-column:1/-1;margin:0;text-wrap:balance;color:var(--t-575757,#575757);font-size:16px;line-height:24px}
+.h2-head .langpill{display:none;margin:0}   /* only where the bar of the site has no language button */
+
+/* the choice: nine stages in one line, in the world of the chosen subject; the subjects are the tabs of the page that follows */
+.h2-stages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) 8px repeat(3,minmax(0,1fr));gap:4px 8px;margin-top:16px}
+.h2-lab{grid-area:1/8/2/11;color:var(--t-575757,#575757);font-size:14px;font-weight:600;line-height:20px}.h2-lab:first-child{grid-area:1/1/2/7}
+.h2-tile{grid-row:2;display:grid;grid-template-rows:64px auto auto;padding:0 0 8px;overflow:hidden;border:1px solid var(--l-CACACA,#CACACA);border-radius:6px;background:var(--b-FFFFFF,#FFFFFF);color:var(--t-222222,#222222);font:inherit;text-align:center;cursor:pointer;transition:background-color .15s,border-color .15s}
+.h2-tile[data-n="7"]{grid-column:8}.h2-tile[data-n="8"]{grid-column:9}.h2-tile[data-n="9"]{grid-column:10}
+.h2-tile b{margin-top:6px;font-size:16px;font-weight:600;line-height:20px}.h2-tile small{color:var(--t-575757,#575757);font-size:13px;line-height:18px}
+.h2-tile:hover{border-color:var(--l-222222,#222222);background:var(--b-F2F2F2,#F2F2F2)}.h2-tile:disabled{opacity:.45;cursor:not-allowed}
+.h2-tile.on{border-color:var(--l-222222,#222222);background:var(--b-222222,#222222);color:rgb(255,255,255);box-shadow:0 0 0 1px var(--l-222222,#222222)}.h2-tile.on small{color:rgb(255,255,255)}
+.h2-pic{display:block;overflow:hidden}.h2-pic svg{display:block;width:100%;height:100%}
+.h2-pic.sq{background:linear-gradient(rgb(201,215,246) 1px,transparent 1px) 0 5px/12px 12px,linear-gradient(90deg,rgb(201,215,246) 1px,transparent 1px) 5px 0/12px 12px,rgb(234,240,255)}
+.h2-tabs{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px;margin:20px 0 -2px}
+.h2-tab{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 20px 0 16px;border:2px solid var(--l-222222,#222222);border-radius:8px 8px 0 0;background:var(--b-FFFFFF,#FFFFFF);color:var(--t-222222,#222222);font:600 16px/20px Lexend,system-ui,sans-serif;cursor:pointer;transition:background-color .15s}
+.h2-tab:hover{background:var(--b-F2F2F2,#F2F2F2)}.h2-tab.on{border-bottom-color:var(--sea);background:var(--sea);color:rgb(34,34,34)}.night .h2-tab.on{color:rgb(255,255,255)}
+
+/* the page that belongs to it: the lesson on the ground of its world, or on squared paper. The card is one button: its picture, its words and the yellow line */
+.h2-show{position:relative;overflow:hidden;border:solid var(--l-222222,#222222);border-width:2px 0;background:var(--sea)}
+.h2-top.sq .h2-show,.h2-book.sq .h2-page1{background:linear-gradient(rgb(201,215,246) 1.5px,transparent 1.5px) 0 11px/24px 24px,linear-gradient(90deg,rgb(201,215,246) 1.5px,transparent 1.5px) 11px 0/24px 24px,rgb(234,240,255)}
+.h2-ground svg{position:absolute;top:0;left:0;width:100%;height:100%;opacity:.7}
+.h2-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 248px;gap:24px;align-items:end;padding-top:32px;padding-bottom:32px}
+.h2-card{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,61fr) minmax(0,39fr);grid-template-rows:minmax(0,1fr) auto;padding:0;overflow:hidden;border:2px solid var(--l-222222,#222222);border-radius:8px;background:var(--b-FFFFFF,#FFFFFF);color:var(--t-222222,#222222);font:inherit;text-align:start;cursor:pointer}
+.h2-film{position:relative;display:block;grid-row:1/3;padding-top:56.25%;border-inline-end:2px solid var(--l-222222,#222222);background:rgb(255,253,247)}.h2-film img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;object-position:top}   /* beside many words the box is taller than the film: its own paper fills the rest, nothing of the film is cut */
+
+.h2-play{position:absolute;top:50%;left:50%;width:88px;height:88px;margin:-44px 0 0 -44px}.h2-play svg{display:block;width:100%;height:100%}
+.h2-text{display:grid;align-content:center;gap:16px;padding:20px 24px 16px}.h2-name{font-size:20px;font-weight:700;line-height:28px;text-wrap:balance}
+.h2-part{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 12px;align-items:center;font-size:16px;line-height:24px}.h2-part b{font-weight:600}.h2-part small{grid-column:2;color:var(--t-575757,#575757);font-size:14px;line-height:20px}
+.h2-go{display:flex;align-items:center;justify-content:center;gap:12px;min-height:52px;margin:0 24px 24px;border:2px solid var(--l-222222,#222222);border-radius:6px;background:rgb(255,229,85);color:rgb(34,34,34);font-size:17px;font-weight:600;line-height:20px;text-align:center}.h2-card:hover .h2-go{text-decoration:underline;text-underline-offset:3px}.h2-card:disabled .h2-go{background:rgb(242,242,242)}
+.h2-host{display:block;pointer-events:none}.h2-host svg{display:block;width:312px;height:184px;margin-inline-start:-32px;overflow:visible}
+.h2-top:not(.sq) .h2-host svg>*{display:none}.h2-top:not(.sq) .h2-host svg>g[transform^="translate(110 "]{display:inline}   /* the guide on the home ground, without the sky behind them: the page has it */
+.h2-fail{grid-column:1/-1;padding:24px;border:2px solid var(--l-222222,#222222);border-radius:8px;background:var(--b-FFFFFF,#FFFFFF)}
+
+/* below the first screen */
+.wrap.h2-page{padding:40px 24px 0}.wrap.h2-page .content{max-width:none;gap:48px}
+.h2-page h2{margin:0;font:700 20px/28px Lexend,system-ui,sans-serif}
+.h2-say{margin-bottom:16px}.h2-say p{margin:4px 0 0;color:var(--t-575757,#575757);font-size:16px;line-height:24px}
+.h2-try .qcard,.h2-try .hm-done{margin:0;padding:24px;border:1px solid var(--l-CACACA,#CACACA);border-radius:8px;box-shadow:none;background:var(--b-FFFFFF,#FFFFFF)}.h2-try .hm-done{min-height:0}
+/* a drawing and its answers stand side by side where there is room: the two boxes round them give their children to the card */
+@media (min-width:761px){.h2-two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:24px;align-items:start}.h2-two>div:not([class]),.h2-try .qcard.h2-two .qbody{display:contents}.h2-two>*,.h2-two .qbody>*{grid-column:2}.h2-two>.qhead2,.h2-two>.qp{grid-column:1/-1}.h2-try .qcard.h2-two .qbody>.fig{grid-area:3/1/span 20/2;float:none;width:auto;max-width:none;margin:0}}
+.h2-next{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:12px}.h2-next:empty{display:none}
+.h2-book{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:hidden;border:2px solid var(--l-222222,#222222);border-radius:8px;background:var(--b-FFFFFF,#FFFFFF)}
+.h2-page1{display:flex;flex-direction:column;align-items:flex-start;padding:24px;border-inline-end:2px solid var(--l-222222,#222222);background:var(--sea);color:rgb(34,34,34)}.h2-page1 h2{color:inherit}.h2-book.night .h2-page1{color:rgb(255,255,255)}
+.h2-facts{display:flex;flex-wrap:wrap;gap:0 16px;margin:4px 0 16px;font-size:15px;line-height:24px}
+.h2-units{display:grid;gap:8px 20px;align-content:space-evenly;flex:1;width:100%;margin:0 0 20px;padding:0;list-style:none}.h2-units.two,.h2-units.isles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.h2-units li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center;min-height:44px;font-size:15px;line-height:20px}.h2-units small{grid-column:2;font-size:13px}
+.h2-isle{width:112px}.h2-isle svg{display:block;width:100%;height:auto}.h2-units .ic{width:40px;height:40px;border-radius:6px;border:1px solid var(--l-CACACA,#CACACA);background:rgb(255,255,255)}
+.h2-page2{display:grid;align-content:space-evenly;margin:0;padding:8px 24px;list-style:none}
+.h2-page2 li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--l-E4E4E4,#E4E4E4)}.h2-page2 li:first-child{border-top:0}
+.h2-page2 li>span{display:grid;color:var(--t-575757,#575757);font-size:14px;line-height:20px}.h2-page2 b{color:var(--t-222222,#222222);font-size:16px;font-weight:600;line-height:24px}.h2-page2 a{justify-self:start;margin:-10px 0;padding:10px 0;color:var(--t-222222,#222222);line-height:24px}   /* 44 px for a finger, 24 px on the page */
+
+.h2-ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--l-CACACA,#CACACA);border-radius:8px}
+.h2-ways>div{display:flex;flex-direction:column;align-items:flex-start;padding:20px;border-inline-start:1px solid var(--l-CACACA,#CACACA)}.h2-ways>div:first-child{border-inline-start:0}
+.h2-ways h3{margin:0;font:700 18px/24px Lexend,system-ui,sans-serif}.h2-ways p{margin:4px 0 16px;color:var(--t-575757,#575757);font-size:15px;line-height:22px}.h2-ways p:last-child{margin-bottom:0}.h2-ways .btn{min-height:44px;margin-top:auto;padding:0 16px;font-size:15px}
+.h2-page .h2-faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;align-items:start;padding:20px 24px;border-radius:8px}.h2-faq h2{grid-column:1/-1;margin-bottom:8px}
+.h2-faq details.faq{padding:0}.h2-faq summary{display:flex;align-items:center;gap:12px;min-height:46px;list-style:none;font-weight:600;line-height:20px}.h2-faq summary::-webkit-details-marker{display:none}
+.h2-faq summary::after{content:"";flex:none;width:8px;height:8px;margin-inline-start:auto;border:solid var(--l-222222,#222222);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}.h2-faq [open] summary::after{transform:translateY(2px) rotate(225deg)}.h2-faq details p{margin:0 0 12px;font-size:15px;line-height:22px}
+
+@media (max-width:1300px){.h2-text{gap:12px;padding:16px 20px 12px}.h2-go{margin:0 20px 20px}}
+/* an iPad upright: the lesson stands over its words, the guide beside it */
+@media (max-width:1000px){
+  .h2-stages{grid-template-columns:repeat(6,minmax(0,1fr)) 4px repeat(3,minmax(0,1fr));column-gap:6px}.h2-tile{grid-template-rows:56px auto auto}.h2-tile b{font-size:14px}.h2-tile small{font-size:12px}
+  .h2-in{grid-template-columns:minmax(0,1fr) 128px;gap:16px;padding-top:24px;padding-bottom:24px}.h2-host svg{width:172px;height:102px;margin-inline-start:-22px}
+  .h2-card{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto}.h2-film{grid-area:1/1/2/3;border-inline-end:0;border-bottom:2px solid var(--l-222222,#222222)}
+  .h2-text{display:block;align-self:center;padding:16px 0 16px 20px;padding-inline:20px 0}.h2-name{display:block;font-size:18px;line-height:24px}.h2-part{display:inline;font-size:15px}.h2-part svg,.h2-part small{display:none}.h2-part+.h2-part::before{content:"\a0· "}.h2-part b{font-weight:400}
+  .h2-go{align-self:center;margin:16px 20px;padding:0 20px;font-size:16px}
+  .h2-ways{grid-template-columns:repeat(2,minmax(0,1fr))}.h2-ways>div:nth-child(3){border-inline-start:0}.h2-ways>div:nth-child(n+3){border-top:1px solid var(--l-CACACA,#CACACA)}
+  .h2-units.two,.h2-units.isles{grid-template-columns:minmax(0,1fr)}.h2-units{gap:4px}.h2-isle{width:76px}.h2-page1,.h2-page2{padding-left:20px;padding-right:20px}
+}
+/* a phone: choice, lesson and button in the first screen (390 x 844) */
+@media (max-width:760px){
+  .h2-pick{padding:12px 16px 0}.h2-head .langpill{display:inline-flex}.h2-head h1{font-size:28px;line-height:36px}.h2-head p{font-size:15px;line-height:21px}
+  .h2-stages{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.h2-lab,.h2-lab:first-child{grid-area:auto/1/auto/-1;margin-bottom:-2px;font-size:13px;line-height:18px}
+  .h2-tile,.h2-tile[data-n]{grid-area:auto;grid-template-rows:auto auto;align-content:center;min-height:48px;padding:0}.h2-pic{display:none}.h2-tile b{margin:0;font-size:15px;line-height:18px}.h2-tile small{line-height:16px}
+  .h2-tabs{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}.h2-tab{justify-content:center;min-height:44px;padding:0;font-size:14px}.h2-tab svg{display:none}
+  .h2-in{grid-template-columns:minmax(0,1fr);padding:12px 16px 16px}.h2-card{grid-template-columns:minmax(0,1fr)}.h2-film{grid-area:1/1}.h2-play{width:64px;height:64px;margin:-32px 0 0 -32px}
+  .h2-text{min-height:48px;padding:12px 12px 12px 76px;padding-inline:76px 12px}.h2-name{font-size:16px;line-height:21px}.h2-part{font-size:14px;line-height:20px}.h2-go{min-height:48px;margin:0 12px 12px}
+  .h2-host{position:absolute;z-index:2;bottom:88px;left:28px;inset-inline:28px auto;width:56px;height:52px;overflow:hidden;border-radius:6px}.h2-host svg{width:118px;height:70px;margin:-2px -31px 0}.h2-top.sq .h2-host svg{width:104px;height:62px;margin:-5px -24px 0}.h2-top:not(.sq) .h2-host svg>*{display:inline}
+  .wrap.h2-page{padding:24px 16px 0}.wrap.h2-page .content{gap:32px}.h2-try .qcard{padding:16px}
+  .h2-book,.h2-ways,.h2-page .h2-faq{grid-template-columns:minmax(0,1fr)}.h2-page1{padding:16px;border-inline-end:0;border-bottom:2px solid var(--l-222222,#222222)}.h2-page2{padding:4px 16px}
+  .h2-units.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}.h2-units.two li{grid-template-columns:32px minmax(0,1fr);gap:8px;font-size:14px;line-height:18px}.h2-units.two .ic{width:32px;height:32px}
+  .h2-ways>div,.h2-ways>div:nth-child(3){padding:16px;border-inline-start:0;border-top:1px solid var(--l-CACACA,#CACACA)}.h2-ways>div:first-child{border-top:0}.h2-page .h2-faq{padding:16px}
+}
+@media (max-width:359px){.h2-tab{font-size:13px}}   /* "Mathematics" on the smallest phone */

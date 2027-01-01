@@ -487,7 +487,7 @@
     // no hint of its own: the steps (Maths) or key points (Science) of the lesson it belongs to (set by the app: QE.lessonHelp)
     const LH = !q.hint && !gHelp && !o.nested && window.QE && window.QE.lessonHelp ? window.QE.lessonHelp(q) : null;
     const lhBox = () => LH && el('div', { class: 'lhelp' }, el('b', {}, LH.t), en('ol', {}, ...LH.steps.map(t => el('li', {}, t))));
-    const hintBtn = (q.hint || gHelp || LH) && !rec.done ? el('button', { class: 'btn ghost hintbtn', type: 'button', onclick: () => { hintShown = true; rec.hinted = true; hintBox.hidden = false; hintBox.replaceChildren(...[el('b', {}, '💡 Hint'), q.hint ? en('p', {}, q.hint) : null, gBtn(), lhBox()].filter(Boolean)); hintBtn.remove(); } }, q.hint ? '💡 Hint' : '💡 Help me') : null;   // replaceChildren writes a null as the word "null" (HINT-NULL-01)
+    const hintBtn = (q.hint || gHelp || LH) && !rec.done ? el('button', { class: 'btn ghost hintbtn', type: 'button', onclick: () => { hintShown = true; rec.hinted = true; hintBox.hidden = false; hintBox.replaceChildren(...[el('b', {}, '💡 Hint'), q.hint ? en('p', {}, q.hint) : null, gBtn(), lhBox()].filter(Boolean)); hintBtn.remove(); hintBox.scrollIntoView({ block: 'nearest' }); } }, q.hint ? '💡 Hint' : '💡 Help me') : null;   // replaceChildren writes a null as the word "null" (HINT-NULL-01)
     actions.className = 'btnrow qacts'; actions.append(checkBtn); if (hintBtn) actions.append(hintBtn);
     // a photo of handwritten working, read by the server (1-year plan): calculations and written working only
     const camBtn = QE.working && QE.working.can() && /^(steps|num|expr|table|short|explain|scale|graph)$/.test(q.type) && !o.nested ? workingButton(q, host) : null;

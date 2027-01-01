@@ -257,7 +257,7 @@
     const sub = el('div', { id: 'sub' });
     const side = el('aside', { class: 'toc', id: 'toc', 'aria-label': 'Course contents' }); if (st && opts.toc) side.append(tocBtn('✕ Close'), toc());   // on a phone the list covers the page and its own button
     const main = el('div', { class: 'content', id: 'main', tabindex: '-1' });
-    const wrap = el('div', { class: 'wrap' + (st ? ' mine' : '') + (opts.toc && st ? '' : ' nosidebar'), id: 'wrap' }, el('div', { class: 'layout' }, side, main));
+    const wrap = el('div', { class: 'wrap' + (st ? ' mine' : '') + (calm() ? ' s79' : '') + (opts.toc && st ? '' : ' nosidebar'), id: 'wrap' }, el('div', { class: 'layout' }, side, main));
     // the legal company line, from the site settings (only the parts that are set)
     // DMCA.com protection badge: the link to our certificate is what DMCA.com checks (refurl = this page); drawn here because the site CSP blocks DMCA's script and CSS
     const dmcaBadge = () => el('a', { class: 'dmca', id: 'DMCA-badge', href: `https://www.dmca.com/Protection/Status.aspx?ID=cd6210fe-d3a0-428c-867e-281a0a6e3569&refurl=${encodeURIComponent(location.origin + location.pathname)}`, title: 'DMCA.com Protection Status', target: '_blank', rel: 'noopener' }, el('b', {}, 'DMCA'), el('span', {}, 'PROTECTED'));
@@ -288,26 +288,28 @@
   }
   // a tap beside an open menu closes it; pointerdown, because an iPhone sends no click from an empty place (IOS-MENU-01)
   document.addEventListener('pointerdown', e => document.querySelectorAll('.usermenu:not([hidden]),.stmenu:not([hidden])').forEach(m => { if (m.parentElement.contains(e.target)) return; m.hidden = true; const b = m.parentElement.querySelector('[aria-expanded]'); if (b) b.setAttribute('aria-expanded', 'false'); }));
+  const calm = () => !!st && Core.levelOf(Core.STAGE) >= 7;   // Stages 7–9: the quiet look of the unit page, the lesson page and the column beside them; its styles stand under .s79
   function tocBtn(label = '☰ Course contents') { return el('button', { class: 'btn small ghost tocbtn', type: 'button', 'aria-label': 'Course contents', 'aria-expanded': 'false', 'aria-controls': 'toc', onclick: opener('toc-open') }, label); }
   // sidebar: every unit can be opened in place to show all its sections (no need to go back to the course page)
   const hrs = sec => { const m = Math.ceil(sec / 60); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}`; };
   const estH = min => `${Math.ceil(min / 60)} h`;   // estimates are always rounded up to whole hours
   function unitSecNav(n, content, state, route) {
     const here = n === Core.UNO; const ss = here ? st : Object.assign({ video: {}, items: {}, ws: [] }, JSON.parse(JSON.stringify(state || {})));
-    const sn = el('div', { class: 'secnav' });
+    const sn = el('div', { class: 'secnav' }), sign = (ok, pic) => (ok ? '✓' : calm() ? '' : pic);
     content.sections.forEach(s => {
       const lock = here ? Core.secLock(st, s) : Core.seqLock(content, ss, s, Core.unitId(n)), done = Core.secDone(ss, s), vd = Core.videoDone(ss, s), rl = Core.reqLeft(ss, s).length;
-      sn.append(el('div', { class: 'sh' + (lock ? ' locked' : '') }, lock ? '🔒 ' : done ? '✓ ' : '', `${s.id} ${s.title}`));
+      const name = `${s.id} ${s.title}`, box = calm() ? el('details', { open: route.endsWith('-' + R(s.id)) }, el('summary', {}, el('span', { class: 'st' + (done ? ' ok' : lock ? ' no' : '') }, done ? '✓' : lock ? '🔒' : ''), name)) : sn;   // Stages 7–9: one line a lesson, only the lesson on the screen shows its steps
+      sn.append(calm() ? box : el('div', { class: 'sh' + (lock ? ' locked' : '') }, lock ? '🔒 ' : done ? '✓ ' : '', name));
       const link = (r, label, ok) => el('a', { href: '#' + r, class: route === r ? 'on' : '' }, el('span', { class: 'st' + (ok ? ' ok' : '') }, ok ? '✓' : ''), ...[].concat(label));
-      if (lock && lock.paywall) sn.append(el('div', { class: 'why' }, lock.reason));
-      else if (lock) sn.append(el('div', { class: 'why' }, lock.reason), Core.TAP ? '' : link('ws-' + R(s.id), 'Worksheet', (ss.ws || []).includes(s.id)));
-      else sn.append(...[link('v-' + R(s.id), Core.isRead(s) ? 'Read' : 'Watch', vd), link('ex-' + R(s.id), 'Practice', rl === 0), (g => g ? link('gr-' + R(s.id), ['Grammar · ', en('span', {}, g.name)], g.qs.every(q => ((ss.items || {})[q.id] || {}).done)) : null)(gramOf(s)), s.lab ? link('lab-' + R(s.id), '🧪 Experiment', !!((ss.labs || {})[s.id] || {}).v && !!(((ss.labs || {})[s.id] || {}).v || {}).done) : null, secGameWords(s).length ? link('gm-' + R(s.id), '🎮 Word games', !!((ss.games || {})[s.id])) : null, Core.TAP ? null : link('ws-' + R(s.id), 'Worksheet', (ss.ws || []).includes(s.id))].filter(Boolean));   // no worksheets in ESL Stage 1
+      if (lock && lock.paywall) box.append(el('div', { class: 'why' }, lock.reason));
+      else if (lock) box.append(el('div', { class: 'why' }, lock.reason), Core.TAP ? '' : link('ws-' + R(s.id), 'Worksheet', (ss.ws || []).includes(s.id)));
+      else box.append(...[link('v-' + R(s.id), Core.isRead(s) ? 'Read' : 'Watch', vd), link('ex-' + R(s.id), 'Practice', rl === 0), (g => g ? link('gr-' + R(s.id), ['Grammar · ', en('span', {}, g.name)], g.qs.every(q => ((ss.items || {})[q.id] || {}).done)) : null)(gramOf(s)), s.lab ? link('lab-' + R(s.id), '🧪 Experiment', !!((ss.labs || {})[s.id] || {}).v && !!(((ss.labs || {})[s.id] || {}).v || {}).done) : null, secGameWords(s).length ? link('gm-' + R(s.id), '🎮 Word games', !!((ss.games || {})[s.id])) : null, Core.TAP ? null : link('ws-' + R(s.id), 'Worksheet', (ss.ws || []).includes(s.id))].filter(Boolean));   // no worksheets in ESL Stage 1
     });
     const passed = !!(st.results || {})[Core.unitId(n)], xp = window.CamExp && CamExp.get(Core.unitId(n));
-    if (xp) sn.append(el('a', { href: here ? '#xp' : '#u-' + n, class: route === 'xp' && here ? 'on' : '', onclick: here ? null : e => { e.preventDefault(); Core.switchUnit(n).then(() => go('xp')); } }, el('span', { class: 'st' + ((ss.exp || {}).done ? ' ok' : '') }, (ss.exp || {}).done ? '✓' : '🧪'), 'Unit experiment'));
-    sn.append(el('a', { href: here ? '#test' : '#u-' + n, class: route === 'test' && here ? 'on' : '', onclick: here ? null : e => { e.preventDefault(); Core.switchUnit(n).then(() => go('test')); } }, el('span', { class: 'st' + (passed ? ' ok' : '') }, passed ? '✓' : '★'), `Unit Test ${n} · 45 min`));
-    if (content.unit && content.unit.eou) sn.append(el('a', { href: here ? '#eou' : '#u-' + n, class: (route === 'eou' || route === 'eouk') && here ? 'on' : '', onclick: here ? null : e => { e.preventDefault(); Core.switchUnit(n).then(() => go('eou')); } }, el('span', { class: 'st' }, '🖨'), `End of Unit Test ${n} · paper`));
-    if (hasMap(content)) sn.append(el('a', { href: here ? '#map' : '#u-' + n, onclick: here ? null : e => { e.preventDefault(); Core.switchUnit(n).then(() => go('map')); } }, el('span', { class: 'st' }, '◎'), 'Concept map'));
+    if (xp) sn.append(el('a', { href: here ? '#xp' : '#u-' + n, class: route === 'xp' && here ? 'on' : '', onclick: here ? null : e => { e.preventDefault(); Core.switchUnit(n).then(() => go('xp')); } }, el('span', { class: 'st' + ((ss.exp || {}).done ? ' ok' : '') }, sign((ss.exp || {}).done, '🧪')), 'Unit experiment'));
+    sn.append(el('a', { href: here ? '#test' : '#u-' + n, class: route === 'test' && here ? 'on' : '', onclick: here ? null : e => { e.preventDefault(); Core.switchUnit(n).then(() => go('test')); } }, el('span', { class: 'st' + (passed ? ' ok' : '') }, sign(passed, '★')), `Unit Test ${n} · 45 min`));
+    if (content.unit && content.unit.eou) sn.append(el('a', { href: here ? '#eou' : '#u-' + n, class: (route === 'eou' || route === 'eouk') && here ? 'on' : '', onclick: here ? null : e => { e.preventDefault(); Core.switchUnit(n).then(() => go('eou')); } }, el('span', { class: 'st no' }, sign(0, '🖨')), `End of Unit Test ${n} · paper`));
+    if (hasMap(content)) sn.append(el('a', { href: here ? '#map' : '#u-' + n, onclick: here ? null : e => { e.preventDefault(); Core.switchUnit(n).then(() => go('map')); } }, el('span', { class: 'st no' }, sign(0, '◎')), 'Concept map'));
     return sn;
   }
   // sidebar: a search box, the current course, and only the unit being studied (other units are picked from "Change unit")
@@ -380,10 +382,10 @@
         if (us === 'soon') return el('span', { class: 'it lockedit' }, unitIcon(x.n), el('span', {}, `${x.n}. ${x.t}`), el('small', { class: 'lkd' }, '🔒'));
         return el('button', { type: 'button', class: 'it' + (x.n === Core.UNO ? ' on' : ''), onclick: () => { umenu.hidden = true; if (x.n === Core.UNO) return; Core.switchUnit(x.n).then(() => go('u-' + x.n)).catch(() => toast('Could not open that unit.')); } },
           unitIcon(x.n), el('span', {}, `${x.n}. ${x.t}`), us === 'passed' ? el('small', { style: 'color:#1E8E4E;font-weight:800' }, '✓') : null); }));
-    const ubox = el('div', { class: 'card tunit' },
-      el('div', { class: 'tuhead' }, unitIcon(u.n), el('div', {}, el('small', {}, `UNIT ${u.n} OF ${Core.INDEX.units.length}`), el('b', { 'data-notr': '' }, u.t)),
-        el('button', { type: 'button', class: 'btn small', id: 'changeUnit', onclick: () => { umenu.hidden = !umenu.hidden; } }, 'Change unit ▾')),
-      umenu, el('div', { class: 'unitmeta' }, el('a', { href: '#u-' + u.n }, 'Unit overview'), el('small', { class: 'muted' }, `≈ ${estH(u.est || 0)} · you ${hrs(Core.unitSeconds(u.n))}`)));
+    const uname = el('div', { class: 'tuname' }, el('small', {}, `UNIT ${u.n} OF ${Core.INDEX.units.length}`), el('b', { 'data-notr': '' }, u.t)), uover = el('a', { href: '#u-' + u.n }, 'Unit overview'),
+      uchange = el('button', { type: 'button', class: 'btn small', id: 'changeUnit', onclick: () => { umenu.hidden = !umenu.hidden; } }, 'Change unit ▾');
+    const ubox = el('div', { class: 'card tunit' }, ...(calm() ? [/^u-/.test(route) ? null : uname, el('div', { class: 'unitmeta' }, uover, uchange), umenu]   // the head of the unit page has said the name, the time and the progress
+      : [el('div', { class: 'tuhead' }, unitIcon(u.n), uname, uchange), umenu, el('div', { class: 'unitmeta' }, uover, el('small', { class: 'muted' }, `≈ ${estH(u.est || 0)} · you ${hrs(Core.unitSeconds(u.n))}`))]));
     if (C) ubox.append(unitSecNav(u.n, C, Core.S.states[Core.unitId(u.n)], route));
     wrap.append(ubox, el('div', { class: 'card tocfoot' }, el('a', { href: '#tests' }, '📝 Tests & exams'), el('a', { href: '#pc-' + Core.STAGE }, '🏁 End-of-year exams'), [6, 9].includes(Core.levelOf(Core.STAGE)) ? el('a', { href: '#checkpoint-' + Core.STAGE }, '🏛 Checkpoint') : null, el('a', { href: '#bank' }, '🗂 Question Bank'), el('a', { href: '#words' }, '📒 My word book'), el('a', { href: '#cert' }, '🎓 Certificate')));
     return wrap;
@@ -978,8 +980,17 @@
       g.rule ? en('p', { style: 'font-size:17px;margin:10px 0 6px' }, g.rule) : null,
       g.ex.length ? en('ul', { style: 'margin:0 0 6px;padding-left:20px' }, ...g.ex.map(x => el('li', {}, x))) : null);
   }
+  const verb = (v, id) => el('span', {}, el('span', {}, v), ` ${id}`);   // in two pieces: "Practise {}" in one piece is translated as a number of questions
+  // Stages 7–9: the steps of a lesson in one row, each with its one fact; a finished step has a tick and only the step to do next is yellow
+  function steps79(s, to) {
+    const r = R(s.id), g = gramOf(s), got = Core.reqDone(st, s), gd = g ? g.qs.filter(q => (st.items[q.id] || {}).done).length : 0;
+    const step = (name, fact, ok, href, shut) => el('a', { class: 'u4tile' + (ok ? ' ok' : '') + (href === to ? ' next' : ''), href: shut ? null : href, 'aria-disabled': shut ? 'true' : null }, ok ? el('i', { role: 'img', 'aria-label': 'Completed' }, '✓') : null, el('span', {}, el('b', {}, name), fact ? [' ', el('small', {}, fact)] : null));
+    return el('div', { class: 'u4tiles' }, Core.isRead(s) ? step('Read', `${Math.max(5, Math.round(s.video.dur / 60))} min`, Core.videoDone(st, s), '#v-' + r) : step('Watch', fmt(filmSec(s)), Core.videoDone(st, s), '#v-' + r),
+      step('Practice', `${got} of ${s.req.length}`, got === s.req.length, '#ex-' + r, !Core.practiceOpen(st, s)), g ? step('Grammar', `${gd} of ${g.qs.length}`, gd === g.qs.length, '#gr-' + r) : null,
+      step('Worksheet', '', st.ws.includes(s.id), '#ws-' + r), Core.IS_ESL ? step('Speaking', '', !!(st.speak || {})[s.id], '#sp-' + r) : null);
+  }
   function learningPath() {
-    const box = el('div', { class: 'path4' }), next = C.sections.find(s => !Core.secLock(st, s) && !Core.secDone(st, s));
+    const box = el('div', { class: 'path4' }), next = C.sections.find(s => !Core.secLock(st, s) && !Core.secDone(st, s)), quiet = calm(), to = '#' + Core.nextActivity(st).route;
     C.sections.forEach(s => {
       const lock = Core.secLock(st, s), done = Core.secDone(st, s), vd = Core.videoDone(st, s), vs = Core.vstate(st, s.id);
       const reqDone = Core.reqDone(st, s);
@@ -989,7 +1000,7 @@
       const state = lock ? 'lock' : done ? 'done' : started ? 'go' : 'new';
       const tile = (cls, ic, name, sub, href, locked, extra) => el('a', { class: 'u4tile ' + cls, href: locked ? null : href, 'aria-disabled': locked ? 'true' : null, style: locked ? 'opacity:.55;pointer-events:none' : null }, el('i', {}, ...AtomicIcons.swap(ic, / go\b/.test(' ' + cls))), el('span', {}, el('b', {}, name), el('small', {}, sub), extra || null));
       const vlen = Core.isRead(s) ? `about ${Math.max(5, Math.round(s.video.dur / 60))} min · ${s.stops.length} check questions` : `${fmt(filmSec(s))} · ${s.stops.length} pause questions`;
-      const tiles = el('div', { class: 'u4tiles' },
+      const tiles = quiet ? steps79(s, to) : el('div', { class: 'u4tiles' },
         tile(vd ? 'ok' : ansStops ? 'go' : '', Core.isRead(s) ? '📖' : '▶', Core.isRead(s) ? 'Read the lesson' : 'Watch', vd ? vlen + ' ✓' : ansStops ? `${ansStops} of ${s.stops.length} pauses · ${fmt(vs.pos || 0)}` : vlen, '#v-' + R(s.id), !!lock),
         tile(reqDone === s.req.length ? 'ok' : reqDone || pracDone ? 'go' : '', reqDone === s.req.length ? '✓' : s.vocab ? (C.unit.young ? '🎧' : '🎤') : '✎', s.vocab ? (C.unit.young ? 'Listen & practise' : 'Listen, say & practise') : 'Practice', C.freeTaster ? `${reqDone}/${s.req.length} ${REQW()}` : FOUR() ? `${pracDone}/${P4.total} in 4 levels · ${reqDone}/${s.req.length} required` : `${s.prac.filter(q => (st.items[q.id] || {}).done).length}/${s.prac.length} · ${reqDone}/${s.req.length} Core`, '#ex-' + R(s.id), !!lock || !Core.practiceOpen(st, s), reqDone && reqDone < s.req.length ? el('span', { class: 'u4mini' }, el('i', { style: `width:${reqDone / s.req.length * 100}%` })) : null),
         (() => { const g = gramOf(s); if (!g) return null; const d = g.qs.filter(q => (st.items[q.id] || {}).done).length; return tile(d === g.qs.length ? 'ok' : d ? 'go' : '', '🔤', 'Grammar', [en('span', {}, g.name), ` · ${d}/${g.qs.length}${PracticeLevels.counts(g.qs[0].id) ? '' : ' · optional'}`], '#gr-' + R(s.id), !!lock); })(),
@@ -998,9 +1009,9 @@
         Core.IS_ESL ? (() => { const sp = (st.speak || {})[s.id]; return tile(sp ? 'ok' : '', '🎤', 'Speaking', sp ? `${sp.n} talk${sp.n === 1 ? '' : 's'} · best ${'★'.repeat(sp.best)}` : 'Talk with the tutor', '#sp-' + R(s.id), !!lock); })() : null,
         secGameWords(s).length ? (() => { const gg = (st.games || {})[s.id]; return tile(gg ? 'ok' : '', '🎮', 'Word games', gg ? `${gg.n} played · best ${gg.best}` : `5 games · ${secGameWords(s).length} words`, '#gm-' + R(s.id), !!lock); })() : null);
       const pill = { lock: ['lock', '🔒 Locked'], done: ['ok', 'Completed'], go: ['go', 'In progress'], new: ['no', 'Not started'] }[state];
-      box.append(el('article', { class: 'u4topic' + (state === 'done' ? ' done' : state === 'go' ? ' cur' : ''), id: 'topic-' + R(s.id) },
-        el('div', { class: 'u4num', 'aria-hidden': 'true' }, done ? '✓' : s.id),
-        el('div', { class: 'u4tt' }, el('h3', { 'data-notr': '' }, el('span', { class: 'sr-only' }, s.id + ' '), s.title), el('span', { class: 'u4st ' + pill[0] }, pill[1])),
+      box.append(el('article', { class: 'u4topic' + (state === 'done' ? ' done' : (quiet ? s === next : state === 'go') ? ' cur' : '') + (quiet && tiles.childElementCount > 3 ? ' many' : ''), id: 'topic-' + R(s.id) },
+        el('div', { class: 'u4num', 'aria-hidden': 'true' }, quiet || !done ? s.id : '✓', quiet && done ? el('i', {}, '✓') : null),
+        el('div', { class: 'u4tt' }, el('h3', { 'data-notr': '' }, el('span', { class: 'sr-only' }, s.id + ' '), s.title), el('span', { class: 'u4st ' + pill[0] + (quiet && !(lock && lock.paywall) ? ' sr-only' : '') }, pill[1])),
         lock && !lock.paywall ? el('p', { class: 'd' }, '🔒 ' + lock.reason) : s === next ? en('p', { class: 'd' }, s.objs.map(o => C.objectives[o].t).join(' ')) : null,
         lock ? lock.paywall && s === C.sections.find(x => (Core.secLock(st, x) || {}).paywall) ? el('div', { class: 'u4foot' }, el('span', {}, lock.reason), el('a', { class: 'btn small gold', href: '#' + lock.route }, lock.guest ? 'Sign up free' : 'See plans')) : null : tiles));
     });
@@ -1017,8 +1028,8 @@
       : ts.state === 'paywall' ? el('a', { class: 'btn gold', href: '#plans' }, `Buy Cambridge ${Core.stageName(Core.STAGE)} to take the test`)
         : el('a', { class: 'btn gold', href: ts.state === 'passed' ? '#result' : '#test' }, ts.state === 'locked' ? 'See what\'s missing' : ts.state === 'passed' ? 'See results' : 'Enter the exam room');
     const passed = ts.state === 'passed', noPlan = ts.state === 'guest' || ts.state === 'paywall';
-    return el('section', { class: 'u4exam', id: 'unitTestCard' },
-      el('div', {}, el('h3', {}, passed ? '✓ ' : '', `Unit Test ${Core.UNO} — ${C.unit.title}`),
+    return el('section', { class: 'u4exam' + (Core.nextActivity(st).route === 'test' ? ' cur' : ''), id: 'unitTestCard' },
+      el('div', {}, el('h3', {}, passed ? '✓ ' : '', `Unit Test ${Core.UNO}` + (calm() ? '' : ` — ${C.unit.title}`)),
         el('p', { style: 'margin:0' }, passed ? 'You passed this Unit Test. You can sit it again to practise – your first pass is what counts.'
           : noPlan ? testWall('Unit Test') + '.' : testWait(ts) ? testWait(ts) : ts.state === 'ready' || Core.unitOpen(Core.UNIT) ? 'Open now. A timed paper in the exam room: the clock keeps running if you leave the page.'
             : `Opens when you finish every lesson and its ${REQW()} questions: ${totalReq} of ${C.sections.reduce((a, s) => a + s.req.length, 0)} done.`),
@@ -1030,10 +1041,11 @@
     const nobj = Object.keys(C.objectives).length, sec = Object.keys(C.objectives).filter(objSecure).length, pct = unitPct();
     const studied = Core.unitSeconds(Core.UNO);
     const UW = window.Islands && Islands.world(Core.STAGE), step = (href, id, t) => el('a', { href, id }, t);
-    m.append(band({ id: 'unitBand', small: `Cambridge ${Core.stageName(Core.STAGE)}, Unit ${Core.UNO} of ${Core.unitCount()}`, title: el('span', { 'data-notr': '' }, C.unit.title), sub: C.unit.blurb ? en('span', {}, C.unit.blurb) : '',
-      mid: [nums([statCard('📚', `≈ ${estH(C.est || Core.estMinutes(Core.UNO))}`, 'estimated time'), statCard('⏱', hrs(studied), Core.passed(st) ? 'completed in' : 'studied so far'), statCard('🎯', `${sec} / ${nobj}`, 'objectives secure')]),
+    const quiet = calm(), est = Math.ceil((C.est || Core.estMinutes(Core.UNO)) / 60), to = quiet && /^(v|ex)-(\d+)-(\d+)$/.exec(nx.route);   // to: a lesson is next, "Practise 1.1" says it
+    m.append(band({ id: 'unitBand', small: `Cambridge ${Core.stageName(Core.STAGE)}, Unit ${Core.UNO} of ${Core.unitCount()}`, title: el('span', { 'data-notr': '' }, C.unit.title), sub: C.unit.blurb && !quiet ? en('span', {}, C.unit.blurb) : '',
+      mid: [quiet ? el('div', {}, C.unit.blurb ? en('p', {}, C.unit.blurb) : null, el('p', { class: 'bd-facts' }, el('span', {}, `About ${est} hour${est > 1 ? 's' : ''}.`), ' ', studied ? el('span', {}, `You have studied ${hrs(studied)}.`) : null, ' ', el('span', {}, `${sec} of ${nobj} goals secure.`))) : nums([statCard('📚', `≈ ${estH(C.est || Core.estMinutes(Core.UNO))}`, 'estimated time'), statCard('⏱', hrs(studied), Core.passed(st) ? 'completed in' : 'studied so far'), statCard('🎯', `${sec} / ${nobj}`, 'objectives secure')]),
         el('div', { class: 'bd-prog' }, el('div', { class: 'pbar' + (pct === 100 ? ' ok' : ''), role: 'img', 'aria-label': `Unit progress ${pct}%` }, el('i', { style: `width:${pct}%` })), el('b', {}, pct + '%'))],
-      act: el('button', { class: 'btn gold', type: 'button', id: 'unitNext', onclick: () => goNext(nx) }, nx.label),
+      act: el('button', { class: 'btn gold', type: 'button', id: 'unitNext', onclick: () => goNext(nx) }, to ? verb(to[1] === 'ex' ? 'Practise' : Core.isRead(Core.sec(`${to[2]}.${to[3]}`)) ? 'Read' : 'Watch', `${to[2]}.${to[3]}`) : nx.label),
       more: el('nav', { class: 'bd-links', 'aria-label': 'Units' }, Core.UNO > 1 ? step('#u-' + (Core.UNO - 1), 'prevUnit', '← Previous unit') : null, Core.UNO < Core.unitCount() ? step('#u-' + (Core.UNO + 1), 'nextUnit', 'Next unit →') : null,
         step('#stage-' + Core.STAGE, 'allUnits', UW ? 'Open the map' : 'View all units'), hasMap(C) ? step('#map', 'unitMap', 'Concept map') : null, tocBtn('☰')) }));
     m.append(...[Core.freeMode() && !Core.freeUnit(Core.UNO) ? tryNow() : null, learningPath(), examBlock(),
@@ -1043,7 +1055,8 @@
           : el('div', { class: 'btnrow', style: 'margin:0' }, hasNotes() ? el('button', { class: 'btn primary small', type: 'button', id: 'readSite', onclick: () => openReader(C.sections[0].id) }, '📖 Read on screen') : null,
           el('a', { class: 'btn small', id: 'readPdf', href: C.unit.read, target: '_blank', rel: 'noopener', download: '', onclick: () => Backend.track('read_pdf', { learner: st.id, unit: Core.UNIT }) }, '⬇ Download PDF'))) : null,
       Core.IS_MATHS ? challengeCard() : null].filter(Boolean));
-    m.append(fold('What you will learn', `${sec} of ${nobj} secure`, el('ul', { class: 'u4objs objs' }, ...Object.entries(C.objectives).map(([k, o]) => en('li', { class: objSecure(k) ? 'ok' : '' }, o.t)))));
+    m.append(fold('What you will learn', quiet ? null : `${sec} of ${nobj} secure`, el('ul', { class: 'u4objs objs' }, ...Object.entries(C.objectives).map(([k, o]) => en('li', { class: objSecure(k) ? 'ok' : '' }, o.t)))));
+    if (quiet) m.querySelectorAll('#unitBand~* .btn').forEach(b => { if (!b.closest('.cur')) b.classList.remove('gold', 'primary'); });   // yellow is the one thing to do next
   }
   /* ---------- lesson: video with pause questions ---------- */
   let activeVideo = null;
@@ -1060,18 +1073,19 @@
     if (lock) { m.append(lockScreen(`Section ${s.id} is locked`, lock.reason, [lock])); return; }
     if (readLock()) s = Object.assign({}, s, { pdf: null });   // the lesson's document is a part of the unit's book: a visitor's lesson is its film, its reading and its practice (TRY-RIGHT-01)
     const xp0 = Core.xp(st); const gchip = el('span', { class: 'gchip', html: FLAME + ` ${Core.streak(st)}-day streak` });
-    document.querySelector('#sub .subbar-in').append(gchip);
+    if (!calm()) document.querySelector('#sub .subbar-in').append(gchip);   // the line above it has the streak
     const bumpXp = () => { const e = document.getElementById('lessonXp'); if (e) e.textContent = Core.xp(st) - xp0; xpTick(); };
     st.last = { route: 'v-' + R(sid) }; Core.persist();
     const vs = Core.vstate(st, sid); const review = () => Core.videoDone(st, s);
     const v = el('video', { playsinline: true, preload: 'auto', poster: s.video.poster || null, 'aria-label': `Lesson ${s.id} video` }); activeVideo = v;
     v.addEventListener('play', () => { if (!v._started) { v._started = true; Backend.track('video_start', { learner: st.id, unit: Core.UNIT, sec: sid }); } });
     const player = el('div', { class: 'player' }, v); coverFilm(v, player, s, true);
+    const putSign = (b, name, size, c) => { b.append(calm() ? AtomicIcons.ic(name, { size, filled: true, plain: true }) : svgI(name, size, c)); if (!calm()) fillTi(b, c); };   // Stages 7–9: a plain black triangle; the green sign of the library was too small to see on its disc
     // the pause question is answered on the video itself (also in full screen), so young learners never have to leave the picture
     const qlayer = el('div', { class: 'qlayer', hidden: true, role: 'dialog', 'aria-modal': 'false', 'aria-label': 'Pause question' });
-    const big = el('button', { class: 'bigplay', type: 'button', 'aria-label': 'Play lesson' }, svgI(I.play, 34, '#1C2A3A', 0)); fillTi(big, '#1C2A3A'); player.append(big);
+    const big = el('button', { class: 'bigplay', type: 'button', 'aria-label': 'Play lesson' }); putSign(big, I.play, 34, '#1C2A3A'); player.append(big);
     const panel = el('div', { class: 'stoppanel', 'aria-live': 'polite' });
-    const ppBtn = el('button', { class: 'btn primary small pp', type: 'button', 'aria-label': 'Play' }, svgI(I.play, 16, '#fff', 0)); fillTi(ppBtn, '#fff');
+    const ppBtn = el('button', { class: 'btn small pp' + (calm() ? '' : ' primary'), type: 'button', 'aria-label': 'Play' }); putSign(ppBtn, I.play, 16, '#fff');
     const fill = el('div', { class: 'fill' }); const track = el('div', { class: 'track', role: 'slider', tabindex: '0', 'aria-label': 'Video position', 'aria-valuemin': 0, 'aria-valuemax': Math.round(s.video.dur) }, fill);
     const time = el('span', { class: 'time' }, `0:00 / ${fmt(s.video.dur)}`);
     const pace = () => UI.speed || (Core.STAGE === 14 ? 0.8 : 1);   // Maths 4: its films speak 174 words a minute (Maths 3: 123, Maths 5: 104), so they start slower; the button still changes it
@@ -1165,7 +1179,7 @@
     const placeNote = n => { const r = v.getBoundingClientRect(), h = Math.min(r.height, r.width * 9 / 16);   // height and size go with the film, which may be smaller than its box (full screen) or small itself (phone)
       if (fnote.textContent !== n.t) fnote.textContent = n.t; fnote.style.fontSize = Math.max(11, Math.min(32, h / 24.6)) + 'px'; fnote.style.top = r.top - player.getBoundingClientRect().top - player.clientTop + (r.height - h) / 2 + h * (n.y || 65) / 100 + 'px'; };
     const syncUi = () => { const t = v.currentTime || 0; fill.style.width = (t / s.video.dur * 100) + '%'; time.textContent = `${fmt(t)} / ${fmt(s.video.dur)}`; track.setAttribute('aria-valuenow', Math.round(t));
-      const wait = !v.paused && !live && !lost, playing = !v.paused && !wait; ppBtn.innerHTML = ''; const ic = svgI(playing ? I.pause : I.play, 22, '#fff', 0); ppBtn.append(ic); fillTi(ppBtn, '#fff'); ppBtn.setAttribute('aria-label', wait ? 'Loading the film' : playing ? 'Pause' : 'Play');
+      const wait = !v.paused && !live && !lost, playing = !v.paused && !wait; ppBtn.innerHTML = ''; putSign(ppBtn, playing ? I.pause : I.play, 22, '#fff'); ppBtn.setAttribute('aria-label', wait ? 'Loading the film' : playing ? 'Pause' : 'Play');
       drawNote(wait); track.classList.toggle('off', !has()); track.setAttribute('aria-disabled', String(!has()));
       big.hidden = playing || wait || slow || !!lost || !!openStop; player.classList.toggle('paused-q', !!openStop);
       const n = has() && fnotes.find(x => t >= x.from - 0.05 && t < x.to); fnote.hidden = !n; if (n) placeNote(n);
@@ -1178,7 +1192,7 @@
       const rec = Core.stopRec(vs, x.id);
       // what the question needs and this film does not show (x.look, or a part of another film: x.clip) stands before it and can be opened again; then nothing in the film is to be watched again
       let asks = x.q; const intro = x.look ? () => { asks = { prompt: x.look.t }; lookFirst(x.look, qh, begin); } : x.clip ? () => clipFirst(x.clip, qh, begin) : null;
-      const box = el('section', { class: 'card stop' + (Core.IS_PRIMARY ? ' kid' : '') }, el('div', { class: 'stopbar' }, el('span', { class: 'eyebrow' }, `${Core.IS_PRIMARY ? '🤔' : '⏸'} QUESTION ${i + 1} OF ${s.stops.length}`),
+      const box = el('section', { class: 'card stop' + (Core.IS_PRIMARY ? ' kid' : '') }, el('div', { class: 'stopbar' }, el('span', { class: 'eyebrow' }, calm() ? `Question ${i + 1} of ${s.stops.length}` : `${Core.IS_PRIMARY ? '🤔' : '⏸'} QUESTION ${i + 1} OF ${s.stops.length}`),
         el('span', { class: 'sbtns' }, ('speechSynthesis' in window) ? el('button', { class: 'btn small ghost readme', type: 'button', onclick: () => readAloud(asks) }, '🔊 Read to me') : null,
           intro ? el('button', { class: 'btn small ghost', type: 'button', id: 'lookAgain', onclick: intro }, x.look ? '↺ Look again' : '↺ Watch the clip again') : el('button', { class: 'btn small ghost', type: 'button', onclick: () => watchFrom(x.review[0], { to: x.review[1], x }) }, '↺ Watch this part again'),
           !intro && x.review[0] > 1 ? el('button', { class: 'btn small ghost', type: 'button', onclick: () => watchFrom(0, null) }, '⏮ From the start') : null)));
@@ -1210,9 +1224,10 @@
     const cardAt = t => { const c = qlayer.hidden && (s.cards || []).find(c => due(c) && t >= c.t - 0.04 && t < c.t + 1); if (c) showCard(c); };
     function complete(opened) {   // opened: the page was opened on a finished video (no countdown then)
       if (!opened && next()) return; if (!vs.completed) { vs.completed = true; Core.persist(); bumpXp(); Backend.track('video_complete', { learner: st.id, unit: Core.UNIT, sec: sid }); }
+      const left = Core.reqLeft(st, s).length; player.classList.add('seen');
       panel.innerHTML = ''; panel.append(el('section', { class: 'card done' }, el('h3', {}, `✓ Lesson ${s.id} complete`),
-        el('p', { style: 'margin:0 0 10px' }, `Next: ${FOUR() ? `${lp(s).total} practice questions in 4 levels (${s.req.length} required to finish the lesson)` : `${lp(s).total} practice questions (${s.req.length} Core)`} for section ${s.id}. You can now skip freely through the video to revise.`),
-        el('div', { class: 'btnrow' }, el('button', { class: 'btn gold big shine', type: 'button', onclick: () => go('ex-' + R(sid)) }, `Practice ${s.id}`, el('span', { class: 'arr' }, '→')), s.lab ? el('a', { class: 'btn big', href: '#lab-' + R(sid) }, '🧪 Experiment room') : null)));
+        calm() ? left ? el('p', {}, left === 1 ? `1 ${REQW()} question to go` : `${left} ${REQW()} questions to go`) : null : el('p', { style: 'margin:0 0 10px' }, `Next: ${FOUR() ? `${lp(s).total} practice questions in 4 levels (${s.req.length} required to finish the lesson)` : `${lp(s).total} practice questions (${s.req.length} Core)`} for section ${s.id}. You can now skip freely through the video to revise.`),
+        el('div', { class: 'btnrow' }, el('button', { class: 'btn gold big shine', type: 'button', onclick: () => go('ex-' + R(sid)) }, calm() ? verb('Practise', s.id) : `Practice ${s.id}`, el('span', { class: 'arr' }, '→')), s.lab ? el('a', { class: 'btn big', href: '#lab-' + R(sid) }, '🧪 Experiment room') : null)));
       refreshToc(); drawSide();
       // straight on to the practice: a short countdown, then the practice opens by itself (while the Core questions still need doing)
       if (!opened && Core.reqLeft(st, s).length && !s.lesson) {
@@ -1827,7 +1842,8 @@
     const four = PracticeLevels.applies(Core.STAGE), L = four ? PracticeLevels.byLevel(s) : s, PK = { E: 'req', M: 'prac', H: 'adv', C: 'ext' };
     const LV = (four ? [['E', 'Easy', '🟢', 'One step'], ['M', 'Medium', '🟡', 'Apply'], ['H', 'Hard', '🔴', 'Multi-step'], ['C', 'Challenge', '⚫', 'Open problem']]
       : [['req', 'Easy', '🟢', 'Core'], ['prac', 'Medium', '🟡', 'Practice'], ['rdq', 'Reading', '📖', 'Optional'], ['grq', 'Grammar', '🔤', 'Use of English'], ['adv', 'Hard', '🔴', 'Challenge'], ['ext', 'Extreme', '⚫', 'Extreme'], ['more', 'Extra', '🔵', Core.IS_ESL ? 'Optional' : 'More practice']]).filter(([k]) => L[k] && L[k].length);   // optional: does not count towards the next Stage (PracticeLevels.counts)
-    const notDone = q => !(st.items[q.id] || {}).done, isCore = q => four && s.req.includes(q);
+    const calm = Core.stageNo(Core.STAGE) > 6;   // Stages 7–9: squared-paper head, one yellow button, question and answer side by side (styles.css, .calm)
+    const notDone = q => !(st.items[q.id] || {}).done, isCore = q => (four || calm && P.tab === 'req') && s.req.includes(q);
     const at = q => { for (const [k] of LV) { const i = L[k].indexOf(q); if (i >= 0) return { tab: k, i }; } return null; };   // a question's place in the four levels
     let P = UI.fl[key]; if (four && P && !LV.some(x => x[0] === P.tab)) P = UI.fl[key] = at((s[P.tab] || [])[P.i]);   // a position saved with an old tab id (req/prac/adv/more/ext)
     if (UI.rdTab === s.id && s.rdq) { UI.rdTab = null; P = UI.fl[key] = { tab: 'rdq', i: Math.max(0, s.rdq.findIndex(notDone)) }; }
@@ -1840,7 +1856,7 @@
       el('ul', { class: 'leftqs', id: 'leftQs' }, ...p.requiredLeft.map(q => { const a = at(q) || { tab: 'E', i: 0 }; return el('li', {}, `${PracticeLevels.NAME[a.tab]} · Q${a.i + 1}`); })),
       el('p', {}, `Finish them to complete lesson ${s.id} and open the next lesson. The other ${p.optional} questions are optional.`)]; };
     focusOn(route, coreLeft, 'practice', four ? leftList : null);
-    const F = focusFrame('🎯', `${s.id} ${s.title}`, four ? PracticeLevels.rule(lp(s)) : 'Practice room · pick a level and any question');
+    const F = focusFrame('🎯', `${s.id} ${s.title}`, calm ? '' : 'Practice room · pick a level and any question');
     const leaveBtn = exitBtn('u-' + Core.UNO, () => { if (!coreLeft()) UI.fl[key] = null; });
     if (s.vocab && s.vocab.length && window.Primary) {   // the lesson's words, in a drawer inside the room
       const wb = Primary.wordBank(s); const fresh = !s.req.some(q => (st.items[q.id] || {}).tries);
@@ -1852,32 +1868,35 @@
     if (s.pdf && s.pdf.length) F.head.append(el('button', { type: 'button', class: 'btn small fwbtn', id: 'reviewPdf', onclick: () => openBook(s) }, '📄 ', el('span', { class: 'flong' }, s.pdf[0].kind === 'revision' ? 'Revision note' : 'Review the PDF'), el('span', { class: 'fshort' }, 'PDF')));   // phones show the short label
     const repBtn = el('button', { type: 'button', class: 'btn small ghost fexit', id: 'reportQ', title: 'Report a problem with this question', 'aria-label': 'Report a problem with this question' }, '⚑');
     F.head.append(repBtn, leaveBtn);
-    const levels = el('div', { class: 'flevels', role: 'tablist' }); const strip = el('div', { class: 'fstrip' });
+    const levels = el('div', { class: 'flevels' + (LV.length > 4 ? ' lvmany' : ''), role: 'tablist' }); const strip = el('div', { class: 'fstrip' });
     F.prog.append(levels, strip);
+    if (calm) { F.room.classList.add('calm'); F.room.prepend(el('div', { class: 'fband' }, F.head, levels)); }
     const list = () => L[P.tab];
     const drawTop = () => {
       levels.innerHTML = ''; strip.innerHTML = '';
+      if (calm) { const p = lp(s); QE.setTxt(F.head.querySelector('.ftitle small'), `${p.requiredLeft.length ? '' : '✓ '}${p.requiredDone} of ${p.required} required questions done`); }
       LV.forEach(([k, name, dot, what]) => { const qs = L[k], d = qs.filter(q => !notDone(q)).length, need = four ? qs.some(q => isCore(q) && notDone(q)) : k === 'req' && d < qs.length;
         levels.append(el('button', { type: 'button', role: 'tab', class: 'flv lv-' + (four ? PK[k] : k) + (P.tab === k ? ' on' : ''), 'aria-selected': String(P.tab === k), id: 'lv-' + k, onclick: () => { P.tab = k; P.i = Math.max(0, qs.findIndex(notDone)); show(); } },
-          el('span', { class: 'fdot', 'aria-hidden': 'true' }, dot), el('b', {}, name), el('small', {}, el('span', { class: 'flong' }, `${what} · `), `${d}/${qs.length}`), need ? el('i', { class: 'fneed', title: four ? 'Has required questions: they finish the lesson' : null }, four ? 'required' : 'needed') : null)); });
+          el('span', { class: 'fdot', 'aria-hidden': 'true' }, dot), el('b', {}, name), el('small', {}, el('span', { class: 'flong' }, `${what} · `), `${d}/${qs.length}`), need ? el('i', { class: 'fneed', title: four ? 'Has required questions: they finish the lesson' : null }, calm ? 'required' : 'needed') : null)); });
       const qs = list(); const d = qs.filter(q => !notDone(q)).length;
       strip.append(el('div', { class: 'fpct' }, el('span', { style: `width:${Math.round(d / qs.length * 100)}%` })), el('small', { class: 'fpctn' }, `${Math.round(d / qs.length * 100)}%`),
         el('div', { class: 'fqs' }, ...qs.map((q, i) => { const r = st.items[q.id] || {};
-          return el('button', { type: 'button', class: 'fq' + (i === P.i ? ' cur' : '') + (r.done ? (r.ok ? ' ok' : ' half') : r.tries ? ' bad' : '') + (isCore(q) && !r.done ? ' core' : ''), 'aria-label': `Question ${i + 1}${r.done ? ', done' : isCore(q) ? ', required to finish the lesson' : ''}`, onclick: () => { P.i = i; show(); } }, TR('Q' + (i + 1))); })));   // in its language at once: the row is measured below
-      requestAnimationFrame(() => { const c = strip.querySelector('.fq.cur'), w = c && c.parentElement; if (w) w.scrollLeft = c.offsetLeft - w.offsetLeft - (w.clientWidth - c.offsetWidth) / 2; });   // the row is drawn anew each time: bring the question you are on back into view
+          return el('button', { type: 'button', class: 'fq' + (i === P.i ? ' cur' : '') + (r.done ? (r.ok ? ' ok' : ' half') : r.tries ? ' bad' : '') + (isCore(q) && !r.done ? ' core' : ''), 'aria-label': `Question ${i + 1}${r.done ? ', done' : isCore(q) ? ', required to finish the lesson' : ''}`, onclick: () => { P.i = i; show(); } }, calm ? String(i + 1) : TR('Q' + (i + 1))); })));   // in its language at once: the row is measured below
+      requestAnimationFrame(() => [strip.querySelector('.fq.cur'), levels.querySelector('.on')].forEach(c => { const w = c && c.parentElement; if (w) w.scrollLeft = c.offsetLeft - w.offsetLeft - (w.clientWidth - c.offsetWidth) / 2; }));   // the rows are drawn anew each time: bring the question and the level you are on back into view
       leaveBtn.title = coreLeft() ? `Leave the room (${coreLeft()} ${four ? 'required' : 'Easy'} questions still to do)` : 'Leave the practice room';
     };
     const levelDone = () => {
       const qs = list(); const k = P.tab; const right = qs.filter(q => (st.items[q.id] || {}).ok && (st.items[q.id] || {}).tries === 1).length;
       const i = C.sections.indexOf(s), nxt = C.sections[i + 1]; const exit = to => () => { focusOff(); UI.fl[key] = null; go(to); };
-      const btns = []; LV.forEach(([k2, name]) => { if (k2 !== k && L[k2].some(notDone)) btns.push({ t: `Try ${name} ▶`, cls: k2 === (four ? 'M' : 'prac') ? 'gold' : '', id: 'go-' + k2, on: () => { P.tab = k2; P.i = Math.max(0, L[k2].findIndex(notDone)); show(); } }); });
+      const on = nxt && Core.secDone(st, s), best = !calm ? 'prac' : !on && (LV.find(([k2]) => k2 !== k && L[k2].some(q => notDone(q) && (s.req.includes(q) || !coreLeft()))) || [])[0];   // one yellow button: the level where required questions wait, or the next lesson
+      const btns = []; LV.forEach(([k2, name]) => { if (k2 !== k && L[k2].some(notDone)) btns.push({ t: `Try ${name} ▶`, cls: k2 === best ? 'gold' : '', id: 'go-' + k2, on: () => { P.tab = k2; P.i = Math.max(0, L[k2].findIndex(notDone)); show(); } }); });
       if (s.lab) btns.push({ t: '🧪 Experiment room', id: 'toLab', on: exit('lab-' + R(s.id)) });
-      if (nxt && Core.secDone(st, s)) btns.push({ t: `Next lesson ${nxt.id} →`, cls: 'primary', on: exit('v-' + R(nxt.id)) });
+      if (on) btns.push({ t: `Next lesson ${nxt.id} →`, cls: calm ? 'gold' : 'primary', on: exit('v-' + R(nxt.id)) });
       if (!coreLeft()) btns.push({ t: 'Exit task', id: 'finishRoom', on: exit('u-' + Core.UNO) });
       const name = (LV.find(x => x[0] === k) || [])[1];
       focusDone(F, `${name} questions finished!`, `⭐ ${right} of ${qs.length} right first time. ${(four ? !coreLeft() : k === 'req') && nxt ? `Lesson ${nxt.id} is now open.` : ''}`, btns);
       if (window.Sfx) Sfx.play('xong-practice');
-      drawTop(); xpTick(); refreshToc();
+      drawTop(); xpTick(); refreshToc(); settle();
     };
     function gameBreak(after) {
       const words = secGameWords(s); P.games = (P.games || 0) + 1; const G = Games.GAMES[(P.games - 1) % Games.GAMES.length];
@@ -1891,6 +1910,14 @@
             onFinish: r => { rec0.n++; rec0.best = Math.max(rec0.best, r.score); rec0.by[r.id] = Math.max(rec0.by[r.id] || 0, r.score); st.games[s.id] = rec0; Core.persist(); refreshToc(); } }), G.id); } }, '▶ Play'),
           el('button', { type: 'button', class: 'btn big ghost', id: 'gbSkip', onclick: back }, 'Skip for now'))));
     }
+    const settle = () => { if (calm && !F.room.contains(document.activeElement)) landOn(F.body.querySelector('.qp,h2')); };   // Next and the numbers are drawn anew: the keyboard goes on at the question, not at the top of the page
+    // the question with its picture on one side, the answer and what is said about it on the other; a text or results of their own fill the first side, the question then stands with its answer. Side by side on a wide screen, unless a table needs the whole line
+    const sides = card => {
+      const qb = card.querySelector(':scope > div > .qbody'); if (!qb) return;
+      const [head, ...all] = card.children, b = all.indexOf(qb.parentNode), cx = all.findIndex(x => x.matches('.qctx')), at = cx < 0 ? b : cx + 1, pic = [...qb.children].filter(x => x.matches('.fig,.qpic,.scalewrap,table'));
+      card.append(el('div', { class: 'qask qbody' }, ...all.slice(0, at), ...pic), el('div', { class: 'qans' }, ...all.slice(at, b), head, ...all.slice(b))); card.classList.add('qsides'); if (pic.some(x => x.matches('.scene'))) card.classList.add('qscene');
+      if ([...card.querySelectorAll('.tablewrap')].some(t => t.scrollWidth > t.clientWidth + 1)) card.classList.remove('qsides', 'qscene');
+    };
     function show() {
       st.last = { route, tab: P.tab, idx: P.i }; Core.persist();
       drawTop(); F.body.innerHTML = ''; F.foot.innerHTML = '';
@@ -1916,7 +1943,8 @@
       next.onclick = () => { if (!rec.done) return; if ((P.sinceGame || 0) >= 4 && secGameWords(s).length && qs.some(notDone)) { gameBreak(advance); return; } advance(); };
       F.foot.append(prev, next); repBtn.onclick = () => reportQuestion(q);
       const lvI = LV.find(x => x[0] === P.tab) || [];
-      QE.practice(q, card, { num: P.i + 1, of: qs.length, level: lvI[1], levelKey: 'lv-' + (four ? PK[P.tab] : P.tab), rec, free: Core.banked(st, q.id, rec), seed: st.id, save: () => Core.persist(), onCheck: onCheck(card, q, rec), onDone: () => { rec.done = true; if (q.ev) mark(q.ev); P.sinceGame = (P.sinceGame || 0) + 1; Core.persist(); next.disabled = false; drawTop(); xpTick(); refreshToc(); setTimeout(() => next.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 150); } });
+      QE.practice(q, card, { num: P.i + 1, of: qs.length, level: lvI[1], levelKey: 'lv-' + (four ? PK[P.tab] : P.tab), rec, free: Core.banked(st, q.id, rec), seed: st.id, save: () => Core.persist(), onCheck: onCheck(card, q, rec), onDone: () => { rec.done = true; if (q.ev) mark(q.ev); P.sinceGame = (P.sinceGame || 0) + 1; Core.persist(); next.disabled = false; F.room.classList.remove('qtodo'); drawTop(); xpTick(); refreshToc(); setTimeout(() => next.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 150); } });
+      F.room.classList.toggle('qtodo', !rec.done); if (calm) sides(card); settle();   // qtodo: on a phone the bar with Check stays in sight, later the one with Next
     }
     show();
   }
@@ -4378,6 +4406,10 @@
   }
   const lpMd = t => String(t || '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
   const Home = window.AtomicHome({ UI, go, $main, openPreview, videoUrl, gsrc, docUrl, gameCtx, noteBlock, unitIcon, faq, langPick, coverFilm, TR });
+  // SAMPLE (1 Jan 2027): a second introduction page for the owner to compare, #welcome-2. Its two files are fetched when that address is opened, never before
+  let Home2 = null; const viewHome2 = async () => { const v = '?v=' + ((window.ATOMIC_CONFIG || {}).release || ''), add = (tag, a) => new Promise((ok, no) => document.head.append(Object.assign(document.createElement(tag), a, { onload: ok, onerror: no })));
+    if (!Home2) { await Promise.all([add('link', { rel: 'stylesheet', href: 'home2.css' + v }), add('script', { src: 'home2.js' + v })]); Home2 = window.AtomicHome2({ UI, go, $main, openPreview, unitIcon, faq, langPick, castOf }); }
+    if (location.hash === '#welcome-2') Home2.view(); };
   function faq() {
     const qa = [['Who is Camday for?', 'Learners aged about 4–14 following Cambridge Primary or Lower Secondary Science, Mathematics or English (Stages 1 to 9), at an international or bilingual school or studying at home.'],
       ['Do I need an account?', 'Not to look around: from the home page you can open the first lesson of Unit 1 or Unit 3 of any course, with its practice. A free account opens the whole of Units 1 and 3 of your stage in all three subjects, with their tests, and Sets A and B of the Progress Check and Checkpoint papers (or Papers 1 and 2). A plan opens every unit and all the papers of your subjects.'],
@@ -4922,8 +4954,8 @@
 
   /* ---------- router ---------- */
   const TOC_ROUTES = r => r.startsWith('v-') || r.startsWith('gr-') || r.startsWith('rd-') || r.startsWith('sp-') || r.startsWith('ex-') || r.startsWith('ws-') || r.startsWith('lab-') || /^u-\d+$/.test(r) || ['map', 'xp', 'result', 'remedial', 'topic', 'drill', 'cert', 'unit', 'words'].includes(r);
-  const PUBLIC = { schools: () => School && School.forSchools(), news: viewNews, home: () => viewHome(), welcome: () => Home.view(), signin: viewSignin, signup: viewSignup, forgot: viewForgot, pricing: viewPricing, help: viewHelp, privacy: legalView('privacy'), 'privacy-kids': legalView('kids'), terms: legalView('terms'), payment: legalView('payment'), refund: legalView('refund'), contact: legalView('contact'), cookies: legalView('cookies'), verify: viewVerify, challenge: viewChallenge, games: viewGames };
-  const PUBLIC_ALWAYS = Object.fromEntries(['schools', 'news', 'welcome', 'pricing', 'help', 'privacy', 'privacy-kids', 'terms', 'payment', 'refund', 'contact', 'cookies', 'verify'].map(k => [k, 1]));
+  const PUBLIC = { schools: () => School && School.forSchools(), news: viewNews, home: () => viewHome(), welcome: () => Home.view(), 'welcome-2': viewHome2, signin: viewSignin, signup: viewSignup, forgot: viewForgot, pricing: viewPricing, help: viewHelp, privacy: legalView('privacy'), 'privacy-kids': legalView('kids'), terms: legalView('terms'), payment: legalView('payment'), refund: legalView('refund'), contact: legalView('contact'), cookies: legalView('cookies'), verify: viewVerify, challenge: viewChallenge, games: viewGames };
+  const PUBLIC_ALWAYS = Object.fromEntries(['schools', 'news', 'welcome', 'welcome-2', 'pricing', 'help', 'privacy', 'privacy-kids', 'terms', 'payment', 'refund', 'contact', 'cookies', 'verify'].map(k => [k, 1]));
   const viewAdmin = window.AtomicAdmin ? window.AtomicAdmin({ modal, toast, errText: e => errText(e), $main, render: () => render() }) : null;
   const School = window.AtomicSchool ? window.AtomicSchool({ modal, toast, errText: e => errText(e), $main, render: () => render(), band, fold }) : null;   // web/school.js
   window.CamdaySchool = School;   // the admin console's Schools tab
@@ -5030,7 +5062,7 @@
   const PAGE_TITLES = { pricing: 'Prices', help: 'Help', schools: 'For schools', school: 'My school', signin: 'Log in', signup: 'Sign up', forgot: 'Reset your password', courses: 'All courses', games: 'Word games', settings: 'Settings', plans: 'Prices', terms: 'Terms & conditions', payment: 'Prices & payment',
     refund: 'Refund & after-sales policy', privacy: 'Privacy policy', 'privacy-kids': 'Privacy for learners', cookies: 'Cookie policy', contact: 'Contact', news: 'News & roadmap', verify: 'Verify a certificate', family: 'A parent confirms', sixteen: 'My own choices', admin: 'Admin', staff: 'Staff' };
   function pageTitle(r) {
-    if (r === 'welcome' || r === 'home' && !st) return TR('Camday – Science, Mathematics and English for Cambridge Stages 1 to 9');
+    if (/^welcome/.test(r) || r === 'home' && !st) return TR('Camday – Science, Mathematics and English for Cambridge Stages 1 to 9');
     const page = PAGE_TITLES[r.replace(/^(courses|plans)-.*/, '$1').replace(/^game-.*/, 'games')]; if (page) return 'Camday – ' + TR(page);
     const g = (r.match(/^(?:stage|checkout)-(\d+)$/) || [])[1];
     if (g && Core.STAGES.includes(+g)) return TR(`Camday – Cambridge ${Core.stageLabel(+g)}`);
