@@ -466,3 +466,11 @@ test('"It is …" answers a question that asks for a decision, and what stands b
   for (const [x, t] of [[even, said], [rust, why]]) for (const s of ["I don't know but ", "I'm not sure but ", 'I do not know but I think ']) assert.equal(f(x, s + t), f(x, t), s + t);
   assert.equal(f(even, said), 2); assert.equal(f(even, "I don't know"), 0); assert.equal(f(rust, "I'm not sure."), 0);
 });
+test('in a test a right explanation counts from three words on, there is no second try; Practice still asks for a full sentence (EXPLAIN-SHORT-01)', () => {
+  const q = { id: 'm6u04v9Aq21', type: 'explain', need: 1, pts: 2, prompt: 'Explain how to find n when 6n = 42.', rubric: [{ pt: 'divide by 6', kw: ['divid', '÷ ?6'] }], model: 'Divide both sides by 6, so n = 7.' }, f = (t, test) => G.grade(q, t, test).frac;
+  assert.deepEqual(['Divide 42 by 6.', '42 ÷ 6 = 7', 'divide by 6', 'Divide', 'divide it', 'Multiply 42 by 6.'].map(t => f(t, true)), [1, 1, 1, 0, 0, 0]); assert.deepEqual(['Divide 42 by 6.', 'You divide both sides by 6.'].map(t => f(t)), [0, 1]);
+  assert.match(G.grade(q, 'Divide 42 by 6.').fb[0], /too short/);
+  // the points of Practice, typed as the whole answer; and those of the other questions of the unit: short ones earn no more often than in a longer sentence
+  const E = all.filter(x => x.type === 'explain' && x.rubric && !x.says), short = p => { const n = p.pt.split(/\s+/).length; return n > 2 && n < 6; }, own = E.flatMap(x => x.rubric.filter(short).map(p => G.grade(x, p.pt, true).frac > 0)); assert.ok(own.length > 700 && own.filter(Boolean).length > .9 * own.length, own.filter(Boolean).length + ' of ' + own.length);
+  const U = {}; E.forEach(x => (U[x.id.replace(/s\d+.*$/, '')] ||= []).push(x)); let bare = 0, long = 0; for (const L of Object.values(U)) L.forEach((x, i) => { const y = L[(i + 1) % L.length]; if (y !== x) for (const p of y.rubric.filter(short)) { bare += G.grade(x, p.pt, true).frac > 0; long += G.grade(x, 'I think that it is because ' + p.pt, true).frac > 0; } }); assert.ok(bare <= long + 5, `${bare} ${long}`);
+});
