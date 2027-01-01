@@ -16,6 +16,8 @@ async function regradeRow(row, f) {
   const a = Rules.mark(paper, row.answers || {}, { n: row.n, form: row.form });
   // keep marks a teacher already gave to written answers
   for (const id of a.pending) if (old.per[id] && old.per[id].pts != null) a.per[id].pts = old.per[id].pts;
+  // a question that reads otherwise today was not the one answered: its mark stays (AB-HISTORY-REV-01)
+  for (const q of paper) { const was = old.per[q.id], now = a.per[q.id]; now.v = Rules.readsAs(q); if (was && was.v && was.v !== now.v) { a.auto += (was.pts || 0) - (now.pts || 0); a.per[q.id] = was; } }
   if (pack.final) Rules.finalizeFinal(a, paper, pack.max, pack.pass);
   else { const prog = await db(`progress?learner_id=eq.${row.learner_id}&unit=eq.${row.unit}&select=state`, {}, f); Rules.finalize(a, paper, pack.content, (prog[0] && prog[0].state) || {}); }
   const changed = a.score !== old.score || a.passed !== old.passed || a.status !== old.status;

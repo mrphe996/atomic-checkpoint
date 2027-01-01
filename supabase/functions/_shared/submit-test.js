@@ -79,7 +79,9 @@ export async function handle(req, f = fetch) {
   if (!Rules.sittingOpen(startedAt, (meta || {}).at)) return [409, { error: 'old_sitting' }];
   const duration = Math.round((Date.now() - Date.parse(startedAt)) / 1000);
 
-  const paper = pack.papers[form];
+  // marked on the questions that were given out at the start (AB-LIVE-SITTING-02). One that still reads the same takes the key of today: an admin has put it right, or taken it away
+  const kept = (await db(`test_papers?learner_id=eq.${learnerId}&unit=eq.${unit}&form=eq.${form}&select=paper`, {}, f))[0], today = pack.papers[form];
+  const paper = kept ? kept.paper.map(q => today.find(x => x.id === q.id && Rules.readsAs(x) === Rules.readsAs(q)) || q) : today;
   // paragraph questions: marked by AI against the mark scheme; a confident mark is final, otherwise a teacher marks it with the AI suggestion
   const ans = { ...answers }; let marked = paper;
   const paras = paper.filter(q => q.type === 'para' && !q.voided && typeof answers[q.id] === 'string' && answers[q.id].trim());
@@ -91,6 +93,7 @@ export async function handle(req, f = fetch) {
   }
   const raw = Rules.mark(marked, ans, { n: prev.length + 1, form });
   for (const q of marked) if (q.type === 'para' && ans[q.id] && ans[q.id].ai && raw.per[q.id]) raw.per[q.id].ai = !q.teacher ? 'final' : 'suggest';
+  for (const q of paper) raw.per[q.id].v = Rules.readsAs(q);   // the results page says so when the question reads otherwise by then (AB-HISTORY-REV-01)
   const a = pack.final ? Rules.finalizeFinal(raw, paper, pack.max, pack.pass) : Rules.finalize(raw, paper, pack.content, state);
   const row = { learner_id: learnerId, unit, n: a.n, form, client_key: clientKey, answers: a.answers, per: a.per, auto: a.auto,
     score: a.score, pct: a.pct, status: a.status, passed: a.status === 'final' ? a.passed : null, by_obj: a.byObj || null, weak: a.weak || null, remed: a.remed || null,

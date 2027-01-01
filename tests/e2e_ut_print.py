@@ -1,7 +1,7 @@
 """Unit Test print view (owner 21 Dec: learners may print the Unit Test and do it on paper, like a worksheet).
 Maths 9 Unit 10: no download before the learner has sat the paper (owner 21 Dec); after an attempt the intro card links to #utprint; the print view shows every question of the paper, the UNIT TEST front page,
 no answer keys, and the print stylesheet hides the site. Run: cd web && python3 -m http.server 8765, then python3 tests/e2e_ut_print.py"""
-import os, json
+import os
 from playwright.sync_api import sync_playwright
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
 def ok(c, m): LOG.append(('PASS' if c else 'FAIL') + '  ' + m); print(LOG[-1], flush=True)
@@ -41,20 +41,26 @@ with sync_playwright() as p:
     os.makedirs('/tmp/align-shots', exist_ok=True); pg.pdf(path='/tmp/align-shots/ut-print.pdf', format='A4', print_background=True)
     pg.evaluate("document.body.classList.remove('pc-print')"); pg.emulate_media(media='screen')
     pg.goto(BASE + '#test'); pg.wait_for_selector('#startTest', timeout=15000)
-    # a page that was open while the questions changed: the server does not know its version, so it takes the new questions before the clock starts; an admin's own wording may differ for good and keeps nobody out (AB-LIVE-SITTING-01)
-    for known, calls in [(True, 2), (False, 3)]:
-        if not known: pg.goto('about:blank'); pg.goto(BASE + '#test'); pg.wait_for_selector('#startTest', timeout=15000)
-        F = pg.evaluate("TestRules.nextForm(AtomicApp.st.test.attempts.length)"); new = json.load(open(os.path.join(os.path.dirname(__file__), '../web/content/stage19-unit10.json'), encoding='utf8')); new['tests'][F][0]['prompt'] = f'This question of Paper {F} is new today.'
-        pg.route('**/content/stage19-unit10.json*', lambda r, _, new=new: r.fulfill(json=new))
-        pg.evaluate("""([P, known]) => { const mine = TestRules.paperRev(P); window.REVS = []; Backend.startTest = async b => { REVS.push(b.rev); if (b.rev && !(known && b.rev === mine)) throw Object.assign(new Error('paper_changed'), { code: 'paper_changed' });
-          const t = Date.now(); return { startedAt: new Date(t).toISOString(), minutes: 45, deadline: new Date(t + 27e5).toISOString(), now: new Date(t).toISOString(), fresh: true }; }; }""", [new['tests'][F], known])
-        pg.click('#startTest'); pg.wait_for_selector('body.exam-mode', timeout=15000); pg.wait_for_timeout(500); revs = pg.evaluate('REVS')
-        ok(f'This question of Paper {F} is new today.' in pg.inner_text('body') and len(revs) == calls and bool(revs[0]), f'P8 questions that changed while the page was open are taken before the clock starts ({"then page and server agree" if known else "page and server never agree"}; {len(revs)} calls)')
-        pg.evaluate("F => { delete AtomicApp.st.test.drafts[F]; Core.persist(); return Core.flush(); }", F); pg.unroute('**/content/stage19-unit10.json*')
-    # the new questions do not come (no network): nothing starts with the old ones
-    pg.goto('about:blank'); pg.goto(BASE + '#test'); pg.wait_for_selector('#startTest', timeout=15000); pg.route('**/content/stage19-unit10.json*', lambda r: r.abort())
+    # the server marks other questions than the page shows (they changed while it was open, or since the sitting began): the page takes those first, then the clock starts or goes on with the answers that are there (AB-LIVE-SITTING-02)
+    F = pg.evaluate("TestRules.nextForm(AtomicApp.st.test.attempts.length)"); P = pg.evaluate("F => Core.C.tests[F]", F); P[0]['prompt'] = new = f'This question of Paper {F} is new today.'; t0 = pg.evaluate('Date.now()')
+    SERVER = """([P, t0]) => { window.REVS = []; Backend.startTest = async b => { REVS.push(b.rev); if (b.rev !== TestRules.paperRev(P)) throw Object.assign(new Error('paper_changed'), { code: 'paper_changed', paper: P });
+      return { startedAt: new Date(t0).toISOString(), minutes: 45, deadline: new Date(t0 + 27e5).toISOString(), now: new Date().toISOString(), fresh: Date.now() - t0 < 10000 }; }; }"""
+    for loaded in (False, True):
+        if loaded: pg.goto('about:blank'); pg.goto(BASE + '#test'); pg.wait_for_selector('#startTest', timeout=15000)
+        pg.evaluate(SERVER, [P, t0]); pg.click('#startTest'); pg.wait_for_selector('body.exam-mode', timeout=15000); pg.wait_for_timeout(500); revs = pg.evaluate('REVS'); draft = pg.evaluate('F => AtomicApp.st.test.drafts[F]', F)
+        ok(new in pg.inner_text('body') and len(revs) == 2 and bool(revs[0]) and revs[0] != revs[1] and abs(draft['at'] - t0) < 1000 and (draft['answers'] == {P[1]['id']: 'mine'} if loaded else not draft['answers']), f'P8 the questions of the server {"come back when the page is loaded again in the middle of the sitting, with the same clock and the answers" if loaded else "are taken before the clock starts"}')
+        pg.evaluate("([F, id]) => { AtomicApp.st.test.drafts[F].answers = { [id]: 'mine' }; Core.persist(); return Core.flush(); }", [F, P[1]['id']])
+    pg.evaluate("F => { delete AtomicApp.st.test.drafts[F]; Core.persist(); return Core.flush(); }", F)
+    # a server that only says no: nothing starts with questions that are not the ones marked
+    pg.goto('about:blank'); pg.goto(BASE + '#test'); pg.wait_for_selector('#startTest', timeout=15000)
     pg.evaluate("() => { window.REVS = []; Backend.startTest = async b => { REVS.push(b.rev); throw Object.assign(new Error('paper_changed'), { code: 'paper_changed' }); }; }"); pg.click('#startTest'); pg.wait_for_timeout(1500)
-    ok(pg.evaluate('REVS.length') == 1 and not pg.evaluate("document.body.classList.contains('exam-mode')") and 'Please reload the page' in pg.inner_text('body'), 'P9 without the new questions the paper stays shut, and the page says what to do')
+    ok(pg.evaluate('REVS.length') == 1 and not pg.evaluate("document.body.classList.contains('exam-mode')") and 'Please reload the page' in pg.inner_text('body'), 'P9 without the questions of the server the paper stays shut, and the page says what to do')
+    # a question was replaced after the paper had been marked: the results do not show today's words with the answer of that day (AB-HISTORY-REV-01)
+    pg.goto('about:blank'); pg.goto(BASE + '#home'); pg.wait_for_function('window.AtomicApp && AtomicApp.st && Core.C && Core.C.tests', timeout=15000)
+    pg.evaluate("""() => { const Q = Core.C.tests.A, per = Object.fromEntries(Q.map((q, i) => [q.id, { pts: i < 9 ? 0 : q.pts, max: q.pts, v: i ? TestRules.paperRev([q]) : 'old' }]));
+      const fake = [{ id: 'utp1', n: 1, ts: Date.now(), form: 'A', status: 'final', score: 15, max: 30, pct: 50, passed: false, per, answers: Object.fromEntries(Q.map(q => [q.id, q.type === 'mcq' ? 0 : ''])), byObj: {}, weak: [], remed: [] }]; AtomicApp.st.test.attempts = fake; Backend.attempts = async () => fake.slice(); location.hash = 'result'; }""")
+    pg.wait_for_selector('.sol.chrev', state='attached', timeout=15000); T = pg.evaluate("[...document.querySelectorAll('.sol.chrev')].map(c => [c.dataset.id, c.textContent])"); A = pg.evaluate('Core.C.tests.A.map(q => [q.id, q.prompt])')
+    ok(len(T) == len(A) and 'has been changed since' in T[0][1] and 'Your answer' not in T[0][1] and '0/' in T[0][1] and not any('has been changed since' in t for _, t in T[1:]) and all('Your answer' in t for _, t in T[1:]), f'P10 the results say which question was replaced since, with its mark; the {len(T) - 1} others show the words and the answer')
     ok(not errs, f'P7 no page errors {errs[:3]}')
     b.close()
 fails = [l for l in LOG if l.startswith('FAIL')]; print(f'{len(LOG) - len(fails)}/{len(LOG)} passed'); raise SystemExit(1 if fails else 0)
