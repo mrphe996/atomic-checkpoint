@@ -18,8 +18,8 @@ grant all on public.attempts to service_role;
 insert into auth.users (id, email) values (:mum, 'mum@x.vn'); insert into public.profiles (id) values (:mum);
 insert into public.learners (id, user_id, nickname, stage, parent_email) values (:kid, :mum, 'An', 7, 'mum@x.vn');
 
-select 'nobody but the server reads or writes the keys', bool_and(not has_table_privilege(r, 'public.test_papers', p)) from unnest('{anon,authenticated}'::name[]) r, unnest('{select,insert,update,delete}'::text[]) p;
-select 'not even with a right on the table: no rule lets a row out', relrowsecurity and not exists (select 1 from pg_policies where tablename = 'test_papers') from pg_class where oid = 'public.test_papers'::regclass;
+select 'nobody but the server reads or writes the keys', bool_and(not has_table_privilege(r, t, p)) from unnest('{anon,authenticated}'::name[]) r, unnest('{public.test_papers,public.attempt_papers}'::text[]) t, unnest('{select,insert,update,delete}'::text[]) p;
+select 'not even with a right on the table: no rule lets a row out', bool_and(relrowsecurity) and not exists (select 1 from pg_policies where tablename in ('test_papers', 'attempt_papers')) from pg_class where oid in ('public.test_papers'::regclass, 'public.attempt_papers'::regclass);
 set role service_role;
 insert into public.test_starts (learner_id, unit, form) values (:kid, 'stage7-unit03', 'A'), (:kid, 'stage7-unit03', 'B');
 insert into public.test_papers values (:kid, 'stage7-unit03', 'A', '[1]'), (:kid, 'stage7-unit03', 'B', '[2]');
@@ -48,5 +48,10 @@ select 'the clock and its questions are gone', (select count(*) = 0 from public.
 select 'a second hand-in of the same sitting finds no clock', public.close_sitting(now(), :row) is null and (select count(*) = 1 from public.attempts);
 select 'a start that was allowed before this paper came in does not begin', public.open_sitting(:kid, 'u', 'A', '47 minutes', '["new"]', 0) = '{"moved": true}' and (select count(*) = 0 from public.test_starts where unit = 'u' and form = 'A');
 select 'one that knows of it does', public.open_sitting(:kid, 'u', 'A', '47 minutes', '["new"]', 1)->'paper' = '["new"]';
+-- a written answer waits for a teacher: the questions of that day wait with it (AB-MARKER-REV-01)
+select 'a paper that is marked leaves no questions behind', (select count(*) = 0 from public.attempt_papers);
+select 'one that waits for a teacher is taken', public.close_sitting((select started_at from public.test_starts where unit = 'u' and form = 'A'), :row || '{"n": 2, "client_key": "k2", "status": "pending"}') is not null;
+select 'and keeps its own', (select p.paper = '["new"]' from public.attempt_papers p join public.attempts a on a.id = p.attempt_id where a.n = 2);
+delete from public.attempts where n = 2; select 'and they go with it', (select count(*) = 0 from public.attempt_papers);
 reset role;
 select 'nobody but the server starts, looks or hands in', bool_and(not has_function_privilege(r, f, 'execute')) from unnest('{anon,authenticated}'::name[]) r, unnest('{"public.open_sitting(uuid, text, text, interval, jsonb, int)","public.close_sitting(timestamptz, jsonb)"}'::text[]) f;

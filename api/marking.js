@@ -7,13 +7,14 @@ export async function handle(req, f = fetch) {
   const user = await getUser(req, f); if (!user) return [401, { error: 'sign_in' }];
   const r = await role(user.id, f); if (r !== 'marker' && r !== 'admin') return [403, { error: 'staff_only' }];
   if (req.method === 'GET') {
-    const rows = await db('attempts?status=eq.pending&order=created_at.asc&limit=50&select=id,unit,n,form,answers,per,created_at,learner_id', {}, f);
+    const rows = await db('attempts?status=eq.pending&order=created_at.asc&limit=50&select=id,unit,n,form,answers,per,created_at,learner_id,attempt_papers(paper)', {}, f);
     const queue = await Promise.all(rows.map(async row => {
-      const { papers } = await loadPack(row.unit, f);
+      const { papers } = await loadPack(row.unit, f), kept = row.attempt_papers ? JSON.parse(row.attempt_papers.paper) : [];   // the questions as they were answered, with their mark scheme (AB-MARKER-REV-01)
       const items = Object.keys(row.per).filter(k => row.per[k].teacher).map(id => {
-        const now = Rules.paperOf(papers, row.form, row.per).find(x => x.id === id), q = now || { prompt: 'This question is no longer in the test.' }, v = row.per[id].v;   // one paper must not stop the whole list
+        const v = row.per[id].v, old = kept.find(x => x.id === id), now = old || Rules.paperOf(papers, row.form, row.per).find(x => x.id === id && x.type !== 'gone');
+        const q = !now ? { prompt: 'This question is no longer in the test.' } : !old && v && v !== Rules.readsAs(now) ? { prompt: 'This question has changed since it was answered, and its old words were not kept.' } : now;   // never the mark scheme of another question; and one paper must not stop the whole list
         const a = row.answers[id]; const ai = a && typeof a === 'object' && a.ai ? { points: a.ai, confidence: a.conf, feedback: a.fb } : null;
-        return { id, prompt: (now && v && v !== Rules.readsAs(now) ? 'This question has changed since it was answered. Today it is: ' : '') + q.prompt, max: row.per[id].max, answer: (a && typeof a === 'object' ? a.text : a) || '', rubric: (q.rubric || []).map(p => p.pt), model: q.model || '', suggest: row.per[id].suggest, ai };
+        return { id, prompt: q.prompt, max: row.per[id].max, answer: (a && typeof a === 'object' ? a.text : a) || '', rubric: (q.rubric || []).map(p => p.pt), model: q.model || '', suggest: row.per[id].suggest, ai };
       });
       return { attemptId: row.id, unit: row.unit, n: row.n, form: row.form, submitted: row.created_at, learner: 'Learner ' + row.learner_id.slice(0, 4), items };
     }));
@@ -33,6 +34,7 @@ export async function handle(req, f = fetch) {
   if (pack.final) Rules.finalizeFinal(a, paper, pack.max, pack.pass); else Rules.finalize(a, paper, content, (prog[0] && prog[0].state) || {});
   const saved = await db(`attempts?id=eq.${row.id}`, { method: 'PATCH', prefer: 'return=representation', body: {
     per: a.per, score: a.score, pct: a.pct, status: 'final', passed: a.passed, by_obj: a.byObj, weak: a.weak, remed: a.remed, marked_by: user.id, finalised_at: new Date().toISOString() } }, f);
+  await db(`attempt_papers?attempt_id=eq.${row.id}`, { method: 'DELETE' }, f);
   return [200, { attempt: rowToAttempt(saved[0]) }];
 }
 

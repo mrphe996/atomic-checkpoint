@@ -19,6 +19,8 @@
   const toShow = paper => paper.filter(q => !q.voided).map(G.stripKeys);   // without the keys. voided: taken away by an admin, stands on no page
   const oneRev = ({ diff, obj, skill, ...q }) => paperRev([q]);   // the version of one question, without what a learner does not see; the page asks it with its own copy
   const readsAs = q => oneRev(G.stripKeys(q));   // the same from a question with its keys
+  // each mark knows its question: how it read, for which goal and section. A question can be replaced under the same code; the marks that stand are never counted for another goal or total (AB-HISTORY-REV-01, AB-HISTORY-AGG-01)
+  const stamp = (per, paper) => paper.forEach(q => Object.assign(per[q.id], { v: readsAs(q), obj: q.obj, sec: q.sec }));
   const OPEN_UNITS = ['stage7-unit03'];             // test phase: every section and the Unit Test of these units open at once
   // ESL Stages 7–9 (keys 27–29) are a plain Secondary course: no forced order, every section and the Unit Test open
   const isOpen = unit => OPEN_UNITS.includes(unit) || /^stage2[7-9]-/.test(String(unit || ''));
@@ -101,10 +103,13 @@
     const a = Object.assign({ ts: Date.now(), answers: JSON.parse(JSON.stringify(answers)), per: r.per, auto: r.auto, pending: r.pending, status: r.pending.length ? 'pending' : 'final' }, meta);
     return a;
   }
-  /* The questions an attempt was marked on. A question can move to the other paper or be replaced later; the attempt keeps its own (AB-MOVE-01). */
+  /* The questions an attempt was marked on. A question can move to the other paper, be replaced or go later; the attempt keeps its own (AB-MOVE-01), with the marks, the goal and the section of that day.
+     One that stands in no paper any more: type 'gone', without words. */
   function paperOf(papers, form, per) {
-    const now = papers[form] || [], has = q => (per || {})[q.id], no = q => +(/q(\d+)/.exec(q.id) || [0, 0])[1]; if (now.every(has)) return now;
-    const own = Object.values(papers).filter(Array.isArray).flat().filter(has); return own.length ? own.sort((a, b) => no(a) - no(b)) : now;
+    const now = papers[form] || [], has = q => (per || {})[q.id], no = q => +(/q(\d+)/.exec(q.id) || [0, 0])[1], all = Object.values(papers).filter(Array.isArray).flat();
+    const own = now.every(has) ? now : all.filter(has).sort((a, b) => no(a) - no(b)); if (!own.length) return now;
+    const gone = Object.keys(per || {}).filter(id => per[id].v && !own.some(q => q.id === id)).map(id => all.find(q => q.id === id) || { id, type: 'gone', prompt: '' });
+    return own.concat(gone).map(q => { const p = has(q); return p && p.v ? { ...q, pts: p.max, obj: p.obj || q.obj, sec: p.obj ? p.sec : q.sec } : q; });
   }
   /* What the learner sees after submitting: correct answers + the reasoning, item by item. */
   function solutions(paper) { return Object.fromEntries(paper.map(q => [q.id, { answer: G.answerText(q), reason: q.reason || q.model || '' }])); }
@@ -121,5 +126,5 @@
   }
   const isFinal = unit => /-(final|cp)$|^ch-/.test(String(unit));   // ch-*: Maths Challenge papers
 
-  return { paperMax, bySection, PASS, MAX, UNIT_MINUTES, GRACE_S, LATE_S, sittingOpen, paperRev, toShow, oneRev, readsAs, OPEN_UNITS, isOpen, FREE_UNITS, isFreeUnit, mayTry, running, FINAL_LEVEL, isPass, MOVE_ON, moveOn, missingForTest, pickRemediation, finalize, finalizeFinal, isFinal, mark, paperOf, solutions, nextForm, pts, xpOfState, xpTotal, xpForLevel, levelOf };
+  return { paperMax, bySection, PASS, MAX, UNIT_MINUTES, GRACE_S, LATE_S, sittingOpen, paperRev, toShow, oneRev, readsAs, stamp, OPEN_UNITS, isOpen, FREE_UNITS, isFreeUnit, mayTry, running, FINAL_LEVEL, isPass, MOVE_ON, moveOn, missingForTest, pickRemediation, finalize, finalizeFinal, isFinal, mark, paperOf, solutions, nextForm, pts, xpOfState, xpTotal, xpForLevel, levelOf };
 });

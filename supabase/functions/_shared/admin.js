@@ -17,8 +17,8 @@ async function regradeRow(row, f) {
   // keep marks a teacher already gave to written answers
   for (const id of a.pending) if (old.per[id] && old.per[id].pts != null) a.per[id].pts = old.per[id].pts;
   // a mark stays when its question reads otherwise today: that was not the one answered (AB-HISTORY-REV-01); and when it was away at the start: nobody saw it. One that is away today gives its marks to everybody (WITHDRAW-WORDS-01)
-  let kept = 0;   // marks that today's key would change: the admin is told, a key and its words may have been put right in one step
-  for (const q of paper) { const was = old.per[q.id], now = a.per[q.id]; now.v = Rules.readsAs(q);
+  Rules.stamp(a.per, paper); let kept = 0;   // marks that today's key would change: the admin is told, a key and its words may have been put right in one step
+  for (const q of paper) { const was = old.per[q.id], now = a.per[q.id];
     if (!was || q.voided || !(was.v && was.v !== now.v) && !(was.voided && (row.answers || {})[q.id] == null)) continue;
     if (was.pts !== now.pts) kept++; a.auto += (was.pts || 0) - (now.pts || 0); a.per[q.id] = was; if (was.pts == null && !a.pending.includes(q.id)) a.pending.push(q.id); }
   if (pack.final) Rules.finalizeFinal(a, paper, pack.max, pack.pass);

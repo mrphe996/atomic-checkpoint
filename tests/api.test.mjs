@@ -28,7 +28,7 @@ const PARENT = '00000000-0000-0000-0000-00000000000a', OTHER = '00000000-0000-00
 const KID = '10000000-0000-0000-0000-000000000001';
 function fakeSupabase() {
   const T = { profiles: [{ id: PARENT, role: 'parent', weekly_report: true, display_name: 'Ana' }, { id: OTHER, role: 'parent' }, { id: MARKER, role: 'marker' }],
-    learners: [{ id: KID, parent_id: PARENT, nickname: 'Neutron', stage: 7 }], progress: [], attempts: [], subscriptions: [], consents: [], reports: [], notifications: [], unit_results: [], certificates: [], events: [], deleted: [], test_starts: [], test_papers: [], ai_marks: [], paper_attempts: [], bank_txns: [], challenge_practice: [], weekly_snapshots: [], report_days: [], email_outbox: [], push_subs: [], enrolments: [{ learner_id: KID, stage: 7, status: 'active' }] };
+    learners: [{ id: KID, parent_id: PARENT, nickname: 'Neutron', stage: 7 }], progress: [], attempts: [], subscriptions: [], consents: [], reports: [], notifications: [], unit_results: [], certificates: [], events: [], deleted: [], test_starts: [], test_papers: [], attempt_papers: [], ai_marks: [], paper_attempts: [], bank_txns: [], challenge_practice: [], weekly_snapshots: [], report_days: [], email_outbox: [], push_subs: [], enrolments: [{ learner_id: KID, stage: 7, status: 'active' }] };
   const tokens = { tA: PARENT, tB: OTHER, tM: MARKER };
   const split = s => { const out = []; let d = 0, cur = ''; for (const ch of s) { if (ch === '(') d++; if (ch === ')') d--; if (ch === ',' && d === 0) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out; };
   const cond = (row, c) => { const g = /^(and|or)\((.*)\)$/.exec(c); if (g) return g[1] === 'and' ? split(g[2]).every(x => cond(row, x)) : split(g[2]).some(x => cond(row, x));
@@ -55,9 +55,10 @@ function fakeSupabase() {
       if (b.p_paper && !(was && runs(was))) { T.test_starts = T.test_starts.filter(x => x !== was).concat({ ...key, started_at: new Date().toISOString() }); T.test_papers = T.test_papers.filter(x => !is(x)).concat({ ...key, paper: b.p_paper }); }
       const now = T.test_starts.find(is); return json(200, now && runs(now) ? { at: now.started_at, paper: (T.test_papers.find(is) || { paper: null }).paper } : null); }
     if (t === 'rpc/close_sitting') { const { p_at: at, p_row: r } = JSON.parse(opt.body), is = x => ['learner_id', 'unit', 'form'].every(k => x[k] === r[k]); if (!T.test_starts.some(x => is(x) && x.started_at === at)) return json(200, null);
-      T.test_starts = T.test_starts.filter(x => !is(x)); T.test_papers = T.test_papers.filter(x => !is(x)); const row = { id: crypto.randomUUID(), created_at: new Date().toISOString(), ...r }; T.attempts.push(row); return json(200, row); }
+      const row = { id: crypto.randomUUID(), created_at: new Date().toISOString(), ...r }, asked = T.test_papers.find(is); if (r.status === 'pending' && asked) T.attempt_papers.push({ attempt_id: row.id, paper: asked.paper });
+      T.test_starts = T.test_starts.filter(x => !is(x)); T.test_papers = T.test_papers.filter(x => !is(x)); T.attempts.push(row); return json(200, row); }
     const rows = T[t]; if (!rows) return json(404, {});
-    if (m === 'GET') { let r = rows.filter(x => match(x, u.searchParams)); if (u.searchParams.get('order') === 'n.asc') r = r.sort((a, b) => a.n - b.n); return json(200, r); }
+    if (m === 'GET') { let r = rows.filter(x => match(x, u.searchParams)); if (/attempt_papers\(/.test(u.searchParams.get('select'))) r = r.map(x => ({ ...x, attempt_papers: T.attempt_papers.find(p => p.attempt_id === x.id) || null })); if (u.searchParams.get('order') === 'n.asc') r = r.sort((a, b) => a.n - b.n); return json(200, r); }
     if (m === 'POST') { const b = JSON.parse(opt.body); const row = { id: crypto.randomUUID(), created_at: new Date().toISOString(), ...b };
       if (t === 'attempts' && rows.some(r => r.learner_id === b.learner_id && r.client_key === b.client_key)) return json(409, {});
       if (t === 'subscriptions') { const i = rows.findIndex(r => r.provider_subscription_id === b.provider_subscription_id); if (i >= 0) { rows[i] = { ...rows[i], ...b }; return json(201, [rows[i]]); } }
@@ -329,6 +330,21 @@ test('admin: only admins; key overrides and withdrawn questions change the marki
   await admin.handle({ method: 'POST', headers: { authorization: 'Bearer tM' }, body: { action: 'regrade_unit', unit: 'stage7-unit03' } }, f); assert.deepEqual([at.per[pick.id].pts, at.per[two.id].pts, at.score, at.auto], [pick.pts, 0, 30 - two.pts, 30 - two.pts]);
 });
 
+test('marked again after questions were replaced: total, goals and sections stay those of the paper that was sat (AB-HISTORY-AGG-01)', async () => {
+  const { clearOverrides } = await import(base + (EDGE ? 'supa.js' : '_lib/supa.js')), admin = await import(base + 'admin.js'), unit = 'stage7-unit03', body = { learnerId: KID, unit, form: 'A' }, { T, f } = fakeSupabase(); process.env.BILLING = 'off';
+  const [one, two] = keys.A.filter(q => q.type === 'mcq'), all = Object.fromEntries(keys.A.map(q => [q.id, right(q)])), again = async () => { clearOverrides(); return (await admin.handle({ method: 'POST', headers: { authorization: 'Bearer tM' }, body: { action: 'regrade_unit', unit } }, f))[1]; };
+  const sums = at => [at.score, Math.round(at.pct * 100) / 100, Object.values(at.by_obj).reduce((s, o) => s + o.max, 0), Object.values(at.by_obj).reduce((s, o) => s + o.got, 0)];
+  try {
+    T.question_overrides = []; T.admin_audit = []; T.profiles.find(p => p.id === MARKER).role = 'admin'; clearOverrides(); const [, b] = await start.handle(req('POST', 'tA', body), f); await submit.handle(req('POST', 'tA', { ...body, answers: all, clientKey: 'g1', meta: { at: Date.parse(b.startedAt) } }), f);
+    const at = T.attempts[0], goals = plain(at.by_obj); assert.deepEqual(sums(at), [30, 100, 30, 30]);
+    // one: another question for another goal, with other marks; two: the same question, its key put right
+    const turned = { ...two, options: two.options.map((o, i) => ({ ...o, ok: i === (right(two) + 1) % two.options.length })) };
+    for (const pts of [one.pts + 3, 0.5]) { at.per[two.id].pts = two.pts; at.score = 30; T.question_overrides = [{ unit, question_id: one.id, hidden: false, key_patch: { ...one, prompt: 'Another question?', obj: 'O99', pts } }, { unit, question_id: two.id, hidden: false, key_patch: turned }];
+      const r = await again(); assert.equal(r.changed, 1); assert.deepEqual(sums(at), [30 - two.pts, Math.round((30 - two.pts) / 30 * 1e4) / 100, 30, 30 - two.pts], `the new question counts ${pts}`); assert.deepEqual(Object.fromEntries(Object.entries(at.by_obj).map(([k, v]) => [k, v.max])), Object.fromEntries(Object.entries(goals).map(([k, v]) => [k, v.max])), 'no goal that was not asked'); assert.equal(at.by_obj[one.obj].got + (one.obj === two.obj ? two.pts : 0), goals[one.obj].got); }
+    // a question that stands in no paper any more keeps its marks and its place in the total
+    T.question_overrides = [{ unit, question_id: two.id, hidden: false, key_patch: turned }]; at.per['s7u03tAq99'] = at.per[one.id]; delete at.per[one.id]; at.per[two.id].pts = two.pts; at.score = 30; await again(); assert.deepEqual(sums(at), [30 - two.pts, Math.round((30 - two.pts) / 30 * 1e4) / 100, 30, 30 - two.pts]);
+  } finally { process.env.BILLING = 'on'; clearOverrides(); }
+});
 test('a withdrawn question gives its marks to everybody, whatever else changed in it; one that was away at the start was never seen (WITHDRAW-WORDS-01)', async () => {
   const { clearOverrides } = await import(base + (EDGE ? 'supa.js' : '_lib/supa.js')), admin = await import(base + 'admin.js'), unit = 'stage7-unit03', body = { learnerId: KID, unit, form: 'A' }; process.env.BILLING = 'off';
   const one = keys.A.find(q => q.type === 'mcq'), all = Object.fromEntries(keys.A.map(q => [q.id, right(q)])), wrong = { ...all, [one.id]: (right(one) + 1) % one.options.length }, blank = { ...all, [one.id]: undefined }, words = { ...one, prompt: 'Other words?' };
@@ -401,9 +417,10 @@ test('ai-mark + paragraph questions: AI marks against the mark scheme, keywords 
     const [, mq2] = await marking.handle(req('GET', 'tM'), f); assert.deepEqual(mq2.queue[0].items.map(x => [x.id, x.prompt]), [[away.id, away.prompt]]);
     const [s2, b2] = await marking.handle(req('POST', 'tM', { attemptId: row.id, grades: { [away.id]: 6 } }), f);
     assert.equal(s2, 200); assert.deepEqual([b2.attempt.status, b2.attempt.score, b2.attempt.pct], ['final', 30, 100]);
-    // the picture or the words of the question have changed since: the marker still gets it with its mark scheme, and is told so (MARKER-CHANGED-01)
-    row.status = 'pending'; row.per[away.id] = { max: 6, teacher: true, pts: null, v: 'other' }; const [, mq4] = await marking.handle(req('GET', 'tM'), f), item = mq4.queue[0].items.find(x => x.id === away.id);
-    assert.equal(item.prompt, 'This question has changed since it was answered. Today it is: ' + away.prompt); assert.deepEqual([item.rubric.length, item.model, item.max], [away.rubric.length, away.model, 6]);
+    // the question has changed since: the marker gets the one that was answered, with its mark scheme, until the paper is marked (MARKER-CHANGED-01, AB-MARKER-REV-01)
+    assert.equal(T.attempt_papers.length, 0, 'marked: the questions of that day are gone'); row.status = 'pending'; row.per[away.id] = { max: 6, teacher: true, pts: null, v: 'other' }; const seen = async () => (await marking.handle(req('GET', 'tM'), f))[1].queue[0].items.find(x => x.id === away.id);
+    let item = await seen(); assert.deepEqual([item.prompt, item.rubric, item.model, item.max], ['This question has changed since it was answered, and its old words were not kept.', [], '', 6], 'never the mark scheme of another question');
+    T.attempt_papers.push({ attempt_id: row.id, paper: JSON.stringify([{ ...away, prompt: 'The old words', rubric: [{ pt: 'old point' }], model: 'old model' }]) }); item = await seen(); assert.deepEqual([item.prompt, item.rubric, item.model, item.max], ['The old words', ['old point'], 'old model', 6]);
     row.status = 'pending'; swap(row.per); row.per.gone = row.per[pq.id] || { max: 6, teacher: true }; const [s3, mq3] = await marking.handle(req('GET', 'tM'), f);
     assert.equal(s3, 200); assert.match(mq3.queue[0].items.find(x => x.id === 'gone').prompt, /no longer in the test/);   // one such paper used to stop the whole list
   } finally { delete process.env.ANTHROPIC_API_KEY; }
