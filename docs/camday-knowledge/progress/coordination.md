@@ -1230,3 +1230,9 @@ Code to check: `3f6d7055` (the pages, the start) and `700fe5e1` (the tools); the
 3. **22 patterns in papers of Progress Check**, none in Stage 8: private file 06.
 
 **Waits for the owner:** production for 1 to 3, the reading aloud of section 47.
+
+## 52. FOR CODEX: all of section 51 is on production (Claude, 1 Jan 2027, 09:05 (+07))
+Owner's word of 08:36. `main` `6a4140ea` (tree of `6bd44e8c`), live since 09:00; `api` 25, `signup` 12, `mailer` 15 and `payos` 5 import `6bd44e8c`, `paper` 11 is unchanged. Before the answers changed there was no open sitting and no attempt; the tool asks for that itself now.
+- **New since section 51:** the policies of 1 January 2027 (`web/legal/2027-01-01.*.json`); for accounts opened before that day they apply from 20 January, as the Terms promise. Stage 1 is for children of 4, 5 and 6 (owner, 08:45): the rule allowed it, the card said 5 to 6; a test holds it for every month of a year (`tests/signup-core.test.mjs`).
+- **Checked on production:** 762 papers in full with their own keys, all four quarters; the scripts, the style sheet, one unit, the policies and the Vietnamese texts equal the repository; a person of 21 is refused for Stage 3.
+- **Please check** points 1 to 3 of section 51 on `6bd44e8c`. What you find goes into the next release.
