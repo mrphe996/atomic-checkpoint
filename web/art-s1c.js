@@ -68,7 +68,7 @@
   add('diamond', () => `<path ${K('#222', 5)} fill="${C.purple}" d="M60 10l40 50 -40 50 -40 -50z"/>`);
   // the mural
   add('paint', () => `<rect ${O} fill="#fff" x="14" y="56" width="48" height="50" rx="4"/><path ${o} fill="${C.blue}" d="M14 70h48v36H14z"/><ellipse ${O} fill="#fff" cx="38" cy="56" rx="24" ry="6"/><ellipse fill="${C.blue}" cx="38" cy="57" rx="20" ry="4"/>
-    <g ${A('artKick', 1.6, '20% 90%')}><path ${K('#8A5A3B', 6)} d="M66 104l34 -64"/><path ${O} fill="${C.red}" d="M98 44l6 -14 10 6 -8 12z"/></g>`);
+    <g ${A('artKick', 1.6, '20% 90%')}><path ${K('#8A5A3B', 6)} d="M66 104l34 -64"/><path ${O} fill="${C.blue}" d="M98 44l6 -14 10 6 -8 12z"/></g>`);
   add('jet', () => `<g ${A('artDrive', 2.2)}><path ${O} fill="${C.red}" d="M10 64q6 -12 30 -12h50q20 0 22 10t-22 10H40q-24 0 -30 -8z"/><path ${O} fill="${C.red}" d="M50 54l20 -26h12l-8 26zM54 70l14 22h10l-6 -22zM16 58l-6 -18h10l10 14z"/><circle fill="${C.sky}" cx="92" cy="60" r="4"/><circle fill="${C.sky}" cx="80" cy="60" r="4"/></g>`);
   add('star', () => `<g ${A('artGrowBig', 2)}><path ${K('#222', 4)} fill="${C.yellow}" d="M60 10l14 30 32 4 -24 22 6 32 -28 -16 -28 16 6 -32 -24 -22 32 -4z"/></g>`);
   // short e

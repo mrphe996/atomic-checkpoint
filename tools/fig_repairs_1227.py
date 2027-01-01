@@ -12,7 +12,7 @@ from science_figs.s7_u06 import OZONE, balance, colour
 # question → the angles of its shape in degrees, in the order of its corners (the printed ones, and the ones that follow from them)
 KITE = {'m6u05s1p07': [[0, 0], [1.732, -3], [3.464, 0], [1.732, 1]]}   # 90°, 60°, 90°, 120°, and the sides in two equal pairs
 ANGLES = {'m6u13s2r01': (50, 60, 70), 'm6u13s2r02': (90, 45, 45), 'm6u13s2r03': (110, 35, 35), 'm6u13s2r08': (25, 25, 130),
-          'm6u13v3Aq05': (45, 55, 80), 'm7u05v3Aq07': (35, 35, 110), 'm7u05v3Bq04': (71, 109, 71, 109), 'm7u05v3Bq11': (58, 58, 64), 'm7u08s3r04': (80, 85, 110, 85),
+          'm7u05v3Aq07': (35, 35, 110), 'm7u05v3Bq04': (71, 109, 71, 109), 'm7u05v3Bq11': (58, 58, 64), 'm7u08s3r04': (80, 85, 110, 85),
           'm7u08v3Bq09': (52, 66, 62), 'm8u02v3Aq20': (38, 76, 66), 'm8u05s1p07': (70, 55, 125, 110), 'm8u05v3Aq04': (67, 43, 70), 'm8u05v3Bq12': (63, 70, 47),
           'm9u04v3Aq14': (29, 51, 100), 'm9u05s2r05': (110, 130, 125, 120, 115, 120), 'm9u05s2p06': (130, 130, 130, 130, 100, 100), 'm9u05v3Aq03': (29, 58, 93), 'm9u05v3Aq06': (106, 119, 147, 107, 61)}
 # the two reading boxes: reactants as they are (H₂ and O₂ molecules, carbon atoms), as many atoms before as after. spots: one string for each particle, a letter for each atom

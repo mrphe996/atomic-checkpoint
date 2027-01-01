@@ -170,8 +170,9 @@ test('Unit Tests, all 27 courses: no option twice, P Q R in the order of the pic
     if (o.length > 1 && t.every(x => /^[A-Z]$/.test(x)) && t.join() !== t.slice().sort().join()) bad('letters in another order than in the picture');
     if (/ends at the arrow/.test(q.prompt) && !F.thing) bad('the thing that is measured is not drawn');
     if (/\b[Aa] (isosceles|equilateral|octagon|obtuse|acute|angle|hour|even|odd|eight|eleven)\b|\b1 (tens|ones|hundreds|squares|children|people|cubes|counters)\b/.test(q.prompt)) bad('a octagon, 1 squares');
-    if (F.kind === 'pvchart') { charts++; const v = '0' + F.rows[0].join('').replace(/\.$/, ''), said = q.prompt.replace(/(\d) (?=\d)/g, '$1').match(/\d+(\.\d+)?/g) || [], w = ((F.move || {}).text || '').match(/\bleft\b|\bright\b|\bstay\b/);
-      if (/[1-9]/.test(v) && !said.some(x => +x === +v || x.startsWith(v.replace(/^0(?=\d)/, ''))) && !v.match(/[1-9]/g).every(x => said.includes(x))) bad(`${v} is not in the question`); if (w && (F.move.dir || 'right') !== (w[0] === 'stay' ? 'none' : w[0])) bad('the arrow goes against its words'); }
+    if (F.kind === 'pvchart') { charts++; const row = F.rows[0], v = '0' + row.join('').replace(/\.$/, ''), said = q.prompt.replace(/(\d) (?=\d)/g, '$1').match(/\d+(\.\d+)?/g) || [], w = ((F.move || {}).text || '').match(/\bleft\b|\bright\b|\bstay\b/);
+      // said in parts ("14 tens" is one cell), with its missing digit ("6☐15"), or in the chart only
+      if (said.length && /[1-9]/.test(v) && !said.some(x => +x === +v || x.startsWith(v.replace(/^0(?=\d)/, ''))) && !row.filter(c => /[1-9]/.test(c)).every(c => said.includes(String(c))) && !q.prompt.includes(row.join('').replace('?', '☐'))) bad(`${v} is not in the question`); if (w && (F.move.dir || 'right') !== (w[0] === 'stay' ? 'none' : w[0])) bad('the arrow goes against its words'); }
     if (F.kind === 'bars') for (const r of F.rows) { bars++; const s = r.segs.map(x => String(x.t ?? '')), asked = s.filter(x => x === '?').length;
       if (r.label === 'sequence' && s.at(-1) === '?' && s.at(-2) === '') bad('an empty box before the ?'); if (String(r.total ?? '') && asked > 1 && s.includes('') && !/shared into/.test(r.label)) bad('several ? for one answer'); } }
   assert.ok(n > 14000 && bars > 700 && charts > 60, [n, bars, charts].join(' ')); assert.deepEqual(off, []);

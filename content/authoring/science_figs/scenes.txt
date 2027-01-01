@@ -1606,6 +1606,7 @@ u6s5p16 lab candle weighscale
 s7u06v3Aq04 lab ironnail sack
 s7u06v3Bq18 lab icecube zipbag weighscale
 s7u06v3Bq19 lab icecube zipbag weighscale
+s7u06v3Bq24 lab scientist microscope clipboard | a scientist, a microscope and a sheet of results
 u7s2r7 lab water chemicalreaction
 s7u07s2f5 room bulb
 u7s2p10 room bulb magnifier

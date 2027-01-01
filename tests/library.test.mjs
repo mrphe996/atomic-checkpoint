@@ -17,6 +17,7 @@ test('every CamDay drawing is in the catalogue (node tools/build-library.mjs) an
   const g = vm.createContext({ console }); g.window = g; vm.runInContext('globalThis.window = globalThis', g); for (const a of site) vm.runInContext(fs.readFileSync(`web/${a}.js`, 'utf8'), g);
   assert.deepEqual(J('web/library/catalog.json').assets.map(a => a.name).sort(), [...vm.runInContext('Art.names()', g)].sort());
   assert.match(fs.readFileSync('web/art1.js', 'utf8'), /\.art :has\(>animateTransform\)\{transform-box:view-box\}/);   // a part that turns about a point of the drawing: without it the arm of grandpa came off when he waved (ARM-OFF-01)
+  assert.equal(vm.runInContext('Art.names().filter(n => /<rect width="2\\d\\d" height="2\\d\\d" fill="(?!none)/.test(Art.thing(n, 60))).join()', g), 'foodweb');   // placed in a picture, a thing stands without the cream card of its word picture (ART-CARD-01); a food web is a card
 });
 
 test('an icon of the interface has a name that no other drawing has: the download button showed the word picture of "download" (ICON-NAME-01)', () => {

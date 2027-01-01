@@ -46,8 +46,8 @@
    "course": 7,
    "subject": "Science",
    "stage": 7,
-   "count": 2034,
-   "uses": 3025
+   "count": 2035,
+   "uses": 3026
   },
   {
    "course": 8,
@@ -81,29 +81,29 @@
    "course": 13,
    "subject": "Maths",
    "stage": 3,
-   "count": 1323,
-   "uses": 1408
+   "count": 1487,
+   "uses": 1462
   },
   {
    "course": 14,
    "subject": "Maths",
    "stage": 4,
-   "count": 1428,
-   "uses": 1434
+   "count": 1595,
+   "uses": 1466
   },
   {
    "course": 15,
    "subject": "Maths",
    "stage": 5,
-   "count": 1436,
-   "uses": 1502
+   "count": 1634,
+   "uses": 1543
   },
   {
    "course": 16,
    "subject": "Maths",
    "stage": 6,
-   "count": 1452,
-   "uses": 1444
+   "count": 1609,
+   "uses": 1474
   },
   {
    "course": 17,
