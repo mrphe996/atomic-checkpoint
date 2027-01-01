@@ -238,11 +238,11 @@
  },
  "speaking1Jan2027": {
   "updated": "2027-01-01",
-  "status": "ON STAGING since 1 Jan 2027 17:10 (+07), waits for the owner's word (coordination.md section 59)",
+  "status": "ON PRODUCTION since 1 Jan 2027 18:27 (+07), main 14367986 (tree of bb2a2720); Codex checks it there (coordination.md sections 59 to 61)",
   "what": "every card where a learner reads aloud has one rule: nine words in ten right before the learner goes on; the words heard stand on the screen, green or red (SAY-90-01)",
   "practice": "Science 3 and 4: options of 247 questions written alike, pictures that fit (OPTIONS-ALIKE-01, SAME-PICTURE-01)",
-  "unitTests": "56 questions of Science 7 to 9 after the notes of Codex, 15:26 to 17:48 (sections 59 and 60)",
+  "unitTests": "57 questions of Science 7 to 9 after the notes of Codex, 15:26 to 17:48 (sections 59 to 61)",
   "open": "a real phone and a real child's voice have not been tried; the speaking room (free talk) is not marked",
-  "release": "the answer pack of staging (Science 8 and 9), then the page; no database step, no function"
+  "release": "the whole answer pack of staging, then the page; no database step, no function"
  }
 }
