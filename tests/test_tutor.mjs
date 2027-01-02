@@ -8,7 +8,8 @@ const mk = ({ enrolled = true, plans, term = '12m', open = false, used = 0, mode
   const ok = (j, status = 200) => ({ ok: true, status, json: async () => j });
   const f = async (url, o = {}) => {
     if (url.endsWith('/auth/v1/user')) return o.headers.Authorization === 'Bearer good' ? ok({ id: 'u1' }) : { ok: false, status: 401 };
-    if (url.startsWith('https://api.anthropic.com')) { calls.model.push(JSON.parse(o.body)); return model ? ok({ content: [{ type: 'text', text: 'What do you\nknow already?' }] }) : { ok: false, status: 529 }; }
+    if (url.endsWith('/rpc/ai_door')) return ok('key');
+    if (url === 'https://camday.academy/ai') { calls.model.push(JSON.parse(o.body)); return model ? ok({ choices: [{ message: { content: JSON.stringify({ draft: 'the answer is 5/6', reply: 'What do you\nknow already?' }) } }] }) : { ok: false, status: 429 }; }
     const p = url.split('/rest/v1/')[1];
     if (p.startsWith('learners?')) return ok(p.includes(`id=eq.${L}`) ? [{ id: L, nickname: 'Minh', certificate_name: 'Trần Nhật Minh' }] : []);
     if (p === 'rpc/may') return ok(yes.includes(JSON.parse(o.body).p_kind));
@@ -23,7 +24,7 @@ const mk = ({ enrolled = true, plans, term = '12m', open = false, used = 0, mode
   return { f, calls };
 };
 const env = (v) => (k) => v[k] || '';
-const E = env({ ANTHROPIC_API_KEY: 'k', SUPABASE_URL: 'http://db', SUPABASE_SERVICE_ROLE_KEY: 's', SUPABASE_ANON_KEY: 'a' });
+const E = env({ SUPABASE_URL: 'http://db', SUPABASE_SERVICE_ROLE_KEY: 's', SUPABASE_ANON_KEY: 'a' });
 const q = { learnerId: L, stage: 17, topic: 'Fractions', goal: 'Add fractions', question: 'How do I add 1/2 + 1/3?', history: [] };
 
 assert.deepStrictEqual(await handle('Bearer good', q, env({}), mk().f), [200, { via: 'none', reason: 'off' }]);
@@ -42,12 +43,13 @@ assert.deepStrictEqual(await handle('Bearer good', q, E, mk({ model: false }).f)
 m = mk({ used: 3 });
 assert.deepStrictEqual(await handle('Bearer good', q, E, m.f), [200, { via: 'ai', reply: 'What do you\nknow already?', left: 26 }]);
 assert.strictEqual(m.calls.marks, 1);
-assert.match(m.calls.model[0].system, /Mathematics/); assert.match(m.calls.model[0].system, /never give the final answer straight away/);
-assert.match(m.calls.model[0].messages[0].content, /Learner's new message: How do I add 1\/2 \+ 1\/3\?/);
+assert.match(m.calls.model[0].messages[0].content, /Mathematics/); assert.match(m.calls.model[0].messages[0].content, /never give the final answer straight away/);
+assert.match(m.calls.model[0].messages[1].content, /Learner's new message: How do I add 1\/2 \+ 1\/3\?/);
+assert.doesNotMatch(JSON.stringify(await handle('Bearer good', q, E, mk().f)), /5\/6/, 'the rough work of the model stays on the server');
 // no yes from the family: nothing leaves Camday, whatever the plan; a yes to photos is not a yes to words
 for (const yes of [[], ['ai_photo', 'voice']]) { m = mk({ yes }); assert.deepStrictEqual(await handle('Bearer good', q, E, m.f), [200, { via: 'none', reason: 'consent' }]); assert.strictEqual(m.calls.model.length, 0); }
 // own names, addresses and phone numbers stay here; the maths does not change
 m = mk(); await handle('Bearer good', { ...q, question: 'I am Minh (tran nhật minh), call 0912 345 678 or +84912345678, mail minh.t@school.edu.vn. Is 0.333333333 the same as 1/3 and 1234567890 even?', history: [{ r: 'u', t: 'Minh here' }] }, E, m.f);
-const told = m.calls.model[0].messages[0].content;
+const told = m.calls.model[0].messages[1].content;
 assert.match(told, /I am \[name\] \(\[name\]\), call \[phone\] or \[phone\], mail \[email\]\.? Is 0\.333333333 the same as 1\/3 and 1234567890 even\?/); assert.match(told, /Learner: \[name\] here/);
 console.log('tutor ok');

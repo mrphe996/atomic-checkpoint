@@ -61,9 +61,10 @@ assert.deepStrictEqual(sent.metadata, { learner_id: L, stages: '4,14', term: '12
 assert.strictEqual(sent.return_url, 'https://camday.academy/?card=back', 'an unknown origin never becomes the return address');
 assert.strictEqual(sent.customer.email, 'mum@example.com');
 assert.strictEqual(calls.find(c => /checkouts/.test(c.url)).o.headers.Authorization, 'Bearer dodo_test_x');
-calls = [];
-await checkout('Bearer t', 'https://atomic-checkpoint-git-staging-mrphe996s-projects.vercel.app', body, E, fake(okRoutes));
-assert.strictEqual(JSON.parse(calls.find(c => /checkouts/.test(c.url)).o.body).return_url, 'https://atomic-checkpoint-git-staging-mrphe996s-projects.vercel.app/?card=back');
+for (const trial of ['https://atomic-checkpoint-git-staging-mrphe996s-projects.vercel.app', 'https://camday-staging.thidodaihochehe.workers.dev']) {   // the trial site on Vercel and on Cloudflare
+  calls = []; await checkout('Bearer t', trial, body, E, fake(okRoutes));
+  assert.strictEqual(JSON.parse(calls.find(c => /checkouts/.test(c.url)).o.body).return_url, `${trial}/?card=back`);
+}
 
 // webhook
 const H = async (r, t = ts) => ({ 'webhook-id': 'msg_1', 'webhook-timestamp': t, 'webhook-signature': `v1,${await sign('msg_1', t, r)}` });

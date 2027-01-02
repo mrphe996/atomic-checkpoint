@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // Writes web/config.js from environment variables (public values only).
-import fs from 'node:fs';
+import fs from 'node:fs'; import { hosted, production, sha } from './host.mjs';
 const e = (k, d = '') => process.env[k] || d;
 const payos = e('PAYOS', 'off') === 'on';
 const cfg = {
   // env: 'test' (staging, data may be reset) | 'production' (real families) | 'demo' (no server)
-  env: e('ATOMIC_ENV', process.env.ATOMIC_MODE !== 'live' ? 'demo' : process.env.VERCEL_ENV === 'production' ? 'production' : 'test'),
+  env: e('ATOMIC_ENV', process.env.ATOMIC_MODE !== 'live' ? 'demo' : production ? 'production' : 'test'),
   mode: e('ATOMIC_MODE', 'demo'), billing: e('BILLING', 'off'),
   apiBase: e('API_BASE', '/api'), directSignup: e('DIRECT_SIGNUP', 'off') === 'on', signupUrl: e('SIGNUP_URL', ''), supabaseUrl: e('SUPABASE_URL'), supabaseAnonKey: e('SUPABASE_ANON_KEY'),
   // international card through Dodo Payments (supabase/functions/dodo): CARD_PAY=dodo turns the "International card" choice on
@@ -15,10 +15,10 @@ const cfg = {
   stagePrice: e('COURSE_PRICE', 'US$49'), pairPrice: e('PAIR_PRICE', 'US$95'), bundlePrice: e('BUNDLE_PRICE', 'US$119'),
   // stages learners cannot open yet, e.g. LOCKED_STAGES=19 (11–19 = Mathematics Stages 1–9, 22–29 = ESL Stages 2–9). Default: every course is open (26/11/2026).
   lockedStages: e('LOCKED_STAGES', '').split(',').map(x => Number(x.trim())).filter(Boolean),
-  // lesson videos live outside the repo: VIDEO_BASE=https://<ref>.supabase.co/storage/v1/object/public/lesson-videos/ (default on Vercel; empty elsewhere = the local web/media/mv files)
-  videoBase: e('VIDEO_BASE', process.env.VERCEL ? 'https://camrubtiydncxqyjmkja.supabase.co/storage/v1/object/public/lesson-videos/' : ''),
+  // lesson videos live outside the repo: VIDEO_BASE=https://<ref>.supabase.co/storage/v1/object/public/lesson-videos/ (default on a host; empty elsewhere = the local web/media/mv files)
+  videoBase: e('VIDEO_BASE', hosted ? 'https://camrubtiydncxqyjmkja.supabase.co/storage/v1/object/public/lesson-videos/' : ''),
   // the private bucket's gate: signed links for the videos the account may watch (supabase/functions/media); empty = plain links (local preview)
-  videoGate: e('VIDEO_GATE', process.env.VERCEL ? 'https://camrubtiydncxqyjmkja.supabase.co/functions/v1/media' : ''),
+  videoGate: e('VIDEO_GATE', hosted ? 'https://camrubtiydncxqyjmkja.supabase.co/functions/v1/media' : ''),
   // Vietnamese families pay by bank transfer. PAYOS=on: on payOS's page, into the company's account (supabase/functions/payos); the old VietQR account is locked, not even published.
   // PAYOS off: our own VietQR card with that account, shown only when the bank and account are set.
   payos, vietqr: { ...(payos ? {} : { bank: e('VIETQR_BANK'), account: e('VIETQR_ACCOUNT'), name: e('VIETQR_NAME') }), course: Number(e('VND_COURSE', '1250000')), bundle: Number(e('VND_BUNDLE', '2990000')), vat: Number(e('VAT_PCT', '10')), off12: Number(e('PLAN_YEAR_OFF', '30')) },   // PLAN_YEAR_OFF: percent off two 6-month plans for the 1-year plan;   // VAT_PCT: tax added on top of the price (percent)
@@ -28,12 +28,12 @@ const cfg = {
     address: e('COMPANY_ADDRESS', 'Tầng 14, Tòa nhà Việt Á, Số 9, Phố Duy Tân, Phường Cầu Giấy, Thành phố Hà Nội, Việt Nam') },
   // daily study reminders (Web Push): the VAPID public key; empty = the reminder switch is hidden
   vapidPublicKey: e('VAPID_PUBLIC_KEY'),
-  supportEmail: e('SUPPORT_EMAIL', 'support@camday.academy'), legalVersion: '2027-01-01',   // web/legal/<version>.<language>.json
+  supportEmail: e('SUPPORT_EMAIL', 'support@camday.academy'), legalVersion: '2027-01-03',   // web/legal/<version>.<language>.json
   // the version to come: the Terms page announces it, and on its day (Vietnam) it counts by itself. On production together with the letter to the families, sent 15 days or more before (family-law.md). None now: 2027-01-20 went into 2027-01-01
   legalNext: '',
   // accounts of learners under 16 made before the family rules: until this date a reminder, from this date closed until a parent confirms (empty = reminder only)
   familyBy: e('FAMILY_BY'),
-  release: (process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7)
+  release: sha.slice(0, 7)
 };
 if (cfg.mode === 'live' && (!cfg.supabaseUrl || !cfg.supabaseAnonKey)) { console.error('ATOMIC_MODE=live needs SUPABASE_URL and SUPABASE_ANON_KEY'); process.exit(1); }
 // the first server calls start sooner when the browser has already opened the connection to Supabase (config.js runs in <head>)

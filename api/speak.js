@@ -1,9 +1,10 @@
 // POST /api/speak  { learnerId, stage, topic, goal, words: [..], history: [{ r: 'a' | 'u', t }], end }
-// ESL speaking practice: the learner talks, an AI tutor answers one short turn at a time (Anthropic API, ANTHROPIC_API_KEY secret).
-// Signed-in users only, for a learner of theirs with the 1-year plan (has_tutor) or a tester; SPEAK_DAILY turns per user per day. Without a key, over the limit, or if the model fails, it answers
+// ESL speaking practice: the learner talks, an AI tutor answers one short turn at a time (_lib/model.js).
+// Signed-in users only, for a learner of theirs with the 1-year plan (has_tutor) or a tester; SPEAK_DAILY turns per user per day. Without a model, over the limit, or if it fails, it answers
 // { via: 'none' } and the browser uses its own scripted partner, so the room always works. Nothing the learner says is stored.
 import { send, readJson, getUser, db, env, ownsLearner, may } from './_lib/supa.js';
 import { hide } from './_lib/hide.js';
+import { ask } from './_lib/model.js';
 
 const clean = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u001f<>{}`]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 const LEVEL = n => (n <= 3 ? 'a complete beginner aged about 7 (CEFR pre-A1 to A1): use sentences of at most 7 very common words'
@@ -11,7 +12,6 @@ const LEVEL = n => (n <= 3 ? 'a complete beginner aged about 7 (CEFR pre-A1 to A
     : 'a learner aged about 12 to 14 (CEFR A2 to B1): use clear sentences of at most 18 words');
 
 export async function tutor(b, f = fetch) {
-  const key = env('ANTHROPIC_API_KEY'); if (!key) return null;
   const stage = Math.max(1, Math.min(9, Number(b.stage) || 7)), topic = clean(b.topic, 80), goal = clean(b.goal, 220);
   const words = (Array.isArray(b.words) ? b.words : []).slice(0, 12).map(w => clean(w, 24)).filter(Boolean);
   const hist = (Array.isArray(b.history) ? b.history : []).slice(-16).map(h => ({ r: h && h.r === 'u' ? 'u' : 'a', t: clean(h && h.t, 300) })).filter(h => h.t);
@@ -25,21 +25,12 @@ export async function tutor(b, f = fetch) {
     (b.end ? 'The conversation is over. Return exactly: {"summary":"two short encouraging sentences to the learner about how they spoke","good":["one or two specific things they did well"],"fixes":[{"said":"their words","better":"a correct version"}],"stars":1|2|3}. Give at most 3 fixes, only real mistakes from the Learner lines.'
       : hist.length ? 'Return exactly: {"reply":"your next turn","fix":null or {"said":"the learner\'s words that were wrong","better":"a correct version"}}. The fix is only for a real mistake in the last Learner line.'
         : 'Start the conversation. Return exactly: {"reply":"a friendly one-sentence greeting, then one easy question about the topic","fix":null}');
-  try {
-    const r = await f('https://api.anthropic.com/v1/messages', { method: 'POST',
-      headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: env('AI_MODEL', 'claude-haiku-5-5'), max_tokens: 350, temperature: 0.6, system, messages: [{ role: 'user', content: user }] }) });
-    if (!r.ok) return null;
-    const j = await r.json();
-    const out = String(((j.content || []).find(c => c.type === 'text') || {}).text || '');
-    const m = out.match(/\{[\s\S]*\}/); if (!m) return null;
-    const v = JSON.parse(m[0]);
-    const fx = x => (x && typeof x === 'object' && x.said && x.better ? { said: clean(x.said, 160), better: clean(x.better, 200) } : null);
-    if (b.end) return { via: 'ai', summary: clean(v.summary, 320), good: (Array.isArray(v.good) ? v.good : []).slice(0, 3).map(x => clean(x, 160)).filter(Boolean),
-      fixes: (Array.isArray(v.fixes) ? v.fixes : []).map(fx).filter(Boolean).slice(0, 3), stars: Math.max(1, Math.min(3, Math.round(Number(v.stars) || 2))) };
-    const reply = clean(v.reply, 320); if (!reply) return null;
-    return { via: 'ai', reply, fix: fx(v.fix) };
-  } catch (e) { return null; }
+  const v = await ask(env, f, { system, user, max: 350, temperature: 0.6 }); if (!v) return null;
+  const fx = x => (x && typeof x === 'object' && x.said && x.better ? { said: clean(x.said, 160), better: clean(x.better, 200) } : null);
+  if (b.end) return { via: 'ai', summary: clean(v.summary, 320), good: (Array.isArray(v.good) ? v.good : []).slice(0, 3).map(x => clean(x, 160)).filter(Boolean),
+    fixes: (Array.isArray(v.fixes) ? v.fixes : []).map(fx).filter(Boolean).slice(0, 3), stars: Math.max(1, Math.min(3, Math.round(Number(v.stars) || 2))) };
+  const reply = clean(v.reply, 320); if (!reply) return null;
+  return { via: 'ai', reply, fix: fx(v.fix) };
 }
 
 export async function handle(req, f = fetch) {

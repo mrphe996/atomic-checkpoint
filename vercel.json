@@ -64,7 +64,8 @@
   ],
   "git": {
     "deploymentEnabled": {
-      "mv-*": false
+      "mv-*": false,
+      "staging": false
     }
   },
   "redirects": [

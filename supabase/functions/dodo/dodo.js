@@ -6,7 +6,7 @@
 //                         the courses if the money went back in full (a partial refund is only noted).
 // Secrets: DODO_API_KEY, DODO_WEBHOOK_SECRET (whsec_…); DODO_ENV (test | live, default test); DODO_PRODUCTS = {"6m":[1 course, 2, 3],"12m":[…]} (required for live).
 const STAGES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29];
-const SITE = /^(https:\/\/(camday\.academy|atomic-checkpoint-[a-z0-9-]+-mrphe996s-projects\.vercel\.app)|http:\/\/localhost:\d+)$/;
+const SITE = /^(https:\/\/(camday\.academy|camday-staging\.thidodaihochehe\.workers\.dev|atomic-checkpoint-[a-z0-9-]+-mrphe996s-projects\.vercel\.app)|http:\/\/localhost:\d+)$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const base = env => (env('DODO_ENV') === 'live' ? 'https://live.dodopayments.com' : 'https://test.dodopayments.com');
 export const same = (a, b) => { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; };

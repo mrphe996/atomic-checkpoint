@@ -1,0 +1,15 @@
+{
+  // The site on Cloudflare (CF-MOVE-01): files only, made by `npm run build` in web/. camday = branch main, camday-staging = branch staging (`npx wrangler deploy --env staging`).
+  // Headers: web/_headers. Old addresses: web/_redirects. What never goes online: web/.assetsignore. Settings of both sites: tools/host.mjs
+  "name": "camday",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "web", "binding": "ASSETS", "run_worker_first": ["/media/*.mp3", "/media/*.mp4", "/ai"] },
+  // no public address for every single version, only the one of the site
+  "workers_dev": true,
+  "preview_urls": false,
+  // the AI (docs/camday-knowledge/standards/ai.md). AI_DOOR: the SHA-256 of the key in the database of the site, no secret; empty = no AI
+  "ai": { "binding": "AI" },
+  "vars": { "AI_DOOR": "223371a4f36548bb6b7d34f09bf7b519dea97ea687d29280539f3782ad3ab590" },
+  "env": { "staging": { "name": "camday-staging", "ai": { "binding": "AI" }, "vars": { "AI_DOOR": "891f09ae99fa24e25698de9a6b488641083c1b3b0d675953f38e5407b2b45f5b" } } }
+}

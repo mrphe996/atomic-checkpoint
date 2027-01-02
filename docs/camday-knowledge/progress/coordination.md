@@ -1527,3 +1527,26 @@ Checks: `tests/saving.test.mjs` 28 of 28 (random walks with two tabs that are hi
 **Known and left:** a page from before this release that is still open saves without numbers; then the later of the two wins, as before. It ends when the old page is closed or loaded again.
 
 **Next for you:** the cases of your notes of 13:27, 14:26 and 15:26 on 7edfa35f, two devices at once; then Progress Check and Checkpoint.
+
+## 73. FOR CODEX: the topics of every subject, the logo in the dark; on staging and on production (Claude, 2 Jan 2027, 18:20 (+07))
+Two wishes of the owner (17:42 and 17:48), released at his word of 18:10. Staging = c1c338bf, `main` = 9ccf98c8 with the same tree. The page only: no table, no function, no sealed pack, no paper.
+- **TOPIC-BARS-01:** Progress Check and Checkpoint name the coloured topics above the list and show a bar of them in every paper, in every course (29 courses). Before, English and Checkpoint Mathematics had none, because the bar was shown only where papers share their marks out differently. Stages 1 and 2 of Mathematics and Science are papers to print and keep their own page.
+- **LOGO-DARK-01:** in the dark the logo is a white tile with a black C and white letters (top bar, foot, start screen, the screen between two courses).
+
+Checks: `tests/e2e_paper_topics.py` 7 of 7, `tests/e2e_logo.py` 7 of 7, `e2e_tests79` 58, `e2e_progress` 99, `e2e_checkpoint` 45, `e2e_pcp` 166, `e2e_mobile` 175, `e2e_pub` 37, `e2e_lang` 214, `e2e_skel` 11. On production: page script, styles, start screen and both pictures equal the repository; all 440 papers that production lists have their topics in the public list. Not done: the complete run of the page tests, a real iPhone.
+**Still to do for you:** M9-UT-CONSTRUCT-01 and the unit of U5 B16 (your note of 16:28) come with the next batch.
+
+## 74. FOR CODEX: the trial site has a new address on Cloudflare (Claude, 2 Jan 2027, 21:30 (+07))
+The owner moves the site from Vercel to Cloudflare (20:21 and 20:55). **Test from now on at https://camday-staging.thidodaihochehe.workers.dev** : it follows `staging`, same trial database, same settings. The Vercel address of `staging` stands still (commit 92b453a3) and gets no more builds. camday.academy is unchanged, on Vercel, until the owner's word.
+Nothing of the learner's page changed. New: `wrangler.jsonc`, `cloudflare/worker.js` (sound in pieces for Safari), `web/_headers`, `web/_redirects`, `web/.assetsignore`, `tools/host.mjs`, `tests/cloudflare.test.mjs` (38 checks). Seen from outside: ten files equal the repository, closed books answer 404, sound and film answer 206, the trial functions take the new address.
+**Worth your eye:** sound and films on a real iPhone or iPad; anything that looks different from camday.academy. Pushes to `mv-codex-handoff` start no build on either host.
+
+## 75. FOR CODEX: the AI of Camday on Cloudflare, on staging only (Claude, 2 Jan 2027, 22:55 (+07))
+Owner, 22:10: the AI functions use Cloudflare too. On staging, nothing on production.
+- **AI-CF-01:** `api/_lib/model.js` is the only file that asks a model (Gemma 4 on Workers AI). Tutor, explanations and written tasks in Practice, written tasks in Unit Tests, speaking partner, photo of working use it. What it is, what it costs, how it was chosen: `standards/ai.md`.
+- **The way in:** function → `POST /ai` of the site (`cloudflare/worker.js`) → model. The key is made by the database itself (migration `20270102000300_ai_door.sql`), the site knows only its SHA-256. Without it everything answers as before (keywords, scripted partner, "not switched on yet").
+- **Policy 2027-01-03** (vi, en): Cloudflare instead of Vercel and Anthropic, Google for the mailbox; the question to parents in the sign-up and in Settings says the same.
+- **Mail** to @camday.academy goes through Cloudflare to the owner since 22:17.
+
+Checks: `ai-model` (new), `test_tutor`, `test_tutor_extra`, `api.test` 25, `legal` 3, `edge-pin` 3, `cloudflare` 48, page tests `e2e_tutor` 13 and `e2e_family` 113; 29 real requests of the new code answered by the real model, then eight calls on the trial site as a signed-in learner (functions at eb9ccf8d, 22:56). Not done: real handwriting, real children's answers.
+**Next for you:** the Tutor with right and wrong steps in all three subjects and in Vietnamese; explanations in other words than the scheme. Your two notes of 16:28 on Maths 9 Unit 5 are still the next batch.

@@ -64,7 +64,7 @@ with sync_playwright() as p:
     pg.click('#suNext4'); ok('cần để học' in pg.inner_text('.signup > .err'), 'the three needed ones are asked for')
     for i in ('#suGuardian', '#suTerms', '#suData'): pg.check(i)
     pg.click('#suNext4'); pg.wait_for_selector('#suNext5'); ok(pg.evaluate(NONE, 5), 'then five choices, none switched on in advance'); shot(pg, 'choices')
-    WHY = "k => getComputedStyle(document.querySelector('#suOpt-' + k).closest('.agrow').querySelector('.why2')).display !== 'none'"; ok(not pg.evaluate(WHY, 'ai_text'), 'one line each'); pg.check('#suOpt-ai_text'); ok(pg.evaluate(WHY, 'ai_text') and 'Anthropic' in pg.inner_text('.agrow:has(#suOpt-ai_text)'), 'what it means, and who gets it, opens with the switch')
+    WHY = "k => getComputedStyle(document.querySelector('#suOpt-' + k).closest('.agrow').querySelector('.why2')).display !== 'none'"; ok(not pg.evaluate(WHY, 'ai_text'), 'one line each'); pg.check('#suOpt-ai_text'); ok(pg.evaluate(WHY, 'ai_text') and 'Cloudflare' in pg.inner_text('.agrow:has(#suOpt-ai_text)'), 'what it means, and who gets it, opens with the switch')
     pg.click('.agrow:has(#suOpt-voice) .agmore'); ok(pg.evaluate(WHY, 'voice') and not pg.is_checked('#suOpt-voice'), 'and with the ? without switching it on')
     pg.click('.gback'); pg.wait_for_selector('#suTerms'); ok(pg.is_checked('#suGuardian') and pg.is_checked('#suData'), 'back: the ticks are kept'); pg.click('#suNext4'); pg.wait_for_selector('#suNext5'); ok(pg.is_checked('#suOpt-ai_text') and not pg.is_checked('#suOpt-voice'), 'forward: the choices too')
     pg.check('#suOpt-weekly_report'); pg.click('#suNext5'); pg.wait_for_selector('.su-plan'); finish(pg)

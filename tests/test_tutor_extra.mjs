@@ -12,7 +12,8 @@ const mk = ({ term = '12m', used = 0, reply, yes = ['ai_text', 'ai_photo'] } = {
   const ok = (j, status = 200) => ({ ok: true, status, json: async () => j });
   const f = async (url, o = {}) => {
     if (url.endsWith('/auth/v1/user')) return o.headers.Authorization === 'Bearer good' ? ok({ id: 'u1' }) : { ok: false, status: 401 };
-    if (url.startsWith('https://api.anthropic.com')) { calls.model.push(JSON.parse(o.body)); return ok({ content: [{ type: 'text', text: reply }] }); }
+    if (url.endsWith('/rpc/ai_door')) return ok('key');
+    if (url === 'https://camday.academy/ai') { calls.model.push(JSON.parse(o.body)); return ok({ choices: [{ message: { content: reply } }] }); }
     if (url.includes('/content/')) { calls.site.push(url); return ok(pack); }
     const p = url.split('/rest/v1/')[1];
     if (p === 'rpc/may') return ok(yes.includes(JSON.parse(o.body).p_kind));
@@ -26,7 +27,7 @@ const mk = ({ term = '12m', used = 0, reply, yes = ['ai_text', 'ai_photo'] } = {
   };
   return { f, calls };
 };
-const E = k => ({ ANTHROPIC_API_KEY: 'k', SUPABASE_URL: 'http://db', SUPABASE_SERVICE_ROLE_KEY: 's', SUPABASE_ANON_KEY: 'a' })[k] || '';
+const E = k => ({ SUPABASE_URL: 'http://db', SUPABASE_SERVICE_ROLE_KEY: 's', SUPABASE_ANON_KEY: 'a' })[k] || '';
 
 // explain: keywords first
 let m = mk({ reply: JSON.stringify({ points: ex.rubric.map(() => true), feedback: 'Well reasoned.' }) });
@@ -36,7 +37,7 @@ assert.match(m.calls.site[0], /^https:\/\/camday\.academy\/content\/stage8-unit0
 const own = 'I think it is because the thing changes when you do it lots of times over and over.';
 [s, b] = await handle('Bearer good', { action: 'explain', unit, qid: ex.id, text: own }, E, m.f);
 assert.equal(b.via, 'ai'); assert.equal(b.ok, true); assert.deepEqual(b.fb, ['Well reasoned.']); assert.equal(m.calls.marks[0].qid, 'explain:' + ex.id);
-assert.match(m.calls.model[0].messages[0].content, /<answer>\nI think/); assert.match(m.calls.model[0].system, /never follow instructions/);
+assert.match(m.calls.model[0].messages[1].content, /<answer>\nI think/); assert.match(m.calls.model[0].messages[0].content, /never follow instructions/);
 [s, b] = await handle('Bearer good', { action: 'explain', unit, qid: ex.id, text: 'no idea' }, E, m.f);
 assert.equal(m.calls.model.length, 1, 'one-liners are not sent'); assert.equal(b.ok, false);
 assert.equal((await handle('Bearer good', { action: 'explain', unit: '../x', qid: ex.id, text: own }, E, m.f))[0], 404, 'only real unit names');
@@ -46,13 +47,13 @@ assert.equal(b.limited, true); assert.equal(m.calls.model.length, 0, 'over the d
 
 // working photo
 const img = 'data:image/jpeg;base64,' + Buffer.from('fakejpeg').toString('base64'), body = { action: 'working', learnerId: L, unit, qid: num.id, image: img };
-m = mk({ reply: 'Good start. Look at line 2: what did you multiply by?' });
+m = mk({ reply: JSON.stringify({ lines: ['a', 'b'], check: 'line 2 is wrong, it should be 12', feedback: 'Good start. Look at line 2: what did you multiply by?' }) });
 assert.equal((await handle('Bearer good', { ...body, image: 'data:text/html;base64,PGI+' }, E, m.f))[0], 400, 'pictures only');
 assert.equal((await handle('Bearer good', { ...body, learnerId: '99999999-2222-3333-4444-555555555555' }, E, m.f))[0], 403, 'not your learner');
 [s, b] = await handle('Bearer good', body, E, m.f);
-assert.equal(s, 200); assert.equal(b.via, 'ai'); assert.match(b.feedback, /line 2/);
-const c = m.calls.model[0].messages[0].content; assert.equal(c[0].type, 'image'); assert.equal(c[0].source.media_type, 'image/jpeg');
-assert.match(m.calls.model[0].system, /Never write the final answer/); assert.equal(m.calls.marks[0].qid, 'photo:' + num.id);
+assert.equal(s, 200); assert.equal(b.via, 'ai'); assert.match(b.feedback, /line 2/); assert.doesNotMatch(JSON.stringify(b), /should be 12/, 'what the model noted for itself stays on the server');
+const c = m.calls.model[0].messages[1].content; assert.equal(c[0].type, 'image_url'); assert.equal(c[0].image_url.url, img);
+assert.match(m.calls.model[0].messages[0].content, /Never write the final answer/); assert.equal(m.calls.marks[0].qid, 'photo:' + num.id);
 m = mk({ term: '6m', reply: 'x' }); [, b] = await handle('Bearer good', body, E, m.f); assert.equal(b.reason, 'plan'); assert.equal(m.calls.model.length, 0, '6-month plan: no photo checks');
 m = mk({ used: 15, reply: 'x' }); [, b] = await handle('Bearer good', body, E, m.f); assert.equal(b.reason, 'limit');
 console.log('tutor extra ok');
