@@ -27,6 +27,16 @@ await same(ask({ 'If-None-Match': '"v1"', Range: 'bytes=0-1' }), [304, '', null,
 await same(ask({ Range: 'bytes=0-1' }, 'none.mp3'), [404, 'no', null, null, null], 'a file that is not there: 404');
 ok(store.seen.every(x => x === null), 'the store is never asked for a piece');
 
+// 1b. The AI model (AI-CF-01): only our own functions reach it, with a key whose SHA-256 stands in the settings
+const { createHash } = await import('node:crypto'), asked = [], DOOR = createHash('sha256').update('right').digest('hex'), say = console.error; console.error = () => {};
+const AI = { async run(model, q) { asked.push([model, q]); if (q.boom) throw new Error('the free share of the day is used up'); return { choices: [{ message: { content: '{}' } }] }; } };
+const ai = async (key, { method = 'POST', body = { messages: [1] }, env = { AI, AI_DOOR: DOOR } } = {}) => { const r = await worker.fetch(new Request('https://x.test/ai', { method, headers: key ? { Authorization: 'Bearer ' + key } : {}, body: method === 'POST' ? JSON.stringify(body) : undefined }), { ASSETS: store, ...env }); return [r.status, await r.text()]; };
+for (const [m, a] of [['another key', ['wrong']], ['no key', ['']], ['the SHA-256 itself is no key', [DOOR]], ['no SHA-256 in the settings', ['right', { env: { AI, AI_DOOR: '' } }]], ['not a question', ['right', { method: 'GET' }]]]) await same(ai(...a), [404, ''], `/ai, ${m}: 404`);
+ok(!asked.length, 'and the model is not asked');
+await same(ai('right'), [200, '{"choices":[{"message":{"content":"{}"}}]}'], '/ai with the key: the answer of the model');
+await same(asked, [['@cf/google/gemma-4-26b-a4b-it', { messages: [1] }]], 'the question goes to the chosen model as it came');
+await same(ai('right', { body: { boom: 1 } }), [502, ''], 'the model fails: 502, nothing else breaks'); console.error = say;
+
 // 2. The same headers and redirects as on Vercel, as long as both run
 const V = JSON.parse(fs.readFileSync('vercel.json', 'utf8')), glob = s => s.replace('(.*)', '*').replace('(stage-.*)', 'stage-*');
 const rules = {}; let at; for (const l of fs.readFileSync('web/_headers', 'utf8').split('\n')) { if (/^\S/.test(l) && l[0] !== '#') rules[at = l.trim()] = {}; else if (/^\s+\S/.test(l)) { const i = l.indexOf(':'); rules[at][l.slice(0, i).trim()] = l.slice(i + 1).trim(); } }
@@ -61,4 +71,5 @@ ok(trial.env === 'test' && trial.mode === 'live' && at2(trial) === Array(3).fill
 ok([live, trial].every(c => /^sb_publishable_/.test(c.supabaseAnonKey)) && live.supabaseAnonKey !== trial.supabaseAnonKey, 'each with its own public key (sb_publishable_, the one that stands in config.js of the site)');
 ok(config({}).mode === 'demo', 'on our own machine: the demo, no server');
 const wr = JSON.parse(fs.readFileSync('wrangler.jsonc', 'utf8').replace(/^\s*\/\/.*$/gm, '')); ok(wr.name === 'camday' && wr.env.staging.name === 'camday-staging' && wr.assets.directory === 'web', 'wrangler.jsonc: camday and camday-staging, the folder web');
+ok(wr.ai.binding === 'AI' && wr.env.staging.ai.binding === 'AI' && wr.assets.run_worker_first.includes('/ai') && /^[0-9a-f]{64}$/.test(wr.env.staging.vars.AI_DOOR) && /^([0-9a-f]{64})?$/.test(wr.vars.AI_DOOR) && wr.vars.AI_DOOR !== wr.env.staging.vars.AI_DOOR, 'the door to the AI: each site has a key of its own');
 console.log(bad ? `${bad} FAILED` : 'all ok'); process.exit(bad ? 1 : 0);

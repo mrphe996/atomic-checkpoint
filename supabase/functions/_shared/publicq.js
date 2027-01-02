@@ -1,6 +1,6 @@
 // A practice question with its mark scheme, as the page has it (public anyway): /content/<unit>.json of the site that belongs to this project.
 const PUB = {};
-const site = env => (String(env('SUPABASE_URL')).includes('condufamthngjudcdtgs') ? 'https://camday-staging.thidodaihochehe.workers.dev' : 'https://camday.academy');
+export const site = env => (String(env('SUPABASE_URL')).includes('condufamthngjudcdtgs') ? 'https://camday-staging.thidodaihochehe.workers.dev' : 'https://camday.academy');
 export async function publicQ(unit, id, env, f = fetch) {
   if (!/^stage\d{1,2}-unit\d{2}$/.test(String(unit || ''))) return null;
   const get = PUB[unit] = PUB[unit] || f(`${site(env)}/content/${unit}.json`).then(r => (r.ok ? r.json() : null)).catch(() => null);

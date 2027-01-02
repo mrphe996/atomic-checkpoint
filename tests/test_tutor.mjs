@@ -8,7 +8,8 @@ const mk = ({ enrolled = true, plans, term = '12m', open = false, used = 0, mode
   const ok = (j, status = 200) => ({ ok: true, status, json: async () => j });
   const f = async (url, o = {}) => {
     if (url.endsWith('/auth/v1/user')) return o.headers.Authorization === 'Bearer good' ? ok({ id: 'u1' }) : { ok: false, status: 401 };
-    if (url.startsWith('https://api.cloudflare.com/')) { calls.model.push(JSON.parse(o.body)); return model ? ok({ choices: [{ message: { content: JSON.stringify({ draft: 'the answer is 5/6', reply: 'What do you\nknow already?' }) } }] }) : { ok: false, status: 429 }; }
+    if (url.endsWith('/rpc/ai_door')) return ok('key');
+    if (url === 'https://camday.academy/ai') { calls.model.push(JSON.parse(o.body)); return model ? ok({ choices: [{ message: { content: JSON.stringify({ draft: 'the answer is 5/6', reply: 'What do you\nknow already?' }) } }] }) : { ok: false, status: 429 }; }
     const p = url.split('/rest/v1/')[1];
     if (p.startsWith('learners?')) return ok(p.includes(`id=eq.${L}`) ? [{ id: L, nickname: 'Minh', certificate_name: 'Trần Nhật Minh' }] : []);
     if (p === 'rpc/may') return ok(yes.includes(JSON.parse(o.body).p_kind));
@@ -23,7 +24,7 @@ const mk = ({ enrolled = true, plans, term = '12m', open = false, used = 0, mode
   return { f, calls };
 };
 const env = (v) => (k) => v[k] || '';
-const E = env({ CF_AI_TOKEN: 'k', SUPABASE_URL: 'http://db', SUPABASE_SERVICE_ROLE_KEY: 's', SUPABASE_ANON_KEY: 'a' });
+const E = env({ SUPABASE_URL: 'http://db', SUPABASE_SERVICE_ROLE_KEY: 's', SUPABASE_ANON_KEY: 'a' });
 const q = { learnerId: L, stage: 17, topic: 'Fractions', goal: 'Add fractions', question: 'How do I add 1/2 + 1/3?', history: [] };
 
 assert.deepStrictEqual(await handle('Bearer good', q, env({}), mk().f), [200, { via: 'none', reason: 'off' }]);

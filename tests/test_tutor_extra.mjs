@@ -12,7 +12,8 @@ const mk = ({ term = '12m', used = 0, reply, yes = ['ai_text', 'ai_photo'] } = {
   const ok = (j, status = 200) => ({ ok: true, status, json: async () => j });
   const f = async (url, o = {}) => {
     if (url.endsWith('/auth/v1/user')) return o.headers.Authorization === 'Bearer good' ? ok({ id: 'u1' }) : { ok: false, status: 401 };
-    if (url.startsWith('https://api.cloudflare.com/')) { calls.model.push(JSON.parse(o.body)); return ok({ choices: [{ message: { content: reply } }] }); }
+    if (url.endsWith('/rpc/ai_door')) return ok('key');
+    if (url === 'https://camday.academy/ai') { calls.model.push(JSON.parse(o.body)); return ok({ choices: [{ message: { content: reply } }] }); }
     if (url.includes('/content/')) { calls.site.push(url); return ok(pack); }
     const p = url.split('/rest/v1/')[1];
     if (p === 'rpc/may') return ok(yes.includes(JSON.parse(o.body).p_kind));
@@ -26,7 +27,7 @@ const mk = ({ term = '12m', used = 0, reply, yes = ['ai_text', 'ai_photo'] } = {
   };
   return { f, calls };
 };
-const E = k => ({ CF_AI_TOKEN: 'k', SUPABASE_URL: 'http://db', SUPABASE_SERVICE_ROLE_KEY: 's', SUPABASE_ANON_KEY: 'a' })[k] || '';
+const E = k => ({ SUPABASE_URL: 'http://db', SUPABASE_SERVICE_ROLE_KEY: 's', SUPABASE_ANON_KEY: 'a' })[k] || '';
 
 // explain: keywords first
 let m = mk({ reply: JSON.stringify({ points: ex.rubric.map(() => true), feedback: 'Well reasoned.' }) });

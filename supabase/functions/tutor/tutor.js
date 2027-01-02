@@ -4,7 +4,7 @@
 // TUTOR_DAILY questions per user per day. Without an AI model (_shared/model.js) it answers { via: 'none' }. Nothing the learner writes is stored.
 // Only with the family's yes (public.consents: ai_text for words, ai_photo for a photo of working); own names, e-mail addresses and phone numbers are taken out first.
 import { hide } from '../_shared/hide.js';
-import { ask, hasModel, marks } from '../_shared/model.js';
+import { ask, door, marks } from '../_shared/model.js';
 import { publicQ } from '../_shared/publicq.js';
 const clean = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u001f<>{}`]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 const SUBJECT = g => (g >= 21 ? 'English as a second language (Cambridge Primary / Lower Secondary English)' : g >= 11 ? 'Mathematics (Cambridge Primary / Lower Secondary Mathematics)' : 'Science (Cambridge Primary / Lower Secondary Science)');
@@ -14,7 +14,7 @@ const TEST_HOURS = 3;   // a test started within this many hours and not handed 
 const runs = e => !e.expires_at || Date.parse(e.expires_at) > Date.now();   // the row says "active" until the hourly job has passed (PLAN-END-01)
 
 export async function handle(auth, body, env, f = fetch) {
-  if (!hasModel(env)) return [200, { via: 'none', reason: 'off' }];
+  if (!(await door(env, f))) return [200, { via: 'none', reason: 'off' }];
   const url = env('SUPABASE_URL'), svc = env('SUPABASE_SERVICE_ROLE_KEY');
   const token = String(auth || '').replace(/^Bearer\s+/i, ''); if (!token) return [401, { error: 'sign_in' }];
   const u = await f(`${url}/auth/v1/user`, { headers: { apikey: env('SUPABASE_ANON_KEY'), Authorization: `Bearer ${token}` } });

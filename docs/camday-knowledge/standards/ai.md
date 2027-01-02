@@ -4,7 +4,7 @@ Owner, 2 Jan 2027, 22:10: the AI of Camday uses Cloudflare too. Until then the f
 
 ## How it runs
 - One file asks the model: `api/_lib/model.js`; `tools/build-edge.mjs` copies it to `supabase/functions/_shared/model.js`. Model: Gemma 4 26B on Cloudflare Workers AI. Nobody else talks to a model (`tests/ai-model.test.mjs`).
-- Secret `CF_AI_TOKEN`: a Cloudflare API token that may only use Workers AI. The owner makes it and enters it himself in each Supabase project. Without it there is no AI, and everything works as before.
+- The way: function of Supabase → `POST /ai` of the site (`cloudflare/worker.js`) → the model. No token of Cloudflare exists for it. The database makes a key for itself (migration `20270102000300_ai_door.sql`, in the vault, read only by the server through `public.ai_door()`); the site knows only its SHA-256, `AI_DOOR` in `wrangler.jsonc`, each site its own. Nobody types or sees a key (the owner, 22:49: he does not want to handle one). Without the key, or with an empty `AI_DOOR`, there is no AI, and everything works as before.
 - Written Practice tasks are marked on the mark scheme that the page has (`api/_lib/publicq.js`), never on a second copy.
 
 | What | Function | For whom | A day |
