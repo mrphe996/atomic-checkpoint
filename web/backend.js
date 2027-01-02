@@ -308,7 +308,8 @@
         if (action === 'result') { const a = A.filter(x => x.sum.paper === P.id && (!b.n || x.sum.n === b.n)).pop(); if (!a) throw err('no_attempt'); return { attempt: a.sum, answers: a.answers, result: PaperCore.mark(P, a.answers), paper: PaperCore.publicPaper(P) }; }
         throw err('action'); },
       async saveProgress(lid, unit, state) { const l = mine(lid); await this.checkAccess(lid); (D.active = D.active || {})[lid] = new Date().toISOString();
-        const first = !((D.progress[lid] || {})[unit]); (D.progress[lid] = D.progress[lid] || {})[unit] = JSON.parse(JSON.stringify(state));
+        const had = (D.progress[lid] || {})[unit]; if (had && had.ts > (state || {}).ts) return;   // a late save never goes over a newer one: public.progress_newer
+        const first = !had; (D.progress[lid] = D.progress[lid] || {})[unit] = JSON.parse(JSON.stringify(state));
         if (unit === 'placement' && first && state && state.results && Object.keys(state.results).length)   // same as the queue_placement_email trigger
           (D.outbox = D.outbox || []).push({ to_email: l.parent_email || (acct() || {}).email, kind: 'placement_result', data: Object.assign({}, state, { name: l.nickname, lang: 'en' }) });
         save(); },

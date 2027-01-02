@@ -163,7 +163,7 @@
   const strip = st => { const c = {}; for (const k of Object.keys(st)) if (!META.includes(k)) c[k] = st[k]; c.test = { drafts: (st.test || {}).drafts || {} }; return c; };
   async function selectLearner(id) { if (!S.learners.some(x => x.id === id)) return null; works.clear(); return (await readLearner(id))(); }
   const loose = () => Object.fromEntries(Object.entries(S.states).filter(([k]) => !/-unit\d+$/.test(k)).map(([k, v]) => [k, JSON.stringify(v)])); let sure = {};   // what belongs to no unit (word book, review cards, plan, games), and what of it the server surely has
-  { const save = Backend.saveProgress; Backend.saveProgress = function (id, k, x) { const p = save.apply(this, arguments), v = JSON.stringify(x); p.then(() => { sure[k] = v; }, () => { }); return p; }; }
+  { const save = Backend.saveProgress; Backend.saveProgress = function (id, k, x) { const p = save.apply(this, arguments); if (!/-unit\d+$/.test(k)) { const v = JSON.stringify(x); p.then(() => { sure[k] = v; }, () => { }); } return p; }; }
   // everything of a learner for one unit; what comes back puts it in place
   async function readLearner(id, g = STAGE, n = UNO) {
     const l = S.learners.find(x => x.id === id), unit = unitId(n, g), before = { ...sure }; if (!l) throw new Error('learner');
