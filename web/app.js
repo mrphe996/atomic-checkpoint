@@ -5097,10 +5097,10 @@
     if (r === 'unit3') { location.replace('#u-3'); return; }
     if (/^cp[xr]-/.test(r)) { location.replace('#checkpoint'); return; }   // links into the Checkpoint exam room of before 28 Dec 2026
     { const pm = r.match(/^plans(?:-([1-4]))?$/); if (pm) { UI.wizStep = Number(pm[1] || 1); r = 'plans'; } }   // the plans page in steps
-    if (Core.moving) { await Core.moving.catch(() => { }); if (seq !== renderSeq) return; }
+    if (Core.moving) { await Core.settled(); if (seq !== renderSeq) return; }
     // the unit is part of the address: u-4, v-4-1, ex-4-2, ws-4-3
     const um = r.match(/^u-(\d+)$/) || r.match(/^(?:v|ex|ws|lab|gm|isle)-(\d+)-\d+$/);
-    if (um && Number(um[1]) !== Core.UNO) { if (!Core.unitReady(Number(um[1]))) { location.replace('#home'); return; } try { await Core.switchUnit(Number(um[1])); } catch (e) { location.replace('#home'); return; } if (seq !== renderSeq) return; }
+    if (um && Number(um[1]) !== Core.UNO) { if (!Core.unitReady(Number(um[1]))) { location.replace('#home'); return; } try { await Core.switchUnit(Number(um[1])); } catch (e) { if (seq === renderSeq) location.replace('#home'); return; } if (seq !== renderSeq) return; }
     C = Core.C; st = Core.cur(); if (/^u-\d+$/.test(r)) r = 'unit';
     if (journeyDue(r)) { location.replace('#stage-' + Core.STAGE); return; }   // a finished lesson or Unit Test: the map shows it first
     document.body.classList.toggle('young', !!(C && C.unit && C.unit.young));

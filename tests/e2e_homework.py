@@ -29,7 +29,7 @@ with sync_playwright() as p:
     ok(pg.get_attribute('#todayCard li.hw a', 'href') == '#u-3', 'H5 It opens Unit 3')
     # practice recorded for Unit 3 → the class gaps show it
     pg.evaluate("""(async()=>{ const p = await (await fetch('content/stage7-unit03.json')).json(); const ids = p.sections.flatMap(s => s.req).map(q => q.id).slice(0, 6);
-      if (Core.UNO !== 3) await Core.switchUnit(3); const st = Core.cur(); ids.forEach((id, i) => st.items[id] = { done: true, ok: i < 3, tries: 1 }); Core.persist(); })()"""); pg.wait_for_timeout(800)
+      if (Core.UNO !== 3) await Core.switchUnit(3); const st = Core.cur(); ids.forEach((id, i) => st.items[id] = { done: true, ok: i < 3, tries: 1 }); Core.persist(); await Core.flush(); })()"""); pg.wait_for_timeout(800)
     signin(pg, 'hoa@abc.edu.vn', mpw); pg.wait_for_selector('.orgclass, #orgGaps')
     if pg.query_selector('.orgclass'): pg.click('.orgclass')   # the page may reopen the last class
     pg.wait_for_selector('#orgGaps .gaprow', timeout=15000)

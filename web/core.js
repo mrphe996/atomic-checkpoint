@@ -53,11 +53,11 @@
   /* ---------- session ---------- */
   async function loadIndex() {
     if (INDEX) return INDEX;
-    const setP = Backend.unitSettings().catch(() => []);
-    let r = await fetch(`content/stage${STAGE}.json`);
-    if (!r.ok && STAGE !== 7) { STAGE = 7; r = await fetch('content/stage7.json'); }
-    INDEX = r.ok ? await r.json() : { units: [] };
-    try { const hid = (await setP).filter(x => x.hidden).map(x => x.unit); INDEX.units.forEach(u => { if (hid.includes(`stage${STAGE}-unit${String(u.n).padStart(2, '0')}`)) { u.ready = false; u.hiddenByAdmin = true; } }); INDEX.hiddenExtra = hid; } catch (e) { }
+    const g = STAGE, setP = Backend.unitSettings().catch(() => []); let at = g, r = await fetch(`content/stage${g}.json`);
+    if (!r.ok && g !== 7) r = await fetch(`content/stage${at = 7}.json`);
+    const I = r.ok ? await r.json() : { units: [] };
+    try { const hid = (await setP).filter(x => x.hidden).map(x => x.unit); I.units.forEach(u => { if (hid.includes(`stage${at}-unit${String(u.n).padStart(2, '0')}`)) { u.ready = false; u.hiddenByAdmin = true; } }); I.hiddenExtra = hid; } catch (e) { }
+    if (STAGE === g && !INDEX) { STAGE = at; INDEX = I; }   // not when another course is open by now
     return INDEX;
   }
   // one request per unit even when the sidebar and the page ask for it at the same time; the content and its admin changes load side by side
@@ -83,28 +83,29 @@
   let FINAL = null;
   async function loadFinal() { if (!FINAL) { const r = await fetch(`content/stage${STAGE}-final.json`); FINAL = r.ok ? await withOv(`stage${STAGE}-final`, await r.json()) : null; } return FINAL; }
   const unitReady = n => !!((INDEX && INDEX.units.find(u => u.n === n)) || {}).ready;
+  // one change of unit or course at a time: an older answer of the net that comes late is never put over what was asked for since, and no page is drawn in the middle of a change (STAGE-RACE-01, STAGE-RACE-02)
+  let moving = null, stop = () => { };
+  const orStop = p => Promise.race([p, new Promise((_, no) => { stop = () => no(Object.assign(new Error('another page was asked for'), { name: 'AbortError' })); })]);   // a change whose files do not come is given up when something else is asked for
+  const settled = async () => { while (moving) { const t = setTimeout(stop, 2000); await moving.catch(() => { }); clearTimeout(t); } };
+  async function move(change) { while (moving) await settled(); const p = moving = change(); try { return await p; } finally { moving = null; } }
+  const switchUnit = n => move(() => openUnit(n)), switchStage = g => move(() => openStage(g));
   // open another unit: every unit is open at any time (no need to finish the one before)
-  async function switchUnit(n) {
+  async function openUnit(n) {
     if (n === UNO && C) return C;
     if (!unitReady(n)) throw new Error('not_ready');
     const was = cur(); flush();
-    await loadUnit(n);
+    await orStop(fetchUnit(n)); flush(); await loadUnit(n);   // what was answered while it loaded belongs to the unit before
     if (S.guest) { const days = was ? was.days : []; startGuest(); const st = cur(); st.days = Array.from(new Set([...(st.days || []), ...(days || [])])); }
     else if (S.current) { const days = was ? was.days : []; await selectLearner(S.current); const st = cur(); st.days = Array.from(new Set([...(st.days || []), ...(days || [])])); }
     return C;
   }
   const firstUnit = visitor => visitor && TestRules.GUEST_UNITS.find(unitReady) || (INDEX.units.find(u => u.ready) || { n: 1 }).n;   // a visitor starts at the unit that is open to everybody
-  // one change of course at a time, and no page is drawn in the middle of one: its units are not here yet (STAGE-RACE-01)
-  let moving = null;
-  async function switchStage(g) {
-    while (moving) await moving.catch(() => { });
-    const p = moving = openStage(g); try { return await p; } finally { moving = null; }
-  }
   async function openStage(g) {
     if (!STAGES.includes(g)) throw new Error('stage'); if (stageLocked(g)) throw new Error('locked'); if (g === STAGE && INDEX && C) return C;
-    flush(); STAGE = g; INDEX = null; C = null; FINAL = null; for (const k of Object.keys(CACHE)) delete CACHE[k];
-    try { localStorage.setItem('atomic.stage', String(g)); sessionStorage.removeItem('atomic.unit'); } catch (e) { }
-    await loadIndex(); await loadUnit(firstUnit(!S.me));
+    flush(); const was = [STAGE, INDEX, C, FINAL, UNO], kept = { ...CACHE }, clear = () => { for (const k of Object.keys(CACHE)) delete CACHE[k]; };
+    STAGE = g; INDEX = null; C = null; FINAL = null; clear();
+    try { await orStop(loadIndex().then(() => fetchUnit(firstUnit(!S.me)))); await loadUnit(firstUnit(!S.me)); } catch (e) { [STAGE, INDEX, C, FINAL, UNO] = was; clear(); Object.assign(CACHE, kept); throw e; }   // no net: the course that is open stays open
+    try { localStorage.setItem('atomic.stage', String(STAGE)); } catch (e) { }
     if (S.guest) startGuest(); else if (S.current) await selectLearner(S.current);
     return C;
   }
@@ -515,7 +516,7 @@
 
   window.Core = {
     get UNIT() { return UNIT(); }, get UNO() { return UNO; }, get INDEX() { return INDEX; }, STAGE_UNITS, FREE_SECTIONS, PREVIEW, guestSec, setGuestSec, BILLING_OFF, get S() { return S; }, get C() { return C; }, get STAGE() { return STAGE; }, get TAP() { return STAGE === 21 || STAGE === 22 || !!(C && C.unit && C.unit.tap); },   // the tap room (tap-only Unit Tests, no worksheets): ESL Stages 1–2, and Maths / Science units rebuilt on the book (unit.tap)
-    STAGES, switchStage, get moving() { return moving; }, stageLocked, LOCKED, PRIMARY, levelName, get IS_PRIMARY() { return PRIMARY(STAGE); }, MATHS, stageNo, subjectOf, stageLabel, stageName, unitCount, get IS_MATHS() { return MATHS(STAGE); }, ESL, get IS_ESL() { return ESL(STAGE); },
+    STAGES, switchStage, get moving() { return moving; }, settled, stageLocked, LOCKED, PRIMARY, levelName, get IS_PRIMARY() { return PRIMARY(STAGE); }, MATHS, stageNo, subjectOf, stageLabel, stageName, unitCount, get IS_MATHS() { return MATHS(STAGE); }, ESL, get IS_ESL() { return ESL(STAGE); },
     unitId, unitReady, switchUnit, loadIndex, peekUnit, cached, loadFinal, get FINAL() { return FINAL; },
     stopRec, openDrill, banked, xpNow, levelInfo, unitSeconds, totalSeconds, estMinutes, seqLock, unitOpen, learnerStage, enrolled, enrol, buy, refreshEnrolments: afterPurchase, freeMode, mayTry, freeUnit, guestUnit, freeStart, begun, expiredCourses, hasTutor, orgStudent, MOVE_ON, levelOf, subjectKeys, myCourses, courseProgress, levelProgress, unitStars, canBuy, ensureOwnStage, startClock, refreshFinal, finalPassed, submitFinal, dropCache, withOv, activity,
     boot, selectLearner, leaveLearner, refreshAccount, cur, persist, flush, canOpen,
