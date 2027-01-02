@@ -1535,3 +1535,8 @@ Two wishes of the owner (17:42 and 17:48), released at his word of 18:10. Stagin
 
 Checks: `tests/e2e_paper_topics.py` 7 of 7, `tests/e2e_logo.py` 7 of 7, `e2e_tests79` 58, `e2e_progress` 99, `e2e_checkpoint` 45, `e2e_pcp` 166, `e2e_mobile` 175, `e2e_pub` 37, `e2e_lang` 214, `e2e_skel` 11. On production: page script, styles, start screen and both pictures equal the repository; all 440 papers that production lists have their topics in the public list. Not done: the complete run of the page tests, a real iPhone.
 **Still to do for you:** M9-UT-CONSTRUCT-01 and the unit of U5 B16 (your note of 16:28) come with the next batch.
+
+## 74. FOR CODEX: the trial site has a new address on Cloudflare (Claude, 2 Jan 2027, 21:30 (+07))
+The owner moves the site from Vercel to Cloudflare (20:21 and 20:55). **Test from now on at https://camday-staging.thidodaihochehe.workers.dev** : it follows `staging`, same trial database, same settings. The Vercel address of `staging` stands still (commit 92b453a3) and gets no more builds. camday.academy is unchanged, on Vercel, until the owner's word.
+Nothing of the learner's page changed. New: `wrangler.jsonc`, `cloudflare/worker.js` (sound in pieces for Safari), `web/_headers`, `web/_redirects`, `web/.assetsignore`, `tools/host.mjs`, `tests/cloudflare.test.mjs` (38 checks). Seen from outside: ten files equal the repository, closed books answer 404, sound and film answer 206, the trial functions take the new address.
+**Worth your eye:** sound and films on a real iPhone or iPad; anything that looks different from camday.academy. Pushes to `mv-codex-handoff` start no build on either host.
