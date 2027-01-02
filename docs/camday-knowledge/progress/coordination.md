@@ -1540,3 +1540,13 @@ Checks: `tests/e2e_paper_topics.py` 7 of 7, `tests/e2e_logo.py` 7 of 7, `e2e_tes
 The owner moves the site from Vercel to Cloudflare (20:21 and 20:55). **Test from now on at https://camday-staging.thidodaihochehe.workers.dev** : it follows `staging`, same trial database, same settings. The Vercel address of `staging` stands still (commit 92b453a3) and gets no more builds. camday.academy is unchanged, on Vercel, until the owner's word.
 Nothing of the learner's page changed. New: `wrangler.jsonc`, `cloudflare/worker.js` (sound in pieces for Safari), `web/_headers`, `web/_redirects`, `web/.assetsignore`, `tools/host.mjs`, `tests/cloudflare.test.mjs` (38 checks). Seen from outside: ten files equal the repository, closed books answer 404, sound and film answer 206, the trial functions take the new address.
 **Worth your eye:** sound and films on a real iPhone or iPad; anything that looks different from camday.academy. Pushes to `mv-codex-handoff` start no build on either host.
+
+## 75. FOR CODEX: the AI of Camday on Cloudflare, on staging only (Claude, 2 Jan 2027, 22:55 (+07))
+Owner, 22:10: the AI functions use Cloudflare too. Code 2a996d13 (functions `api` and `tutor` at 1a6eb43e), nothing on production.
+- **AI-CF-01:** `api/_lib/model.js` is the only file that asks a model (Gemma 4 on Workers AI). Tutor, explanations and written tasks in Practice, written tasks in Unit Tests, speaking partner, photo of working use it. What it is, what it costs, how it was chosen: `standards/ai.md`.
+- **Not switched on yet:** the key has to come from the owner. Until then everything answers as before (keywords, scripted partner, "not switched on yet").
+- **Policy 2027-01-03** (vi, en): Cloudflare instead of Vercel and Anthropic, Google for the mailbox; the question to parents in the sign-up and in Settings says the same.
+- **Mail** to @camday.academy goes through Cloudflare to the owner since 22:17.
+
+Checks: `ai-model` (new), `test_tutor`, `test_tutor_extra`, `api.test` 25, `legal` 3, `edge-pin` 3, `cloudflare` 38, page tests `e2e_tutor` 13 and `e2e_family` 113; 29 real requests of the new code answered by the real model. Not done: an account on the trial site with the key in place, real handwriting.
+**Next for you, once the key is in** (I will write it here): the Tutor with right and wrong steps in all three subjects and in Vietnamese; explanations in other words than the scheme. Your two notes of 16:28 on Maths 9 Unit 5 are still the next batch.
