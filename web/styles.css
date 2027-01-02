@@ -2086,7 +2086,6 @@ button.mclose:hover{border-color:#222}button.mclose:focus-visible{outline:3px so
 /* home preview: the question's figure as wide as its answers */
 /* switching course: only the Camday logo, gently pulsing */
 .loadover .lo-logo{height:46px;width:auto;animation:loPulse 1.2s ease-in-out infinite}
-html.dark .loadover .lo-logo{content:url(camday_icon.svg);height:64px}
 @keyframes loPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.96)}}
 @media (prefers-reduced-motion:reduce){.loadover .lo-logo{animation:none}}
 /* past papers (#pp-, #ppm-) */
@@ -3681,6 +3680,6 @@ html.dark .pct0{--tc:rgb(51,140,237)}html.dark .pct1{--tc:rgb(231,102,36)}html.d
 .pctops :is(ul,ol){display:grid;gap:10px;margin:0;padding:0;list-style:none}.pctops li{display:grid;grid-template-columns:24px minmax(0,1fr) auto auto;gap:3px 12px;align-items:center;font-size:15px;line-height:20px}.pctops li>b{font-weight:600}.pctops:not(.seen) li>b+span{grid-column:3/-1}.pctops li>small{min-width:74px;text-align:end;font-size:15px;font-weight:600}
 .pctops li>p{grid-column:2/-1;margin:0}.pctops p:empty{display:none}.pctops p{margin:10px 0 0;font-size:14px;line-height:20px}.dhero:not(.sq) .pctops{padding:14px 16px;border:3px solid #222222;border-radius:8px;background:#FFFFFF;color:var(--ink)}.dhero.night .pctops .dh-h h2{color:inherit}
 .pctbar{grid-column:2/-1;height:10px;background:none}.pctbar i{display:block;height:100%;border-radius:0 4px 4px 0}.pctbar>i{position:relative;min-width:4px}.pctbar>i::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--tc)}.seen .pctbar>i::before{opacity:.3}.pctbar>i>i{position:relative;background:var(--tc)}.pctops:not(.seen) .pctbar>i>i{display:none}
-.pcseg{display:flex;flex:1 0 100%;gap:2px;height:6px}.pcseg i{min-width:3px;border-radius:1px;background:var(--tc)}
+.pcseg{display:flex;flex:1 0 100%;gap:2px;height:6px}.pcseg i{min-width:3px;border-radius:1px;background:var(--tc)}.pccgo .pcseg{margin-top:4px}
 .pclegend{display:flex;flex-wrap:wrap;gap:2px 16px;margin:0;font-size:14px;line-height:20px;color:#575757}.pclegend b{color:#222222;font-weight:600}.pclegend i{display:inline-block;width:12px;height:12px;margin-inline-end:6px;border-radius:2px;background:var(--tc);vertical-align:-1px}
 @media (max-width:640px){.pctops ul{gap:6px}.pctbar{height:8px}.pctops p{margin-top:8px}}
