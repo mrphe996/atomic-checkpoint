@@ -1,5 +1,5 @@
 -- Every letter goes out in English, also to a family in Vietnam (owner, 3 Jan 2027).
--- The designed letters follow report_lang; their Vietnamese words stay in shared/mail-core.js, unused. Letters that carried both languages keep their English half.
+-- The designed letters follow report_lang; their Vietnamese words stay in shared/mail-core.js for the report page of the site. Letters that carried both languages keep their English half.
 create or replace function public.report_lang(l public.learners) returns text language sql stable security definer set search_path = public as $$ select 'en' $$;
 
 do $do$
