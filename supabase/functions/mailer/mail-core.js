@@ -36,7 +36,7 @@
 
   /* ---------- the frame ---------- */
   const COMPANY = { vi: ['CÔNG TY TNHH CÔNG NGHỆ VÀ ĐÀO TẠO GIÁO DỤC ATOMIC', 'Tầng 14, Tòa nhà Việt Á, Số 9, Phố Duy Tân, Phường Cầu Giấy, Thành phố Hà Nội, Việt Nam', 'Đường dây nóng 0333 373 106 · support@camday.academy'],
-    en: ['Atomic Education Training and Technology Company Limited', 'Tầng 14, Tòa nhà Việt Á, Số 9, Phố Duy Tân, Phường Cầu Giấy, Thành phố Hà Nội, Việt Nam', 'Hotline +84 333 373 106 · support@camday.academy'] };
+    en: ['Atomic Education Training and Technology Company Limited', '14th Floor, Viet A Building, 9 Duy Tan Street, Cau Giay Ward, Hanoi, Vietnam', 'Hotline +84 333 373 106 · support@camday.academy'] };
   // d: the facts of the letter; o: { band, art (one of ART), title, sub, side (right of the logo), pre (the line a mailbox shows after the subject), parts, sign, why, stop: [[words, href]] }
   function letter(d, o) {
     const lang = d.lang === 'vi' ? 'vi' : 'en', site = siteOf(d), c = BAND[o.band] || BAND.info, parts = o.parts.filter(Boolean), sign = o.sign === false ? null : lang === 'vi' ? ['Trân trọng,', 'Đội ngũ Camday'] : ['Kind regards,', 'The Camday team'], stop = o.stop || [];
@@ -85,23 +85,19 @@ ${d.live ? '' : `<tr><td bgcolor="#FFFFFF" style="${pad}padding-top:9px;padding-
         button(s, d.self ? (V ? 'Bắt đầu học' : 'Start learning') : V ? `Vào học cùng ${n}` : `Start with ${n}`),
         small(V ? `Quên mật khẩu thì lấy mã mới ở ${s}/#forgot. Cần giúp đỡ, hãy trả lời thư này hoặc gọi 0333 373 106.` : `Forgotten the password? Get a code at ${s}/#forgot. For help, answer this letter or call +84 333 373 106.`)] });
   }
-  // { code, use: 'reset' | 'child' | 'any' } — before an account exists nobody knows the language: both stand in it
+  // { code, use: 'reset' | 'child' | 'any' }
   function code(d) {
     if (d.use === 'child') {   // { child, to } a learner under 16 signs up alone: the parent reads what giving the digits to the child means (CHILD-SIGNUP-01)
       const n = d.child, s = siteOf(d);
-      return letter({ ...d, lang: 'vi' }, { band: 'act', art: 'family', side: 'Cha mẹ đồng ý', subject: `${n} muốn học trên Camday: cha mẹ xem và đồng ý / ${n} wants to learn on Camday`, title: `${n} muốn học trên Camday`, sub: `${n} wants to learn on Camday`, pre: 'Nếu đồng ý, hãy đọc mã trong thư cho con. / If you agree, read the code to your child.', sign: false,
-        parts: [para(`Kính gửi ${d.to}, con **${n}** đang mở tài khoản học trên Camday và ghi email này là của cha mẹ. Nếu đồng ý, gia đình đọc mã này cho con:`), digits(d.code), para('Mã dùng được trong **10 phút**. Đưa mã cho con nghĩa là:'),
-          steps(['Bạn đủ 18 tuổi và là cha, mẹ hoặc người giám hộ của con.', 'Bạn đồng ý với **Điều khoản sử dụng** của Camday.', 'Bạn đồng ý để Camday dùng **họ tên, năm sinh, lớp và kết quả học** của con để dạy, chấm bài và báo tiến độ.']),
-          para('Trợ lý AI, micro và bảng xếp hạng đang tắt. Chỉ cha mẹ bật được, bằng mã gửi tới email này. Nếu không đồng ý, gia đình bỏ qua thư: tài khoản không được mở.'), para(`Điều khoản: ${s}/#terms · Bảo vệ dữ liệu cá nhân: ${s}/#privacy`),
-          small(`Hello ${d.to}, ${n} is opening an account to learn on Camday and gave this address as a parent’s. If you agree, read the code to your child. It works for 10 minutes. Giving the code means: you are 18 or over and the parent or guardian of ${n}; you agree to the Terms of use; you agree that Camday uses the child’s name, year of birth, school year and results to teach, mark and show progress. The AI assistant, the microphone and the leaderboard are off; only a parent can switch them on, with a code sent to this address. If you do not agree, ignore this letter: no account is opened.`)] });
+      return letter({ ...d, lang: 'en' }, { band: 'act', art: 'family', side: 'For a parent', subject: `${n} wants to learn on Camday: please read and agree`, title: `${n} wants to learn on Camday`, pre: 'If you agree, read the code to your child.', sign: false,
+        parts: [para(`Hello ${d.to}, **${n}** is opening an account to learn on Camday and gave this address as a parent’s. If you agree, read this code to your child:`), digits(d.code), para('The code works for **10 minutes**. Giving it to your child means:'),
+          steps([`You are 18 or over, and the parent or guardian of ${n}.`, 'You agree to the **Terms of use** of Camday.', 'You agree that Camday uses the child’s **name, year of birth, school year and results** to teach, mark and show progress.']),
+          para('The AI assistant, the microphone and the leaderboard are off. Only a parent can switch them on, with a code sent to this address. If you do not agree, ignore this letter: no account is opened.'), para(`Terms of use: ${s}/#terms · Privacy: ${s}/#privacy`)] });
     }
     const re = d.use === 'reset';
-    return letter({ ...d, lang: 'vi' }, { band: 'act', art: 'lock', side: re ? 'Đặt lại mật khẩu' : 'Xác nhận email', subject: re ? `${d.code} là mã đặt lại mật khẩu Camday / is your Camday password code` : `${d.code} là mã xác nhận Camday / is your Camday code`,
-      title: re ? 'Mã đặt lại mật khẩu Camday' : 'Mã xác nhận Camday', sub: re ? 'Your Camday password code' : 'Your Camday code', pre: 'Mã dùng được trong 10 phút. / It works for 10 minutes.', sign: false,
-      parts: [para(re ? 'Xin chào, có người vừa yêu cầu đặt lại mật khẩu cho tài khoản dùng email này. Hãy nhập mã dưới đây trên trang Camday, rồi chọn mật khẩu mới.' : 'Xin chào, hãy nhập mã dưới đây trên trang Camday để xác nhận email này là của bạn.'), digits(d.code),
-        para(`Mã dùng được trong **10 phút**. Camday không bao giờ gọi điện hỏi mã này. ${re ? 'Nếu bạn không yêu cầu, hãy bỏ qua thư: mật khẩu cũ vẫn giữ nguyên.' : 'Nếu bạn không yêu cầu, hãy bỏ qua thư này.'}`),
-        small(re ? 'Hello, somebody asked for a new password for the account with this address. Type the code on the Camday page, then choose a new password. It works for 10 minutes. Camday never calls to ask for it. If it was not you, ignore this letter: your password stays as it is.'
-          : 'Hello, type this code on the Camday page to confirm that this address is yours. It works for 10 minutes. Camday never calls to ask for it. If you did not ask for a code, ignore this letter.')] });
+    return letter({ ...d, lang: 'en' }, { band: 'act', art: 'lock', side: re ? 'New password' : 'Confirm your address', subject: re ? `${d.code} is your Camday password code` : `${d.code} is your Camday code`, title: re ? 'Your Camday password code' : 'Your Camday code', pre: 'It works for 10 minutes.', sign: false,
+      parts: [para(re ? 'Hello, somebody asked for a new password for the account with this address. Type this code on the Camday page, then choose a new password.' : 'Hello, type this code on the Camday page to confirm that this address is yours.'), digits(d.code),
+        para(`The code works for **10 minutes**. Camday never calls to ask for it. ${re ? 'If it was not you, ignore this letter: your password stays as it is.' : 'If you did not ask for a code, ignore this letter.'}`)] });
   }
   /* { …, day: '2026-12-29', eve (all of it was done on the evening before), mins (missing: nobody counted), answered, first (right at the first try), later (put right after a hint), courses: [codes],
        lessons: [{ code, n, ut, id, t, film, read, done, left, q }], tests: [{ code, n, t, pct, passed }] for a Unit Test, [{ t, pct }] for another paper, fixes: [{ code, id, t, goal, wrong, eg: [prompts] }], next: { id, t } or { test: n }, trial } */
@@ -177,10 +173,10 @@ ${d.live ? '' : `<tr><td bgcolor="#FFFFFF" style="${pad}padding-top:9px;padding-
   }
   // { …, stages: [codes], term: '6m' | '12m', ends, amount }
   function paid(d) {
-    const V = d.lang === 'vi', n = d.name, who = d.self ? (V ? 'bạn' : 'you') : n, C = list((d.stages || []).map(c => course(c, V)), V), title = V ? `Khoá học của ${who} đã mở` : d.self ? 'Your course is open' : `${n}’s course is open`;
-    return letter(d, { band: 'good', art: 'gradcap', side: V ? 'Xác nhận thanh toán' : 'Payment received', title, sub: C, pre: V ? `Camday đã nhận được ${d.amount}. Cảm ơn gia đình.` : `We have received ${d.amount}. Thank you.`,
-      parts: [hello(d, V), para(V ? `Camday đã nhận được **${d.amount}**. Cảm ơn ${d.self ? 'bạn' : 'gia đình'} đã tin tưởng. Mọi unit, bài kiểm tra và đề thi của khoá học đã mở cho ${who}.` : `We have received **${d.amount}**. Thank you for your trust. Every unit, Unit Test and exam paper of the course is open for ${who}.`),
-        facts([[V ? 'Khoá học' : 'Course', C], [V ? 'Gói học' : 'Plan', d.term === '12m' ? (V ? '1 năm, có Tutor Camday' : '1 year, with Tutor Camday') : V ? '6 tháng' : '6 months'], [V ? 'Số tiền' : 'Amount', d.amount], d.ends && [V ? 'Mở đến ngày' : 'Open until', `**${day(d.ends, V)}**`]]),
+    const V = d.lang === 'vi', n = d.name, who = d.self ? (V ? 'bạn' : 'you') : n, amount = V ? d.amount : String(d.amount).replace(/^([\d.]+)\s*đ$/, (m, x) => x.replaceAll('.', ',') + ' VND'), C = list((d.stages || []).map(c => course(c, V)), V), title = V ? `Khoá học của ${who} đã mở` : d.self ? 'Your course is open' : `${n}’s course is open`;
+    return letter(d, { band: 'good', art: 'gradcap', side: V ? 'Xác nhận thanh toán' : 'Payment received', title, sub: C, pre: V ? `Camday đã nhận được ${amount}. Cảm ơn gia đình.` : `We have received ${amount}. Thank you.`,
+      parts: [hello(d, V), para(V ? `Camday đã nhận được **${amount}**. Cảm ơn ${d.self ? 'bạn' : 'gia đình'} đã tin tưởng. Mọi unit, bài kiểm tra và đề thi của khoá học đã mở cho ${who}.` : `We have received **${amount}**. Thank you for your trust. Every unit, Unit Test and exam paper of the course is open for ${who}.`),
+        facts([[V ? 'Khoá học' : 'Course', C], [V ? 'Gói học' : 'Plan', d.term === '12m' ? (V ? '1 năm, có Tutor Camday' : '1 year, with Tutor Camday') : V ? '6 tháng' : '6 months'], [V ? 'Số tiền' : 'Amount', amount], d.ends && [V ? 'Mở đến ngày' : 'Open until', `**${day(d.ends, V)}**`]]),
         para(V ? 'Gói không tự gia hạn. Camday gửi thư nhắc trước khi hết hạn 21 ngày và 3 ngày. Đơn hàng và hợp đồng nằm trong Cài đặt, phần Đơn hàng và hợp đồng.' : 'The plan does not renew by itself. We write 21 days and 3 days before it ends. Orders and contracts are in Settings, under Orders and contracts.'), button(siteOf(d), V ? 'Vào học' : 'Start learning')] });
   }
   // { …, stages, ends: '2027-01-12', left: days still open }
@@ -202,7 +198,7 @@ ${d.live ? '' : `<tr><td bgcolor="#FFFFFF" style="${pad}padding-top:9px;padding-
   // any other letter: its own words in the frame. An empty line parts the paragraphs, a web address becomes a link
   function plain(subject, body, d = {}) {
     const P = String(body || '').trim().split(/\n\s*\n/).map(p => p.trim()).filter(Boolean), link = s => esc(s).replace(/https?:\/\/[^\s<]+[^\s<.,)]/g, u => `<a href="${u}" style="color:${INK}">${u}</a>`).replace(/\n/g, '<br>');
-    return letter({ ...d, lang: d.lang || (/[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i.test(subject + body) ? 'vi' : 'en') }, { band: 'info', art: 'envelope', subject, title: subject, sign: false, parts: P.map(p => ({ h: `<p style="margin:0 0 14px;font-size:16px;line-height:25px">${link(p)}</p>`, t: p + '\n\n' })) });
+    return letter({ ...d, lang: d.lang || 'en' }, { band: 'info', art: 'envelope', subject, title: subject, sign: false, parts: P.map(p => ({ h: `<p style="margin:0 0 14px;font-size:16px;line-height:25px">${link(p)}</p>`, t: p + '\n\n' })) });
   }
 
   const KINDS = { welcome, code, daily_report: daily, unit_complete: unitDone, weekly_report: weekly, placement_result: placement, payment_confirmed: paid, plan_ending: ending, study_nudge: nudge };

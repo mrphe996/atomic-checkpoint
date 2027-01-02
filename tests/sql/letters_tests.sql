@@ -22,14 +22,14 @@ update public.report_days set secs = 600, at = now() - interval '20 hours' where
 insert into public.consents (parent_id, learner_id, kind, version, given, actor, who) values (:mum, :kid, 'weekly_report', 'v', true, 'parent', 'Trần Thị Mai <mai@x.vn>');
 select 'a new yes switches both on', report_weekly and report_daily and parent_email = 'mai@x.vn' from public.learners where id = :kid;
 select 'one letter', public.queue_daily_reports() = 1;
-select 'to the parent, by name, in the family''s language, with the time of the day', to_email = 'mai@x.vn' and data @> '{"name": "An", "to": "Trần Thị Mai", "self": false, "lang": "vi", "trial": true, "mins": 25, "stage": 4, "site": "https://camday.academy"}' and (data ->> 'unsub')::uuid = (select report_token from public.learners where id = :kid) and (data ->> 'until')::timestamptz > (data ->> 'from')::timestamptz from public.email_outbox where kind = 'daily_report';
+select 'to the parent, by name, in English also for a family in Vietnam, with the time of the day', to_email = 'mai@x.vn' and data @> '{"name": "An", "to": "Trần Thị Mai", "self": false, "lang": "en", "trial": true, "mins": 25, "stage": 4, "site": "https://camday.academy"}' and (data ->> 'unsub')::uuid = (select report_token from public.learners where id = :kid) and (data ->> 'until')::timestamptz > (data ->> 'from')::timestamptz from public.email_outbox where kind = 'daily_report';
 select 'nothing new since: no second one', public.queue_daily_reports() = 0;
 insert into public.events (learner_id, name, props) values (:kid, 'answer', '{"q": "x1"}'), (:kid, 'answer', '{"q": "x1"}'), (:kid, 'answer', '{"q": "x2"}');
 update public.report_days set at = now() - interval '1 minute';
 select 'two questions are no letter', public.queue_daily_reports() = 0;
 insert into public.events (learner_id, name, props) values (:kid, 'video_complete', '{"sec": "1.2"}'); update public.report_days set at = now() - interval '1 minute';
 insert into public.email_outbox (learner_id, to_email, kind, subject, data) values (:kid, 'mai@x.vn', 'weekly_report', 'w', '{"name": "Kept"}');
-select 'the facts a letter brings itself are kept', data ->> 'name' = 'Kept' and data ->> 'lang' = 'vi' from public.email_outbox where kind = 'weekly_report';
+select 'the facts a letter brings itself are kept', data ->> 'name' = 'Kept' and data ->> 'lang' = 'en' from public.email_outbox where kind = 'weekly_report';
 select 'on the evening of the weekly report that one is enough', public.queue_daily_reports() = 0;
 delete from public.email_outbox where kind = 'weekly_report'; update public.report_days set at = now() - interval '1 minute';
 select 'one film watched to its end is a letter', public.queue_daily_reports() = 1;
@@ -83,3 +83,4 @@ select 'a letter to the login name goes to the parent, by name', to_email = 'mai
 insert into public.email_outbox (to_email, kind, subject, status, created_at) values ('minhtb20@home.camday.academy', 'code', 'c', 'sent', now());
 select 'a code too', to_email = 'mai@x.vn' from public.email_outbox where subject = 'c';
 select 'the page cannot ask who belongs together', not has_function_privilege('authenticated', 'public.family_of(text)', 'execute') and not has_function_privilege('anon', 'public.family_of(text)', 'execute');
+select 'the letters the database words itself are in English: ' || f, pg_get_functiondef(('public.' || f)::regproc) !~ 'Xin chào|Chào mừng|khoá học|tài khoản|gói học|tuổi' from unnest(array['admin_confirm_payment', 'bank_auto_confirm', 'card_grant', 'keep_on_close', 'plan_reminders', 'queue_welcome_email', 'turned_16']) f;

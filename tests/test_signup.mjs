@@ -88,7 +88,7 @@ await assert.rejects(call(mum('half@x.vn', 9, { ticket: t }))); broken = false; 
 // a child under 16 signs up alone: the letter asks the parent, and only its code opens the account (CHILD-SIGNUP-01)
 const kid = (email, years, more) => mum(email, years, { who: 'child', agree: { child: true }, ...more }), ask = async (email, more) => { delete T.codes[email]; const [, c] = await call({ action: 'code', email, use: 'child', child: 'Nguyễn Minh An', name: 'Trần Thị Mai', ...more }); const [, x] = await call({ action: 'check', email, code: c.echo, use: 'child' }); T.codes[email].fresh = false; return x; };
 await call({ action: 'code', email: 'lan@x.vn', use: 'child', child: 'An www.evil.com/pay <b>1</b>', name: 'Lan http://evil.com' }); let L = T.email_outbox.at(-1);
-assert.deepEqual([L.to_email, L.kind, L.data.use, L.data.child, L.data.to], ['lan@x.vn', 'code', 'child', 'An', 'Lan'], 'a letter carries a name, never an address of a page'); assert.ok(/An/.test(L.body) && /Điều khoản/.test(L.body) && !/evil/.test(L.body + L.subject));
+assert.deepEqual([L.to_email, L.kind, L.data.use, L.data.child, L.data.to], ['lan@x.vn', 'code', 'child', 'An', 'Lan'], 'a letter carries a name, never an address of a page'); assert.ok(/An/.test(L.body) && /Terms of use/.test(L.body) && !/Xin chào/.test(L.body) && !/evil/.test(L.body + L.subject));
 assert.equal(await err({ action: 'code', email: 'lan2@x.vn', use: 'child', child: '12', name: 'Lan' }), 'bad_name');
 t = (await verify('ask1@x.vn')).ticket; assert.equal(await err(kid('ask1@x.vn', 12, { ticket: t })), 'code_first', 'a code whose letter did not ask the parent');
 t = (await ask('ask1@x.vn')).ticket; assert.equal(await err(mum('ask1@x.vn', 12, { ticket: t })), 'code_first', '… and the other way round');
@@ -140,7 +140,7 @@ t = (await verify('new@x.vn')).ticket; assert.equal(await err(mum('new@x.vn', 10
 // forgotten password: the answer never tells whether the address has an account, and only a known address gets a letter
 const mails = () => T.email_outbox.length, reset = async email => { delete T.codes[email]; return (await call({ action: 'reset', email }))[1]; }, U = T.users.find(u => u.email === 'dad7@x.vn') || (T.users.push({ id: '00000000-0000-4000-8000-0000000000bb', email: 'dad7@x.vn', password: 'old-password' }), T.users.at(-1));
 let n0 = mails(), r1 = await reset('dad7@x.vn'); assert.equal(mails(), n0 + 1);
-const letter = T.email_outbox.at(-1); assert.deepEqual([letter.to_email, letter.kind, letter.data], ['dad7@x.vn', 'code', { code: r1.echo, use: 'reset' }]); assert.ok(letter.subject.includes(r1.echo) && /đặt lại mật khẩu/.test(letter.body));
+const letter = T.email_outbox.at(-1); assert.deepEqual([letter.to_email, letter.kind, letter.data], ['dad7@x.vn', 'code', { code: r1.echo, use: 'reset' }]); assert.ok(letter.subject.includes(r1.echo) && /password code/.test(letter.body) && !/Xin chào|mật khẩu/.test(letter.body + letter.subject));
 n0 = mails(); assert.deepEqual(await reset('nobody@x.vn'), { sent: true, trial: true }); assert.deepEqual(await reset('an.nguyen@hanoi.students.camday.academy'), { sent: true, trial: true }); assert.equal(mails(), n0, 'no letter to strangers or to a school login');
 U.at = '2026-01-01T00:00:00Z'; assert.deepEqual(await reset('dad7@x.vn'), { sent: true, trial: true }, 'the trial site shows no code for an older account'); delete U.at;
 assert.equal(await err({ action: 'reset', email: 'dad7@x.vn' }), 'code_wait');

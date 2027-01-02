@@ -84,11 +84,19 @@ t('placement, payment, end of a plan, a pause, welcome', () => {
   has(M.render('welcome', { ...base, reports: false }), 'bật mục');
   r = M.render('welcome', { ...base, self: true, lang: 'en', email: 'a@x.test' }); sane(r); has(r, 'Hello Minh,', 'Welcome to Camday, Minh'); assert.ok(!r.text.includes('How you follow'));
 });
-t('a code: both languages, the digits in the subject, what it is for', () => {
-  const r = M.render('code', { code: '482915', use: 'reset' }); sane(r); has(r, '482915', 'đặt lại mật khẩu', 'new password'); assert.ok(r.subject.startsWith('482915 là mã đặt lại mật khẩu Camday'));
-  assert.ok(M.render('code', { code: '482915', use: 'any' }).subject.startsWith('482915 là mã xác nhận Camday'));
-  const k = M.render('code', { code: '482915', use: 'child', child: 'Nguyễn Minh An', to: 'Trần Thị Mai' }); sane(k); has(k, '482915', 'Kính gửi Trần Thị Mai', 'Nguyễn Minh An', 'đủ 18 tuổi', 'Điều khoản sử dụng', 'họ tên, năm sinh, lớp', 'tài khoản không được mở', 'you agree to the Terms of use', '/#privacy'); assert.ok(!k.subject.includes('482915'), 'the subject asks the parent, the code stands in the letter');
+// every letter goes out in English (owner, 3 Jan 2027): names of people are the only Vietnamese words in it
+const VI = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i, english = (r, ...names) => { for (const s of [r.subject, r.text, r.html]) { const m = VI.exec(names.reduce((x, n) => x.replaceAll(n, ''), s)); assert.ok(!m, m && s.slice(Math.max(0, m.index - 60), m.index + 40)); } };
+t('a code: in English, the digits in the subject, what it is for', () => {
+  const r = M.render('code', { code: '482915', use: 'reset' }); sane(r); has(r, '482915', 'new password'); english(r); assert.equal(r.subject, '482915 is your Camday password code');
+  const a = M.render('code', { code: '482915', use: 'any' }); english(a); assert.equal(a.subject, '482915 is your Camday code');
+  const k = M.render('code', { code: '482915', use: 'child', child: 'Nguyễn Minh An', to: 'Trần Thị Mai' }); sane(k); has(k, '482915', 'Trần Thị Mai', 'Nguyễn Minh An', '18 or over', 'Terms of use', 'name, year of birth, school year', 'no account is opened', '/#terms', '/#privacy'); english(k, 'Trần Thị Mai', 'Nguyễn Minh An'); assert.ok(!k.subject.includes('482915'), 'the subject asks the parent, the code stands in the letter');
   has(M.render('welcome', { lang: 'vi', name: 'An', stage: 2, email: 'annm18' }), 'Tên đăng nhập', 'annm18'); has(M.render('welcome', { lang: 'vi', name: 'An', stage: 2, email: 'mai@x.vn' }), 'Email đăng nhập');
+});
+t('a letter in English has no Vietnamese word in it: the company, the address and the money too', () => {
+  const en = { ...base, lang: 'en', name: 'An', to: 'Mai' }, pay = { stages: [14, 4], term: '12m', ends: '2027-12-29T17:00:00Z', amount: '2.300.000đ' };
+  for (const [k, d] of Object.entries({ daily_report: daily, weekly_report: week, unit_complete: { unit: 'stage9-unit01', n: 1, t: 'A', pct: 90, weak: ['g'] }, welcome: { email: 'e', reports: true }, payment_confirmed: pay, plan_ending: { stages: [14], ends: '2027-01-12', left: 3 }, study_nudge: { last: '2026-12-25T12:00:00Z', days: 4 } })) english(M.render(k, { ...d, ...en }, now));
+  has(M.render('payment_confirmed', { ...en, ...pay }), '2,300,000 VND'); has(M.render('payment_confirmed', { ...en, ...pay, amount: 'US$69' }), 'US$69');
+  const r = M.render('age16', null, now, { subject: 'Camday: Nguyễn An is 16 now', body: 'Hello,\n\nNguyễn An is 16.' }); english(r, 'Nguyễn An'); has(r, M.COMPANY.en[0]);   // a name does not turn the frame into Vietnamese
 });
 t('names cannot break the page, and a mailbox gets no script, no style sheet and no picture from elsewhere', () => {
   const kinds = { daily_report: daily, weekly_report: week, unit_complete: { ...base, unit: 'stage9-unit01', n: 1, t: 'A', pct: 90, weak: ['<i>g'] }, welcome: { ...base, email: 'e' }, code: { code: '1' } };
