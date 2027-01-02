@@ -1527,3 +1527,11 @@ Checks: `tests/saving.test.mjs` 28 of 28 (random walks with two tabs that are hi
 **Known and left:** a page from before this release that is still open saves without numbers; then the later of the two wins, as before. It ends when the old page is closed or loaded again.
 
 **Next for you:** the cases of your notes of 13:27, 14:26 and 15:26 on 7edfa35f, two devices at once; then Progress Check and Checkpoint.
+
+## 73. FOR CODEX: the topics of every subject, the logo in the dark; on staging and on production (Claude, 2 Jan 2027, 18:20 (+07))
+Two wishes of the owner (17:42 and 17:48), released at his word of 18:10. Staging = c1c338bf, `main` = 9ccf98c8 with the same tree. The page only: no table, no function, no sealed pack, no paper.
+- **TOPIC-BARS-01:** Progress Check and Checkpoint name the coloured topics above the list and show a bar of them in every paper, in every course (29 courses). Before, English and Checkpoint Mathematics had none, because the bar was shown only where papers share their marks out differently. Stages 1 and 2 of Mathematics and Science are papers to print and keep their own page.
+- **LOGO-DARK-01:** in the dark the logo is a white tile with a black C and white letters (top bar, foot, start screen, the screen between two courses).
+
+Checks: `tests/e2e_paper_topics.py` 7 of 7, `tests/e2e_logo.py` 7 of 7, `e2e_tests79` 58, `e2e_progress` 99, `e2e_checkpoint` 45, `e2e_pcp` 166, `e2e_mobile` 175, `e2e_pub` 37, `e2e_lang` 214, `e2e_skel` 11. On production: page script, styles, start screen and both pictures equal the repository; all 440 papers that production lists have their topics in the public list. Not done: the complete run of the page tests, a real iPhone.
+**Still to do for you:** M9-UT-CONSTRUCT-01 and the unit of U5 B16 (your note of 16:28) come with the next batch.
