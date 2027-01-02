@@ -16,7 +16,7 @@ CHECK = r"""
   const name = e => (e.id ? '#' + e.id : e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/)[0] : '')) + ' «' + (e.innerText || e.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 24) + '»';
   const scroller = e => { for (let n = e.parentElement; n && n !== document.body; n = n.parentElement) if (/(auto|scroll)/.test(getComputedStyle(n).overflowX)) return n; return null; };
   const px = (c, k) => parseFloat(c[k]) || 0;
-  const spill = e => { const g = document.createRange(); g.selectNodeContents(e); const r = g.getBoundingClientRect(), q = e.getBoundingClientRect(); return Math.max(r.right - q.right, q.left - r.left); };   // how far the words stick out; scrollWidth also counts the larger touch area (::after) of a small button
+  const spill = e => { const g = document.createRange(); g.selectNodeContents(e); const r = g.getBoundingClientRect(), q = e.getBoundingClientRect(); return r.width ? Math.max(r.right - q.right, q.left - r.left) : 0; };   // how far the words stick out; scrollWidth also counts the larger touch area (::after) of a small button
   const ctl = [...document.querySelectorAll('a.btn,button,.btn,input,select,header a,header button')].filter(e => vis(e) && !e.closest('.confetti,.toast,.xptoast,.lvtoast,.fig,.player,.a4,.geye'));   // .geye: the eye stands inside the field of the password
   for (const e of ctl) {
     const r = e.getBoundingClientRect();

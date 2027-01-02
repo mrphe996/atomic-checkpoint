@@ -3168,8 +3168,10 @@
     leaveWarn(d);
   }
   document.addEventListener('visibilitychange', () => { if (document.hidden) leave('tab'); });
-  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && !Guard.exiting) leave('fullscreen'); });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && !Guard.exiting && navigator.keyboard && navigator.keyboard.lock) leave('fullscreen'); });   // Safari and Firefox end the full screen with the Escape that should close the calculator: there only another tab or app counts (ESC-LEAVE-02)
   window.addEventListener('beforeunload', e => { if (Guard.on) { e.preventDefault(); e.returnValue = ''; } });
+  // Safari goes to a field that is reached with Tab without its scroll-margin: the field came to lie behind the bar of the clock (TAB-BAR-01). Only for the keyboard: a page that moves under a finger loses the press
+  document.addEventListener('keyup', e => { const a = document.activeElement, b = document.getElementById('sub'); if (e.code === 'Tab' && Guard.on && b && !b.contains(a) && a.getBoundingClientRect().top < b.getBoundingClientRect().bottom) a.scrollIntoView({ block: 'nearest' }); });
   const leavesNote = a => a && a.leaves ? el('p', { class: 'muted', style: 'margin:4px 0' }, `Left the exam room ${a.leaves} time${a.leaves > 1 ? 's' : ''}${a.autoSubmitted ? ' – the paper was handed in automatically' : ''}.`) : null;
   // a recording in an exam: heard at most twice, counted in the draft; a play is used up when the recording really starts
   function examDeck(L, src, draft, save, set) {

@@ -12,10 +12,10 @@ window.AtomicHome = function ({ UI, go, $main, openPreview, unitIcon, faq, langP
   const quiet = () => { const x = live; live = null; if (x) x.stop(); if (window.Primary) Primary.stop(); };
   addEventListener('hashchange', () => { if (here) { here = false; quiet(); } });   // only on the way out of this page: a listening paper elsewhere keeps its sound
   // Back returns to the same course and the same place: both are kept with the address, in the history of the browser
-  const keep = () => { if (here) history.replaceState({ ...history.state, home: { sub: UI.home.sub, n: UI.home.n, y: scrollY } }, ''); }; document.addEventListener('click', keep, true);
+  let kept = ''; const keep = () => { const home = here && { sub: UI.home.sub, n: UI.home.n, y: scrollY }, now = JSON.stringify(home); if (here && now !== kept) { kept = now; history.replaceState({ ...history.state, home }, ''); } }; document.addEventListener('click', keep, true);   // only what is new: Safari allows a hundred writes in ten seconds, and a child taps fast in the picture game (TAP-STATE-01)
 
   function view() {
-    quiet(); here = true; const was = (history.state || {}).home, SEL = UI.home = was || UI.home || { sub: 0, n: 1 }, G = () => SEL.sub + SEL.n;
+    quiet(); here = true; kept = ''; const was = (history.state || {}).home, SEL = UI.home = was || UI.home || { sub: 0, n: 1 }, G = () => SEL.sub + SEL.n;
     const m = $main(), wrap = document.getElementById('wrap'); wrap.classList.add('landing', 'h2-page'); wrap.classList.remove('s79');   // also for a visitor who has opened a lesson of Stage 7 to 9: yellow is the lesson of the page, nothing else
     document.querySelector('header.top').classList.add('h2-bar');   // one yellow button a page: "Sign up free" is white here
 

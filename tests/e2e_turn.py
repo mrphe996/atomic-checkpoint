@@ -1,7 +1,7 @@
 """A phone or a tablet is turned while a page is open (TURN-01; the owner, 2 Jan 2027: try the new look on iPhone and iPad, "nhất là lúc xoay máy").
 Every screen is opened upright, turned on its side and back, without loading it again. On its side: no page wider than the window, nothing on top of a control, the film and its buttons fit the window together, the bars that stay on the screen leave more than half of it. Upright again: the page is as it was before.
 And on a phone: no field with letters under 16 px. An iPhone makes the page bigger when such a field is touched and leaves it big (FIELD-16-01).
-In Chrome: python3 tests/e2e_turn.py [size …]. In the engine of Safari: docs/camday-knowledge/standards/safari.md"""
+In Chrome: python3 tests/e2e_turn.py [size …]. In the engine of Safari: tests/webkit/playwright/sync_api.py"""
 import ast, os, sys
 from playwright.sync_api import sync_playwright
 from _nostory import nostory, fakevideo, testkeys

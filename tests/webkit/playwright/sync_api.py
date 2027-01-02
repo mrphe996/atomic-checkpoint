@@ -3,7 +3,7 @@
 It needs: apt-get install webkit2gtk-driver xvfb openbox   (the site runs on http://localhost:8765/ or at BASE, as always)
 The site is shown in a frame of the asked size, which can be turned while the page is open. A proxy in this process stands between: it answers the routes of a test, puts init scripts in, and makes the page believe what a desktop
 engine cannot be: a coarse pointer (has_touch), less motion, and on a phone "100vh" that is higher than what is seen, as on an iPhone with its address bar. Clicks, keys and the wheel are real events of the browser.
-Not the same as a real iPhone: fingers, the keyboard on the screen, the notch, sound and film decoding, full screen."""
+Not the same as a real iPhone: fingers, the keyboard on the screen, the notch, sound and film decoding. Full screen is only told to the page (an iPhone has none for a page)."""
 import base64, fnmatch, http.client, http.server, io, json, os, re, subprocess, threading, time, types, urllib.parse, urllib.request
 UP = os.environ.get('BASE', 'http://localhost:8765/').rstrip('/'); MB = '/usr/lib/x86_64-linux-gnu/webkit2gtk-4.1/MiniBrowser'; FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../web/vendor/lexend/lexend-latin-%s-normal.woff2')
 IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1'; MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15'
@@ -19,7 +19,7 @@ class Route:
     def fulfill(s, status=200, headers=None, content_type=None, body=b'', path=None, json=None, response=None):
         if path: body = open(path, 'rb').read()
         if json is not None: import json as J; body = J.dumps(json); content_type = content_type or 'application/json'
-        if response is not None: status, body, headers = response.status, response.raw, {**response.headers, **(headers or {})}
+        if response is not None: status, body, headers = response.status, body or response.raw, {**response.headers, **(headers or {})}
         s.done = (status, {**({'Content-Type': content_type} if content_type else {}), **(headers or {})}, body.encode() if isinstance(body, str) else body)
     def abort(s, *a): s.done = (0, {}, b'')
     def continue_(s, **k): s.done = 'net'
@@ -81,7 +81,7 @@ class Driver:
 LIB = r"""(() => { if (window.__wkq) return; const T = s => String(s || '').replace(/\s+/g, ' ').trim(), vis = e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width > 0 && r.height > 0 && c.visibility !== 'hidden' && (!e.checkVisibility || e.checkVisibility()); };
   const txt = (e, t, exact) => { const a = T(e.innerText ?? e.textContent); return exact ? a === T(t) : a.toLowerCase().includes(T(t).toLowerCase()); };
   const PS = /:(visible|has-text\((?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)')\)|text\((?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)')\)|text-is\((?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)')\))/;
-  const css = (roots, sel) => { let cur = roots, rest = sel, first = true; while (rest) { const m = PS.exec(rest), head = m ? rest.slice(0, m.index) : rest, out = new Set(); const q = head.trim() ? head : head + '*';
+  const css = (roots, sel) => { let cur = roots, rest = sel, first = true; while (rest) { const m = PS.exec(rest), head = m ? rest.slice(0, m.index) : rest, out = new Set(); const q = /(^|[\s>+~])$/.test(head) ? head + '*' : head;
         for (const r of cur) { if (first) r.querySelectorAll(r.nodeType === 9 ? q : ':scope ' + q).forEach(e => out.add(e)); else if (!head) out.add(r); else if (/^\s/.test(head)) r.querySelectorAll(':scope ' + q).forEach(e => out.add(e)); else if (r.matches('*' + head)) out.add(r); }
         cur = [...out].sort((a, b) => a === b ? 0 : a.compareDocumentPosition(b) & 4 ? -1 : 1); first = false; if (!m) break; rest = rest.slice(m.index + m[0].length); const w = m[2] ?? m[3] ?? m[4] ?? m[5] ?? m[6] ?? m[7];
         cur = cur.filter(e => m[1] === 'visible' ? vis(e) : m[1].startsWith('has-text') ? txt(e, w) : txt(e, w, m[1].startsWith('text-is')) && ![...e.children].some(k => txt(k, w, m[1].startsWith('text-is')))); } return cur; };
@@ -136,6 +136,7 @@ class El:
         e = time.time() + timeout / 1000; why = 'nothing found'
         while True:
             r = s._js(f'(e) => e ? ({CHECK})(e) : "nothing found"')
+            if isinstance(r, list): time.sleep(.05); q = s._js(f'(e) => e ? ({CHECK})(e) : "nothing found"'); r = r if q == r else 'it moves'   # a press waits until the thing stands still
             if isinstance(r, list) or force:
                 if not isinstance(r, list): r = s._js('e => { e.scrollIntoView({ block: "center", behavior: "instant" }); const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }')
                 if position: q = s.bounding_box(); r = [q['x'] + position['x'], q['y'] + position['y']]
@@ -151,7 +152,7 @@ class El:
     def hover(s, **k): s._need(); r = s._js(f'(e) => ({CHECK})(e)'); r = r if isinstance(r, list) else [5, 5]; s.pg.mouse.move(*r)
     def fill(s, v, **k):
         s.wait_for('visible', k.get('timeout', 30000)); s._g("""(e, v) => { e.focus(); if (e.isContentEditable) { e.textContent = v; } else { const p = e.tagName === 'TEXTAREA' ? HTMLTextAreaElement : HTMLInputElement; Object.getOwnPropertyDescriptor(p.prototype, 'value').set.call(e, v); }
-          e.dispatchEvent(new InputEvent('input', { bubbles: true, data: v, inputType: 'insertText' })); e.dispatchEvent(new Event('change', { bubbles: true })); }""", str(v)); s.pg._settle(.02)
+          e.dispatchEvent(new InputEvent('input', { bubbles: true, data: v, inputType: 'insertText' })); e.dispatchEvent(new Event('change', { bubbles: true })); }""", str(v)); s.pg._settle(.12)   # the engine scrolls to the caret a moment later
     def type(s, t, delay=0, **k): s.focus(); s.pg.keyboard.type(t, delay)
     press_sequentially = type
     def press(s, key, **k): s.focus(); s.pg.keyboard.press(key)
@@ -180,6 +181,14 @@ class Mouse:
     def up(s, **k): s.pg._act('pointer', [{'type': 'pointerUp', 'button': 0}]); s.pg._settle()
     def click(s, x, y, **k): s.at = (x, y); s.pg._tap(x, y); s.pg._settle()
     def wheel(s, dx, dy): s.pg._act('wheel', [{'type': 'scroll', 'x': int(s.at[0] or 50), 'y': int(s.at[1] or 200), 'deltaX': int(dx), 'deltaY': int(dy)}]); s.pg._settle(.1)
+class Download:   # what the page wants to save goes to a file of this test instead
+    def __init__(s, pg): s.pg = pg
+    def __enter__(s):
+        s.pg._ev('''(() => { window.__dl = null; const g = a => fetch(a.href).then(r => r.blob()).then(b => { const f = new FileReader(); f.onload = () => { window.__dl = [a.download, f.result.split(',')[1] || '']; }; f.readAsDataURL(b); }), P = HTMLAnchorElement.prototype, o = P.click;
+          P.click = function () { this.download ? g(this) : o.call(this); }; document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[download]'); if (a) { e.preventDefault(); g(a); } }, true); })()'''); return s
+    def __exit__(s, *x):
+        if x[0]: return
+        s.pg._until(lambda: s.pg._ev('!!window.__dl'), 30000, 'a download'); n, d = s.pg._ev('window.__dl'); f = f'/tmp/wk{os.getpid()}/{len(n)}-{n}'; open(f, 'wb').write(base64.b64decode(d)); s.value = types.SimpleNamespace(suggested_filename=n, path=lambda: f)
 class Page:
     def __init__(s, ctx): s.context = ctx; s.keyboard = Keyboard(s); s.mouse = Mouse(s); s.touchscreen = types.SimpleNamespace(tap=lambda x, y: s.mouse.click(x, y)); s.h = {}; s.inits = []; s.routes = []; s.v = dict(ctx.viewport); s.handle = None; s.ready = False; s.t = 30000; s.closed = False
     # ---- the browser
@@ -270,7 +279,7 @@ class Page:
     def set_default_timeout(s, t): s.t = t
     def emulate_media(s, color_scheme=None, reduced_motion=None, media=None, **k): s.context.media = {**s.context.media, **({'dark': color_scheme == 'dark'} if color_scheme else {}), **({'still': reduced_motion == 'reduce'} if reduced_motion else {})}
     def bring_to_front(s): pass
-    def expect_download(s, **k): raise Error('downloads are not in this stand-in')
+    def expect_download(s, **k): return Download(s)
     def close(s, **k):
         if s.ready and not s.closed: s._errs()
         s.closed = True; s in s.context.pages and s.context.pages.remove(s)
@@ -284,6 +293,7 @@ class Context:
         s.browser = br; s.viewport = viewport or {'width': 1280, 'height': 720}; s.mobile = is_mobile; s.touch = has_touch; s.media = {'still': reduced_motion == 'reduce', 'dark': color_scheme == 'dark'}; s.ua = user_agent or (IPHONE if s.viewport['width'] < 700 or is_mobile else MAC); s.inits = []; s.routes = []; s.pages = []; s.sid = None; s.now = None; s.off = False; s.pages_all = []
         s.win = (1500, 1250); LIVE.append(s)
     def _start(s):
+        while len(o := [c for c in LIVE if c is not s and c.sid]) > 2: o[0].close()   # a window that a test leaves open goes on drawing: with nine of them nothing moved any more, so the three used last stay
         s.d = Driver()   # one driver holds one session
         r = s.d.req('POST', '/session', {'capabilities': {'alwaysMatch': {'webkitgtk:browserOptions': {'binary': MB, 'args': ['--automation', f'--user-agent={s.ua}']}, 'timeouts': {'script': 90000, 'pageLoad': 60000}}}}); s.sid = r['sessionId']; s._window()
     def _window(s): s.d.req('POST', f'/session/{s.sid}/window/rect', {'width': s.win[0], 'height': s.win[1] + 90}); time.sleep(.25)
@@ -304,8 +314,9 @@ class Context:
         return t
     def html(s, t):
         swap = [] + ([[r'\(\s*pointer:\s*coarse\s*\)', '(min-width:1px)'], [r'\(\s*hover:\s*hover\s*\)', '(max-width:1px)']] if s.touch or s.mobile else []) + ([[r'\(\s*prefers-reduced-motion:\s*reduce\s*\)', '(min-width:1px)']] if s.media.get('still') else []) + ([[r'\(\s*prefers-color-scheme:\s*dark\s*\)', '(min-width:1px)']] if s.media.get('dark') else [])
-        pre = "(()=>{const P=parent;try{addEventListener('error',e=>{e.message&&!/^ResizeObserver loop/.test(e.message)&&P.__errs.push(e.message+' @ '+(e.filename||'').split('/').pop()+':'+e.lineno)});addEventListener('unhandledrejection',e=>{P.__errs.push(String(e.reason&&e.reason.message||e.reason))});for(const k of ['error','warning'])if(console[k==='warning'?'warn':k]){const o=console[k==='warning'?'warn':k];console[k==='warning'?'warn':k]=function(...a){P.__con.push([k,a.map(String).join(' ').slice(0,300)]);return o.apply(this,a)}}}catch(e){}const M=matchMedia.bind(window),S=%s.map(([a,b])=>[new RegExp(a,'g'),b]);window.matchMedia=q=>M(S.reduce((t,[a,b])=>t.replace(a,b),String(q)));%s})();" % (json.dumps(swap), "Object.defineProperty(navigator,'maxTouchPoints',{get:()=>5});if(!('ontouchstart' in window))window.ontouchstart=null;" if s.touch or s.mobile else '')
-        inits = [pre] + ([s.seed] if s.seed else []) + s.inits + [x for p in s.pages for x in p.inits]; tag = ''.join('<script>' + x.replace('</script', '<\\/script') + '\n</script>' for x in inits); s.seed = None
+        pre = "(()=>{const P=parent;try{addEventListener('error',e=>{e.message&&!/^ResizeObserver loop/.test(e.message)&&P.__errs.push(e.message+' @ '+(e.filename||'').split('/').pop()+':'+e.lineno)});addEventListener('unhandledrejection',e=>{P.__errs.push(String(e.reason&&e.reason.message||e.reason))});for(const k of ['error','warning'])if(console[k==='warning'?'warn':k]){const o=console[k==='warning'?'warn':k];console[k==='warning'?'warn':k]=function(...a){P.__con.push([k,a.map(String).join(' ').slice(0,300)]);return o.apply(this,a)}}}catch(e){}const M=matchMedia.bind(window),S=%s.map(([a,b])=>[new RegExp(a,'g'),b]);window.matchMedia=q=>M(S.reduce((t,[a,b])=>t.replace(a,b),String(q)));const N=(k,v)=>Object.defineProperty(navigator,k,{get:()=>v});N('platform',%s);const E=Element.prototype,D=Document.prototype;['requestFullscreen','webkitRequestFullscreen','webkitRequestFullScreen'].forEach(k=>delete E[k]);%s%s})();" % (json.dumps(swap), "'iPhone'" if s.mobile else "'MacIntel'", "" if s.mobile else "let F=null;const set=x=>{F=x;document.dispatchEvent(new Event('fullscreenchange'));return Promise.resolve()};Object.defineProperty(D,'fullscreenElement',{configurable:true,get:()=>F});E.requestFullscreen=function(){return set(this)};D.exitFullscreen=()=>set(null);", "Object.defineProperty(navigator,'maxTouchPoints',{get:()=>5});if(!('ontouchstart' in window))window.ontouchstart=null;" if s.touch or s.mobile else '')
+        inits = [pre] + ([s.seed] if s.seed else []) + s.inits + [x for p in s.pages for x in p.inits]; tag = '<style>::-webkit-scrollbar{display:none}</style>' + ''.join('<script>' + x.replace('</script', '<\\/script') + '\n</script>' for x in inits);   # the scroll bars of Apple lie over the page and take no press
+        s.seed = None
         t = re.sub(r'https://fonts\.googleapis\.com/[^"\']*', '/__fonts.css', t); return re.sub(r'(<head[^>]*>|<meta charset="utf-8">)', lambda m: m[1] + tag, t, count=1, flags=re.I) if re.search(r'<head[^>]*>|<meta charset="utf-8">', t, re.I) else tag + t
     def new_page(s): p = Page(s); s.pages.append(p); return p
     def storage_state(s, **k): return {'cookies': [], 'origins': [{'origin': '', 'localStorage': s.pages[0]._ev('Object.entries(localStorage).map(([name, value]) => ({ name, value }))')}]}
