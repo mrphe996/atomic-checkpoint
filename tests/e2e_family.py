@@ -81,7 +81,8 @@ with sync_playwright() as p:
     # the parent reads the report on another device: no login, so nothing happens to the child's session
     go(pg, 'settings'); pg.wait_for_selector('#reportLink'); href = pg.get_attribute('#reportLink', 'href'); store = pg.evaluate("localStorage['atomic.v2']")
     p2 = b.new_context(viewport={'width': 390, 'height': 844}).new_page(); p2.goto(B); p2.evaluate("s => localStorage['atomic.v2'] = JSON.stringify({ ...JSON.parse(s), session: null, me: null })", store); p2.goto(B + '?p=1' + href); p2.wait_for_selector('#reportView')
-    ok('Tuần học của An' in p2.inner_text('#reportView') and p2.evaluate("!Core.S.me") and 'mai@example.com' not in p2.inner_text('body'), 'the report opens by its link without signing in'); shot(p2, 'report')
+    ok('An’s week on Camday' in p2.inner_text('#reportView') and p2.evaluate("!Core.S.me") and 'mai@example.com' not in p2.inner_text('body'), 'the report opens by its link without signing in'); shot(p2, 'report')
+    p2.evaluate("localStorage['camday.lang'] = 'vi'"); p2.reload(); p2.wait_for_selector('#reportView'); ok('Tuần học của An' in p2.inner_text('#reportView'), 'and speaks the language of the page, also when the letters are in English (MAIL-EN-01)')
     ok(pg.evaluate("Backend.me().then(m => !!m)") , 'the child stays signed in')
     # Settings: on needs the parent's code, off does not
     go(pg, 'settings'); pg.wait_for_selector('#choicesCard'); shot(pg, 'settings')

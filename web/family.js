@@ -200,7 +200,7 @@
     const letters = () => (window.MailCore ? Promise.resolve(window.MailCore) : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'shared/mail-core.js?v=' + (window.CAMDAY_BUILD || ''); s.onload = () => ok(window.MailCore); s.onerror = no; document.head.append(s); }));
     // the report by its link (public.report_view): no login, so a child who is learning or sitting a test is not signed out
     async function reportPage(token) {
-      const m = $main(), d = await Backend.reportView(token), h = d && (await letters()).render('weekly_report', { ...d, live: true }).html;   // no answer is not "switched off": the page then says that it could not load (REPORT-NET-01)
+      const m = $main(), d = await Backend.reportView(token), h = d && (await letters()).render('weekly_report', { ...d, lang: LANG, live: true }).html;   // no answer is not "switched off": the page then says that it could not load (REPORT-NET-01)
       m.append(h ? nt('div', { id: 'reportView', html: new DOMParser().parseFromString(h, 'text/html').body.innerHTML })
         : nt('section', { class: 'card narrow' }, el('h1', {}, ...bi('Đường dẫn này không còn dùng được', 'This link no longer works')), el('p', {}, ...bi('Báo cáo đã tắt hoặc đường dẫn đã đổi. Cha mẹ lấy đường dẫn mới ở Cài đặt → Quyền dữ liệu của con.', 'The reports are off or the link has changed. A parent finds the new link in Settings → Your child’s data choices.'))));
     }

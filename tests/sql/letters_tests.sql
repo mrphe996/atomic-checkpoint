@@ -84,3 +84,5 @@ insert into public.email_outbox (to_email, kind, subject, status, created_at) va
 select 'a code too', to_email = 'mai@x.vn' from public.email_outbox where subject = 'c';
 select 'the page cannot ask who belongs together', not has_function_privilege('authenticated', 'public.family_of(text)', 'execute') and not has_function_privilege('anon', 'public.family_of(text)', 'execute');
 select 'the letters the database words itself are in English: ' || f, pg_get_functiondef(('public.' || f)::regproc) !~ 'Xin chào|Chào mừng|khoá học|tài khoản|gói học|tuổi' from unnest(array['admin_confirm_payment', 'bank_auto_confirm', 'card_grant', 'keep_on_close', 'plan_reminders', 'queue_welcome_email', 'turned_16']) f;
+delete from public.email_outbox; delete from auth.users where email = 'teacher@x.vn';
+select 'the letter about a deleted account: in English, with the time', subject = 'Camday: your account has been deleted' and body ~ '^Hello,\n\nThe Camday account with this address was deleted at \d\d:\d\d on \d\d \w{3} 20\d\d, together' from public.email_outbox where kind = 'account_closed' and to_email = 'teacher@x.vn';

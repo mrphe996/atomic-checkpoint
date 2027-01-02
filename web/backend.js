@@ -320,7 +320,7 @@
       async reportView(token) {   // preview: the link carries the learner's id; the sums of public.weekly_report_data in short
         const a = Object.values(D.accounts).find(x => (x.learners || []).some(l => l.id === token)), l = a && a.learners.find(x => x.id === token); if (!l || !l.report_weekly) return null;
         const S = Object.values(D.progress[l.id] || {}), n = f => S.reduce((t, s) => t + f(s || {}), 0);
-        return { lang: 'vi', name: l.nickname, first: true, mins: Math.round(n(s => s.time || 0) / 60), mins_prev: null, lessons: n(s => Object.values(s.video || {}).filter(v => v.completed).length), questions: n(s => Object.values(s.items || {}).filter(i => i.done).length), tests: [], current: null, courses: [], unsub: token, site: location.origin }; },
+        return { name: l.nickname, first: true, mins: Math.round(n(s => s.time || 0) / 60), mins_prev: null, lessons: n(s => Object.values(s.video || {}).filter(v => v.completed).length), questions: n(s => Object.values(s.items || {}).filter(i => i.done).length), tests: [], current: null, courses: [], unsub: token, site: location.origin }; },
       // Maths Challenge practice (same rules as api/challenge.js): first answer kept, full solution returned
       async challenge({ action, learnerId, unit, form, qid, answer }) { need(); mine(learnerId); if (!/^ch-[a-z]+$/.test(String(unit))) throw err('unknown_unit');
         const keys = keyedDemo(unit, await (await fetch(`content/demo/${unit}.tests.json`)).json()); const byId = {}; for (const [k, p] of Object.entries(keys.papers)) for (const q of p) byId[q.id] = { q, form: k };
