@@ -2,7 +2,7 @@
 
 Self-study course for Cambridge Lower Secondary Science (Stage 7), sold to families in the UK and South-East Asia.
 
-* **Website** – static HTML/JS in `web/` (no framework, no build step), hosted on **Vercel**.
+* **Website** – static HTML/JS in `web/` (no framework, no build step), hosted on **Cloudflare** (`wrangler.jsonc`, `cloudflare/worker.js`; until 2 Jan 2027 on Vercel).
 * **Database, sign-in, marking** – **Supabase**: Postgres with row-level security (`supabase/migrations`) and two Edge Functions:
   `api` (Unit Test marking, marker queue, data export/delete) and `signup` (test-phase sign-up without email).
 * **Answer keys never reach the browser and are never in git** (`.gitignore`): they live in `content/private/` on the author's machine
@@ -12,7 +12,7 @@ Self-study course for Cambridge Lower Secondary Science (Stage 7), sold to famil
 web/                  the site: app.js (screens), core.js (learning rules), backend.js (demo | live), content/ (public, keys stripped)
 shared/               marking + test rules used by the browser AND the server
 supabase/migrations/  schema, RLS, grants, student accounts, schools, email outbox supabase/functions/  Edge Functions
-api/                  the same server handlers as plain Node modules (tests, and a Vercel option)
+api/                  the same server handlers as plain Node modules (tests)
 content/authoring/    Python sources of every question (test papers are in content/private/, not in git)
 tests/                api.test.mjs, sql/, e2e.py, e2e_beta.py               tools/  build + dev scripts
 ```
@@ -22,7 +22,7 @@ tests/                api.test.mjs, sql/, e2e.py, e2e_beta.py               tool
 | | **Test** (us and pilot families) | **Production** (paying clients) |
 | --- | --- | --- |
 | Git branch | `staging` | `main` |
-| Website | Vercel *Preview* deployment of `staging` | Vercel *Production* deployment of `main` |
+| Website | Worker `camday-staging`, built from `staging` | Worker `camday` (camday.academy), built from `main` |
 | Supabase project | `mrphe996's Project` – ref `condufamthngjudcdtgs` (Seoul) | `atomic-production` – ref `camrubtiydncxqyjmkja` (Singapore) |
 | `ATOMIC_ENV` | `test` – orange “TEST environment” bar, data may be reset | `production` |
 | Payments | `BILLING=off` (everything free) | `off` during the pilot → `on` at launch |
@@ -31,9 +31,9 @@ tests/                api.test.mjs, sql/, e2e.py, e2e_beta.py               tool
 Flow: work on `staging` → check the Test website → merge `staging` into `main` → Production updates.
 Database changes: apply the new file in `supabase/migrations` to **Test first**, then Production.
 
-### Vercel environment variables (public values only)
+### Settings of both sites (public values only, in `tools/host.mjs`)
 
-| Variable | Test (Preview, branch `staging`) | Production |
+| Variable | Test | Production |
 | --- | --- | --- |
 | `ATOMIC_MODE` | `live` | `live` |
 | `ATOMIC_ENV` | `test` | `production` |
@@ -75,7 +75,7 @@ npm run test:all     # every script and page test once, two browsers at a time, 
 ## Before selling
 
 1. Lawyer review of `#privacy`, `#terms`, `#cookies` (marked “Draft”).
-2. Vercel Pro (Hobby is for non-commercial use only) and Supabase Pro (no pausing, daily backups).
+2. Supabase Pro (no pausing, daily backups).
 3. Mail sender (e.g. Resend) + Supabase custom SMTP, then `DIRECT_SIGNUP=off`.
 4. Dodo Payments live mode approved, live products and keys (below), then `BILLING=on`.
 5. Make this GitHub repository **private** – it holds all course questions. (Edge deploys then use the Supabase CLI.)

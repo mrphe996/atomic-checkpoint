@@ -25,6 +25,8 @@ Owner, 2 Jan 2027, 22:10: the AI of Camday uses Cloudflare too. Until then the f
 - Before another model takes its place: the same comparison again (a closed door on the trial Worker for one evening, commit 9175b853), then the one line in `model.js`.
 
 ## Checked live
+On production since 2 Jan 2027, 23:29, with the move of camday.academy to Cloudflare (functions `api` and `tutor` at eb9ccf8d, the same as on the trial site). Seen there: the model answers the database with its key, 404 without one, both functions refuse a visitor. No learner has used it on production yet.
+
 2 Jan 2027, 22:56, on the trial site with a signed-in test learner: a right step and a wrong one (in Vietnamese) to the Tutor, an explanation in other words and a wrong one, a written task of English 8, a turn of speaking with a mistake, a photo with a slip and a photo of 360 KB that was all right. All eight were answered by the model and judged rightly, the photos in under five seconds.
 
 ## Not done

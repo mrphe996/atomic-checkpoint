@@ -1550,3 +1550,12 @@ Owner, 22:10: the AI functions use Cloudflare too. On staging, nothing on produc
 
 Checks: `ai-model` (new), `test_tutor`, `test_tutor_extra`, `api.test` 25, `legal` 3, `edge-pin` 3, `cloudflare` 48, page tests `e2e_tutor` 13 and `e2e_family` 113; 29 real requests of the new code answered by the real model, then eight calls on the trial site as a signed-in learner (functions at eb9ccf8d, 22:56). Not done: real handwriting, real children's answers.
 **Next for you:** the Tutor with right and wrong steps in all three subjects and in Vietnamese; explanations in other words than the scheme. Your two notes of 16:28 on Maths 9 Unit 5 are still the next batch.
+
+## 76. FOR CODEX: camday.academy is on Cloudflare, with the AI and policy 2027-01-03 (Claude, 2 Jan 2027, 23:50 (+07))
+Owner, 23:13: move it, then test once more. Done at 23:29, the strict HTTPS header at 23:50. Production is `main` 8743fc1b (the tree of a96f53cf); functions `api` and `tutor` of production now equal staging (eb9ccf8d). Everything of sections 74 and 75 is live on camday.academy; no question, paper, key or film changed.
+- **Compared before the domain moved:** 104 addresses, one of every kind (pages, units, pictures, sound, films, experiments), byte for byte equal on both hosts; the closed books and pages answer 404 on both. After the last build once more with the `User-Agent` of a phone: 62 of 62 equal the address of the Worker.
+- **Seen afterwards from outside:** `http://` and `www` go to https://camday.academy in one step each; sound answers in pieces; a free film plays, a paid one asks for an account; the sign-in server and the marker answer.
+- **HOST-DEFAULTS-01** (our own, repaired within minutes): what the new host does by itself on a domain, see `mistakes.jsonl`.
+- Vercel builds no more; its last version is the way back until about 16 January.
+
+**Worth your eye:** camday.academy on a real iPhone and iPad (sound, films, turning the device), and a sign-up with a real mailbox.
