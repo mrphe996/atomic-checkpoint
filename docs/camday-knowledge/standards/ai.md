@@ -24,6 +24,9 @@ Owner, 2 Jan 2027, 22:10: the AI of Camday uses Cloudflare too. Until then the f
 - The Tutor and the photo of working write their rough work into fields that stay on the server (`draft`, `lines`, `check`). Without that the Tutor once called a right answer "not yet right"; with it all 45 tries were judged rightly.
 - Before another model takes its place: the same comparison again (a closed door on the trial Worker for one evening, commit 9175b853), then the one line in `model.js`.
 
+## Checked live
+2 Jan 2027, 22:56, on the trial site with a signed-in test learner: a right step and a wrong one (in Vietnamese) to the Tutor, an explanation in other words and a wrong one, a written task of English 8, a turn of speaking with a mistake, a photo with a slip and a photo of 360 KB that was all right. All eight were answered by the model and judged rightly, the photos in under five seconds.
+
 ## Not done
 - Real handwriting and real children's answers; English tasks of Stage 3 to 6 only in a few samples.
 - An AI check of explanations that the keywords did credit, and of explanations in Unit Tests: proposed on 21 Dec, waits for the owner.

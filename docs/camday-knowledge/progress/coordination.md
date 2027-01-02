@@ -1548,5 +1548,5 @@ Owner, 22:10: the AI functions use Cloudflare too. On staging, nothing on produc
 - **Policy 2027-01-03** (vi, en): Cloudflare instead of Vercel and Anthropic, Google for the mailbox; the question to parents in the sign-up and in Settings says the same.
 - **Mail** to @camday.academy goes through Cloudflare to the owner since 22:17.
 
-Checks: `ai-model` (new), `test_tutor`, `test_tutor_extra`, `api.test` 25, `legal` 3, `edge-pin` 3, `cloudflare` 48, page tests `e2e_tutor` 13 and `e2e_family` 113; 29 real requests of the new code answered by the real model. Not done: real handwriting, real children's answers.
+Checks: `ai-model` (new), `test_tutor`, `test_tutor_extra`, `api.test` 25, `legal` 3, `edge-pin` 3, `cloudflare` 48, page tests `e2e_tutor` 13 and `e2e_family` 113; 29 real requests of the new code answered by the real model, then eight calls on the trial site as a signed-in learner (functions at eb9ccf8d, 22:56). Not done: real handwriting, real children's answers.
 **Next for you:** the Tutor with right and wrong steps in all three subjects and in Vietnamese; explanations in other words than the scheme. Your two notes of 16:28 on Maths 9 Unit 5 are still the next batch.
