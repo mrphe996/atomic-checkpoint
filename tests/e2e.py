@@ -102,6 +102,10 @@ with sync_playwright() as p:
         g.evaluate("([a, b]) => { location.hash = a; setTimeout(() => { location.hash = b; }, 120); }", [first, then]); g.wait_for_timeout(2500)
         at = g.evaluate("[Core.STAGE, Core.UNO, location.hash, !!document.querySelector(location.hash[1] === 'u' ? '#unitBand' : '#stageBand'), +Core.secs()[0].id.split('.')[0]]"); seen.append([first, then, at, g.errs[:1]] if g.errs or at != want + [then, True, want[1]] else 'right'); c2.close()
     ok(seen == ['right'] * 3, f'1k4 Another page asked for while a course or a unit still loads: no error, the last page stands {seen}')
+    c2, g = newpage(b); g.goto(BASE + '#stage-7'); g.wait_for_selector('#stageNext'); g.route('**/content/stage17.json', lambda r: r.fulfill(status=503, body='{}')); g.evaluate("location.hash='#stage-17'"); g.wait_for_selector('#main .banner.adv')   # a course that the server does not give now (STAGE-RACE-03)
+    was = [g.evaluate('[Core.STAGE, Core.UNO]'), 'did not' in g.inner_text('#main') or 'went wrong' in g.inner_text('#main')]; g.unroute('**/content/stage17.json'); g.click('#main .banner.adv button'); g.wait_for_selector('#stageBand')
+    g.route('**/content/stage17-unit02.json', lambda r: r.fulfill(status=503, body='{}')); g.evaluate("location.hash='#u-2'"); g.wait_for_selector('.toast'); said = g.inner_text('.toast').strip()
+    ok(was == [[7, 3], True] and g.evaluate('[Core.STAGE, Core.UNO]') == [17, 3] and 'Could not open that unit' in said, f'1k5 A course or a unit that does not come: the page says so, what was open stays open, "Try again" opens it {was} {said[:40]}'); c2.close()
     go(pg, 'test'); pg.wait_for_timeout(300)
     if pg.query_selector('#leaveAnyway'): pg.click('#leaveAnyway'); pg.wait_for_timeout(600)   # the practice room asks before leaving an unfinished round
     ok(pg.query_selector('#guestWall') is not None, '1l Unit Test asks a guest to sign up')

@@ -2457,10 +2457,11 @@
     const m = $main();
     if (g !== Core.STAGE && Core.stageLocked(g)) { stageSoon(g); return; }
     if (g !== Core.STAGE && isGuest()) {   // a visitor browses any course freely: its Unit 3 stands first, the rest shows locked
-      try { await Loading.overlay(`Opening Cambridge ${Core.stageLabel(g)}`, Core.switchStage(g)); C = Core.C; st = Core.cur(); Core.setGuestSec(TestRules.GUEST_UNITS[0] + '.1'); return render(); } catch (e) { }
+      await Loading.overlay(`Opening Cambridge ${Core.stageLabel(g)}`, Core.switchStage(g)); C = Core.C; st = Core.cur(); Core.setGuestSec(TestRules.GUEST_UNITS[0] + '.1'); return render();   // it does not come: render() says so, with "Try again"
     }
     if (g !== Core.STAGE && (Core.enrolled(g) || Core.S.tester)) {   // an enrolled stage (or any stage for a tester account): open it
-      try { const r = await fetch(`content/stage${g}.json`); if (r.ok && (await r.json()).units.some(u => u.ready)) { await Loading.overlay(`Opening Cambridge ${Core.stageLabel(g)}`, Core.switchStage(g)); C = Core.C; st = Core.cur(); return render(); } } catch (e) { }
+      const r = await fetch(`content/stage${g}.json`); if (!r.ok) throw new Error('content');
+      if ((await r.json()).units.some(u => u.ready)) { await Loading.overlay(`Opening Cambridge ${Core.stageLabel(g)}`, Core.switchStage(g)); C = Core.C; st = Core.cur(); return render(); }
     }
     if (g !== Core.STAGE) {
       pageHero(`Cambridge ${Core.stageName(g)}`, Core.enrolled(g) ? `You are enrolled in Cambridge ${Core.stageName(g)}.` : `Cambridge ${Core.stageName(g)} is a separate course.`);
@@ -4489,7 +4490,7 @@
   /* ---------- the introduction page for visitors: web/home.js ---------- */
   // a visitor opens the chosen course at one lesson: its film or its practice; the menu shows what is locked
   async function openPreview(g, n, room) {
-    try { if (g !== Core.STAGE) await Loading.overlay(`Opening Cambridge ${Core.stageLabel(g)}`, Core.switchStage(g)); if (room === 'xp') await Core.switchUnit(parseInt(n)); C = Core.C; } catch (x) { toast('This course is coming soon.'); return; }
+    try { if (g !== Core.STAGE) await Loading.overlay(`Opening Cambridge ${Core.stageLabel(g)}`, Core.switchStage(g)); if (room === 'xp') await Core.switchUnit(parseInt(n)); C = Core.C; } catch (x) { toast(errText(x)); return; }
     startGuest(n, room);
   }
   const lpMd = t => String(t || '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
@@ -5100,7 +5101,7 @@
     if (Core.moving) { await Core.settled(); if (seq !== renderSeq) return; }
     // the unit is part of the address: u-4, v-4-1, ex-4-2, ws-4-3
     const um = r.match(/^u-(\d+)$/) || r.match(/^(?:v|ex|ws|lab|gm|isle)-(\d+)-\d+$/);
-    if (um && Number(um[1]) !== Core.UNO) { if (!Core.unitReady(Number(um[1]))) { location.replace('#home'); return; } try { await Core.switchUnit(Number(um[1])); } catch (e) { if (seq === renderSeq) location.replace('#home'); return; } if (seq !== renderSeq) return; }
+    if (um && Number(um[1]) !== Core.UNO) { if (!Core.unitReady(Number(um[1]))) { location.replace('#home'); return; } try { await Core.switchUnit(Number(um[1])); } catch (e) { if (seq === renderSeq) { toast('Could not open that unit.'); location.replace('#home'); } return; } if (seq !== renderSeq) return; }
     C = Core.C; st = Core.cur(); if (/^u-\d+$/.test(r)) r = 'unit';
     if (journeyDue(r)) { location.replace('#stage-' + Core.STAGE); return; }   // a finished lesson or Unit Test: the map shows it first
     document.body.classList.toggle('young', !!(C && C.unit && C.unit.young));
@@ -5152,7 +5153,7 @@
       else if (pm && st) { if (isGuest() && pm[1] !== 'stage') m.append(guestWall('Sign up free to continue')); else if (pm[1] === 'stage') await viewStage(+pm[2]); else if (pm[1] === 'checkout') await viewCheckout(+pm[2]); else if (pm[1] === 'fx') await viewFinalExam(pm[2]); else await viewFinalResult(pm[2]); }
       else if (st && isGuest() && GUEST_WALL[r]) m.append(guestWall(GUEST_WALL[r]));
       else if (st && LEARNER[r]) await LEARNER[r](); else if (ACCOUNT[r]) await ACCOUNT[r](); else if (PUBLIC[r]) await PUBLIC[r](); else viewNowhere();
-    } catch (e) { console.error(e); if (seq === renderSeq) m.append(el('div', { class: 'banner adv', role: 'alert' }, 'Something went wrong loading this page. ', el('button', { class: 'btn small', type: 'button', onclick: () => render() }, 'Try again'))); }
+    } catch (e) { if (e.name !== 'AbortError') console.error(e); if (seq === renderSeq) m.append(el('div', { class: 'banner adv', role: 'alert' }, 'Something went wrong loading this page. ', el('button', { class: 'btn small', type: 'button', onclick: () => render() }, 'Try again'))); }
     clearTimeout(skT); mo.disconnect(); if (skel) { skel.remove(); skel = null; }
     if (seq !== renderSeq) return;
     if (st && !isGuest() && (/^stage-\d+$/.test(r) || ['home', 'bank', 'tests', 'final', 'profile', 'board'].includes(r)) && !document.getElementById('stageSwitch') && !m.querySelector('.lockcard#stageSoon,#childGate,#sixteen,#familyConfirm')) m.prepend(stageSwitcher());
