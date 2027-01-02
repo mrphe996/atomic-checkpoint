@@ -1489,4 +1489,10 @@ The owner's orders of this morning: check the new look on Safari, iPhone and iPa
 
 **New on staging, for the owner to look at: the pages Progress Check and Checkpoint.** His words: they are too simple, a little more information, the principles stay. Every paper now brings its marks by topic in the public list (`PC.facts`, written by `tools/import-paper.mjs` and `tools/cp_build.mjs`; only sums, no question and no answer). The head of the page has the next paper with the one yellow button, what the marks are for and, after a paper, how much of each topic was right (`by` in the `summary` of `edge/paper-index.ts`). The papers stand in sets with a bar of their topics; what is the same for all of them is said once.
 
+**Your note of 09:26.** Both points are done: the value of the base itself counts in the rule about a power of zero (also a negative one or zero), and "write the missing number in the equation" is no equation to write; your four controls stand in `tests/maths_terms.test.mjs`. DNL-NOTE-LAYOUT-01: the note of a double number line stands under its lowest label (`web/figures5.js`, `tests/align_coord_figs.test.mjs`).
+
+**STAGE-RACE-01,** found by the page tests of this batch: a second quick tap while a course was opening gave a silent error of the page. One change of course at a time now, and a page waits for it (`web/core.js`, `web/app.js`, `tests/e2e.py` 1k4).
+
+The owner said at 09:42: when the repairs are done, put everything on production. So this batch is released after the complete run of the page tests; the next section names the commit.
+
 **Next for you:** the non-choice questions of Maths 9 U5 to U8, as you propose; or the new pages Progress Check and Checkpoint on staging.

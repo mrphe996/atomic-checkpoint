@@ -37,6 +37,9 @@ for (const [x, y] of [[[-5, 5], [-5, 5]], [[-1, 7], [-4, 9]], [[0, 16], [0, 5]],
   const P = svg.match(/<polygon points="([^"]+)"/)[1].split(' ').map(q => q.split(',').map(Number)), a = Math.abs(P[1][0] - P[0][0]), h = Math.abs(P[2][1] - P[1][1]); if (Math.abs(a / h - 1) > .02) bad.push(`a square on x ${x}, y ${y} is drawn ${a.toFixed(0)} by ${h.toFixed(0)}`); }
 // The letter of a corner whose side goes on past it stands beside that line, not on it
 { const g = w.AtomicFig.get('shape', { pts: [[0, 0], [6, 0], [2.56, 4.1]], v: ['B', 'C', 'A'], ext: { side: [0, 1], v: 'D', ang: '?' } }).svg, y = t => +g.match(new RegExp(`y="([-\\d.]+)"[^>]*>${t}</text>`))[1]; if (Math.abs(y('C') - y('D')) < 14) bad.push(`C stands ${Math.abs(y('C') - y('D')).toFixed(1)} from the line to D`); }
+// The note of a double number line stands under its lowest label, also when two labels are close and one of them goes a line down (DNL-NOTE-LAYOUT-01)
+for (const near of [5.3, 9]) { const g = w.AtomicFig.get('dnl', { max: 10, top: [[0, '0'], [5, '5 minutes']], bot: [[0, '0'], [5, '4 km'], [near, '? km']], note: 'not drawn to scale' }).svg, y = t => +g.match(new RegExp(`y="([-\\d.]+)"[^>]*>${t}</text>`))[1], low = Math.max(y('4 km'), y('\\? km'));
+  if (y('not drawn to scale') - low < 24 || +/viewBox="0 0 480 (\d+)"/.exec(g)[1] < y('not drawn to scale') + 12) bad.push(`dnl: the note stands ${y('not drawn to scale') - low} under the lowest label`); }
 const self = bad.filter(b => b.startsWith('self')).length, real = bad.filter(b => !b.startsWith('self'));
 real.forEach(b => console.log('✗', b));
 console.log(`Maths 7–9 figures: ${real.length} problems, self-check ${self === 3 ? 'ok' : 'FAILED'}`);

@@ -198,7 +198,6 @@ You still have {} flagged questions and {} unanswered, with {t} left. Submit now
 This paper is already running – carry on where you stopped. The clock has not stopped. ⇒ Đề này đang làm dở. Bạn làm tiếp từ chỗ đã dừng; đồng hồ vẫn chạy.
 The Unit Test opens when you have {t} and finished all {} {t} questions in this unit. ⇒ Bài kiểm tra Unit mở khi bạn học xong mọi bài và làm xong {1} câu cần làm của unit này.
 Every Unit Test is timed ({} minutes, pass above 70%). ⇒ Mọi bài kiểm tra Unit đều tính giờ ({} phút, đạt trên 70%).
-They open with a plan. ⇒ Các bài này mở khi có gói học.
 Those of Units 1 and 3 are open, the others open with a plan. ⇒ Bài của Unit 1 và 3 đang mở, các bài khác mở khi có gói học.
 Review first · {} question ⇒ Ôn lại trước · {} câu
 Review first · {} questions ⇒ Ôn lại trước · {} câu

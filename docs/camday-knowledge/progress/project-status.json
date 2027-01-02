@@ -264,7 +264,7 @@
   },
   "maths2Jan2027": {
    "updated": "2027-01-02",
-   "status": "ON PRODUCTION since 2 Jan 2027 08:52 (+07), main 43dcfe24 (tree of 26e6de3c); 12 more questions of Maths 8 and 9 on staging since (section 70)",
+   "status": "ON PRODUCTION since 2 Jan 2027 08:52 (+07), main 43dcfe24 (tree of 26e6de3c); 13 more questions of Maths 8 and 9 on staging since (section 70)",
    "what": "section 69: 24 Unit Test questions and 5 Practice questions of Maths 4 and 6 to 9",
    "tests": "maths_terms.test.mjs",
    "release": "the whole answer pack of staging, then the page"

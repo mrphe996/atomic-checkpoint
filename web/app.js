@@ -5097,6 +5097,7 @@
     if (r === 'unit3') { location.replace('#u-3'); return; }
     if (/^cp[xr]-/.test(r)) { location.replace('#checkpoint'); return; }   // links into the Checkpoint exam room of before 28 Dec 2026
     { const pm = r.match(/^plans(?:-([1-4]))?$/); if (pm) { UI.wizStep = Number(pm[1] || 1); r = 'plans'; } }   // the plans page in steps
+    if (Core.moving) { await Core.moving.catch(() => { }); if (seq !== renderSeq) return; }
     // the unit is part of the address: u-4, v-4-1, ex-4-2, ws-4-3
     const um = r.match(/^u-(\d+)$/) || r.match(/^(?:v|ex|ws|lab|gm|isle)-(\d+)-\d+$/);
     if (um && Number(um[1]) !== Core.UNO) { if (!Core.unitReady(Number(um[1]))) { location.replace('#home'); return; } try { await Core.switchUnit(Number(um[1])); } catch (e) { location.replace('#home'); return; } if (seq !== renderSeq) return; }
@@ -5122,6 +5123,7 @@
     if (plainStudent && Core.myCourses().length && !Core.enrolled(Core.STAGE) && !Core.mayTry(Core.STAGE)) { await Core.ensureOwnStage(); C = Core.C; st = Core.cur(); }
     if (plainStudent && r === 'home' || st && isGuest() && /^(home|stage-\d+)$/.test(r)) { await Core.freeStart(); C = Core.C; st = Core.cur(); }   // the first page of a visitor or of a learner without a plan never starts at a closed unit
     if (isGuest() && /^(v|ex)-/.test(r) && Core.canOpen(secFromRoute(r))) Core.setGuestSec(secFromRoute(r));   // the lesson a visitor is at: the course page and the next step start there
+    if (seq !== renderSeq) return;   // another page was asked for while this one waited (STAGE-RACE-01)
     document.querySelectorAll('.modal-bg').forEach(x => x.remove());   // a dialog never outlives its page
     shell({ toc: TOC_ROUTES(r) }); const m = $main();
     // a placeholder in the shape of the page if it takes a moment (removed as soon as real content arrives)

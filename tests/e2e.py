@@ -1,6 +1,6 @@
 """End-to-end checks of the demo build (browser only, localStorage backend).
 Run: python3 /home/claude/web/test/rangeserver.py web &  then  python3 tests/e2e.py"""
-import json, os, re, sys
+import json, os, re, sys, time
 from playwright.sync_api import sync_playwright
 from family_help import AGE, Y, account, child_yes, permissions, sign_up
 from _nostory import testkeys
@@ -96,6 +96,9 @@ with sync_playwright() as p:
     ok([first, on, h(g), g.inner_text('#unitExp .btn').strip(), g.locator('.u4tile [aria-label="With a free account"]').count()] == ['Watch 3.1', 'Open Unit 3', '#u-3', 'Open the experiment', 4], f'1k2 A course page starts a visitor at 3.1, a closed unit leads to Unit 3, its experiment is open and the worksheets name the free account {[first, on]}')
     go(g, 'tests'); g.wait_for_selector('#testsTable .trow'); rows = [x.strip() for x in g.locator('#testsTable .status').all_inner_texts()]
     ok(rows[:4] == ['With a free account', 'With a plan', 'With a free account', 'With a plan'] and 'Units 1 and 3 open with a free account' in g.inner_text('#main'), f'1k3 Tests & exams tells a visitor what opens each test {rows[:4]}'); c2.close()
+    c2, g = newpage(b); g.route('**/content/stage17.json', lambda r: (time.sleep(.6), r.continue_())); g.goto(BASE + '#stage-7'); g.wait_for_selector('#stageNext')   # the list of units of the next course comes late, and the visitor goes on at once (STAGE-RACE-01)
+    g.evaluate("() => { location.hash = '#stage-17'; setTimeout(() => { location.hash = '#u-3'; }, 120); }"); g.wait_for_timeout(2500); at = g.evaluate("[Core.STAGE, Core.UNO, location.hash, !!document.querySelector('#unitBand')]")
+    ok(not g.errs and at == [17, 3, '#u-3', True], f'1k4 Another page asked for while a course still loads: no error, the last page stands {at} {g.errs[:1]}'); c2.close()
     go(pg, 'test'); pg.wait_for_timeout(300)
     if pg.query_selector('#leaveAnyway'): pg.click('#leaveAnyway'); pg.wait_for_timeout(600)   # the practice room asks before leaving an unfinished round
     ok(pg.query_selector('#guestWall') is not None, '1l Unit Test asks a guest to sign up')
