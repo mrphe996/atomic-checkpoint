@@ -81,15 +81,15 @@
   // admin changes (edited or withdrawn questions) are applied to the built content as it loads
   function applyRows(pack, rows) { try { if (!rows || !rows.length) return pack; const ov = {}; rows.forEach(r => { ov[r.question_id] = { hidden: r.hidden, patch: r.patch }; }); return GradeCore.applyOverrides(pack, ov); } catch (e) { return pack; } }
   async function withOv(unit, pack) { try { return applyRows(pack, await Backend.contentOverrides(unit)); } catch (e) { return pack; } }
-  const dropCache = () => move(async () => { for (const k of Object.keys(CACHE)) delete CACHE[k]; FINAL = null; if (UNO) { try { await loadUnit(UNO); } catch (e) { } } });
+  const dropCache = () => move(async () => { for (const k of Object.keys(CACHE)) delete CACHE[k]; FINAL = null; try { await orStop(fetchUnit(UNO)); refreshView(); } catch (e) { } });
   const cached = n => CACHE[n] || null;
   let FINAL = null;
   async function loadFinal() { const g = STAGE; if (FINAL) return FINAL; const r = await fetch(`content/stage${g}-final.json`), F = r.ok ? await withOv(`stage${g}-final`, await r.json()) : null; if (g === STAGE) FINAL = F; return F; }
   const unitReady = n => !!((INDEX && INDEX.units.find(u => u.n === n)) || {}).ready;
   // one change of unit or course at a time: an older answer of the net that comes late is never put over what was asked for since, and no page is drawn in the middle of a change (STAGE-RACE-01, STAGE-RACE-02)
   let moving = null, stop = () => { };
-  const orStop = p => Promise.race([p, new Promise((_, no) => { stop = () => no(Object.assign(new Error('another page was asked for'), { name: 'AbortError' })); })]);   // a change whose files do not come is given up when something else is asked for
-  const settled = async () => { while (moving) { const t = setTimeout(() => stop(), 2000); await moving.catch(() => { }); clearTimeout(t); } };
+  const orStop = p => Promise.race([p, new Promise((_, no) => { stop = () => no(Object.assign(new Error('another page was asked for'), { name: 'AbortError' })); })]);   // a change whose files or records do not come is given up when something else is asked for: after eight seconds, a slow net needs four or five. The next try asks for the files anew
+  const settled = async () => { while (moving) { const t = setTimeout(() => { for (const k of Object.keys(PENDING)) delete PENDING[k]; stop(); }, 8000); await moving.catch(() => { }); clearTimeout(t); } };
   async function move(change) { while (moving) await settled(); const p = moving = change(); try { return await p; } finally { moving = null; } }
   const switchUnit = n => move(() => openUnit(n)), switchStage = g => move(() => openStage(g));
   // open another unit: every unit is open at any time (no need to finish the one before)
@@ -127,7 +127,7 @@
     const own = S.learners.find(l => l.user_id === S.me.user.id) || S.learners[0];
     let wantL = null; try { wantL = sessionStorage.getItem('atomic.learner'); } catch (e) { }
     const pick = (wantL && S.learners.find(l => l.id === wantL)) || own;
-    if (pick) { await selectLearner(pick.id); if (pick.consent_status !== 'pending') await adoptGuest(); await ensureOwnStage(true); }   // waiting for the child's yes: a visitor's work stays in the browser until then
+    if (pick) { await move(() => selectLearner(pick.id)); if (pick.consent_status !== 'pending') await adoptGuest(); await ensureOwnStage(true); }   // waiting for the child's yes: a visitor's work stays in the browser until then
     return S;
   }
 
@@ -144,20 +144,24 @@
     S.states[unit] = strip(st); lastXp = xpNow();
     return st;
   }
-  // after sign-up / sign-in: bring the guest's work into the new account (only if the account has nothing yet)
+  // after sign-up / sign-in: bring the guest's work into the account where it has nothing yet: the unit that is open, and for a new account every unit the visitor worked in
   async function adoptGuest() {
     if (!guestSaved()) return false; const st = cur(); if (!st) return false;
-    let g = null; try { g = JSON.parse(localStorage.getItem(gkey(st.unit))); } catch (e) { }
-    const empty = !Object.keys(st.items || {}).length && !Object.values(st.video || {}).some(v => v && (v.completed || v.pos > 1 || Object.keys(v.stops || {}).length));
-    if (g && empty) { for (const k of ['video', 'items', 'stopsWrong', 'ws', 'days', 'marks']) if (g[k]) st[k] = g[k]; works.set(st, null); flush(); }
-    try { localStorage.removeItem(gkey(st.unit)); } catch (e) { }
-    return !!(g && empty);
+    const has = x => !!x && (Object.keys(x.items || {}).length > 0 || Object.values(x.video || {}).some(v => v && (v.completed || v.pos > 1 || Object.keys(v.stops || {}).length)));
+    const fresh0 = !Object.entries(S.states).some(([k, x]) => /-unit\d+$/.test(k) && has(x)), all = Object.keys(localStorage).filter(k => k.startsWith('atomic.guest.v1')); let any = false;
+    for (const key of fresh0 ? all : [gkey(st.unit)]) { const of = f => Number((key.match(f) || [])[1]), unit = unitId(of(/\.u(\d+)$/) || 3, of(/\.s(\d+)/) || 7);
+      let g = null; try { g = JSON.parse(localStorage.getItem(key)); } catch (e) { }
+      const to = unit === st.unit ? st : Object.assign(fresh(st.learner), S.states[unit], { id: st.id, unit, ts: Date.now() });
+      if (has(g) && !has(to)) { for (const k of ['video', 'items', 'stopsWrong', 'ws', 'days', 'marks']) if (g[k]) to[k] = g[k]; S.states[unit] = strip(to); works.set(to, null); any = true; }
+      try { localStorage.removeItem(key); } catch (e) { } }
+    flush(); return any;
   }
   // what the family allowed (newest row first); no row = no. Visitors have nobody to ask, so nothing optional is on for them
   const may = kind => { if (S.guest) return false; const r = (S.choices || []).find(x => x.kind === kind); return !!(r && r.given); };
   const refreshChoices = async () => { S.choices = await Backend.choices(S.current); return S.choices; };
   const strip = st => { const c = {}; for (const k of Object.keys(st)) if (!META.includes(k)) c[k] = st[k]; c.test = { drafts: (st.test || {}).drafts || {} }; return c; };
-  async function selectLearner(id) { if (!S.learners.some(x => x.id === id)) return null; works.delete(cur()); return (await readLearner(id))(); }
+  async function selectLearner(id) { if (!S.learners.some(x => x.id === id)) return null; works.clear(); return (await readLearner(id))(); }
+  const loose = () => Object.fromEntries(Object.entries(S.states).filter(([k]) => !/-unit\d+$/.test(k)).map(([k, v]) => [k, JSON.stringify(v)])); let placed = {};   // what belongs to no unit (word book, review cards, plan, games), and how it was when it was last put in place
   // everything of a learner for one unit; what comes back puts it in place
   async function readLearner(id, g = STAGE, n = UNO) {
     const l = S.learners.find(x => x.id === id), unit = unitId(n, g); if (!l) throw new Error('learner');
@@ -179,10 +183,12 @@
       st.results = results;
       st.days = Array.from(new Set([...(st.days || []), ...(days || [])]));   // the streak counts every unit
       st.cert = cert;
-      S.states = states || {}; for (const x of mine) S.states[x.unit] = newer(x, S.states[x.unit]);
+      const old = S.states, now = S.current === id ? loose() : {}; S.states = states || {}; for (const x of mine) S.states[x.unit] = newer(x, S.states[x.unit]);
+      for (const k of Object.keys(now)) if (now[k] !== placed[k]) S.states[k] = old[k];   // the same for a word or a card kept since then
+      placed = loose();
       S.enrolments = enrol || []; S.tester = !!tester; S.choices = choices || [];
       S.multiStage = !!(Backend.isMultiStage && Backend.isMultiStage(id));   // preview only (automated tests)
-      if (own) { works.set(st, works.get(own) === true || null); works.delete(own); }
+      if (own) { works.delete(own); works.set(st, newer(own, saved) === saved || null); }   // ours is the newer one: it goes out (again), whatever became of its last save
       S.profiles = { [id]: st }; S.current = id; S.states[unit] = strip(st); lastXp = xpNow();
       refreshView();   // free plan: hide what the learner has not bought
       try { sessionStorage.setItem('atomic.learner', id); } catch (e) { }
@@ -199,7 +205,7 @@
   const dayLog = st => { const L = st.log = st.log || {}, d = today(); if (!L[d]) { Object.keys(L).sort().slice(0, -20).forEach(k => delete L[k]); L[d] = [0, 0]; } return L[d]; };
   function persist() {
     const st = cur(); if (!st) return;
-    st.ts = Date.now(); const d = today(); st.days = st.days || []; if (!st.days.includes(d)) st.days.push(d);
+    st.ts = Math.max(Date.now(), (st.ts || 0) + 1); const d = today(); st.days = st.days || []; if (!st.days.includes(d)) st.days.push(d);
     S.states[st.unit] = strip(st);
     const x = xpNow(); if (lastXp != null && x > lastXp) { dayLog(st)[0] += x - lastXp; const L0 = TestRules.levelOf(lastXp), L1 = TestRules.levelOf(x); try { window.dispatchEvent(new CustomEvent('atomic:xp', { detail: { gain: x - lastXp, xp: x, level: L1, levelUp: L1 > L0 } })); } catch (e) { } }
     lastXp = x;
@@ -226,7 +232,8 @@
     return saving = Promise.all(out.map(st => {
       if (st.id === 'guest') { works.delete(st); try { localStorage.setItem(gkey(st.unit), JSON.stringify(strip(st))); } catch (e) { } return null; }
       const save = {}, end = taken => { if (works.get(st) === save) works.set(st, taken || null); }; works.set(st, save);   // end: it may have changed again meanwhile
-      return Backend.saveProgress(st.id, st.unit, strip(st)).then(() => end(true), () => end(false)); }));   // attempts live on the server
+      const put = () => Backend.saveProgress(st.id, st.unit, strip(st));   // attempts live on the server
+      return (st === cur() ? put() : Backend.loadProgress(st.id, st.unit).then(s => (s && s.ts > st.ts ? null : put()))).then(() => end(true), () => end(false)); }));   // a unit that is not open any more: another tab may have gone on with it
   }
   window.addEventListener('pagehide', flush); document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });   // phones often never fire pagehide
 
@@ -386,7 +393,7 @@
   async function startClock(unit, form, T = unit === UNIT() && C.tests || {}) {   // T: the papers as the page holds them
     const was = unit === UNIT() && cur().test.drafts[form], now = was && (((await Backend.loadProgress(cur().id, unit).catch(() => null) || {}).test || {}).drafts || {})[form];
     if (now && (!was.deadline || now.ts > was.ts)) Object.assign(was, now);   // another tab has written answers since this one was loaded: they go on, not the older copy (TAB-OLD-01)
-    works.set(cur(), null); await flush();   // the server looks at the saved work before it starts the clock: what this page shows, not an older copy another tab has saved (the hand-in sends it too)
+    if (cur()) works.set(cur(), null); await flush();   // the server looks at the saved work before it starts the clock: what this page shows, not an older copy another tab has saved (the hand-in sends it too)
     // the server marks the questions it gives out at the start. A page with other ones (open while they changed, or loaded again since) takes the server's; then the clock starts, or goes on (AB-LIVE-SITTING-02)
     let r; for (let n = 0; !r; n++) try { r = await Backend.startTest({ learnerId: cur().id, unit, form, rev: T[form] ? TestRules.paperRev(T[form]) : undefined }); } catch (x) { if (!x.paper || n > 1) throw x; T[form] = x.paper; }   // twice: during a change two servers may hold different questions
     const skew = r.now ? Date.now() - Date.parse(r.now) : 0;   // the device clock may differ from the server's

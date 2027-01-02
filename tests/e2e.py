@@ -106,6 +106,9 @@ with sync_playwright() as p:
     was = [g.evaluate('[Core.STAGE, Core.UNO]'), 'did not' in g.inner_text('#main') or 'went wrong' in g.inner_text('#main')]; g.unroute('**/content/stage17.json'); g.click('#main .banner.adv button'); g.wait_for_selector('#stageBand')
     g.route('**/content/stage17-unit02.json', lambda r: r.fulfill(status=503, body='{}')); g.evaluate("location.hash='#u-2'"); g.wait_for_selector('.toast'); said = g.inner_text('.toast').strip()
     ok(was == [[7, 3], True] and g.evaluate('[Core.STAGE, Core.UNO]') == [17, 3] and 'Could not open that unit' in said, f'1k5 A course or a unit that does not come: the page says so, what was open stays open, "Try again" opens it {was} {said[:40]}'); c2.close()
+    c2, g = newpage(b); g.goto(BASE + '#stage-7'); g.wait_for_selector('#stageNext'); g.route('**/content/stage7-unit02.json', lambda r: None); g.evaluate("location.hash = '#u-2'"); g.wait_for_timeout(300)   # a file that never comes, and another unit from a menu
+    g.evaluate("window.said = []; new MutationObserver(() => document.querySelectorAll('.toast').forEach(x => said.push(x.textContent))).observe(document.body, { childList: true, subtree: true }); Core.switchUnit(1).then(() => { location.hash = '#u-1'; })"); g.wait_for_function("location.hash === '#u-1' && document.querySelector('#unitBand')", timeout=15000); g.wait_for_timeout(500)
+    ok(g.evaluate("[Core.STAGE, Core.UNO, location.hash, said.length]") == [7, 1, '#u-1', 0] and not g.errs, f"1k6 A unit that never comes is given up when another one is chosen: that one opens, without a message {g.evaluate('said')} {g.errs[:1]}"); g.unroute_all(behavior='ignoreErrors'); c2.close()
     go(pg, 'test'); pg.wait_for_timeout(300)
     if pg.query_selector('#leaveAnyway'): pg.click('#leaveAnyway'); pg.wait_for_timeout(600)   # the practice room asks before leaving an unfinished round
     ok(pg.query_selector('#guestWall') is not None, '1l Unit Test asks a guest to sign up')

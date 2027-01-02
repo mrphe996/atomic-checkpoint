@@ -5101,7 +5101,7 @@
     if (Core.moving) { await Core.settled(); if (seq !== renderSeq) return; }
     // the unit is part of the address: u-4, v-4-1, ex-4-2, ws-4-3
     const um = r.match(/^u-(\d+)$/) || r.match(/^(?:v|ex|ws|lab|gm|isle)-(\d+)-\d+$/);
-    if (um && Number(um[1]) !== Core.UNO) { if (!Core.unitReady(Number(um[1]))) { location.replace('#home'); return; } try { await Core.switchUnit(Number(um[1])); } catch (e) { if (seq === renderSeq) { toast('Could not open that unit.'); location.replace('#home'); } return; } if (seq !== renderSeq) return; }
+    if (um && Number(um[1]) !== Core.UNO) { if (!Core.unitReady(Number(um[1]))) { location.replace('#home'); return; } try { await Core.switchUnit(Number(um[1])); } catch (e) { if (seq === renderSeq && e.name !== 'AbortError') { toast('Could not open that unit.'); location.replace('#home'); } return; } if (seq !== renderSeq) return; }   // AbortError: given up, because another unit was asked for; that one draws itself
     C = Core.C; st = Core.cur(); if (/^u-\d+$/.test(r)) r = 'unit';
     if (journeyDue(r)) { location.replace('#stage-' + Core.STAGE); return; }   // a finished lesson or Unit Test: the map shows it first
     document.body.classList.toggle('young', !!(C && C.unit && C.unit.young));

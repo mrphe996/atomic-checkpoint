@@ -109,7 +109,7 @@ async def play(pg, touch, mode, k):
         # keys only
         if s['label'] == 'daisy' and await pg.evaluate("document.activeElement.getAttribute('aria-label')") == 'daisy': await KEY.press('Enter'); continue
         if s['label'].endswith(' moth'): await pg.wait_for_timeout(200); continue   # the goals are reached without a catch
-        if not await tab_to("() => __t"): return f"Tab never gets to the {s['label']}: {say(s)}"
+        if not await tab_to("() => __t.getAttribute('aria-label') === 'daisy' ? document.querySelector('.xp [aria-label=daisy][tabindex=\"0\"]') : __t"): return f"Tab never gets to the {s['label']}: {say(s)}"   # one daisy of the frame is in the way of Tab, and another may lie on top of it
         if 'every time it pulses' in s['say']: await pulse(lambda: KEY.press('Enter')); continue
         pos = "() => (__want.getAttribute('transform').match(/-?[\\d.]+/g) || []).slice(0, 2).map(Number)"
         if s['role'] == 'slider':
