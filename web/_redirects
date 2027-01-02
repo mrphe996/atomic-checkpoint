@@ -1,0 +1,4 @@
+# The same as "redirects" in vercel.json: the old stage pages go to their subject
+/science/stage-* /science/ 301
+/maths/stage-* /maths/ 301
+/english/stage-* /english/ 301

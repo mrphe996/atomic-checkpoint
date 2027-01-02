@@ -1,0 +1,8 @@
+# Never online on Cloudflare: the books, reading packs and experiment media that families pay for. Only the private store gives them (supabase/functions/media).
+# A second lock beside tools/strip-private.mjs; the three index files stay public. tests/cloudflare.test.mjs compares it with tools/private-files.txt
+/media/books/**
+!/media/books/index.json
+/media/read/**
+!/media/read/index.json
+/media/xp/**
+!/media/xp/print.json

@@ -1,0 +1,9 @@
+{
+  // The site on Cloudflare (CF-MOVE-01): files only, made by `npm run build` in web/. camday = branch main, camday-staging = branch staging (`npx wrangler deploy --env staging`).
+  // Headers: web/_headers. Old addresses: web/_redirects. What never goes online: web/.assetsignore. Settings of both sites: tools/host.mjs
+  "name": "camday",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "web", "binding": "ASSETS", "run_worker_first": ["/media/*.mp3", "/media/*.mp4"] },
+  "env": { "staging": { "name": "camday-staging" } }
+}
