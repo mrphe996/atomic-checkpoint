@@ -92,6 +92,10 @@ with sync_playwright() as p:
     ok(pg.evaluate('Core.streak(Core.cur())') == 1, '1i Guest activity starts a 1-day streak')
     ok(pg.evaluate("!!localStorage.getItem('atomic.guest.v1')"), '1j Guest progress is kept in this browser')
     lk = pg.evaluate("[Core.secLock(Core.cur(), Core.sec('3.2')), Core.canOpen('3.4'), Core.canOpen('4.1')]"); ok(lk == [None, True, False], f'1k Every topic of Unit 3 is open to a guest, a topic of Unit 4 is not {lk}')
+    c2, g = newpage(b); g.goto(BASE + '#stage-7'); g.wait_for_selector('#stageNext'); first = g.inner_text('#stageNext').strip(); go(g, 'u-1'); g.wait_for_selector('#unitNext'); on = g.inner_text('#unitNext').strip(); g.click('#unitNext'); g.wait_for_selector('#unitExp')   # a visitor who did not come by the home page (GUEST-UNIT-02)
+    ok([first, on, h(g), g.inner_text('#unitExp .btn').strip(), g.locator('.u4tile [aria-label="With a free account"]').count()] == ['Watch 3.1', 'Open Unit 3', '#u-3', 'Open the experiment', 4], f'1k2 A course page starts a visitor at 3.1, a closed unit leads to Unit 3, its experiment is open and the worksheets name the free account {[first, on]}')
+    go(g, 'tests'); g.wait_for_selector('#testsTable .trow'); rows = [x.strip() for x in g.locator('#testsTable .status').all_inner_texts()]
+    ok(rows[:4] == ['With a free account', 'With a plan', 'With a free account', 'With a plan'] and 'Units 1 and 3 open with a free account' in g.inner_text('#main'), f'1k3 Tests & exams tells a visitor what opens each test {rows[:4]}'); c2.close()
     go(pg, 'test'); pg.wait_for_timeout(300)
     if pg.query_selector('#leaveAnyway'): pg.click('#leaveAnyway'); pg.wait_for_timeout(600)   # the practice room asks before leaving an unfinished round
     ok(pg.query_selector('#guestWall') is not None, '1l Unit Test asks a guest to sign up')

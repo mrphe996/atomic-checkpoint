@@ -350,7 +350,8 @@
       let end = -99, far = false; ls.forEach(([v, t]) => { const hw = String(t).length * 4.6; far = sx(v) - hw < end + 5 && !far; if (!far) end = sx(v) + hw;
         s += `<line x1="${sx(v)}" y1="${y - 9 - (!k && far ? 20 : 0)}" x2="${sx(v)}" y2="${y + 9 + (k && far ? 20 : 0)}" stroke="${INK}" stroke-width="2"/>` + T(sx(v), (k ? y + 26 : y - 22) + (far ? (k ? 20 : -20) : 0), t, { size: 15, bold: true, fill: t === '?' ? '#D62F4B' : INK }); }); });
     (o.names || []).forEach((n, k) => { s += T(x0 - 14, k ? yb : yt, n, { size: 13, anchor: 'end', fill: '#6B7A90' }); });
-    return { svg: W(s).replace('viewBox="0 0 480 320"', 'viewBox="0 0 480 212"'), a: {} };
+    if (o.note) s += T((x0 + x1) / 2, 206, o.note, { size: 13, fill: '#6B7A90' });   // "not drawn to scale"
+    return { svg: W(s).replace('viewBox="0 0 480 320"', `viewBox="0 0 480 ${o.note ? 222 : 212}"`), a: {} };
   };
   // A bag of counters: o.counts { colour name: number } (colour names red, blue, green, yellow, white, black, purple, orange); o.hide true shows '?' counters
   F.bag = (o) => {

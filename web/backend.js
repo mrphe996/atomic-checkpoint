@@ -294,7 +294,7 @@
           return { startedAt: D.starts[k], now: new Date().toISOString(), deadline: Date.parse(D.starts[k]) + P.minutes * 60000, fresh: !live }; }
         if (action === 'submit') { const same = A.find(a => a.key === b.clientKey); if (same) return { attempt: same.sum, result: PaperCore.mark(P, same.answers), duplicate: true };
           const at = D.starts[k], m = b.meta || {}; if (!TestRules.sittingOpen(at, m.at)) throw err('old_sitting'); const r = PaperCore.mark(P, b.answers);
-          const sum = { id: uuid(), paper: P.id, n: A.filter(a => a.sum.paper === P.id).length + 1, score: r.score, pct: r.pct, at: new Date().toISOString(), duration: Math.round((Date.now() - Date.parse(at)) / 1000), leaves: m.leaves || 0, auto: !!m.auto };
+          const sum = { id: uuid(), paper: P.id, n: A.filter(a => a.sum.paper === P.id).length + 1, score: r.score, pct: r.pct, at: new Date().toISOString(), duration: Math.round((Date.now() - Date.parse(at)) / 1000), leaves: m.leaves || 0, auto: !!m.auto, by: r.byObj };
           A.push({ key: b.clientKey, answers: b.answers, sum }); delete D.starts[k]; save(); return { attempt: sum, result: r }; }
         if (action === 'quit') { delete D.starts[k]; save(); return { ok: true }; }
         if (action === 'board') {   // same rules as public.pc_board: each learner's best (score, then time), nickname only if they opted in

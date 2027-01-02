@@ -9,7 +9,13 @@
   "title": "English as a Second Language · Stage 1 · Paper 1",
   "minutes": 30,
   "max": 20,
-  "questions": 8
+  "questions": 8,
+  "topics": {
+   "REA": 5,
+   "USE": 5,
+   "LIS": 5,
+   "WRI": 5
+  }
  },
  {
   "id": "esl1-b-p1",
@@ -21,7 +27,13 @@
   "title": "English as a Second Language · Stage 1 · Paper 2",
   "minutes": 30,
   "max": 20,
-  "questions": 8
+  "questions": 8,
+  "topics": {
+   "REA": 5,
+   "USE": 5,
+   "LIS": 5,
+   "WRI": 5
+  }
  },
  {
   "id": "esl1-c-p1",
@@ -33,7 +45,13 @@
   "title": "English as a Second Language · Stage 1 · Paper 3",
   "minutes": 30,
   "max": 20,
-  "questions": 8
+  "questions": 8,
+  "topics": {
+   "REA": 5,
+   "USE": 5,
+   "LIS": 5,
+   "WRI": 5
+  }
  },
  {
   "id": "esl1-d-p1",
@@ -45,7 +63,13 @@
   "title": "English as a Second Language · Stage 1 · Paper 4",
   "minutes": 30,
   "max": 20,
-  "questions": 8
+  "questions": 8,
+  "topics": {
+   "REA": 5,
+   "USE": 5,
+   "LIS": 5,
+   "WRI": 5
+  }
  },
  {
   "id": "esl1-e-p1",
@@ -57,7 +81,13 @@
   "title": "English as a Second Language · Stage 1 · Paper 5",
   "minutes": 30,
   "max": 20,
-  "questions": 8
+  "questions": 8,
+  "topics": {
+   "REA": 5,
+   "USE": 5,
+   "LIS": 5,
+   "WRI": 5
+  }
  },
  {
   "id": "esl1-f-p1",
@@ -69,7 +99,13 @@
   "title": "English as a Second Language · Stage 1 · Paper 6",
   "minutes": 30,
   "max": 20,
-  "questions": 8
+  "questions": 8,
+  "topics": {
+   "REA": 5,
+   "USE": 5,
+   "LIS": 5,
+   "WRI": 5
+  }
  },
  {
   "id": "esl1-g-p1",
@@ -81,7 +117,13 @@
   "title": "English as a Second Language · Stage 1 · Paper 7",
   "minutes": 30,
   "max": 20,
-  "questions": 8
+  "questions": 8,
+  "topics": {
+   "REA": 5,
+   "USE": 5,
+   "LIS": 5,
+   "WRI": 5
+  }
  },
  {
   "id": "esl1-h-p1",
@@ -93,7 +135,13 @@
   "title": "English as a Second Language · Stage 1 · Paper 8",
   "minutes": 30,
   "max": 20,
-  "questions": 8
+  "questions": 8,
+  "topics": {
+   "REA": 5,
+   "USE": 5,
+   "LIS": 5,
+   "WRI": 5
+  }
  },
  {
   "id": "esl1-i-p1",
@@ -105,7 +153,13 @@
   "title": "English as a Second Language · Stage 1 · Paper 9",
   "minutes": 30,
   "max": 20,
-  "questions": 8
+  "questions": 8,
+  "topics": {
+   "REA": 5,
+   "USE": 5,
+   "LIS": 5,
+   "WRI": 5
+  }
  },
  {
   "id": "esl1-j-p1",
@@ -117,7 +171,13 @@
   "title": "English as a Second Language · Stage 1 · Paper 10",
   "minutes": 30,
   "max": 20,
-  "questions": 8
+  "questions": 8,
+  "topics": {
+   "REA": 5,
+   "USE": 5,
+   "LIS": 5,
+   "WRI": 5
+  }
  },
  {
   "id": "esl2-a-p1",
@@ -129,7 +189,13 @@
   "title": "English as a Second Language · Stage 2 · Paper 1",
   "minutes": 30,
   "max": 20,
-  "questions": 8
+  "questions": 8,
+  "topics": {
+   "REA": 5,
+   "USE": 5,
+   "LIS": 5,
+   "WRI": 5
+  }
  },
  {
   "id": "esl2-b-p1",
@@ -141,7 +207,13 @@
   "title": "English as a Second Language · Stage 2 · Paper 2",
   "minutes": 30,
   "max": 20,
-  "questions": 8
+  "questions": 8,
+  "topics": {
+   "REA": 5,
+   "USE": 5,
+   "LIS": 5,
+   "WRI": 5
+  }
  },
  {
   "id": "esl2-c-p1",
@@ -153,7 +225,13 @@
   "title": "English as a Second Language · Stage 2 · Paper 3",
   "minutes": 30,
   "max": 20,
-  "questions": 8
+  "questions": 8,
+  "topics": {
+   "REA": 5,
+   "USE": 5,
+   "LIS": 5,
+   "WRI": 5
+  }
  },
  {
   "id": "esl2-d-p1",
@@ -165,7 +243,13 @@
   "title": "English as a Second Language · Stage 2 · Paper 4",
   "minutes": 30,
   "max": 20,
-  "questions": 8
+  "questions": 8,
+  "topics": {
+   "REA": 5,
+   "USE": 5,
+   "LIS": 5,
+   "WRI": 5
+  }
  },
  {
   "id": "esl2-e-p1",
@@ -177,7 +261,13 @@
   "title": "English as a Second Language · Stage 2 · Paper 5",
   "minutes": 30,
   "max": 20,
-  "questions": 8
+  "questions": 8,
+  "topics": {
+   "REA": 5,
+   "USE": 5,
+   "LIS": 5,
+   "WRI": 5
+  }
  },
  {
   "id": "esl2-f-p1",
@@ -189,7 +279,13 @@
   "title": "English as a Second Language · Stage 2 · Paper 6",
   "minutes": 30,
   "max": 20,
-  "questions": 8
+  "questions": 8,
+  "topics": {
+   "REA": 5,
+   "USE": 5,
+   "LIS": 5,
+   "WRI": 5
+  }
  },
  {
   "id": "esl2-g-p1",
@@ -201,7 +297,13 @@
   "title": "English as a Second Language · Stage 2 · Paper 7",
   "minutes": 30,
   "max": 20,
-  "questions": 8
+  "questions": 8,
+  "topics": {
+   "REA": 5,
+   "USE": 5,
+   "LIS": 5,
+   "WRI": 5
+  }
  },
  {
   "id": "esl2-h-p1",
@@ -213,7 +315,13 @@
   "title": "English as a Second Language · Stage 2 · Paper 8",
   "minutes": 30,
   "max": 20,
-  "questions": 8
+  "questions": 8,
+  "topics": {
+   "REA": 5,
+   "USE": 5,
+   "LIS": 5,
+   "WRI": 5
+  }
  },
  {
   "id": "esl2-i-p1",
@@ -225,7 +333,13 @@
   "title": "English as a Second Language · Stage 2 · Paper 9",
   "minutes": 30,
   "max": 20,
-  "questions": 8
+  "questions": 8,
+  "topics": {
+   "REA": 5,
+   "USE": 5,
+   "LIS": 5,
+   "WRI": 5
+  }
  },
  {
   "id": "esl2-j-p1",
@@ -237,7 +351,13 @@
   "title": "English as a Second Language · Stage 2 · Paper 10",
   "minutes": 30,
   "max": 20,
-  "questions": 8
+  "questions": 8,
+  "topics": {
+   "REA": 5,
+   "USE": 5,
+   "LIS": 5,
+   "WRI": 5
+  }
  },
  {
   "id": "esl3-a-p1",
@@ -249,7 +369,13 @@
   "title": "English as a Second Language · Stage 3 · Paper 1",
   "minutes": 45,
   "max": 40,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "REA": 10,
+   "USE": 10,
+   "LIS": 10,
+   "WRI": 10
+  }
  },
  {
   "id": "esl3-b-p1",
@@ -261,7 +387,13 @@
   "title": "English as a Second Language · Stage 3 · Paper 2",
   "minutes": 45,
   "max": 40,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "REA": 10,
+   "USE": 10,
+   "LIS": 10,
+   "WRI": 10
+  }
  },
  {
   "id": "esl3-c-p1",
@@ -273,7 +405,13 @@
   "title": "English as a Second Language · Stage 3 · Paper 3",
   "minutes": 45,
   "max": 40,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "REA": 10,
+   "USE": 10,
+   "LIS": 10,
+   "WRI": 10
+  }
  },
  {
   "id": "esl3-d-p1",
@@ -285,7 +423,13 @@
   "title": "English as a Second Language · Stage 3 · Paper 4",
   "minutes": 45,
   "max": 40,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "REA": 10,
+   "USE": 10,
+   "LIS": 10,
+   "WRI": 10
+  }
  },
  {
   "id": "esl3-e-p1",
@@ -297,7 +441,13 @@
   "title": "English as a Second Language · Stage 3 · Paper 5",
   "minutes": 45,
   "max": 40,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "REA": 10,
+   "USE": 10,
+   "LIS": 10,
+   "WRI": 10
+  }
  },
  {
   "id": "esl3-f-p1",
@@ -309,7 +459,13 @@
   "title": "English as a Second Language · Stage 3 · Paper 6",
   "minutes": 45,
   "max": 40,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "REA": 10,
+   "USE": 10,
+   "LIS": 10,
+   "WRI": 10
+  }
  },
  {
   "id": "esl3-g-p1",
@@ -321,7 +477,13 @@
   "title": "English as a Second Language · Stage 3 · Paper 7",
   "minutes": 45,
   "max": 40,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "REA": 10,
+   "USE": 10,
+   "LIS": 10,
+   "WRI": 10
+  }
  },
  {
   "id": "esl3-h-p1",
@@ -333,7 +495,13 @@
   "title": "English as a Second Language · Stage 3 · Paper 8",
   "minutes": 45,
   "max": 40,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "REA": 10,
+   "USE": 10,
+   "LIS": 10,
+   "WRI": 10
+  }
  },
  {
   "id": "esl3-i-p1",
@@ -345,7 +513,13 @@
   "title": "English as a Second Language · Stage 3 · Paper 9",
   "minutes": 45,
   "max": 40,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "REA": 10,
+   "USE": 10,
+   "LIS": 10,
+   "WRI": 10
+  }
  },
  {
   "id": "esl3-j-p1",
@@ -357,7 +531,13 @@
   "title": "English as a Second Language · Stage 3 · Paper 10",
   "minutes": 45,
   "max": 40,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "REA": 10,
+   "USE": 10,
+   "LIS": 10,
+   "WRI": 10
+  }
  },
  {
   "id": "mat3-a-p1",
@@ -369,7 +549,13 @@
   "title": "Mathematics · Stage 3 · Set A · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 12,
+   "GEO": 13,
+   "STA": 5
+  },
+  "calc": 0
  },
  {
   "id": "mat3-a-p2",
@@ -381,7 +567,13 @@
   "title": "Mathematics · Stage 3 · Set A · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 14,
+   "GEO": 10,
+   "STA": 6
+  },
+  "calc": 1
  },
  {
   "id": "mat3-b-p1",
@@ -393,7 +585,13 @@
   "title": "Mathematics · Stage 3 · Set B · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 11,
+   "GEO": 13,
+   "STA": 6
+  },
+  "calc": 0
  },
  {
   "id": "mat3-b-p2",
@@ -405,7 +603,13 @@
   "title": "Mathematics · Stage 3 · Set B · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 13,
+   "GEO": 11,
+   "STA": 6
+  },
+  "calc": 1
  },
  {
   "id": "mat3-c-p1",
@@ -417,7 +621,13 @@
   "title": "Mathematics · Stage 3 · Set C · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 13,
+   "GEO": 13,
+   "STA": 4
+  },
+  "calc": 0
  },
  {
   "id": "mat3-c-p2",
@@ -429,7 +639,13 @@
   "title": "Mathematics · Stage 3 · Set C · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 12,
+   "GEO": 14,
+   "STA": 4
+  },
+  "calc": 1
  },
  {
   "id": "mat3-d-p1",
@@ -441,7 +657,13 @@
   "title": "Mathematics · Stage 3 · Set D · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 12,
+   "GEO": 13,
+   "STA": 5
+  },
+  "calc": 0
  },
  {
   "id": "mat3-d-p2",
@@ -453,7 +675,13 @@
   "title": "Mathematics · Stage 3 · Set D · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 14,
+   "GEO": 12,
+   "STA": 4
+  },
+  "calc": 1
  },
  {
   "id": "mat3-e-p1",
@@ -465,7 +693,13 @@
   "title": "Mathematics · Stage 3 · Set E · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 12,
+   "GEO": 12,
+   "STA": 6
+  },
+  "calc": 0
  },
  {
   "id": "mat3-e-p2",
@@ -477,7 +711,13 @@
   "title": "Mathematics · Stage 3 · Set E · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 11,
+   "GEO": 12,
+   "STA": 7
+  },
+  "calc": 1
  },
  {
   "id": "mat3-f-p1",
@@ -489,7 +729,13 @@
   "title": "Mathematics · Stage 3 · Set F · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "NUM": 14,
+   "GEO": 13,
+   "STA": 3
+  },
+  "calc": 0
  },
  {
   "id": "mat3-f-p2",
@@ -501,7 +747,13 @@
   "title": "Mathematics · Stage 3 · Set F · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "NUM": 13,
+   "GEO": 10,
+   "STA": 7
+  },
+  "calc": 1
  },
  {
   "id": "mat3-g-p1",
@@ -513,7 +765,13 @@
   "title": "Mathematics · Stage 3 · Set G · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "NUM": 12,
+   "GEO": 11,
+   "STA": 7
+  },
+  "calc": 0
  },
  {
   "id": "mat3-g-p2",
@@ -525,7 +783,13 @@
   "title": "Mathematics · Stage 3 · Set G · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "NUM": 17,
+   "GEO": 10,
+   "STA": 3
+  },
+  "calc": 1
  },
  {
   "id": "mat3-h-p1",
@@ -537,7 +801,13 @@
   "title": "Mathematics · Stage 3 · Set H · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "NUM": 12,
+   "GEO": 13,
+   "STA": 5
+  },
+  "calc": 0
  },
  {
   "id": "mat3-h-p2",
@@ -549,7 +819,13 @@
   "title": "Mathematics · Stage 3 · Set H · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "NUM": 14,
+   "GEO": 14,
+   "STA": 2
+  },
+  "calc": 1
  },
  {
   "id": "mat3-i-p1",
@@ -561,7 +837,13 @@
   "title": "Mathematics · Stage 3 · Set I · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "NUM": 16,
+   "GEO": 10,
+   "STA": 4
+  },
+  "calc": 0
  },
  {
   "id": "mat3-i-p2",
@@ -573,7 +855,13 @@
   "title": "Mathematics · Stage 3 · Set I · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "NUM": 14,
+   "GEO": 10,
+   "STA": 6
+  },
+  "calc": 1
  },
  {
   "id": "mat3-j-p1",
@@ -585,7 +873,13 @@
   "title": "Mathematics · Stage 3 · Set J · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "NUM": 13,
+   "GEO": 13,
+   "STA": 4
+  },
+  "calc": 0
  },
  {
   "id": "mat3-j-p2",
@@ -597,7 +891,13 @@
   "title": "Mathematics · Stage 3 · Set J · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "NUM": 14,
+   "GEO": 12,
+   "STA": 4
+  },
+  "calc": 1
  },
  {
   "id": "sci3-a-p1",
@@ -609,7 +909,12 @@
   "title": "Science · Stage 3 · Set A · Paper 1",
   "minutes": 30,
   "max": 30,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 11,
+   "CHE": 6,
+   "PHY": 13
+  }
  },
  {
   "id": "sci3-a-p2",
@@ -621,7 +926,13 @@
   "title": "Science · Stage 3 · Set A · Paper 2",
   "minutes": 30,
   "max": 30,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 7,
+   "CHE": 5,
+   "PHY": 11,
+   "ESS": 7
+  }
  },
  {
   "id": "sci3-b-p1",
@@ -633,7 +944,13 @@
   "title": "Science · Stage 3 · Set B · Paper 1",
   "minutes": 30,
   "max": 30,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 8,
+   "CHE": 7,
+   "PHY": 6,
+   "ESS": 9
+  }
  },
  {
   "id": "sci3-b-p2",
@@ -645,7 +962,13 @@
   "title": "Science · Stage 3 · Set B · Paper 2",
   "minutes": 30,
   "max": 30,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 9,
+   "CHE": 6,
+   "PHY": 13,
+   "ESS": 2
+  }
  },
  {
   "id": "sci3-c-p1",
@@ -657,7 +980,13 @@
   "title": "Science · Stage 3 · Set C · Paper 1",
   "minutes": 30,
   "max": 30,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 5,
+   "CHE": 7,
+   "PHY": 14,
+   "ESS": 4
+  }
  },
  {
   "id": "sci3-c-p2",
@@ -669,7 +998,13 @@
   "title": "Science · Stage 3 · Set C · Paper 2",
   "minutes": 30,
   "max": 30,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 10,
+   "CHE": 7,
+   "PHY": 9,
+   "ESS": 4
+  }
  },
  {
   "id": "sci3-d-p1",
@@ -681,7 +1016,13 @@
   "title": "Science · Stage 3 · Set D · Paper 1",
   "minutes": 30,
   "max": 30,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 10,
+   "CHE": 7,
+   "PHY": 7,
+   "ESS": 6
+  }
  },
  {
   "id": "sci3-d-p2",
@@ -693,7 +1034,13 @@
   "title": "Science · Stage 3 · Set D · Paper 2",
   "minutes": 30,
   "max": 30,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 7,
+   "CHE": 6,
+   "PHY": 12,
+   "ESS": 5
+  }
  },
  {
   "id": "sci3-e-p1",
@@ -705,7 +1052,13 @@
   "title": "Science · Stage 3 · Set E · Paper 1",
   "minutes": 30,
   "max": 30,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 11,
+   "CHE": 3,
+   "PHY": 14,
+   "ESS": 2
+  }
  },
  {
   "id": "sci3-e-p2",
@@ -717,7 +1070,13 @@
   "title": "Science · Stage 3 · Set E · Paper 2",
   "minutes": 30,
   "max": 30,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 10,
+   "CHE": 6,
+   "PHY": 7,
+   "ESS": 7
+  }
  },
  {
   "id": "sci3-f-p1",
@@ -729,7 +1088,13 @@
   "title": "Science · Stage 3 · Set F · Paper 1",
   "minutes": 30,
   "max": 30,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "BIO": 7,
+   "CHE": 8,
+   "PHY": 10,
+   "ESS": 5
+  }
  },
  {
   "id": "sci3-f-p2",
@@ -741,7 +1106,13 @@
   "title": "Science · Stage 3 · Set F · Paper 2",
   "minutes": 30,
   "max": 30,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "BIO": 12,
+   "CHE": 1,
+   "PHY": 12,
+   "ESS": 5
+  }
  },
  {
   "id": "sci3-g-p1",
@@ -753,7 +1124,12 @@
   "title": "Science · Stage 3 · Set G · Paper 1",
   "minutes": 30,
   "max": 30,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "BIO": 10,
+   "CHE": 8,
+   "PHY": 12
+  }
  },
  {
   "id": "sci3-g-p2",
@@ -765,7 +1141,13 @@
   "title": "Science · Stage 3 · Set G · Paper 2",
   "minutes": 30,
   "max": 30,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "BIO": 8,
+   "CHE": 7,
+   "PHY": 9,
+   "ESS": 6
+  }
  },
  {
   "id": "sci3-h-p1",
@@ -777,7 +1159,13 @@
   "title": "Science · Stage 3 · Set H · Paper 1",
   "minutes": 30,
   "max": 30,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "BIO": 12,
+   "CHE": 5,
+   "PHY": 9,
+   "ESS": 4
+  }
  },
  {
   "id": "sci3-h-p2",
@@ -789,7 +1177,13 @@
   "title": "Science · Stage 3 · Set H · Paper 2",
   "minutes": 30,
   "max": 30,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "BIO": 8,
+   "CHE": 5,
+   "PHY": 15,
+   "ESS": 2
+  }
  },
  {
   "id": "sci3-i-p1",
@@ -801,7 +1195,12 @@
   "title": "Science · Stage 3 · Set I · Paper 1",
   "minutes": 30,
   "max": 30,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "BIO": 11,
+   "PHY": 7,
+   "ESS": 12
+  }
  },
  {
   "id": "sci3-i-p2",
@@ -813,7 +1212,13 @@
   "title": "Science · Stage 3 · Set I · Paper 2",
   "minutes": 30,
   "max": 30,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "BIO": 8,
+   "CHE": 3,
+   "PHY": 15,
+   "ESS": 4
+  }
  },
  {
   "id": "sci3-j-p1",
@@ -825,7 +1230,12 @@
   "title": "Science · Stage 3 · Set J · Paper 1",
   "minutes": 30,
   "max": 30,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "CHE": 8,
+   "PHY": 15,
+   "ESS": 7
+  }
  },
  {
   "id": "sci3-j-p2",
@@ -837,7 +1247,12 @@
   "title": "Science · Stage 3 · Set J · Paper 2",
   "minutes": 30,
   "max": 30,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "BIO": 13,
+   "CHE": 8,
+   "PHY": 9
+  }
  },
  {
   "id": "esl4-a-p1",
@@ -849,7 +1264,13 @@
   "title": "English as a Second Language · Stage 4 · Paper 1",
   "minutes": 45,
   "max": 40,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "REA": 10,
+   "USE": 10,
+   "LIS": 10,
+   "WRI": 10
+  }
  },
  {
   "id": "esl4-b-p1",
@@ -861,7 +1282,13 @@
   "title": "English as a Second Language · Stage 4 · Paper 2",
   "minutes": 45,
   "max": 40,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "REA": 10,
+   "USE": 10,
+   "LIS": 10,
+   "WRI": 10
+  }
  },
  {
   "id": "esl4-c-p1",
@@ -873,7 +1300,13 @@
   "title": "English as a Second Language · Stage 4 · Paper 3",
   "minutes": 45,
   "max": 40,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "REA": 10,
+   "USE": 10,
+   "LIS": 10,
+   "WRI": 10
+  }
  },
  {
   "id": "esl4-d-p1",
@@ -885,7 +1318,13 @@
   "title": "English as a Second Language · Stage 4 · Paper 4",
   "minutes": 45,
   "max": 40,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "REA": 10,
+   "USE": 10,
+   "LIS": 10,
+   "WRI": 10
+  }
  },
  {
   "id": "esl4-e-p1",
@@ -897,7 +1336,13 @@
   "title": "English as a Second Language · Stage 4 · Paper 5",
   "minutes": 45,
   "max": 40,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "REA": 10,
+   "USE": 10,
+   "LIS": 10,
+   "WRI": 10
+  }
  },
  {
   "id": "esl4-f-p1",
@@ -909,7 +1354,13 @@
   "title": "English as a Second Language · Stage 4 · Paper 6",
   "minutes": 45,
   "max": 40,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "REA": 10,
+   "USE": 10,
+   "LIS": 10,
+   "WRI": 10
+  }
  },
  {
   "id": "esl4-g-p1",
@@ -921,7 +1372,13 @@
   "title": "English as a Second Language · Stage 4 · Paper 7",
   "minutes": 45,
   "max": 40,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "REA": 10,
+   "USE": 10,
+   "LIS": 10,
+   "WRI": 10
+  }
  },
  {
   "id": "esl4-h-p1",
@@ -933,7 +1390,13 @@
   "title": "English as a Second Language · Stage 4 · Paper 8",
   "minutes": 45,
   "max": 40,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "REA": 10,
+   "USE": 10,
+   "LIS": 10,
+   "WRI": 10
+  }
  },
  {
   "id": "esl4-i-p1",
@@ -945,7 +1408,13 @@
   "title": "English as a Second Language · Stage 4 · Paper 9",
   "minutes": 45,
   "max": 40,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "REA": 10,
+   "USE": 10,
+   "LIS": 10,
+   "WRI": 10
+  }
  },
  {
   "id": "esl4-j-p1",
@@ -957,7 +1426,13 @@
   "title": "English as a Second Language · Stage 4 · Paper 10",
   "minutes": 45,
   "max": 40,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "REA": 10,
+   "USE": 10,
+   "LIS": 10,
+   "WRI": 10
+  }
  },
  {
   "id": "mat4-a-p1",
@@ -969,7 +1444,14 @@
   "title": "Mathematics · Stage 4 · Set A · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 14,
+   "ALG": 2,
+   "GEO": 8,
+   "STA": 6
+  },
+  "calc": 0
  },
  {
   "id": "mat4-a-p2",
@@ -981,7 +1463,13 @@
   "title": "Mathematics · Stage 4 · Set A · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 14,
+   "GEO": 11,
+   "STA": 5
+  },
+  "calc": 1
  },
  {
   "id": "mat4-b-p1",
@@ -993,7 +1481,13 @@
   "title": "Mathematics · Stage 4 · Set B · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 15,
+   "GEO": 11,
+   "STA": 4
+  },
+  "calc": 0
  },
  {
   "id": "mat4-b-p2",
@@ -1005,7 +1499,14 @@
   "title": "Mathematics · Stage 4 · Set B · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 16,
+   "ALG": 2,
+   "GEO": 9,
+   "STA": 3
+  },
+  "calc": 1
  },
  {
   "id": "mat4-c-p1",
@@ -1017,7 +1518,13 @@
   "title": "Mathematics · Stage 4 · Set C · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 15,
+   "GEO": 9,
+   "STA": 6
+  },
+  "calc": 0
  },
  {
   "id": "mat4-c-p2",
@@ -1029,7 +1536,13 @@
   "title": "Mathematics · Stage 4 · Set C · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 13,
+   "GEO": 10,
+   "STA": 7
+  },
+  "calc": 1
  },
  {
   "id": "mat4-d-p1",
@@ -1041,7 +1554,13 @@
   "title": "Mathematics · Stage 4 · Set D · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 15,
+   "GEO": 9,
+   "STA": 6
+  },
+  "calc": 0
  },
  {
   "id": "mat4-d-p2",
@@ -1053,7 +1572,14 @@
   "title": "Mathematics · Stage 4 · Set D · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 16,
+   "ALG": 1,
+   "GEO": 8,
+   "STA": 5
+  },
+  "calc": 1
  },
  {
   "id": "mat4-e-p1",
@@ -1065,7 +1591,13 @@
   "title": "Mathematics · Stage 4 · Set E · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 18,
+   "GEO": 8,
+   "STA": 4
+  },
+  "calc": 0
  },
  {
   "id": "mat4-e-p2",
@@ -1077,7 +1609,14 @@
   "title": "Mathematics · Stage 4 · Set E · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 13,
+   "ALG": 4,
+   "GEO": 8,
+   "STA": 5
+  },
+  "calc": 1
  },
  {
   "id": "mat4-f-p1",
@@ -1089,7 +1628,13 @@
   "title": "Mathematics · Stage 4 · Set F · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "NUM": 13,
+   "GEO": 11,
+   "STA": 6
+  },
+  "calc": 0
  },
  {
   "id": "mat4-f-p2",
@@ -1101,7 +1646,13 @@
   "title": "Mathematics · Stage 4 · Set F · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "NUM": 14,
+   "GEO": 10,
+   "STA": 6
+  },
+  "calc": 1
  },
  {
   "id": "mat4-g-p1",
@@ -1113,7 +1664,13 @@
   "title": "Mathematics · Stage 4 · Set G · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "NUM": 16,
+   "GEO": 13,
+   "STA": 1
+  },
+  "calc": 0
  },
  {
   "id": "mat4-g-p2",
@@ -1125,7 +1682,14 @@
   "title": "Mathematics · Stage 4 · Set G · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "NUM": 15,
+   "ALG": 2,
+   "GEO": 10,
+   "STA": 3
+  },
+  "calc": 1
  },
  {
   "id": "mat4-h-p1",
@@ -1137,7 +1701,13 @@
   "title": "Mathematics · Stage 4 · Set H · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "NUM": 13,
+   "GEO": 11,
+   "STA": 6
+  },
+  "calc": 0
  },
  {
   "id": "mat4-h-p2",
@@ -1149,7 +1719,13 @@
   "title": "Mathematics · Stage 4 · Set H · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "NUM": 16,
+   "GEO": 8,
+   "STA": 6
+  },
+  "calc": 1
  },
  {
   "id": "mat4-i-p1",
@@ -1161,7 +1737,13 @@
   "title": "Mathematics · Stage 4 · Set I · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "NUM": 17,
+   "GEO": 7,
+   "STA": 6
+  },
+  "calc": 0
  },
  {
   "id": "mat4-i-p2",
@@ -1173,7 +1755,14 @@
   "title": "Mathematics · Stage 4 · Set I · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "NUM": 15,
+   "ALG": 2,
+   "GEO": 11,
+   "STA": 2
+  },
+  "calc": 1
  },
  {
   "id": "mat4-j-p1",
@@ -1185,7 +1774,14 @@
   "title": "Mathematics · Stage 4 · Set J · Paper 1",
   "minutes": 40,
   "max": 30,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "NUM": 11,
+   "ALG": 4,
+   "GEO": 9,
+   "STA": 6
+  },
+  "calc": 0
  },
  {
   "id": "mat4-j-p2",
@@ -1197,7 +1793,13 @@
   "title": "Mathematics · Stage 4 · Set J · Paper 2",
   "minutes": 40,
   "max": 30,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "NUM": 17,
+   "GEO": 9,
+   "STA": 4
+  },
+  "calc": 1
  },
  {
   "id": "sci4-a-p1",
@@ -1209,7 +1811,13 @@
   "title": "Science · Stage 4 · Set A · Paper 1",
   "minutes": 30,
   "max": 30,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 8,
+   "CHE": 4,
+   "PHY": 16,
+   "ESS": 2
+  }
  },
  {
   "id": "sci4-a-p2",
@@ -1221,7 +1829,13 @@
   "title": "Science · Stage 4 · Set A · Paper 2",
   "minutes": 30,
   "max": 30,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 10,
+   "CHE": 6,
+   "PHY": 10,
+   "ESS": 4
+  }
  },
  {
   "id": "sci4-b-p1",
@@ -1233,7 +1847,13 @@
   "title": "Science · Stage 4 · Set B · Paper 1",
   "minutes": 30,
   "max": 30,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 8,
+   "CHE": 5,
+   "PHY": 10,
+   "ESS": 7
+  }
  },
  {
   "id": "sci4-b-p2",
@@ -1245,7 +1865,13 @@
   "title": "Science · Stage 4 · Set B · Paper 2",
   "minutes": 30,
   "max": 30,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 7,
+   "CHE": 4,
+   "PHY": 11,
+   "ESS": 8
+  }
  },
  {
   "id": "sci4-c-p1",
@@ -1257,7 +1883,13 @@
   "title": "Science · Stage 4 · Set C · Paper 1",
   "minutes": 30,
   "max": 30,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 7,
+   "CHE": 4,
+   "PHY": 15,
+   "ESS": 4
+  }
  },
  {
   "id": "sci4-c-p2",
@@ -1269,7 +1901,13 @@
   "title": "Science · Stage 4 · Set C · Paper 2",
   "minutes": 30,
   "max": 30,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 14,
+   "CHE": 5,
+   "PHY": 9,
+   "ESS": 2
+  }
  },
  {
   "id": "sci4-d-p1",
@@ -1281,7 +1919,13 @@
   "title": "Science · Stage 4 · Set D · Paper 1",
   "minutes": 30,
   "max": 30,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 5,
+   "CHE": 6,
+   "PHY": 12,
+   "ESS": 7
+  }
  },
  {
   "id": "sci4-d-p2",
@@ -1293,7 +1937,13 @@
   "title": "Science · Stage 4 · Set D · Paper 2",
   "minutes": 30,
   "max": 30,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 4,
+   "CHE": 4,
+   "PHY": 20,
+   "ESS": 2
+  }
  },
  {
   "id": "sci4-e-p1",
@@ -1305,7 +1955,13 @@
   "title": "Science · Stage 4 · Set E · Paper 1",
   "minutes": 30,
   "max": 30,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 4,
+   "CHE": 7,
+   "PHY": 8,
+   "ESS": 11
+  }
  },
  {
   "id": "sci4-e-p2",
@@ -1317,7 +1973,13 @@
   "title": "Science · Stage 4 · Set E · Paper 2",
   "minutes": 30,
   "max": 30,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 14,
+   "CHE": 1,
+   "PHY": 12,
+   "ESS": 3
+  }
  },
  {
   "id": "sci4-f-p1",
@@ -1329,7 +1991,13 @@
   "title": "Science · Stage 4 · Set F · Paper 1",
   "minutes": 30,
   "max": 30,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "BIO": 7,
+   "CHE": 2,
+   "PHY": 13,
+   "ESS": 8
+  }
  },
  {
   "id": "sci4-f-p2",
@@ -1341,7 +2009,13 @@
   "title": "Science · Stage 4 · Set F · Paper 2",
   "minutes": 30,
   "max": 30,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "BIO": 5,
+   "CHE": 4,
+   "PHY": 11,
+   "ESS": 10
+  }
  },
  {
   "id": "sci4-g-p1",
@@ -1353,7 +2027,13 @@
   "title": "Science · Stage 4 · Set G · Paper 1",
   "minutes": 30,
   "max": 30,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "BIO": 6,
+   "CHE": 1,
+   "PHY": 11,
+   "ESS": 12
+  }
  },
  {
   "id": "sci4-g-p2",
@@ -1365,7 +2045,12 @@
   "title": "Science · Stage 4 · Set G · Paper 2",
   "minutes": 30,
   "max": 30,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "BIO": 6,
+   "CHE": 4,
+   "PHY": 20
+  }
  },
  {
   "id": "sci4-h-p1",
@@ -1377,7 +2062,13 @@
   "title": "Science · Stage 4 · Set H · Paper 1",
   "minutes": 30,
   "max": 30,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "BIO": 5,
+   "CHE": 4,
+   "PHY": 17,
+   "ESS": 4
+  }
  },
  {
   "id": "sci4-h-p2",
@@ -1389,7 +2080,13 @@
   "title": "Science · Stage 4 · Set H · Paper 2",
   "minutes": 30,
   "max": 30,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "BIO": 7,
+   "CHE": 6,
+   "PHY": 14,
+   "ESS": 3
+  }
  },
  {
   "id": "sci4-i-p1",
@@ -1401,7 +2098,13 @@
   "title": "Science · Stage 4 · Set I · Paper 1",
   "minutes": 30,
   "max": 30,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "BIO": 9,
+   "CHE": 4,
+   "PHY": 13,
+   "ESS": 4
+  }
  },
  {
   "id": "sci4-i-p2",
@@ -1413,7 +2116,13 @@
   "title": "Science · Stage 4 · Set I · Paper 2",
   "minutes": 30,
   "max": 30,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "BIO": 7,
+   "CHE": 8,
+   "PHY": 8,
+   "ESS": 7
+  }
  },
  {
   "id": "sci4-j-p1",
@@ -1425,7 +2134,13 @@
   "title": "Science · Stage 4 · Set J · Paper 1",
   "minutes": 30,
   "max": 30,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "BIO": 4,
+   "CHE": 4,
+   "PHY": 20,
+   "ESS": 2
+  }
  },
  {
   "id": "sci4-j-p2",
@@ -1437,7 +2152,13 @@
   "title": "Science · Stage 4 · Set J · Paper 2",
   "minutes": 30,
   "max": 30,
-  "questions": 9
+  "questions": 9,
+  "topics": {
+   "BIO": 9,
+   "CHE": 8,
+   "PHY": 7,
+   "ESS": 6
+  }
  },
  {
   "id": "esl5-a-p1",
@@ -1449,7 +2170,13 @@
   "title": "English as a Second Language · Stage 5 · Paper 1",
   "minutes": 60,
   "max": 48,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 12,
+   "USE": 12,
+   "LIS": 12,
+   "WRI": 12
+  }
  },
  {
   "id": "esl5-b-p1",
@@ -1461,7 +2188,13 @@
   "title": "English as a Second Language · Stage 5 · Paper 2",
   "minutes": 60,
   "max": 48,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 12,
+   "USE": 12,
+   "LIS": 12,
+   "WRI": 12
+  }
  },
  {
   "id": "esl5-c-p1",
@@ -1473,7 +2206,13 @@
   "title": "English as a Second Language · Stage 5 · Paper 3",
   "minutes": 60,
   "max": 48,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 12,
+   "USE": 12,
+   "LIS": 12,
+   "WRI": 12
+  }
  },
  {
   "id": "esl5-d-p1",
@@ -1485,7 +2224,13 @@
   "title": "English as a Second Language · Stage 5 · Paper 4",
   "minutes": 60,
   "max": 48,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 12,
+   "USE": 12,
+   "LIS": 12,
+   "WRI": 12
+  }
  },
  {
   "id": "esl5-e-p1",
@@ -1497,7 +2242,13 @@
   "title": "English as a Second Language · Stage 5 · Paper 5",
   "minutes": 60,
   "max": 48,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 12,
+   "USE": 12,
+   "LIS": 12,
+   "WRI": 12
+  }
  },
  {
   "id": "esl5-f-p1",
@@ -1509,7 +2260,13 @@
   "title": "English as a Second Language · Stage 5 · Paper 6",
   "minutes": 60,
   "max": 48,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 12,
+   "USE": 12,
+   "LIS": 12,
+   "WRI": 12
+  }
  },
  {
   "id": "esl5-g-p1",
@@ -1521,7 +2278,13 @@
   "title": "English as a Second Language · Stage 5 · Paper 7",
   "minutes": 60,
   "max": 48,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 12,
+   "USE": 12,
+   "LIS": 12,
+   "WRI": 12
+  }
  },
  {
   "id": "esl5-h-p1",
@@ -1533,7 +2296,13 @@
   "title": "English as a Second Language · Stage 5 · Paper 8",
   "minutes": 60,
   "max": 48,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 12,
+   "USE": 12,
+   "LIS": 12,
+   "WRI": 12
+  }
  },
  {
   "id": "esl5-i-p1",
@@ -1545,7 +2314,13 @@
   "title": "English as a Second Language · Stage 5 · Paper 9",
   "minutes": 60,
   "max": 48,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 12,
+   "USE": 12,
+   "LIS": 12,
+   "WRI": 12
+  }
  },
  {
   "id": "esl5-j-p1",
@@ -1557,7 +2332,13 @@
   "title": "English as a Second Language · Stage 5 · Paper 10",
   "minutes": 60,
   "max": 48,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 12,
+   "USE": 12,
+   "LIS": 12,
+   "WRI": 12
+  }
  },
  {
   "id": "mat5-a-p1",
@@ -1569,7 +2350,13 @@
   "title": "Mathematics · Stage 5 · Set A · Paper 1",
   "minutes": 45,
   "max": 40,
-  "questions": 21
+  "questions": 21,
+  "topics": {
+   "NUM": 22,
+   "GEO": 13,
+   "STA": 5
+  },
+  "calc": 0
  },
  {
   "id": "mat5-a-p2",
@@ -1581,7 +2368,13 @@
   "title": "Mathematics · Stage 5 · Set A · Paper 2",
   "minutes": 45,
   "max": 40,
-  "questions": 21
+  "questions": 21,
+  "topics": {
+   "NUM": 22,
+   "GEO": 12,
+   "STA": 6
+  },
+  "calc": 1
  },
  {
   "id": "mat5-b-p1",
@@ -1593,7 +2386,13 @@
   "title": "Mathematics · Stage 5 · Set B · Paper 1",
   "minutes": 45,
   "max": 40,
-  "questions": 21
+  "questions": 21,
+  "topics": {
+   "NUM": 19,
+   "GEO": 17,
+   "STA": 4
+  },
+  "calc": 0
  },
  {
   "id": "mat5-b-p2",
@@ -1605,7 +2404,13 @@
   "title": "Mathematics · Stage 5 · Set B · Paper 2",
   "minutes": 45,
   "max": 40,
-  "questions": 21
+  "questions": 21,
+  "topics": {
+   "NUM": 19,
+   "GEO": 10,
+   "STA": 11
+  },
+  "calc": 1
  },
  {
   "id": "mat5-c-p1",
@@ -1617,7 +2422,13 @@
   "title": "Mathematics · Stage 5 · Set C · Paper 1",
   "minutes": 45,
   "max": 40,
-  "questions": 21
+  "questions": 21,
+  "topics": {
+   "NUM": 19,
+   "GEO": 11,
+   "STA": 10
+  },
+  "calc": 0
  },
  {
   "id": "mat5-c-p2",
@@ -1629,7 +2440,12 @@
   "title": "Mathematics · Stage 5 · Set C · Paper 2",
   "minutes": 45,
   "max": 40,
-  "questions": 21
+  "questions": 21,
+  "topics": {
+   "NUM": 24,
+   "GEO": 16
+  },
+  "calc": 1
  },
  {
   "id": "mat5-d-p1",
@@ -1641,7 +2457,13 @@
   "title": "Mathematics · Stage 5 · Set D · Paper 1",
   "minutes": 45,
   "max": 40,
-  "questions": 21
+  "questions": 21,
+  "topics": {
+   "NUM": 22,
+   "GEO": 11,
+   "STA": 7
+  },
+  "calc": 0
  },
  {
   "id": "mat5-d-p2",
@@ -1653,7 +2475,13 @@
   "title": "Mathematics · Stage 5 · Set D · Paper 2",
   "minutes": 45,
   "max": 40,
-  "questions": 21
+  "questions": 21,
+  "topics": {
+   "NUM": 24,
+   "GEO": 11,
+   "STA": 5
+  },
+  "calc": 1
  },
  {
   "id": "mat5-e-p1",
@@ -1665,7 +2493,13 @@
   "title": "Mathematics · Stage 5 · Set E · Paper 1",
   "minutes": 45,
   "max": 40,
-  "questions": 21
+  "questions": 21,
+  "topics": {
+   "NUM": 19,
+   "GEO": 11,
+   "STA": 10
+  },
+  "calc": 0
  },
  {
   "id": "mat5-e-p2",
@@ -1677,7 +2511,13 @@
   "title": "Mathematics · Stage 5 · Set E · Paper 2",
   "minutes": 45,
   "max": 40,
-  "questions": 21
+  "questions": 21,
+  "topics": {
+   "NUM": 21,
+   "GEO": 16,
+   "STA": 3
+  },
+  "calc": 1
  },
  {
   "id": "mat5-f-p1",
@@ -1689,7 +2529,13 @@
   "title": "Mathematics · Stage 5 · Set F · Paper 1",
   "minutes": 45,
   "max": 40,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 19,
+   "GEO": 16,
+   "STA": 5
+  },
+  "calc": 0
  },
  {
   "id": "mat5-f-p2",
@@ -1701,7 +2547,13 @@
   "title": "Mathematics · Stage 5 · Set F · Paper 2",
   "minutes": 45,
   "max": 40,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 21,
+   "GEO": 12,
+   "STA": 7
+  },
+  "calc": 1
  },
  {
   "id": "mat5-g-p1",
@@ -1713,7 +2565,13 @@
   "title": "Mathematics · Stage 5 · Set G · Paper 1",
   "minutes": 45,
   "max": 40,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 20,
+   "GEO": 14,
+   "STA": 6
+  },
+  "calc": 0
  },
  {
   "id": "mat5-g-p2",
@@ -1725,7 +2583,13 @@
   "title": "Mathematics · Stage 5 · Set G · Paper 2",
   "minutes": 45,
   "max": 40,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 17,
+   "GEO": 13,
+   "STA": 10
+  },
+  "calc": 1
  },
  {
   "id": "mat5-h-p1",
@@ -1737,7 +2601,13 @@
   "title": "Mathematics · Stage 5 · Set H · Paper 1",
   "minutes": 45,
   "max": 40,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 20,
+   "GEO": 14,
+   "STA": 6
+  },
+  "calc": 0
  },
  {
   "id": "mat5-h-p2",
@@ -1749,7 +2619,13 @@
   "title": "Mathematics · Stage 5 · Set H · Paper 2",
   "minutes": 45,
   "max": 40,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 19,
+   "GEO": 16,
+   "STA": 5
+  },
+  "calc": 1
  },
  {
   "id": "mat5-i-p1",
@@ -1761,7 +2637,13 @@
   "title": "Mathematics · Stage 5 · Set I · Paper 1",
   "minutes": 45,
   "max": 40,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 23,
+   "GEO": 12,
+   "STA": 5
+  },
+  "calc": 0
  },
  {
   "id": "mat5-i-p2",
@@ -1773,7 +2655,13 @@
   "title": "Mathematics · Stage 5 · Set I · Paper 2",
   "minutes": 45,
   "max": 40,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 21,
+   "GEO": 13,
+   "STA": 6
+  },
+  "calc": 1
  },
  {
   "id": "mat5-j-p1",
@@ -1785,7 +2673,13 @@
   "title": "Mathematics · Stage 5 · Set J · Paper 1",
   "minutes": 45,
   "max": 40,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 22,
+   "GEO": 12,
+   "STA": 6
+  },
+  "calc": 0
  },
  {
   "id": "mat5-j-p2",
@@ -1797,7 +2691,13 @@
   "title": "Mathematics · Stage 5 · Set J · Paper 2",
   "minutes": 45,
   "max": 40,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 21,
+   "GEO": 14,
+   "STA": 5
+  },
+  "calc": 1
  },
  {
   "id": "sci5-a-p1",
@@ -1809,7 +2709,12 @@
   "title": "Science · Stage 5 · Set A · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 13
+  "questions": 13,
+  "topics": {
+   "BIO": 22,
+   "CHE": 3,
+   "PHY": 15
+  }
  },
  {
   "id": "sci5-a-p2",
@@ -1821,7 +2726,13 @@
   "title": "Science · Stage 5 · Set A · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 13
+  "questions": 13,
+  "topics": {
+   "BIO": 12,
+   "CHE": 12,
+   "PHY": 12,
+   "ESS": 4
+  }
  },
  {
   "id": "sci5-b-p1",
@@ -1833,7 +2744,13 @@
   "title": "Science · Stage 5 · Set B · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 13
+  "questions": 13,
+  "topics": {
+   "BIO": 8,
+   "CHE": 9,
+   "PHY": 19,
+   "ESS": 4
+  }
  },
  {
   "id": "sci5-b-p2",
@@ -1845,7 +2762,13 @@
   "title": "Science · Stage 5 · Set B · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 13
+  "questions": 13,
+  "topics": {
+   "BIO": 12,
+   "CHE": 3,
+   "PHY": 18,
+   "ESS": 7
+  }
  },
  {
   "id": "sci5-c-p1",
@@ -1857,7 +2780,13 @@
   "title": "Science · Stage 5 · Set C · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 13
+  "questions": 13,
+  "topics": {
+   "BIO": 12,
+   "CHE": 10,
+   "PHY": 15,
+   "ESS": 3
+  }
  },
  {
   "id": "sci5-c-p2",
@@ -1869,7 +2798,13 @@
   "title": "Science · Stage 5 · Set C · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 13
+  "questions": 13,
+  "topics": {
+   "BIO": 12,
+   "CHE": 7,
+   "PHY": 17,
+   "ESS": 4
+  }
  },
  {
   "id": "sci5-d-p1",
@@ -1881,7 +2816,13 @@
   "title": "Science · Stage 5 · Set D · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 13
+  "questions": 13,
+  "topics": {
+   "BIO": 15,
+   "CHE": 11,
+   "PHY": 11,
+   "ESS": 3
+  }
  },
  {
   "id": "sci5-d-p2",
@@ -1893,7 +2834,12 @@
   "title": "Science · Stage 5 · Set D · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 13
+  "questions": 13,
+  "topics": {
+   "BIO": 14,
+   "CHE": 6,
+   "PHY": 20
+  }
  },
  {
   "id": "sci5-e-p1",
@@ -1905,7 +2851,13 @@
   "title": "Science · Stage 5 · Set E · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 13
+  "questions": 13,
+  "topics": {
+   "BIO": 13,
+   "CHE": 6,
+   "PHY": 13,
+   "ESS": 8
+  }
  },
  {
   "id": "sci5-e-p2",
@@ -1917,7 +2869,13 @@
   "title": "Science · Stage 5 · Set E · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 13
+  "questions": 13,
+  "topics": {
+   "BIO": 11,
+   "CHE": 10,
+   "PHY": 13,
+   "ESS": 6
+  }
  },
  {
   "id": "sci5-f-p1",
@@ -1929,7 +2887,13 @@
   "title": "Science · Stage 5 · Set F · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 12
+  "questions": 12,
+  "topics": {
+   "BIO": 19,
+   "CHE": 7,
+   "PHY": 10,
+   "ESS": 4
+  }
  },
  {
   "id": "sci5-f-p2",
@@ -1941,7 +2905,12 @@
   "title": "Science · Stage 5 · Set F · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 12
+  "questions": 12,
+  "topics": {
+   "BIO": 18,
+   "CHE": 8,
+   "PHY": 14
+  }
  },
  {
   "id": "sci5-g-p1",
@@ -1953,7 +2922,13 @@
   "title": "Science · Stage 5 · Set G · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 12
+  "questions": 12,
+  "topics": {
+   "BIO": 12,
+   "CHE": 7,
+   "PHY": 13,
+   "ESS": 8
+  }
  },
  {
   "id": "sci5-g-p2",
@@ -1965,7 +2940,13 @@
   "title": "Science · Stage 5 · Set G · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 12
+  "questions": 12,
+  "topics": {
+   "BIO": 20,
+   "CHE": 7,
+   "PHY": 12,
+   "ESS": 1
+  }
  },
  {
   "id": "sci5-h-p1",
@@ -1977,7 +2958,13 @@
   "title": "Science · Stage 5 · Set H · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 12
+  "questions": 12,
+  "topics": {
+   "BIO": 18,
+   "CHE": 5,
+   "PHY": 13,
+   "ESS": 4
+  }
  },
  {
   "id": "sci5-h-p2",
@@ -1989,7 +2976,13 @@
   "title": "Science · Stage 5 · Set H · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 12
+  "questions": 12,
+  "topics": {
+   "BIO": 15,
+   "CHE": 7,
+   "PHY": 14,
+   "ESS": 4
+  }
  },
  {
   "id": "sci5-i-p1",
@@ -2001,7 +2994,13 @@
   "title": "Science · Stage 5 · Set I · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 12
+  "questions": 12,
+  "topics": {
+   "BIO": 16,
+   "CHE": 7,
+   "PHY": 13,
+   "ESS": 4
+  }
  },
  {
   "id": "sci5-i-p2",
@@ -2013,7 +3012,13 @@
   "title": "Science · Stage 5 · Set I · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 12
+  "questions": 12,
+  "topics": {
+   "BIO": 14,
+   "CHE": 7,
+   "PHY": 15,
+   "ESS": 4
+  }
  },
  {
   "id": "sci5-j-p1",
@@ -2025,7 +3030,12 @@
   "title": "Science · Stage 5 · Set J · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 12
+  "questions": 12,
+  "topics": {
+   "BIO": 20,
+   "CHE": 5,
+   "PHY": 15
+  }
  },
  {
   "id": "sci5-j-p2",
@@ -2037,7 +3047,13 @@
   "title": "Science · Stage 5 · Set J · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 12
+  "questions": 12,
+  "topics": {
+   "BIO": 9,
+   "CHE": 8,
+   "PHY": 16,
+   "ESS": 7
+  }
  },
  {
   "id": "esl6-a-p1",
@@ -2049,7 +3065,13 @@
   "title": "English as a Second Language · Stage 6 · Paper 1",
   "minutes": 60,
   "max": 48,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 12,
+   "USE": 12,
+   "LIS": 12,
+   "WRI": 12
+  }
  },
  {
   "id": "esl6-b-p1",
@@ -2061,7 +3083,13 @@
   "title": "English as a Second Language · Stage 6 · Paper 2",
   "minutes": 60,
   "max": 48,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 12,
+   "USE": 12,
+   "LIS": 12,
+   "WRI": 12
+  }
  },
  {
   "id": "esl6-c-p1",
@@ -2073,7 +3101,13 @@
   "title": "English as a Second Language · Stage 6 · Paper 3",
   "minutes": 60,
   "max": 48,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 12,
+   "USE": 12,
+   "LIS": 12,
+   "WRI": 12
+  }
  },
  {
   "id": "esl6-d-p1",
@@ -2085,7 +3119,13 @@
   "title": "English as a Second Language · Stage 6 · Paper 4",
   "minutes": 60,
   "max": 48,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 12,
+   "USE": 12,
+   "LIS": 12,
+   "WRI": 12
+  }
  },
  {
   "id": "esl6-e-p1",
@@ -2097,7 +3137,13 @@
   "title": "English as a Second Language · Stage 6 · Paper 5",
   "minutes": 60,
   "max": 48,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 12,
+   "USE": 12,
+   "LIS": 12,
+   "WRI": 12
+  }
  },
  {
   "id": "esl6-f-p1",
@@ -2109,7 +3155,13 @@
   "title": "English as a Second Language · Stage 6 · Paper 6",
   "minutes": 60,
   "max": 48,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 12,
+   "USE": 12,
+   "LIS": 12,
+   "WRI": 12
+  }
  },
  {
   "id": "esl6-g-p1",
@@ -2121,7 +3173,13 @@
   "title": "English as a Second Language · Stage 6 · Paper 7",
   "minutes": 60,
   "max": 48,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 12,
+   "USE": 12,
+   "LIS": 12,
+   "WRI": 12
+  }
  },
  {
   "id": "esl6-h-p1",
@@ -2133,7 +3191,13 @@
   "title": "English as a Second Language · Stage 6 · Paper 8",
   "minutes": 60,
   "max": 48,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 12,
+   "USE": 12,
+   "LIS": 12,
+   "WRI": 12
+  }
  },
  {
   "id": "esl6-i-p1",
@@ -2145,7 +3209,13 @@
   "title": "English as a Second Language · Stage 6 · Paper 9",
   "minutes": 60,
   "max": 48,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 12,
+   "USE": 12,
+   "LIS": 12,
+   "WRI": 12
+  }
  },
  {
   "id": "esl6-j-p1",
@@ -2157,7 +3227,13 @@
   "title": "English as a Second Language · Stage 6 · Paper 10",
   "minutes": 60,
   "max": 48,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 12,
+   "USE": 12,
+   "LIS": 12,
+   "WRI": 12
+  }
  },
  {
   "id": "mat6-a-p1",
@@ -2169,7 +3245,14 @@
   "title": "Mathematics · Stage 6 · Set A · Paper 1",
   "minutes": 45,
   "max": 40,
-  "questions": 16
+  "questions": 16,
+  "topics": {
+   "NUM": 23,
+   "ALG": 2,
+   "GEO": 11,
+   "STA": 4
+  },
+  "calc": 0
  },
  {
   "id": "mat6-a-p2",
@@ -2181,7 +3264,14 @@
   "title": "Mathematics · Stage 6 · Set A · Paper 2",
   "minutes": 45,
   "max": 40,
-  "questions": 16
+  "questions": 16,
+  "topics": {
+   "NUM": 19,
+   "ALG": 4,
+   "GEO": 12,
+   "STA": 5
+  },
+  "calc": 1
  },
  {
   "id": "mat6-b-p1",
@@ -2193,7 +3283,14 @@
   "title": "Mathematics · Stage 6 · Set B · Paper 1",
   "minutes": 45,
   "max": 40,
-  "questions": 16
+  "questions": 16,
+  "topics": {
+   "NUM": 26,
+   "ALG": 4,
+   "GEO": 5,
+   "STA": 5
+  },
+  "calc": 0
  },
  {
   "id": "mat6-b-p2",
@@ -2205,7 +3302,14 @@
   "title": "Mathematics · Stage 6 · Set B · Paper 2",
   "minutes": 45,
   "max": 40,
-  "questions": 16
+  "questions": 16,
+  "topics": {
+   "NUM": 16,
+   "ALG": 7,
+   "GEO": 8,
+   "STA": 9
+  },
+  "calc": 1
  },
  {
   "id": "mat6-c-p1",
@@ -2217,7 +3321,14 @@
   "title": "Mathematics · Stage 6 · Set C · Paper 1",
   "minutes": 45,
   "max": 40,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 24,
+   "ALG": 2,
+   "GEO": 6,
+   "STA": 8
+  },
+  "calc": 0
  },
  {
   "id": "mat6-c-p2",
@@ -2229,7 +3340,14 @@
   "title": "Mathematics · Stage 6 · Set C · Paper 2",
   "minutes": 45,
   "max": 40,
-  "questions": 16
+  "questions": 16,
+  "topics": {
+   "NUM": 21,
+   "ALG": 6,
+   "GEO": 10,
+   "STA": 3
+  },
+  "calc": 1
  },
  {
   "id": "mat6-d-p1",
@@ -2241,7 +3359,13 @@
   "title": "Mathematics · Stage 6 · Set D · Paper 1",
   "minutes": 45,
   "max": 40,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 24,
+   "GEO": 8,
+   "STA": 8
+  },
+  "calc": 0
  },
  {
   "id": "mat6-d-p2",
@@ -2253,7 +3377,14 @@
   "title": "Mathematics · Stage 6 · Set D · Paper 2",
   "minutes": 45,
   "max": 40,
-  "questions": 16
+  "questions": 16,
+  "topics": {
+   "NUM": 18,
+   "ALG": 5,
+   "GEO": 9,
+   "STA": 8
+  },
+  "calc": 1
  },
  {
   "id": "mat6-e-p1",
@@ -2265,7 +3396,14 @@
   "title": "Mathematics · Stage 6 · Set E · Paper 1",
   "minutes": 45,
   "max": 40,
-  "questions": 16
+  "questions": 16,
+  "topics": {
+   "NUM": 22,
+   "ALG": 2,
+   "GEO": 10,
+   "STA": 6
+  },
+  "calc": 0
  },
  {
   "id": "mat6-e-p2",
@@ -2277,7 +3415,14 @@
   "title": "Mathematics · Stage 6 · Set E · Paper 2",
   "minutes": 45,
   "max": 40,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 19,
+   "ALG": 4,
+   "GEO": 11,
+   "STA": 6
+  },
+  "calc": 1
  },
  {
   "id": "mat6-f-p1",
@@ -2289,7 +3434,14 @@
   "title": "Mathematics · Stage 6 · Set F · Paper 1",
   "minutes": 45,
   "max": 40,
-  "questions": 13
+  "questions": 13,
+  "topics": {
+   "NUM": 16,
+   "ALG": 2,
+   "GEO": 10,
+   "STA": 12
+  },
+  "calc": 0
  },
  {
   "id": "mat6-f-p2",
@@ -2301,7 +3453,14 @@
   "title": "Mathematics · Stage 6 · Set F · Paper 2",
   "minutes": 45,
   "max": 40,
-  "questions": 14
+  "questions": 14,
+  "topics": {
+   "NUM": 14,
+   "ALG": 10,
+   "GEO": 10,
+   "STA": 6
+  },
+  "calc": 1
  },
  {
   "id": "mat6-g-p1",
@@ -2313,7 +3472,14 @@
   "title": "Mathematics · Stage 6 · Set G · Paper 1",
   "minutes": 45,
   "max": 40,
-  "questions": 14
+  "questions": 14,
+  "topics": {
+   "NUM": 18,
+   "ALG": 3,
+   "GEO": 10,
+   "STA": 9
+  },
+  "calc": 0
  },
  {
   "id": "mat6-g-p2",
@@ -2325,7 +3491,14 @@
   "title": "Mathematics · Stage 6 · Set G · Paper 2",
   "minutes": 45,
   "max": 40,
-  "questions": 14
+  "questions": 14,
+  "topics": {
+   "NUM": 22,
+   "ALG": 4,
+   "GEO": 10,
+   "STA": 4
+  },
+  "calc": 1
  },
  {
   "id": "mat6-h-p1",
@@ -2337,7 +3510,14 @@
   "title": "Mathematics · Stage 6 · Set H · Paper 1",
   "minutes": 45,
   "max": 40,
-  "questions": 14
+  "questions": 14,
+  "topics": {
+   "NUM": 17,
+   "ALG": 3,
+   "GEO": 13,
+   "STA": 7
+  },
+  "calc": 0
  },
  {
   "id": "mat6-h-p2",
@@ -2349,7 +3529,14 @@
   "title": "Mathematics · Stage 6 · Set H · Paper 2",
   "minutes": 45,
   "max": 40,
-  "questions": 14
+  "questions": 14,
+  "topics": {
+   "NUM": 15,
+   "ALG": 7,
+   "GEO": 12,
+   "STA": 6
+  },
+  "calc": 1
  },
  {
   "id": "mat6-i-p1",
@@ -2361,7 +3548,14 @@
   "title": "Mathematics · Stage 6 · Set I · Paper 1",
   "minutes": 45,
   "max": 40,
-  "questions": 14
+  "questions": 14,
+  "topics": {
+   "NUM": 22,
+   "ALG": 2,
+   "GEO": 10,
+   "STA": 6
+  },
+  "calc": 0
  },
  {
   "id": "mat6-i-p2",
@@ -2373,7 +3567,14 @@
   "title": "Mathematics · Stage 6 · Set I · Paper 2",
   "minutes": 45,
   "max": 40,
-  "questions": 14
+  "questions": 14,
+  "topics": {
+   "NUM": 17,
+   "ALG": 3,
+   "GEO": 10,
+   "STA": 10
+  },
+  "calc": 1
  },
  {
   "id": "mat6-j-p1",
@@ -2385,7 +3586,14 @@
   "title": "Mathematics · Stage 6 · Set J · Paper 1",
   "minutes": 45,
   "max": 40,
-  "questions": 14
+  "questions": 14,
+  "topics": {
+   "NUM": 19,
+   "ALG": 10,
+   "GEO": 7,
+   "STA": 4
+  },
+  "calc": 0
  },
  {
   "id": "mat6-j-p2",
@@ -2397,7 +3605,14 @@
   "title": "Mathematics · Stage 6 · Set J · Paper 2",
   "minutes": 45,
   "max": 40,
-  "questions": 14
+  "questions": 14,
+  "topics": {
+   "NUM": 13,
+   "ALG": 7,
+   "GEO": 12,
+   "STA": 8
+  },
+  "calc": 1
  },
  {
   "id": "sci6-a-p1",
@@ -2409,7 +3624,13 @@
   "title": "Science · Stage 6 · Set A · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 11
+  "questions": 11,
+  "topics": {
+   "BIO": 9,
+   "CHE": 12,
+   "PHY": 10,
+   "ESS": 9
+  }
  },
  {
   "id": "sci6-a-p2",
@@ -2421,7 +3642,13 @@
   "title": "Science · Stage 6 · Set A · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 11
+  "questions": 11,
+  "topics": {
+   "BIO": 14,
+   "CHE": 8,
+   "PHY": 9,
+   "ESS": 9
+  }
  },
  {
   "id": "sci6-b-p1",
@@ -2433,7 +3660,13 @@
   "title": "Science · Stage 6 · Set B · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 11
+  "questions": 11,
+  "topics": {
+   "BIO": 17,
+   "CHE": 9,
+   "PHY": 11,
+   "ESS": 3
+  }
  },
  {
   "id": "sci6-b-p2",
@@ -2445,7 +3678,13 @@
   "title": "Science · Stage 6 · Set B · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 11
+  "questions": 11,
+  "topics": {
+   "BIO": 7,
+   "CHE": 9,
+   "PHY": 14,
+   "ESS": 10
+  }
  },
  {
   "id": "sci6-c-p1",
@@ -2457,7 +3696,13 @@
   "title": "Science · Stage 6 · Set C · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 11
+  "questions": 11,
+  "topics": {
+   "BIO": 13,
+   "CHE": 6,
+   "PHY": 14,
+   "ESS": 7
+  }
  },
  {
   "id": "sci6-c-p2",
@@ -2469,7 +3714,13 @@
   "title": "Science · Stage 6 · Set C · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 11
+  "questions": 11,
+  "topics": {
+   "BIO": 15,
+   "CHE": 7,
+   "PHY": 8,
+   "ESS": 10
+  }
  },
  {
   "id": "sci6-d-p1",
@@ -2481,7 +3732,13 @@
   "title": "Science · Stage 6 · Set D · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 11
+  "questions": 11,
+  "topics": {
+   "BIO": 12,
+   "CHE": 3,
+   "PHY": 19,
+   "ESS": 6
+  }
  },
  {
   "id": "sci6-d-p2",
@@ -2493,7 +3750,13 @@
   "title": "Science · Stage 6 · Set D · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 11
+  "questions": 11,
+  "topics": {
+   "BIO": 11,
+   "CHE": 11,
+   "PHY": 11,
+   "ESS": 7
+  }
  },
  {
   "id": "sci6-e-p1",
@@ -2505,7 +3768,13 @@
   "title": "Science · Stage 6 · Set E · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 11
+  "questions": 11,
+  "topics": {
+   "BIO": 9,
+   "CHE": 6,
+   "PHY": 17,
+   "ESS": 8
+  }
  },
  {
   "id": "sci6-e-p2",
@@ -2517,7 +3786,13 @@
   "title": "Science · Stage 6 · Set E · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 11
+  "questions": 11,
+  "topics": {
+   "BIO": 11,
+   "CHE": 19,
+   "PHY": 5,
+   "ESS": 5
+  }
  },
  {
   "id": "sci6-f-p1",
@@ -2529,7 +3804,14 @@
   "title": "Science · Stage 6 · Set F · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 9,
+   "CHE": 12,
+   "PHY": 4,
+   "ESS": 11,
+   "TWS": 4
+  }
  },
  {
   "id": "sci6-f-p2",
@@ -2541,7 +3823,14 @@
   "title": "Science · Stage 6 · Set F · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 4,
+   "CHE": 8,
+   "PHY": 16,
+   "ESS": 9,
+   "TWS": 3
+  }
  },
  {
   "id": "sci6-g-p1",
@@ -2553,7 +3842,14 @@
   "title": "Science · Stage 6 · Set G · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 3,
+   "CHE": 4,
+   "PHY": 9,
+   "ESS": 12,
+   "TWS": 12
+  }
  },
  {
   "id": "sci6-g-p2",
@@ -2565,7 +3861,14 @@
   "title": "Science · Stage 6 · Set G · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 8,
+   "CHE": 8,
+   "PHY": 9,
+   "ESS": 7,
+   "TWS": 8
+  }
  },
  {
   "id": "sci6-h-p1",
@@ -2577,7 +3880,14 @@
   "title": "Science · Stage 6 · Set H · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 5,
+   "CHE": 12,
+   "PHY": 8,
+   "ESS": 3,
+   "TWS": 12
+  }
  },
  {
   "id": "sci6-h-p2",
@@ -2589,7 +3899,14 @@
   "title": "Science · Stage 6 · Set H · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 11,
+   "CHE": 4,
+   "PHY": 21,
+   "ESS": 1,
+   "TWS": 3
+  }
  },
  {
   "id": "sci6-i-p1",
@@ -2601,7 +3918,14 @@
   "title": "Science · Stage 6 · Set I · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 12,
+   "CHE": 4,
+   "PHY": 8,
+   "ESS": 8,
+   "TWS": 8
+  }
  },
  {
   "id": "sci6-i-p2",
@@ -2613,7 +3937,14 @@
   "title": "Science · Stage 6 · Set I · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 4,
+   "CHE": 11,
+   "PHY": 16,
+   "ESS": 4,
+   "TWS": 5
+  }
  },
  {
   "id": "sci6-j-p1",
@@ -2625,7 +3956,14 @@
   "title": "Science · Stage 6 · Set J · Paper 1",
   "minutes": 35,
   "max": 40,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 3,
+   "CHE": 8,
+   "PHY": 8,
+   "ESS": 13,
+   "TWS": 8
+  }
  },
  {
   "id": "sci6-j-p2",
@@ -2637,7 +3975,14 @@
   "title": "Science · Stage 6 · Set J · Paper 2",
   "minutes": 35,
   "max": 40,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "BIO": 11,
+   "CHE": 4,
+   "PHY": 17,
+   "ESS": 4,
+   "TWS": 4
+  }
  },
  {
   "id": "esl7-a-p1",
@@ -2649,7 +3994,13 @@
   "title": "English as a Second Language · Stage 7 · Paper 1",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "esl7-b-p1",
@@ -2661,7 +4012,13 @@
   "title": "English as a Second Language · Stage 7 · Paper 2",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "esl7-c-p1",
@@ -2673,7 +4030,13 @@
   "title": "English as a Second Language · Stage 7 · Paper 3",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "esl7-d-p1",
@@ -2685,7 +4048,13 @@
   "title": "English as a Second Language · Stage 7 · Paper 4",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "esl7-e-p1",
@@ -2697,7 +4066,13 @@
   "title": "English as a Second Language · Stage 7 · Paper 5",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "esl7-f-p1",
@@ -2709,7 +4084,13 @@
   "title": "English as a Second Language · Stage 7 · Paper 6",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "esl7-g-p1",
@@ -2721,7 +4102,13 @@
   "title": "English as a Second Language · Stage 7 · Paper 7",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "esl7-h-p1",
@@ -2733,7 +4120,13 @@
   "title": "English as a Second Language · Stage 7 · Paper 8",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "esl7-i-p1",
@@ -2745,7 +4138,13 @@
   "title": "English as a Second Language · Stage 7 · Paper 9",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "esl7-j-p1",
@@ -2757,7 +4156,13 @@
   "title": "English as a Second Language · Stage 7 · Paper 10",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "mat7-a-p1",
@@ -2769,7 +4174,14 @@
   "title": "Mathematics · Stage 7 · Set A · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 22
+  "questions": 22,
+  "topics": {
+   "NUM": 17,
+   "ALG": 10,
+   "GEO": 13,
+   "STA": 10
+  },
+  "calc": 0
  },
  {
   "id": "mat7-a-p2",
@@ -2781,7 +4193,14 @@
   "title": "Mathematics · Stage 7 · Set A · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 22
+  "questions": 22,
+  "topics": {
+   "NUM": 17,
+   "ALG": 8,
+   "GEO": 15,
+   "STA": 10
+  },
+  "calc": 1
  },
  {
   "id": "mat7-b-p1",
@@ -2793,7 +4212,14 @@
   "title": "Mathematics · Stage 7 · Set B · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 22
+  "questions": 22,
+  "topics": {
+   "NUM": 18,
+   "ALG": 9,
+   "GEO": 12,
+   "STA": 11
+  },
+  "calc": 0
  },
  {
   "id": "mat7-b-p2",
@@ -2805,7 +4231,14 @@
   "title": "Mathematics · Stage 7 · Set B · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 22
+  "questions": 22,
+  "topics": {
+   "NUM": 15,
+   "ALG": 11,
+   "GEO": 9,
+   "STA": 15
+  },
+  "calc": 1
  },
  {
   "id": "mat7-c-p1",
@@ -2817,7 +4250,14 @@
   "title": "Mathematics · Stage 7 · Set C · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 22
+  "questions": 22,
+  "topics": {
+   "NUM": 20,
+   "ALG": 10,
+   "GEO": 12,
+   "STA": 8
+  },
+  "calc": 0
  },
  {
   "id": "mat7-c-p2",
@@ -2829,7 +4269,14 @@
   "title": "Mathematics · Stage 7 · Set C · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 22
+  "questions": 22,
+  "topics": {
+   "NUM": 20,
+   "ALG": 10,
+   "GEO": 9,
+   "STA": 11
+  },
+  "calc": 1
  },
  {
   "id": "mat7-d-p1",
@@ -2841,7 +4288,14 @@
   "title": "Mathematics · Stage 7 · Set D · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 22
+  "questions": 22,
+  "topics": {
+   "NUM": 17,
+   "ALG": 9,
+   "GEO": 13,
+   "STA": 11
+  },
+  "calc": 0
  },
  {
   "id": "mat7-d-p2",
@@ -2853,7 +4307,14 @@
   "title": "Mathematics · Stage 7 · Set D · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 22
+  "questions": 22,
+  "topics": {
+   "NUM": 16,
+   "ALG": 14,
+   "GEO": 11,
+   "STA": 9
+  },
+  "calc": 1
  },
  {
   "id": "mat7-e-p1",
@@ -2865,7 +4326,14 @@
   "title": "Mathematics · Stage 7 · Set E · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 22
+  "questions": 22,
+  "topics": {
+   "NUM": 17,
+   "ALG": 11,
+   "GEO": 11,
+   "STA": 11
+  },
+  "calc": 0
  },
  {
   "id": "mat7-e-p2",
@@ -2877,7 +4345,14 @@
   "title": "Mathematics · Stage 7 · Set E · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 22
+  "questions": 22,
+  "topics": {
+   "NUM": 16,
+   "ALG": 10,
+   "GEO": 11,
+   "STA": 13
+  },
+  "calc": 1
  },
  {
   "id": "mat7-f-p1",
@@ -2889,7 +4364,14 @@
   "title": "Mathematics · Stage 7 · Set F · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 15,
+   "ALG": 12,
+   "GEO": 13,
+   "STA": 10
+  },
+  "calc": 0
  },
  {
   "id": "mat7-f-p2",
@@ -2901,7 +4383,14 @@
   "title": "Mathematics · Stage 7 · Set F · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 12,
+   "ALG": 17,
+   "GEO": 13,
+   "STA": 8
+  },
+  "calc": 1
  },
  {
   "id": "mat7-g-p1",
@@ -2913,7 +4402,14 @@
   "title": "Mathematics · Stage 7 · Set G · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 10,
+   "ALG": 10,
+   "GEO": 13,
+   "STA": 17
+  },
+  "calc": 0
  },
  {
   "id": "mat7-g-p2",
@@ -2925,7 +4421,14 @@
   "title": "Mathematics · Stage 7 · Set G · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 23,
+   "ALG": 14,
+   "GEO": 10,
+   "STA": 3
+  },
+  "calc": 1
  },
  {
   "id": "mat7-h-p1",
@@ -2937,7 +4440,14 @@
   "title": "Mathematics · Stage 7 · Set H · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 17,
+   "ALG": 11,
+   "GEO": 13,
+   "STA": 9
+  },
+  "calc": 0
  },
  {
   "id": "mat7-h-p2",
@@ -2949,7 +4459,14 @@
   "title": "Mathematics · Stage 7 · Set H · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 16,
+   "ALG": 11,
+   "GEO": 15,
+   "STA": 8
+  },
+  "calc": 1
  },
  {
   "id": "mat7-i-p1",
@@ -2961,7 +4478,14 @@
   "title": "Mathematics · Stage 7 · Set I · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 13,
+   "ALG": 11,
+   "GEO": 13,
+   "STA": 13
+  },
+  "calc": 0
  },
  {
   "id": "mat7-i-p2",
@@ -2973,7 +4497,14 @@
   "title": "Mathematics · Stage 7 · Set I · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 10,
+   "ALG": 16,
+   "GEO": 10,
+   "STA": 14
+  },
+  "calc": 1
  },
  {
   "id": "mat7-j-p1",
@@ -2985,7 +4516,14 @@
   "title": "Mathematics · Stage 7 · Set J · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 14,
+   "ALG": 8,
+   "GEO": 15,
+   "STA": 13
+  },
+  "calc": 0
  },
  {
   "id": "mat7-j-p2",
@@ -2997,7 +4535,14 @@
   "title": "Mathematics · Stage 7 · Set J · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 12,
+   "ALG": 13,
+   "GEO": 16,
+   "STA": 9
+  },
+  "calc": 1
  },
  {
   "id": "sci7-a-p1",
@@ -3009,7 +4554,13 @@
   "title": "Science · Stage 7 · Set A · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "BIO": 12,
+   "CHE": 16,
+   "PHY": 11,
+   "ESS": 11
+  }
  },
  {
   "id": "sci7-a-p2",
@@ -3021,7 +4572,13 @@
   "title": "Science · Stage 7 · Set A · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "BIO": 12,
+   "CHE": 13,
+   "PHY": 14,
+   "ESS": 11
+  }
  },
  {
   "id": "sci7-b-p1",
@@ -3033,7 +4590,13 @@
   "title": "Science · Stage 7 · Set B · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "BIO": 10,
+   "CHE": 16,
+   "PHY": 17,
+   "ESS": 7
+  }
  },
  {
   "id": "sci7-b-p2",
@@ -3045,7 +4608,13 @@
   "title": "Science · Stage 7 · Set B · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "BIO": 13,
+   "CHE": 15,
+   "PHY": 16,
+   "ESS": 6
+  }
  },
  {
   "id": "sci7-c-p1",
@@ -3057,7 +4626,13 @@
   "title": "Science · Stage 7 · Set C · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "BIO": 15,
+   "CHE": 13,
+   "PHY": 15,
+   "ESS": 7
+  }
  },
  {
   "id": "sci7-c-p2",
@@ -3069,7 +4644,13 @@
   "title": "Science · Stage 7 · Set C · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "BIO": 15,
+   "CHE": 15,
+   "PHY": 12,
+   "ESS": 8
+  }
  },
  {
   "id": "sci7-d-p1",
@@ -3081,7 +4662,13 @@
   "title": "Science · Stage 7 · Set D · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "BIO": 12,
+   "CHE": 22,
+   "PHY": 9,
+   "ESS": 7
+  }
  },
  {
   "id": "sci7-d-p2",
@@ -3093,7 +4680,13 @@
   "title": "Science · Stage 7 · Set D · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "BIO": 17,
+   "CHE": 15,
+   "PHY": 12,
+   "ESS": 6
+  }
  },
  {
   "id": "sci7-e-p1",
@@ -3105,7 +4698,13 @@
   "title": "Science · Stage 7 · Set E · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "BIO": 17,
+   "CHE": 15,
+   "PHY": 11,
+   "ESS": 7
+  }
  },
  {
   "id": "sci7-e-p2",
@@ -3117,7 +4716,13 @@
   "title": "Science · Stage 7 · Set E · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "BIO": 15,
+   "CHE": 14,
+   "PHY": 16,
+   "ESS": 5
+  }
  },
  {
   "id": "sci7-f-p1",
@@ -3129,7 +4734,13 @@
   "title": "Science · Stage 7 · Set F · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 14,
+  "topics": {
+   "BIO": 14,
+   "CHE": 14,
+   "PHY": 14,
+   "ESS": 8
+  }
  },
  {
   "id": "sci7-f-p2",
@@ -3141,7 +4752,13 @@
   "title": "Science · Stage 7 · Set F · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 14,
+  "topics": {
+   "BIO": 11,
+   "CHE": 19,
+   "PHY": 9,
+   "ESS": 11
+  }
  },
  {
   "id": "sci7-g-p1",
@@ -3153,7 +4770,13 @@
   "title": "Science · Stage 7 · Set G · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 14,
+  "topics": {
+   "BIO": 11,
+   "CHE": 9,
+   "PHY": 10,
+   "ESS": 20
+  }
  },
  {
   "id": "sci7-g-p2",
@@ -3165,7 +4788,13 @@
   "title": "Science · Stage 7 · Set G · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 14,
+  "topics": {
+   "BIO": 12,
+   "CHE": 16,
+   "PHY": 14,
+   "ESS": 8
+  }
  },
  {
   "id": "sci7-h-p1",
@@ -3177,7 +4806,13 @@
   "title": "Science · Stage 7 · Set H · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 14,
+  "topics": {
+   "BIO": 12,
+   "CHE": 17,
+   "PHY": 12,
+   "ESS": 9
+  }
  },
  {
   "id": "sci7-h-p2",
@@ -3189,7 +4824,13 @@
   "title": "Science · Stage 7 · Set H · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 14,
+  "topics": {
+   "BIO": 15,
+   "CHE": 18,
+   "PHY": 10,
+   "ESS": 7
+  }
  },
  {
   "id": "sci7-i-p1",
@@ -3201,7 +4842,13 @@
   "title": "Science · Stage 7 · Set I · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 14,
+  "topics": {
+   "BIO": 9,
+   "CHE": 11,
+   "PHY": 10,
+   "ESS": 20
+  }
  },
  {
   "id": "sci7-i-p2",
@@ -3213,7 +4860,13 @@
   "title": "Science · Stage 7 · Set I · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 14,
+  "topics": {
+   "BIO": 17,
+   "CHE": 16,
+   "PHY": 8,
+   "ESS": 9
+  }
  },
  {
   "id": "sci7-j-p1",
@@ -3225,7 +4878,13 @@
   "title": "Science · Stage 7 · Set J · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 14,
+  "topics": {
+   "BIO": 17,
+   "CHE": 14,
+   "PHY": 17,
+   "ESS": 2
+  }
  },
  {
   "id": "sci7-j-p2",
@@ -3237,7 +4896,13 @@
   "title": "Science · Stage 7 · Set J · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 14,
+  "topics": {
+   "BIO": 11,
+   "CHE": 18,
+   "PHY": 11,
+   "ESS": 10
+  }
  },
  {
   "id": "esl8-a-p1",
@@ -3249,7 +4914,13 @@
   "title": "English as a Second Language · Stage 8 · Paper 1",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "esl8-b-p1",
@@ -3261,7 +4932,13 @@
   "title": "English as a Second Language · Stage 8 · Paper 2",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "esl8-c-p1",
@@ -3273,7 +4950,13 @@
   "title": "English as a Second Language · Stage 8 · Paper 3",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "esl8-d-p1",
@@ -3285,7 +4968,13 @@
   "title": "English as a Second Language · Stage 8 · Paper 4",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "esl8-e-p1",
@@ -3297,7 +4986,13 @@
   "title": "English as a Second Language · Stage 8 · Paper 5",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "esl8-f-p1",
@@ -3309,7 +5004,13 @@
   "title": "English as a Second Language · Stage 8 · Paper 6",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "esl8-g-p1",
@@ -3321,7 +5022,13 @@
   "title": "English as a Second Language · Stage 8 · Paper 7",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "esl8-h-p1",
@@ -3333,7 +5040,13 @@
   "title": "English as a Second Language · Stage 8 · Paper 8",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "esl8-i-p1",
@@ -3345,7 +5058,13 @@
   "title": "English as a Second Language · Stage 8 · Paper 9",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "esl8-j-p1",
@@ -3357,7 +5076,13 @@
   "title": "English as a Second Language · Stage 8 · Paper 10",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "mat8-b-p2",
@@ -3369,7 +5094,14 @@
   "title": "Mathematics · Stage 8 · Set B · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 22
+  "questions": 22,
+  "topics": {
+   "NUM": 15,
+   "ALG": 15,
+   "GEO": 12,
+   "STA": 8
+  },
+  "calc": 1
  },
  {
   "id": "mat8-c-p1",
@@ -3381,7 +5113,14 @@
   "title": "Mathematics · Stage 8 · Set C · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 21
+  "questions": 21,
+  "topics": {
+   "NUM": 18,
+   "ALG": 11,
+   "GEO": 14,
+   "STA": 7
+  },
+  "calc": 0
  },
  {
   "id": "mat8-c-p2",
@@ -3393,7 +5132,14 @@
   "title": "Mathematics · Stage 8 · Set C · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 22
+  "questions": 22,
+  "topics": {
+   "NUM": 15,
+   "ALG": 14,
+   "GEO": 11,
+   "STA": 10
+  },
+  "calc": 1
  },
  {
   "id": "mat8-d-p1",
@@ -3405,7 +5151,14 @@
   "title": "Mathematics · Stage 8 · Set D · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 21
+  "questions": 21,
+  "topics": {
+   "NUM": 17,
+   "ALG": 13,
+   "GEO": 16,
+   "STA": 4
+  },
+  "calc": 0
  },
  {
   "id": "mat8-d-p2",
@@ -3417,7 +5170,14 @@
   "title": "Mathematics · Stage 8 · Set D · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 22
+  "questions": 22,
+  "topics": {
+   "NUM": 16,
+   "ALG": 14,
+   "GEO": 11,
+   "STA": 9
+  },
+  "calc": 1
  },
  {
   "id": "mat8-e-p1",
@@ -3429,7 +5189,14 @@
   "title": "Mathematics · Stage 8 · Set E · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 22
+  "questions": 22,
+  "topics": {
+   "NUM": 20,
+   "ALG": 11,
+   "GEO": 10,
+   "STA": 9
+  },
+  "calc": 0
  },
  {
   "id": "mat8-e-p2",
@@ -3441,7 +5208,14 @@
   "title": "Mathematics · Stage 8 · Set E · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 21
+  "questions": 21,
+  "topics": {
+   "NUM": 13,
+   "ALG": 12,
+   "GEO": 11,
+   "STA": 14
+  },
+  "calc": 1
  },
  {
   "id": "mat8-g-p2",
@@ -3453,7 +5227,14 @@
   "title": "Mathematics · Stage 8 · Set G · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 17,
+   "ALG": 14,
+   "GEO": 13,
+   "STA": 6
+  },
+  "calc": 1
  },
  {
   "id": "mat8-h-p1",
@@ -3465,7 +5246,14 @@
   "title": "Mathematics · Stage 8 · Set H · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 19,
+   "ALG": 13,
+   "GEO": 11,
+   "STA": 7
+  },
+  "calc": 0
  },
  {
   "id": "mat8-h-p2",
@@ -3477,7 +5265,14 @@
   "title": "Mathematics · Stage 8 · Set H · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 19
+  "questions": 19,
+  "topics": {
+   "NUM": 13,
+   "ALG": 14,
+   "GEO": 15,
+   "STA": 8
+  },
+  "calc": 1
  },
  {
   "id": "mat8-i-p1",
@@ -3489,7 +5284,14 @@
   "title": "Mathematics · Stage 8 · Set I · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 15,
+   "ALG": 13,
+   "GEO": 13,
+   "STA": 9
+  },
+  "calc": 0
  },
  {
   "id": "mat8-i-p2",
@@ -3501,7 +5303,14 @@
   "title": "Mathematics · Stage 8 · Set I · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 17,
+   "ALG": 11,
+   "GEO": 14,
+   "STA": 8
+  },
+  "calc": 1
  },
  {
   "id": "mat8-j-p1",
@@ -3513,7 +5322,14 @@
   "title": "Mathematics · Stage 8 · Set J · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 11,
+   "ALG": 15,
+   "GEO": 9,
+   "STA": 15
+  },
+  "calc": 0
  },
  {
   "id": "mat8-j-p2",
@@ -3525,7 +5341,14 @@
   "title": "Mathematics · Stage 8 · Set J · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 12,
+   "ALG": 18,
+   "GEO": 13,
+   "STA": 7
+  },
+  "calc": 1
  },
  {
   "id": "mat8-a-p1",
@@ -3537,7 +5360,14 @@
   "title": "Maths · Stage 8 · Set A · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 23
+  "questions": 23,
+  "topics": {
+   "NUM": 16,
+   "ALG": 15,
+   "GEO": 12,
+   "STA": 7
+  },
+  "calc": 0
  },
  {
   "id": "mat8-a-p2",
@@ -3549,7 +5379,14 @@
   "title": "Maths · Stage 8 · Set A · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 23
+  "questions": 23,
+  "topics": {
+   "NUM": 17,
+   "ALG": 15,
+   "GEO": 12,
+   "STA": 6
+  },
+  "calc": 1
  },
  {
   "id": "mat8-b-p1",
@@ -3561,7 +5398,14 @@
   "title": "Maths · Stage 8 · Set B · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 23
+  "questions": 23,
+  "topics": {
+   "NUM": 18,
+   "ALG": 15,
+   "GEO": 10,
+   "STA": 7
+  },
+  "calc": 0
  },
  {
   "id": "mat8-f-p1",
@@ -3573,7 +5417,14 @@
   "title": "Maths · Stage 8 · Set F · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 17,
+   "ALG": 16,
+   "GEO": 12,
+   "STA": 5
+  },
+  "calc": 0
  },
  {
   "id": "mat8-f-p2",
@@ -3585,7 +5436,14 @@
   "title": "Maths · Stage 8 · Set F · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 13,
+   "ALG": 11,
+   "GEO": 16,
+   "STA": 10
+  },
+  "calc": 1
  },
  {
   "id": "mat8-g-p1",
@@ -3597,7 +5455,14 @@
   "title": "Maths · Stage 8 · Set G · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 19
+  "questions": 19,
+  "topics": {
+   "NUM": 14,
+   "ALG": 9,
+   "GEO": 16,
+   "STA": 11
+  },
+  "calc": 0
  },
  {
   "id": "sci8-a-p1",
@@ -3609,7 +5474,13 @@
   "title": "Science · Stage 8 · Set A · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 16
+  "questions": 16,
+  "topics": {
+   "BIO": 20,
+   "CHE": 13,
+   "PHY": 12,
+   "ESS": 5
+  }
  },
  {
   "id": "sci8-a-p2",
@@ -3621,7 +5492,14 @@
   "title": "Science · Stage 8 · Set A · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "BIO": 13,
+   "CHE": 13,
+   "PHY": 16,
+   "ESS": 4,
+   "TWS": 4
+  }
  },
  {
   "id": "sci8-b-p1",
@@ -3633,7 +5511,13 @@
   "title": "Science · Stage 8 · Set B · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "BIO": 18,
+   "CHE": 11,
+   "PHY": 18,
+   "ESS": 3
+  }
  },
  {
   "id": "sci8-b-p2",
@@ -3645,7 +5529,13 @@
   "title": "Science · Stage 8 · Set B · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "BIO": 16,
+   "CHE": 12,
+   "PHY": 15,
+   "ESS": 7
+  }
  },
  {
   "id": "sci8-c-p1",
@@ -3657,7 +5547,14 @@
   "title": "Science · Stage 8 · Set C · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "BIO": 11,
+   "CHE": 14,
+   "PHY": 18,
+   "ESS": 5,
+   "TWS": 2
+  }
  },
  {
   "id": "sci8-c-p2",
@@ -3669,7 +5566,14 @@
   "title": "Science · Stage 8 · Set C · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "BIO": 11,
+   "CHE": 9,
+   "PHY": 15,
+   "ESS": 6,
+   "TWS": 9
+  }
  },
  {
   "id": "sci8-d-p1",
@@ -3681,7 +5585,14 @@
   "title": "Science · Stage 8 · Set D · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 14,
+  "topics": {
+   "BIO": 11,
+   "CHE": 6,
+   "PHY": 16,
+   "ESS": 11,
+   "TWS": 6
+  }
  },
  {
   "id": "sci8-d-p2",
@@ -3693,7 +5604,14 @@
   "title": "Science · Stage 8 · Set D · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "BIO": 9,
+   "CHE": 14,
+   "PHY": 12,
+   "ESS": 9,
+   "TWS": 6
+  }
  },
  {
   "id": "sci8-e-p1",
@@ -3705,7 +5623,14 @@
   "title": "Science · Stage 8 · Set E · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 16
+  "questions": 16,
+  "topics": {
+   "BIO": 12,
+   "CHE": 12,
+   "PHY": 19,
+   "ESS": 4,
+   "TWS": 3
+  }
  },
  {
   "id": "sci8-e-p2",
@@ -3717,7 +5642,14 @@
   "title": "Science · Stage 8 · Set E · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "BIO": 8,
+   "CHE": 12,
+   "PHY": 19,
+   "ESS": 7,
+   "TWS": 4
+  }
  },
  {
   "id": "sci8-f-p1",
@@ -3729,7 +5661,13 @@
   "title": "Science · Stage 8 · Set F · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 13
+  "questions": 13,
+  "topics": {
+   "BIO": 11,
+   "CHE": 18,
+   "PHY": 13,
+   "ESS": 8
+  }
  },
  {
   "id": "sci8-f-p2",
@@ -3741,7 +5679,14 @@
   "title": "Science · Stage 8 · Set F · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 13
+  "questions": 13,
+  "topics": {
+   "BIO": 14,
+   "CHE": 13,
+   "PHY": 14,
+   "ESS": 4,
+   "TWS": 5
+  }
  },
  {
   "id": "sci8-g-p1",
@@ -3753,7 +5698,13 @@
   "title": "Science · Stage 8 · Set G · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 14,
+  "topics": {
+   "BIO": 17,
+   "CHE": 13,
+   "PHY": 16,
+   "ESS": 4
+  }
  },
  {
   "id": "sci8-g-p2",
@@ -3765,7 +5716,14 @@
   "title": "Science · Stage 8 · Set G · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 14,
+  "topics": {
+   "BIO": 14,
+   "CHE": 10,
+   "PHY": 15,
+   "ESS": 6,
+   "TWS": 5
+  }
  },
  {
   "id": "sci8-h-p1",
@@ -3777,7 +5735,14 @@
   "title": "Science · Stage 8 · Set H · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 14,
+  "topics": {
+   "BIO": 13,
+   "CHE": 16,
+   "PHY": 11,
+   "ESS": 4,
+   "TWS": 6
+  }
  },
  {
   "id": "sci8-h-p2",
@@ -3789,7 +5754,14 @@
   "title": "Science · Stage 8 · Set H · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 14,
+  "topics": {
+   "BIO": 14,
+   "CHE": 10,
+   "PHY": 14,
+   "ESS": 8,
+   "TWS": 4
+  }
  },
  {
   "id": "sci8-i-p1",
@@ -3801,7 +5773,14 @@
   "title": "Science · Stage 8 · Set I · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 14,
+  "topics": {
+   "BIO": 12,
+   "CHE": 10,
+   "PHY": 10,
+   "ESS": 10,
+   "TWS": 8
+  }
  },
  {
   "id": "sci8-i-p2",
@@ -3813,7 +5792,14 @@
   "title": "Science · Stage 8 · Set I · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 14,
+  "topics": {
+   "BIO": 11,
+   "CHE": 16,
+   "PHY": 15,
+   "ESS": 7,
+   "TWS": 1
+  }
  },
  {
   "id": "sci8-j-p1",
@@ -3825,7 +5811,13 @@
   "title": "Science · Stage 8 · Set J · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 14,
+  "topics": {
+   "BIO": 14,
+   "CHE": 12,
+   "PHY": 16,
+   "ESS": 8
+  }
  },
  {
   "id": "sci8-j-p2",
@@ -3837,7 +5829,14 @@
   "title": "Science · Stage 8 · Set J · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 14
+  "questions": 14,
+  "topics": {
+   "BIO": 13,
+   "CHE": 15,
+   "PHY": 9,
+   "ESS": 7,
+   "TWS": 6
+  }
  },
  {
   "id": "esl9-a-p1",
@@ -3849,7 +5848,13 @@
   "title": "English as a Second Language · Stage 9 · Paper 1",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "esl9-b-p1",
@@ -3861,7 +5866,13 @@
   "title": "English as a Second Language · Stage 9 · Paper 2",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "esl9-c-p1",
@@ -3873,7 +5884,13 @@
   "title": "English as a Second Language · Stage 9 · Paper 3",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "esl9-d-p1",
@@ -3885,7 +5902,13 @@
   "title": "English as a Second Language · Stage 9 · Paper 4",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "esl9-e-p1",
@@ -3897,7 +5920,13 @@
   "title": "English as a Second Language · Stage 9 · Paper 5",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "esl9-f-p1",
@@ -3909,7 +5938,13 @@
   "title": "English as a Second Language · Stage 9 · Paper 6",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "esl9-g-p1",
@@ -3921,7 +5956,13 @@
   "title": "English as a Second Language · Stage 9 · Paper 7",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "esl9-h-p1",
@@ -3933,7 +5974,13 @@
   "title": "English as a Second Language · Stage 9 · Paper 8",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "esl9-i-p1",
@@ -3945,7 +5992,13 @@
   "title": "English as a Second Language · Stage 9 · Paper 9",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "esl9-j-p1",
@@ -3957,7 +6010,13 @@
   "title": "English as a Second Language · Stage 9 · Paper 10",
   "minutes": 75,
   "max": 60,
-  "questions": 10
+  "questions": 10,
+  "topics": {
+   "REA": 15,
+   "USE": 15,
+   "LIS": 15,
+   "WRI": 15
+  }
  },
  {
   "id": "mat9-a-p1",
@@ -3969,7 +6028,14 @@
   "title": "Mathematics · Stage 9 · Set A · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 22
+  "questions": 22,
+  "topics": {
+   "NUM": 13,
+   "ALG": 15,
+   "GEO": 12,
+   "STA": 10
+  },
+  "calc": 0
  },
  {
   "id": "mat9-a-p2",
@@ -3981,7 +6047,14 @@
   "title": "Mathematics · Stage 9 · Set A · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 22
+  "questions": 22,
+  "topics": {
+   "NUM": 14,
+   "ALG": 12,
+   "GEO": 15,
+   "STA": 9
+  },
+  "calc": 1
  },
  {
   "id": "mat9-b-p1",
@@ -3993,7 +6066,14 @@
   "title": "Mathematics · Stage 9 · Set B · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 21
+  "questions": 21,
+  "topics": {
+   "NUM": 13,
+   "ALG": 13,
+   "GEO": 12,
+   "STA": 12
+  },
+  "calc": 0
  },
  {
   "id": "mat9-b-p2",
@@ -4005,7 +6085,14 @@
   "title": "Mathematics · Stage 9 · Set B · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 23
+  "questions": 23,
+  "topics": {
+   "NUM": 11,
+   "ALG": 16,
+   "GEO": 9,
+   "STA": 14
+  },
+  "calc": 1
  },
  {
   "id": "mat9-c-p1",
@@ -4017,7 +6104,14 @@
   "title": "Mathematics · Stage 9 · Set C · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 22
+  "questions": 22,
+  "topics": {
+   "NUM": 10,
+   "ALG": 15,
+   "GEO": 14,
+   "STA": 11
+  },
+  "calc": 0
  },
  {
   "id": "mat9-c-p2",
@@ -4029,7 +6123,14 @@
   "title": "Mathematics · Stage 9 · Set C · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 22
+  "questions": 22,
+  "topics": {
+   "NUM": 8,
+   "ALG": 18,
+   "GEO": 13,
+   "STA": 11
+  },
+  "calc": 1
  },
  {
   "id": "mat9-d-p1",
@@ -4041,7 +6142,14 @@
   "title": "Mathematics · Stage 9 · Set D · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 21
+  "questions": 21,
+  "topics": {
+   "NUM": 13,
+   "ALG": 15,
+   "GEO": 9,
+   "STA": 13
+  },
+  "calc": 0
  },
  {
   "id": "mat9-d-p2",
@@ -4053,7 +6161,14 @@
   "title": "Mathematics · Stage 9 · Set D · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 23
+  "questions": 23,
+  "topics": {
+   "NUM": 11,
+   "ALG": 12,
+   "GEO": 16,
+   "STA": 11
+  },
+  "calc": 1
  },
  {
   "id": "mat9-e-p1",
@@ -4065,7 +6180,14 @@
   "title": "Mathematics · Stage 9 · Set E · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 22
+  "questions": 22,
+  "topics": {
+   "NUM": 14,
+   "ALG": 17,
+   "GEO": 13,
+   "STA": 6
+  },
+  "calc": 0
  },
  {
   "id": "mat9-e-p2",
@@ -4077,7 +6199,14 @@
   "title": "Mathematics · Stage 9 · Set E · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 22
+  "questions": 22,
+  "topics": {
+   "NUM": 11,
+   "ALG": 17,
+   "GEO": 14,
+   "STA": 8
+  },
+  "calc": 1
  },
  {
   "id": "mat9-f-p1",
@@ -4089,7 +6218,14 @@
   "title": "Mathematics · Stage 9 · Set F · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 14,
+   "ALG": 14,
+   "GEO": 10,
+   "STA": 12
+  },
+  "calc": 0
  },
  {
   "id": "mat9-f-p2",
@@ -4101,7 +6237,14 @@
   "title": "Mathematics · Stage 9 · Set F · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 15,
+   "ALG": 15,
+   "GEO": 10,
+   "STA": 10
+  },
+  "calc": 1
  },
  {
   "id": "mat9-g-p1",
@@ -4113,7 +6256,14 @@
   "title": "Mathematics · Stage 9 · Set G · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 13,
+   "ALG": 14,
+   "GEO": 11,
+   "STA": 12
+  },
+  "calc": 0
  },
  {
   "id": "mat9-g-p2",
@@ -4125,7 +6275,14 @@
   "title": "Mathematics · Stage 9 · Set G · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 19
+  "questions": 19,
+  "topics": {
+   "NUM": 14,
+   "ALG": 11,
+   "GEO": 14,
+   "STA": 11
+  },
+  "calc": 1
  },
  {
   "id": "mat9-h-p1",
@@ -4137,7 +6294,14 @@
   "title": "Mathematics · Stage 9 · Set H · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 15,
+   "ALG": 19,
+   "GEO": 13,
+   "STA": 3
+  },
+  "calc": 0
  },
  {
   "id": "mat9-h-p2",
@@ -4149,7 +6313,14 @@
   "title": "Mathematics · Stage 9 · Set H · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 14,
+   "ALG": 12,
+   "GEO": 13,
+   "STA": 11
+  },
+  "calc": 1
  },
  {
   "id": "mat9-i-p1",
@@ -4161,7 +6332,14 @@
   "title": "Mathematics · Stage 9 · Set I · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 19
+  "questions": 19,
+  "topics": {
+   "NUM": 12,
+   "ALG": 15,
+   "GEO": 14,
+   "STA": 9
+  },
+  "calc": 0
  },
  {
   "id": "mat9-i-p2",
@@ -4173,7 +6351,14 @@
   "title": "Mathematics · Stage 9 · Set I · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 17
+  "questions": 17,
+  "topics": {
+   "NUM": 12,
+   "ALG": 14,
+   "GEO": 12,
+   "STA": 12
+  },
+  "calc": 1
  },
  {
   "id": "mat9-j-p1",
@@ -4185,7 +6370,14 @@
   "title": "Mathematics · Stage 9 · Set J · Paper 1",
   "minutes": 60,
   "max": 50,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 12,
+   "ALG": 15,
+   "GEO": 15,
+   "STA": 8
+  },
+  "calc": 0
  },
  {
   "id": "mat9-j-p2",
@@ -4197,7 +6389,14 @@
   "title": "Mathematics · Stage 9 · Set J · Paper 2",
   "minutes": 60,
   "max": 50,
-  "questions": 18
+  "questions": 18,
+  "topics": {
+   "NUM": 9,
+   "ALG": 16,
+   "GEO": 16,
+   "STA": 9
+  },
+  "calc": 1
  },
  {
   "id": "sci9-a-p1",
@@ -4209,7 +6408,13 @@
   "title": "Science · Stage 9 · Set A · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "BIO": 19,
+   "CHE": 12,
+   "PHY": 13,
+   "ESS": 6
+  }
  },
  {
   "id": "sci9-a-p2",
@@ -4221,7 +6426,13 @@
   "title": "Science · Stage 9 · Set A · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 16
+  "questions": 16,
+  "topics": {
+   "BIO": 9,
+   "CHE": 17,
+   "PHY": 16,
+   "ESS": 8
+  }
  },
  {
   "id": "sci9-b-p1",
@@ -4233,7 +6444,13 @@
   "title": "Science · Stage 9 · Set B · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "BIO": 13,
+   "CHE": 11,
+   "PHY": 15,
+   "ESS": 11
+  }
  },
  {
   "id": "sci9-b-p2",
@@ -4245,7 +6462,13 @@
   "title": "Science · Stage 9 · Set B · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 16
+  "questions": 16,
+  "topics": {
+   "BIO": 15,
+   "CHE": 13,
+   "PHY": 15,
+   "ESS": 7
+  }
  },
  {
   "id": "sci9-c-p1",
@@ -4257,7 +6480,13 @@
   "title": "Science · Stage 9 · Set C · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "BIO": 9,
+   "CHE": 13,
+   "PHY": 17,
+   "ESS": 11
+  }
  },
  {
   "id": "sci9-c-p2",
@@ -4269,7 +6498,13 @@
   "title": "Science · Stage 9 · Set C · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 16
+  "questions": 16,
+  "topics": {
+   "BIO": 18,
+   "CHE": 14,
+   "PHY": 12,
+   "ESS": 6
+  }
  },
  {
   "id": "sci9-d-p1",
@@ -4281,7 +6516,13 @@
   "title": "Science · Stage 9 · Set D · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "BIO": 9,
+   "CHE": 18,
+   "PHY": 13,
+   "ESS": 10
+  }
  },
  {
   "id": "sci9-d-p2",
@@ -4293,7 +6534,13 @@
   "title": "Science · Stage 9 · Set D · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 16
+  "questions": 16,
+  "topics": {
+   "BIO": 18,
+   "CHE": 13,
+   "PHY": 13,
+   "ESS": 6
+  }
  },
  {
   "id": "sci9-e-p1",
@@ -4305,7 +6552,13 @@
   "title": "Science · Stage 9 · Set E · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "BIO": 16,
+   "CHE": 13,
+   "PHY": 10,
+   "ESS": 11
+  }
  },
  {
   "id": "sci9-e-p2",
@@ -4317,7 +6570,13 @@
   "title": "Science · Stage 9 · Set E · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 16
+  "questions": 16,
+  "topics": {
+   "BIO": 14,
+   "CHE": 16,
+   "PHY": 15,
+   "ESS": 5
+  }
  },
  {
   "id": "sci9-f-p1",
@@ -4329,7 +6588,13 @@
   "title": "Science · Stage 9 · Set F · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "BIO": 9,
+   "CHE": 16,
+   "PHY": 16,
+   "ESS": 9
+  }
  },
  {
   "id": "sci9-f-p2",
@@ -4341,7 +6606,13 @@
   "title": "Science · Stage 9 · Set F · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 16
+  "questions": 16,
+  "topics": {
+   "BIO": 17,
+   "CHE": 10,
+   "PHY": 14,
+   "ESS": 9
+  }
  },
  {
   "id": "sci9-g-p1",
@@ -4353,7 +6624,13 @@
   "title": "Science · Stage 9 · Set G · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "BIO": 14,
+   "CHE": 12,
+   "PHY": 16,
+   "ESS": 8
+  }
  },
  {
   "id": "sci9-g-p2",
@@ -4365,7 +6642,13 @@
   "title": "Science · Stage 9 · Set G · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 16
+  "questions": 16,
+  "topics": {
+   "BIO": 14,
+   "CHE": 14,
+   "PHY": 16,
+   "ESS": 6
+  }
  },
  {
   "id": "sci9-h-p1",
@@ -4377,7 +6660,13 @@
   "title": "Science · Stage 9 · Set H · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "BIO": 15,
+   "CHE": 9,
+   "PHY": 16,
+   "ESS": 10
+  }
  },
  {
   "id": "sci9-h-p2",
@@ -4389,7 +6678,13 @@
   "title": "Science · Stage 9 · Set H · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 16
+  "questions": 16,
+  "topics": {
+   "BIO": 18,
+   "CHE": 9,
+   "PHY": 17,
+   "ESS": 6
+  }
  },
  {
   "id": "sci9-i-p1",
@@ -4401,7 +6696,13 @@
   "title": "Science · Stage 9 · Set I · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "BIO": 13,
+   "CHE": 17,
+   "PHY": 9,
+   "ESS": 11
+  }
  },
  {
   "id": "sci9-i-p2",
@@ -4413,7 +6714,13 @@
   "title": "Science · Stage 9 · Set I · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 16
+  "questions": 16,
+  "topics": {
+   "BIO": 17,
+   "CHE": 13,
+   "PHY": 11,
+   "ESS": 9
+  }
  },
  {
   "id": "sci9-j-p1",
@@ -4425,7 +6732,13 @@
   "title": "Science · Stage 9 · Set J · Paper 1",
   "minutes": 45,
   "max": 50,
-  "questions": 15
+  "questions": 15,
+  "topics": {
+   "BIO": 10,
+   "CHE": 17,
+   "PHY": 14,
+   "ESS": 9
+  }
  },
  {
   "id": "sci9-j-p2",
@@ -4437,6 +6750,12 @@
   "title": "Science · Stage 9 · Set J · Paper 2",
   "minutes": 45,
   "max": 50,
-  "questions": 16
+  "questions": 16,
+  "topics": {
+   "BIO": 15,
+   "CHE": 16,
+   "PHY": 13,
+   "ESS": 6
+  }
  }
 ]

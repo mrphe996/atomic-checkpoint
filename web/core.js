@@ -93,22 +93,23 @@
     else if (S.current) { const days = was ? was.days : []; await selectLearner(S.current); const st = cur(); st.days = Array.from(new Set([...(st.days || []), ...(days || [])])); }
     return C;
   }
+  const firstUnit = visitor => visitor && TestRules.GUEST_UNITS.find(unitReady) || (INDEX.units.find(u => u.ready) || { n: 1 }).n;   // a visitor starts at the unit that is open to everybody
   async function switchStage(g) {
     if (!STAGES.includes(g)) throw new Error('stage'); if (stageLocked(g)) throw new Error('locked'); if (g === STAGE && INDEX && C) return C;
     flush(); STAGE = g; INDEX = null; C = null; FINAL = null; for (const k of Object.keys(CACHE)) delete CACHE[k];
     try { localStorage.setItem('atomic.stage', String(g)); sessionStorage.removeItem('atomic.unit'); } catch (e) { }
-    await loadIndex(); await loadUnit(!S.me && TestRules.GUEST_UNITS.find(unitReady) || (INDEX.units.find(u => u.ready) || { n: 1 }).n);   // a visitor starts at the unit that is open to everybody
+    await loadIndex(); await loadUnit(firstUnit(!S.me));
     if (S.guest) startGuest(); else if (S.current) await selectLearner(S.current);
     return C;
   }
   async function boot() {
-    const meP = Backend.me(); meP.catch(() => { });   // the account and the course content load side by side
+    const meP = Backend.me(); let visitor = false; meP.then(m => { visitor = !m; }, () => { });   // the account and the course content load side by side; that nobody is signed in is known before the list of units is here
     if (LOCKED.has(STAGE)) { const me0 = await meP.catch(() => null); if (!isAdminMe(me0)) { STAGE = 7; INDEX = null; C = null; for (const k of Object.keys(CACHE)) delete CACHE[k]; try { localStorage.setItem('atomic.stage', '7'); sessionStorage.removeItem('atomic.unit'); } catch (e) { } } }
     await loadIndex();
     let want = null; try { want = Number(sessionStorage.getItem('atomic.unit')); } catch (e) { }
-    await loadUnit(want && unitReady(want) ? want : (INDEX.units.find(u => u.ready) || { n: 3 }).n);
+    await loadUnit(want && unitReady(want) ? want : firstUnit(visitor));
     S.me = await meP; S.profiles = {}; S.current = null; S.guest = false; S.org = null;
-    if (!S.me) { if (guestSaved()) { if (!want) await loadUnit(TestRules.GUEST_UNITS.find(unitReady) || UNO); startGuest(); } return S; }   // a returning visitor carries on where they stopped
+    if (!S.me) { if (!want) await loadUnit(firstUnit(true)); if (guestSaved()) startGuest(); return S; }   // a returning visitor carries on where they stopped
     [S.learners, S.sub, S.org] = await Promise.all([Backend.learners(), getSub().catch(() => ({ active: false, status: 'none' })), Backend.org ? Backend.org.me().catch(() => null) : null]);   // S.org: staff of a school
     const own = S.learners.find(l => l.user_id === S.me.user.id) || S.learners[0];
     let wantL = null; try { wantL = sessionStorage.getItem('atomic.learner'); } catch (e) { }
@@ -265,11 +266,12 @@
     const i = s.req.indexOf(q);
     return { what: `the “${QE.TYPE_VI[q.type]}” task (${reqName(s, q)}) in section ${s.id}`, route: 'ex-' + s.id.replace('.', '-'), idx: i, tab: 'req' };
   }
+  const expStep = () => { const xp = window.CamExp && CamExp.get(UNIT()); return { what: 'The unit experiment' + (xp ? ` – ${xp.title}` : ''), route: 'xp' }; };
   // the shared rule (the server asks the same at the start and at the hand-in), here in words and with the way to each thing
   function missingForTest(st) {
     if (S.tester) return [];
     return TestRules.missingForTest(C, st, UNIT(), ((st.test || {}).attempts || []).length).map(m => {
-      if (m.kind === 'exp') { const xp = window.CamExp && CamExp.get(UNIT()); return { what: 'The unit experiment' + (xp ? ` – ${xp.title}` : ''), route: 'xp' }; }
+      if (m.kind === 'exp') return expStep();
       const s = sec(m.sec), q = s.req[m.idx], r = s.id.replace('.', '-');
       if (m.kind === 'video') return { what: `Section ${s.id} ${isRead(s) ? 'lesson' : 'video'} – ${s.title}` + (stopsLeft(st, s).length ? ` (${stopsLeft(st, s).length} ${isRead(s) ? 'check' : 'pause'} question(s) left)` : (isRead(s) ? ' (not marked as finished)' : ' (not watched to the end)')), route: 'v-' + r };
       return { what: `Section ${s.id} · ${reqName(s, q)}: ${QE.TYPE_VI[q.type]} – “${q.prompt.slice(0, 60)}${q.prompt.length > 60 ? '…' : ''}”`, route: 'ex-' + r, idx: m.idx, tab: 'req' };
@@ -339,7 +341,9 @@
   const sittingAt = g => [UNIT(), ...Object.keys(S.states)].filter(u => /^stage\d+-unit\d+$/.test(u) && sitting(u === UNIT() ? cur() : S.states[u])).map(u => u.match(/\d+/g).map(Number)).find(x => !g || x[0] === g);
   // the free plan stands at a unit that is open: the one with a running test, the last one with work in it, else the first. The marks of a paper stay in reach when its plan is over, also while another course runs or the learner has moved on to another Stage (PLAN-MARKS-01, PLAN-MARKS-02)
   const atMarks = () => location.hash === '#result' && !!lastAttempt(cur());
-  const freeStart = async () => { const n = freeMode() && (sittingAt(STAGE) || [])[1]; if (n || freeMode() && !freeUnit(UNO) && !atMarks()) await switchUnit(n || PREVIEW.filter(n => S.states[unitId(n)]).pop() || PREVIEW[0]); };
+  const begun = st => Object.values(st.video).some(v => v.pos || v.completed || Object.keys(v.stops).length) || Object.keys(st.items).length > 0;   // an entry alone says nothing: a page makes one for every lesson it lists
+  const freeStart = async () => { if (S.guest) { if (!guestUnit(UNO) && !begun(cur())) await switchUnit(firstUnit(true)); return; }   // a visitor: at the open unit, unless they began lesson 1.1 by an old link
+    const n = freeMode() && (sittingAt(STAGE) || [])[1]; if (n || freeMode() && !freeUnit(UNO) && !atMarks()) await switchUnit(n || PREVIEW.filter(n => S.states[unitId(n)]).pop() || PREVIEW[0]); };
   // after signing in, open one of the learner's own courses
   async function ensureOwnStage(atBoot) {
     if (S.guest || !cur() || isAdminMe(S.me) || S.tester) return;
@@ -458,6 +462,7 @@
   /* ---------- next activity ---------- */
   function nextActivity(st) {
     if (sitting(st) && testState(st).state === 'ready') return { label: `Go back to Unit Test ${UNO}`, route: 'test' };   // its clock runs
+    if (S.guest && !guestUnit(UNO) && !begun(st)) { const n = firstUnit(true); return { label: `Open Unit ${n}`, route: 'u-' + n }; }
     const k = Math.max(0, secs().findIndex(s => canOpen(s.id)));   // start with the first open topic, also where lesson 1.0 comes before it
     for (const s of secs().slice(k).concat(secs().slice(0, k))) {
       const lock = secLock(st, s);
@@ -466,6 +471,7 @@
       const q = reqLeft(st, s)[0]; if (q) return { label: `${window.PracticeLevels && PracticeLevels.applies(STAGE) ? 'Required questions' : 'Core practice'} for section ${s.id}`, route: 'ex-' + s.id.replace('.', '-'), tab: 'req', idx: s.req.indexOf(q) };
     }
     const ts = testState(st);
+    if (S.guest && window.CamExp && CamExp.get(UNIT()) && !(st.exp || {}).done) { const x = expStep(); return { label: x.what, route: x.route }; }   // open to a visitor, so it comes before the account
     if (ts.state === 'guest') return { label: freeUnit(UNO) ? 'Sign up free for the Unit Test' : 'Sign up and choose a plan for the Unit Test', route: 'signup' };
     if (ts.state === 'paywall') return { label: 'Unlock the Unit Test', route: 'pricing' };
     if (ts.state === 'locked') return { label: ts.miss[0].what, route: ts.miss[0].route };   // the lessons and Core questions are done: the unit experiment
@@ -505,7 +511,7 @@
     get UNIT() { return UNIT(); }, get UNO() { return UNO; }, get INDEX() { return INDEX; }, STAGE_UNITS, FREE_SECTIONS, PREVIEW, guestSec, setGuestSec, BILLING_OFF, get S() { return S; }, get C() { return C; }, get STAGE() { return STAGE; }, get TAP() { return STAGE === 21 || STAGE === 22 || !!(C && C.unit && C.unit.tap); },   // the tap room (tap-only Unit Tests, no worksheets): ESL Stages 1–2, and Maths / Science units rebuilt on the book (unit.tap)
     STAGES, switchStage, stageLocked, LOCKED, PRIMARY, levelName, get IS_PRIMARY() { return PRIMARY(STAGE); }, MATHS, stageNo, subjectOf, stageLabel, stageName, unitCount, get IS_MATHS() { return MATHS(STAGE); }, ESL, get IS_ESL() { return ESL(STAGE); },
     unitId, unitReady, switchUnit, loadIndex, peekUnit, cached, loadFinal, get FINAL() { return FINAL; },
-    stopRec, openDrill, banked, xpNow, levelInfo, unitSeconds, totalSeconds, estMinutes, seqLock, unitOpen, learnerStage, enrolled, enrol, buy, refreshEnrolments: afterPurchase, freeMode, mayTry, freeUnit, guestUnit, freeStart, expiredCourses, hasTutor, orgStudent, MOVE_ON, levelOf, subjectKeys, myCourses, courseProgress, levelProgress, unitStars, canBuy, ensureOwnStage, startClock, refreshFinal, finalPassed, submitFinal, dropCache, withOv, activity,
+    stopRec, openDrill, banked, xpNow, levelInfo, unitSeconds, totalSeconds, estMinutes, seqLock, unitOpen, learnerStage, enrolled, enrol, buy, refreshEnrolments: afterPurchase, freeMode, mayTry, freeUnit, guestUnit, freeStart, begun, expiredCourses, hasTutor, orgStudent, MOVE_ON, levelOf, subjectKeys, myCourses, courseProgress, levelProgress, unitStars, canBuy, ensureOwnStage, startClock, refreshFinal, finalPassed, submitFinal, dropCache, withOv, activity,
     boot, selectLearner, leaveLearner, refreshAccount, cur, persist, flush, canOpen,
     sec, secs, vstate, stopDone, stopsLeft, videoDone, isRead, reqLeft, reqDone, secDone, secLock, unitLock, bookLock, practiceOpen, firstMissingIn, missingForTest,
     attempts, lastAttempt, passed, isPass, nextForm, remKey, remLeft, testState, submitTest, refreshAttempts, refreshResults,

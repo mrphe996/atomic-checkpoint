@@ -14,7 +14,9 @@ test('the drawing of an answer comes with the marks and never with the paper', (
 });
 test('the public list: minutes and marks of the test, three papers of English, two of the others, no key', () => {
   const L = JSON.parse(read('../web/content/cp-papers.json')), F = { 'Mathematics 6': '45 40', 'Mathematics 9': '60 50', 'Science 6': '35 40', 'Science 9': '45 50', 'English as a Second Language 6': { 1: '35 34', 2: '25 20', 3: '35 35' }, 'English as a Second Language 9': { 1: '45 42', 2: '35 25', 3: '40 35' } };
-  for (const p of L) { const f = F[`${p.subject} ${p.stage}`]; assert.equal(`${p.minutes} ${p.max}`, typeof f === 'string' ? f : f[p.number], p.id); assert.ok(p.title.startsWith(`Checkpoint ${p.subject} · Stage ${p.stage} · Set ${p.set} · Paper ${p.number}`), p.title); assert.deepEqual(Object.keys(p).sort(), ['id', 'max', 'minutes', 'number', 'questions', 'set', 'stage', 'subject', 'title']); }
+  for (const p of L) { const f = F[`${p.subject} ${p.stage}`]; assert.equal(`${p.minutes} ${p.max}`, typeof f === 'string' ? f : f[p.number], p.id); assert.ok(p.title.startsWith(`Checkpoint ${p.subject} · Stage ${p.stage} · Set ${p.set} · Paper ${p.number}`), p.title); assert.deepEqual(Object.keys(p).filter(k => k !== 'calc').sort(), ['id', 'max', 'minutes', 'number', 'questions', 'set', 'stage', 'subject', 'title', 'topics']); }
+  // the marks of the topics are those of the paper, in both lists; with or without a calculator only in Mathematics (PC-FACTS-01)
+  for (const p of [...L, ...JSON.parse(read('../web/content/pc-papers.json'))]) { assert.equal(Object.values(p.topics).reduce((a, b) => a + b, 0), p.max, p.id); for (const k of Object.keys(p.topics)) assert.ok('BIO CHE PHY ESS TWS NUM ALG GEO STA REA USE LIS WRI'.split(' ').includes(k), p.id + ' ' + k); assert.equal('calc' in p, /^Math/.test(p.subject), p.id); }
 });
 test('an ordering question is handed out in another order than its answer (ORDER-PRINT-01)', () => {
   const P = o => PC.parse(`paper: cp6-sci-z-p1\nsubject: Science\nstage: 6\n\n=== 1\n--- a [1] order PHY\nPut them in order.\nspec: ${JSON.stringify({ items: o })}\n`);

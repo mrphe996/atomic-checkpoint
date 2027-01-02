@@ -39,7 +39,7 @@ async function mayUse(uid: string, lid: string, P: any) {
   return (e || []).some(running) || (t && t.length) || (p && p[0] && p[0].role === 'admin');
 }
 const paper = async (id: string) => { if (!PID.test(String(id))) return null; const r = await db(`pc_papers?id=eq.${id}&live=is.true&select=body`); return r && r[0] ? r[0].body : null; };
-const summary = (a: any) => ({ id: a.id, paper: String(a.unit).slice(3), n: a.n, score: Number(a.score), pct: Number(a.pct), at: a.created_at, duration: a.duration_s, leaves: a.leaves, auto: a.auto_submitted });
+const summary = (a: any) => ({ id: a.id, paper: String(a.unit).slice(3), n: a.n, score: Number(a.score), pct: Number(a.pct), at: a.created_at, duration: a.duration_s, leaves: a.leaves, auto: a.auto_submitted, by: a.by_obj });
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });

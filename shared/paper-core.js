@@ -134,5 +134,9 @@
     return { paper, set, complete, sat: Object.keys(best).filter(id => (papers || []).some(p => p.id === id)).length };
   }
 
-  return { parse, publicPaper, mark, TYPES, eoy };
+  // what a paper asks for, without its questions: the marks of each topic, and with (1) or without (0) a calculator in Mathematics. For the public lists of the papers
+  const AREA = { EAR: 'ESS', GRA: 'ALG', GEN: 'TWS' };
+  const facts = P => ({ questions: new Set(P.items.map(q => q.qn)).size, topics: P.items.reduce((o, q) => { const k = AREA[q.obj] || q.obj; o[k] = (o[k] || 0) + q.pts; return o; }, {}), ...(/^Math/.test(P.subject) ? { calc: /(not use|without) a calculator/i.test(P.note) ? 0 : 1 } : {}) });
+
+  return { parse, publicPaper, mark, TYPES, eoy, facts, AREA };
 });

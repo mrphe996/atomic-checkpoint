@@ -128,6 +128,16 @@ const PEOPLE = {   // the learner who stands before course g (none: a visitor), 
   "a school's learner, the licence ended five minutes ago": [g => ({ stage: g % 10, org_id: 5, enrol: plan(g, 'active', -5 / 1440) }), FIRST],
   'a tester': [g => ({ stage: off(g), tester: true }), ALL]
 };
+/* ---------- the way of a visitor: every course begins at the open unit, a closed one leads there, and the unit experiment comes before the account (GUEST-UNIT-02) ---------- */
+{ const wrong = [], N = base.Core.STAGES.length; let xps = 0;
+  for (const g of base.Core.STAGES) { const { Core, CamExp } = await browser({ ...D0, session: null }, GOT, { 'atomic.stage': String(g) }), next = () => Core.nextActivity(Core.cur()).route, say = (what, want, got) => { if (got !== want) wrong.push(`course ${g}, ${what}: ${got}, wanted ${want}`); };
+    say('the first unit', 3, Core.UNO); Core.startGuest(); const way = s => s.id.replace('.', '-'); say('the first step', 'v-' + way(Core.C.sections[0]), next());
+    const far = Core.INDEX.units.filter(u => u.ready && ![1, 3].includes(u.n)).pop().n; await Core.switchUnit(far); say('a closed unit', 'u-3', next()); await Core.freeStart(); say('the course page after a closed unit', 3, Core.UNO);
+    await Core.switchUnit(1); say('Unit 1', 'u-3', next()); const s = Core.C.sections.find(x => Core.canOpen(x.id)); Core.cur().video[s.id] = { completed: true, stops: Object.fromEntries(s.stops.map(x => [x.id, ok])) };
+    say('Unit 1, its open lesson watched by an old link', 'ex-' + way(s), next()); await Core.freeStart(); say('the course page after that lesson', 1, Core.UNO);
+    await Core.switchUnit(3); Object.assign(Core.cur(), finished(Core.C)); const xp = !!CamExp.get(Core.UNIT); xps += xp; say('every lesson of Unit 3 done', xp ? 'xp' : 'signup', next()); Core.cur().exp = { done: true }; say('the experiment done too', 'signup', next()); }
+  check(!wrong.length && xps === 9, `a visitor in ${N} courses: starts at Unit 3, a closed unit leads to it, the experiment (${xps}) comes before the account${wrong.length ? ` · ${wrong.length} wrong, ${wrong.slice(0, 3).join(' · ')}` : ''}`); }
+
 const TOK = 'Bearer x.' + Buffer.from(JSON.stringify({ iss: vars.SUPABASE_URL + '/auth/v1' })).toString('base64url') + '.s';
 const net = (who, clocks = []) => async (url, { method, body } = {}) => { const [t, q = ''] = url.split('/').pop().split('?'); const on = ((who || {}).enrol || []).filter(e => e.status === 'active'), give = x => ({ ok: true, json: async () => x, text: async () => JSON.stringify(x) });   // media_access: as in supabase/migrations/20261215000600_media_access.sql
   return give({ user: () => ({ id: PARENT }), learners: () => [{ id: KID, stage: who.stage, org_id: who.org_id || null }], testers: () => (who.tester ? [{ learner_id: KID }] : []), enrolments: () => (who.enrol || []).filter(e => q.includes(`&stage=eq.${e.stage}&`)), media_access: () => !!who.tester || on.some(e => e.stage === JSON.parse(body).p_stage && !(Date.parse(e.expires_at) <= Date.now())), open_sitting: () => sitting(clocks, JSON.parse(body)), close_sitting: () => ({ id: 'a1', created_at: days(0), ...JSON.parse(body).p_row }), test_starts: () => clocks.filter(c => q.includes(`unit=eq.${c.unit}&`)) }[t]?.() ?? (t === 'open_sitting' ? null : [])); };
