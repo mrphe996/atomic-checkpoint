@@ -42,7 +42,7 @@ with sync_playwright() as p:
         pg.evaluate(SIGNUP); pg.wait_for_timeout(2000); pg.evaluate("Core.enrol(7, '0')"); pg.wait_for_timeout(1200)
         go(pg, 'tests', '#pcCard'); ok(True, f'[{tag}] P1 Tests & exams shows the Progress Check card')
         go(pg, 'pc', '#pcList'); card = pg.locator('#pcList .pcc').first; txt = card.inner_text()
-        head = pg.inner_text('.band'); txt += ' | ' + pg.inner_text('.pcset >> nth=0') + ' | ' + pg.inner_text('.pctoolbar'); ok(all(x in txt for x in ('Paper 1', 'Start test', 'Set A', 'Normal', '45 minutes each', '20 marks each')) and 'Science' in head and 'Stage 7' in head, f'[{tag}] P2 The paper is listed in its set with its level; time and marks, the same for all, stand once above the sets ({txt[:150]!r})')
+        head = pg.inner_text('#pcHead'); txt += ' | ' + pg.inner_text('.pcset >> nth=0') + ' | ' + pg.inner_text('.pctoolbar'); ok(all(x in txt for x in ('Paper 1', 'Start test', 'Set A', 'Normal', '45 minutes each', '20 marks each')) and 'Science' in head and 'Stage 7' in head, f'[{tag}] P2 The paper is listed in its set with its level; time and marks, the same for all, stand once above the sets ({txt[:150]!r})')
         pg.click('.pctabs[aria-label="Paper level"] button:has-text("Hard")'); ok(not card.is_visible() and pg.locator('#pcList .pcc:visible').count() == 1, f'[{tag}] P2b The filter Hard leaves only the hard papers'); pg.click('.pctabs[aria-label="Paper level"] button:has-text("All papers")')
         ok('Mark scheme' not in card.inner_text() and card.locator(f'[href="#pcms-{PID}"]').count() == 0 and card.locator(f'[href="#pcd-{PID}"]').count() == 1, f'[{tag}] DL1 Each paper has its PDF; the mark scheme is not offered before the first hand-in')
         go(pg, f'pcms-{PID}', '#pcPrintNo'); ok('not open yet' in pg.inner_text('#pcPrintNo'), f'[{tag}] DL2 The mark scheme (with the keys) is not served before the paper has been sat')
@@ -108,7 +108,7 @@ with sync_playwright() as p:
         go(pg, 'pc', '#pcList'); ok('6/20' in pg.inner_text('#pcList'), f'[{tag}] P12 The list shows the score')
         ok(pg.locator('#pcHistory .pchrow:not(.h)').count() == 1, f'[{tag}] H1 History lists the paper handed in')
         # leave the paper: the next sitting starts from the beginning
-        pg.click(f'[data-pc="{PID}"]'); pg.wait_for_selector('#startTest'); pg.click('#startTest'); pg.wait_for_selector('#pcSheet', timeout=15000)
+        at(pg, f'#pcList [data-pc="{PID}"]').click(); pg.wait_for_selector('#startTest'); pg.click('#startTest'); pg.wait_for_selector('#pcSheet', timeout=15000)
         at(pg, f'#pcp-{PID}-q2a input').fill('spider'); pg.wait_for_timeout(300); pg.click('#pcQuit'); pg.click('.modal .btn.danger'); pg.wait_for_selector('#pcList', timeout=15000)
         ok(pg.evaluate('location.hash') == '#pc-7', f'[{tag}] Q4 Leaving goes back to the paper\'s own stage list ({pg.evaluate("location.hash")})')
         ok(not pg.evaluate("document.body.classList.contains('exam-mode')") and 'Sit again' in pg.inner_text('#pcList'), f'[{tag}] Q1 Leave the paper goes back to the list and the site opens again')

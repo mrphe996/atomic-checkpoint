@@ -25,7 +25,7 @@ for (const f of files) {
   list.push({ id: P.id, subject: P.subject, set_code: P.set, level: P.level, stage: P.stage, number: P.number, title: P.title, minutes: P.minutes, max: P.max }); fs.writeFileSync(ix, JSON.stringify(list.sort((x, y) => x.stage - y.stage || String(x.subject).localeCompare(y.subject) || String(x.set_code).localeCompare(y.set_code) || x.number - y.number)));
   // the public list (no keys) that tools/build-seo.mjs turns into one search page per paper
   const pub = path.join(ROOT, 'web/content/pc-papers.json'), pl = (fs.existsSync(pub) ? JSON.parse(fs.readFileSync(pub, 'utf8')) : []).filter(x => x.id !== P.id);
-  pl.push({ id: P.id, subject: P.subject, set: P.set, level: P.level, stage: P.stage, number: P.number, title: P.title, minutes: P.minutes, max: P.max, questions: new Set(P.items.map(q => q.qn)).size });
+  pl.push({ id: P.id, subject: P.subject, set: P.set, level: P.level, stage: P.stage, number: P.number, title: P.title, minutes: P.minutes, max: P.max, ...PC.facts(P) });
   fs.writeFileSync(pub, JSON.stringify(pl.sort((x, y) => x.stage - y.stage || String(x.subject).localeCompare(y.subject) || String(x.set).localeCompare(y.set) || x.number - y.number), null, 1) + '\n');
   const out = path.join(ROOT, 'content/private/papers/out'); fs.mkdirSync(out, { recursive: true });
   const q = s => "'" + String(s).replace(/'/g, "''") + "'";

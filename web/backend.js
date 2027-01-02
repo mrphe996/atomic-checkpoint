@@ -294,7 +294,7 @@
           return { startedAt: D.starts[k], now: new Date().toISOString(), deadline: Date.parse(D.starts[k]) + P.minutes * 60000, fresh: !live }; }
         if (action === 'submit') { const same = A.find(a => a.key === b.clientKey); if (same) return { attempt: same.sum, result: PaperCore.mark(P, same.answers), duplicate: true };
           const at = D.starts[k], m = b.meta || {}; if (!TestRules.sittingOpen(at, m.at)) throw err('old_sitting'); const r = PaperCore.mark(P, b.answers);
-          const sum = { id: uuid(), paper: P.id, n: A.filter(a => a.sum.paper === P.id).length + 1, score: r.score, pct: r.pct, at: new Date().toISOString(), duration: Math.round((Date.now() - Date.parse(at)) / 1000), leaves: m.leaves || 0, auto: !!m.auto };
+          const sum = { id: uuid(), paper: P.id, n: A.filter(a => a.sum.paper === P.id).length + 1, score: r.score, pct: r.pct, at: new Date().toISOString(), duration: Math.round((Date.now() - Date.parse(at)) / 1000), leaves: m.leaves || 0, auto: !!m.auto, by: r.byObj };
           A.push({ key: b.clientKey, answers: b.answers, sum }); delete D.starts[k]; save(); return { attempt: sum, result: r }; }
         if (action === 'quit') { delete D.starts[k]; save(); return { ok: true }; }
         if (action === 'board') {   // same rules as public.pc_board: each learner's best (score, then time), nickname only if they opted in
@@ -308,7 +308,8 @@
         if (action === 'result') { const a = A.filter(x => x.sum.paper === P.id && (!b.n || x.sum.n === b.n)).pop(); if (!a) throw err('no_attempt'); return { attempt: a.sum, answers: a.answers, result: PaperCore.mark(P, a.answers), paper: PaperCore.publicPaper(P) }; }
         throw err('action'); },
       async saveProgress(lid, unit, state) { const l = mine(lid); await this.checkAccess(lid); (D.active = D.active || {})[lid] = new Date().toISOString();
-        const first = !((D.progress[lid] || {})[unit]); (D.progress[lid] = D.progress[lid] || {})[unit] = JSON.parse(JSON.stringify(state));
+        const had = (D.progress[lid] || {})[unit]; if (had && had.ts > (state || {}).ts) return;   // a late save never goes over a newer one: public.progress_newer
+        const first = !had; (D.progress[lid] = D.progress[lid] || {})[unit] = JSON.parse(JSON.stringify(state));
         if (unit === 'placement' && first && state && state.results && Object.keys(state.results).length)   // same as the queue_placement_email trigger
           (D.outbox = D.outbox || []).push({ to_email: l.parent_email || (acct() || {}).email, kind: 'placement_result', data: Object.assign({}, state, { name: l.nickname, lang: 'en' }) });
         save(); },

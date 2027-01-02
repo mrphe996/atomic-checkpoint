@@ -39,7 +39,7 @@ for (const id of args) {
   const put = (f, row) => { const l = (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : []).filter(x => x.id !== id); l.push(row); l.sort((x, y) => x.id < y.id ? -1 : 1); fs.writeFileSync(f, '[' + l.map(x => JSON.stringify(x)).join(',\n') + ']\n'); };
   const demo = path.join(ROOT, 'web/content/demo/papers'), row = { id, subject: P.subject, stage: P.stage, number: P.number, title: P.title, minutes: P.minutes, max: P.max }; fs.mkdirSync(demo, { recursive: true });
   fs.writeFileSync(path.join(demo, id + '.json'), JSON.stringify(P)); put(path.join(demo, 'index.json'), { ...row, set_code: P.set, level: P.level, stage: P.stage + 10 });   // 16 and 19: the shelf of Checkpoint
-  if (!errs.length) put(path.join(ROOT, 'web/content/cp-papers.json'), { ...row, set: P.set, questions: new Set(P.items.map(q => q.qn)).size });
+  if (!errs.length) put(path.join(ROOT, 'web/content/cp-papers.json'), { ...row, set: P.set, ...PC.facts(P) });
   if (errs.length) { bad++; console.log(`${id}: ${errs.length} problem(s)\n  - ` + errs.join('\n  - ')); } else console.log(`${id}: OK (${new Set(P.items.map(q => q.qn)).size} questions, ${P.items.length} parts, ${P.max} marks, ${n} learner answers, ${Math.round(JSON.stringify(P).length / 1024)} KB)`);
 }
 process.exit(bad ? 1 : 0);

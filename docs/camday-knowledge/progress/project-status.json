@@ -247,7 +247,7 @@
  },
   "interface1Jan2027": {
    "updated": "2027-01-02",
-   "status": "on staging, waits for the owner's word for production",
+   "status": "ON PRODUCTION since 2 Jan 2027 08:52 (+07), main 43dcfe24 (tree of 26e6de3c)",
    "owner": "1 Jan: refine and keep the look (19:22); all four samples approved (22:31). Stages 1 to 6 keep their islands, teachers and admin: repairs only",
    "sections": "coordination.md 63, 65, 67, 68",
    "batches": {
@@ -260,20 +260,36 @@
    },
    "parts": "web/styles.css: UX-kit (.s79 pages of Stages 7 to 9, .pub public pages), then one block a part; web/home.js and web/home.css",
    "tests": "e2e_look, e2e_locked (a finished question keeps its answer, CALM-LOCK-FIG-01), e2e_unit79, e2e_calm_room, e2e_landing, e2e_day79, e2e_own79, e2e_tests79, e2e_parts79, e2e_pub, e2e_ux_exam, e2e_ux_play, e2e_ux_roles, e2e_ux_states",
-   "notChecked": "Safari, real iPhone and iPad; Arabic, Hindi and Chinese by a native reader"
+   "notChecked": "real iPhone and iPad (fingers, sound, the keyboard on the screen; the engine of Safari: section 70); Arabic, Hindi and Chinese by a native reader"
   },
   "maths2Jan2027": {
    "updated": "2027-01-02",
-   "status": "on staging with the sealed pack, waits for the owner's word for production",
+   "status": "ON PRODUCTION since 2 Jan 2027 08:52 (+07), main 43dcfe24 (tree of 26e6de3c); 13 more questions of Maths 8 and 9 on staging since (section 70)",
    "what": "section 69: 24 Unit Test questions and 5 Practice questions of Maths 4 and 6 to 9",
    "tests": "maths_terms.test.mjs",
    "release": "the whole answer pack of staging, then the page"
   },
   "science1Jan2027": {
    "updated": "2027-01-02",
-   "status": "on staging with the sealed pack (backup of 2027-01-01T16-31-49Z), waits for the owner's word for production",
+   "status": "ON PRODUCTION since 2 Jan 2027 08:52 (+07), main 43dcfe24 (tree of 26e6de3c)",
    "what": "sections 64, 66 and 68: 76 questions of the Unit Tests of Science 7 to 9, two lessons of Science 8 and 9 with their books",
    "commits": "9f66ec14, 1059b2c6",
    "release": "the whole answer pack of staging, books s8u06 and s9u03 (copy-in), then the page"
-  }
+  },
+ "visitorsUnit3": {
+  "updated": "2027-01-02",
+  "status": "ON PRODUCTION since 2 Jan 2027 08:52 (+07), main 43dcfe24 (tree of 26e6de3c)",
+  "owner": "2 Jan 05:45: a visitor sees the whole of Unit 3, not Unit 1",
+  "rule": "GUEST_UNITS and forAll in shared/test-rules.js (page, film gate, tests)",
+  "onStaging": "a visitor starts at Unit 3 also on the course pages, the experiment before the account (GUEST-UNIT-02), waits for the owner's word"
+ },
+ "examPages2Jan2027": {
+  "updated": "2027-01-02",
+  "status": "on staging, waits for the owner's word for production",
+  "owner": "2 Jan 05:46: Progress Check and Checkpoint are too simple, a little more information, the principles stay",
+  "what": "next paper, what the marks are for, how much was right by topic, the papers in sets (coordination.md section 70)",
+  "parts": "pcHead and pcNext in web/app.js, PC.facts in shared/paper-core.js, by in the summary of edge/paper-index.ts, topics in web/content/pc-papers.json and cp-papers.json",
+  "release": "paper, the whole answer pack of staging, then the page",
+  "tests": "e2e_tests79 H1 to H4, e2e_progress, e2e_checkpoint, paper-core, paper-edge, checkpoint"
+ }
 }

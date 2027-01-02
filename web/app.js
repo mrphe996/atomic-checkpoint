@@ -236,7 +236,7 @@
           ['marker', 'admin'].includes(me.profile.role) ? el('a', { href: '#staff' }, 'Staff') : null,
           me.profile.role === 'admin' ? el('a', { href: '#admin', id: 'adminLink' }, 'Admin console') : null,
           Core.S.org ? el('a', { href: '#school', id: 'schoolLink' }, 'My school') : null,
-          el('button', { type: 'button', id: 'signOut', onclick: async () => { Core.flush(); await Backend.signOut(); await Core.boot(C); st = null; go('welcome'); } }, 'Sign out'));
+          el('button', { type: 'button', id: 'signOut', onclick: async () => { await Core.signOut(); await Core.boot(C); st = null; go('welcome'); } }, 'Sign out'));
         const av = el('button', { class: 'namechip', type: 'button', id: 'whoBtn', 'aria-label': 'Account menu', 'aria-haspopup': 'true', 'aria-expanded': 'false', onclick: ev => { ev.stopPropagation(); menu.hidden = !menu.hidden; av.setAttribute('aria-expanded', String(!menu.hidden)); } }, initialChip(34), el('span', {}, st.alias));
         right.append(s, lv, bell(), el('span', { class: 'userwrap' }, av, menu));
       }
@@ -554,7 +554,7 @@
       if (!(soon || ended) || Core.orgStudent()) return;   // a school renews for its students
       return el('div', { class: 'banner info', id: 'planEnd', role: 'status' }, el('b', {}, soon ? T2('Gói học kết thúc ngày ', 'Your plan ends on ') + new Date(soon.expires_at).toLocaleDateString(LOC) + '. ' : T2('Gói học đã kết thúc. ', 'Your plan has ended. ')),
         soon ? T2('Gói không tự gia hạn. Tiến độ được giữ nguyên và bạn chọn gói mới sau ngày đó. ', 'It does not renew by itself; your progress is kept, and you can choose a new plan then. ') : T2('Tiến độ của bạn được giữ nguyên. ', 'Your progress is kept. '), el('a', { href: '#plans' }, T2('Xem các gói', 'See the plans'))); })();
-    const started = Object.values(st.video).some(v => v.pos || v.completed || Object.keys(v.stops).length) || Object.keys(st.items).length;   // an entry alone says nothing: this page makes one for every lesson it lists
+    const started = Core.begun(st);
     const nx = Core.nextActivity(st);
     const target = (() => {   // where the main button goes: to the place that was left unfinished, else to the next step
       const l = st.last;
@@ -995,17 +995,17 @@
   }
   const verb = (v, id) => el('span', {}, el('span', {}, v), ` ${id}`);   // in two pieces: "Practise {}" in one piece is translated as a number of questions
   // the main button of a page. Stages 7–9: it names the step, "Practise 1.1"; what is no lesson keeps its own words
-  const stepName = nx => { const [, k, u, n] = calm() && /^(v|ex)-(\d+)-(\d+)$/.exec(nx.route) || []; return k ? verb(k === 'ex' ? 'Practise' : Core.isRead(Core.sec(`${u}.${n}`)) ? 'Read' : 'Watch', `${u}.${n}`) : nx.label; };
+  const stepName = nx => { const [, k, u, n] = calm() && /^(v|ex)-(\d+)-(\d+)$/.exec(nx.route) || []; return k ? verb(k === 'ex' ? 'Practise' : Core.isRead(Core.sec(`${u}.${n}`)) ? 'Read' : 'Watch', `${u}.${n}`) : nx.route === 'xp' ? 'Open the experiment' : nx.label; };
   // Stages 7–9: the steps of a lesson in one row, each with its one fact; a finished step has a tick and only the step to do next is yellow
   function steps79(s, to) {
-    const r = R(s.id), g = gramOf(s), got = Core.reqDone(st, s), gd = g ? g.qs.filter(q => (st.items[q.id] || {}).done).length : 0;
+    const r = R(s.id), acc = () => (isGuest() ? el('span', { role: 'img', 'aria-label': 'With a free account', title: 'With a free account' }, '🔒') : ''), g = gramOf(s), got = Core.reqDone(st, s), gd = g ? g.qs.filter(q => (st.items[q.id] || {}).done).length : 0;
     const step = (name, fact, ok, href, shut) => el('a', { class: 'u4tile' + (ok ? ' ok' : '') + (href === to ? ' next' : ''), href: shut ? null : href, 'aria-disabled': shut ? 'true' : null }, ok ? el('i', { role: 'img', 'aria-label': 'Completed' }, '✓') : null, el('span', {}, el('b', {}, name), fact ? [' ', el('small', {}, fact)] : null));
     return el('div', { class: 'u4tiles' }, Core.isRead(s) ? step('Read', `${Math.max(5, Math.round(s.video.dur / 60))} min`, Core.videoDone(st, s), '#v-' + r) : step('Watch', fmt(filmSec(s)), Core.videoDone(st, s), '#v-' + r),
       step('Practice', `${got} of ${s.req.length}`, got === s.req.length, '#ex-' + r, !Core.practiceOpen(st, s)), g ? step('Grammar', `${gd} of ${g.qs.length}`, gd === g.qs.length, '#gr-' + r) : null,
-      step('Worksheet', '', st.ws.includes(s.id), '#ws-' + r), Core.IS_ESL ? step('Speaking', '', !!(st.speak || {})[s.id], '#sp-' + r) : null);
+      step('Worksheet', acc(), st.ws.includes(s.id), '#ws-' + r), Core.IS_ESL ? step('Speaking', acc(), !!(st.speak || {})[s.id], '#sp-' + r) : null);
   }
   function learningPath() {
-    const box = el('div', { class: 'path4' }), next = C.sections.find(s => !Core.secLock(st, s) && !Core.secDone(st, s)), quiet = calm(), to = '#' + Core.nextActivity(st).route;
+    const box = el('div', { class: 'path4' }), quiet = calm(), to = '#' + Core.nextActivity(st).route, next = to[1] === 'u' ? null : C.sections.find(s => !Core.secLock(st, s) && !Core.secDone(st, s));   // #u-3: a visitor is sent on to the open unit
     C.sections.forEach(s => {
       const lock = Core.secLock(st, s), done = Core.secDone(st, s), vd = Core.videoDone(st, s), vs = Core.vstate(st, s.id);
       const reqDone = Core.reqDone(st, s);
@@ -1020,8 +1020,8 @@
         tile(reqDone === s.req.length ? 'ok' : reqDone || pracDone ? 'go' : '', reqDone === s.req.length ? '✓' : s.vocab ? (C.unit.young ? '🎧' : '🎤') : '✎', s.vocab ? (C.unit.young ? 'Listen & practise' : 'Listen, say & practise') : 'Practice', C.freeTaster ? `${reqDone}/${s.req.length} ${REQW()}` : FOUR() ? `${pracDone}/${P4.total} in 4 levels · ${reqDone}/${s.req.length} required` : `${s.prac.filter(q => (st.items[q.id] || {}).done).length}/${s.prac.length} · ${reqDone}/${s.req.length} Core`, '#ex-' + R(s.id), !!lock || !Core.practiceOpen(st, s), reqDone && reqDone < s.req.length ? el('span', { class: 'u4mini' }, el('i', { style: `width:${reqDone / s.req.length * 100}%` })) : null),
         (() => { const g = gramOf(s); if (!g) return null; const d = g.qs.filter(q => (st.items[q.id] || {}).done).length; return tile(d === g.qs.length ? 'ok' : d ? 'go' : '', '🔤', 'Grammar', [en('span', {}, g.name), ` · ${d}/${g.qs.length}${PracticeLevels.counts(g.qs[0].id) ? '' : ' · optional'}`], '#gr-' + R(s.id), !!lock); })(),
         s.lab ? (() => { const L = (st.labs || {})[s.id] || {}; const vdn = !!(L.v || {}).done, hdn = !!(L.h || {}).done; return tile(vdn && hdn ? 'ok' : vdn || hdn ? 'go' : '', '🧪', 'Experiment', vdn && hdn ? 'Lab + home ✓' : vdn ? 'Lab ✓ · try it at home' : 'Virtual lab + at home', '#lab-' + R(s.id), !!lock); })()
-          : Core.TAP ? null : tile(st.ws.includes(s.id) ? 'ok' : '', '🖨', 'Worksheet', st.ws.includes(s.id) ? 'Printed' : 'Print only', '#ws-' + R(s.id), !!lock),
-        Core.IS_ESL ? (() => { const sp = (st.speak || {})[s.id]; return tile(sp ? 'ok' : '', '🎤', 'Speaking', sp ? `${sp.n} talk${sp.n === 1 ? '' : 's'} · best ${'★'.repeat(sp.best)}` : 'Talk with the tutor', '#sp-' + R(s.id), !!lock); })() : null,
+          : Core.TAP ? null : tile(st.ws.includes(s.id) ? 'ok' : '', '🖨', 'Worksheet', isGuest() ? 'With a free account' : st.ws.includes(s.id) ? 'Printed' : 'Print only', '#ws-' + R(s.id), !!lock),
+        Core.IS_ESL ? (() => { const sp = (st.speak || {})[s.id]; return tile(sp ? 'ok' : '', '🎤', 'Speaking', sp ? `${sp.n} talk${sp.n === 1 ? '' : 's'} · best ${'★'.repeat(sp.best)}` : isGuest() ? 'With a free account' : 'Talk with the tutor', '#sp-' + R(s.id), !!lock); })() : null,
         secGameWords(s).length ? (() => { const gg = (st.games || {})[s.id]; return tile(gg ? 'ok' : '', '🎮', 'Word games', gg ? `${gg.n} played · best ${gg.best}` : `5 games · ${secGameWords(s).length} words`, '#gm-' + R(s.id), !!lock); })() : null);
       const pill = { lock: ['lock', '🔒 Locked'], done: ['ok', 'Completed'], go: ['go', 'In progress'], new: ['no', 'Not started'] }[state];
       box.append(el('article', { class: 'u4topic' + (state === 'done' ? ' done' : (quiet ? s === next : state === 'go') ? ' cur' : '') + (quiet && tiles.childElementCount > 3 ? ' many' : ''), id: 'topic-' + R(s.id) },
@@ -1051,6 +1051,8 @@
         el('div', { class: 'u4facts' }, passed && pct != null ? fact(pct + '%', 'your score') : null, fact(TestRules.UNIT_MINUTES + ' min', 'time allowed'), fact('> 70%', 'to pass'), (document.body.classList.contains('plain') ? null : fact('+100 XP', passed ? 'earned' : 'when you pass')))),
       btn);
   }
+  // the unit experiment of Science: between the lessons and the Unit Test
+  const expCard = now => { const x = window.CamExp && CamExp.get(Core.UNIT), d = (st.exp || {}).done; return x && !readLock() ? el('section', { class: 'card slim', id: 'unitExp' }, el('div', {}, el('h2', {}, d ? '✓ ' : '', 'Unit experiment'), en('p', { class: 'muted' }, x.title)), el('a', { class: now ? 'btn gold' : 'btn', href: '#xp' }, d ? 'Do it again' : 'Open the experiment')) : null; };
   function viewUnit() {
     const m = $main(); const nx = Core.nextActivity(st);
     const nobj = Object.keys(C.objectives).length, sec = Object.keys(C.objectives).filter(objSecure).length, pct = unitPct();
@@ -1063,7 +1065,7 @@
       act: el('button', { class: 'btn gold', type: 'button', id: 'unitNext', onclick: () => goNext(nx) }, stepName(nx)),
       more: el('nav', { class: 'bd-links', 'aria-label': 'Units' }, Core.UNO > 1 ? step('#u-' + (Core.UNO - 1), 'prevUnit', '← Previous unit') : null, Core.UNO < Core.unitCount() ? step('#u-' + (Core.UNO + 1), 'nextUnit', 'Next unit →') : null,
         step('#stage-' + Core.STAGE, 'allUnits', UW ? 'Open the map' : 'View all units'), hasMap(C) ? step('#map', 'unitMap', 'Concept map') : null, tocBtn('☰')) }));
-    m.append(...[Core.freeMode() && !Core.freeUnit(Core.UNO) ? tryNow() : null, learningPath(), examBlock(),
+    m.append(...[Core.freeMode() && !Core.freeUnit(Core.UNO) ? tryNow() : null, learningPath(), expCard(nx.route === 'xp'), examBlock(),
       C.unit.read ? el('section', { class: 'card readfirst', id: 'readFirst' }, el('div', { class: 'rfico', 'aria-hidden': 'true' }, '📘'),
         el('div', {}, el('h3', {}, Core.STAGE >= 3 && Core.STAGE <= 9 ? `Unit ${Core.UNO} lesson book (PDF)` : `Unit ${Core.UNO} pre-reading pack (PDF)`), el('p', { class: 'muted' }, Core.IS_MATHS ? 'The key ideas, methods and worked examples of every section.' : Core.STAGE >= 3 && Core.STAGE <= 9 ? 'The lesson notes, words to know and practice on paper.' : 'The key ideas of each video, the key words and “Think first” questions.')),
         readLock() ? el('div', { class: 'btnrow', style: 'margin:0', id: 'readLocked' }, el('span', { class: 'muted' }, '🔒 ' + (!readLock().guest ? readLock().reason : Core.freeUnit(Core.UNO) ? 'Create a free account to read the notes and download the PDF.' : 'The notes and the PDF of this unit open with a plan.')), el('a', { class: 'btn small gold', href: '#' + readLock().route }, readLock().guest ? 'Sign up free' : 'See plans'))
@@ -2455,10 +2457,11 @@
     const m = $main();
     if (g !== Core.STAGE && Core.stageLocked(g)) { stageSoon(g); return; }
     if (g !== Core.STAGE && isGuest()) {   // a visitor browses any course freely: its Unit 3 stands first, the rest shows locked
-      try { await Loading.overlay(`Opening Cambridge ${Core.stageLabel(g)}`, Core.switchStage(g)); C = Core.C; st = Core.cur(); Core.setGuestSec(TestRules.GUEST_UNITS[0] + '.1'); return render(); } catch (e) { }
+      await Loading.overlay(`Opening Cambridge ${Core.stageLabel(g)}`, Core.switchStage(g)); C = Core.C; st = Core.cur(); Core.setGuestSec(TestRules.GUEST_UNITS[0] + '.1'); return render();   // it does not come: render() says so, with "Try again"
     }
     if (g !== Core.STAGE && (Core.enrolled(g) || Core.S.tester)) {   // an enrolled stage (or any stage for a tester account): open it
-      try { const r = await fetch(`content/stage${g}.json`); if (r.ok && (await r.json()).units.some(u => u.ready)) { await Loading.overlay(`Opening Cambridge ${Core.stageLabel(g)}`, Core.switchStage(g)); C = Core.C; st = Core.cur(); return render(); } } catch (e) { }
+      const r = await fetch(`content/stage${g}.json`); if (!r.ok) throw new Error('content');
+      if ((await r.json()).units.some(u => u.ready)) { await Loading.overlay(`Opening Cambridge ${Core.stageLabel(g)}`, Core.switchStage(g)); C = Core.C; st = Core.cur(); return render(); }
     }
     if (g !== Core.STAGE) {
       pageHero(`Cambridge ${Core.stageName(g)}`, Core.enrolled(g) ? `You are enrolled in Cambridge ${Core.stageName(g)}.` : `Cambridge ${Core.stageName(g)} is a separate course.`);
@@ -3340,7 +3343,7 @@
   async function viewTests() {
     const m = $main(); await Core.refreshFinal().catch(() => { });
     const quiet = calm(), noPlan = n => isGuest() || Core.freeMode() && !Core.freeUnit(n), li = Core.levelInfo(), papers = isGuest() ? [] : await Backend.allAttempts(st.id).catch(() => null);   // null: not known, so no paper is called ready
-    pageHero('Tests & exams', `Every Unit Test is timed (${TestRules.UNIT_MINUTES} minutes, pass above 70%). ` + (isGuest() ? 'They open with a plan.' : Core.freeMode() ? `Those of Units ${FREE_TWO} are open, the others open with a plan.` : quiet ? 'A test opens when the work of its unit is done.' : "Open any unit's test whenever you are ready."),
+    pageHero('Tests & exams', `Every Unit Test is timed (${TestRules.UNIT_MINUTES} minutes, pass above 70%). ` + (isGuest() ? `Units ${FREE_TWO} open with a free account, the other units with a plan.` : Core.freeMode() ? `Those of Units ${FREE_TWO} are open, the others open with a plan.` : quiet ? 'A test opens when the work of its unit is done.' : "Open any unit's test whenever you are ready."),
       [statCard('📝', `${Object.keys(st.results || {}).filter(k => k.startsWith(`stage${Core.STAGE}-unit`)).length} / ${Core.unitCount()}`, 'Unit Tests passed'), quiet ? null : statCard('⭐', `Level ${li.level}`, `${li.xp} XP`)]);
     const runs = u => Object.values(((Core.S.states[u.id] || {}).test || {}).drafts || {}).some(d => d && d.deadline > Date.now()); let lead = quiet && !Core.INDEX.units.some(runs);   // lead: the one yellow button still has to find its row: the paper whose clock runs, else the first that can be sat or reviewed
     const rows = Core.INDEX.units.map(u => {
@@ -3354,7 +3357,7 @@
       const pctCore = Math.round(Math.min(coreDone, core) / core * 100), run = quiet && runs(u), now = run || lead && !res && (ready || again); if (now) lead = false;
       const status = res ? el('span', { class: 'status done' }, `✓ Passed · ${res.pct.toFixed(1)}%`) : ready ? el('span', { class: 'status cur' + (quiet && !run ? ' sr-only' : '') }, run ? 'The clock is running' : 'Ready to take') : waits ? el('span', { class: 'status cur' }, '⏳ Awaiting marking') : again ? el('span', { class: 'status cur' }, `Review first · ${ts.left.length} question${ts.left.length === 1 ? '' : 's'}`)
         : old ? el('span', { class: 'status todo' }, 'Not passed')
-        : noPlan(u.n) ? el('span', { class: 'status todo' }, 'With a plan')   // no word of readiness for a test that a plan opens (TESTS-LOCK-01)
+        : noPlan(u.n) ? el('span', { class: 'status todo' }, opensWith(u.n))   // no word of readiness for a test that a plan opens (TESTS-LOCK-01)
         : el('span', { class: 'tready' }, quiet ? null : el('span', { class: 'pbar mini' }, el('i', { style: `width:${pctCore}%` })), el('small', {}, `${Math.min(coreDone, core)}/${core} ${REQW()} questions${done ? (papers ? ' · needs the full course' : ' · open it to see if it is ready') : coreDone >= core ? ` · still to do: ${todo}` : ''}`));
       return el('div', { class: 'trow' + (res ? ' passed' : '') + (now ? ' cur' : '') }, unitIcon(u.n), el('span', { class: 'tr-t' }, quiet ? null : el('small', {}, `Unit ${u.n}`), el('b', { 'data-notr': '' }, quiet ? `${u.n} ${u.t}` : u.t), status),
         el('button', { class: 'btn small ' + (now ? 'gold' : quiet ? (ready || again ? '' : 'lnk') : res ? '' : ready ? 'primary' : ''), type: 'button', 'data-unit': u.n, onclick: () => Core.switchUnit(u.n).then(() => go(res || waits || old ? 'result' : again ? 'remedial' : 'test')) }, res || waits || old ? 'Results' : again ? 'Review' : ready ? 'Start' : 'How to open it'));
@@ -3382,6 +3385,8 @@
 
   /* ---------- Progress Check: end-of-year papers read from the Atomic Paper Format (public.pc_papers), laid out like a Cambridge paper ---------- */
   const PC_AREA = { GEN: 'General', LIS: 'Listening', REA: 'Reading', USE: 'Use of English', WRI: 'Writing', NUM: 'Number', ALG: 'Algebra', GEO: 'Geometry and measure', STA: 'Statistics and probability', BIO: 'Biology', CHE: 'Chemistry', PHY: 'Physics', ESS: 'Earth and space', TWS: 'Thinking and working scientifically' };
+  const PC_PIC = { BIO: 'seedling', CHE: 'testtube', PHY: 'magnet', ESS: 'earth', TWS: 'magnifier', NUM: 'abacus', ALG: 'mathunknown', GEO: 'setsquare', STA: 'data', REA: 'book', USE: 'pencil', LIS: 'headphones', WRI: 'pen' };   // the topics in the order of the framework, each with its drawing
+  const PC_LIST = {}, pcFacts = f => PC_LIST[f] = PC_LIST[f] || fetch(`content/${f}-papers.json`).then(r => r.json()).then(l => Object.fromEntries(l.map(p => [p.id, p]))).catch(() => { delete PC_LIST[f]; return {}; });   // what every paper asks for (PaperCore.facts): its questions, the marks of each topic, with or without a calculator
   const pcEng = p => /^English/.test(p.subject);   // one paper with every skill, five a stage (owner 23 Dec 2026): Set A is Paper 1, Set B Paper 2…
   const pcName = p => { const s = String(p.set_code || p.set || 'A'); return pcEng(p) && !isCp(p.id) ? `Paper ${s.charCodeAt(0) - 64}` : `Set ${s} · Paper ${p.number}`; };
   const cpWhat = p => pcEng(p) ? ['', 'Reading and Usage', 'Listening', 'Writing'][p.number] : /^Math/.test(p.subject) ? (p.number === 1 ? 'No calculator' : 'Calculator') : '';   // what a Checkpoint paper is
@@ -3441,12 +3446,22 @@
     await viewPcPrint(null, !!key, { ...P, stage: P.course, kind: 'pcp', key: K && K.answers, line: `Paper ${P.number}`, items: [] }, m);
   }
   const pcBand = pct => pct >= 80 ? 'Excellent' : pct >= 60 ? 'Good work' : pct >= 40 ? 'Getting there' : 'Keep practising';
+  // the head of the page of the papers, built like the learner's home page: the words and the paper that comes next on the left, what the marks are for on the right (or the guide of the course)
+  function pcHead(name, course, text, next, side) {
+    const wrap = document.getElementById('wrap'), W = Islands.world(st ? Core.STAGE : 4), T = W && Islands.theme(W); wrap.classList.add('landing'); wrap.style.setProperty('--sea', rgbOf(T ? T.bg : '#EAF0FF'));
+    const box = el('section', { class: 'dhero pchead' + (!T ? ' sq' : T.pat === 'stars' ? ' night' : ''), id: 'pcHead' }); if (T) box.innerHTML = Islands.sea(st ? Core.STAGE : 4, 1240, 380);
+    box.append(el('div', { class: 'dh-l' }, el('h1', {}, name + ' ', el('span', {}, course)), el('p', {}, text), next || null), el('div', { class: 'dh-r' }, side || hostPic('pch-pic'))); return box;
+  }
+  const pcNext = ({ small, title, facts = [], act: [t, href, more = {}], other }) => el('section', { class: 'dcont', 'aria-label': small, onclick: e => { if (!e.target.closest('a')) go(href.slice(1)); } }, dpic('dthumb', Art.svg('clipboard', 120)),
+    el('div', { class: 'dcont-txt' }, el('small', {}, small), el('h2', {}, title), facts.length ? el('p', { class: 'pcfacts' }, ...facts.map(f => el('span', {}, f))) : null),
+    el('div', { class: 'dcont-act' }, el('a', { class: 'btn gold', href, id: 'pcNext', ...more }, t), other ? el('a', { class: 'btn', href: other[1] }, other[0]) : null));
   async function viewPc(stage, cp) {   // cp: the Checkpoint page
     if (cp && ![6, 9].includes(Core.levelOf(stage || Core.STAGE))) stage = Core.STAGE - Core.levelOf(Core.STAGE) + (Core.levelOf(Core.STAGE) < 7 ? 6 : 9);   // the next Checkpoint of the learner's course
     const S = stage || Core.STAGE, base = cp ? '#checkpoint-' : '#pc-', guest = isGuest(), tok = UI.pcTok = (UI.pcTok || 0) + 1, m = $main();
-    const [list, mine] = await Promise.all([pcList(S, cp), guest ? [] : pcMine(cp)]); if (tok !== UI.pcTok || $main() !== m) return;   // a newer render owns the page
-    if (cp) pageHero(`Checkpoint · ${Core.subjectOf(S)} Stage ${Core.levelOf(S)}`, `Practice papers in the format of the Checkpoint test at the end of Stage ${Core.levelOf(S)}, a little harder than the test. Every part is marked when you hand in; then you see the answers step by step.`);
-    else pageHero(`Progress Check · ${Core.subjectOf(S)} Stage ${Core.levelOf(S)}`, pcToPrint(S) ? 'Papers to print and do with a pencil. An adult checks them with the answer key.' : 'Whole papers laid out like the real end-of-year test. Every part is marked when you hand in; then you see the mark scheme and how your score compares.');
+    const [list, all, F] = await Promise.all([pcList(S, cp), guest ? [] : pcMine(cp), pcToPrint(S) ? {} : pcFacts(cp ? 'cp' : 'pc')]); if (tok !== UI.pcTok || $main() !== m) return;   // a newer render owns the page
+    const mine = all.filter(a => list.some(p => p.id === a.paper));
+    const head = (...x) => m.prepend(pcHead(cp ? 'Checkpoint' : 'Progress Check', `${Core.subjectOf(S).replace(' as a Second Language', '')} Stage ${Core.levelOf(S)}`, cp ? `Practice papers in the format of the Checkpoint test at the end of Stage ${Core.levelOf(S)}, a little harder than the test. Every part is marked when you hand in; then you see the answers step by step.`
+      : pcToPrint(S) ? 'Ten questions in every paper, in large print, with an answer key for an adult.' : 'Whole papers laid out like the real end-of-year test. Every part is marked when you hand in; then you see the mark scheme and how your score compares.', ...x));
     // subject filter: only the stage being studied (the level of this course), one tab per subject the learner has at that stage
     const lv = Core.levelOf(S), subs = Core.subjectKeys(lv).filter(g => cp || g === S || !guest && !Core.stageLocked(g) && (Core.enrolled(g) || Core.S.tester)), short = g => ({ Science: 'Science', Mathematics: 'Mathematics' }[Core.subjectOf(g)] || 'English');
     // stage picker: only the stages the learner studies (most learners have one); switching keeps the subject when they have it there
@@ -3456,21 +3471,40 @@
     m.append(el('div', { class: 'pcfilter' }, stagePick, el('nav', { class: 'pctabs', 'aria-label': 'Subject' },
       ...subs.map(g => el('a', { href: base + g, class: g === S ? 'on' : '', 'aria-current': g === S ? 'page' : null }, short(g))))));
     const pcp = pcToPrint(S) ? list : [];
-    if (guest) m.append(guestWall('Sign up free to ' + (pcp.length ? 'print' : 'sit') + ` a ${cp ? 'Checkpoint' : 'Progress Check'} paper`));
-    if (pcp.length) { m.append(el('div', { class: 'pcgrid', id: 'pcList' }, ...pcp.map(p => pcpCard(p, guest)))); return; }
-    if (!list.length) { const box = el('section', { class: 'card', id: 'pcNone' }, el('p', {}, `${cp ? 'Checkpoint' : 'Progress Check'} papers for ${Core.subjectOf(S)} Stage ${Core.levelOf(S)} are being written. They will appear here as soon as they are ready.`)); m.append(box);
+    const join = () => pcNext({ small: 'Free with an account', title: cp || !(pcp.length || pcEng(list[0])) ? 'Sets A and B' : 'Papers 1 and 2', act: ['Sign up free', '#signup'] });
+    if (pcp.length) { const p = pcp[0]; head(guest ? join() : pcNext({ small: 'Start with', title: `Paper ${p.number}`, facts: [p.minutes + ' minutes', p.max + ' marks'], act: ['Print the paper', '#pcd-' + p.id] }), el('div', { class: 'pctops' }, el('div', { class: 'dh-h' }, el('h2', {}, 'How to do it')), el('ol', {}, ...[['print', 'Print the paper', 'The answer key is a sheet of its own.'], ['pencil', 'Do it with a pencil', `It takes about ${p.minutes} minutes.`], ['symtick', 'Check it together', 'The answer key gives every answer and its marks.']].map(([n, t, x]) => el('li', {}, CamEmoji.el(n, 24), el('b', {}, t), el('p', {}, x)))))); m.append(el('div', { class: 'pcgrid', id: 'pcList' }, ...pcp.map(p => pcpCard(p, guest)))); return; }
+    if (!list.length) { head(); const box = el('section', { class: 'card', id: 'pcNone' }, el('p', {}, `${cp ? 'Checkpoint' : 'Progress Check'} papers for ${Core.subjectOf(S)} Stage ${Core.levelOf(S)} are being written. They will appear here as soon as they are ready.`)); m.append(box);
       return; }
     const fdate = t => { try { return new Date(t).toLocaleDateString(DLOC, { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } };
     // Sets A and B are free; the other sets come with the course (the paper function checks the same rule)
     const PC_FREE = ['A', 'B'], owns = !guest && (Core.enrolled(S) || Core.S.tester || ((Core.S.me || {}).profile || {}).role === 'admin');
+    const order = list.slice().sort((x, y) => String(x.set_code).localeCompare(String(y.set_code)) || x.number - y.number), isFree = p => PC_FREE.includes(String(p.set_code || 'A')), may = p => isFree(p) || owns;
+    // what the page knows of a paper: its questions, the marks of each topic, and with or without a calculator; nothing when the public list speaks of another edition of the paper
+    const f = p => ((F[p.id] || {}).max === p.max ? F[p.id] : {}), calc = p => (cp ? cpWhat(p) : f(p).calc == null ? '' : f(p).calc ? 'Calculator' : 'No calculator'), ways = list.every(p => f(p).calc === p.number - 1), facts = p => [`${p.minutes} minutes`, `${p.max} marks`, f(p).questions && `${f(p).questions} questions`, calc(p)].filter(Boolean);
+    // what comes next: the paper whose clock runs, else the first that has not been sat, else the one with the lowest mark
+    const lastOf = p => mine.find(a => a.paper === p.id), sit = (small, p, t) => pcNext({ small, title: pcName(p), facts: facts(p), act: [t, '#pcx-' + p.id, { 'data-pc': p.id }] }), runs = order.find(p => { const d = fdLoad('pc' + p.id); return may(p) && d && d.deadline > Date.now(); }), todo = order.find(p => may(p) && !lastOf(p));
+    const next = guest ? join() : runs ? sit('The clock is running', runs, 'Continue') : todo ? sit(mine.length ? 'Next paper' : 'Start with', todo, 'Start test') : owns ? sit('Every paper is done. This was your lowest mark', order.slice().sort((x, y) => lastOf(x).pct - lastOf(y).pct)[0], 'Sit again')
+      : pcNext({ small: 'The free papers are done', title: 'The other papers open with the course', act: ['Unlock with the course', '#checkout-' + S] });
+    // what the marks are for: on average in a paper (in the Checkpoint of English a paper is one skill, so there in a set), and how much of it the learner has got right
+    const sets1 = new Set(list.map(p => p.set_code)).size, whole = cp && pcEng(list[0]), per = whole ? sets1 : list.length, sum = whole ? order.filter(p => p.set_code === order[0].set_code).reduce((a, p) => a + p.max, 0) : list[0].max;
+    const tops = Object.keys(PC_PIC).map(k => ({ k, n: list.reduce((a, p) => a + ((f(p).topics || {})[k] || 0), 0) / per })).filter(t => t.n); let over = sum - tops.reduce((a, t) => a + (t.m = Math.floor(t.n)), 0);
+    tops.slice().sort((x, y) => (y.n - y.m) - (x.n - x.m)).forEach(t => { if (over-- > 0) t.m++; });   // whole marks that add up to the marks of the paper
+    tops.forEach(t => { const b = mine.flatMap(a => Object.entries(a.by || {})).filter(([o]) => (PaperCore.AREA[o] || o) === t.k).map(x => x[1]), max = b.reduce((a, x) => a + x.max, 0); t.pct = max ? Math.round(b.reduce((a, x) => a + x.got, 0) / max * 100) : null; });
+    const most = Math.max(...tops.map(t => t.n)), seen = tops.some(t => t.pct != null), vary = !whole && tops.length > 2 && new Set(list.map(p => JSON.stringify(f(p).topics))).size > 1;
+    const side = tops.length < 2 ? null : el('div', { class: 'pctops' + (seen ? ' seen' : '') }, el('div', { class: 'dh-h' }, el('h2', {}, whole ? `What the ${sum} marks of a set are for` : `What the ${sum} marks are for`)),
+      el('ul', {}, ...tops.map((t, i) => el('li', { class: 'pct' + i }, CamEmoji.el(PC_PIC[t.k], 24), el('b', {}, PC_AREA[t.k]), el('span', {}, `${t.m} marks`), t.pct == null ? null : el('small', {}, `${t.pct}% right`), el('span', { class: 'pctbar', 'aria-hidden': 'true' }, el('i', { style: `width:${t.n / most * 100}%` }, el('i', { style: `width:${t.pct || 0}%` })))))),
+      el('p', {}, ...[vary && 'On average in one paper.', seen && 'The dark part of a bar is what you have got right so far.', ways && 'Paper 1 is done without a calculator, Paper 2 with one.'].filter(Boolean).map(x => el('span', {}, x + ' '))));
+    head(next, side);
+    const seg = p => { const T = f(p).topics, say = T && tops.filter(t => T[t.k]).map(t => `${TR(PC_AREA[t.k])} ${T[t.k]}`).join(', '); return vary && T ? el('span', { class: 'pcseg', role: 'img', 'aria-label': say, title: say }, ...tops.map((t, i) => (T[t.k] ? el('i', { class: 'pct' + i, style: `flex-grow:${T[t.k]}` }) : null)).filter(Boolean)) : null; };
     // Stages 7–9: one list by sets. What every paper has in common (same) is said once above it, one: a set is one paper (Progress Check in English), then the two levels are the groups
     const quiet = calm(), same = new Set(list.map(p => p.minutes + '/' + p.max)).size < 2, one = pcEng(list[0]) && !cp;
+    const kinds = cp && !same && list.every(p => { const k = list.find(x => x.number === p.number); return k.minutes === p.minutes && k.max === p.max; }) ? [...new Set(order.map(p => p.number))].map(n => order.find(p => p.number === n)) : [];   // the papers of a set in the Checkpoint of English: what each of them is stands once above the sets
     const card = (p, i) => { const a = mine.filter(x => x.paper === p.id), last = a[0], best = a.reduce((b, x) => Math.max(b, x.pct), 0), d = fdLoad('pc' + p.id), going = d && d.deadline > Date.now(), hard = p.level === 'hard';
-      const free = PC_FREE.includes(String(p.set_code || 'A')), open = free || owns;
+      const free = isFree(p), open = may(p);
       if (quiet) {   // a tile with the paper and what comes next, or its mark; what belongs to it stands below
-        const done = last && !going, mark = last && `${+Number(last.score).toFixed(1)}/${p.max}`, link = (t, href, cls, title) => el('a', { class: 'pccdl' + cls, href, title }, t), sub = [cp && cpWhat(p), !same && `${p.minutes} min · ${p.max} marks`, one && free && !owns && 'Free', going && 'The clock is running', !open && last && mark, a.length > 1 && `best ${Math.round(best)}%`].filter(Boolean);
-        const tile = guest ? free ? el('a', { class: 'pccgo', href: '#signup' }, 'Sign up to start') : seePrices() : !open ? el('a', { class: 'pccgo buy', href: '#checkout-' + S }, 'Unlock with the course')
-          : done ? el('a', { class: 'pccgo', href: '#pcr-' + p.id, title: 'Results' }, mark) : el('a', { class: 'pccgo', href: '#pcx-' + p.id, 'data-pc': p.id }, going ? 'Continue' : 'Start test'); tile.prepend(el('b', {}, one ? pcName(p) : `Paper ${p.number}`), ' ');
+        const done = last && !going, mark = last && `${+Number(last.score).toFixed(1)}/${p.max}`, link = (t, href, cls, title) => el('a', { class: 'pccdl' + cls, href, title }, t), sub = [cp && !kinds.length && !ways && cpWhat(p), !same && !kinds.length && `${p.minutes} min · ${p.max} marks`, !done && f(p).questions && `${f(p).questions} questions`, one && free && !owns && 'Free', going && 'The clock is running', !open && last && mark, a.length > 1 && `best ${Math.round(best)}%`].filter(Boolean);
+        const tile = guest ? free ? el('a', { class: 'pccgo', href: '#signup' }, 'Sign up to start') : seePrices() : !open ? el('a', { class: 'pccgo buy', href: '#checkout-' + S, title: 'Unlock with the course' }, 'With a plan')
+          : done ? el('a', { class: 'pccgo', href: '#pcr-' + p.id, title: 'Results' }, mark) : el('a', { class: 'pccgo', href: '#pcx-' + p.id, 'data-pc': p.id }, going ? 'Continue' : 'Start test'); tile.prepend(el('b', {}, one ? pcName(p) : `Paper ${p.number}`), ' '); { const s = seg(p); if (s) tile.append(s); }
         const more = guest || !open ? [] : [done && el('a', { class: 'pccdl', href: '#pcx-' + p.id, 'data-pc': p.id }, 'Sit again'), cp && cpWhat(p) === 'Listening' ? null : link('PDF', '#pcd-' + p.id, ' pdf', 'Download the question paper (PDF)'), last && !(cp && cpWhat(p) === 'Listening') ? link('Mark scheme', '#pcms-' + p.id, ' ms', 'Download the mark scheme (PDF)') : null, last && going ? link('Results', '#pcr-' + p.id, ' res') : null].filter(Boolean);
         return el('article', { class: 'pcc' + (going ? ' going' : last ? ' sat' : open && !guest ? ' todo' : '') + (open ? '' : ' locked'), 'data-level': hard ? 'hard' : 'normal' }, tile, sub.length ? el('small', {}, ...sub.map(x => el('span', {}, x))) : null, more.length ? el('div', { class: 'pccmore' }, ...more) : null);
       }
@@ -3479,7 +3513,7 @@
         el('div', { class: 'pcchead' }, el('span', { class: 'pccno', 'aria-label': `Paper number ${i + 1}` }, String(i + 1).padStart(2, '0')),
           el('div', {}, el('h3', {}, pcName(p)), cp && cpWhat(p) ? el('small', {}, cpWhat(p)) : null),
           el('span', { class: 'pccprice ' + (free ? 'free' : 'paid'), title: free ? 'Free for every learner' : 'Included when you buy this course' }, free ? 'Free' : 'Paid')),
-        el('div', { class: 'pcctags' }, cp ? null : el('span', { class: 'pcctag ' + (hard ? 'hard' : 'normal') }, hard ? 'Hard' : 'Normal'), el('span', { class: 'pcctag' }, svgI('clock', 14), `${p.minutes} min`), el('span', { class: 'pcctag' }, svgI('star', 14), `${p.max} marks`)),
+        el('div', { class: 'pcctags' }, cp ? null : el('span', { class: 'pcctag ' + (hard ? 'hard' : 'normal') }, hard ? 'Hard' : 'Normal'), ...(same ? [] : [el('span', { class: 'pcctag' }, svgI('clock', 14), `${p.minutes} min`), el('span', { class: 'pcctag' }, svgI('star', 14), `${p.max} marks`)]), f(p).questions ? el('span', { class: 'pcctag' }, `${f(p).questions} questions`) : null), seg(p),
         going ? stat('Your last score', 'In progress', 'The clock is running') : last ? stat('Your last score', `${+Number(last.score).toFixed(1)}/${p.max}`, `${fdate(last.at)} · best ${Math.round(best)}%`) : null,
         guest ? free ? el('a', { class: 'pccgo', href: '#signup' }, 'Sign up to start') : seePrices()
           : !open ? el('a', { class: 'pccgo buy', href: '#checkout-' + S }, svgI('lock', 16), 'Unlock with the course')
@@ -3490,17 +3524,17 @@
             : el('span', { class: 'pccdl off', title: 'The mark scheme opens after you have sat this paper once' }, svgI('lock', 16), 'Mark scheme'),
           last ? el('a', { class: 'pccdl res', href: '#pcr-' + p.id }, svgI('chart-bar', 16), 'Results') : null)); };
     // filter: all, Normal (Sets A–E) or Hard (Sets F–J); papers in set order, Paper 1 before Paper 2
-    const order = list.slice().sort((x, y) => String(x.set_code).localeCompare(String(y.set_code)) || x.number - y.number), group = p => (one ? p.level === 'hard' : p.set_code);
+    const group = p => (one ? p.level === 'hard' : p.set_code);
     const sets = () => [...new Set(order.map(group))].map(c => { const ps = order.filter(p => group(p) === c), hard = ps[0].level === 'hard', level = hard ? 'Hard' : 'Normal';
-      return el('section', { class: 'pcset', 'data-level': hard ? 'hard' : 'normal' }, el('h3', {}, one ? level : `Set ${c}`, cp || one ? null : el('small', {}, level), !one && !owns && PC_FREE.includes(String(c)) ? el('small', {}, 'Free') : null), ...ps.map(card)); });
+      return el('section', { class: 'pcset' + (one ? ' one' : ''), 'data-level': hard ? 'hard' : 'normal' }, el('h3', {}, one ? level : `Set ${c}`, cp || one ? null : el('small', {}, level), !one && !owns && PC_FREE.includes(String(c)) ? el('small', {}, 'Free') : null), ...ps.map(card)); });
     // the yellow button stands at the paper whose clock runs, else at the first that has not been sat, among those the filter shows
     const grid = el('div', { class: quiet ? 'pcsets' : 'pcgrid', id: 'pcList' }, ...(quiet ? sets() : order.map(card)));
     const point = () => { const l = [...grid.querySelectorAll('.pcc:not([hidden])')], x = l.find(c => c.matches('.going')) || l.find(c => c.matches('.todo')); grid.querySelectorAll('.cur').forEach(c => c.classList.remove('cur')); if (x) { x.classList.add('cur'); x.parentElement.classList.add('cur'); } }; if (quiet) point();
     const tabs = el('div', { class: 'pctabs', role: 'tablist', 'aria-label': 'Paper level' }, ...[['all', 'All papers'], ['normal', 'Normal'], ['hard', 'Hard']].map(([k, t], i) => el('button', { type: 'button', role: 'tab', 'aria-selected': String(i === 0), class: i === 0 ? 'on' : '', onclick: ev => {
       tabs.querySelectorAll('button').forEach(b => { b.classList.toggle('on', b === ev.currentTarget); b.setAttribute('aria-selected', String(b === ev.currentTarget)); });
       grid.querySelectorAll('[data-level]').forEach(c => { c.hidden = k !== 'all' && c.dataset.level !== k; }); if (quiet) point(); } }, t, el('small', {}, String(k === 'all' ? list.length : list.filter(p => (p.level === 'hard' ? 'hard' : 'normal') === k).length)))));
-    m.append(el('div', { class: 'pctoolbar' }, cp ? null : tabs, el('small', { class: 'muted' }, quiet ? [cp && `${list.length} papers`, same && `${list[0].minutes} minutes each · ${list[0].max} marks each`].filter(Boolean).join(' · ') : cp ? `${new Set(list.map(p => p.set_code)).size} sets · ${list.length} papers · Sets A and B are free` : `${list.length} papers · ${[...new Set(list.map(p => p.minutes))].join(' or ')} minutes each · written answers`)), grid);
-    if (mine.length && quiet) { const H = fold('History', String(mine.length), pcHistory(mine, list)); H.id = 'pcHistory'; m.append(H); }   // the last mark of each paper stands in its line
+    m.append(el('div', { class: 'pctoolbar' }, cp ? null : tabs, vary ? el('p', { class: 'pclegend' }, ...tops.map((t, i) => el('span', { class: 'pct' + i }, el('i', { 'aria-hidden': 'true' }), PC_AREA[t.k]))) : quiet && kinds.length ? el('p', { class: 'pclegend' }, ...kinds.map(p => el('span', {}, el('b', {}, `Paper ${p.number}`), ` ${cpWhat(p)} · ${p.minutes} min · ${p.max} marks`))) : el('small', { class: 'muted' }, quiet ? [cp && `${list.length} papers`, same && `${list[0].minutes} minutes each · ${list[0].max} marks each`].filter(Boolean).join(' · ') : cp ? `${new Set(list.map(p => p.set_code)).size} sets · ${list.length} papers · Sets A and B are free` : `${list.length} papers · ${[...new Set(list.map(p => p.minutes))].join(' or ')} minutes each · written answers`)), grid);
+    if (mine.length && quiet) { const P = mine.map(a => a.pct), H = fold('History', mine.length === 1 ? '1 paper' : `${mine.length} papers · best ${Math.round(Math.max(...P))}% · average ${Math.round(P.reduce((x, y) => x + y, 0) / P.length)}%`, pcHistory(mine, list)); H.id = 'pcHistory'; m.append(H); }   // the last mark of each paper stands in its line
     else if (mine.length) m.append(el('section', { class: 'card pchistcard', id: 'pcHistory' }, el('h2', { style: 'margin:0 0 10px' }, 'History'), pcHistory(mine, list)));
   }
 
@@ -4456,7 +4490,7 @@
   /* ---------- the introduction page for visitors: web/home.js ---------- */
   // a visitor opens the chosen course at one lesson: its film or its practice; the menu shows what is locked
   async function openPreview(g, n, room) {
-    try { if (g !== Core.STAGE) await Loading.overlay(`Opening Cambridge ${Core.stageLabel(g)}`, Core.switchStage(g)); if (room === 'xp') await Core.switchUnit(parseInt(n)); C = Core.C; } catch (x) { toast('This course is coming soon.'); return; }
+    try { if (g !== Core.STAGE) await Loading.overlay(`Opening Cambridge ${Core.stageLabel(g)}`, Core.switchStage(g)); if (room === 'xp') await Core.switchUnit(parseInt(n)); C = Core.C; } catch (x) { toast(errText(x)); return; }
     startGuest(n, room);
   }
   const lpMd = t => String(t || '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
@@ -4883,7 +4917,7 @@
     const cards = [
       el('section', { class: 'card' }, el('h2', {}, 'Profile'), el('div', { class: 'form two' }, field('Nickname', nick, LEADERBOARD ? 'Shown in the app and, if you switch it on, on the leaderboard.' : 'Shown in the app.'), field('Full name for the certificate', full), field('School year', gr), field('Your school', school)), el('div', { class: 'btnrow' }, save, msg), e,
         // a parent stands behind this account: the next child begins with the parent's name and address filled in (FAMILY-LOGIN-01)
-        !l.org_id && l.consent_status !== 'not_required' ? el('p', { id: 'moreKids' }, 'Another child in the family gets an account of their own. ', el('button', { class: 'btn small ghost', type: 'button', onclick: async () => { const { profile, user } = Core.S.me; Core.flush(); await Backend.signOut(); await Core.boot(C); st = null; UI.su = { step: 1, who: 'parent', name: profile.display_name, email: user.mailbox }; go('signup'); } }, 'Register another child')) : null),
+        !l.org_id && l.consent_status !== 'not_required' ? el('p', { id: 'moreKids' }, 'Another child in the family gets an account of their own. ', el('button', { class: 'btn small ghost', type: 'button', onclick: async () => { const { profile, user } = Core.S.me; await Core.signOut(); await Core.boot(C); st = null; UI.su = { step: 1, who: 'parent', name: profile.display_name, email: user.mailbox }; go('signup'); } }, 'Register another child')) : null),
       window.Sfx ? (() => { const c = el('input', { type: 'checkbox', id: 'setSfx' }); c.checked = Sfx.enabled(); c.onchange = () => { Sfx.set(c.checked); if (c.checked) Sfx.play('dung', { wait: 0 }); };
         return el('section', { class: 'card' }, el('h2', {}, 'Sound'), el('label', { class: 'switch' }, c, el('span', {}, el('b', {}, 'Sound effects'), el('br'), el('small', { class: 'muted' }, 'Short sounds for right and wrong answers, stars and finished lessons. Listening tracks, videos, words read aloud and your recordings always play.')))); })() : '',
       el('section', { class: 'card' }, el('h2', {}, 'Leaderboards'), el('label', { class: 'switch' }, lb, el('span', {}, el('b', {}, 'Show my nickname on leaderboards'), el('br'), el('small', { class: 'muted' }, 'Off by default: others see you as “Camday learner”. When it is on, only your nickname and score are shown (Progress Check papers).'))), lb.disabled ? el('p', { class: 'muted', 'data-notr': '1' }, ...Family.bi('Cha mẹ cần cho phép ở mục “Quyền dữ liệu của con” trước.', 'A parent has to allow this first, under “Your child’s data choices”.')) : null),
@@ -5064,9 +5098,10 @@
     if (r === 'unit3') { location.replace('#u-3'); return; }
     if (/^cp[xr]-/.test(r)) { location.replace('#checkpoint'); return; }   // links into the Checkpoint exam room of before 28 Dec 2026
     { const pm = r.match(/^plans(?:-([1-4]))?$/); if (pm) { UI.wizStep = Number(pm[1] || 1); r = 'plans'; } }   // the plans page in steps
+    if (Core.moving) { await Core.settled(); if (seq !== renderSeq) return; }
     // the unit is part of the address: u-4, v-4-1, ex-4-2, ws-4-3
     const um = r.match(/^u-(\d+)$/) || r.match(/^(?:v|ex|ws|lab|gm|isle)-(\d+)-\d+$/);
-    if (um && Number(um[1]) !== Core.UNO) { if (!Core.unitReady(Number(um[1]))) { location.replace('#home'); return; } try { await Core.switchUnit(Number(um[1])); } catch (e) { location.replace('#home'); return; } if (seq !== renderSeq) return; }
+    if (um && Number(um[1]) !== Core.UNO) { if (!Core.unitReady(Number(um[1]))) { location.replace('#home'); return; } try { await Core.switchUnit(Number(um[1])); } catch (e) { if (seq === renderSeq && e.name !== 'AbortError') { toast('Could not open that unit.'); location.replace('#home'); } return; } if (seq !== renderSeq) return; }   // AbortError: given up, because another unit was asked for; that one draws itself
     C = Core.C; st = Core.cur(); if (/^u-\d+$/.test(r)) r = 'unit';
     if (journeyDue(r)) { location.replace('#stage-' + Core.STAGE); return; }   // a finished lesson or Unit Test: the map shows it first
     document.body.classList.toggle('young', !!(C && C.unit && C.unit.young));
@@ -5087,8 +5122,9 @@
     const plainStudent = me && st && !isGuest() && !['marker', 'admin'].includes(me.profile.role) && !Core.S.tester;
     if (plainStudent && !Core.myCourses().length && Core.levelOf(Core.STAGE) !== Core.learnerStage()) { await Core.ensureOwnStage(); C = Core.C; st = Core.cur(); }   // free plan: the learner's own stage
     if (plainStudent && Core.myCourses().length && !Core.enrolled(Core.STAGE) && !Core.mayTry(Core.STAGE)) { await Core.ensureOwnStage(); C = Core.C; st = Core.cur(); }
-    if (plainStudent && r === 'home') { await Core.freeStart(); C = Core.C; st = Core.cur(); }   // the dashboard of a learner without a plan never starts at a closed unit
+    if (plainStudent && r === 'home' || st && isGuest() && /^(home|stage-\d+)$/.test(r)) { await Core.freeStart(); C = Core.C; st = Core.cur(); }   // the first page of a visitor or of a learner without a plan never starts at a closed unit
     if (isGuest() && /^(v|ex)-/.test(r) && Core.canOpen(secFromRoute(r))) Core.setGuestSec(secFromRoute(r));   // the lesson a visitor is at: the course page and the next step start there
+    if (seq !== renderSeq) return;   // another page was asked for while this one waited (STAGE-RACE-01)
     document.querySelectorAll('.modal-bg').forEach(x => x.remove());   // a dialog never outlives its page
     shell({ toc: TOC_ROUTES(r) }); const m = $main();
     // a placeholder in the shape of the page if it takes a moment (removed as soon as real content arrives)
@@ -5117,7 +5153,7 @@
       else if (pm && st) { if (isGuest() && pm[1] !== 'stage') m.append(guestWall('Sign up free to continue')); else if (pm[1] === 'stage') await viewStage(+pm[2]); else if (pm[1] === 'checkout') await viewCheckout(+pm[2]); else if (pm[1] === 'fx') await viewFinalExam(pm[2]); else await viewFinalResult(pm[2]); }
       else if (st && isGuest() && GUEST_WALL[r]) m.append(guestWall(GUEST_WALL[r]));
       else if (st && LEARNER[r]) await LEARNER[r](); else if (ACCOUNT[r]) await ACCOUNT[r](); else if (PUBLIC[r]) await PUBLIC[r](); else viewNowhere();
-    } catch (e) { console.error(e); if (seq === renderSeq) m.append(el('div', { class: 'banner adv', role: 'alert' }, 'Something went wrong loading this page. ', el('button', { class: 'btn small', type: 'button', onclick: () => render() }, 'Try again'))); }
+    } catch (e) { if (e.name !== 'AbortError') console.error(e); if (seq === renderSeq) m.append(el('div', { class: 'banner adv', role: 'alert' }, 'Something went wrong loading this page. ', el('button', { class: 'btn small', type: 'button', onclick: () => render() }, 'Try again'))); }
     clearTimeout(skT); mo.disconnect(); if (skel) { skel.remove(); skel = null; }
     if (seq !== renderSeq) return;
     if (st && !isGuest() && (/^stage-\d+$/.test(r) || ['home', 'bank', 'tests', 'final', 'profile', 'board'].includes(r)) && !document.getElementById('stageSwitch') && !m.querySelector('.lockcard#stageSoon,#childGate,#sixteen,#familyConfirm')) m.prepend(stageSwitcher());

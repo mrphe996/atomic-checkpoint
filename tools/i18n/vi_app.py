@@ -5,7 +5,6 @@ TEXT = """
 # loading, words, header
 Units 1 and 3 open with a free account, the other units with a plan. ⇒ Tài khoản miễn phí mở Unit 1 và 3, các unit khác mở khi có gói học.
 Earth and Space ⇒ Trái Đất và vũ trụ
-Earth and space ⇒ Trái Đất và vũ trụ
 Without an account Unit 3 of every course is open. A free account opens Units 1 and 3 and the first two sets of exam papers. A plan opens every unit and all the papers. ⇒ Chưa có tài khoản thì trọn Unit 3 của mọi khoá đều mở. Tài khoản miễn phí mở Unit 1, Unit 3 và hai bộ đề đầu tiên. Gói học mở mọi unit và mọi đề.
 Without an account Unit 3 of every course is open. A free account opens Units 1 and 3, a plan opens every unit. ⇒ Chưa có tài khoản thì trọn Unit 3 của mọi khoá đều mở. Tài khoản miễn phí mở Unit 1 và 3, gói học mở mọi unit.
 Your free account opens Units 1 and 3 of your stage. A plan opens every unit and the study tools. ⇒ Tài khoản miễn phí mở Unit 1 và 3 trong Stage của bạn. Gói học mở mọi unit và các công cụ học tập.
@@ -199,7 +198,6 @@ You still have {} flagged questions and {} unanswered, with {t} left. Submit now
 This paper is already running – carry on where you stopped. The clock has not stopped. ⇒ Đề này đang làm dở. Bạn làm tiếp từ chỗ đã dừng; đồng hồ vẫn chạy.
 The Unit Test opens when you have {t} and finished all {} {t} questions in this unit. ⇒ Bài kiểm tra Unit mở khi bạn học xong mọi bài và làm xong {1} câu cần làm của unit này.
 Every Unit Test is timed ({} minutes, pass above 70%). ⇒ Mọi bài kiểm tra Unit đều tính giờ ({} phút, đạt trên 70%).
-They open with a plan. ⇒ Các bài này mở khi có gói học.
 Those of Units 1 and 3 are open, the others open with a plan. ⇒ Bài của Unit 1 và 3 đang mở, các bài khác mở khi có gói học.
 Review first · {} question ⇒ Ôn lại trước · {} câu
 Review first · {} questions ⇒ Ôn lại trước · {} câu
@@ -211,21 +209,12 @@ Five sets for Science Stage {} in the format of the Checkpoint test. Marked the 
 Five sets for Mathematics Stage {} in the format of the Checkpoint test. Marked the moment you hand in. ⇒ Năm bộ đề Toán Stage {} theo đúng dạng bài thi Checkpoint. Nộp bài là có điểm ngay.
 Five sets for English as a Second Language Stage {} in the format of the Checkpoint test. Marked the moment you hand in. ⇒ Năm bộ đề Tiếng Anh Stage {} theo đúng dạng bài thi Checkpoint. Nộp bài là có điểm ngay.
 Open Checkpoint ⇒ Mở Checkpoint
-Number ⇒ Số
-Algebra ⇒ Đại số
-Geometry and measure ⇒ Hình học và đo lường
-Statistics and probability ⇒ Thống kê và xác suất
-Biology ⇒ Sinh học
-Chemistry ⇒ Hoá học
-Physics ⇒ Vật lý
-Thinking and working scientifically ⇒ Tư duy và làm việc khoa học
 Test and admin accounts are not counted in the average or the list. Your rank shows where your best would come. ⇒ Tài khoản thử và quản trị không tính vào điểm trung bình và bảng xếp hạng. Thứ hạng của bạn cho biết điểm cao nhất của bạn đứng ở đâu.
 No learners on the leaderboard yet. Be the first! ⇒ Bảng xếp hạng chưa có ai. Hãy là người đầu tiên!
 Each learner counts once, with their best score; equal scores are split by the quicker time. ⇒ Mỗi học sinh tính một lần với điểm cao nhất; bằng điểm thì ai làm nhanh hơn đứng trên.
 Your nickname is shown to others. ⇒ Biệt danh của bạn hiện cho người khác thấy.
 Others see you as “Camday learner”. ⇒ Người khác thấy bạn là “Camday learner”.
 Change this in Settings ⇒ Đổi trong Cài đặt
-Checkpoint · {t} Stage {} ⇒ Checkpoint · {} Stage {}
 Sign up free to ⇒ Đăng ký miễn phí để
 The answer as a drawing ⇒ Đáp án bằng hình vẽ
 Read it to me ⇒ Đọc cho tôi nghe
@@ -533,7 +522,6 @@ Bronze award ⇒ Giải Đồng
 Gold ⇒ Vàng
 Silver ⇒ Bạc
 Bronze ⇒ Đồng
-History ⇒ Lịch sử làm bài
 attempt {} ⇒ lần {}
 you answered {t} ⇒ bạn trả lời {}
 {} sat · best {}% ⇒ {} đề đã làm · cao nhất {}%

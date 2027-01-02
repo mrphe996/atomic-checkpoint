@@ -381,4 +381,9 @@ model: Hi Jo, I can come on Monday after school.`), q = P.items[0], own = 'Hi Jo
   assert.equal(JSON.stringify(PC.publicPaper(P)).includes('skip'), false, 'the pattern stays on the server');
   let asked = 0; const { grade } = G; G.grade = (...a) => { asked++; return grade(...a); }; try { mark(own); } finally { G.grade = grade; } assert.equal(asked, 0, 'the marks of scoreTest are used again');
 });
+t('facts: the marks of each topic, for the public lists and the head of the page (PC-FACTS-01)', () => {
+  const P = PC.parse(fs.readFileSync(new URL('./fixtures/mat8-zz-p1.paper.txt', import.meta.url), 'utf8')), f = PC.facts(P); assert.equal(Object.values(f.topics).reduce((a, b) => a + b, 0), P.max); assert.equal(f.calc, 1, 'no word on a calculator: it may be used');
+  const S = note => PC.facts(PC.parse(`paper: mat7-z-p1\nsubject: Mathematics\nstage: 7\nnote: ${note}\n\n=== 1\n--- a [2] short GRA\nA?\naccept: 1\n--- b [1] short ALG\nB?\naccept: 2\n`));
+  assert.deepEqual(S('You must not use a calculator.'), { questions: 1, topics: { ALG: 3 }, calc: 0 }); assert.equal(S('You may use a calculator.').calc, 1);
+});
 console.log(`${n} passed`);

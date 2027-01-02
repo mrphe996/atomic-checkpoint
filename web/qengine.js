@@ -101,7 +101,7 @@
     // practice only: a click when a pair (label on a diagram, match) is put right, a longer one for the last pair
     const pairSound = n => { let had = n(); return () => { const now = n(), all = now === pairAll(); if (now > had && window.Sfx) Sfx.play(all ? 'ghep-xong' : 'ghep'); had = now; }; };
     let pairAll = () => 0;
-    const api = { get: () => resp, lock() { host.classList.add('locked'); host.querySelectorAll('input,select,textarea,button.opt,button.chip,button.mv,button.cell,button.mleft,button.mchip,button.mkey,button.mktog,.numrow button').forEach(x => x.disabled = true); host.querySelectorAll('.mqf').forEach(x => x.setAttribute('aria-readonly', 'true')); host.querySelectorAll('.pcard .pt[hidden]').forEach(x => { x.hidden = false; x.parentNode.setAttribute('aria-label', x.textContent); }); } };
+    const api = { get: () => resp, lock() { host.classList.add('locked'); host.querySelectorAll('input,select,textarea,button.opt,button.chip,button.mv,button.cell,button.mleft,button.mchip,button.mkey,button.mktog,.numrow button').forEach(x => x.disabled = true); host.querySelectorAll('.mqf').forEach(x => { x.setAttribute('aria-readonly', 'true'); x.classList.remove('on'); x.removeAttribute('tabindex'); }); host.querySelectorAll('.pcard .pt[hidden]').forEach(x => { x.hidden = false; x.parentNode.setAttribute('aria-label', x.textContent); }); } };
     const W = el('div', { class: 'qbody' }); host.append(W);
     // shared context of a multi-part question (investigation text, diagram, results table) – shown above the question
     if (q.ctx || q.data) {

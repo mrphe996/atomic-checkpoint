@@ -1,6 +1,6 @@
 """End-to-end checks of the demo build (browser only, localStorage backend).
 Run: python3 /home/claude/web/test/rangeserver.py web &  then  python3 tests/e2e.py"""
-import json, os, re, sys
+import json, os, re, sys, time
 from playwright.sync_api import sync_playwright
 from family_help import AGE, Y, account, child_yes, permissions, sign_up
 from _nostory import testkeys
@@ -92,6 +92,23 @@ with sync_playwright() as p:
     ok(pg.evaluate('Core.streak(Core.cur())') == 1, '1i Guest activity starts a 1-day streak')
     ok(pg.evaluate("!!localStorage.getItem('atomic.guest.v1')"), '1j Guest progress is kept in this browser')
     lk = pg.evaluate("[Core.secLock(Core.cur(), Core.sec('3.2')), Core.canOpen('3.4'), Core.canOpen('4.1')]"); ok(lk == [None, True, False], f'1k Every topic of Unit 3 is open to a guest, a topic of Unit 4 is not {lk}')
+    c2, g = newpage(b); g.goto(BASE + '#stage-7'); g.wait_for_selector('#stageNext'); first = g.inner_text('#stageNext').strip(); go(g, 'u-1'); g.wait_for_selector('#unitNext'); on = g.inner_text('#unitNext').strip(); g.click('#unitNext'); g.wait_for_selector('#unitExp')   # a visitor who did not come by the home page (GUEST-UNIT-02)
+    ok([first, on, h(g), g.inner_text('#unitExp .btn').strip(), g.locator('.u4tile [aria-label="With a free account"]').count()] == ['Watch 3.1', 'Open Unit 3', '#u-3', 'Open the experiment', 4], f'1k2 A course page starts a visitor at 3.1, a closed unit leads to Unit 3, its experiment is open and the worksheets name the free account {[first, on]}')
+    go(g, 'tests'); g.wait_for_selector('#testsTable .trow'); rows = [x.strip() for x in g.locator('#testsTable .status').all_inner_texts()]
+    ok(rows[:4] == ['With a free account', 'With a plan', 'With a free account', 'With a plan'] and 'Units 1 and 3 open with a free account' in g.inner_text('#main'), f'1k3 Tests & exams tells a visitor what opens each test {rows[:4]}'); c2.close()
+    seen = []   # a file of the net comes late, and the visitor goes on at once: the last page stands, whatever comes after it (STAGE-RACE-01, STAGE-RACE-02)
+    for late, first, then, want in (('stage17', '#stage-17', '#u-3', [17, 3]), ('stage7-unit02', '#u-2', '#stage-17', [17, 3]), ('stage7-unit02', '#u-2', '#u-1', [7, 1])):
+        c2, g = newpage(b); g.route(f'**/content/{late}.json', lambda r: (time.sleep(.6), r.continue_())); g.goto(BASE + '#stage-7'); g.wait_for_selector('#stageNext')
+        g.evaluate("([a, b]) => { location.hash = a; setTimeout(() => { location.hash = b; }, 120); }", [first, then]); g.wait_for_timeout(2500)
+        at = g.evaluate("[Core.STAGE, Core.UNO, location.hash, !!document.querySelector(location.hash[1] === 'u' ? '#unitBand' : '#stageBand'), +Core.secs()[0].id.split('.')[0]]"); seen.append([first, then, at, g.errs[:1]] if g.errs or at != want + [then, True, want[1]] else 'right'); c2.close()
+    ok(seen == ['right'] * 3, f'1k4 Another page asked for while a course or a unit still loads: no error, the last page stands {seen}')
+    c2, g = newpage(b); g.goto(BASE + '#stage-7'); g.wait_for_selector('#stageNext'); g.route('**/content/stage17.json', lambda r: r.fulfill(status=503, body='{}')); g.evaluate("location.hash='#stage-17'"); g.wait_for_selector('#main .banner.adv')   # a course that the server does not give now (STAGE-RACE-03)
+    was = [g.evaluate('[Core.STAGE, Core.UNO]'), 'did not' in g.inner_text('#main') or 'went wrong' in g.inner_text('#main')]; g.unroute('**/content/stage17.json'); g.click('#main .banner.adv button'); g.wait_for_selector('#stageBand')
+    g.route('**/content/stage17-unit02.json', lambda r: r.fulfill(status=503, body='{}')); g.evaluate("location.hash='#u-2'"); g.wait_for_selector('.toast'); said = g.inner_text('.toast').strip()
+    ok(was == [[7, 3], True] and g.evaluate('[Core.STAGE, Core.UNO]') == [17, 3] and 'Could not open that unit' in said, f'1k5 A course or a unit that does not come: the page says so, what was open stays open, "Try again" opens it {was} {said[:40]}'); c2.close()
+    c2, g = newpage(b); g.goto(BASE + '#stage-7'); g.wait_for_selector('#stageNext'); g.route('**/content/stage7-unit02.json', lambda r: None); g.evaluate("location.hash = '#u-2'"); g.wait_for_timeout(300)   # a file that never comes, and another unit from a menu
+    g.evaluate("window.said = []; new MutationObserver(() => document.querySelectorAll('.toast').forEach(x => said.push(x.textContent))).observe(document.body, { childList: true, subtree: true }); Core.switchUnit(1).then(() => { location.hash = '#u-1'; })"); g.wait_for_function("location.hash === '#u-1' && document.querySelector('#unitBand')", timeout=15000); g.wait_for_timeout(500)
+    ok(g.evaluate("[Core.STAGE, Core.UNO, location.hash, said.length]") == [7, 1, '#u-1', 0] and not g.errs, f"1k6 A unit that never comes is given up when another one is chosen: that one opens, without a message {g.evaluate('said')} {g.errs[:1]}"); g.unroute_all(behavior='ignoreErrors'); c2.close()
     go(pg, 'test'); pg.wait_for_timeout(300)
     if pg.query_selector('#leaveAnyway'): pg.click('#leaveAnyway'); pg.wait_for_timeout(600)   # the practice room asks before leaving an unfinished round
     ok(pg.query_selector('#guestWall') is not None, '1l Unit Test asks a guest to sign up')
