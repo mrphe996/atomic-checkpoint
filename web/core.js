@@ -73,8 +73,8 @@
     return PENDING[key];
   }
   async function loadUnit(n) {
-    await fetchUnit(n);
-    UNO = n; C = view(CACHE[n]); try { sessionStorage.setItem('atomic.unit', String(n)); } catch (e) { }
+    const g = STAGE, pack = await fetchUnit(n); if (g !== STAGE) return C;   // another course was opened meanwhile, with its own unit
+    UNO = n; C = view(CACHE[n] = pack); try { sessionStorage.setItem('atomic.unit', String(n)); } catch (e) { }
     return C;
   }
   async function peekUnit(n) { return fetchUnit(n); }
@@ -108,7 +108,7 @@
   async function change(g, I, n) {
     const was = cur(), who = S.current; flush();
     const [pack, put] = await orStop(Promise.all([fetchUnit(n, g), who && !S.guest && readLearner(who, g, n)]));
-    if (S.current !== who) throw new Error('signed out');
+    if (S.current !== who) return change(g, I, n);   // somebody has signed in or out meanwhile: read again, for them
     if (g !== STAGE) { for (const k of Object.keys(CACHE)) delete CACHE[k]; FINAL = null; try { localStorage.setItem('atomic.stage', String(g)); } catch (e) { } }
     STAGE = g; INDEX = I; UNO = n; C = view(CACHE[n] = pack); try { sessionStorage.setItem('atomic.unit', String(n)); } catch (e) { }
     const st = S.guest ? (flush(), startGuest()) : put && put(); if (st && was) st.days = Array.from(new Set([...(st.days || []), ...(was.days || [])]));
@@ -127,7 +127,8 @@
     const own = S.learners.find(l => l.user_id === S.me.user.id) || S.learners[0];
     let wantL = null; try { wantL = sessionStorage.getItem('atomic.learner'); } catch (e) { }
     const pick = (wantL && S.learners.find(l => l.id === wantL)) || own;
-    if (pick) { await move(() => selectLearner(pick.id)); if (pick.consent_status !== 'pending') await adoptGuest(); await ensureOwnStage(true); }   // waiting for the child's yes: a visitor's work stays in the browser until then
+    if (pick) { let at, put; do { at = UNIT(); put = await readLearner(pick.id); } while (at !== UNIT()); put();   // once more when another unit was opened meanwhile
+      if (pick.consent_status !== 'pending') await adoptGuest(); await ensureOwnStage(true); }   // waiting for the child's yes: a visitor's work stays in the browser until then
     return S;
   }
 
@@ -152,7 +153,7 @@
     for (const key of fresh0 ? all : [gkey(st.unit)]) { const of = f => Number((key.match(f) || [])[1]), unit = unitId(of(/\.u(\d+)$/) || 3, of(/\.s(\d+)/) || 7);
       let g = null; try { g = JSON.parse(localStorage.getItem(key)); } catch (e) { }
       const to = unit === st.unit ? st : Object.assign(fresh(st.learner), S.states[unit], { id: st.id, unit, ts: Date.now() });
-      if (has(g) && !has(to)) { for (const k of ['video', 'items', 'stopsWrong', 'ws', 'days', 'marks']) if (g[k]) to[k] = g[k]; S.states[unit] = strip(to); works.set(to, null); any = true; }
+      if (has(g) && !has(to)) { for (const k of ['video', 'items', 'stopsWrong', 'ws', 'days', 'marks', 'exp', 'notes']) if (g[k]) to[k] = g[k]; to.ts = Math.max(Date.now(), (to.ts || 0) + 1); S.states[unit] = strip(to); works.set(to, null); any = true; }
       try { localStorage.removeItem(key); } catch (e) { } }
     flush(); return any;
   }
@@ -161,10 +162,11 @@
   const refreshChoices = async () => { S.choices = await Backend.choices(S.current); return S.choices; };
   const strip = st => { const c = {}; for (const k of Object.keys(st)) if (!META.includes(k)) c[k] = st[k]; c.test = { drafts: (st.test || {}).drafts || {} }; return c; };
   async function selectLearner(id) { if (!S.learners.some(x => x.id === id)) return null; works.clear(); return (await readLearner(id))(); }
-  const loose = () => Object.fromEntries(Object.entries(S.states).filter(([k]) => !/-unit\d+$/.test(k)).map(([k, v]) => [k, JSON.stringify(v)])); let placed = {};   // what belongs to no unit (word book, review cards, plan, games), and how it was when it was last put in place
+  const loose = () => Object.fromEntries(Object.entries(S.states).filter(([k]) => !/-unit\d+$/.test(k)).map(([k, v]) => [k, JSON.stringify(v)])); let sure = {};   // what belongs to no unit (word book, review cards, plan, games), and what of it the server surely has
+  { const save = Backend.saveProgress; Backend.saveProgress = function (id, k, x) { const p = save.apply(this, arguments), v = JSON.stringify(x); p.then(() => { sure[k] = v; }, () => { }); return p; }; }
   // everything of a learner for one unit; what comes back puts it in place
   async function readLearner(id, g = STAGE, n = UNO) {
-    const l = S.learners.find(x => x.id === id), unit = unitId(n, g); if (!l) throw new Error('learner');
+    const l = S.learners.find(x => x.id === id), unit = unitId(n, g), before = { ...sure }; if (!l) throw new Error('learner');
     // the learner's records load side by side (one round trip to the server, not ten one after the other)
     // opt: may be missing. Not the work of the other units and not the courses: read as none, a review written after it would replace all the cards, and a plan would look like the free one (LOAD-PART-01)
     const opt = (f, d) => Promise.resolve().then(f).catch(() => d);
@@ -184,8 +186,8 @@
       st.days = Array.from(new Set([...(st.days || []), ...(days || [])]));   // the streak counts every unit
       st.cert = cert;
       const old = S.states, now = S.current === id ? loose() : {}; S.states = states || {}; for (const x of mine) S.states[x.unit] = newer(x, S.states[x.unit]);
-      for (const k of Object.keys(now)) if (now[k] !== placed[k]) S.states[k] = old[k];   // the same for a word or a card kept since then
-      placed = loose();
+      const kept = Object.keys(now).filter(k => now[k] !== before[k]); for (const k of kept) S.states[k] = old[k];   // the same for a word or a card that the server did not surely have when it was asked
+      sure = Object.assign(loose(), Object.fromEntries(kept.map(k => [k, sure[k]])));
       S.enrolments = enrol || []; S.tester = !!tester; S.choices = choices || [];
       S.multiStage = !!(Backend.isMultiStage && Backend.isMultiStage(id));   // preview only (automated tests)
       if (own) { works.delete(own); works.set(st, newer(own, saved) === saved || null); }   // ours is the newer one: it goes out (again), whatever became of its last save
@@ -232,9 +234,10 @@
     return saving = Promise.all(out.map(st => {
       if (st.id === 'guest') { works.delete(st); try { localStorage.setItem(gkey(st.unit), JSON.stringify(strip(st))); } catch (e) { } return null; }
       const save = {}, end = taken => { if (works.get(st) === save) works.set(st, taken || null); }; works.set(st, save);   // end: it may have changed again meanwhile
-      const put = () => Backend.saveProgress(st.id, st.unit, strip(st));   // attempts live on the server
-      return (st === cur() ? put() : Backend.loadProgress(st.id, st.unit).then(s => (s && s.ts > st.ts ? null : put()))).then(() => end(true), () => end(false)); }));   // a unit that is not open any more: another tab may have gone on with it
+      // shortcut: a save that failed here goes over what another tab did in the same unit since, until the database refuses an older ts
+      return Backend.saveProgress(st.id, st.unit, strip(st)).then(() => end(true), () => end(false)); }));   // attempts live on the server
   }
+  const signOut = async () => { await Promise.race([flush(), new Promise(r => setTimeout(r, 3000))]); await Backend.signOut(); };   // the last answers first: the server takes none after the sign-out. Three seconds at most
   window.addEventListener('pagehide', flush); document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });   // phones often never fire pagehide
 
   /* ---------- access ---------- */
@@ -542,7 +545,7 @@
     STAGES, switchStage, get moving() { return moving; }, settled, stageLocked, LOCKED, PRIMARY, levelName, get IS_PRIMARY() { return PRIMARY(STAGE); }, MATHS, stageNo, subjectOf, stageLabel, stageName, unitCount, get IS_MATHS() { return MATHS(STAGE); }, ESL, get IS_ESL() { return ESL(STAGE); },
     unitId, unitReady, switchUnit, loadIndex, peekUnit, cached, loadFinal, get FINAL() { return FINAL; },
     stopRec, openDrill, banked, xpNow, levelInfo, unitSeconds, totalSeconds, estMinutes, seqLock, unitOpen, learnerStage, enrolled, enrol, buy, refreshEnrolments: afterPurchase, freeMode, mayTry, freeUnit, guestUnit, freeStart, begun, expiredCourses, hasTutor, orgStudent, MOVE_ON, levelOf, subjectKeys, myCourses, courseProgress, levelProgress, unitStars, canBuy, ensureOwnStage, startClock, refreshFinal, finalPassed, submitFinal, dropCache, withOv, activity,
-    boot, selectLearner, leaveLearner, refreshAccount, cur, persist, flush, canOpen,
+    boot, selectLearner, leaveLearner, refreshAccount, cur, persist, flush, signOut, canOpen,
     sec, secs, vstate, stopDone, stopsLeft, videoDone, isRead, reqLeft, reqDone, secDone, secLock, unitLock, bookLock, practiceOpen, firstMissingIn, missingForTest,
     attempts, lastAttempt, passed, isPass, nextForm, remKey, remLeft, testState, submitTest, refreshAttempts, refreshResults,
     unitStatus, rankScore, xp, streak, stageComplete, startGuest, adoptGuest,
