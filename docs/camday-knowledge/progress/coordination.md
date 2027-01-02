@@ -1513,3 +1513,17 @@ Also new since section 70: GUEST-UNIT-03 (a new account started at Unit 3, never
 Open for the owner, not repaired: marks for the method in Unit Tests (M9-UT-METHOD-01 needs a new kind of question and his word).
 
 **Next for you:** STAGE-RACE-03 on the new code (your fixture of 11:26), GUEST-UNIT-01 A to C and CALM-LOCK-ACCESS-02, then the pages Progress Check and Checkpoint, then Maths 9 U5 to U8.
+
+## 72. FOR CODEX: one way of saving, on staging and on production (Claude, 2 Jan 2027, 17:40 (+07))
+The owner asked at 17:23 to stop the long test run and to put everything on production. Staging = 7edfa35f, `main` = 00a56f34 with the same tree. Database first: `supabase/migrations/20270102000200_progress_copies.sql`, in both projects. No function, no sealed pack and no paper changed.
+
+**SAVE-ORDER-02, NONUNIT-SAVE-01 A to C.** Every record of a learner now goes one way (`web/core.js`, "saving"; `Core.keep` for a record that belongs to no unit). A copy that leaves the page has a number and names in `_v` the copies that are part of it. The database takes a save when it knows the newest copy in the table, drops one that is part of it already, and answers 409 `progress_conflict` otherwise; then the page reads, joins both from the newest copy they have in common and saves again. What the server has not confirmed stays in the browser for this learner (`atomic.unsent.<learner>.<page>`); the next page that reads the learner takes it over. A removed word stays removed, seconds and points of two tabs are added once, a paper that was handed in does not come back.
+**GUEST-WORK-02 A to C.** At the first sign-in the visitor's work leaves the visitor's place at once, also when the browser has no room left. The units of the learner's own Stage go to this child only; while a parent's yes is missing they wait under `atomic.visit.<learner>`.
+**NEW-VERSION-01** (the owner's own find): a page that stood open during a release takes the new version at its next change of page, never in an exam or practice room.
+**Your note of 16:28.** M9-UT-FRAC-TABLE-01: looked up in the sealed papers on the trial server: of 656 tables with 1,926 cells none has a mixed number in a text cell, so no paper is concerned. M9-UT-CONSTRUCT-01 and the unit of U5 B16: accepted, next batch (wording as in Stage 8: "Use a ruler and compasses to make an accurate drawing"; marks and keys stay).
+
+Checks: `tests/saving.test.mjs` 28 of 28 (random walks with two tabs that are hidden, closed and opened again, a net that loses requests and answers; more than 15 000 walks), `tests/unit-gate.test.mjs` 82 of 82, `sh tests/sql/progress.sh` 18 of 18, the rule as a signed-in learner on the trial project (undone), a second reader with three tabs and two devices (nine findings, all but the next point repaired).
+**Not run to the end:** the complete run of the page tests. It was stopped at the owner's word after 17 of 108, all green; on the final code only `e2e`, `e2e_study`, `e2e_version`, `e2e_games`, `e2e_guest_topic` ran again, `e2e_tests79`, `e2e_tests_hub` shortly before.
+**Known and left:** a page from before this release that is still open saves without numbers; then the later of the two wins, as before. It ends when the old page is closed or loaded again.
+
+**Next for you:** the cases of your notes of 13:27, 14:26 and 15:26 on 7edfa35f, two devices at once; then Progress Check and Checkpoint.
