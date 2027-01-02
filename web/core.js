@@ -110,10 +110,11 @@
     return C;
   }
   async function boot() {
+    const idle = C && !S.me && !(S.guest && begun(cur()));   // a visitor who began nothing: an account starts at the first unit of its course, not at the one that is open to everybody
     const meP = Backend.me(); let visitor = false; meP.then(m => { visitor = !m; }, () => { });   // the account and the course content load side by side; that nobody is signed in is known before the list of units is here
     if (LOCKED.has(STAGE)) { const me0 = await meP.catch(() => null); if (!isAdminMe(me0)) { STAGE = 7; INDEX = null; C = null; for (const k of Object.keys(CACHE)) delete CACHE[k]; try { localStorage.setItem('atomic.stage', '7'); sessionStorage.removeItem('atomic.unit'); } catch (e) { } } }
     await loadIndex();
-    let want = null; try { want = Number(sessionStorage.getItem('atomic.unit')); } catch (e) { }
+    let want = null; try { want = !idle && Number(sessionStorage.getItem('atomic.unit')); } catch (e) { }
     await loadUnit(want && unitReady(want) ? want : firstUnit(visitor));
     S.me = await meP; S.profiles = {}; S.current = null; S.guest = false; S.org = null;
     if (!S.me) { if (!want) await loadUnit(firstUnit(true)); if (guestSaved()) startGuest(); return S; }   // a returning visitor carries on where they stopped

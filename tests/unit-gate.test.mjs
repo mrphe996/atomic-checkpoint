@@ -138,6 +138,12 @@ const PEOPLE = {   // the learner who stands before course g (none: a visitor), 
     await Core.switchUnit(3); Object.assign(Core.cur(), finished(Core.C)); const xp = !!CamExp.get(Core.UNIT); xps += xp; say('every lesson of Unit 3 done', xp ? 'xp' : 'signup', next()); Core.cur().exp = { done: true }; say('the experiment done too', 'signup', next()); }
   check(!wrong.length && xps === 9, `a visitor in ${N} courses: starts at Unit 3, a closed unit leads to it, the experiment (${xps}) comes before the account${wrong.length ? ` · ${wrong.length} wrong, ${wrong.slice(0, 3).join(' · ')}` : ''}`); }
 
+// the same visitor signs up: who began nothing starts at Unit 1, who began Unit 3 carries on there with their work
+for (const tried of [false, true]) { const w = await browser(), { Core, Backend } = w, box = () => Object.create({ getItem(k) { return Object.hasOwn(this, k) ? this[k] : null; }, setItem(k, v) { this[k] = String(v); }, removeItem(k) { delete this[k]; } }); w.localStorage = box(); w.sessionStorage = box();
+  await Core.boot(); Core.startGuest(); const first = Core.UNO, q = Core.secs()[0].req[0].id; if (tried) { Core.cur().items[q] = { ...ok }; Core.persist(); Core.flush(); }
+  await Backend.signUp({ email: 'new@example.com', password: 'password123', name: 'Ana', birthYear: 2008, stage: 7 }); await Core.boot();
+  check(first === 3 && Core.UNO === (tried ? 3 : 1) && !!(Core.cur().items[q] || {}).done === tried, `a visitor at Unit ${first} who ${tried ? 'began it' : 'began nothing'} signs up: starts at Unit ${Core.UNO}${tried ? ', the work comes along' : ''}`); }
+
 /* ---------- one change of unit or course at a time, the newest stands (STAGE-RACE-01, STAGE-RACE-02; the cases of Codex, 2 January 2027) ---------- */
 { const late = (w, part) => { const f = w.fetch; let free; const gate = new Promise(r => { free = r; }); w.fetch = async u => { if (String(u).endsWith(part)) await gate; return f(u); }; return free; };   // the answer for one file waits until free() is called
   const at = w => { const { Core } = w; return [Core.STAGE, Core.UNO, Core.UNIT, Core.INDEX && Core.INDEX.units[2].id, Core.C && Core.secs()[0].id.split('.')[0], !!Core.cur()].join(' '); }, pad = n => String(n).padStart(2, '0'), want = (g, n) => `${g} ${n} stage${g}-unit${pad(n)} stage${g}-unit03 ${n} true`;
