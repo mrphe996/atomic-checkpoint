@@ -264,7 +264,7 @@
   },
   "maths2Jan2027": {
    "updated": "2027-01-02",
-   "status": "ON PRODUCTION since 2 Jan 2027 08:52 (+07), main 43dcfe24 (tree of 26e6de3c); 13 more questions of Maths 8 and 9 on staging since (section 70)",
+   "status": "ON PRODUCTION since 2 Jan 2027 08:52 (+07), main 43dcfe24 (tree of 26e6de3c); 13 more questions of Maths 8 and 9 (section 70) since 14:05, main 48f0c96c",
    "what": "section 69: 24 Unit Test questions and 5 Practice questions of Maths 4 and 6 to 9",
    "tests": "maths_terms.test.mjs",
    "release": "the whole answer pack of staging, then the page"
@@ -281,11 +281,12 @@
   "status": "ON PRODUCTION since 2 Jan 2027 08:52 (+07), main 43dcfe24 (tree of 26e6de3c)",
   "owner": "2 Jan 05:45: a visitor sees the whole of Unit 3, not Unit 1",
   "rule": "GUEST_UNITS and forAll in shared/test-rules.js (page, film gate, tests)",
-  "onStaging": "a visitor starts at Unit 3 also on the course pages, the experiment before the account (GUEST-UNIT-02), waits for the owner's word"
+  "since14": "ON PRODUCTION since 2 Jan 2027 14:05 (+07), main 48f0c96c (tree of 93a42e74): a visitor starts at Unit 3 also on the course pages, the experiment before the account (GUEST-UNIT-02); the work of every unit comes into the new account (GUEST-WORK-01)"
  },
+ "savingWork2Jan2027": {"updated": "2027-01-02", "status": "ON PRODUCTION since 2 Jan 2027 14:05 (+07), main 48f0c96c (tree of 93a42e74)", "what": "every work is saved under its own unit, a change of unit or course is one step or nothing, an older save never goes over a newer one (section 71)", "ids": "STAGE-RACE-03, STAGE-RACE-04, SAVE-ORDER-01, GUEST-WORK-01", "parts": "change, readLearner, flush, adoptGuest in web/core.js; supabase/migrations/20270102000100_progress_newer.sql in both projects", "tests": "unit-gate.test.mjs, tests/sql/progress.sh, e2e.py 1k5 and 1k6", "open": "SAVE-ORDER-02 (Codex, 13:27): two tabs that both change the same unit"},
  "examPages2Jan2027": {
   "updated": "2027-01-02",
-  "status": "on staging, waits for the owner's word for production",
+  "status": "ON PRODUCTION since 2 Jan 2027 14:05 (+07), main 48f0c96c (tree of 93a42e74)",
   "owner": "2 Jan 05:46: Progress Check and Checkpoint are too simple, a little more information, the principles stay",
   "what": "next paper, what the marks are for, how much was right by topic, the papers in sets (coordination.md section 70)",
   "parts": "pcHead and pcNext in web/app.js, PC.facts in shared/paper-core.js, by in the summary of edge/paper-index.ts, topics in web/content/pc-papers.json and cp-papers.json",
