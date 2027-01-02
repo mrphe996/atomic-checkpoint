@@ -15,8 +15,8 @@
     svg.append(S('circle', { cx: 610, cy: 85, r: 40, fill: '#C9EFD5', stroke: C.ink, 'stroke-width': 3 }), S('text', { x: 610, y: 94, 'text-anchor': 'middle', 'font-family': F, 'font-weight': 800, 'font-size': 24 }, run(a, b, x)));
     return svg;
   }
-  const table = (t, a, b, xs) => t.h('table', { style: 'border-collapse:collapse;font-size:18px;margin:8px 0' }, t.h('tr', {}, t.h('th', { style: 'padding:6px 14px;border:1px solid #dfe3ea' }, 'Vào'), ...xs.map(x => t.h('td', { style: 'padding:6px 14px;border:1px solid #dfe3ea' }, x))),
-    t.h('tr', {}, t.h('th', { style: 'padding:6px 14px;border:1px solid #dfe3ea' }, 'Ra'), ...xs.map(x => t.h('td', { style: 'padding:6px 14px;border:1px solid #dfe3ea;font-weight:700' }, run(a, b, x)))));
+  const table = (t, a, b, xs) => t.h('div', { style: 'overflow-x:auto' }, t.h('table', { style: 'border-collapse:collapse;font-size:18px;margin:8px 0' }, t.h('tr', {}, t.h('th', { style: 'padding:6px 14px;border:1px solid #dfe3ea' }, 'Vào'), ...xs.map(x => t.h('td', { style: 'padding:6px 14px;border:1px solid #dfe3ea' }, x))),
+    t.h('tr', {}, t.h('th', { style: 'padding:6px 14px;border:1px solid #dfe3ea' }, 'Ra'), ...xs.map(x => t.h('td', { style: 'padding:6px 14px;border:1px solid #dfe3ea;font-weight:700' }, run(a, b, x))))));
 
   function explore(box, t) {
     let a = 3, b = 2, x = 4; const left = t.h('div'), read = t.h('div', { class: 'read' });

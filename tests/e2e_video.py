@@ -57,7 +57,7 @@ with sync_playwright() as p:
                     pg.wait_for_function("document.querySelector('.stop') && document.querySelector('video').paused", timeout=12000); stopped = True
                 except Exception: stopped = False
                 t = pg.evaluate("document.querySelector('video').currentTime"); n = pg.inner_text('.stop .eyebrow') if stopped else ''
-                ok(stopped and abs(t - x['t']) < 0.06 and f'QUESTION {i + 1} OF' in n, f"{tag} pause {i + 1} ({x['id']}) stops at {x['t']:.2f}s (got {t:.2f}s)")
+                ok(stopped and abs(t - x['t']) < 0.06 and f'question {i + 1} of' in n.lower(), f"{tag} pause {i + 1} ({x['id']}) stops at {x['t']:.2f}s (got {t:.2f}s)")
                 pg.evaluate(f"(()=>{{const st=Core.cur(); Core.vstate(st,'{s['id']}').stops['{x['id']}']={{done:true,ok:true,tries:1,sim:true}}; Core.persist();}})()")
                 pg.evaluate(f"location.hash='home'"); pg.wait_for_timeout(150); pg.evaluate(f"location.hash='v-{s['id'].replace('.', '-')}'")
                 pg.wait_for_selector('video'); pg.wait_for_function("document.querySelector('video').readyState>=1", timeout=15000)
@@ -80,3 +80,4 @@ with sync_playwright() as p:
     b.close()
 fails = [l for l in LOG if l.startswith('FAIL')]
 print(f"{len(LOG) - len(fails)}/{len(LOG)} passed")
+raise SystemExit(any(l.startswith('FAIL') for l in LOG))

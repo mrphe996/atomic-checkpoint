@@ -12,7 +12,7 @@
 
   /* ---------- reviews: Supabase when a staff member is signed in on this site, otherwise saved on this computer ---------- */
   const CFG = window.ATOMIC_CONFIG || {};
-  const session = (() => { try { const s = JSON.parse(localStorage.getItem('atomic.session') || 'null'); return s && s.access_token && (!s.expires_at || s.expires_at * 1000 > Date.now()) ? s : null; } catch (e) { return null; } })();
+  const session = (() => { try { const s = JSON.parse(localStorage.getItem('atomic.session') || 'null'); return s && s.access_token && (!s.expires_at || s.expires_at > Date.now()) ? s : null; } catch (e) { return null; } })();
   // shortcut: an expired sign-in falls back to demo mode instead of refreshing the token; sign in to the app again to review
   const LIVE = !!(CFG.supabaseUrl && CFG.supabaseAnonKey && session);
   const myName = session && session.user ? (session.user.user_metadata && session.user.user_metadata.name) || session.user.email : 'Khách (thử)';
@@ -29,7 +29,13 @@
       if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? 'Chỉ giáo viên chấm bài / quản trị mới gửi được nhận xét.' : 'Gửi không được (' + r.status + ')'); },
     status: rows => { const d = rows.filter(r => r.kind !== 'comment').pop(); return d ? d.kind : 'new'; } };
   const STATUS = { new: ['Chờ duyệt', 'st-new'], approve: ['Đã duyệt', 'st-ok'], changes: ['Cần sửa', 'st-fix'] };
-  $('#who').textContent = LIVE ? 'Đăng nhập: ' + myName : 'Chế độ thử – nhận xét chỉ lưu trên máy này';
+  $('#who').textContent = LIVE ? 'Đăng nhập: ' + myName : CFG.supabaseUrl ? 'Giáo viên: đăng nhập vào Camday để nhận xét' : 'Chế độ thử – nhận xét chỉ lưu trên máy này';
+  // the tools of the makers (.maker: how-to pages, approving a scene) are for staff, like the database behind them; learners and visitors see the pictures. Without a database (this computer) everything shows
+  const asStaff = () => document.documentElement.classList.add('staff');
+  if (!CFG.supabaseUrl) asStaff(); else if (LIVE) fetch(`${CFG.supabaseUrl}/rest/v1/profiles?select=role&id=eq.${session.user.id}`, { headers: { apikey: CFG.supabaseAnonKey, Authorization: 'Bearer ' + session.access_token } }).then(r => r.json()).then(p => { if (['marker', 'admin'].includes((p[0] || {}).role)) asStaff(); }).catch(() => { });
+  // an answer that comes after the visitor went on to another tab is dropped: it does not write into the new page (LIB-LATE-01)
+  let visit = 0;
+  const get = async (url, opt = { cache: 'no-store' }) => { const my = visit, r = await (await fetch(url, opt)).json(); return my === visit ? r : new Promise(() => { }); };
 
   /* ---------- catalogue ---------- */
   const scenes = () => Object.values(CamLib.REG);
@@ -44,7 +50,7 @@
       h('div', { class: 'filters' }, search, sel('subject', 'Môn', subjects.map(s => [s, s])), sel('group', 'Stage', [['1–3', 'Stage 1–3'], ['4–6', 'Stage 4–6'], ['7–9', 'Stage 7–9']]),
         sel('status', 'Trạng thái', [['new', 'Chờ duyệt'], ['approve', 'Đã duyệt'], ['changes', 'Cần sửa'], ['pending', 'Chờ đối chiếu nguồn']])),
       h('div', { class: 'grid', id: 'grid' }), h('p', { class: 'muted' }, `${scenes().length} cảnh · ${Art.names().length} hình rời · `, h('a', { href: '#/assets' }, 'xem hình rời')));
-    const stat = {}; await Promise.all(scenes().map(async d => { try { stat[d.id] = R.status(await R.list(d.id, latest(d).v)); } catch (e) { stat[d.id] = 'new'; } }));
+    const stat = {}; await Promise.all(scenes().map(async d => { try { stat[d.id] = R.status(await R.list(d.id, latest(d).v)); } catch (e) { stat[d.id] = 'new'; } })); if (!search.isConnected) return;
     function draw() {
       const g = $('#grid'); g.innerHTML = ''; const q = fold(state.q).split(/\s+/).filter(Boolean);
       scenes().filter(d => { const hay = fold([d.id, d.subject, d.activity, d.title.en, d.title.vi, d.keywords.en, d.keywords.vi].join(' '));
@@ -91,14 +97,14 @@
     const srcs = h('ul', { class: 'sources' }, ...(V.sources || []).map(s => h('li', { class: s.pending ? 'pending' : '' }, h('b', {}, s.ref), s.pending ? h('i', { class: 'st-src' }, 'Chờ đối chiếu nguồn') : '', h('div', {}, s.text),
       s.params ? h('button', { class: 'link', onclick: () => { Object.assign(P, s.params); paramBox.querySelectorAll('input,select').forEach((n, i) => { n.value = P[V.params[i].k]; }); remount(); } }, 'Xem cảnh với số của câu này') : '')));
     const usage = CamLib.USE.filter(u => u.scene === id);
-    const reviewsBox = h('div', { class: 'reviews' }), body = h('textarea', { rows: 3, placeholder: 'Nhận xét: cụ thể cái gì sai, ở giây nào, sửa thành gì…', 'aria-label': 'Nhận xét' });
+    const reviewsBox = h('div', { class: 'reviews maker' }), body = h('textarea', { rows: 3, placeholder: 'Nhận xét: cụ thể cái gì sai, ở giây nào, sửa thành gì…', 'aria-label': 'Nhận xét' });
     const atNow = h('input', { type: 'checkbox', checked: true }), msg = h('p', { class: 'msg', role: 'status' });
     async function send(kind) {
       if (kind === 'comment' && !body.value.trim()) { msg.textContent = 'Hãy viết nhận xét trước.'; return; }
       if (kind === 'changes' && !body.value.trim()) { msg.textContent = 'Yêu cầu sửa cần ghi rõ cần sửa gì.'; return; }
       try { await R.add({ scene: id, v: V.v, kind, at_t: atNow.checked ? +player.t.toFixed(2) : null, part: partSel.value || null, body: body.value.trim() }); body.value = ''; msg.textContent = 'Đã lưu.'; loadReviews(); } catch (e) { msg.textContent = e.message; } }
     async function loadReviews() {
-      reviewsBox.innerHTML = ''; let rows = []; try { rows = await R.list(id, V.v); } catch (e) { reviewsBox.append(h('p', { class: 'msg' }, e.message)); return; }
+      reviewsBox.innerHTML = ''; let rows = []; try { rows = await R.list(id, V.v); } catch (e) { reviewsBox.append(h('p', { class: 'msg' }, e.message)); return; } if (!reviewsBox.isConnected) return;
       const [st, cls] = STATUS[R.status(rows)]; $('#status').className = 'badge ' + cls; $('#status').textContent = st;
       if (!rows.length) reviewsBox.append(h('p', { class: 'muted' }, 'Chưa có nhận xét.'));
       rows.slice().reverse().forEach(r => reviewsBox.append(h('div', { class: 'rv ' + r.kind }, h('div', { class: 'rvh' }, h('b', {}, r.author_name || '—'), ' · ', new Date(r.created_at).toLocaleString('vi-VN'),
@@ -109,13 +115,13 @@
         h('section', { class: 'left' }, frame, h('div', { class: 'ctrl' }, playBtn, seek, time), phaseBar,
           h('div', { class: 'ctrl wrap' }, modeSel, h('label', {}, 'Phóng to ', zoomSel), phoneBox), h('details', { open: true }, h('summary', {}, 'Lớp (layers)'), layerBox),
           V.params && V.params.length ? h('details', { open: true }, h('summary', {}, 'Tham số'), paramBox) : '',
-          h('h2', {}, 'Nhận xét & duyệt'), h('div', { class: 'compose' }, body, h('div', { class: 'ctrl wrap' }, h('label', {}, atNow, ' gắn với thời điểm hiện tại'), h('label', {}, 'Thành phần ', partSel)),
+          h('h2', { class: 'maker' }, 'Nhận xét & duyệt'), h('div', { class: 'compose maker' }, body, h('div', { class: 'ctrl wrap' }, h('label', {}, atNow, ' gắn với thời điểm hiện tại'), h('label', {}, 'Thành phần ', partSel)),
             h('div', { class: 'ctrl wrap' }, h('button', { onclick: () => send('comment') }, 'Gửi nhận xét'), h('button', { class: 'ok', onclick: () => send('approve') }, 'Duyệt'), h('button', { class: 'fix', onclick: () => send('changes') }, 'Yêu cầu sửa')), msg), reviewsBox),
         h('section', { class: 'right' }, h('h2', {}, 'Phiếu mô tả cảnh'), sheet, h('h2', {}, 'Nguồn đối chiếu'), srcs,
           h('h2', {}, 'Phiên bản'), h('ul', {}, ...d.versions.map(x => h('li', {}, x.v === V.v ? h('b', {}, `v${x.v}`) : h('a', { href: `#/scene/${id}@${x.v}` }, `v${x.v}`), ` · ${x.date} · ${x.notes}`))),
           h('h2', {}, `Bài học dùng cảnh này (${usage.length})`), h('ul', { class: 'usage' }, ...usage.map(u => h('li', {}, h('b', {}, u.lesson), ' v' + u.v, ' · ', u.target.q || (u.target.questions || []).join(', ') || u.target.video || '',
             u.params ? h('button', { class: 'link', onclick: () => { Object.assign(P, u.params); remount(); } }, ' ' + Object.values(u.params).join(' · ')) : ''))),
-          h('h2', {}, 'Nhúng vào bài'), h('pre', {}, `CamLib.mount(el, '${id}', ${V.v}, {\n  params: ${JSON.stringify(P)},\n  mode: 'student', strip: true, autoplay: true })`))));
+          h('h2', { class: 'maker' }, 'Nhúng vào bài'), h('pre', { class: 'maker' }, `CamLib.mount(el, '${id}', ${V.v}, {\n  params: ${JSON.stringify(P)},\n  mode: 'student', strip: true, autoplay: true })`))));
     remount(); loadReviews();
   }
 
@@ -167,7 +173,7 @@
   const ST_VI = { open: ['Chưa xử lý', 'st-fix'], replaced: ['Đã thay, chờ xuất', 'st-new'], verified: ['Đã kiểm tra trong bản xuất', 'st-ok'] };
   const covState = { area: '', q: '', glyph: '', status: '', page: 0 };
   async function coverage() {
-    M.innerHTML = ''; const S = await (await fetch('inv/summary.json', { cache: 'no-store' })).json(), KS = await (await fetch('kho/summary.json', { cache: 'no-store' })).json(), go = st => () => { location.hash = '#/kho'; };
+    M.innerHTML = ''; const S = await get('inv/summary.json'), KS = await get('kho/summary.json'), go = st => () => { location.hash = '#/kho'; };
     const keys = Object.keys(S.areas), vid = keys.filter(k => k.startsWith('videos-')), sum = (ks, f) => ks.reduce((n, k) => n + f(S.areas[k]), 0);
     const st = (ks, s) => sum(ks, a => (a.status || {})[s] || 0);
     const card = (label, n, sub, area) => h('button', { class: 'stat', onclick: () => { covState.area = area || ''; covState.page = 0; table(); } }, h('b', {}, n.toLocaleString('vi-VN')), h('span', {}, label), sub ? h('small', {}, sub) : '');
@@ -185,14 +191,14 @@
     f.append(h('label', {}, 'Khu vực', h('select', { onchange: e => { covState.area = e.target.value; covState.page = 0; table(); } }, ...keys.map(k => h('option', { value: k, selected: k === covState.area }, `${areaName(k)} (${S.areas[k].uses})`)))),
       h('input', { type: 'search', placeholder: 'Tìm trong câu thoại / câu hỏi / bài…', value: covState.q, oninput: e => { covState.q = e.target.value; covState.page = 0; table(); } }),
       h('label', {}, 'Hình', h('input', { size: 4, value: covState.glyph, 'aria-label': 'Lọc theo hình', oninput: e => { covState.glyph = e.target.value.trim(); covState.page = 0; table(); } })),
-      h('label', {}, 'Trạng thái', h('select', { onchange: e => { covState.status = e.target.value; covState.page = 0; table(); } }, h('option', { value: '' }, 'Tất cả'), ...Object.entries(ST_VI).map(([k, [t]]) => h('option', { value: k }, t)))));
+      h('label', {}, 'Trạng thái', h('select', { onchange: e => { covState.status = e.target.value; covState.page = 0; table(); } }, h('option', { value: '' }, 'Tất cả'), ...Object.entries(ST_VI).map(([k, [t]]) => h('option', { value: k, selected: covState.status === k }, t)))));
     if (!covState.area) covState.area = vid[0] || keys[0];
-    f.querySelector('select').value = covState.area; table();
+    f.querySelector('select').value = covState.area; return table();
   }
   const covCache = {};
   async function table() {
     const T = $('#covt'); if (!T) return; T.innerHTML = 'Đang tải…'; const k = covState.area; $('#covf select').value = k;
-    const rows = covCache[k] = covCache[k] || await (await fetch(`inv/${k}.json`, { cache: 'no-store' })).json();
+    const rows = covCache[k] = covCache[k] || await get(`inv/${k}.json`); if (k !== covState.area) return;   // another area was chosen in the meantime
     const q = fold(covState.q), list = rows.filter(r => (!covState.status || r.status === covState.status) && (!covState.glyph || r.current === covState.glyph) && (!q || fold([r.say, r.text, r.prompt, r.scene, r.lesson, r.file, r.q].join(' ')).includes(q)));
     const glyphs = {}; list.forEach(r => { glyphs[r.current] = (glyphs[r.current] || 0) + 1; });
     const top = Object.entries(glyphs).sort((a, b) => b[1] - a[1]).slice(0, 40), N = 50, pages = Math.ceil(list.length / N), P = Math.min(covState.page, Math.max(0, pages - 1));
@@ -222,12 +228,12 @@
 
   /* ---------- before / after: old export next to the new one, at the same moment, with what is said there ---------- */
   async function compare(vid, at) {
-    M.innerHTML = ''; const V = await (await fetch('inv/videos.json', { cache: 'no-store' })).json(), list = Object.keys(V);
+    M.innerHTML = ''; const V = await get('inv/videos.json'), list = Object.keys(V);
     vid = vid || list[0]; const tag = (vid || '').split('/')[0];
     const pick = h('select', { 'aria-label': 'Video', onchange: e => { location.hash = '#/compare/' + e.target.value; } }, ...list.map(v => h('option', { value: v, selected: v === vid }, `${v} · ${V[v].uses} lượt`)));
     M.append(h('h1', {}, 'So sánh trước và sau'), h('p', { class: 'muted' }, 'Khung hình bên trái lấy từ video đã xuất trước đây, bên phải là cùng thời điểm trong video xuất mới. Lời thoại tại thời điểm đó ở dưới mỗi cặp.'), h('div', { class: 'filters' }, h('label', {}, 'Video', pick)));
     if (!vid) { M.append(h('p', {}, 'Chưa có video nào xuất lại.')); return; }
-    const rows = (covCache['videos-' + tag] = covCache['videos-' + tag] || await (await fetch(`inv/videos-${tag}.json`, { cache: 'no-store' })).json()).filter(r => r.video === `media/mv/${vid}.mp4` && r.replacement && r.replacement.before);
+    const rows = (covCache['videos-' + tag] = covCache['videos-' + tag] || await get(`inv/videos-${tag}.json`)).filter(r => r.video === `media/mv/${vid}.mp4` && r.replacement && r.replacement.before);
     const byT = {}; rows.forEach(r => (byT[r.t] = byT[r.t] || []).push(r));
     M.append(h('p', {}, `${V[vid].uses} lượt đã thay và kiểm tra · bản xuất `, h('code', {}, V[vid].export)));
     Object.keys(byT).map(Number).sort((a, b) => a - b).forEach(t => { const rs = byT[t], R = rs[0].replacement;
@@ -239,11 +245,14 @@
     if (at != null) { const e = document.getElementById('t' + at); if (e) e.scrollIntoView(); }
   }
 
-  function route() {
-    const r = location.hash.replace(/^#\/?/, ''), m = /^scene\/([a-z0-9-]+)(?:@(\d+))?/.exec(r), cm = /^compare(?:\/([a-z0-9]+\/[0-9-]+)(?:@([\d.]+))?)?/.exec(r);
-    const kv = /^v\/(.+)$/.exec(r), kt = /^try(?:\/(.+))?$/.exec(r), kq = /^hinh(?:\/(\d+))?$/.exec(r), H = { h, fold, M };
-    if (kq) KhoUI.qfigs(H, kq[1]); else if (r === 'kho') KhoUI.store(H); else if (r === 'terms') KhoUI.terms(H); else if (kv) KhoUI.variant(H, decodeURIComponent(kv[1])); else if (kt) KhoUI.tryIt(H, kt[1] && decodeURIComponent(kt[1])); else if (cm) compare(cm[1], cm[2] != null ? +cm[2] : null); else if (m) scenePage(m[1], m[2] ? +m[2] : latest(CamLib.get(m[1]) || { versions: [{ v: 1 }] }).v); else if (r === 'assets') KhoUI.assets(H); else if (r === 'style') style(); else if (r === 'guide') guide(); else if (r === 'coverage') coverage(); else catalogue();
+  // back from one picture to its list: the list stands where it was (its filter and page are kept in the variables above)
+  const place = {}; let shown = null; history.scrollRestoration = 'manual'; addEventListener('scroll', () => { if (shown != null) place[shown] = scrollY; }, { passive: true });
+  async function route() {
+    const r = location.hash.replace(/^#\/?/, ''), one = /^(v|scene|try|compare)\//, y = shown != null && one.test(shown) && !one.test(r) ? place[r] : 0, my = ++visit; shown = null; const m = /^scene\/([a-z0-9-]+)(?:@(\d+))?/.exec(r), cm = /^compare(?:\/([a-z0-9]+\/[0-9-]+)(?:@([\d.]+))?)?/.exec(r);
+    const kv = /^v\/(.+)$/.exec(r), kt = /^try(?:\/(.+))?$/.exec(r), kq = /^hinh(?:\/(\d+))?$/.exec(r), H = { h, fold, M, get, again: () => { visit++; } };
+    const page = kq ? KhoUI.qfigs(H, kq[1]) : r === 'kho' ? KhoUI.store(H) : r === 'terms' ? KhoUI.terms(H) : kv ? KhoUI.variant(H, decodeURIComponent(kv[1])) : kt ? KhoUI.tryIt(H, kt[1] && decodeURIComponent(kt[1])) : cm ? compare(cm[1], cm[2] != null ? +cm[2] : null) : m ? scenePage(m[1], m[2] ? +m[2] : latest(CamLib.get(m[1]) || { versions: [{ v: 1 }] }).v) : r === 'assets' ? KhoUI.assets(H) : r === 'style' ? style() : r === 'guide' ? guide() : r === 'coverage' ? coverage() : catalogue();
     document.querySelectorAll('.top nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#/' + r)); M.focus({ preventScroll: true }); scrollTo(0, 0);
+    await page; if (my !== visit) return; if (y) scrollTo(0, y); shown = r;
   }
   addEventListener('hashchange', route); route();
 })();

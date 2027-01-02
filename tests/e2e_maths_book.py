@@ -61,3 +61,4 @@ for K, NU, NLES, (TU, TS, TT), SECS in ((11, 16, 31, (12, 3, 'Money'), ('1-1', '
         ok(not errs, f'A8 no page errors {errs[:3]}')
         b.close()
 print(f"{sum(l.startswith('PASS') for l in LOG)}/{len(LOG)} passed")
+raise SystemExit(any(l.startswith('FAIL') for l in LOG))

@@ -63,13 +63,13 @@
 
   function thermo(box, t) {
     let T = 4;
-    const svg = S('svg', { viewBox: '0 0 420 460', class: 'board', style: 'max-width:420px' }), read = t.h('div', { class: 'read' });
+    const svg = S('svg', { viewBox: '110 -175 240 640', class: 'board', style: 'max-width:190px;margin:0 auto' }), read = t.h('div', { class: 'read' });
     const Y = v => 400 - (v + 20) * 9; const knob = S('g', { 'aria-label': 'Nhiệt độ, dùng phím ↑ ↓' });
     const scale = S('g', { 'font-family': F, 'font-size': 14 });
     for (let v = -20; v <= 40; v += 2) scale.append(S('line', { x1: 230, x2: v % 10 ? 240 : 248, y1: Y(v), y2: Y(v), stroke: C.ink, 'stroke-width': 2 }), v % 10 ? '' : S('text', { x: 256, y: Y(v) + 5, fill: v < 0 ? C.pri : C.ink, 'font-weight': v === 0 ? 800 : 500 }, v + ' °C'));
     const liquid = S('rect', { x: 205, width: 20, fill: '#E5484D' });
     svg.append(S('rect', { x: 196, y: Y(40) - 20, width: 38, height: Y(-20) - Y(40) + 30, rx: 19, fill: '#fff', stroke: C.ink, 'stroke-width': 3 }), S('circle', { cx: 215, cy: 425, r: 28, fill: '#E5484D', stroke: C.ink, 'stroke-width': 3 }),
-      liquid, scale, S('line', { x1: 150, x2: 300, y1: Y(0), y2: Y(0), stroke: C.pri, 'stroke-dasharray': '4 4' }), knob);
+      liquid, scale, S('line', { x1: 150, x2: 250, y1: Y(0), y2: Y(0), stroke: C.pri, 'stroke-dasharray': '4 4' }), knob);
     const draw = () => { liquid.setAttribute('y', Y(T)); liquid.setAttribute('height', 430 - Y(T)); knob.innerHTML = '';
       knob.append(S('path', { d: `M150,${Y(T)} l26,-14 v28z`, fill: C.sun, stroke: C.ink, 'stroke-width': 2 }));
       read.innerHTML = ''; read.append(t.h('span', {}, 'Nhiệt độ: ', t.h('b', {}, `${T} °C`)), t.h('span', {}, T < 0 ? `Dưới 0 độ ${-T} độ: nước đóng băng.` : T === 0 ? 'Đúng 0 °C: nước bắt đầu đóng băng.' : 'Trên 0 °C.')); };

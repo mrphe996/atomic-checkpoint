@@ -20,8 +20,8 @@ h1,h2,h3,.lex{font-family:Lexend,system-ui,sans-serif;font-weight:600;letter-spa
 a{color:#0149AF;text-underline-offset:3px}a:hover{color:#013A8C}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:none;box-shadow:0 0 0 2px #FFE555,0 0 0 5px #575757!important}
 .dots{background-image:none}
-.hero,.lp-hero{background:#BEF2BD;background-image:none;border-bottom:0}
-.hero h1,.lp-hero h1{font-weight:600}
+.hero{background:#BEF2BD;background-image:none;border-bottom:0}
+.hero h1{font-weight:600}
 .hero p{color:#222}
 .hero .crumb,.hero .crumb a,.hero .eyebrow{color:#222}
 .demobar{background:#F2F2F2;color:#222;border-bottom:1px solid #CACACA}
@@ -98,7 +98,7 @@ body{background:#FFFFFF}
 .btn.primary:hover,.btn.navy:hover{background:#575757;border-color:#575757;box-shadow:none}
 .btn.ghost{background:#fff;color:#222;border:2px solid #222}
 .btn.gold:hover{box-shadow:none}
-.btn.small{min-height:40px}
+.btn.small{min-height:40px}@media (max-width:1180px),(pointer:coarse){.btn.small{min-height:44px}}
 .card{box-shadow:none;border:1px solid #CACACA}
 .stsw{box-shadow:none}
 .sw{background:#E3E9FB;border:1px solid #A0B6F2;border-radius:6px;min-height:52px}
@@ -111,10 +111,8 @@ footer.foot::before{display:none}
 .fcol a{color:#222}
 .rmit{box-shadow:none}
 /* media in a heavy ink frame, light body copy, announcement strip */
-.player,.lp-video,.vthumb,video{border:4px solid #222;border-radius:0}
-.lp-hero p,.hero p{font-weight:300;font-size:20px}
-.lp-hero h1{font-weight:600;font-size:56px}.lp-hero h1 span{color:#222}
-.lp-pill{border-radius:4px;border:0;background:#fff}
+.player,.vthumb,video{border:4px solid #222;border-radius:0}
+.hero p{font-weight:300;font-size:20px}
 .newsstrip{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;background:#B0E2DE;border-bottom:2px solid #222;padding:12px 20px;font-size:17px;font-weight:300}
 .newsstrip a{font-weight:700;color:#222;text-decoration:none}.newsstrip a:hover{text-decoration:underline}
 .lbtop{background:#E3E9FB}
@@ -149,16 +147,17 @@ const dark = `
 /* ---------- dark mode: values for the themed colours (generated) ---------- */
 html.dark{color-scheme:dark;${Object.entries(T.defs).map(([n, d]) => n + ':' + d).join(';')}}
 html.dark body{background:#14171B;color:#ECEBE7}
-/* printed pages (worksheets, certificates), the benches of the experiments and the island map stay light in dark mode: their colours fall back to the light values */
-html.dark .a4,html.dark .xp-svg,html.dark .isle-map{color-scheme:light;${Object.keys(T.defs).map(n => n + ':initial').join(';')}}
+/* printed pages (worksheets, certificates, exam papers), the benches of the experiments, the island map, the concept map and the practice room of Stages 1-2 stay light in dark mode: their colours fall back to the light values (DARK-PAPER-01) */
+html.dark .a4,html.dark .pcprint,html.dark .xp-svg,html.dark .isle-map,html.dark .cmsvg,html.dark .tp-room{color-scheme:light;${Object.keys(T.defs).map(n => n + ':initial').join(';')}}
 html.dark .brand img,html.dark .authmark img,html.dark .fbrand>img{background:#FBFAF6;border-radius:6px;padding:2px 6px}
-html.dark .fig,html.dark .pfig,html.dark .scope,html.dark .cmap svg,html.dark .ws{background:#F3F1EB;border-radius:6px;color:#222}
+html.dark .fig,html.dark .pfig,html.dark .qfig,html.dark .scope,html.dark .cmap svg,html.dark .ws{background:#F3F1EB;border-radius:6px;color:#222}
 html.dark .fig *{color:#222}
 html.dark img.thumb,html.dark video{filter:brightness(.92)}
 html.dark .card,html.dark .modal{box-shadow:0 1px 2px rgba(0,0,0,.5),0 10px 24px rgba(0,0,0,.35)}
+html.dark .s79 .card,html.dark .s79 .modal,html.dark .pub .card{box-shadow:none}
 html.dark ::placeholder{color:#8F959E}
 html.dark .chft b{color:#ECEBE7}
-${['.btn.gold:not(:disabled)', '.pcfab', '.toast', '.xptoast', '.gchip', '.avatar', '.lvx-badge', '.bigplay', '.lp-play', '.lstn-play', '.lstep.now button', '.wizbar li.on span', '.opentag', '.gtab', '.lp-picktag', '.pctag'].map(x => 'html.dark ' + x).join()}{--b-FFE555:#FFE555;--t-222222:#222222;--t-000000:#000000;color:#222222}   /* the yellow of Camday stays yellow */
+${['.btn.gold:not(:disabled)', '.pcfab', '.toast', '.xptoast', '.gchip', '.avatar', '.lvx-badge', '.bigplay', '.lp-play', '.lstn-play', '.lstep.now button', '.wizbar li.on span', '.opentag', '.gtab', '.pctag'].map(x => 'html.dark ' + x).join()}{--b-FFE555:#FFE555;--t-222222:#222222;--t-000000:#000000;color:#222222}   /* the yellow of Camday stays yellow */
 html.dark input[type=checkbox],html.dark input[type=radio]{accent-color:#9CC2FF}
 html.dark .langpill select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23ECEBE7' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 html.dark .qbbar{background:rgba(31,35,41,.95)}

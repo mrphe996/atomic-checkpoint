@@ -26,8 +26,9 @@
   const isOpen = unit => OPEN_UNITS.includes(unit) || /^stage2[7-9]-/.test(String(unit || ''));
   const hasExp = unit => /^stage[1-9]-unit/.test(String(unit || ''));   // every Science unit ends with an experiment (the list is in web/exp.js; tests/unit-gate.test.mjs compares the two)
   const isPass = (score, max = MAX) => score / max > PASS;
-  // what a family may try before it pays (owner, 29 Dec 2026): everybody the first lesson of these units, an account all of them, the Unit Test too, in the courses of mayTry. The page, the servers of the tests and the film gate (tools/media-open.mjs) read this one rule (TRY-RIGHT-01)
-  const FREE_UNITS = [1, 3], isFreeUnit = unit => FREE_UNITS.includes(Number((/^stage\d+-unit(\d+)$/.exec(String(unit || '')) || [])[1]));
+  // what a family may try before it pays (owner, 29 Dec 2026; 2 Jan 2027: a visitor sees the whole of Unit 3, not Unit 1): everybody every lesson of GUEST_UNITS in every course, and still the first lesson of the free units, as the terms say; an account the whole of FREE_UNITS, the Unit Test too, in the courses of mayTry. The page, the servers of the tests and the film gate (tools/media-open.mjs) read this one rule (TRY-RIGHT-01)
+  const GUEST_UNITS = [3], FREE_UNITS = [1, 3], forAll = lesson => GUEST_UNITS.includes(parseInt(lesson)) || FREE_UNITS.some(u => lesson === u + '.1');
+  const isFreeUnit = unit => FREE_UNITS.includes(Number((/^stage\d+-unit(\d+)$/.exec(String(unit || '')) || [])[1]));
   // course: 7 Science, 17 Mathematics, 27 English. Only the learner's own Stage; a school's student has the subjects of the school only
   const mayTry = (learner, course) => course % 10 === (learner.stage || 7) && !learner.org_id;
   // a plan runs until its end and not until the row says "expired": the job that writes this comes once an hour (PLAN-END-01). The page and the servers of the tests and papers ask here, the film gate asks public.media_access, which says the same
@@ -126,5 +127,5 @@
   }
   const isFinal = unit => /-(final|cp)$|^ch-/.test(String(unit));   // ch-*: Maths Challenge papers
 
-  return { paperMax, bySection, PASS, MAX, UNIT_MINUTES, GRACE_S, LATE_S, sittingOpen, paperRev, toShow, oneRev, readsAs, stamp, OPEN_UNITS, isOpen, FREE_UNITS, isFreeUnit, mayTry, running, FINAL_LEVEL, isPass, MOVE_ON, moveOn, missingForTest, pickRemediation, finalize, finalizeFinal, isFinal, mark, paperOf, solutions, nextForm, pts, xpOfState, xpTotal, xpForLevel, levelOf };
+  return { paperMax, bySection, PASS, MAX, UNIT_MINUTES, GRACE_S, LATE_S, sittingOpen, paperRev, toShow, oneRev, readsAs, stamp, OPEN_UNITS, isOpen, GUEST_UNITS, FREE_UNITS, forAll, isFreeUnit, mayTry, running, FINAL_LEVEL, isPass, MOVE_ON, moveOn, missingForTest, pickRemediation, finalize, finalizeFinal, isFinal, mark, paperOf, solutions, nextForm, pts, xpOfState, xpTotal, xpForLevel, levelOf };
 });

@@ -62,8 +62,8 @@ with sync_playwright() as p:
     # ---------- 1. public pages ----------
     pg.goto(BASE); pg.wait_for_selector('#lpSel')
     t = txt(pg)
-    pg.wait_for_selector('#lpUnits .lp-unit'); t = txt(pg)
-    ok('Choose your stage.' in t and 'Try Unit 3 free.' in t and len(pg.query_selector_all('#bigPick [data-stage]')) == 9 and pg.query_selector('.tp-inline .opt') is not None and len(pg.query_selector_all('.lp-unit')) == 6 and 'not affiliated with or endorsed by Cambridge' not in t, '1a Landing page: nine stages to choose, what is free, a game to play at once, the 6 units of Science 1, no footer disclaimer (removed 16 Dec)')
+    pg.wait_for_selector('.h2-page2'); t = txt(pg)
+    ok('Choose your stage' in t and 'No account needed.' in t and len(pg.query_selector_all('#lpSel [data-n]')) == 9 and pg.query_selector('.tp-inline .opt') is not None and len(pg.query_selector_all('.h2-units li')) == 6 and 'not affiliated with or endorsed by Cambridge' not in t, '1a Landing page: nine stages to choose, what needs no account, a game to play at once, the 6 units of Science 1, no footer disclaimer (removed 16 Dec)')
     ok("Learner's Book" not in t and "LET'S MAP" not in t and not re.search(r'\bp\.\s?\d', t), '1b No textbook names or page numbers on the landing page')
     ok('Compiled by' not in t and 'Written by the Camday teaching team' in t, '1b2 Footer credits the Camday teaching team only')
     pg.screenshot(path=f'{SHOTS}/01_landing.png')
@@ -81,17 +81,17 @@ with sync_playwright() as p:
     go(pg, 'test'); ok(h(pg) == '#signin', '1f Unit Test needs an account when logged out')
 
     # ---------- 1g. guest mode ----------
-    go(pg, 'home'); pg.click('#lpSel [data-n="7"]'); pg.wait_for_selector('#homePanel video', state='attached'); pg.wait_for_timeout(300); ok('media/mv/' in (pg.get_attribute('#homePanel video', 'src') or ''), '1f1 The home page plays the lesson film of the chosen course')
-    pg.click('#homeTabs [data-tab="do"]'); pg.click('#homePanel .opt >> nth=0'); pg.click('#homePanel .qacts .btn.primary'); pg.wait_for_timeout(300)
-    ok(pg.inner_text('#homePanel .fb').strip() != '', '1f2 Visitors can answer practice questions on the home page without signing in')
-    pg.click('#homeTabs [data-tab="test"]'); pg.wait_for_selector('#homePanel .lp-locked'); ok('Unit Tests open with a plan.' in pg.inner_text('#homePanel'), '1f3 The Unit Tests are shown as part of a plan')
-    pg.click('#homeTabs [data-tab="watch"]'); pg.click('#cdOpen'); pg.wait_for_function("location.hash==='#v-3-1'"); pg.wait_for_timeout(400)
+    go(pg, 'home'); pg.click('#lpSel [data-n="7"]'); pg.wait_for_selector('.h2-try .qcard .opt'); ok('media/mv/sc7/3-1' in (pg.get_attribute('.h2-film img', 'src') or ''), '1f1 The home page shows the lesson film of the chosen course')
+    pg.click('.h2-try .opt >> nth=0'); pg.click('.h2-try .qacts .btn.primary'); pg.wait_for_timeout(300)
+    ok(pg.inner_text('.h2-try .fb').strip() != '', '1f2 Visitors can answer practice questions on the home page without signing in')
+    ok('all Unit Tests and all exam papers of your subjects' in pg.inner_text('.h2-ways'), '1f3 The Unit Tests are shown as part of a plan')
+    pg.click('#h2Open'); pg.wait_for_function("location.hash==='#v-3-1'"); pg.wait_for_timeout(400)
     ok(pg.evaluate('Core.S.guest') and pg.query_selector('#signUpLink') is not None, '1g Guest starts topic 3.1 straight away with a Sign-up button in the header')
     go(pg, 'ex-3-1'); ok(pg.query_selector('#guestWall') is None and 'part of the full' not in txt(pg), '1h Guest can practice 3.1')
     pg.evaluate("(()=>{const st=Core.cur(); const q=Core.sec('3.1').req[0]; st.items[q.id]={done:true,ok:true,tries:1,score:1}; Core.persist(); Core.flush();})()"); pg.wait_for_timeout(300)
     ok(pg.evaluate('Core.streak(Core.cur())') == 1, '1i Guest activity starts a 1-day streak')
     ok(pg.evaluate("!!localStorage.getItem('atomic.guest.v1')"), '1j Guest progress is kept in this browser')
-    lk = pg.evaluate("Core.secLock(Core.cur(), Core.sec('3.2'))"); ok(lk and lk.get('guest'), '1k Topic 3.2 asks a guest to sign up')
+    lk = pg.evaluate("[Core.secLock(Core.cur(), Core.sec('3.2')), Core.canOpen('3.4'), Core.canOpen('4.1')]"); ok(lk == [None, True, False], f'1k Every topic of Unit 3 is open to a guest, a topic of Unit 4 is not {lk}')
     go(pg, 'test'); pg.wait_for_timeout(300)
     if pg.query_selector('#leaveAnyway'): pg.click('#leaveAnyway'); pg.wait_for_timeout(600)   # the practice room asks before leaving an unfinished round
     ok(pg.query_selector('#guestWall') is not None, '1l Unit Test asks a guest to sign up')
@@ -196,7 +196,7 @@ with sync_playwright() as p:
 
     # ---------- 8. certificate ----------
     # the certificate is awarded when every Unit Test of the course is passed
-    go(pg, 'cert'); ok('Your Cambridge Stage 7 Science certificate' in txt(pg) and pg.query_selector('#certCode') is None and 'pass every Unit Test' in txt(pg), '8a Certificate locked until every Unit Test is passed')
+    go(pg, 'cert'); ok('Your Cambridge Stage 7 Science certificate' in txt(pg) and pg.query_selector('#certCode') is None and 'pass every unit test' in txt(pg).lower(), '8a Certificate locked until every Unit Test is passed')
     go(pg, 'profile'); pg.click('#simOthers'); pg.wait_for_timeout(900)
     go(pg, 'cert'); pg.wait_for_selector('#certCode', timeout=5000); code = pg.inner_text('#certCode')
     ok(code.startswith('AE-S7-'), f'8b Certificate issued with code {code}')

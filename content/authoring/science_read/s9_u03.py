@@ -167,7 +167,7 @@ READ["3.4"] = L(
       table=[["Example", "What happens"],
              ["**antibiotic resistance**", "a few bacteria have a variation that resists an antibiotic; the antibiotic kills the rest; the resistant ones multiply – 'superbugs'"],
              ["**insecticide resistance**", "a few mosquitoes can survive the insecticide; they breed, so over generations the nets stop working"]],
-      then=["That is why doctors say: only take antibiotics when needed and finish the course; and why new insecticides must keep being developed."]),
+      then=["That is why antibiotics should be taken only when a doctor prescribes them, and exactly as prescribed; and why new insecticides must keep being developed."]),
     Y("Resistance",
       mcq("s9u03r41", "Why did insecticide-treated bed nets become less effective?",
           [("Mosquitoes with resistance survived and bred, passing on resistance.", True, "Yes – natural selection."), ("The insecticide washed off every net.", False, "That is not the main reason."),

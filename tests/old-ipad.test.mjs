@@ -13,7 +13,7 @@ test('no ?. and no ?? in a script of the page: Safari before 13.1 cannot read th
   assert.deepEqual(files.filter(f => f !== 'config.js').flatMap(f => fs.readFileSync(W + f, 'utf8').split('\n').flatMap((l, i) => new20.test(l) ? [`${f}:${i + 1}`] : [])), []);
 });
 test('a selector that an old Safari does not know stands in a rule of its own, or the whole rule is lost (FULL-OLD-IPHONE-01)', () => {
-  const css = fs.readFileSync(W + 'styles.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''), bad = [...css.matchAll(/([^{}]+)\{/g)].map(m => m[1].trim()).filter(s => /:fullscreen|:has\(/.test(s) && s.split(/,(?![^(]*\))/).some(x => !/:fullscreen|:has\(/.test(x)));
+  const css = (fs.readFileSync(W + 'styles.css', 'utf8') + fs.readFileSync(W + 'home.css', 'utf8')).replace(/\/\*[\s\S]*?\*\//g, ''), bad = [...css.matchAll(/([^{}]+)\{/g)].map(m => m[1].trim()).filter(s => /:fullscreen|:has\(/.test(s) && s.split(/,(?![^(]*\))/).some(x => !/:fullscreen|:has\(/.test(x)));
   assert.deepEqual(bad, []);
 });
 test('the exam room never goes to full screen on an iPad, where a swipe down or its own warning would count as leaving (EXAM-IPAD-01)', () => {

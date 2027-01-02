@@ -403,6 +403,7 @@
     const focus = () => { ta.focus({ preventScroll: true }); fld.classList.add('on'); };
     ta.addEventListener('focus', () => fld.classList.add('on')); ta.addEventListener('blur', () => fld.classList.remove('on'));
     fld.addEventListener('mousedown', e => {
+      if (ta.disabled) return;   // the question is done: the field is read, it takes no focus (CALM-LOCK-ACCESS-02)
       e.preventDefault(); focus();
       const hit = e.target.closest && e.target.closest('[data-mq]');
       if (hit) { const [r, k] = reg[+hit.getAttribute('data-mq')] || []; if (r) { const b = hit.getBoundingClientRect(); cur = { r, i: e.clientX < b.left + b.width / 2 ? k - 1 : k }; } }

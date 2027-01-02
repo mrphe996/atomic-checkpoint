@@ -85,3 +85,4 @@ with sync_playwright() as p:
         ok(got and fit and f'{len(W)} of {len(W)} words right' in q.inner_text('#plRead'), f'R19 On the trial site a visitor reads three sentences and sees the result; it fits 360 px, too'); q.click('#plAgain'); q.wait_for_selector('.ra', timeout=20000); ok(words(q) != W, 'R20 "Read other sentences" brings other ones')
     ok(not errs, f'R21 No page errors {errs[:2]}'); b.close()
 print(f"{sum(l.startswith('PASS') for l in LOG)}/{len(LOG)} passed")
+raise SystemExit(any(l.startswith('FAIL') for l in LOG))

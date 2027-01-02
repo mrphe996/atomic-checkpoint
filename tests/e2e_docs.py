@@ -30,3 +30,4 @@ with sync_playwright() as p:
     ok(not errs, f'D8 No page errors {errs[:3]}')
     b.close()
 print(sum(x.startswith('PASS') for x in LOG), '/', len(LOG), 'passed')
+raise SystemExit(any(l.startswith('FAIL') for l in LOG))

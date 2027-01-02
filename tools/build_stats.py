@@ -1,6 +1,6 @@
 """The numbers and the tasters of the visitor home page, read from the published content. Run after publishing content: python3 tools/build_stats.py
 web/content/stage<n>.json  per unit: qs = practice questions that count towards the 70 % for the next Stage, xq = the optional ones of English
-web/content/stats.json     per course and in total: what a learner who has the course can open, and its Unit 3 (title, lessons, first film)
+web/content/stats.json     per course and in total: what a learner who has the course can open, and its Unit 3, which is open to everybody (title, lessons, first film, experiment)
 web/content/catalog.json   the text of each course card (`about`)
 web/content/home-try.json  Unit 3 to try without an account: practice questions, tap questions, words for the games, sentences to say
 Only Practice (its answers are public by design) goes into home-try.json: never a Unit Test, Progress Check or Checkpoint question."""
@@ -22,6 +22,14 @@ def practice(s, stage):
 
 
 OPTIONAL = re.compile(r'e\d+u\d+s\d+[egm]\d+')   # ids that do not count: PracticeLevels.counts (shared/practice-levels.js)
+
+
+def drawing(s, stage):
+    """The picture of a lesson: its first word with a picture (Stages 1-6: it stands on the island of the lesson), or for Science and Mathematics 7-9, which keep no words, a drawing of one of its questions."""
+    word = next((v['emoji'] for v in s.get('vocab') or [] if v.get('emoji')), '')
+    if word or stage < 7: return word
+    figs = [q['fig'] for q in pool(s, 'req', 'prac', 'adv') if isinstance(q.get('fig'), dict) and q['fig'].get('kind', 'vfig') != 'vfig']
+    return next((f for f in figs if f['kind'] == 'scene'), figs[0])
 
 
 # ---- tasters from Unit 3 ----
@@ -107,7 +115,7 @@ for g in [s + k for k in (0, 10, 20) for s in range(1, 10)]:
         for s in d['sections']:
             c['lessons'] += 1; c['stops'] += len(s.get('stops') or []); c['words'] += len(s.get('vocab') or [])
             if s.get('lv'): c['films'] += 1; c['sec'] += round(s['lv']['dur'])
-        if u['n'] == 3: u3 = d
+        if u['n'] == 3: u3, first = d, c['lessons'] - len(d['sections'])
     json.dump(index, open(f'{D}/stage{g}.json', 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
     c['books'] = sum(b.startswith(f"{'sce'[g // 10]}{g % 10}u") for b in books)
     pc, cp = [p for p in papers if course(p) == g], [p for p in checkpoint if course(p) == g]; c['pc'], c['cp'] = len(pc), len(cp)
@@ -118,7 +126,8 @@ for g in [s + k for k in (0, 10, 20) for s in range(1, 10)]:
     c['pcs'] = dict(sets=sets, per=len(pc) // sets if sets else 1, min=pc[0]['minutes'], max=pc[0]['max'], hard=['ABCDEFGHIJ'.index(x) + 1 if x in list('ABCDEFGHIJ') else x for x in hard] if len(pc) == 10 else [])   # single papers: the numbers of the hard ones
     if cp: c['cps'] = [dict(t=' '.join(p['title'].split(' · ')[3:]), min=p['minutes'], max=p['max']) for p in cp if p['set'] == 'A']
     still = f['poster'].replace('_poster', '_home') if f.get('cover') else f['poster']; assert os.path.exists('web/' + still), still   # a film of the older lesson list has its old number in its first picture ("Lesson 8.1"; the lesson page lays the right name over it): here a still without it
-    c['u3'] = dict(t=u3['unit']['title'], l=[[s['id'], s['title']] for s in u3['sections']], f=dict(src=f['src'], poster=still, dur=round(f['dur']), **({'cover': f['cover']} if f.get('cover') else {})))   # cover: a film that says the number of another lesson
+    xp = f'web/exp/s{g}u03.js'
+    c['u3'] = dict(t=u3['unit']['title'], i=first, l=[[s['id'], s['title'], round((s['lv'].get('cover') or {}).get('to') or s['lv']['dur']), len(practice(s, g % 10)), drawing(s, g % 10)] for s in u3['sections']], **({'x': re.search(r'^ +title: (["\'])(.+)\1,$', open(xp, encoding='utf-8').read(), re.M)[2]} if os.path.exists(xp) else {}), f=dict(src=f['src'], poster=still, dur=round(f['dur']), **({'cover': f['cover']} if f.get('cover') else {})))   # cover: a film that says the number of another lesson
     courses[g] = c; t = tries[g] = {}
     if g % 10 <= 2: t['tap'] = taps(g, u3)
     else: t['q'] = questions(g, u3)

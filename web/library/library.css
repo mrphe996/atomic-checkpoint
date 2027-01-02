@@ -1,4 +1,4 @@
-:root { --ink: #222; --mut: #5b6475; --line: #dfe3ea; --bg: #f6f7fb; --card: #fff; --pri: #3E7BD6; --ok: #2EAD6B; --fix: #E5484D; --src: #B26BD9; }
+:root { --ink: #222; --mut: #5b6475; --line: #dfe3ea; --bg: #f6f7fb; --card: #fff; --pri: #2F6BC2; --ok: #1F7F4C; --fix: #C93338; --src: #B26BD9; }
 * { box-sizing: border-box; }
 body { margin: 0; font: 15px/1.5 Lexend, Arial, sans-serif; color: var(--ink); background: var(--bg); }
 a { color: var(--pri); }
@@ -72,3 +72,7 @@ table.inv { width: 100%; font-size: 13.5px; } table.inv th { text-align: left; b
 .card.qf{display:grid;gap:6px;align-content:start}
 .qfpic svg{width:100%;height:auto;background:#fff;border:1px solid #E3E8EF;border-radius:8px}
 .card.qf p{margin:0;font-size:.85rem;overflow-wrap:anywhere}
+html:not(.staff) .maker { display: none !important; }
+table.inv { display: block; overflow-x: auto; }
+@media (max-width: 820px), (max-height: 500px) { .top { gap: 0 18px; padding: 4px 20px; } .top nav { flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; } .top nav a { flex: none; white-space: nowrap; } }   /* one line of tabs that scrolls: four lines covered 238 px of a phone */
+@media (pointer: coarse) { button, select, input, .top nav a, .brand, summary { min-height: 44px; } button, .top nav a { min-width: 44px; } .top nav a, .brand { display: inline-flex; align-items: center; justify-content: center; } input[type=checkbox] { width: 24px; } .filters label, .layers label { align-items: center; } summary { padding: 10px 0; } }

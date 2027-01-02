@@ -14,7 +14,7 @@ LEFT = r"""L => {
   if (L === 'vi' && window.__k !== Core.UNIT) { const S = [], seen = new Set(), go = o => { if (o == null) return; if (typeof o === 'string') { S.push(o); return; } if (typeof o !== 'object' || seen.has(o)) return; seen.add(o); for (const k in o) go(o[k]); }; go(Core.C); go(Core.INDEX); window.__big = norm(S.join(' | ')); window.__k = Core.UNIT; }
   const out = [], vis = e => { const r = e.getClientRects(); return r.length && r[0].width > 0 && getComputedStyle(e).visibility !== 'hidden'; };
   // the language picker, the legal name and address of the company, the contract and the order it is made from (the version that applies is Vietnamese), what the learner typed
-  const skip = L === 'vi' ? 'script, style, option, svg, code, .pl-u span, .demobar, .langpill, .fco, .fcopy, .dmca, .a4, .opt, .qp, .katex, .trans, .cap, .reader, .notes, .pctext, .pcprompt, .pctable, .cloze, .spb, .legaltab, .wpract, .lp-head, .lpw-txt, .tp-words, .lp-unit, .lp-ut, .lp-bar, .u4objs, .u4topic .d, .xp-head h2, .xp-head .muted, .xp-brief p, .xp-brief li, #legalLang' : 'script, style, .demobar, .langpill, option[lang], .fco, #contract, #reportView, #legalLang, .legal li';
+  const skip = L === 'vi' ? 'script, style, option, svg, code, .pl-u span, .demobar, .langpill, .fco, .fcopy, .dmca, .a4, .opt, .qp, .katex, .trans, .cap, .reader, .notes, .pctext, .pcprompt, .pctable, .cloze, .spb, .legaltab, .wpract, .h2-name, .h2-units, #h2Unit h2, #h2Unit [data-notr], .tp-words, .u4objs, .u4topic .d, .xp-head h2, .xp-head .muted, .xp-brief p, .xp-brief li, #legalLang' : 'script, style, .demobar, .langpill, option[lang], .fco, #contract, #reportView, #legalLang, .legal li';
   const bare = t => norm(t).replace(/^(unit \d+|\d+(\.\d+)?)( ·)? /, '').replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, '');
   const wrong = t => (L === 'vi' ? /[A-Za-z]{3,}/.test(t) && !VI.test(t) && bare(t) && !window.__big.includes(bare(t)) : VI.test(t.replace(/(\d)đ/g, '$1').replace(/CÔNG TY TNHH CÔNG NGHỆ VÀ ĐÀO TẠO GIÁO DỤC ATOMIC/g, '')));   // the sign of the đồng and the registered name
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -23,7 +23,7 @@ LEFT = r"""L => {
   if (wrong(document.title) && L !== 'vi') out.push('title: ' + document.title);
   return [...new Set(out)]; }"""
 # words that are the same in both languages, and plain Vietnamese words without a mark
-SAME = re.compile(r"(?i)^(placeholder: |title: )?[\W\d]*((Unit|Units|Stage|ESL|Camday|Tutor|Progress Check|Checkpoint|Unit Test|End of Unit Test|PDF|XP|Cambridge|THCS|VietQR|payOS|VISA|Mastercard|Apple Pay|Google Pay|Micro|Menu|Email|Video|Junior|Senior|Set|Paper|An|Mai|Tran|Thi|AI|Zalo|Facebook|DMCA\S*|PROTECTED|Protection Status|Atomic Education|Xem|Nghe|Trang|sao|sau|sai|xong|thg|do|academy|Made-up reason|Maths Challenge|Kangaroo|AE-S7-2026-XXXXXXXX|\S+@\S+)[\W\d]*)+$")
+SAME = re.compile(r"(?i)^(placeholder: |title: )?[\W\d]*((Unit|Units|Stage|ESL|Camday|Tutor|Progress Check|Checkpoint|Unit Test|End of Unit Test|PDF|XP|Cambridge|THCS|VietQR|payOS|VISA|Mastercard|Apple Pay|Google Pay|Micro|Menu|Email|Video|Junior|Senior|Set(?: [A-J])?|Paper|An|Mai|Tran|Thi|AI|Zalo|Facebook|DMCA\S*|PROTECTED|Protection Status|Atomic Education|Xem|Nghe|Trang|sao|sau|sai|xong|thg|do|academy|Made-up reason|Maths Challenge|Kangaroo|AE-S7-2026-XXXXXXXX|\S+@\S+)[\W\d]*)+$")
 seen = {}
 def look(pg, L, name):
     pg.evaluate("document.querySelectorAll('#main details:not([open])').forEach(d => d.open = true)"); pg.wait_for_timeout(200)

@@ -1,6 +1,7 @@
 """Loading feedback, the course switcher, the Mathematics Stage 9 lock and the Question Bank filters.
 Mathematics Stage 9 is locked by the test itself (config.js is patched with lockedStages = [19])."""
 import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE if os.path.exists(os.path.join(HERE, 'family_help.py')) else os.path.join(HERE, '..', 'tests')]
 from playwright.sync_api import sync_playwright
 from family_help import sign_up, permissions
 BASE = os.environ.get('BASE', 'http://localhost:8765/'); LOG = []
@@ -56,14 +57,14 @@ with sync_playwright() as p:
     pg.click('.qbtabs[data-k="tier"] .chip[data-v="H"]'); pg.wait_for_timeout(250); lab = pg.inner_text('#bankCount'); n1 = int(lab.split()[0])
     ok(n1 == 10 * pg.evaluate("Core.C.sections.length") and f'of {n0}' in lab and pg.get_attribute('.qbtabs[data-k="tier"] .chip[data-v="H"]', 'aria-pressed') == 'true', f'U12 Level filter narrows the list and shows its count ({n0} → {n1}, {lab!r})')
     pg.click('.qbtabs[data-k="sec"] .chip >> nth=1'); pg.wait_for_timeout(250); n2 = int(pg.inner_text('#bankCount').split()[0])
-    ok(n2 == 10 and len(pg.query_selector_all('.qbpill')) == 2, 'U13 Filters combine and each shows as a removable pill')
-    pg.click('.qbpill:has-text("Level") button'); pg.wait_for_timeout(250)
-    ok(len(pg.query_selector_all('.qbpill')) == 1 and pg.get_attribute('.qbtabs[data-k="tier"] .chip[data-v="all"]', 'aria-pressed') == 'true', 'U14 Removing a pill clears that filter')
+    ok(n2 == 10 and [x.inner_text().split()[0] for x in pg.query_selector_all('.qbpill')] == ['1.1'] and pg.get_attribute('.qbtabs[data-k="tier"] .chip[data-v="H"]', 'aria-pressed') == 'true', 'U13 Filters combine: the open tab says the level, a pill the name of the topic')   # Stages 7-9 since 1 Jan 2027; two pills before
+    pg.click('.qbpill button'); pg.wait_for_timeout(250)
+    ok(len(pg.query_selector_all('.qbpill')) == 0 and pg.get_attribute('.qbtabs[data-k="sec"] .chip[data-v="all"]', 'aria-pressed') == 'true', 'U14 Removing a pill clears that filter')
     pg.fill('#bankSearch', 'zzzz-no-such-words'); pg.wait_for_timeout(500)
     ok(pg.inner_text('#bankCount').startswith('0') and pg.query_selector('.qbempty') is not None, 'U15 Live search with no match explains what to do')
     pg.click('#bankClear'); pg.wait_for_timeout(300)
     ok(int(pg.inner_text('#bankCount').split()[0]) == n0 and pg.eval_on_selector('#bankSearch', 'e=>e.value') == '', 'U16 Clear all restores every question')
-    pg.select_option('#bankSort', 'hard'); pg.wait_for_timeout(250)
+    pg.click('.qbfold'); pg.select_option('#bankSort', 'hard'); pg.wait_for_timeout(250)   # Stages 7-9: the other filters are folded until they are wanted
     first = pg.eval_on_selector('#bankTable .lbrow[data-q]', 'e=>e.dataset.q'); fd = pg.evaluate(f"Core.C.sections.flatMap(s=>PracticeLevels.practiceList(s)).find(x=>x.q.id==='{first}').lvl")
     ok(fd == 'C', 'U17 Sorting hardest first puts a Challenge question at the top')
     rows = len(pg.query_selector_all('#bankTable .lbrow[data-q]'))

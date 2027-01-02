@@ -20,13 +20,15 @@
   const day = t => (t ? new Date(t).toLocaleDateString(document.documentElement.lang === 'vi' ? 'vi-VN' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
   const csv = rows => rows.map(r => r.map(x => `"${String(x == null ? '' : x).replace(/"/g, '""')}"`).join(',')).join('\r\n');
   const download = (name, text) => { const a = el('a', { href: URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' })), download: name }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
-  const table = (head, rows, id) => el('div', { class: 'tablewrap' }, el('table', { class: 'grid admintable', id: id || null }, el('tr', {}, ...head.map(h => el('th', { scope: 'col' }, h))), ...rows));
+  const table = (head, rows, id) => QE.wide(el('table', { class: 'grid admintable', id: id || null }, el('tr', {}, ...head.map(h => el('th', { scope: 'col' }, h))), ...rows));
 
-  window.AtomicSchool = function ({ modal, toast, errText, $main, render, band, fold }) {
-    const S = { tab: 'classes', cls: null, made: null, madeFor: null };
+  window.AtomicSchool = function ({ modal, toast, errText, wrong, $main, render, stay, band, fold, printQ }) {
+    const S = { tab: 'classes', cls: null, made: null, madeFor: null, picks: {} };
     const msg = e => ERRS[e && e.code] || errText(e);
-    const fail = (box, e) => { box.textContent = msg(e); box.hidden = false; };
+    const fail = (box, e, at = {}) => { const inp = at[e && e.code]; if (inp) { wrong(inp, msg(e)); return; } box.textContent = msg(e); box.hidden = false; };   // at: the field that a mistake belongs to
     const errEl = () => el('p', { class: 'err', role: 'alert', hidden: true });
+    // questions that are picked and not set yet: closing the page would lose them, so the browser asks first
+    window.addEventListener('beforeunload', ev => { if (Core.S.me && Core.S.me.user.id === S.uid && Object.values(S.picks).some(P => Object.values(P.ids).some(l => l.length))) { ev.preventDefault(); ev.returnValue = ''; } });
 
     // printable login slips: each slip is cut out and given to one student
     function printSlips(list, org, cls) {
@@ -67,31 +69,32 @@
       const actions = s => el('td', { class: 'orgacts' },
         el('button', { class: 'btn small ghost', type: 'button', onclick: () => modal('Reset password?', `${s.name} gets a new password. The old one stops working.`, [{ t: 'Cancel', cls: 'ghost' },
           { t: 'Reset', cls: 'primary', on: async () => { try { const r = await Backend.org.resetPassword(s.learner_id); S.made = [{ name: s.name, login: r.login, password: r.password }]; S.madeFor = c.id; render(); } catch (e) { toast(msg(e)); } } }]) }, 'Reset password'),
-        manager && me.classes.length > 1 ? el('select', { class: 'orgmove', 'aria-label': `Move ${s.name} to another class`, onchange: async ev => { const v = ev.target.value; if (!v) return; try { await Backend.org.move(s.learner_id, Number(v)); toast(`${s.name} moved`); render(); } catch (e) { toast(msg(e)); } } },
+        manager && me.classes.length > 1 ? el('select', { class: 'orgmove', 'aria-label': `Move ${s.name} to another class`, onchange: async ev => { const v = ev.target.value; if (!v) return; try { await Backend.org.move(s.learner_id, Number(v)); toast(`${s.name} moved`); stay(); } catch (e) { toast(msg(e)); } } },
           el('option', { value: '' }, 'Move to…'), ...me.classes.filter(k => k.id !== c.id).map(k => el('option', { value: String(k.id) }, `${k.name} · Stage ${k.stage}`))) : null,
         manager ? el('button', { class: 'btn small ghost danger', type: 'button', onclick: () => modal(`Remove ${s.name}?`, `This deletes ${s.name}'s login and all of their learning records. It cannot be undone. The seat becomes free again.`, [{ t: 'Keep', cls: 'ghost' },
-          { t: `Remove ${s.name}`, cls: 'danger', on: async () => { try { await Backend.org.remove(s.learner_id); toast(`${s.name} removed`); render(); } catch (e) { toast(msg(e)); } } }]) }, 'Remove') : null);
+          { t: `Remove ${s.name}`, cls: 'danger', on: async () => { try { await Backend.org.remove(s.learner_id); toast(`${s.name} removed`); stay(); } catch (e) { toast(msg(e)); } } }]) }, 'Remove') : null);
       out.push(rows.length ? table(['Name', 'Login', 'Practice done', 'Unit Tests passed', 'Last active', ''], rows.map(s => el('tr', {}, el('td', {}, el('b', {}, s.name)), el('td', { class: 'mono' }, `${s.login}@${org.slug}`),
         el('td', {}, el('span', { class: 'orgbar', style: `--p:${pct(s)}%` }), ` ${pct(s)}%`), el('td', {}, String(s.tests_passed)), el('td', {}, s.last_active_at ? day(s.last_active_at) : 'Not yet'), actions(s))), 'orgStudents')
         : el('p', { class: 'muted' }, 'No students in this class yet.'));
       if (manager) {
-        const free = org.seats - org.used, ta = el('textarea', { id: 'orgAddNames', rows: 6, placeholder: 'Nguyễn Minh An\nTrần Thu Hà\n…', 'aria-label': 'Student names, one per line' }), e = errEl(), yes = el('input', { type: 'checkbox', id: 'orgConsent' }), ai = el('input', { type: 'checkbox', id: 'orgConsentAi' });
+        const free = org.seats - org.used, P = S.picks[c.id], ta = el('textarea', { id: 'orgAddNames', rows: 6, placeholder: 'Nguyễn Minh An\nTrần Thu Hà\n…', 'aria-label': 'Student names, one per line', oninput: () => { P.names = ta.value; } }, P.names || ''), e = errEl(), yes = el('input', { type: 'checkbox', id: 'orgConsent' }), ai = el('input', { type: 'checkbox', id: 'orgConsentAi' });
         out.push(el('section', { class: 'card', style: 'margin-top:18px' }, el('h3', { style: 'margin-top:0' }, 'Add students'),
           el('p', { class: 'muted' }, 'One full name per line, family name first. Camday makes a login and a password for each student. ', el('b', {}, `${free} free seat${free === 1 ? '' : 's'}`), '.'),
           ta, el('label', { class: 'check' }, yes, el('span', {}, 'The school has the parents’ written agreement for these students to use Camday, and answers for it.')), el('label', { class: 'check' }, ai, el('span', {}, 'That agreement also covers the AI tutor, photos of working and the microphone.')),
           e, el('div', { class: 'btnrow' }, el('button', { class: 'btn primary', type: 'button', id: 'orgAddBtn', disabled: org.status !== 'active' || null, onclick: async ev => {
-            const names = ta.value.split('\n').map(x => x.trim()).filter(Boolean); if (!names.length) { fail(e, { code: 'bad_names' }); return; }
-            if (!yes.checked) { fail(e, { code: 'consent_first' }); return; }
-            const btn = ev.currentTarget; btn.disabled = true; e.hidden = true;
-            try { const r = await Backend.org.addStudents(c.id, names, true, ai.checked); S.made = r.students; S.madeFor = c.id; if (r.error) toast(`Stopped at ${r.at}: ${msg({ code: r.error })}`); render(); }
-            catch (x) { btn.disabled = false; fail(e, x); } } }, 'Create logins'))));
+            const names = ta.value.split('\n').map(x => x.trim()).filter(Boolean); e.hidden = true; if (!names.length) { fail(e, { code: 'bad_names' }, { bad_names: ta }); return; }
+            if (!yes.checked) { fail(e, { code: 'consent_first' }); yes.focus(); return; }
+            const btn = ev.currentTarget; btn.disabled = true;
+            try { const r = await Backend.org.addStudents(c.id, names, true, ai.checked); P.names = ''; S.made = r.students; S.madeFor = c.id; if (r.error) toast(`Stopped at ${r.at}: ${msg({ code: r.error })}`); render(); }
+            catch (x) { btn.disabled = false; fail(e, x, { bad_names: ta }); } } }, 'Create logins'))));
       }
       return out;
     }
 
     // homework with each student's state, and the class's units weakest first (org_class_work)
     async function workCards(org, c) {
-      let w; try { w = await Backend.org.work(c.id); } catch (e) { return []; }
+      const P = S.picks[c.id] = S.picks[c.id] || { ids: {} };   // what has been chosen, typed and ticked for this class stays until it is sent, whatever is drawn in between (PICK-KEEP-01)
+      let w; try { w = await Backend.org.work(c.id); } catch (e) { return [el('section', { class: 'card hwcard', id: 'orgHomework' }, el('h3', {}, 'Homework'), el('p', { class: 'err', role: 'alert' }, msg(e)), el('button', { class: 'btn small', type: 'button', onclick: () => stay() }, 'Try again'))]; }
       const courses = org.subjects.map(k => c.stage + COURSE[k]), titles = {};
       await Promise.all(courses.map(async k => { (await unitsOf(k)).forEach(u => { titles[unitKey(k, u.n)] = u.t; }); }));
       const name = (k, n) => `${courseName(k)} · Unit ${n}`, td = isoDay(0);
@@ -102,7 +105,7 @@
           el('div', { class: 'hwhead' }, el('span', {}, el('span', { class: 'cttag' }, 'Class test'), ' ', el('b', {}, h.title), el('span', { class: 'muted' }, ` ${name(h.course, h.unit)} · ${q} questions`)),
             el('span', { class: 'hwdue' }, late ? 'Was due ' : 'Due ', day(h.due)),
             el('button', { class: 'frx', type: 'button', 'aria-label': `Delete class test ${h.title}`, onclick: () => modal('Delete this class test?', `${h.title} will disappear from your students’ Today list. Their answers stay in their practice.`, [{ t: 'Keep', cls: 'ghost' },
-              { t: 'Delete', cls: 'danger', on: async () => { try { await Backend.org.deleteHomework(h.id); render(); } catch (e) { toast(msg(e)); } } }]) }, '×')),
+              { t: 'Delete', cls: 'danger', on: async () => { try { await Backend.org.deleteHomework(h.id); stay(); } catch (e) { toast(msg(e)); } } }]) }, '×')),
           el('div', { class: 'hwbar', role: 'img', 'aria-label': `${fin.length} of ${n} finished` }, el('i', { class: 'p', style: `width:${n ? 100 * fin.length / n : 0}%` }), el('i', { class: 's', style: `width:${n ? 100 * (on.length - fin.length) / n : 0}%` })),
           el('small', { class: 'muted' }, `${fin.length} of ${n} finished` + (avg == null ? '' : ` · ${avg}% right first time`)),
           on.length ? el('details', {}, el('summary', {}, 'Scores'), el('p', {}, h.students.filter(x => x.qdone).map(x => `${x.name}: ${x.qright}/${q}` + (x.qdone < q ? ` (${x.qdone} done)` : '')).join(' · '))) : null,
@@ -113,42 +116,49 @@
           el('div', { class: 'hwhead' }, el('span', {}, el('b', {}, name(h.course, h.unit)), titles[unitKey(h.course, h.unit)] ? el('span', { class: 'muted' }, ' ' + titles[unitKey(h.course, h.unit)]) : null),
             el('span', { class: 'hwdue' }, late ? 'Was due ' : 'Due ', day(h.due)),
             el('button', { class: 'frx', type: 'button', 'aria-label': `Delete homework ${name(h.course, h.unit)}`, onclick: () => modal('Delete this homework?', `${name(h.course, h.unit)} will disappear from your students’ Today list.`, [{ t: 'Keep', cls: 'ghost' },
-              { t: 'Delete', cls: 'danger', on: async () => { try { await Backend.org.deleteHomework(h.id); render(); } catch (e) { toast(msg(e)); } } }]) }, '×')),
+              { t: 'Delete', cls: 'danger', on: async () => { try { await Backend.org.deleteHomework(h.id); stay(); } catch (e) { toast(msg(e)); } } }]) }, '×')),
           h.note ? el('p', { class: 'hwnote' }, h.note) : null,
           el('div', { class: 'hwbar', role: 'img', 'aria-label': `${p} of ${n} passed the Unit Test, ${st} started` }, el('i', { class: 'p', style: `width:${n ? 100 * p / n : 0}%` }), el('i', { class: 's', style: `width:${n ? 100 * st / n : 0}%` })),
           el('small', { class: 'muted' }, `${p} of ${n} passed the Unit Test · ${st} started · ${n - p - st} not started`),
           left.length && n ? el('details', {}, el('summary', {}, `Who still needs to do it (${left.length})`), el('p', {}, left.map(x => x.name + (x.started ? ' (started)' : '')).join(', '))) : null); });
       // the form: subject, unit, due date, a short note
       const subj = el('select', { id: 'hwCourse', 'aria-label': 'Subject' }, ...courses.map(k => el('option', { value: String(k) }, ['Science', 'Mathematics', 'English'][Math.floor(k / 10)])));
-      const unit = el('select', { id: 'hwUnit', 'aria-label': 'Unit' }), due = el('input', { type: 'date', id: 'hwDue', min: td, max: isoDay(120), value: isoDay(7), 'aria-label': 'Due date' });
-      const note = el('input', { type: 'text', id: 'hwNote', maxlength: 200, placeholder: 'A note for the class (optional)', 'aria-label': 'Note' }), e = errEl();
+      const unit = el('select', { id: 'hwUnit', 'aria-label': 'Unit' }), due = el('input', { type: 'date', id: 'hwDue', min: td, max: isoDay(120), value: P.due || isoDay(7), 'aria-label': 'Due date' });
+      const note = el('input', { type: 'text', id: 'hwNote', maxlength: 200, value: P.note || '', placeholder: 'A note for the class (optional)', 'aria-label': 'Note' }), e = errEl();
       const fill = async () => { const us = await unitsOf(Number(subj.value)); unit.replaceChildren(...us.map(u => el('option', { value: String(u.n) }, `Unit ${u.n}: ${u.t}`))); };
-      subj.onchange = fill; await fill();
-      const form = el('div', { class: 'hwform', id: 'hwForm' }, el('div', { class: 'hwfields' }, subj, unit, due), note, e,
+      if (P.course) subj.value = P.course; await fill(); if (P.unit) unit.value = P.unit;
+      const keep = () => Object.assign(P, { course: subj.value, unit: unit.value, due: due.value, note: note.value });
+      const form = el('div', { class: 'hwform', id: 'hwForm', oninput: keep }, el('div', { class: 'hwfields' }, subj, due, unit), note, e,
         el('div', { class: 'btnrow' }, el('button', { class: 'btn primary', type: 'button', id: 'hwSet', onclick: async ev => { e.hidden = true; const btn = ev.currentTarget; btn.disabled = true;
-          try { await Backend.org.setHomework(c.id, subj.value, unit.value, due.value, note.value); toast('Homework set'); render(); } catch (x) { btn.disabled = false; fail(e, x); } } }, 'Set homework'),
-          el('button', { class: 'btn', type: 'button', id: 'ctOpen', 'aria-expanded': 'false', onclick: ev => { const open = builder.hidden; builder.hidden = !open; ev.currentTarget.setAttribute('aria-expanded', String(open)); if (open) loadQs(); } }, 'Create a class test')));
+          try { await Backend.org.setHomework(c.id, subj.value, unit.value, due.value, note.value); P.note = ''; toast('Homework set'); render(); } catch (x) { btn.disabled = false; fail(e, x, { bad_due: due }); } } }, 'Set homework'),
+          el('button', { class: 'btn', type: 'button', id: 'ctOpen', 'aria-expanded': 'false', onclick: () => { P.open = builder.hidden; show(); } }, 'Create a class test')));
       // class test builder: the unit's practice questions (Core, Practice, Challenge), tick up to 30, a title, the same due date
       const builder = el('div', { class: 'ctbuild', id: 'ctBuilder', hidden: true }), ctTitle = el('input', { type: 'text', id: 'ctTitle', maxlength: 80, 'aria-label': 'Class test title' }), ctErr = errEl();
-      const ctList = el('div', { class: 'ctlist', role: 'group', 'aria-label': 'List of questions' }), ctCount = el('b', { 'aria-live': 'polite' }, '0');
+      const ctList = el('div', { class: 'ctlist', role: 'group', 'aria-label': 'List of questions' }), ctCount = el('b', { 'aria-live': 'polite' }, '0'), ctRest = el('p', { class: 'muted', id: 'ctRest', hidden: true });
+      ctTitle.oninput = () => { P.title = ctTitle.value; };
       const LVL = { req: 'Core', prac: 'Practice', adv: 'Challenge' };
       async function loadQs() {
-        const k = Number(subj.value), n = Number(unit.value); ctTitle.value = ctTitle.value || `Unit ${n} class test`; ctList.replaceChildren(el('p', { class: 'muted' }, 'Loading the questions…'));
-        let u; try { u = await fetch(`content/${unitKey(k, n)}.json`).then(r => r.json()); } catch (x) { ctList.replaceChildren(el('p', { class: 'err' }, 'The questions could not load. Try again.')); return; }
+        const n = Number(unit.value), key = unitKey(subj.value, n), mine = () => key === unitKey(subj.value, unit.value); ctTitle.value = P.title || `Unit ${n} class test`; ctList.replaceChildren(el('p', { class: 'muted' }, 'Loading the questions…'));
+        let u; try { u = await fetch(`content/${key}.json`).then(r => r.json()); } catch (x) { if (mine()) ctList.replaceChildren(el('p', { class: 'err' }, 'The questions could not load. Try again.'), el('button', { class: 'btn small', type: 'button', onclick: loadQs }, 'Try again')); return; }
+        if (!mine()) return;   // another unit was chosen meanwhile
         const qs = (u.sections || []).flatMap(sc => ['req', 'prac', 'adv'].flatMap(lv => (sc[lv] || []).filter(q => !StudyCore.oneAnswer(q)).map(q => ({ q, sid: sc.id, lv }))));   // "say it" and "spell it" of English 1–2 need the tap room
-        const upd = () => { const on = ctList.querySelectorAll('input:checked').length; if (on) ctErr.hidden = true; ctCount.textContent = String(on); ctList.querySelectorAll('input:not(:checked)').forEach(b => { b.disabled = on >= 30; }); };
-        ctList.replaceChildren(...qs.map(({ q, sid, lv }, i) => el('label', { class: 'ctq' }, el('input', { type: 'checkbox', value: q.id, onchange: upd }),
-          el('span', {}, el('small', { class: 'muted' }, `${sid} · ${LVL[lv]}`), el('br'), String(q.prompt || '').replace(/\s+/g, ' ').slice(0, 140)))));
-        upd();
+        const was = P.ids[key] || [], upd = () => { const on = P.ids[key] = [...ctList.querySelectorAll('input:checked')].map(b => b.value), rest = Object.values(P.ids).flat().length - on.length; if (on.length) ctErr.hidden = true; ctCount.textContent = String(on.length); ctList.querySelectorAll('input:not(:checked)').forEach(b => { b.disabled = on.length >= 30; });
+          ctRest.hidden = !rest; ctRest.textContent = `${rest} more picked in another unit. A class test has the questions of one unit.`; };
+        // the whole question as on paper, with its picture, its table and its answers; the pictures are drawn when the list comes near them
+        const draw = new IntersectionObserver(seen => seen.forEach(x => { if (!x.isIntersecting) return; draw.unobserve(x.target); const i = Number(x.target.dataset.i); x.target.querySelector('.ctw').replaceChildren(printQ(qs[i].q, i + 1)); }), { root: ctList, rootMargin: '900px' });
+        ctList.replaceChildren(...qs.map(({ q, sid, lv }, i) => el('label', { class: 'ctq', 'data-i': i }, el('input', { type: 'checkbox', value: q.id, checked: was.includes(q.id), onchange: upd }),
+          el('span', {}, el('small', { class: 'muted' }, `${sid} · ${LVL[lv]}`), el('div', { class: 'ctw', 'data-notr': '' }, q.prompt)))));
+        ctList.scrollTop = 0; ctList.querySelectorAll('.ctq').forEach(x => draw.observe(x)); upd();
       }
-      unit.addEventListener('change', () => { if (!builder.hidden) { ctTitle.value = ''; loadQs(); } }); subj.onchange = async () => { await fill(); if (!builder.hidden) { ctTitle.value = ''; loadQs(); } };
+      const turn = () => { keep(); if (!builder.hidden) loadQs(); }, show = () => { builder.hidden = !P.open; form.querySelector('#ctOpen').setAttribute('aria-expanded', String(!!P.open)); turn(); };
+      unit.onchange = turn; subj.onchange = async () => { await fill(); turn(); };
       builder.append(el('p', { class: 'muted' }, 'Pick questions from the unit chosen above. Students answer them in Camday; you see who finished and their scores here.'),
-        el('label', { class: 'ctl' }, 'Title', ctTitle), el('p', { class: 'ctsel' }, ctCount, ' of 30 questions picked'), ctList, ctErr,
+        el('label', { class: 'ctl' }, 'Title', ctTitle), el('p', { class: 'ctsel' }, ctCount, ' of 30 questions picked'), ctRest, ctList, ctErr,
         el('div', { class: 'btnrow' }, el('button', { class: 'btn primary', type: 'button', id: 'ctSet', onclick: async ev => { ctErr.hidden = true; const btn = ev.currentTarget; btn.disabled = true;
-          try { await Backend.org.setTest(c.id, subj.value, unit.value, due.value, ctTitle.value, [...ctList.querySelectorAll('input:checked')].map(b => b.value)); toast('Class test set'); render(); }
-          catch (x) { btn.disabled = false; fail(ctErr, x); } } }, 'Set class test')));
-      form.append(builder);
-      const pick = (k, n) => { subj.value = String(k); fill().then(() => { unit.value = String(n); form.scrollIntoView({ behavior: 'smooth', block: 'center' }); unit.focus(); }); };
+          try { await Backend.org.setTest(c.id, subj.value, unit.value, due.value, ctTitle.value, [...ctList.querySelectorAll('input:checked')].map(b => b.value)); delete P.ids[unitKey(subj.value, unit.value)]; P.title = ''; P.open = false; toast('Class test set'); render(); }
+          catch (x) { btn.disabled = false; fail(ctErr, x, { bad_title: ctTitle, bad_due: due }); } } }, 'Set class test')));
+      form.append(builder); if (P.open) show();
+      const pick = (k, n) => { subj.value = String(k); fill().then(() => { unit.value = String(n); turn(); form.scrollIntoView({ behavior: 'smooth', block: 'center' }); unit.focus(); }); };
       const hwCard = el('section', { class: 'card hwcard', id: 'orgHomework' }, el('h3', {}, 'Homework'),
         hw.length ? el('div', { class: 'hwlist' }, ...hw) : el('p', { class: 'muted' }, 'No homework yet. Set a unit, and it appears on each student’s Today list.'), form);
       // the class's units: first-try accuracy in practice and the Unit Test average, weakest first
@@ -175,20 +185,20 @@
         const e = errEl();
         out.push(el('section', { class: 'card', style: 'margin-top:18px' }, el('h3', { style: 'margin-top:0' }, 'New class'),
           el('div', { class: 'orgform' }, el('label', {}, 'Name', nm), el('label', {}, 'Stage', stg), el('label', {}, 'Teacher', tch)), e,
-          el('button', { class: 'btn primary', type: 'button', id: 'orgClassSave', onclick: async () => { try { e.hidden = true; await Backend.org.saveClass({ name: nm.value, stage: stg.value, teacherId: tch.value || null }); toast('Class made'); render(); } catch (x) { fail(e, x); } } }, 'Make the class')));
+          el('button', { class: 'btn primary', type: 'button', id: 'orgClassSave', onclick: async ev => { const btn = ev.currentTarget; btn.disabled = true; try { e.hidden = true; await Backend.org.saveClass({ name: nm.value, stage: stg.value, teacherId: tch.value || null }); toast('Class made'); render(); } catch (x) { btn.disabled = false; fail(e, x, { bad_class: nm }); } } }, 'Make the class')));
       }
       return out;
     }
 
     function teachersTab(me) {
       const em = el('input', { id: 'orgTeacherEmail', type: 'email', placeholder: 'teacher@school.edu.vn', 'aria-label': 'Teacher e-mail' }), e = errEl(), shown = el('div', { id: 'orgTeacherMade' });
-      const list = o => table(['E-mail', 'Role'], o.teachers.map(t => el('tr', {}, el('td', {}, t.email), el('td', {}, t.role === 'manager' ? 'Manager' : 'Teacher'))), 'orgTeachers');
-      return [list(me),
+      const list = o => table(['E-mail', 'Role'], o.teachers.map(t => el('tr', {}, el('td', {}, t.email), el('td', {}, t.role === 'manager' ? 'Manager' : 'Teacher'))), 'orgTeachers'), people = el('div', {}, list(me));
+      return [people,
         el('section', { class: 'card', style: 'margin-top:18px' }, el('h3', { style: 'margin-top:0' }, 'Add a teacher'),
           el('p', { class: 'muted' }, 'The teacher logs in with this e-mail and sees only the classes you give them.'), el('div', { class: 'orgform' }, el('label', {}, 'E-mail', em)), e,
-          el('button', { class: 'btn primary', type: 'button', id: 'orgTeacherAdd', onclick: async () => { try { e.hidden = true; const r = await Backend.org.addTeacher(em.value);
+          el('button', { class: 'btn primary', type: 'button', id: 'orgTeacherAdd', onclick: async ev => { const btn = ev.currentTarget; btn.disabled = true; try { e.hidden = true; const r = await Backend.org.addTeacher(em.value); em.value = '';
             shown.replaceChildren(el('div', { class: 'banner info', role: 'status', style: 'margin-top:12px' }, el('span', {}, 'Login for ', el('b', {}, r.email), ' – password ', el('b', { class: 'mono' }, r.password), '. Shown only now: give it to the teacher. For a new one, the teacher uses “Forgotten your password?” on the log-in page.')));
-            Core.S.org = await Backend.org.me(); document.getElementById('orgTeachers').parentElement.replaceWith(list(Core.S.org)); } catch (x) { fail(e, x); } } }, 'Add teacher'), shown)];
+            Core.S.org = await Backend.org.me(); people.replaceChildren(list(Core.S.org)); } catch (x) { fail(e, x, { bad_email: em, email_taken: em }); } btn.disabled = false; } }, 'Add teacher'), shown)];
     }
 
     function licenceTab(me) {
@@ -202,8 +212,8 @@
     async function view() {
       const m = $main();
       if (!Core.S.me || !Backend.org) { location.replace('#signin'); return; }
-      if (S.uid !== Core.S.me.user.id) Object.assign(S, { uid: Core.S.me.user.id, tab: 'classes', cls: null, made: null, madeFor: null });   // another person signed in on this tab: forget the last one's passwords
-      const me = await Backend.org.me().catch(() => null); Core.S.org = me;
+      if (S.uid !== Core.S.me.user.id) Object.assign(S, { uid: Core.S.me.user.id, tab: 'classes', cls: null, made: null, madeFor: null, picks: {} });   // another person signed in on this tab: forget the last one's passwords
+      const me = await Backend.org.me(); Core.S.org = me;   // no answer is not "no school": the page then says that it could not load
       if (!me) { m.append(el('section', { class: 'card narrow' }, el('h1', {}, 'My school'), el('p', {}, 'This area is for schools, centres and teachers who use Camday with their students.'), el('a', { class: 'btn primary', href: '#schools' }, 'Camday for schools'))); return; }
       const o = me.org, manager = me.role === 'manager';
       m.append(el('div', { class: 'adhead', id: 'orgHead' }, el('div', {}, el('span', { class: 'eyebrow' }, (KIND[o.kind] || 'School').toUpperCase() + (manager ? ' · MANAGER' : ' · TEACHER')), el('h1', { style: 'margin:0' }, o.name)),
@@ -239,9 +249,9 @@
           f('Phone (optional)', phone, v => !v || /^[+\d(][\d\s().-]{5,}$/.test(v), 'Write the phone number in digits.'), f('E-mail', email, v => /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v), 'Write your e-mail address, for example hoa@school.edu.vn.'),
           f('Anything else (optional)', note)), e, send);
       const next = fold('What happens next', null, el('ol', { id: 'orgNext' }, ...['Camday sends you a quote by e-mail.', 'After the payment Camday opens your school and gives the manager a login.', 'The manager makes the classes, adds the teachers and pastes the class lists. Every student then has a login.'].map(t => el('li', {}, t))));
-      const item = (icon, t, d) => el('li', {}, el('span', { class: 'sch-i', 'aria-hidden': 'true' }, CamEmoji.el(icon, 26)), el('div', {}, el('h3', {}, t), el('p', {}, d)));
+      const item = (icon, t, d) => el('li', {}, el('span', { class: 'sch-i', 'aria-hidden': 'true' }, CamEmoji.el(icon, 40)), el('div', {}, el('h3', {}, t), el('p', {}, d)));
       m.append(el('section', { id: 'forSchools' },
-        band({ title: 'Camday for your students', sub: 'The full course of their stage for every student, and the whole class in one place. From 50 student accounts.', act: el('button', { type: 'button', class: 'btn gold', onclick: () => { form.scrollIntoView({ block: 'center' }); org.focus({ preventScroll: true }); } }, 'Ask for a quote') }),
+        band({ title: 'Camday for your students', sub: 'The full course of their stage for every student, and the whole class in one place. From 50 student accounts.', who: 'teacher', act: el('button', { type: 'button', class: 'btn', onclick: () => { form.scrollIntoView({ block: 'center' }); org.focus({ preventScroll: true }); } }, 'Ask for a quote') }),
         el('div', { class: 'card schwhat' }, el('ul', { class: 'schlist' }, item('clipboard', 'Logins in one go', 'Paste the class list. Camday makes a login and a password for every student, with slips to print. No student e-mail needed.'),
           item('target', 'See the whole class', 'Practice done, Unit Tests passed and the units the class finds hardest – for each class, with a CSV download.'),
           item('pencil', 'Teachers and classes', 'Add your teachers and choose one for each class. They see only their own students, set units as homework and build class tests.'),
@@ -278,10 +288,13 @@
           el('p', { class: 'muted' }, 'After the school has paid. The login code goes after the student logins (an.nguyen@code). The manager password is shown once.'),
           el('div', { class: 'orgform' }, el('label', {}, 'Name', nm), el('label', {}, 'Type', kind), el('label', {}, 'Login code (3–20 letters or digits)', slug), el('label', {}, 'Manager e-mail', mail), el('label', {}, 'Seats (at least 50)', seats), el('label', {}, 'Plan', term)),
           el('div', { class: 'btnrow' }, ...subs), e,
-          el('button', { class: 'btn primary', type: 'button', id: 'adOrgCreate', onclick: async () => { e.hidden = true;
+          el('button', { class: 'btn primary', type: 'button', id: 'adOrgCreate', onclick: async ev => { const btn = ev.currentTarget; e.hidden = true;
+            const bad = [[nm, v => v.length > 1, 'Write the name of the school.'], [slug, v => /^[a-z0-9]{3,20}$/i.test(v), 'Use 3 to 20 letters or digits, without spaces.'], [mail, v => /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v), ERRS.bad_email], [seats, v => v >= 50 && v <= 5000, 'A school has 50 to 5000 seats.']].filter(([i, ok]) => !ok(i.value.trim())).reverse();
+            if (bad.length) { bad.forEach(([i, , say]) => wrong(i, say)); return; }
+            btn.disabled = true;   // a second press covered the password of the first with "code already used"
             try { const r = await B.orgCreate({ name: nm.value, kind: kind.value, slug: slug.value, manager_email: mail.value, seats: Number(seats.value), term: term.value, subjects: [...document.querySelectorAll('.adOrgSub:checked')].map(x => x.value) });
               shown.replaceChildren(el('div', { class: 'banner info', role: 'status' }, el('span', {}, 'School opened. Manager login ', el('b', {}, r.manager.email), ' – password ', el('b', { class: 'mono', id: 'adOrgPw' }, r.manager.password), '. Shown only now.')));
-              const list = await B.orgs(); toast(`${list.length} school${list.length === 1 ? '' : 's'}`); } catch (x) { fail(e, x); } } }, 'Open the school'), shown)];
+              const list = await B.orgs(); toast(`${list.length} school${list.length === 1 ? '' : 's'}`); } catch (x) { fail(e, x, { slug_taken: slug, email_taken: mail }); } btn.disabled = false; } }, 'Open the school'), shown)];
     }
 
     return { view, forSchools, adminTab };

@@ -6,22 +6,21 @@ TEXT = """
 Units 1 and 3 open with a free account, the other units with a plan. ⇒ Tài khoản miễn phí mở Unit 1 và 3, các unit khác mở khi có gói học.
 Earth and Space ⇒ Trái Đất và vũ trụ
 Earth and space ⇒ Trái Đất và vũ trụ
-Without an account lessons 1.1 and 3.1 of every course are open. A free account opens Units 1 and 3 and the first two sets of exam papers. A plan opens every unit and all the papers. ⇒ Chưa có tài khoản thì bài 1.1 và 3.1 của mọi khoá đều mở. Tài khoản miễn phí mở Unit 1, Unit 3 và hai bộ đề đầu tiên. Gói học mở mọi unit và mọi đề.
+Without an account Unit 3 of every course is open. A free account opens Units 1 and 3 and the first two sets of exam papers. A plan opens every unit and all the papers. ⇒ Chưa có tài khoản thì trọn Unit 3 của mọi khoá đều mở. Tài khoản miễn phí mở Unit 1, Unit 3 và hai bộ đề đầu tiên. Gói học mở mọi unit và mọi đề.
+Without an account Unit 3 of every course is open. A free account opens Units 1 and 3, a plan opens every unit. ⇒ Chưa có tài khoản thì trọn Unit 3 của mọi khoá đều mở. Tài khoản miễn phí mở Unit 1 và 3, gói học mở mọi unit.
 Your free account opens Units 1 and 3 of your stage. A plan opens every unit and the study tools. ⇒ Tài khoản miễn phí mở Unit 1 và 3 trong Stage của bạn. Gói học mở mọi unit và các công cụ học tập.
 I'm stuck on this question: "{t}". What I tried: ⇒ Em chưa làm được câu này: "{}". Em đã thử:
 Admin console ⇒ Trang quản trị
 Camday — home ⇒ Camday, trang chủ
-Grammar · {t} ⇒ Ngữ pháp · {}
 End of Unit Test {} · paper ⇒ End of Unit Test {} · đề in
 ESL Stage ⇒ ESL Stage
 Maths Stage ⇒ Toán Stage
 Units 1 and 3 free ⇒ Unit 1 và 3 miễn phí
-All done ⇒ Đã xong hết
 Open Staff ⇒ Mở trang nhân viên
 Good morning ⇒ Chào buổi sáng
 Good afternoon ⇒ Chào buổi chiều
 Good evening ⇒ Chào buổi tối
-Lessons 1.1 and 3.1 of every course are open, and your progress is kept on this device only. Sign up free to save it and open Units 1 and 3. ⇒ Bài 1.1 và 3.1 của mọi khoá đang mở, tiến độ chỉ lưu trên máy này. Đăng ký miễn phí để lưu tiến độ và mở Unit 1, Unit 3.
+Unit 3 of every course is open, and your progress is kept on this device only. Sign up free to save it and open Units 1 and 3. ⇒ Unit 3 của mọi khoá đang mở, tiến độ chỉ lưu trên máy này. Đăng ký miễn phí để lưu tiến độ và mở Unit 1, Unit 3.
 The plan has ended, or nobody studied for a year. Renew it to carry on: your progress is kept, and Units 1 and 3 stay open. ⇒ Gói học đã hết, hoặc tài khoản không học trong một năm. Gia hạn để học tiếp: tiến độ vẫn được giữ, Unit 1 và 3 vẫn mở.
 Resume at {t} ⇒ Học tiếp từ {}
 Passed — well done! Your first-pass score counts towards the leaderboard. ⇒ Đã đạt, giỏi lắm! Điểm của lần đạt đầu tiên được tính vào bảng xếp hạng.
@@ -36,9 +35,7 @@ Fixed ⇒ Đã sửa được
 Remove {t} ⇒ Xoá {}
 Class test: {t} ⇒ Bài kiểm tra của lớp: {}
 Homework: {t}Unit {} ⇒ Bài tập về nhà: {}Unit {}
-All units ⇒ Mọi unit
 This link no longer works. ⇒ Đường dẫn này không còn dùng được.
-Grammar video: {t} ⇒ Video ngữ pháp: {}
 From the lesson {} video · {t} ⇒ Trích video bài {} · {}
 Lab + home ⇒ Thí nghiệm ảo và ở nhà
 Lab ✓ · try it at home ⇒ Thí nghiệm ảo ✓ · thử làm ở nhà
@@ -46,85 +43,38 @@ Virtual lab + at home ⇒ Thí nghiệm ảo và ở nhà
 Printed ⇒ Đã in
 This {t} opens with a free account ⇒ Phần này mở khi có tài khoản miễn phí
 You passed this Unit Test. You can sit it again to practise – your first pass is what counts. ⇒ Bạn đã đạt bài kiểm tra này. Bạn có thể làm lại để luyện; điểm của lần đạt đầu tiên mới được tính.
-This film is about “{t}”. Its grammar belongs to this lesson too: {t}. The new words of lesson {} are on the card before the film; its reading is under the film. ⇒ Video này nói về “{}”. Ngữ pháp của video cũng thuộc bài này: {}. Từ mới của bài {} ở thẻ trước video, bài đọc ở dưới video.
-This film is about “{t}”: more English for Stage {}. The new words of lesson {} are on the card before the film; its reading and grammar are under the film. ⇒ Video này nói về “{}”: học thêm tiếng Anh cho Stage {}. Từ mới của bài {} ở thẻ trước video, bài đọc và ngữ pháp ở dưới video.
-Say “{t}” ⇒ Đọc to “{}”
-On the screen: ⇒ Trên màn hình:
 More words open after the next ⇒ Lời thoại tiếp theo mở ra sau
-Tap ☆ to keep a word in My word book, so you can practise it later. ⇒ Chạm ☆ để lưu từ vào Sổ từ của tôi và luyện lại sau.
 Tap ⇒ Chạm
 Listen: ⇒ Nghe:
-Which line is the first one that is wrong? ⇒ Dòng nào sai đầu tiên?
-Check each line in turn. Does it follow from the line before it? ⇒ Kiểm tra lần lượt từng dòng. Dòng này có đúng từ dòng trước không?
 Line ⇒ Dòng
 Line {} is correct. Read on. ⇒ Dòng {} đúng. Đọc tiếp nhé.
-This line is wrong, but the mistake starts earlier. ⇒ Dòng này sai, nhưng lỗi bắt đầu từ dòng trước đó.
-What we know ⇒ Điều đã biết
-What we need ⇒ Điều cần tìm
-Why it is wrong: ⇒ Vì sao sai:
-The first wrong line: ⇒ Dòng sai đầu tiên:
-This book is not available yet. ⇒ Sách này chưa có.
-Page of the book file ⇒ Trang trong tệp sách
-Lesson pages ({t}) ⇒ Trang của bài ({})
-Outside this lesson's pages ⇒ Ngoài các trang của bài này
-Lesson pages ⇒ Trang của bài
-Zoom in ⇒ Phóng to
 Read page {}. ⇒ Đọc trang {}.
 Read pages {}. ⇒ Đọc trang {}.
-Parts of this lesson ⇒ Các phần của bài học
-Next steps ⇒ Bước tiếp theo
-document read ⇒ đã đọc tài liệu
-Read the document, then practise ⇒ Đọc tài liệu rồi luyện tập
-Open the document ⇒ Mở tài liệu
-Answer the check questions in the lesson first. ⇒ Hãy trả lời các câu hỏi trong bài trước.
-Start practice ⇒ Bắt đầu luyện tập
-In Practice, “Review the PDF” opens the document again and keeps your answers. ⇒ Trong phần Luyện tập, nút “Xem lại PDF” mở lại tài liệu và vẫn giữ câu trả lời của bạn.
 Yes! ⇒ Đúng rồi!
 See “{t}” in a sentence ⇒ Xem “{}” trong câu
-Go to section ⇒ Đến phần
-PDF pages {}–{} ⇒ Trang PDF {}–{}
 Check questions {}/{} ⇒ Câu hỏi trong bài {}/{}
-Read the PDF ⇒ Đọc PDF
-In this lesson you will learn to ⇒ Trong bài này bạn sẽ học cách
-Watch the video lesson ⇒ Xem video bài học
 Lesson {} finished. What next? You choose the order. ⇒ Đã học xong bài {}. Làm gì tiếp? Bạn chọn thứ tự.
 You finished this lesson before it had these check questions. Try them if you like: the lesson stays finished. ⇒ Bạn đã học xong bài này trước khi có các câu hỏi này. Làm thử nếu bạn muốn: bài vẫn tính là xong.
 You finished this lesson before it had this check question. Try it if you like: the lesson stays finished. ⇒ Bạn đã học xong bài này trước khi có câu hỏi này. Làm thử nếu bạn muốn: bài vẫn tính là xong.
-Read the lesson notes ⇒ Đọc bài học
-The whole unit, on screen – opens at this lesson ⇒ Cả unit trên màn hình, mở đúng ở bài này
 The {} required questions unlock the next lesson · {} in 4 levels ⇒ {} câu bắt buộc mở bài tiếp theo · {} câu ở 4 mức
 The Core questions unlock the next lesson ⇒ Làm xong câu cơ bản là mở bài tiếp theo
-You have answered every check question. ⇒ Bạn đã trả lời hết các câu hỏi trong bài.
-Lesson finished – well done! ⇒ Đã học xong bài, giỏi lắm!
-I have finished this lesson ⇒ Tôi đã học xong bài này
 done ⇒ xong
 Extra film: ⇒ Video thêm:
-You used the word “{t}”. Good. ⇒ Bạn đã dùng từ “{}”. Tốt lắm.
-Try a longer answer next time. ⇒ Lần sau thử trả lời dài hơn nhé.
 Words to try next time: ⇒ Từ nên thử dùng lần sau:
 You have not finished the virtual lab yet. ⇒ Bạn chưa làm xong thí nghiệm ảo.
 Finish the experiment to complete this topic. ⇒ Làm xong thí nghiệm để hoàn thành chủ đề này.
-One step ⇒ Một bước
-Multi-step ⇒ Nhiều bước
-Open problem ⇒ Câu hỏi mở
-More practice ⇒ Luyện thêm
 Try {t} ⇒ Thử {}
-Done {}/{} reading tasks ⇒ Đã làm {}/{} bài đọc
 Experiment room · do the virtual lab, then try it at home ⇒ Phòng thí nghiệm · làm thí nghiệm ảo, rồi thử ở nhà
 Finish the virtual lab to complete this topic. ⇒ Làm xong thí nghiệm ảo để hoàn thành chủ đề này.
 The experiments for {} are locked ⇒ Thí nghiệm của bài {} đang khoá
 Work like a scientist: predict, change one thing, measure, record and conclude. Do the virtual lab here, then try the real experiment at home with an adult. ⇒ Làm như một nhà khoa học: dự đoán, thay đổi một yếu tố, đo, ghi lại và kết luận. Làm thí nghiệm ảo ở đây, rồi làm thí nghiệm thật ở nhà cùng người lớn.
-Lesson {} · Grammar ⇒ Bài {} · Ngữ pháp
-Grammar · Lesson {} ⇒ Ngữ pháp · Bài {}
 The video for this lesson is being made. Read the rule and try the questions. ⇒ Video của bài này đang được làm. Bạn đọc quy tắc và làm thử các câu hỏi nhé.
 Continue practice · {}/{} ⇒ Luyện tiếp · {}/{}
-Review the notes ⇒ Xem lại bài đọc
 You have finished the Core questions for section {}. ⇒ Bạn đã làm xong câu cơ bản của phần {}.
 Section {} is now unlocked. ⇒ Phần {} đã mở.
 The Unit Test opens once every section is done. ⇒ Bài kiểm tra Unit mở khi bạn làm xong mọi phần.
 Practice and * Advanced questions stay open and are optional. ⇒ Câu luyện thêm và câu * Nâng cao vẫn mở, làm hay không tuỳ bạn.
 Go to section {} ⇒ Đến phần {}
-Worked solution ⇒ Lời giải
 Video solution ⇒ Lời giải bằng video
 The worked solution appears once you have finished this question. Stuck? Press “Check answer” for a step-by-step hint. ⇒ Lời giải hiện ra khi bạn làm xong câu này. Chưa làm được? Bấm “Kiểm tra đáp án” để xem gợi ý từng bước.
 Lesson {}: {t} ⇒ Bài {}: {}
@@ -144,19 +94,15 @@ Opened by {t} on {t}. For self-marking only. ⇒ Mở bởi {} lúc {}. Chỉ d�
 End of answers ⇒ Hết đáp án
 Worked solutions ⇒ Lời giải
 Mark points ({} needed): ⇒ Ý chấm điểm (cần {} ý):
-Also accept: ⇒ Cũng được chấp nhận:
 Common mistakes: ⇒ Lỗi hay gặp:
 Worksheet {} is locked ⇒ Phiếu {} đang khoá
 This browser blocked printing. ⇒ Trình duyệt đã chặn việc in.
-Worksheet {} ⇒ Phiếu bài tập {}
-Full worksheet ⇒ Cả phiếu
 Mark your printed worksheet with a different coloured pen, then read the reasons for anything you got wrong. ⇒ Chấm phiếu đã in bằng bút màu khác, rồi đọc lý do ở những câu bạn làm sai.
 Print / save as PDF ⇒ In hoặc lưu PDF
 Hide answers ⇒ Ẩn đáp án
 Get the answers? ⇒ Xem đáp án?
 Answers are for checking your own work. Finish the worksheet first – looking at the answers before you try will not help you learn. ⇒ Đáp án để bạn tự chấm bài. Hãy làm xong phiếu trước; xem đáp án khi chưa thử thì không học được gì.
 I have finished – show the answers ⇒ Tôi làm xong rồi, cho xem đáp án
-No questions here. ⇒ Ở đây chưa có câu hỏi.
 Revise topic {t} ⇒ Ôn chủ đề {}
 Preview of the Cambridge {t} certificate ⇒ Xem trước chứng chỉ Cambridge {}
 Certificate for {t}, code {t} ⇒ Chứng chỉ của {}, mã {}
@@ -166,17 +112,10 @@ Curriculum strands ⇒ Các mạch kiến thức
 Checkpoint: the test at the end of Stage 9 ⇒ Checkpoint: bài thi cuối Stage 9
 Thank you – we will tell you when it opens. ⇒ Cảm ơn bạn. Camday sẽ báo khi khoá mở.
 Tell me when it opens ⇒ Báo tôi khi khoá mở
-Lessons 1.1 and 3.1 are open: the film and its practice. A free account opens the whole of Units 1 and 3, a plan opens every unit. ⇒ Bài 1.1 và 3.1 đang mở: video và phần luyện tập. Tài khoản miễn phí mở trọn Unit 1 và 3, gói học mở mọi unit.
+The whole of Unit 3 is open. A free account opens the whole of Units 1 and 3, a plan opens every unit. ⇒ Trọn Unit 3 đang mở. Tài khoản miễn phí mở trọn Unit 1 và 3, gói học mở mọi unit.
 Units 1 and 3 are open ⇒ Unit 1 và 3 đang mở
 # the island map
-Music on ⇒ Bật nhạc
-Brilliant, explorer! You won {} new star. {t} ⇒ Tuyệt vời! Bạn vừa có thêm {} sao.
-Brilliant, explorer! You won {} new stars. {t} ⇒ Tuyệt vời! Bạn vừa có thêm {} sao.
 You explored every {t}. Go and open the treasure! ⇒ Bạn đã khám phá hết. Đi mở kho báu thôi!
-In this lesson ⇒ Trong bài này
-Words to learn ⇒ Từ cần học
-Revisit ⇒ Ghé lại
-Continue exploring ⇒ Khám phá tiếp
 Let's hike ⇒ Đi thôi
 Let's dive ⇒ Đi thôi
 Let's climb ⇒ Đi thôi
@@ -189,39 +128,14 @@ Let's start climbing! ⇒ Đi thôi
 Let's set sail! ⇒ Đi thôi
 Let's blast off! ⇒ Đi thôi
 Let's zoom away! ⇒ Đi thôi
-Start Unit {} ⇒ Bắt đầu Unit {}
-See the Unit Tests ⇒ Xem các bài kiểm tra Unit
-Start the Unit {} expedition ⇒ Bắt đầu chặng Unit {}
 Unit Tests still to pass ({} of {}): ⇒ Bài kiểm tra Unit còn phải đạt ({}/{}):
-Every Unit Test is passed! ⇒ Đã đạt mọi bài kiểm tra Unit!
-Earned! ⇒ Đã nhận!
-Stage {} badges ⇒ Huy hiệu Stage {}
-One badge for each subject of Stage {}. Pass every Unit Test of a subject to win its badge. ⇒ Mỗi môn của Stage {} có một huy hiệu. Đạt mọi bài kiểm tra Unit của môn nào thì nhận huy hiệu môn đó.
 Treasure found · {t} ⇒ Đã tìm thấy kho báu · {}
-My certificate ⇒ Chứng chỉ của tôi
-My treasures ⇒ Kho báu của tôi
-Every {t} you explore adds the rule you discovered. Read them before a Unit Test! ⇒ Mỗi nơi bạn khám phá thêm một quy tắc vào đây. Đọc lại trước bài kiểm tra Unit nhé!
-Win all 3 stars and write your rule here. ⇒ Đạt đủ 3 sao rồi viết quy tắc của bạn vào đây.
-Explore this {t} to find the rule. ⇒ Khám phá nơi này để tìm ra quy tắc.
-Explorer's notebook · {} of {} rules ⇒ Sổ tay thám hiểm · {}/{} quy tắc
-Win all 3 stars on {t} to bring its specimen home. ⇒ Đạt đủ 3 sao ở {} để mang mẫu vật về.
-Specimen cabinet · {} of {} ⇒ Tủ mẫu vật · {}/{}
-Five-minute experiments with things at home. Tick the ones you have tried. ⇒ Thí nghiệm năm phút với đồ có ở nhà. Đánh dấu những thí nghiệm bạn đã làm.
 Home scientist! Great experimenting. ⇒ Nhà khoa học tại nhà! Làm thí nghiệm giỏi lắm.
-Voice off ⇒ Tắt tiếng đọc
 The story of ⇒ Câu chuyện về
-Next › ⇒ Tiếp ›
 You went through every group and finished the Unit {} expedition. {t} treasure is yours! ⇒ Bạn đã đi hết chặng Unit {}. Kho báu thuộc về bạn!
-The treasure is waiting at the end of the journey. Pass every Unit Test (all {} expeditions) to open the chest and earn your certificate. ⇒ Kho báu đang đợi ở cuối hành trình. Đạt mọi bài kiểm tra Unit (đủ {} chặng) để mở rương và nhận chứng chỉ.
-Unit {} expedition ⇒ Chặng Unit {}
 Done – {}% ⇒ Đã xong: {}%
 {t}'s treasure ⇒ Kho báu của {}
 Cambridge {t} units ⇒ Các unit của Cambridge {}
-Island library ⇒ Thư viện của đảo
-Your mission waits here while you look. ⇒ Nhiệm vụ vẫn đợi bạn ở đây.
-Lesson document ⇒ Tài liệu bài học
-Try it at home ⇒ Thử làm ở nhà
-We did it! ⇒ Làm được rồi!
 # plans and paying
 Open Units 1 and 3 free ⇒ Mở Unit 1 và 3 miễn phí
 Pay {t} ⇒ Thanh toán {}
@@ -234,23 +148,14 @@ Account created – your guest progress is saved! ⇒ Đã tạo tài khoản, t
 Account created! ⇒ Đã tạo tài khoản!
 Units 1 and 3 are open, with everything in them. ⇒ Unit 1 và 3 đang mở, đủ mọi phần.
 # question bank, tester tools
-Any difficulty ⇒ Mọi mức độ
-Any type ⇒ Mọi dạng
 Multiple choice ⇒ Trắc nghiệm
 Diagrams & data ⇒ Hình và số liệu
 Other (match, order…) ⇒ Dạng khác (ghép, sắp xếp…)
 Right first try ⇒ Đúng ngay lần đầu
-Right 1st try ⇒ Đúng lần đầu
-All objectives ⇒ Mọi mục tiêu
-Bookmark ⇒ Đánh dấu
-Required for the lesson ⇒ Bắt buộc của bài học
 Question Bank · {} chosen question ⇒ Ngân hàng câu hỏi · {} câu đã chọn
 Question Bank · {} chosen questions ⇒ Ngân hàng câu hỏi · {} câu đã chọn
 Remove the {t} filter ⇒ Bỏ bộ lọc {}
 Search: “{t}” ⇒ Tìm: “{}”
-No questions match these filters ⇒ Không có câu nào khớp với bộ lọc
-Remove a filter or clear them all to see more. ⇒ Bỏ bớt bộ lọc hoặc xoá hết để xem thêm.
-Clear all filters ⇒ Xoá hết bộ lọc
 Done – ⇒ Xong:
 PREVIEW ONLY ⇒ CHỈ CÓ Ở BẢN XEM THỬ
 Tester tools ⇒ Công cụ thử nghiệm
@@ -287,14 +192,10 @@ You left the exam room {} times, so your paper has been handed in automatically.
 Left the exam room {} time. ⇒ Đã rời phòng thi {} lần.
 Left the exam room {} times. ⇒ Đã rời phòng thi {} lần.
 Left the exam room {} times – the paper was handed in automatically. ⇒ Đã rời phòng thi {} lần, bài được tự động nộp.
-Submit your paper? ⇒ Nộp bài?
-Submit ⇒ Nộp bài
 You still have {} flagged question, with {t} left. Submit now? ⇒ Còn {} câu đã đánh dấu và còn {}. Nộp bài luôn?
 You still have {} flagged questions, with {t} left. Submit now? ⇒ Còn {} câu đã đánh dấu và còn {}. Nộp bài luôn?
 You still have {} flagged question and {} unanswered, with {t} left. Submit now? ⇒ Còn {} câu đã đánh dấu, {} câu chưa trả lời và còn {}. Nộp bài luôn?
 You still have {} flagged questions and {} unanswered, with {t} left. Submit now? ⇒ Còn {} câu đã đánh dấu, {} câu chưa trả lời và còn {}. Nộp bài luôn?
-You have {} unanswered question(s) and {t} left. Submit now? ⇒ Còn {} câu chưa trả lời và còn {}. Nộp bài luôn?
-After you submit you will see your score and the solutions. ⇒ Nộp xong bạn sẽ thấy điểm và lời giải.
 This paper is already running – carry on where you stopped. The clock has not stopped. ⇒ Đề này đang làm dở. Bạn làm tiếp từ chỗ đã dừng; đồng hồ vẫn chạy.
 The Unit Test opens when you have {t} and finished all {} {t} questions in this unit. ⇒ Bài kiểm tra Unit mở khi bạn học xong mọi bài và làm xong {1} câu cần làm của unit này.
 Every Unit Test is timed ({} minutes, pass above 70%). ⇒ Mọi bài kiểm tra Unit đều tính giờ ({} phút, đạt trên 70%).
@@ -328,14 +229,12 @@ Checkpoint · {t} Stage {} ⇒ Checkpoint · {} Stage {}
 Sign up free to ⇒ Đăng ký miễn phí để
 The answer as a drawing ⇒ Đáp án bằng hình vẽ
 Read it to me ⇒ Đọc cho tôi nghe
-Periodic Table, elements 1 to 118 ⇒ Bảng tuần hoàn, nguyên tố 1 đến 118
 fraction / decimal ⇒ phân số / số thập phân
 degrees ⇒ độ
 Make the calculator small ⇒ Thu nhỏ máy tính
 Close the calculator ⇒ Đóng máy tính
 Written paragraph: checked against the mark scheme, a teacher marks it if needed. ⇒ Đoạn văn: đối chiếu với thang điểm, giáo viên chấm khi cần.
 Marked by a Camday marker. ⇒ Giáo viên Camday chấm câu này.
-“{t}” saved to My words ⇒ Đã lưu “{}” vào Từ của tôi
 The mark scheme is not open yet ⇒ Thang điểm chưa mở
 The mark scheme opens after you have sat this paper once. Sit it first, then download the mark scheme. ⇒ Thang điểm mở sau khi bạn làm đề này một lần. Làm đề trước, rồi tải thang điểm.
 This is a listening paper ⇒ Đây là đề nghe
@@ -348,15 +247,12 @@ Download paper (PDF) ⇒ Tải đề (PDF)
 Choose "Save as PDF" in the print window. ⇒ Trong cửa sổ in, chọn "Lưu dưới dạng PDF".
 This writing is not about the task, so it gets no marks. Read the task again: what must you write about? ⇒ Bài viết không đúng yêu cầu nên không có điểm. Đọc lại đề: bạn phải viết về điều gì?
 One mark for each point ⇒ Mỗi ý một điểm
-A model answer ⇒ Bài mẫu
-Listen again and read the words. ⇒ Nghe lại và đọc lời thoại.
 Word games for section {} are locked ⇒ Trò chơi từ vựng của phần {} đang khoá
 Certificate of participation ⇒ Chứng nhận tham gia
 Questions 1–4 are worth 5 marks and 5–12 are worth 10 marks. ⇒ Câu 1–4 mỗi câu 5 điểm, câu 5–12 mỗi câu 10 điểm.
 Questions 1–15 are worth 5 marks and 16–25 are worth 6 marks. ⇒ Câu 1–15 mỗi câu 5 điểm, câu 16–25 mỗi câu 6 điểm.
 Timed paper running ⇒ Đang làm đề tính giờ
 Results & solutions ⇒ Kết quả và lời giải
-Practise again ⇒ Luyện lại
 Carry on practising ⇒ Luyện tiếp
 Back to the paper ⇒ Quay lại đề
 You have practised this paper ⇒ Bạn đã luyện đề này
@@ -369,8 +265,6 @@ Time taken: {} min {} s ⇒ Thời gian làm bài: {} phút {} giây
 Time taken: {} min {} s (after the time limit) ⇒ Thời gian làm bài: {} phút {} giây (quá giờ)
 Paper {} · practice ⇒ Đề {} · luyện tập
 Warm-up ⇒ Khởi động
-Right! ⇒ Đúng!
-Answer the question first. ⇒ Hãy trả lời câu hỏi trước.
 You have sat this paper; practice here does not change your award. ⇒ Bạn đã làm đề này; luyện ở đây không đổi giải của bạn.
 Your first answer to each question is the one that counts. Rough paper helps! ⇒ Câu trả lời đầu tiên của mỗi câu là câu được tính. Nên có giấy nháp!
 A written answer is waiting for a Camday marker. ⇒ Có câu tự luận đang đợi giáo viên Camday chấm.
@@ -386,20 +280,10 @@ Finish the journey ⇒ Kết thúc hành trình
 On my own = right first time with no hint · After help = right after a hint or a second try · Practise again = not right yet. ⇒ Tự làm = đúng ngay lần đầu, không cần gợi ý · Sau khi được giúp = đúng sau gợi ý hoặc ở lần thử thứ hai · Luyện lại = chưa đúng.
 Rewatch lesson {}: {t} ⇒ Xem lại bài {}: {}
 # concept map, words, leaderboard, settings, help
-Concept map coming soon. ⇒ Sơ đồ khái niệm sắp có.
 Words you found tricky in Unit {} ⇒ Những từ bạn thấy khó ở Unit {}
-Save them so you can practise them again. ⇒ Lưu lại để luyện thêm.
-No words here yet. ⇒ Chưa có từ nào ở đây.
 Your word book is empty. Tap ☆ Save on a word in a lesson, or add your own word below. ⇒ Sổ từ đang trống. Chạm ☆ Lưu ở một từ trong bài, hoặc tự thêm từ bên dưới.
-My own words ⇒ Từ tôi tự thêm
-My note… ⇒ Ghi chú của tôi…
 My note for ⇒ Ghi chú cho
-Lesson {} with check questions ⇒ Bài {} kèm câu hỏi
-All questions for {} ⇒ Mọi câu hỏi của bài {}
-Full lesson {} with pause questions ⇒ Cả bài {} kèm câu hỏi giữa chừng
 Questions for this topic open after: ⇒ Câu hỏi của chủ đề này mở sau khi học:
-Try {} question on this idea ⇒ Làm thử {} câu về ý này
-Try {} questions on this idea ⇒ Làm thử {} câu về ý này
 Only you can see this ⇒ Chỉ mình bạn thấy
 Ranking score = (Σ first-pass % of each unit) ÷ number of units ⇒ Điểm xếp hạng = tổng % lần đạt đầu tiên của các unit ÷ số unit
 You are hidden. ⇒ Tên bạn đang ẩn.
@@ -420,13 +304,9 @@ Remember to finish the {} experiment ⇒ Nhớ làm xong thí nghiệm {}
 Position ⇒ Vị trí
 Label for position ⇒ Nhãn cho vị trí
 Working, line {} ⇒ Cách làm, dòng {}
-This step is right ⇒ Bước này đúng
 Gap ⇒ Chỗ trống
 Write your answer in English (full sentences, use because / so). ⇒ Viết câu trả lời bằng tiếng Anh (câu đầy đủ, dùng because / so).
-Write in English ⇒ Viết bằng tiếng Anh
 Writing frame: ⇒ Khung gợi ý viết:
-Show a writing frame ⇒ Hiện khung gợi ý viết
-Hide the writing frame ⇒ Ẩn khung gợi ý viết
 Eyepiece ×{} · Objective ×{} → Total magnification ×{} ⇒ Thị kính ×{} · Vật kính ×{} → Độ phóng đại ×{}
 More cells across the field of view ⇒ Thấy nhiều tế bào hơn trong thị trường
 Fewer cells across the field of view ⇒ Thấy ít tế bào hơn trong thị trường
@@ -443,47 +323,20 @@ You have no wrong typed answers left in this unit – great! Think of a mistake 
 Earlier you wrote: ⇒ Trước đó bạn viết:
 Fix it first: ⇒ Sửa câu này trước:
 Source: ⇒ Nguồn:
-Read the text again ⇒ Đọc lại bài
 Not all correct yet ({t}) ⇒ Chưa đúng hết ({})
 Listen · 🎤 Repeat ⇒ Nghe và đọc lại
 Finished: you understood {} of {} parts ⇒ Xong: bạn hiểu {}/{} phần
 You recorded yourself in {} of {} parts. ⇒ Bạn đã ghi âm {}/{} phần.
-I said it ⇒ Tôi đã đọc
 I said it aloud ⇒ Tôi đã đọc to
-Record again ⇒ Ghi âm lại
 No microphone allowed – that is fine: say the words aloud, then tap “I said it aloud”. ⇒ Micro chưa được phép, không sao cả: bạn đọc to rồi chạm “Tôi đã đọc to”.
-Record yourself ⇒ Ghi âm giọng bạn
 No microphone on this device – say the words aloud, then tap “I said it aloud”. ⇒ Máy này không có micro. Bạn đọc to rồi chạm “Tôi đã đọc to”.
 Listen first. ⇒ Nghe trước đã.
-The answer: ⇒ Đáp án:
-Not quite – one more try. ⇒ Chưa đúng, thử lại một lần nữa nhé.
-Listen again and look at the words. ⇒ Nghe lại và nhìn lời thoại.
-You chose the right reason: ⇒ Bạn chọn đúng lý do:
-The reason you chose was not right: ⇒ Lý do bạn chọn chưa đúng:
 Mark scheme (1 mark per point): ⇒ Thang điểm (mỗi ý 1 điểm):
-Your working ⇒ Cách làm của bạn
 # words and first experiments
-Tap and say the word ⇒ Chạm và đọc từ
-Tap, then say the word ⇒ Chạm rồi đọc từ
-Your browser listens to check your word. Camday does not record or keep your voice. ⇒ Trình duyệt nghe để kiểm tra từ bạn đọc. Camday không ghi âm và không lưu giọng của bạn.
-Perfect! You said it clearly. ⇒ Tuyệt vời! Bạn đọc rất rõ.
-Well done – you said it! ⇒ Giỏi lắm, bạn đọc được rồi!
-I heard “{t}”. Let's listen together. ⇒ Mình nghe thành “{}”. Cùng nghe lại nhé.
-Let's listen together. ⇒ Cùng nghe lại nhé.
 Listen slowly to “{t}”, then tap the microphone and say it again. ⇒ Nghe chậm “{}”, rồi chạm micro và đọc lại.
-I heard “{t}”. ⇒ Mình nghe thành “{}”.
 Listen again, then say “{t}”. ⇒ Nghe lại rồi đọc “{}”.
-Type the word you hear ⇒ Gõ từ bạn nghe được
-Listen to the word, then type it. ⇒ Nghe từ rồi gõ lại.
-You said this word. ⇒ Bạn đã đọc được từ này.
 You listened to this word with the teacher. Try saying it again any time. ⇒ Bạn đã nghe từ này cùng cô giáo. Lúc nào cũng có thể đọc lại.
-Listening… say the word ⇒ Đang nghe… bạn đọc từ đi
-I didn't hear anything. Tap the microphone and say the word clearly. ⇒ Mình chưa nghe thấy gì. Chạm micro và đọc từ thật rõ nhé.
-I didn't catch that. Tap the microphone and try again. ⇒ Mình chưa nghe rõ. Chạm micro và thử lại nhé.
 Speech checking could not start. ⇒ Chưa bật được phần kiểm tra phát âm.
-Words for {} ⇒ Từ vựng bài {}
-Tap a card to hear the word. Tap ☆ Save to keep a word in My word book. ⇒ Chạm thẻ để nghe từ. Chạm ☆ Lưu để giữ từ trong Sổ từ của tôi.
-Choose an activity ⇒ Chọn một hoạt động
 Beats in {} s ⇒ Số nhịp trong {} giây
 Pulse rate (beats per minute) ⇒ Nhịp tim (nhịp mỗi phút)
 Bar chart of your results ⇒ Biểu đồ cột kết quả của bạn
@@ -520,25 +373,10 @@ Experiment complete – well done, scientist! ⇒ Xong thí nghiệm. Giỏi l�
 Virtual lab complete. ⇒ Đã xong thí nghiệm ảo.
 Now try the experiment at home. ⇒ Giờ thử làm thí nghiệm ở nhà nhé.
 What did you find out? ⇒ Bạn đã tìm ra điều gì?
-You will need ⇒ Bạn cần có
-Stay safe ⇒ Giữ an toàn
-What to do ⇒ Cách làm
-Record your results ⇒ Ghi kết quả
 Results recorded. Now answer the questions about your experiment. ⇒ Đã ghi kết quả. Giờ trả lời các câu hỏi về thí nghiệm.
 Home experiment complete! ⇒ Đã xong thí nghiệm ở nhà!
-“{t}” removed ⇒ Đã xoá “{}”
 Picture ⇒ Hình
-Write a word first. ⇒ Hãy viết một từ trước.
-You got {} out of {}! ⇒ Bạn đúng {}/{}!
-Amazing! You know all these words. ⇒ Tuyệt vời! Bạn thuộc hết các từ này.
-Practise again to remember them even better. ⇒ Luyện lại để nhớ lâu hơn nhé.
-Back to my words ⇒ Quay lại từ của tôi
-Which word means: “{t}”? ⇒ Từ nào có nghĩa: “{}”?
-Find the word “{t}”. ⇒ Tìm từ “{}”.
-Listen. Which word do you hear? ⇒ Nghe nhé. Bạn nghe thấy từ nào?
-Clue: ⇒ Gợi ý:
 Music on or off ⇒ Bật hoặc tắt nhạc
-Close the video ⇒ Đóng video
 Section {} lesson – {t} ⇒ Bài học phần {}: {}
 Section {} video – {t} ⇒ Video phần {}: {}
 Section {} lesson ({} check question(s) left) ⇒ Bài học phần {} (còn {} câu hỏi)
@@ -560,7 +398,6 @@ Brilliant work, scientist! ⇒ Làm tốt lắm, nhà khoa học!
 You did it – what a scientist! ⇒ Làm được rồi, đúng là nhà khoa học!
 Fantastic experimenting! ⇒ Thí nghiệm tuyệt vời!
 Super job in the lab! ⇒ Làm thí nghiệm giỏi lắm!
-Experiment complete ⇒ Đã xong thí nghiệm
 You reached every goal and passed the experiment. You are ready for the Unit Test – go and show what you know! ⇒ Bạn đã đạt mọi mục tiêu của thí nghiệm. Bạn sẵn sàng làm bài kiểm tra Unit rồi, cố lên nhé!
 Let me show you. ⇒ Để mình chỉ cho nhé.
 Goal reached: ⇒ Đã đạt mục tiêu:
@@ -588,7 +425,6 @@ Look carefully at where the red bar stops on the scale. ⇒ Nhìn kỹ xem vạc
 Recorded. Test the next one. ⇒ Đã ghi. Thử cái tiếp theo nhé.
 Your results: {t} ⇒ Kết quả của bạn: {}
 You predicted: {t} ⇒ Bạn đã dự đoán: {}
-Question {} of {}: {t} ⇒ Câu {}/{}: {}
 Look at your results again. ⇒ Xem lại kết quả của bạn nhé.
 Right! Next question. ⇒ Đúng! Câu tiếp theo.
 Tap the answer you think is right. ⇒ Chạm vào đáp án bạn cho là đúng.
@@ -645,14 +481,10 @@ It ended on {t}. Students cannot open their courses until it is renewed. Contact
 """)
 add("""
 # the front page of a paper, tags, tiles
-Normal ⇒ Thường
-Grammar ⇒ Ngữ pháp
 Many questions ask you to work something out from the information you are given. ⇒ Nhiều câu yêu cầu bạn suy luận từ thông tin cho sẵn.
 Write your answer to each question in the space provided. ⇒ Viết câu trả lời vào chỗ trống của từng câu.
 The number of marks for each part is shown in brackets [ ]. ⇒ Số điểm của từng phần ghi trong ngoặc vuông [ ].
 Pass to complete Unit {} and earn +100 XP. Chosen and typed answers are marked the moment you hand the paper in; written answers are checked against the mark scheme, and a teacher marks them if needed. ⇒ Đạt bài này để hoàn thành Unit {} và nhận +100 XP. Câu chọn và câu gõ được chấm ngay khi nộp bài; câu tự luận được đối chiếu với thang điểm và giáo viên chấm khi cần.
-Choose question {t} ⇒ Chọn câu {}
-Bookmark question {t} ⇒ Đánh dấu câu {}
 """)
 add("""
 Show your working: the mark scheme gives the method, then the answer. ⇒ Trình bày cách làm: thang điểm chấm cách làm trước, rồi đến đáp án.
@@ -720,33 +552,12 @@ add("""
 add("""
 {} of {} finished ⇒ {}/{} đã xong
 {}% right first time ⇒ đúng ngay lần đầu {}%
-{} parts ⇒ {} phần
 {} check question ⇒ {} câu hỏi trong bài
-{} check questions ⇒ {} câu hỏi trong bài
 {} check question left in this lesson. ⇒ Còn {} câu hỏi trong bài này.
 {} check questions left in this lesson. ⇒ Còn {} câu hỏi trong bài này.
-Watch the grammar video ⇒ Xem video ngữ pháp
 Extra film: {t} ⇒ Video thêm: {}
 Card {} ⇒ Thẻ {}
 Hole {} ⇒ Hố {}
 """)
 add("""
-with Astro ⇒ cùng Astro
-with Bao ⇒ cùng Bao
-with Captain Pearl ⇒ cùng Captain Pearl
-with Captain Shelly ⇒ cùng Captain Shelly
-with Clawdia ⇒ cùng Clawdia
-with Comet ⇒ cùng Comet
-with Hop ⇒ cùng Hop
-with Kiko ⇒ cùng Kiko
-with Mango ⇒ cùng Mango
-with Pip ⇒ cùng Pip
-with Polly ⇒ cùng Polly
-with Puddle ⇒ cùng Puddle
-with Ranger Hoot ⇒ cùng Ranger Hoot
-with Spike ⇒ cùng Spike
-with Turbo ⇒ cùng Turbo
-with Waddles ⇒ cùng Waddles
-with Wally ⇒ cùng Wally
-with Zib ⇒ cùng Zib
 """)

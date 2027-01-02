@@ -28,9 +28,14 @@ test('the server lists the units that the courses have, with their names', () =>
   assert.deepEqual(Object.keys(have).filter(u => !(u in want)), [], 'units that no course has');
   assert.deepEqual(Object.entries(have).filter(([u, t]) => same(t) !== same(want[u])).map(([u, t]) => `${u}: "${t}" is "${want[u]}"`), [], 'names');
 });
+// "Your course" said 150 % after the nine units of an English course and 200 % after the sixteen of Mathematics 1: the numbers in the page were older than the courses (PROGRESS-150-01, 1 Jan 2027)
+test('the progress of a course is counted from the units that it has', () => {
+  const [, n, rule] = fs.readFileSync(path.join(ROOT, 'web/app.js'), 'utf8').match(/const STAGE_N = (\{[^}]*\}), unitsOf = g => ([^;]+);/), unitsOf = new Function('STAGE_N', 'g', `return ${rule}`).bind(null, new Function(`return ${n}`)());
+  for (const g of ALL) assert.equal(unitsOf(g), load(`stage${g}.json`).units.length, `course ${g}`);
+});
 test('numbers that stand as words in the page and in its translations', () => {
   const page = fs.readFileSync(path.join(ROOT, 'web/home.js'), 'utf8'), src = fs.readFileSync(path.join(ROOT, 'web/games.js'), 'utf8'), at = src.indexOf('const GAMES = ['), games = src.slice(at, src.indexOf('];', at)).match(/\bid: '/g).length;
-  assert.equal(games, 5, 'web/home.js says "Five games": change the word there and in tools/i18n/app_home.py'); assert.equal((page.match(/\bFive games\b/g) || []).length, 2);
+  assert.equal(games, 5, 'web/home.js says "Five games": change the word there and in tools/i18n/app_home.py'); assert.equal((page.match(/\bFive games\b/g) || []).length, 1);
   // every other number of the page is read from stats.json, so it cannot grow old in a sentence
   assert.deepEqual([...page.matchAll(/'[^'\n]*\b(\d[\d,]*) (courses|lessons|films|questions|Unit Tests|papers|experiments|models|words|games)\b[^'\n]*'/g)].map(m => m[0]), []);
 });

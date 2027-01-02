@@ -57,3 +57,4 @@ with sync_playwright() as p:
     ok(not errs, 'P10 No page errors ' + ' | '.join(errs[:3]))
     b.close()
 print(f"{sum(l.startswith('PASS') for l in LOG)}/{len(LOG)} passed")
+raise SystemExit(any(l.startswith('FAIL') for l in LOG))

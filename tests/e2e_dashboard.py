@@ -9,7 +9,7 @@ LOOK = """() => { const T = document.querySelector('.trail'), R = T.getBoundingC
   const hit = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
   return { stops: S.length, lessons: Core.C.sections.length, rows: document.querySelectorAll('.drow').length, stamps: document.querySelectorAll('.stamps li').length, units: Core.INDEX.units.filter(u => u.ready).length,
     wide: document.documentElement.scrollWidth - innerWidth, out: box.filter(b => b.left < R.left - 1 || b.right > R.right + 1 || b.bottom > R.bottom + 1).length, hits: box.filter((a, i) => box.some((b, j) => j > i && hit(a, b))).length,
-    here: T.querySelectorAll('.tr-stop.here').length, pics: S.filter(s => s.querySelector('.tr-pic').childElementCount).length, small: Math.min(...S.map(s => { const r = s.getBoundingClientRect(); return Math.min(r.width, r.height); })) }; }"""
+    here: T.querySelectorAll('.tr-stop.here').length, pics: S.filter(s => s.querySelector('.tr-pic').childElementCount).length, small: Math.min(...S.map(s => { const r = s.getBoundingClientRect(); return +Math.min(r.width, r.height).toFixed(2); })) }; }"""
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); errs = []
     for stage, unit in ((4, 3), (5, 1), (16, 3), (22, 2), (8, 3), (19, 2), (28, 2)):

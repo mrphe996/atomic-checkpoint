@@ -2,10 +2,10 @@
 // POST /functions/v1/media { f: "sc7/3-1-2.mp4" | "books/c7u03.pdf" | "books/c7u03/p0005.webp" | "read/m7u03.pdf" | "xp/s7u05-guide.mp4" },
 // with the learner's login token when signed in (either Camday project: production or staging). Answers { url } signed for 4 hours, or 401/403.
 // Who may watch what (the same rules as the app; open.js names the films, a file name alone does not say which lesson plays it):
-//   everybody            videos: lesson x.1 of Unit 1 and Unit 3 (a visitor's lessons; the home page plays 3.1); documents: the Unit 1 experiment guide (home page)
+//   everybody            the whole of Unit 3 of every course, films and documents (the home page shows it), and the film of lesson 1.1; the Unit 1 experiment guide
 //   a learner who tries  all of Units 1 and 3 of the own Stage; a school's student has the subjects of the school only (mayTry, the same rule as the page and the Unit Test)
 //   the course itself    an active, unexpired enrolment of one of the account's learners, a tester, admin, marker or school staff (public.media_access)
-import { UNITS, GUEST, FREE, mayTry } from './open.js';
+import { UNITS, OPEN, GUEST, FREE, mayTry } from './open.js';
 const PATH = /^((sc|s|e)([1-9])g?\/b?\d{1,2}-\d{1,2})(?:-\d{1,2})?\.mp4$/;
 const STAGING = { url: 'https://condufamthngjudcdtgs.supabase.co', key: 'sb_publishable_4qi61SaPrMO_cDsEWcfOag_QJac0izy' };   // public key
 
@@ -19,7 +19,7 @@ export function parse(f) {
   const m = PATH.exec(f); if (!m) return null;
   return { stage: (m[2] === 's' ? 10 : m[2] === 'e' ? 20 : 0) + Number(m[3]), film: m[1] };
 }
-export const openToAll = v => (v.doc ? v.doc === 'xp' && v.unit === 1 : GUEST.includes(v.film));
+export const openToAll = v => (v.doc ? OPEN.includes(v.unit) || v.doc === 'xp' && v.unit === 1 : GUEST.includes(v.film));
 export const freePlan = v => (v.doc ? UNITS.includes(v.unit) : FREE.includes(v.film));
 
 // the project that issued the login token (its "iss"): production or staging only

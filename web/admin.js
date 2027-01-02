@@ -23,14 +23,18 @@
   const bar = v => el('span', { class: 'adpct', title: v + '%' }, el('i', {}, el('u', { style: `width:${v}%` })), el('b', {}, v + '%'));
   const placementLine = prog => { const p = (prog.find(x => x.unit === 'placement') || {}).placement; if (!p) return null;
     return el('p', { class: 'muted' }, `Placement quiz ${day(p.at)}: Stage ${p.quiz_stage || '?'} — `, Object.entries(p.results || {}).map(([k, r]) => `${subj(k)} ${r.pct}%${+k > 20 && !(p.v > 1) ? ' (older quiz, not used)' : (r.skills || []).some(x => x.off) ? ' (a skill was not checked)' : ''}`).join(' · ') || 'no answers', p.chose_stage ? ` · chose Stage ${p.chose_stage}` : ''); };
-  const A = { show: 60, tab: 'overview', userQ: '', userId: null, course: 19, unit: '', qFilter: '', pool: 'all', examCourse: 19, examUnit: '', examStatus: '' };
+  const A = { drafts: {}, show: 60, tab: 'overview', userQ: '', userId: null, course: 19, unit: '', qFilter: '', pool: 'all', examCourse: 19, examUnit: '', examStatus: '' };
 
   window.AtomicAdmin = function (H) {
-    const { modal, toast, errText, $main, render } = H;
+    const { modal, toast, errText, wrong, $main, render, stay } = H;
     const B = () => Backend.admin;
     const busy = async (fn, ok) => { try { const r = await fn(); if (ok) toast(ok); return r; } catch (e) { console.error(e); toast(errText(e)); throw e; } };
+    const once = f => async ev => { const b = ev.currentTarget; b.disabled = true; try { await f(); } catch (e) { } b.disabled = false; };   // busy() has told what went wrong; a second press sent the announcement twice
+    const oops = (e, again) => el('div', { class: 'banner adv', role: 'alert' }, errText(e), ' ', el('button', { class: 'btn small', type: 'button', onclick: () => again() }, 'Try again'));
+    // a search that is under way or has failed says so in the place of its list
+    const seek = (out, load) => async () => { out.replaceChildren(el('p', { class: 'muted', role: 'status' }, 'Loading…')); try { await load(); } catch (e) { console.error(e); out.replaceChildren(oops(e, seek(out, load))); } };
     const remarked = r => toast(`${r.attempts} attempt(s) checked, ${r.changed} changed` + (r.kept ? `. ${r.kept} mark(s) stayed, because the words of their question have changed. To give marks for a wrong key: put back the old words, save the right key, mark again, then save the new words.` : ''));
-    const table = (head, rows, cls) => el('div', { class: 'tablewrap' }, el('table', { class: 'grid admintable ' + (cls || '') }, el('tr', {}, ...head.map(h => el('th', {}, h))), ...rows));
+    const table = (head, rows, cls) => QE.wide(el('table', { class: 'grid admintable ' + (cls || '') }, el('tr', {}, ...head.map(h => el('th', {}, h))), ...rows));   // the first column stays in sight when the table slides; who1: it holds people, who2: the second one does (the first is a date), who0: none
     const tag = (t, kind) => el('span', { class: 'tag ' + (kind || '') }, t);
     const stat = (big, small, href) => el(href ? 'a' : 'div', { class: 'card adstat', href: href || null }, el('b', {}, String(big)), el('small', {}, small));
 
@@ -48,7 +52,7 @@
       const box = el('div', { class: 'adbody', id: 'adBody' }); m.append(box);
       box.append(el('p', { class: 'muted' }, 'Loading…'));
       try { const f = { overview, learners, users, content, exams, reports, schools: () => window.CamdaySchool.adminTab(B()), news, settings, errors, sounds, audit }[A.tab]; const kids = await f(); box.innerHTML = ''; box.append(...[].concat(kids).filter(x => x != null)); }
-      catch (e) { console.error(e); box.innerHTML = ''; box.append(el('div', { class: 'banner adv', role: 'alert' }, errText(e))); }
+      catch (e) { console.error(e); box.innerHTML = ''; box.append(oops(e, render)); }
     }
 
     /* ---------- overview ---------- */
@@ -82,35 +86,40 @@
     async function learners() {
       const q = el('input', { type: 'search', class: 'adsearch', placeholder: 'Search nickname or email', value: A.learnQ || '', id: 'adLearnQ' }); const out = el('div', {});
       const load = async () => {
-        A.learnQ = q.value.trim(); const rows = await B().learners(A.learnQ); out.innerHTML = '';
+        A.learnQ = q.value.trim(); const rows = await B().learners(A.learnQ); out.innerHTML = ''; if (!rows.length) { out.append(el('p', { class: 'muted' }, 'No learner matches this search.')); return; }
         const stats = await Promise.all(rows.map(l => Promise.all(l.enrolments.map(g => courseStats(g, l.progress, l.results)))));
         out.append(el('p', { class: 'muted' }, `${rows.length} learner(s) · practice and Unit Tests both at 70% open the next stage`),
           table(['Learner', 'Stage', 'Courses: practice · Unit Tests', 'Last active', 'Last device', 'To mark', ''], rows.map((l, i) => el('tr', {},
             el('td', {}, l.nickname + ' ', l.tester ? tag('tester', 'd-H') : null, el('br'), el('small', { class: 'muted' }, l.email || '')),
             el('td', {}, String(l.stage || '—')),
             el('td', {}, stats[i].length ? el('div', { class: 'adcourses' }, ...stats[i].map(c => el('div', {}, el('b', {}, short(c.g) + ' '), bar(c.practice), el('small', {}, ` ${c.qd}/${c.qs} questions · tests ${c.passed}/${c.units}`), c.ready ? tag('ready for next stage', 'd-M') : null))) : el('small', { class: 'muted' }, 'no course')),
-            el('td', {}, day(l.last_active_at)), el('td', { class: 'addevice' }, l.device ? [deviceName(l.device.agent), el('br'), el('small', { class: 'muted' }, day(l.device.at))] : '—'), el('td', {}, l.pending ? tag(String(l.pending), 'd-H') : '—'),
-            el('td', {}, el('button', { class: 'btn small', type: 'button', onclick: () => { A.tab = 'users'; A.userQ = l.email || ''; A.userId = l.account_id; render(); } }, 'Open')))), 'notex'));
+            el('td', { class: 'nowrap' }, day(l.last_active_at)), el('td', { class: 'addevice' }, l.device ? [deviceName(l.device.agent), el('br'), el('small', { class: 'muted' }, day(l.device.at))] : '—'), el('td', {}, l.pending ? tag(String(l.pending), 'd-H') : '—'),
+            el('td', {}, el('button', { class: 'btn small', type: 'button', onclick: () => { A.tab = 'users'; A.userQ = l.email || ''; A.userId = l.account_id; render(); } }, 'Open')))), 'notex who1'));
       };
-      q.addEventListener('keydown', e => { if (e.key === 'Enter') load(); });
+      const find = seek(out, load); q.addEventListener('keydown', e => { if (e.key === 'Enter') find(); });
       await load();
-      return [el('div', { class: 'btnrow' }, q, el('button', { class: 'btn small primary', type: 'button', onclick: load }, 'Search')), out];
+      return [el('div', { class: 'btnrow' }, q, el('button', { class: 'btn small primary', type: 'button', onclick: find }, 'Search')), out];
     }
 
     /* ---------- users ---------- */
     async function users() {
       const q = el('input', { type: 'search', class: 'adsearch', placeholder: 'Search email, name, nickname or role (student, parent, marker, admin)', value: A.userQ, id: 'adUserQ' });
-      const out = el('div', {}); const detail = el('div', { id: 'adUserDetail' });
+      const out = el('div', {}), host = el('div', {});
+      // the account opens under the list: Close or Escape leads back to its row
+      const shut = () => { const b = out.querySelector(`[data-user="${A.userId}"]`); A.userId = null; detail.hidden = true; host.innerHTML = ''; mark(); if (b) { b.scrollIntoView({ block: 'center' }); b.focus({ preventScroll: true }); } };
+      const mark = () => out.querySelectorAll('[data-user]').forEach(b => b.closest('tr').classList.toggle('on', b.dataset.user === String(A.userId)));
+      const detail = el('div', { id: 'adUserDetail', tabindex: '-1', hidden: !A.userId, onkeydown: ev => { if (ev.key === 'Escape') shut(); } }, el('div', { class: 'btnrow end' }, el('button', { class: 'btn small ghost', type: 'button', id: 'adUserShut', onclick: shut }, 'Close')), host);
+      const show = async id => { A.userId = id; mark(); detail.hidden = false; try { await showUser(host); } catch (e) { console.error(e); host.replaceChildren(oops(e, () => show(id))); } };
       const load = async () => {
-        A.userQ = q.value.trim(); const rows = await B().users(A.userQ, 100, 0); out.innerHTML = '';
+        A.userQ = q.value.trim(); const rows = await B().users(A.userQ, 100, 0); out.innerHTML = ''; if (!rows.length) { out.append(el('p', { class: 'muted' }, 'No account matches this search.')); return; }
         out.append(el('p', { class: 'muted' }, `${rows.length ? rows[0].total : 0} account(s)${rows.length === 100 ? ' – showing the newest 100' : ''}`),
           table(['Email', 'Name', 'Role', 'Learners', 'Created', 'Status', ''], rows.map(u => el('tr', { class: A.userId === u.id ? 'on' : '' }, el('td', {}, u.email || '—'), el('td', {}, u.display_name || ''), el('td', {}, tag(u.role, 'r-' + u.role)),
-            el('td', {}, String(u.learners)), el('td', {}, day(u.created_at)), el('td', {}, u.disabled ? tag('switched off', 'd-VH') : tag('active', 'd-M')),
-            el('td', {}, el('button', { class: 'btn small', type: 'button', onclick: async () => { A.userId = u.id; await showUser(detail); detail.scrollIntoView({ behavior: 'smooth' }); } }, 'Open'))))));
+            el('td', {}, String(u.learners)), el('td', { class: 'nowrap' }, day(u.created_at)), el('td', {}, u.disabled ? tag('switched off', 'd-VH') : tag('active', 'd-M')),
+            el('td', {}, el('button', { class: 'btn small', type: 'button', 'data-user': u.id, onclick: async () => { await show(u.id); detail.scrollIntoView({ behavior: 'smooth' }); detail.focus({ preventScroll: true }); } }, 'Open')))), 'who1'));
       };
-      q.addEventListener('keydown', e => { if (e.key === 'Enter') load(); });
-      await load(); if (A.userId) await showUser(detail).catch(() => { });
-      return [el('div', { class: 'btnrow' }, q, el('button', { class: 'btn small primary', type: 'button', id: 'adUserGo', onclick: load }, 'Search')), out, detail];
+      const find = seek(out, load); q.addEventListener('keydown', e => { if (e.key === 'Enter') find(); });
+      await load(); if (A.userId) await show(A.userId);
+      return [el('div', { class: 'btnrow' }, q, el('button', { class: 'btn small primary', type: 'button', id: 'adUserGo', onclick: find }, 'Search')), out, detail];
     }
     async function showUser(host) {
       const d = await B().user(A.userId); const p = d.profile; host.innerHTML = '';
@@ -123,7 +132,7 @@
         d.subscription ? el('p', { class: 'muted' }, `Subscription: ${d.subscription.status}${d.subscription.plan ? ' · ' + d.subscription.plan : ''}`) : null);
       for (const x of d.learners || []) {
         const l = x.learner; const enrolled = g => (x.enrolments || []).some(e => e.stage === g);
-        const lc = el('div', { class: 'adlearner' }, el('h3', {}, `${l.nickname}`, el('small', { class: 'muted' }, ` · sign-up stage ${l.stage}${l.birth_year ? ' · born ' + l.birth_year : ''}${l.parent_email ? ' · parent ' + l.parent_email : ''}`)),
+        const lc = el('div', { class: 'adlearner' }, el('h3', {}, `${l.nickname}`, el('small', { class: 'muted' }, ` · sign-up stage ${l.stage || '—'}${l.birth_year ? ' · born ' + l.birth_year : ''}${l.parent_email ? ' · parent ' + l.parent_email : ''}`)),
           el('div', { class: 'btnrow' }, el('label', { class: 'adtoggle' }, (() => { const c = el('input', { type: 'checkbox', checked: x.tester, id: 'adTester-' + l.id }); c.onchange = () => busy(() => B().setTester(l.id, c.checked), c.checked ? 'Tester on – locks skipped' : 'Tester off'); return c; })(), ' Tester (skips locks)'),
             (() => { const s = el('select', { id: 'adStage-' + l.id }, ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => el('option', { value: n, selected: n === (l.stage || 7) }, 'Stage ' + n)));
               return el('label', { class: 'adtoggle' }, 'Stage level ', s, el('button', { class: 'btn small', type: 'button', onclick: () => busy(() => B().setLearnerStage(l.id, Number(s.value)), 'Stage level saved') }, 'Save')); })(),
@@ -140,7 +149,7 @@
         card.append(lc);
       }
       if (!(d.learners || []).length) card.append(el('p', { class: 'muted' }, 'This account has no learner profile.'));
-      host.append(card);
+      host.append(card); if (host.isConnected && document.activeElement === document.body) host.parentNode.focus({ preventScroll: true });   // drawn again after a change: Escape still works
     }
 
     async function learningTable(x) {
@@ -156,11 +165,11 @@
 
     /* ---------- exams ---------- */
     function attemptTable(rows, after) {
-      return table(['Date', 'Learner', 'Unit / exam', 'Paper', 'Status', 'Score', 'Flags', ''], rows.map(a => el('tr', {}, el('td', {}, day(a.created_at)), el('td', {}, a.nickname || '', a.email ? el('br') : null, a.email ? el('small', { class: 'muted' }, a.email) : null),
+      return table(['Date', 'Learner', 'Unit / exam', 'Paper', 'Status', 'Score', 'Flags', ''], rows.map(a => el('tr', {}, el('td', { class: 'nowrap' }, day(a.created_at)), el('td', {}, a.nickname || '', a.email ? el('br') : null, a.email ? el('small', { class: 'muted' }, a.email) : null),
         el('td', {}, unitLabel(a.unit)), el('td', {}, `${a.form}${a.n ? ' · #' + a.n : ''}`), el('td', {}, a.status === 'pending' ? tag('waiting for marking', 'd-H') : a.passed ? tag('passed', 'd-M') : tag('not passed', 'd-VH')),
         el('td', {}, a.score == null ? '—' : `${num(a.score)} · ${num(a.pct)}%`), el('td', {}, [a.leaves ? `left room ×${a.leaves}` : '', a.overtime ? 'over time' : ''].filter(Boolean).join(', ') || '—'),
         el('td', { class: 'nowrap' }, el('button', { class: 'btn small', type: 'button', title: 'Mark again with the current answer keys', onclick: () => busy(() => B().regrade(a.id)).then(r => { const x = r.result || r; toast(x.changed ? `Re-marked: ${num(x.from)} → ${num(x.to)}` : 'Re-marked: no change'); after && after(); }) }, 'Re-mark'),
-          el('button', { class: 'btn small ghost', type: 'button', onclick: () => modal('Delete this attempt?', 'The attempt and any unit result it earned are removed, so the learner can sit the paper again. This cannot be undone.', [{ t: 'Cancel', cls: 'ghost' }, { t: 'Delete attempt', cls: 'primary', on: () => busy(() => B().voidAttempt(a.id), 'Attempt deleted').then(() => after && after()) }]) }, 'Delete')))));
+          el('button', { class: 'btn small ghost', type: 'button', onclick: () => modal('Delete this attempt?', 'The attempt and any unit result it earned are removed, so the learner can sit the paper again. This cannot be undone.', [{ t: 'Cancel', cls: 'ghost' }, { t: 'Delete attempt', cls: 'primary', on: () => busy(() => B().voidAttempt(a.id), 'Attempt deleted').then(() => after && after()) }]) }, 'Delete')))), 'who2');
     }
     async function unitsOf(g) { const r = await fetch(`content/stage${g}.json`); const ix = r.ok ? await r.json() : { units: [] }; const list = ix.units.map(u => ({ id: `stage${g}-unit${String(u.n).padStart(2, '0')}`, t: `Unit ${u.n}: ${u.t}` })); if (ix.final) list.push({ id: `stage${g}-final`, t: 'End-of-year exam' }); return list; }
     async function exams() {
@@ -171,8 +180,8 @@
       const fillUnits = async () => { us.innerHTML = ''; us.append(el('option', { value: '' }, 'All units and exams')); if (A.examCourse) (await unitsOf(A.examCourse)).forEach(u => us.append(el('option', { value: u.id, selected: A.examUnit === u.id }, u.t))); };
       const load = async () => { const filter = A.examUnit || (A.examCourse ? `stage${A.examCourse}` : ''); const rows = await B().attempts(filter, A.examStatus); out.innerHTML = '';
         out.append(el('p', { class: 'muted' }, `${rows.length} attempt(s)`), rows.length ? attemptTable(rows, load) : el('p', { class: 'muted' }, 'No attempts match.')); };
-      cs.onchange = async () => { A.examCourse = cs.value ? +cs.value : 0; A.examUnit = ''; await fillUnits(); load(); };
-      us.onchange = () => { A.examUnit = us.value; load(); }; ss.onchange = () => { A.examStatus = ss.value; load(); };
+      const find = seek(out, load); cs.onchange = async () => { A.examCourse = cs.value ? +cs.value : 0; A.examUnit = ''; await fillUnits(); find(); };
+      us.onchange = () => { A.examUnit = us.value; find(); }; ss.onchange = () => { A.examStatus = ss.value; find(); };
       await fillUnits(); await load();
       const regAll = el('button', { class: 'btn small', type: 'button', id: 'adRegradeUnit', onclick: () => { if (!A.examUnit) return toast('Choose one unit or exam first.'); modal('Re-mark every attempt?', `Every marked attempt of ${unitLabel(A.examUnit)} is marked again with the current answer keys (edited and withdrawn questions included). Teacher marks for written answers are kept.`,
         [{ t: 'Cancel', cls: 'ghost' }, { t: 'Re-mark all', cls: 'primary', on: () => busy(() => B().regradeUnit(A.examUnit)).then(r => { remarked(r); load(); }) }]); } }, 'Re-mark all in this unit');
@@ -185,7 +194,7 @@
       cs.onchange = () => { A.course = +cs.value; A.unit = ''; render(); };
       const units = await unitsOf(A.course); const settings = await Backend.unitSettings(); const hid = u => (settings.find(s => s.unit === u) || {}).hidden;
       const list = table(['Unit / exam', 'Shown to learners', ''], units.map(u => el('tr', { class: A.unit === u.id ? 'on' : '' }, el('td', {}, u.t),
-        el('td', {}, (() => { const c = el('input', { type: 'checkbox', checked: !hid(u.id), 'aria-label': 'Shown to learners' }); c.onchange = () => busy(() => B().setUnit(u.id, !c.checked, null), c.checked ? 'Unit shown to learners' : 'Unit hidden from learners'); return c; })()),
+        el('td', {}, el('label', { class: 'adtick' }, (() => { const c = el('input', { type: 'checkbox', checked: !hid(u.id), 'aria-label': `${u.t}: shown to learners` }); c.onchange = () => busy(() => B().setUnit(u.id, !c.checked, null), c.checked ? 'Unit shown to learners' : 'Unit hidden from learners'); return c; })())),
         el('td', {}, el('button', { class: 'btn small' + (A.unit === u.id ? ' primary' : ''), type: 'button', onclick: () => { A.unit = u.id; render(); } }, 'Questions')))));
       const kids = [el('div', { class: 'btnrow' }, el('label', {}, 'Course ', cs)), el('p', { class: 'muted' }, 'Hidden units show as “coming soon” and cannot be opened. Edits take effect for learners the next time they open the unit; tests are marked with the edited keys straight away.'), list];
       if (A.unit) kids.push(await questionList(A.unit));
@@ -210,23 +219,23 @@
       const ps = el('select', { id: 'adPool' }, ...pools.map(p => el('option', { value: p, selected: A.pool === p }, p === 'all' ? 'All question pools' : p)));
       const qs = el('input', { type: 'search', class: 'adsearch', placeholder: 'Search id or wording', value: A.qFilter, id: 'adQ' });
       const out = el('div', {});
-      const draw = (more) => { if (!more) A.show = 60; A.pool = ps.value; A.qFilter = qs.value.trim().toLowerCase(); out.innerHTML = '';
+      const sel = id => `#adBody tr[data-q="${id}"] button`, draw = (more) => { if (!more) A.show = 60; A.pool = ps.value; A.qFilter = qs.value.trim().toLowerCase(); out.innerHTML = '';
         const shown = items.filter(i => (A.pool === 'all' || i.pool === A.pool) && (!A.qFilter || i.q.id.toLowerCase().includes(A.qFilter) || String(i.q.prompt).toLowerCase().includes(A.qFilter) || A.qFilter === 'edited' && ov[i.q.id]));
         out.append(el('p', { class: 'muted' }, `${shown.length} of ${items.length} questions · ${Object.keys(ov).length} edited or withdrawn (type “edited” to list them)`),
           table(['Id', 'Pool', 'Type', 'Level', 'Question', 'State', ''], shown.slice(0, A.show).map(i => { const o = ov[i.q.id]; const q = o && o.key_patch ? Object.assign({}, i.q, o.key_patch) : i.q;
-            return el('tr', {}, el('td', {}, el('code', {}, i.q.id)), el('td', {}, i.pool + (i.sec ? ' ' + i.sec : '')), el('td', {}, GradeCore.TYPE_VI[q.type] || q.type), el('td', {}, q.diff || ''),
+            return el('tr', { 'data-q': i.q.id }, el('td', {}, el('code', {}, i.q.id)), el('td', {}, i.pool + (i.sec ? ' ' + i.sec : '')), el('td', {}, GradeCore.TYPE_VI[q.type] || q.type), el('td', {}, q.diff || ''),
               el('td', { class: 'adq' }, String(q.prompt || '').replace(/^\* Advanced\.\s*/, '').slice(0, 140)), el('td', {}, o ? (o.hidden ? tag(i.test ? 'withdrawn (full marks)' : 'hidden', 'd-VH') : tag('edited', 'd-H')) : ''),
-              el('td', { class: 'nowrap' }, el('button', { class: 'btn small', type: 'button', onclick: () => editor(unit, i, o) }, 'Edit'),
-                el('button', { class: 'btn small ghost', type: 'button', onclick: () => busy(() => B().saveQuestion(i.q.id, unit, i.test, !(o && o.hidden), o ? o.public_patch : null, o ? o.key_patch : null), o && o.hidden ? 'Question shown again' : (i.test ? 'Question withdrawn – everyone gets its marks' : 'Question hidden')).then(async () => { Core.dropCache && await Core.dropCache(); render(); }) }, o && o.hidden ? 'Show' : (i.test ? 'Withdraw' : 'Hide')))); })),
+              el('td', { class: 'nowrap' }, el('button', { class: 'btn small', type: 'button', onclick: () => editor(unit, i, o, () => stay(sel(i.q.id))) }, 'Edit'),
+                el('button', { class: 'btn small ghost', type: 'button', onclick: () => busy(() => B().saveQuestion(i.q.id, unit, i.test, !(o && o.hidden), o ? o.public_patch : null, o ? o.key_patch : null), o && o.hidden ? 'Question shown again' : (i.test ? 'Question withdrawn – everyone gets its marks' : 'Question hidden')).then(async () => { Core.dropCache && await Core.dropCache(); stay(sel(i.q.id)); }) }, o && o.hidden ? 'Show' : (i.test ? 'Withdraw' : 'Hide')))); })),
           shown.length > A.show ? el('button', { class: 'btn small', type: 'button', id: 'adMore', onclick: () => { A.show += 60; draw(true); } }, `Show more (${shown.length - A.show} left)`) : '');
       };
-      ps.onchange = () => draw(); qs.addEventListener('input', () => { clearTimeout(qs._t); qs._t = setTimeout(() => draw(), 200); }); draw();
+      ps.onchange = () => draw(); qs.addEventListener('input', () => { clearTimeout(qs._t); qs._t = setTimeout(() => draw(), 200); }); draw(true);
       return el('section', { class: 'card' }, el('h3', { style: 'margin-top:0' }, unitLabel(unit)), el('div', { class: 'btnrow' }, ps, qs), out);
     }
 
     // the question editor: a form for the common fields + the full question as JSON, with a live preview
-    function editor(unit, item, o) {
-      const base = item.q; let q = JSON.parse(JSON.stringify(o && o.key_patch ? Object.assign({}, base, o.key_patch) : base));
+    function editor(unit, item, o, drawn) {
+      const base = item.q; let q = JSON.parse(JSON.stringify(o && o.key_patch ? Object.assign({}, base, o.key_patch) : base)), done = false; const was = JSON.stringify(q), left = A.drafts[base.id]; if (left) q = left;
       const keyless = item.test && !item.keyed;
       const fields = el('div', { class: 'adform' }); const prev = el('div', { class: 'adprev' }); const json = el('textarea', { class: 'adjson', rows: 14, spellcheck: 'false', id: 'adJson' });
       const hidden = el('input', { type: 'checkbox', checked: !!(o && o.hidden) });
@@ -260,11 +269,11 @@
       const preview = () => { prev.innerHTML = ''; try { const host = el('div', {}); QE.practice(JSON.parse(JSON.stringify(q)), host, { rec: {}, seed: 'admin-preview', save: () => { }, onDone: () => { } }); prev.append(el('span', { class: 'eyebrow' }, 'PREVIEW – try answering'), host); window.AtomicMath && AtomicMath.typeset(prev); } catch (e) { prev.append(el('p', { class: 'err' }, 'Preview failed: ' + e.message)); } };
       json.oninput = () => { try { const v = JSON.parse(json.value); if (v.id !== base.id || item.test && v.type !== base.type) throw new Error('the id, and the type of a test question, cannot change'); q = v; json.classList.remove('bad'); drawFields(); preview(); } catch (e) { json.classList.add('bad'); } };
       drawFields(); syncJson(); preview();
-      const body = el('div', { class: 'adeditor' }, el('div', { class: 'adcols' }, el('div', {}, fields, el('details', {}, el('summary', {}, 'Full question (JSON, advanced)'), json)), prev),
+      const body = el('div', { class: 'adeditor' }, left ? el('p', { class: 'banner info' }, 'These are your changes from before. They are not saved yet.') : null, el('div', { class: 'adcols' }, el('div', {}, fields, el('details', {}, el('summary', {}, 'Full question (JSON, advanced)'), json)), prev),
         el('label', { class: 'adtoggle' }, hidden, item.test ? ' Withdraw this question (every learner gets its marks)' : ' Hide this question from learners'));
       modal(`Edit ${q.id}`, body, [
-        o ? { t: 'Undo all changes', cls: 'ghost', on: () => busy(() => B().resetQuestion(q.id, unit), 'Back to the original question').then(async () => { Core.dropCache && await Core.dropCache(); render(); }) } : null,
-        { t: 'Cancel', cls: 'ghost' },
+        o ? { t: 'Undo all changes', cls: 'ghost', on: () => busy(() => B().resetQuestion(q.id, unit), 'Back to the original question').then(async () => { done = true; Core.dropCache && await Core.dropCache(); drawn(); }) } : null,
+        { t: 'Cancel', cls: 'ghost', on: () => { done = true; } },
         { t: 'Save', cls: 'primary', on: async () => {
           if (json.classList.contains('bad')) { toast('Fix the JSON first.'); return true; }
           const full = JSON.parse(JSON.stringify(q));
@@ -273,11 +282,11 @@
           if (item.test) { pub = GradeCore.stripKeys(full); delete pub.id; key = full; if (keyless) [pub, key] = ['public_patch', 'key_patch'].map(k => ({ ...(o && o[k]), prompt: full.prompt, ctx: full.ctx })); }   // the words go to the server's copy, too: that is the one a learner gets at the start
           else { pub = full; key = full; }
           await busy(() => B().saveQuestion(full.id, unit, item.test, hidden.checked, pub, key), 'Question saved');
-          Core.dropCache && await Core.dropCache();
-          render();   // first: a dialog never outlives its page
+          done = true; Core.dropCache && await Core.dropCache();
+          drawn();   // first: a dialog never outlives its page
           if (item.test) modal('Re-mark finished attempts?', 'Learners who already sat this paper keep their old marks until you re-mark them.', [{ t: 'Not now', cls: 'ghost' }, { t: 'Re-mark all', cls: 'primary', on: () => busy(() => B().regradeUnit(unit)).then(remarked) }]);
         } }
-      ].filter(Boolean));
+      ].filter(Boolean), () => { delete A.drafts[base.id]; if (!done && JSON.stringify(q) !== was) { A.drafts[base.id] = q; toast('Not saved yet. Open the question again to go on.'); } });   // a slip beside the window threw the work away (EDIT-KEEP-01)
       document.querySelector('.modal') && document.querySelector('.modal').classList.add('wide');
     }
     // the edited question must still mark its own model answer as right
@@ -305,7 +314,7 @@
         s.onchange = () => busy(() => B().setReport(x.id, s.value), 'Report updated');
         return el('tr', {}, el('td', {}, day(x.created_at)), el('td', {}, tag(String(x.kind).replace('_', ' '))), el('td', {}, x.unit ? unitLabel(x.unit) : '—'),
           el('td', {}, x.question_id ? el('button', { class: 'btn small ghost', type: 'button', onclick: () => { A.tab = 'content'; A.course = unitCourse(x.unit) || A.course; A.unit = x.unit || ''; A.qFilter = String(x.question_id).toLowerCase(); A.pool = 'all'; render(); } }, x.question_id) : '—'),
-          el('td', { class: 'adq' }, x.message, payBtn(x)), el('td', {}, s)); }));
+          el('td', { class: 'adq' }, x.message, payBtn(x)), el('td', {}, s)); }), 'who0');
     }
     // a bank transfer reported by a family ("VietQR: CAMDAY <id> 17 18 · 2.500.000đ · …"): once the money is in the bank, open the courses in one step
     function payBtn(x) {
@@ -323,20 +332,20 @@
       const au = el('select', { id: 'adNewsAud' }, el('option', { value: 'all' }, 'Everyone'), ...COURSES.map(([g, n]) => el('option', { value: String(g) }, n)));
       const lv = el('select', {}, el('option', { value: 'info' }, 'Information'), el('option', { value: 'warn' }, 'Important'));
       return [el('section', { class: 'card' }, el('h3', { style: 'margin-top:0' }, 'New announcement'), el('p', { class: 'muted' }, 'Shown as a banner on learners’ dashboards until you switch it off.'), t, b,
-        el('div', { class: 'btnrow' }, el('label', {}, 'Who sees it ', au), el('label', {}, 'Style ', lv), el('button', { class: 'btn small primary', type: 'button', id: 'adNewsGo', onclick: () => { if (t.value.trim().length < 2) return toast('Add a title.'); busy(() => B().announce(t.value.trim(), b.value.trim(), au.value, lv.value), 'Announcement published').then(render); } }, 'Publish'))),
+        el('div', { class: 'btnrow' }, el('label', {}, 'Who sees it ', au), el('label', {}, 'Style ', lv), el('button', { class: 'btn small primary', type: 'button', id: 'adNewsGo', onclick: ev => (t.value.trim().length < 2 ? wrong(t, 'Add a title.') : once(() => busy(() => B().announce(t.value.trim(), b.value.trim(), au.value, lv.value), 'Announcement published').then(render))(ev)) }, 'Publish'))),
         list.length ? table(['Date', 'Title', 'Who', 'Shown'], list.map(x => el('tr', {}, el('td', {}, day(x.created_at)), el('td', {}, el('b', {}, x.title), x.body ? el('br') : null, x.body ? el('small', { class: 'muted' }, x.body) : null),
-          el('td', {}, x.audience === 'all' ? 'Everyone' : courseName(+x.audience)), el('td', {}, (() => { const c = el('input', { type: 'checkbox', checked: x.active }); c.onchange = () => busy(() => B().setAnnouncement(x.id, c.checked), c.checked ? 'Shown' : 'Hidden'); return c; })())))) : el('p', { class: 'muted' }, 'No announcements yet.'),
+          el('td', {}, x.audience === 'all' ? 'Everyone' : courseName(+x.audience)), el('td', {}, el('label', { class: 'adtick' }, (() => { const c = el('input', { type: 'checkbox', checked: x.active, 'aria-label': `${x.title}: shown` }); c.onchange = () => busy(() => B().setAnnouncement(x.id, c.checked), c.checked ? 'Shown' : 'Hidden'); return c; })())))), 'who2') : el('p', { class: 'muted' }, 'No announcements yet.'),
         roadmapEditor(road)];
     }
     // roadmap on the public News page (#news): what is coming, being built, or just released
     const RSTATUS = [['planned', 'Planned'], ['building', 'Being built'], ['released', 'Released']];
     function roadmapEditor(road) {
       const form = (x = {}) => {
-        const ti = el('input', { placeholder: 'Feature title', maxlength: 120, value: x.title || '', class: 'rmTitle' }), bo = el('textarea', { rows: 2, maxlength: 1000, placeholder: 'One or two sentences for learners and parents' }); bo.value = x.body || '';
+        const ti = el('input', { id: 'rm-' + (x.id || 'new'), placeholder: 'Feature title', 'aria-label': 'Feature title', maxlength: 120, value: x.title || '', class: 'rmTitle' }), bo = el('textarea', { rows: 2, maxlength: 1000, placeholder: 'One or two sentences for learners and parents' }); bo.value = x.body || '';
         const stt = el('select', {}, ...RSTATUS.map(([v, n]) => el('option', { value: v, selected: v === (x.status || 'planned') }, n)));
         const tg = el('input', { placeholder: 'When, e.g. December 2026', maxlength: 40, value: x.target || '' }), tag = el('input', { placeholder: 'Area, e.g. Mathematics', maxlength: 40, value: x.tag || '' });
         const so = el('input', { type: 'number', value: x.sort != null ? x.sort : (road.length + 1) * 10, style: 'width:80px' }), pub = el('input', { type: 'checkbox', checked: x.published !== false });
-        const save = () => { if (ti.value.trim().length < 2) return toast('Add a title.'); busy(() => B().saveRoadmap({ id: x.id, title: ti.value.trim(), body: bo.value.trim(), status: stt.value, target: tg.value.trim(), tag: tag.value.trim(), sort: Number(so.value) || 0, published: pub.checked }), 'Roadmap saved').then(render); };
+        const save = ev => { if (ti.value.trim().length < 2) return wrong(ti, 'Add a title.'); once(() => busy(() => B().saveRoadmap({ id: x.id, title: ti.value.trim(), body: bo.value.trim(), status: stt.value, target: tg.value.trim(), tag: tag.value.trim(), sort: Number(so.value) || 0, published: pub.checked }), 'Roadmap saved').then(render))(ev); };
         return el('div', { class: 'adrm' + (x.id ? '' : ' new'), 'data-id': x.id || '' }, ti, bo, el('div', { class: 'btnrow' }, el('label', {}, 'Status ', stt), tg, tag, el('label', {}, 'Order ', so), el('label', { class: 'adtoggle' }, pub, ' Published'),
           el('button', { class: 'btn small primary', type: 'button', onclick: save }, x.id ? 'Save' : 'Add to roadmap'),
           x.id ? el('button', { class: 'btn small ghost', type: 'button', onclick: () => { if (confirm('Delete this roadmap item?')) busy(() => B().deleteRoadmap(x.id), 'Deleted').then(render); } }, 'Delete') : null));
@@ -362,7 +371,7 @@
       const byMsg = {}; rows.forEach(x => { byMsg[x.msg] = (byMsg[x.msg] || 0) + 1; });
       const top = Object.entries(byMsg).sort((a, b) => b[1] - a[1]).slice(0, 5);
       return [el('section', { class: 'card' }, el('h3', { style: 'margin-top:0' }, 'Most common'), el('ul', {}, ...top.map(([m, c]) => el('li', {}, tag(c + '×'), ' ', el('code', {}, m))))),
-        table(['When', 'Who', 'Error', 'Where', 'Page'], rows.map(x => el('tr', {}, el('td', {}, day(x.at)), el('td', {}, x.email || 'guest'), el('td', { class: 'adq' }, x.msg), el('td', {}, el('code', {}, (x.src || '') + (x.line ? ':' + x.line : ''))), el('td', {}, el('code', {}, x.route || '')))))];
+        table(['When', 'Who', 'Error', 'Where', 'Page'], rows.map(x => el('tr', {}, el('td', {}, day(x.at)), el('td', {}, x.email || 'guest'), el('td', { class: 'adq' }, x.msg), el('td', {}, el('code', {}, (x.src || '') + (x.line ? ':' + x.line : ''))), el('td', {}, el('code', {}, x.route || '')))), 'who2')];
     }
 
     /* ---------- audit log ---------- */
@@ -387,7 +396,7 @@
     async function audit() {
       const rows = await B().audit();
       if (!rows.length) return el('p', { class: 'muted' }, 'No admin actions yet.');
-      return table(['When', 'Who', 'Action', 'Target', 'Details'], rows.map(x => el('tr', {}, el('td', {}, day(x.at)), el('td', {}, x.actor_email || '—'), el('td', {}, tag(String(x.action).replace(/_/g, ' '))), el('td', {}, el('code', {}, String(x.target || ''))), el('td', { class: 'adq' }, Object.keys(x.detail || {}).length ? JSON.stringify(x.detail) : ''))));
+      return table(['When', 'Who', 'Action', 'Target', 'Details'], rows.map(x => el('tr', {}, el('td', {}, day(x.at)), el('td', {}, x.actor_email || '—'), el('td', {}, tag(String(x.action).replace(/_/g, ' '))), el('td', {}, el('code', {}, String(x.target || ''))), el('td', { class: 'adq' }, Object.keys(x.detail || {}).length ? JSON.stringify(x.detail) : ''))), 'who2');
     }
 
     return view;

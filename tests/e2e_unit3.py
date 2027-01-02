@@ -1,5 +1,5 @@
 """Unit 3, the free unit, in all 27 courses (the home page shows it, 28 Dec 2026).
-  - a visitor: lesson 3.1 opens without a lock and has its film; the film stops at its questions and plays to its end; Practice is open from the start and marks an answer; lesson 3.2 shows the lock and the way to an account
+  - a visitor: lesson 3.1 opens without a lock and has its film; the film stops at its questions and plays to its end; Practice is open from the start and marks an answer; every other lesson of Unit 3 opens with its practice; lesson 4.1 shows the lock and the way to an account
   - a free account of each stage: its page leads to Unit 3 of all three subjects; every lesson opens, Practice waits for the film, one Core question is answered right and one wrong; Unit 4 shows the plan message
   - Stages 1–2: every answer of the tap room is on the screen of a tablet held upright
   - the question cards on a phone: a box shows the whole answer, a unit menu has units, a label stands inside its picture, ticks are enough where the question asks for ticks, a wrong choice is told what to do, the word counter says the number of the task
@@ -7,7 +7,7 @@
   - a visitor who presses Listen at a licensed recording reads why nothing is heard and how to get an account
   - no page errors, no missing files (films and the licensed recordings are not in this copy; a stand-in film plays)
 Start the preview first: node tools/write-config.mjs && node tools/dev-server.mjs &   then: python3 tests/e2e_unit3.py [course ...]"""
-import json, os, sys
+import json, os, re, sys
 from playwright.sync_api import sync_playwright
 from family_help import AGE, sign_up, child_yes, permissions
 from _nostory import fakevideo, nostory
@@ -117,9 +117,10 @@ def visitor(pg, g):
     if pg.query_selector('.tp-q'): upright(pg, s)
     bad += silent(pg, s)
     pg.evaluate("Core.sec('3.1').req.forEach(q => { Core.cur().items[q.id] = { done: true, ok: true, tries: 1, score: 1 }; })")   # so that the room lets the visitor go
-    if len(S) > 1:
-        go(pg, 'v-3-2', LOCK); t = pg.inner_text(LOCK)
-        if 'A free account opens Units 1 and 3' not in t or not pg.locator(LOCK + ' button', has_text='Sign up free').count(): bad.append('3.2 without the way in: ' + t[:120])
+    for s in S[1:]:   # the other lessons of the unit, in any order, each with its practice (GUEST-UNIT-01)
+        r = s['id'].replace('.', '-'); go(pg, 'v-' + r, LESSON); bad += opens(pg, s); go(pg, 'ex-' + r, '.tp-play, .fcard .qp, .lockcard'); bad += [f"practice {s['id']} is locked"] if pg.query_selector(LOCK) else []
+    go(pg, 'v-4-1', LOCK); t = pg.inner_text(LOCK)
+    if 'Without an account Unit 3 of every course is open. A free account opens Units 1 and 3' not in t or not pg.locator(LOCK + ' button', has_text='Sign up free').count(): bad.append('4.1 without the way in: ' + t[:120])
     return bad
 
 def learner(pg, g):
@@ -127,14 +128,11 @@ def learner(pg, g):
     pg.evaluate("async g => { if (Core.STAGE !== g) await Core.switchStage(g); await Core.switchUnit(3); }", g)
     for s in S:
         r = s['id'].replace('.', '-'); go(pg, 'v-' + r, LESSON); bad += opens(pg, s); long[r] = pg.inner_text('.ctrl .time').split('/')[-1].strip()
-        if s is S[0] and not pg.evaluate("Core.practiceOpen(Core.cur(), Core.sec('3.1'))"): bad.append('signing up closed the practice of 3.1, which every visitor may do')   # SIGNUP-CLOSES-01
-        if s is S[min(1, len(S) - 1)] is not S[0] and not pg.evaluate("Core.unitOpen(Core.UNIT)"):   # Science 7 Unit 3 and English 7–9 have no order
-            go(pg, 'ex-' + r, LOCK)
-            if 'Watch the whole video' not in pg.inner_text(LOCK): bad.append('Practice does not ask for the film first')
+        if not pg.evaluate("id => Core.practiceOpen(Core.cur(), Core.sec(id))", s['id']): bad.append(f"signing up closed the practice of {s['id']}, which every visitor may do")   # SIGNUP-CLOSES-01
         pg.evaluate("id => { const s = Core.sec(id), v = Core.vstate(Core.cur(), id); s.stops.forEach(x => { v.stops[x.id] = { done: true, ok: true, tries: 1 }; }); v.completed = true; Core.persist(); localStorage.setItem(`camday.isleHop.${Core.STAGE}.${Core.cur().id}`, JSON.stringify({ l: Object.fromEntries(Core.C.sections.map(s => [s.id, 3])), t: {} })); }", s['id'])   # the film itself is played by the visitor; the map has shown its stars already, so it does not come between two lessons
         go(pg, 'ex-' + r, '.tp-play, .fcard .qp, .lockcard'); bad += [f"practice {s['id']} is locked"] if pg.query_selector(LOCK) else practice(pg, s, True)
         pg.evaluate("id => { Core.sec(id).req.forEach(q => { Core.cur().items[q.id] = { done: true, ok: true, tries: 1, score: 1 }; }); Core.persist(); }", s['id'])
-    go(pg, 'u-3', '#unitTestCard'); t = pg.inner_text('#wrap'); bad += [f"unit page: film {r.replace('-', '.')} is not {x} long" for r, x in long.items() if f'{x} · ' not in pg.inner_text(f'#topic-{r}')] + (['unit page: 0/0'] if '0/0' in t else []) + (['the Unit Test is not open though every lesson is done'] if g > 9 and 'Open now' not in t else [])   # Science asks for its experiment first
+    go(pg, 'u-3', '#unitTestCard'); t = pg.inner_text('#wrap'); bad += [f"unit page: film {r.replace('-', '.')} is not {x} long" for r, x in long.items() if not re.search(rf'(?<!\d){x}(?!\d)', pg.inner_text(f'#topic-{r}'))] + (['unit page: 0/0'] if '0/0' in t else []) + (['the Unit Test is not open though every lesson is done'] if g > 9 and 'Open now' not in t else [])   # Science asks for its experiment first
     if pg.evaluate("Core.C.cmap.nodes.length") < 2 and 'oncept map' in t: bad.append('unit page: a concept map with one box')
     pg.set_viewport_size({'width': 390, 'height': 800}); bad += pg.evaluate(CARDS, g)[:6]; pg.set_viewport_size({'width': 1280, 'height': 900})
     go(pg, 'v-4-1', LOCK); t = pg.inner_text(LOCK)
@@ -173,7 +171,7 @@ def main(courses):
             except Exception as e: bad = [f"stopped at {pg.evaluate('location.hash')}: {' '.join(l.strip() for l in str(e).splitlines() if 'Timeout' in l or 'waiting for' in l or 'intercepts' in l)[:300] or repr(e)}"]
             ok(not bad, f'{name} {bad or ""}')
         pg = fresh(); pg.evaluate("Core.startGuest()")
-        for g in courses: run(visitor, g, f'course {g}: a visitor learns 3.1 and is asked for an account at 3.2')
+        for g in courses: run(visitor, g, f'course {g}: a visitor learns 3.1, opens every lesson of Unit 3 and is asked for an account at 4.1')
         if any(g % 10 < 3 for g in courses): ok(not OFF, f'Stages 1–2: every answer is on the screen of a tablet held upright {OFF or ""}')
         for n in sorted({g % 10 for g in courses}):
             pg = fresh(); mine = [g for g in (n, 10 + n, 20 + n) if g in courses]; signup(pg, n)

@@ -101,7 +101,7 @@
     // practice only: a click when a pair (label on a diagram, match) is put right, a longer one for the last pair
     const pairSound = n => { let had = n(); return () => { const now = n(), all = now === pairAll(); if (now > had && window.Sfx) Sfx.play(all ? 'ghep-xong' : 'ghep'); had = now; }; };
     let pairAll = () => 0;
-    const api = { get: () => resp, lock() { host.classList.add('locked'); host.querySelectorAll('input,select,textarea,button.opt,button.chip,button.mv,button.cell').forEach(x => x.disabled = true); host.querySelectorAll('.pcard .pt[hidden]').forEach(x => { x.hidden = false; x.parentNode.setAttribute('aria-label', x.textContent); }); } };
+    const api = { get: () => resp, lock() { host.classList.add('locked'); host.querySelectorAll('input,select,textarea,button.opt,button.chip,button.mv,button.cell,button.mleft,button.mchip,button.mkey,button.mktog,.numrow button').forEach(x => x.disabled = true); host.querySelectorAll('.mqf').forEach(x => x.setAttribute('aria-readonly', 'true')); host.querySelectorAll('.pcard .pt[hidden]').forEach(x => { x.hidden = false; x.parentNode.setAttribute('aria-label', x.textContent); }); } };
     const W = el('div', { class: 'qbody' }); host.append(W);
     // shared context of a multi-part question (investigation text, diagram, results table) – shown above the question
     if (q.ctx || q.data) {
@@ -181,6 +181,7 @@
         labels.forEach(l => { const c = en('button', { class: 'chip', type: 'button', draggable: 'true', 'data-l': l }, l); c.onclick = () => { picked = picked === l ? null : l; redraw(); }; c.ondragstart = e => e.dataTransfer.setData('text/plain', l); pool.append(c); });
         W.append(el('p', { class: 'muted' }, 'Tap a label, then tap a number on the diagram (or drag and drop, or choose from the lists below).'), pool, box,
           el('div', { class: 'selgrid' }, ...keys.map((k, i) => el('label', {}, el('b', {}, (i + 1) + '. '), selects[k]))));
+        const lk = api.lock; api.lock = () => { lk(); svg.querySelectorAll('.spot').forEach(g => { const c = g.cloneNode(true); ['tabindex', 'role', 'aria-label'].forEach(a => c.removeAttribute(a)); c.style.pointerEvents = 'none'; g.replaceWith(c); }); };   // a copy hears no tap, key or drop: an answer that is done stays, also where the picture stands outside the card (CALM-LOCK-FIG-01)
         api.markSpots = () => svg.querySelectorAll('.spot').forEach(g => g.classList.add(resp[g.dataset.k] === q.spots[g.dataset.k] ? 'ok' : 'bad'));
         redraw(); break;
       }
@@ -330,8 +331,8 @@
         const kx = el('input', { type: 'text', inputmode: 'decimal', class: 'numin s', 'aria-label': 'x' }), ky = el('input', { type: 'text', inputmode: 'decimal', class: 'numin s', 'aria-label': 'y' });
         const add = el('button', { class: 'btn small', type: 'button', onclick: () => { const a = parseNum(kx.value), b = parseNum(ky.value); if (a == null || b == null) return; const k = a + ',' + b; if (!resp.pts.some(p => p.join(',') === k)) resp.pts.push(last = [a, b]); draw(); changed(); kx.value = ky.value = ''; } }, 'Add point');
         const clr = el('button', { class: 'btn small ghost', type: 'button', onclick: () => { resp.pts = []; last = null; draw(); changed(); } }, 'Clear all');
-        W.append(box, bar || '', signs(el('div', { class: 'numrow' }, el('span', {}, 'Or type: x ='), kx, el('span', {}, 'y ='), ky, add, clr)));
-        draw();
+        const typed = signs(el('div', { class: 'numrow' }, el('span', {}, 'Or type: x ='), kx, el('span', {}, 'y ='), ky, add, clr)); W.append(box, bar || '', typed);
+        draw(); const lk = api.lock; api.lock = () => { lk(); [hit, bar, typed].forEach(x => x && x.remove()); };   // done: no crossing to tap and nothing to type any more (CALM-LOCK-FIG-01)
         if (q.follow) {
           const f = q.follow, fl = el('div', { class: 'opts' }); W.append(el('p', { class: 'qp' }, f.prompt), fl);
           shuffle(f.options.map((_, i) => i), seed + 'f').forEach((oi, k) => { const b = el('button', { class: 'opt', type: 'button', 'data-oi': oi }, el('span', { class: 'key' }, String.fromCharCode(65 + k)), el('span', {}, f.options[oi].t)); b.onclick = () => { resp.f = oi; fl.querySelectorAll('.opt').forEach(x => x.classList.toggle('sel', +x.dataset.oi === oi)); changed(); }; if (resp.f === oi) b.classList.add('sel'); fl.append(b); });
@@ -343,7 +344,7 @@
         const view = el('div', { class: 'scope' }); const setView = () => { view.innerHTML = Fig.F.scopeView(cur); objBtns.forEach(b => b.classList.toggle('sel', +b.dataset.o === cur)); setTxt(mag, `Eyepiece ×10 · Objective ×${cur} → Total magnification ×${10 * cur}`); };
         const steps = el('ol', { class: 'simsteps' });
         const predOpts = [['more', 'More cells across the field of view'], ['fewer', 'Fewer cells across the field of view'], ['same', 'The same number of cells']];
-        const pred = el('div', { class: 'opts' }, ...predOpts.map(([v, t]) => { const b = el('button', { class: 'opt' + (resp.pred === v ? ' sel' : ''), type: 'button' }, t); b.onclick = () => { resp.pred = v; pred.querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); changed(); }; return b; }));
+        const pred = el('div', { class: 'opts' }, ...predOpts.map(([v, t]) => { const b = el('button', { class: 'opt' + (resp.pred === v ? ' sel' : ''), type: 'button' }, el('span', {}, t)); b.onclick = () => { resp.pred = v; pred.querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); changed(); }; return b; }));
         const objBtns = [4, 10, 40].map(o => el('button', { class: 'btn small', type: 'button', 'data-o': o, onclick: () => { cur = o; setView(); } }, '×' + o));
         const mag = el('p', { class: 'muted' });
         const cnt = el('input', { type: 'text', inputmode: 'decimal', class: 'numin s', 'aria-label': 'Number of cells' });
@@ -351,11 +352,11 @@
         const drawRec = () => { rec.innerHTML = '<tr><th>Trial</th><th>Total magnification</th><th>Cells on the red line</th></tr>' + resp.trials.map((t, i) => `<tr><td>${i + 1}</td><td>×${10 * t.obj}</td><td>${esc(t.count)}</td></tr>`).join(''); };
         const recBtn = el('button', { class: 'btn small', type: 'button', onclick: () => { if (parseNum(cnt.value) == null) { cnt.focus(); return; } resp.trials.push({ obj: cur, count: cnt.value }); cnt.value = ''; drawRec(); changed(); } }, 'Record result');
         const redo = el('button', { class: 'btn small ghost', type: 'button', onclick: () => { resp.trials = []; drawRec(); changed(); } }, 'Start again');
-        const conc = el('div', { class: 'opts' }, ...[['fewer', 'Higher magnification → cells look bigger → FEWER cells fit across the field of view.'], ['more', 'Higher magnification → MORE cells fit across the field of view.'], ['same', 'Magnification does not change what we see.']].map(([v, t]) => { const b = el('button', { class: 'opt' + (resp.concl === v ? ' sel' : ''), type: 'button' }, t); b.onclick = () => { resp.concl = v; conc.querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); changed(); }; return b; }));
+        const conc = el('div', { class: 'opts' }, ...[['fewer', 'Higher magnification → cells look bigger → FEWER cells fit across the field of view.'], ['more', 'Higher magnification → MORE cells fit across the field of view.'], ['same', 'Magnification does not change what we see.']].map(([v, t]) => { const b = el('button', { class: 'opt' + (resp.concl === v ? ' sel' : ''), type: 'button' }, el('span', {}, t)); b.onclick = () => { resp.concl = v; conc.querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); changed(); }; return b; }));   // one box for the words: its arrows are drawings, and each piece between them was a column of its own
         steps.append(
           el('li', {}, el('b', {}, 'Predict: '), 'If you change from a low-power to a high-power objective lens, what will you see?', pred),
           el('li', {}, el('b', {}, 'Change ONE variable: '), 'choose the objective lens (keep the ×10 eyepiece and the onion epidermis slide the same).', el('div', { class: 'btnrow' }, ...objBtns), mag, view),
-          el('li', {}, el('b', {}, 'Observe & record: '), 'count the cells sitting on the red line (estimate and round).', el('div', { class: 'numrow' }, cnt, recBtn, redo), rec),
+          el('li', {}, el('b', {}, 'Observe & record: '), 'count the cells sitting on the red line (estimate and round).', el('div', { class: 'numrow' }, cnt, recBtn, redo), wide(rec)),
           el('li', {}, el('b', {}, 'Conclude: '), 'Compare at least 2 trials.', conc));
         W.append(steps); setView(); drawRec(); break;
       }
@@ -396,7 +397,7 @@
   function listenDeck(o) {
     const root = el('section', { class: 'lstn', 'aria-label': 'Listening' });
     const btnL = (n, t) => [pic(n, 30), el('span', {}, t)];
-    const on = (v, wait) => { root.classList.toggle('on', v); root.classList.toggle('wait', !!wait); pb.replaceChildren(...btnL(v ? wait ? 'hourglass' : 'sympause' : 'play', v ? wait ? 'Loading…' : 'Pause' : (o.label || 'Listen'))); pb.setAttribute('aria-pressed', String(v)); if (!v) time.textContent = ''; };
+    const on = (v, wait) => { root.classList.toggle('on', v); root.classList.toggle('wait', !!wait); pb.replaceChildren(...btnL(v ? wait ? 'hourglass' : 'sympause' : 'play', v ? wait ? 'Loading…' : o.allow ? 'Stop' : 'Pause' : (o.label || 'Listen'))); pb.setAttribute('aria-pressed', String(v)); if (!v) time.textContent = ''; };
     const fmt = x => Math.floor(x / 60) + ':' + String(Math.floor(x % 60)).padStart(2, '0');
     const time = el('span', { class: 'lstn-time', 'aria-hidden': 'true' });
     const stopAll = () => { if (window.Primary) Primary[o.allow ? 'stop' : 'pause'](); else if ('speechSynthesis' in window) speechSynthesis.cancel(); on(false); };   // allow: the exam room counts its plays, a recording stopped there begins again
@@ -487,7 +488,7 @@
     // no hint of its own: the steps (Maths) or key points (Science) of the lesson it belongs to (set by the app: QE.lessonHelp)
     const LH = !q.hint && !gHelp && !o.nested && window.QE && window.QE.lessonHelp ? window.QE.lessonHelp(q) : null;
     const lhBox = () => LH && el('div', { class: 'lhelp' }, el('b', {}, LH.t), en('ol', {}, ...LH.steps.map(t => el('li', {}, t))));
-    const hintBtn = (q.hint || gHelp || LH) && !rec.done ? el('button', { class: 'btn ghost hintbtn', type: 'button', onclick: () => { hintShown = true; rec.hinted = true; hintBox.hidden = false; hintBox.replaceChildren(...[el('b', {}, '💡 Hint'), q.hint ? en('p', {}, q.hint) : null, gBtn(), lhBox()].filter(Boolean)); hintBtn.remove(); } }, q.hint ? '💡 Hint' : '💡 Help me') : null;   // replaceChildren writes a null as the word "null" (HINT-NULL-01)
+    const hintBtn = (q.hint || gHelp || LH) && !rec.done ? el('button', { class: 'btn ghost hintbtn', type: 'button', onclick: () => { hintShown = true; rec.hinted = true; hintBox.hidden = false; hintBox.replaceChildren(...[el('b', {}, '💡 Hint'), q.hint ? en('p', {}, q.hint) : null, gBtn(), lhBox()].filter(Boolean)); hintBtn.remove(); hintBox.scrollIntoView({ block: 'nearest' }); } }, q.hint ? '💡 Hint' : '💡 Help me') : null;   // replaceChildren writes a null as the word "null" (HINT-NULL-01)
     actions.className = 'btnrow qacts'; actions.append(checkBtn); if (hintBtn) actions.append(hintBtn);
     // a photo of handwritten working, read by the server (1-year plan): calculations and written working only
     const camBtn = QE.working && QE.working.can() && /^(steps|num|expr|table|short|explain|scale|graph)$/.test(q.type) && !o.nested ? workingButton(q, host) : null;
@@ -658,5 +659,5 @@
       out.replaceChildren(el('img', { src: img, alt: 'Your working' }), el('div', {}, el('b', {}, 'Tutor Camday’s note'), el('p', {}, r && r.via === 'ai' ? r.feedback : WMSG[r && r.reason] || WMSG.busy))); };
     btn.extra = [pick, out]; return btn;
   }
-  window.QE = { figure: fig => figureBox(fig.kind, fig).box, contextBox, speak, showIds: false, aiMark: null, working: null, lastWrong: null, picStrip, listenDeck, el, en, setTxt, esc, grade, renderBody, practice, sentences, numbered, chose, answerText, whole, unfinished, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable };
+  window.QE = { figure: fig => figureBox(fig.kind, fig).box, contextBox, speak, showIds: false, aiMark: null, working: null, lastWrong: null, picStrip, listenDeck, el, en, setTxt, esc, grade, renderBody, practice, sentences, numbered, chose, wide, answerText, whole, unfinished, TYPE_VI, DIFF, shuffle, isTick, parseNum, dataTable, KIND };
 })();

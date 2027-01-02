@@ -28,13 +28,18 @@
 
   // SVG point in user units from a pointer event
   function pt(svg, e) { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
+  // a finger is wider than most handles: a press beside one, up to 22 px from its middle, takes the nearest
+  function beside(e) { if (e.target.closest('.drag') || getComputedStyle(e.target).cursor === 'pointer') return; let best, far = 1e9;
+    e.currentTarget.handles.forEach(([el, grab]) => { const r = el.getBoundingClientRect(), dx = Math.abs(e.clientX - r.left - r.width / 2), dy = Math.abs(e.clientY - r.top - r.height / 2); if (r.width && dx <= Math.max(22, r.width / 2) && dy <= Math.max(22, r.height / 2) && dx + dy < far) { far = dx + dy; best = grab; } });
+    if (best) best(e); }
   // make el draggable inside svg: move(x, y) gets user-unit coords; keyboard arrows call key(dx, dy)
   function drag(svg, el, move, end, key) {
     el.setAttribute('tabindex', '0'); el.classList.add('drag');
-    el.addEventListener('pointerdown', e => { e.preventDefault(); el.setPointerCapture(e.pointerId); el.classList.add('held');
+    const grab = e => { e.preventDefault(); el.setPointerCapture(e.pointerId); el.classList.add('held');
       const mv = ev => { const p = pt(svg, ev); move(p.x, p.y); };
       const up = () => { el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); el.classList.remove('held'); end && end(); };
-      mv(e); el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); });
+      mv(e); el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); };
+    el.addEventListener('pointerdown', grab); if (!svg.handles) { svg.handles = []; svg.addEventListener('pointerdown', beside); } svg.handles.push([el, grab]);
     if (key) el.addEventListener('keydown', e => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d) { e.preventDefault(); key(d[0], d[1]); end && end(); } });
   }
 
