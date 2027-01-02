@@ -121,14 +121,14 @@
     await loadIndex();
     let want = null; try { want = !idle && Number(sessionStorage.getItem('atomic.unit')); } catch (e) { }
     await loadUnit(want && unitReady(want) ? want : firstUnit(visitor));
-    S.me = await meP; S.profiles = {}; S.current = null; S.guest = false; S.org = null; works.clear();
+    S.me = await meP; setAside(); recs.clear(); S.profiles = {}; S.current = null; S.guest = false; S.org = null;
     if (!S.me) { if (!want) await loadUnit(firstUnit(true)); if (guestSaved()) startGuest(); return S; }   // a returning visitor carries on where they stopped
     [S.learners, S.sub, S.org] = await Promise.all([Backend.learners(), getSub().catch(() => ({ active: false, status: 'none' })), Backend.org ? Backend.org.me().catch(() => null) : null]);   // S.org: staff of a school
     const own = S.learners.find(l => l.user_id === S.me.user.id) || S.learners[0];
     let wantL = null; try { wantL = sessionStorage.getItem('atomic.learner'); } catch (e) { }
     const pick = (wantL && S.learners.find(l => l.id === wantL)) || own;
     if (pick) { let at, put; do { at = UNIT(); put = await readLearner(pick.id); } while (at !== UNIT()); put();   // once more when another unit was opened meanwhile
-      if (pick.consent_status !== 'pending') await adoptGuest(); await ensureOwnStage(true); }   // waiting for the child's yes: a visitor's work stays in the browser until then
+      adoptGuest(pick.consent_status === 'pending'); flush(); await ensureOwnStage(true); }
     return S;
   }
 
@@ -145,28 +145,27 @@
     S.states[unit] = strip(st); lastXp = xpNow();
     return st;
   }
-  // after sign-up / sign-in: bring the guest's work into the account where it has nothing yet: the unit that is open, and for a new account every unit the visitor worked in
-  async function adoptGuest() {
-    if (!guestSaved()) return false; const st = cur(); if (!st) return false;
-    const has = x => !!x && (Object.keys(x.items || {}).length > 0 || Object.values(x.video || {}).some(v => v && (v.completed || v.pos > 1 || Object.keys(v.stops || {}).length)));
-    const fresh0 = !Object.entries(S.states).some(([k, x]) => /-unit\d+$/.test(k) && has(x)), all = Object.keys(localStorage).filter(k => k.startsWith('atomic.guest.v1')); let any = false;
-    for (const key of fresh0 ? all : [gkey(st.unit)]) { const of = f => Number((key.match(f) || [])[1]), unit = unitId(of(/\.u(\d+)$/) || 3, of(/\.s(\d+)/) || 7);
-      let g = null; try { g = JSON.parse(localStorage.getItem(key)); } catch (e) { }
-      const to = unit === st.unit ? st : Object.assign(fresh(st.learner), S.states[unit], { id: st.id, unit, ts: Date.now() });
-      if (has(g) && !has(to)) { for (const k of ['video', 'items', 'stopsWrong', 'ws', 'days', 'marks', 'exp', 'notes']) if (g[k]) to[k] = g[k]; to.ts = Math.max(Date.now(), (to.ts || 0) + 1); S.states[unit] = strip(to); works.set(to, null); any = true; }
-      try { localStorage.removeItem(key); } catch (e) { } }
-    flush(); return any;
+  // the work of a visitor belongs to the learner who signs in next, as far as it is of this learner's Stage. It is put aside for this learner alone, and nothing stays for the next child at the computer;
+  // then it comes into the account where that has nothing yet, after the child's yes if one is missing (pending). What was put aside is there until the server has it (GUEST-WORK-01, GUEST-WORK-02)
+  const some = x => Object.values(x || {}).some(Boolean), did = x => !!x && (['items', 'notes', 'marks', 'stopsWrong', 'ws'].some(k => some(x[k])) || !!x.exp && (!!x.exp.done || x.exp.tries > 0 || some(x.exp.missions)) || Object.values(x.video || {}).some(v => v && (v.completed || v.pos > 1 || Object.keys(v.stops || {}).length)));
+  function adoptGuest(pending) {
+    const st = cur(); if (!st) return false; const place = 'atomic.visit.' + st.id, mine = got(place); let any = false;
+    try { for (const key of Object.keys(localStorage).filter(k => k.startsWith('atomic.guest.v1'))) { const of = f => Number((key.match(f) || [])[1]), g = of(/\.s(\d+)/) || 7, visit = got(key); localStorage.removeItem(key);   // first of all, also when the browser has no room left
+        if (did(visit) && (levelOf(g) === learnerStage() || enrolled(g) || S.tester)) { mine[unitId(of(/\.u(\d+)$/) || 3, g)] = visit; try { localStorage.setItem(place, JSON.stringify(mine)); } catch (e) { } } } } catch (e) { }
+    if (pending) return false;
+    for (const [unit, visit] of Object.entries(mine)) { const open = unit === st.unit, to = open ? st : Object.assign(strip(fresh(st.learner)), S.states[unit]); if (did(to)) continue;
+      if (!recs.has(unit)) record(st.id, unit, S.states[unit]); for (const k of ['video', 'items', 'stopsWrong', 'ws', 'days', 'marks', 'exp', 'notes']) if (visit[k]) to[k] = visit[k];
+      to.ts = Math.max(Date.now(), (to.ts || 0) + 1); S.states[unit] = strip(to); changed(unit, to); any = true; }
+    if (setAside()) localStorage.removeItem(place); return any;
   }
   // what the family allowed (newest row first); no row = no. Visitors have nobody to ask, so nothing optional is on for them
   const may = kind => { if (S.guest) return false; const r = (S.choices || []).find(x => x.kind === kind); return !!(r && r.given); };
   const refreshChoices = async () => { S.choices = await Backend.choices(S.current); return S.choices; };
   const strip = st => { const c = {}; for (const k of Object.keys(st)) if (!META.includes(k)) c[k] = st[k]; c.test = { drafts: (st.test || {}).drafts || {} }; return c; };
-  async function selectLearner(id) { if (!S.learners.some(x => x.id === id)) return null; works.clear(); return (await readLearner(id))(); }
-  const loose = () => Object.fromEntries(Object.entries(S.states).filter(([k]) => !/-unit\d+$/.test(k)).map(([k, v]) => [k, JSON.stringify(v)])); let sure = {};   // what belongs to no unit (word book, review cards, plan, games), and what of it the server surely has
-  { const save = Backend.saveProgress; Backend.saveProgress = function (id, k, x) { const p = save.apply(this, arguments); if (!/-unit\d+$/.test(k)) { const v = JSON.stringify(x); p.then(() => { sure[k] = v; }, () => { }); } return p; }; }
+  async function selectLearner(id) { if (!S.learners.some(x => x.id === id)) return null; const put = await readLearner(id); leaveLearner(); return put(); }   // also for the one who is here already: everything is read anew
   // everything of a learner for one unit; what comes back puts it in place
   async function readLearner(id, g = STAGE, n = UNO) {
-    const l = S.learners.find(x => x.id === id), unit = unitId(n, g), before = { ...sure }; if (!l) throw new Error('learner');
+    const l = S.learners.find(x => x.id === id), unit = unitId(n, g); if (!l) throw new Error('learner');
     // the learner's records load side by side (one round trip to the server, not ten one after the other)
     // opt: may be missing. Not the work of the other units and not the courses: read as none, a review written after it would replace all the cards, and a plan would look like the free one (LOAD-PART-01)
     const opt = (f, d) => Promise.resolve().then(f).catch(() => d);
@@ -177,32 +176,109 @@
       (async () => { if (Backend.checkAccess) await Backend.checkAccess(id).catch(() => { }); return Backend.enrolments ? Backend.enrolments(id) : []; })(),   // a year without study closes bought courses: check first, then read them
       opt(() => (Backend.isTester ? Backend.isTester(id) : false), false), opt(() => Backend.choices(id), [])]);
     return () => {
-      const mine = [...works.keys()].filter(x => x.id === id), own = mine.find(x => x.unit === unit), newer = (x, s) => (x && (!s || x.ts > s.ts) ? strip(x) : s);   // what this page changed a moment ago was perhaps not at the server yet when it answered
-      const st = Object.assign(fresh(l), newer(own, saved));
+      const first = S.current !== id; if (first) { setAside(); recs.clear(); PAGE = name(); S.current = id; }   // the records of two learners never mix; and who reads a learner anew is a new page, whose numbers claim nothing that it has not read
+      settle(id, unit, saved); S.states = {}; for (const k of new Set([...Object.keys(states || {}), ...recs.keys()])) S.states[k] = /-unit\d+$/.test(k) && !recs.has(k) ? bare(states[k]) : settle(id, k, (states || {})[k]);
+      if (first) takeOver(id, states || {});
+      const st = Object.assign(fresh(l), plain(recs.get(unit)));   // after everything that came in is part of it
       st.id = l.id; st.unit = unit; st.name = l.certificate_name || l.nickname; st.alias = l.nickname; st.learner = l;
       st.test = st.test || { drafts: {}, attempts: [] };
       st.test.attempts = attempts;
       st.results = results;
       st.days = Array.from(new Set([...(st.days || []), ...(days || [])]));   // the streak counts every unit
       st.cert = cert;
-      const old = S.states, now = S.current === id ? loose() : {}; S.states = states || {}; for (const x of mine) S.states[x.unit] = newer(x, S.states[x.unit]);
-      const kept = Object.keys(now).filter(k => now[k] !== before[k]); for (const k of kept) S.states[k] = old[k];   // the same for a word or a card that the server did not surely have when it was asked
-      sure = Object.assign(loose(), Object.fromEntries(kept.map(k => [k, sure[k]])));
       S.enrolments = enrol || []; S.tester = !!tester; S.choices = choices || [];
       S.multiStage = !!(Backend.isMultiStage && Backend.isMultiStage(id));   // preview only (automated tests)
-      if (own) { works.delete(own); works.set(st, newer(own, saved) === saved || null); }   // ours is the newer one: it goes out (again), whatever became of its last save
-      S.profiles = { [id]: st }; S.current = id; S.states[unit] = strip(st); lastXp = xpNow();
+      recs.get(unit).now = st; S.profiles = { [id]: st }; S.states[unit] = strip(st); lastXp = xpNow();
       refreshView();   // free plan: hide what the learner has not bought
       try { sessionStorage.setItem('atomic.learner', id); } catch (e) { }
       return st;
     };
   }
-  function leaveLearner() { flush(); S.current = null; S.profiles = {}; try { sessionStorage.removeItem('atomic.learner'); } catch (e) { } }
+  function leaveLearner() { flush(); setAside(); S.current = null; S.profiles = {}; try { sessionStorage.removeItem('atomic.learner'); } catch (e) { } }
   async function refreshAccount() { S.me = await Backend.me(); if (!S.me) return; S.learners = await Backend.learners(); S.sub = await getSub().catch(() => S.sub); }
 
   const cur = () => (S.current ? S.profiles[S.current] : null);
   let saveTimer = null;
-  const works = new Map();   // every work that changed on this page, and how its save stands: null = to be sent (or not taken), an object = on its way, true = taken. Each goes out under its own unit, also when another one is open by then
+  /* ---------- saving ----------
+     Every record of a learner goes the same way: a unit, the word book of a course, the review cards, the plan … A copy that leaves this page has a number, [page, number], and names in `_v` the copies that are part of it, itself at the end.
+     The database takes a save only when that save knows the newest copy in the table (public.progress_newer), and drops one that is part of the table already. Else another tab or device saved meanwhile: the page joins both and sends the result.
+     So the order in which saves arrive, an answer that gets lost, a second tab and the clock of the device do no harm (SAVE-ORDER-01, SAVE-ORDER-02, NONUNIT-SAVE-01).
+     recs: what this page holds. now: the living object; v: the numbers of the copies that are part of it; all: those copies, as far as they may still be needed (on: the server surely has it); put: null = to be sent, an object = on its way, true = taken */
+  const recs = new Map(), name = () => Math.random().toString(36).slice(2, 10); let PAGE = name(), nth = 0;
+  const last = a => a[a.length - 1], knows = (v, e) => !e || v.some(x => x[0] === e[0] && x[1] >= e[1]), holds = (x, y) => (y.sum ? y.v.every(e => knows(x.v, e)) : knows(x.v, last(y.v)));   // holds: y is part of x
+  const bare = x => { const { _v, ...y } = x || {}; return y; }, copyOf = x => ({ v: (x || {})._v || [], s: JSON.stringify(bare(x)) }), plain = r => (/-unit\d+$/.test(r.key) ? strip(r.now) : r.now);
+  const learn = (r, v) => { r.v = [...r.v.filter(x => !v.some(y => y[0] === x[0] && y[1] > x[1])), ...v.filter(x => !knows(r.v, x))].slice(-30); };
+  const record = (id, key, there) => { const c = copyOf(there), r = { id, key, now: bare(there), v: c.v, all: [c], put: true }; c.on = true; recs.set(key, r); return r; };
+  const changed = (key, now) => { const r = recs.get(key) || record(S.current, key); r.now = now; r.put = null; return r; };
+  // a record that belongs to no unit: the page has a new one (or changed the one it has)
+  const keep = (key, now) => { S.states[key] = now; return !S.current || S.guest ? Promise.resolve(false) : send(changed(key, now)); };
+  // the server surely has this copy. What is part of it is only needed for a copy that stands beside it, started from the same one and is perhaps part of what comes next
+  const sure = (r, c) => { c.on = true; r.all = r.all.filter(x => x === c || !holds(c, x) || r.all.some(y => y !== x && holds(y, x) && !holds(y, c) && !holds(c, y))); };
+  // the server's copy. now: it was asked for after the last save. Else it may be older than what the server has by now, and then it is left alone: a save that does not fit brings the newest one
+  function settle(id, key, there, now) {
+    const r = recs.get(key); if (!r) return record(id, key, there).now;
+    if (there) { const c = copyOf(there); if ((now || r.all.every(x => !x.on || holds(c, x))) && meet(r, c, [c])) sure(r, c); }
+    return plain(r);
+  }
+  // another copy comes in: the server's, or what a closed page left behind (more: what came with it). Whatever either side changed since the newest copy that is part of both counts.
+  // none: after forty saves of other pages an old number is named no more; then the newest copy that the server surely had is the start. false: it is part of ours already
+  function meet(r, c, more) {
+    if (c.v.length ? holds(r, c) : r.v.length) return false;
+    const all = [...r.all, ...more], start = root(r, c, all) || last(more.filter(x => x.on)) || last(r.all.filter(x => x.on)) || { s: '{}' }; r.all.push(...more); join(JSON.parse(start.s), r.now, JSON.parse(c.s)); learn(r, c.v); if (r.put !== true) r.put = null; return true;
+  }
+  // the newest of these copies that is part of a and of b. Two that stand side by side are joined first, from what they have in common themselves
+  const root = (a, b, all) => all.filter(x => holds(a, x) && holds(b, x)).reduce((p, x) => { if (!p || holds(x, p)) return x; if (holds(p, x)) return p;
+    const now = JSON.parse(p.s), q = { v: p.v, sum: true }; join(JSON.parse((root(p, x, all) || { s: '{}' }).s), now, JSON.parse(x.s)); learn(q, x.v); q.s = JSON.stringify(now); return q; }, null);
+  const same = (x, y) => x === y || !!x && !!y && typeof x === 'object' && typeof y === 'object' && Array.isArray(x) === Array.isArray(y) && Object.keys(x).length === Object.keys(y).length && Object.keys(x).every(k => same(x[k], y[k]));
+  const map = x => !!x && typeof x === 'object' && !Array.isArray(x);
+  // m: this page's copy, changed in place, because the page holds on to its parts; b: what both started from; t: the other copy; of: the name of this part. What one side changed or took away counts; where both changed the same thing:
+  // seconds and points are added, lists joined, the best result and the later time stay, a question that is done goes before one that is not, else this page's
+  function join(b, m, t, of) { const own = (x, k) => (x && Object.prototype.hasOwnProperty.call(x, k) ? x[k] : undefined), has = (L, x) => (L || []).some(y => same(x, y));
+    for (const k of new Set([...Object.keys(t), ...Object.keys(m)])) { const B = own(b, k), M = own(m, k), T = own(t, k), day = of === 'log', sum = day || ['time', 'xp', 'played'].includes(k);
+      if (same(T, B) || !sum && !map(M) && same(T, M)) continue;
+      if (map(M) && map(T)) { if ('tries' in M && !M.missions && !same(M, B)) { if (T.done && !M.done) Object.assign(M, T); } else join(B, M, T, k); }
+      else if (same(M, B)) { if (T === undefined) delete m[k]; else m[k] = T; }
+      else if (B !== undefined && (M === undefined || T === undefined)) delete m[k];
+      else if (day) m[k] = [0, 1].map(i => ((M || [])[i] || 0) + ((T || [])[i] || 0) - ((B || [])[i] || 0));
+      else if (sum) m[k] = M + T - (B || 0);
+      else if (['days', 'ws', 'used', 'words'].includes(k) && Array.isArray(M) && Array.isArray(T)) m[k] = [...M.filter(x => has(T, x) || !has(B, x)), ...T.filter(x => !has(M, x) && !has(B, x))];
+      else if (k === 'done' || k === 'completed') m[k] = M || T;
+      else if (['ts', 'best'].includes(k) || ['best', 'by'].includes(of)) m[k] = Math.max(M, T); }
+  }
+  // a numbered copy of what a record is now
+  function numbered(r) {
+    const s = JSON.stringify(plain(r)), c = last(r.all); if (!c.on && c.s === s && c.v === r.v) return c;
+    learn(r, [[PAGE, ++nth]]); r.all = [...r.all.filter(x => x.on), ...r.all.filter(x => !x.on).slice(-7), { v: r.v, s }]; return last(r.all);
+  }
+  // one save of a record at a time, the next one takes along what changed meanwhile; only a page that is being left and a paper that starts or is handed in do not wait. true: the server has it
+  async function send(r, leaving, tries = 5) {
+    if (r.id === 'guest') { r.put = true; try { localStorage.setItem(gkey(r.key), JSON.stringify(strip(r.now))); } catch (e) { } return true; }
+    while (r.busy && !leaving) { await r.busy; if (r.put === true) return true; }
+    const busy = r.busy = attempt(r, leaving), ok = await busy; if (r.busy === busy) r.busy = null; if (recs.get(r.key) === r) setAside();
+    return ok || recs.get(r.key) === r && (r.err || {}).code === 'progress_conflict' && tries > 1 && send(r, false, tries - 1);
+  }
+  const inTime = p => Promise.race([p, new Promise((_, no) => setTimeout(no, 30000, new Error('no answer')))]);   // a request that never ends holds nothing up
+  async function attempt(r, leaving) {
+    let put; try {
+      if (r.err && !leaving) { const there = await inTime(Backend.loadProgress(r.id, r.key)); if (recs.get(r.key) !== r) return false; S.states[r.key] = settle(r.id, r.key, there, true); lastXp = xpNow(); }   // the last save had no answer, or another tab was faster: first see what the server has
+      const c = numbered(r); c.sent = true; put = r.put = {};
+      await inTime(Backend.saveProgress(r.id, r.key, { ...JSON.parse(c.s), _v: c.v }));
+      sure(r, c); r.err = null; if (r.put === put) r.put = true; return true;
+    } catch (e) { r.err = e; if (r.put === put) r.put = null; return false; }
+  }
+  // what the server has not taken yet stays in the browser for this learner, also when the page is closed without a net or somebody else signs in
+  const BOX = 'atomic.unsent.', got = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
+  function setAside() {
+    const id = S.current; if (!id || S.guest) return false; const box = {}, key = BOX + id + '.' + PAGE; let here = false; try { here = !!localStorage.getItem(key); } catch (e) { }
+    for (const r of recs.values()) if (r.put !== true) { const c = numbered(r); if (!here) r.all.forEach(x => { x.sent = true; }); r.all = r.all.filter(x => x === c || x.on || x.sent); box[r.key] = r.all; }   // a copy that was only put aside is needed no more, unless another page took the box
+    try { if (Object.keys(box).length) localStorage.setItem(key, JSON.stringify(box)); else localStorage.removeItem(key); return true; } catch (e) { return false; }
+  }
+  // the next page of this learner takes it over, and only right after it has read the learner: so no two pages take from each other, and what one of them counts is never counted twice
+  function takeOver(id, states) {
+    let boxes = []; try { boxes = Object.keys(localStorage).filter(k => k.startsWith(BOX + id + '.')); } catch (e) { }
+    const done = boxes.filter(b => { try { for (const [k, all] of Object.entries(got(b))) { const r = recs.get(k) || record(id, k, states[k]); if (meet(r, last(all), all)) r.put = null; S.states[k] = plain(r); } return true; } catch (e) { return false; } });
+    if (done.length && setAside()) done.forEach(b => localStorage.removeItem(b));   // not before ours is written
+  }
   // what each day brought: [XP, seconds]. Kept with the unit for three weeks; the home page adds the units up (DAY-LOG)
   const dayLog = st => { const L = st.log = st.log || {}, d = today(); if (!L[d]) { Object.keys(L).sort().slice(0, -20).forEach(k => delete L[k]); L[d] = [0, 0]; } return L[d]; };
   function persist() {
@@ -211,7 +287,7 @@
     S.states[st.unit] = strip(st);
     const x = xpNow(); if (lastXp != null && x > lastXp) { dayLog(st)[0] += x - lastXp; const L0 = TestRules.levelOf(lastXp), L1 = TestRules.levelOf(x); try { window.dispatchEvent(new CustomEvent('atomic:xp', { detail: { gain: x - lastXp, xp: x, level: L1, levelUp: L1 > L0 } })); } catch (e) { } }
     lastXp = x;
-    works.set(st, null); clearTimeout(saveTimer); saveTimer = setTimeout(flush, 800);
+    changed(st.unit, st); clearTimeout(saveTimer); saveTimer = setTimeout(flush, 800);
   }
   /* ---------- XP & levels across every unit (same formula as the server) ---------- */
   let lastXp = null;
@@ -229,16 +305,12 @@
   const totalSeconds = () => Object.entries(S.states || {}).filter(([k]) => k.startsWith(`stage${STAGE}-`)).reduce((a, [, x]) => a + ((x && x.time) || 0), 0);
   const estMinutes = n => (((INDEX && INDEX.units.find(u => u.n === n)) || {}).est) || 0;
   let saving = null;   // the last save on its way to the server
-  function flush() {
-    const out = [...works.keys()].filter(st => works.get(st) === null); if (!out.length) return saving;
-    return saving = Promise.all(out.map(st => {
-      if (st.id === 'guest') { works.delete(st); try { localStorage.setItem(gkey(st.unit), JSON.stringify(strip(st))); } catch (e) { } return null; }
-      const save = {}, end = taken => { if (works.get(st) === save) works.set(st, taken || null); }; works.set(st, save);   // end: it may have changed again meanwhile
-      // shortcut: a save that failed here goes over what another tab did in the same unit since, until the database refuses an older ts
-      return Backend.saveProgress(st.id, st.unit, strip(st)).then(() => end(true), () => end(false)); }));   // attempts live on the server
+  function flush(leaving) {
+    const out = [...recs.values()].filter(r => r.put === null); return out.length ? saving = Promise.all(out.map(r => send(r, leaving === true))) : saving;
   }
   const signOut = async () => { await Promise.race([flush(), new Promise(r => setTimeout(r, 3000))]); await Backend.signOut(); };   // the last answers first: the server takes none after the sign-out. Three seconds at most
-  window.addEventListener('pagehide', flush); document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });   // phones often never fire pagehide
+  const leave = () => { flush(true); setAside(); }; window.addEventListener('pagehide', leave); document.addEventListener('visibilitychange', () => { if (document.hidden) leave(); });   // phones often never fire pagehide
+  window.addEventListener('online', () => flush());
 
   /* ---------- access ---------- */
   const canOpen = secId => (S.guest ? FREE_SECTIONS.includes(secId) : freeMode() ? FREE_SECTIONS.includes(secId) || tryUnit(parseInt(secId)) : !!S.sub.active);   // an account keeps what a visitor has, in every course (SIGNUP-CLOSES-02)
@@ -396,7 +468,7 @@
   async function startClock(unit, form, T = unit === UNIT() && C.tests || {}) {   // T: the papers as the page holds them
     const was = unit === UNIT() && cur().test.drafts[form], now = was && (((await Backend.loadProgress(cur().id, unit).catch(() => null) || {}).test || {}).drafts || {})[form];
     if (now && (!was.deadline || now.ts > was.ts)) Object.assign(was, now);   // another tab has written answers since this one was loaded: they go on, not the older copy (TAB-OLD-01)
-    if (cur()) works.set(cur(), null); await flush();   // the server looks at the saved work before it starts the clock: what this page shows, not an older copy another tab has saved (the hand-in sends it too)
+    if (cur()) changed(cur().unit, cur()); await flush(true);   // the server looks at the saved work before it starts the clock: what this page shows, not an older copy another tab has saved (the hand-in sends it too)
     // the server marks the questions it gives out at the start. A page with other ones (open while they changed, or loaded again since) takes the server's; then the clock starts, or goes on (AB-LIVE-SITTING-02)
     let r; for (let n = 0; !r; n++) try { r = await Backend.startTest({ learnerId: cur().id, unit, form, rev: T[form] ? TestRules.paperRev(T[form]) : undefined }); } catch (x) { if (!x.paper || n > 1) throw x; T[form] = x.paper; }   // twice: during a change two servers may hold different questions
     const skew = r.now ? Date.now() - Date.parse(r.now) : 0;   // the device clock may differ from the server's
@@ -431,11 +503,11 @@
     return { state: 'ready', form: nextForm(st), retake: true };
   }
   async function submitTest(st, form, answers, clientKey, meta, unitId) {
-    flush(); works.set(st, null); await Backend.saveProgress(st.id, st.unit, strip(st));
+    const work = changed(st.unit, st); if (!await send(work, true)) throw work.err;   // at once, also while an earlier save hangs
     const r = await Backend.submitTest({ learnerId: st.id, unit: st.unit, form, answers, clientKey, meta });
     const i = st.test.attempts.findIndex(a => a.id === r.attempt.id);
     if (i >= 0) st.test.attempts[i] = r.attempt; else st.test.attempts.push(r.attempt);
-    st.solutions = Object.assign(st.solutions || {}, r.solutions);
+    st.solutions = Object.assign(st.solutions || {}, r.solutions); changed(st.unit, st);   // they go out with the next save
     await refreshResults(st); return r;
   }
   async function refreshAttempts(st) { st.test.attempts = await Backend.attempts(st.id, st.unit); await refreshResults(st); }
@@ -545,7 +617,7 @@
     STAGES, switchStage, get moving() { return moving; }, settled, stageLocked, LOCKED, PRIMARY, levelName, get IS_PRIMARY() { return PRIMARY(STAGE); }, MATHS, stageNo, subjectOf, stageLabel, stageName, unitCount, get IS_MATHS() { return MATHS(STAGE); }, ESL, get IS_ESL() { return ESL(STAGE); },
     unitId, unitReady, switchUnit, loadIndex, peekUnit, cached, loadFinal, get FINAL() { return FINAL; },
     stopRec, openDrill, banked, xpNow, levelInfo, unitSeconds, totalSeconds, estMinutes, seqLock, unitOpen, learnerStage, enrolled, enrol, buy, refreshEnrolments: afterPurchase, freeMode, mayTry, freeUnit, guestUnit, freeStart, begun, expiredCourses, hasTutor, orgStudent, MOVE_ON, levelOf, subjectKeys, myCourses, courseProgress, levelProgress, unitStars, canBuy, ensureOwnStage, startClock, refreshFinal, finalPassed, submitFinal, dropCache, withOv, activity,
-    boot, selectLearner, leaveLearner, refreshAccount, cur, persist, flush, signOut, canOpen,
+    boot, selectLearner, leaveLearner, refreshAccount, cur, persist, keep, flush, signOut, canOpen,
     sec, secs, vstate, stopDone, stopsLeft, videoDone, isRead, reqLeft, reqDone, secDone, secLock, unitLock, bookLock, practiceOpen, firstMissingIn, missingForTest,
     attempts, lastAttempt, passed, isPass, nextForm, remKey, remLeft, testState, submitTest, refreshAttempts, refreshResults,
     unitStatus, rankScore, xp, streak, stageComplete, startGuest, adoptGuest,

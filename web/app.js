@@ -680,7 +680,7 @@
         planBox.append(el('ol', { class: 'xplan' }, ...pl.weeks.slice(0, 4).map(x => el('li', {}, x.mock ? el('span', {}, `Week ${x.week}: mock papers and your weakest topics`)
           : el('span', {}, `Week ${x.week}: `, ...x.units.flatMap((u, i) => [i ? ', ' : '', el('a', { href: '#u-' + u.n }, `Unit ${u.n}`)]))))),
           pl.weeks.length > 4 ? el('small', { class: 'muted' }, `…and ${pl.weeks.length - 4} more week${pl.weeks.length - 4 === 1 ? '' : 's'}`) : ''); };   // '' and not null: the browser's own append writes null as a word (HINT-NULL-01)
-      pick.onchange = () => { (Core.S.states = Core.S.states || {}).plan = { exam: pick.value }; Backend.saveProgress(st.id, 'plan', { exam: pick.value }).catch(() => { }); drawPlan(pick.value); };
+      pick.onchange = () => { Core.keep('plan', { exam: pick.value }); drawPlan(pick.value); };
       body.append(...(e.tested ? [el('div', { class: 'xest' }, el('b', { id: 'examScale', style: 'font-size:30px' }, `${e.scale}`), el('span', { class: 'muted' }, ' / 6.0')),
         el('small', { class: 'muted' }, `Range ${e.low}–${e.high} · from ${e.tested} of ${e.total} Unit Tests. An estimate, not an official Cambridge score.`)] : [el('p', { class: 'muted', id: 'examNone', style: 'margin:6px 0' }, 'Your estimate appears after your first Unit Test.')]),
         el('div', { style: 'display:flex;gap:8px;align-items:center;margin:10px 0 4px' }, el('b', {}, 'Exam:'), pick), planBox);
@@ -707,7 +707,7 @@
   // an English quiz taken again: the new result counts, the one before stays on record
   function keepQuiz(got) {
     const S0 = Core.S.states, was = S0.placement, next = Object.assign({}, was, got, { results: Object.assign({}, was.results, got.results), repaired: Object.fromEntries(Object.entries(was.repaired || {}).filter(([k]) => !got.results[k.split('-')[0]])), before: was });
-    S0.placement = next; Backend.saveProgress(st.id, 'placement', next).catch(() => { });
+    Core.keep('placement', next);
   }
   async function viewGaps(code, n) {
     const m = $main(); if (Core.freeMode()) { m.append(guestWall('The gap practice comes with the full course')); return; }
@@ -718,7 +718,7 @@
     m.append(band({ id: 'gapHead', small: 'Fix the gaps', title: `${ReportCore.courseName(code)} · Unit ${n}: ${u.t}`, sub: `${qs.length} questions from this unit. Get 75% right first time to mark the gap as fixed.` }), result);
     const finish = () => { if (!recs.every(r => r.done)) return; const pct = Math.round(recs.filter(r => r.first).length / recs.length * 100);
       const rep = Object.assign({}, P.repaired, { [`${code}-${n}`]: Math.max(pct, (P.repaired || {})[`${code}-${n}`] || 0) }), next = Object.assign({}, P, { repaired: rep });
-      Core.S.states.placement = next; Backend.saveProgress(st.id, 'placement', next).catch(() => { });
+      Core.keep('placement', next);
       setEnd(result, el('div', { class: 'banner ' + (pct >= 75 ? 'info' : 'adv'), id: 'gapResult' }, el('b', {}, `${pct}% right first time. `), pct >= 75 ? 'Gap fixed – well done!' : 'Not yet – look back at the questions you missed, then try again tomorrow.'),
         el('a', { class: 'btn primary', href: '#home' }, 'Back to the dashboard')); if (pct >= 75) confetti(); };
     oneByOne(m, qs, (q, card, i, seen) => QE.practice(q, card, { rec: recs[i], free: true, seed: st.id + 'gap', onCheck: onCheck(card, q, recs[i]), save: () => { }, onDone: () => { const r = recs[i]; if (r.first == null) r.first = !!r.ok && r.tries === 1; seen(); finish(); } }),   // the question engine marks rec.done itself
@@ -730,7 +730,7 @@
     const S0 = Core.S.states = Core.S.states || {}, before = JSON.stringify(S0.streak || {}), used0 = ((S0.streak || {}).used || []).length;
     const fz = window.StudyCore.freeze(st.days, S0.streak, Core.today());
     if (JSON.stringify(fz) === before) return;
-    S0.streak = fz; Backend.saveProgress(st.id, 'streak', fz).catch(() => { });
+    Core.keep('streak', fz);
     if (fz.used.length > used0) setTimeout(() => toast('A streak freeze kept your streak going.'), 600);
     else if (fz.e === Core.today()) setTimeout(() => toast('7 days in a row – you earned a streak freeze.'), 600);
   }
@@ -766,7 +766,7 @@
   const readyUnits = () => Core.INDEX.units.filter(u => u.ready).map(u => ({ unit: u.id || Core.unitId(u.n), n: u.n, t: u.t }));
   const statesNow = () => Object.assign({}, Core.S.states, { [Core.UNIT]: st });   // the open unit's answers may not be saved yet
   const revNow = () => Object.assign({}, (Core.S.states || {}).review);
-  const saveRev = r => { (Core.S.states = Core.S.states || {}).review = r; Backend.saveProgress(st.id, 'review', r).catch(() => { }); };
+  const saveRev = more => Core.keep('review', Object.assign(Core.S.states.review || {}, more));   // more: the cards that changed
   const myCards = rev => SC.cards(statesNow(), Core.STAGE, window.Words ? Words.list() : [], rev);
   const markable = q => !['say', 'explain', 'para'].includes(q.type) && !q.audio && !q.teacher && !SC.oneAnswer(q);   // marked in the browser, no recording of the learner
   const gapPool = pack => pack.sections.flatMap(s => (s.req || []).concat(s.prac || [], (s.reserve || []).filter(q => q.pool === 'prac' && q.reason))).filter(markable);   // from the reserve only questions that say why an answer is wrong (GAP-WHY-01)
@@ -855,7 +855,7 @@
     const recs = qs.map(() => ({ tries: 0 })), rev = revNow(), result = el('div', { 'aria-live': 'polite' });
     m.append(band({ id: 'targetHead', title: 'Target practice', sub: `${qs.length} questions from your weakest units. The ones you miss come back as review cards.` }), result);
     const finish = () => { if (!recs.every(r => r.done)) return; const right = recs.filter(r => r.first).length, pct = Math.round(right / recs.length * 100);
-      rev._t = T; saveRev(rev);
+      rev._t = T; saveRev({ _t: T });
       setEnd(result, el('section', { class: 'card endcard ' + (pct >= 75 ? 'good' : ''), id: 'targetResult' }, el('div', { class: 'endbig' }, countUp(el('b', {}, '0'), right), el('span', {}, `/ ${recs.length}`)),
         el('h2', {}, `${pct}% right first time.`), el('p', {}, pct >= 75 ? 'Well done!' : 'Your review cards will bring the missed questions back.'),
         el('div', { class: 'btnrow' }, el('a', { class: 'btn primary', href: '#strengths' }, 'See strengths and weaknesses'), el('a', { class: 'btn ghost', href: '#home' }, 'Back to the dashboard'))));
@@ -889,7 +889,7 @@
     m.append(band({ id: 'revHead', title: 'Review cards', sub: quiet ? '' : rule, mid: quiet && keys.length ? [el('div', { class: 'revcount' }, count, prog)] : [] }), el('div', { class: 'revwrap' }, ...(quiet ? [] : [count, keys.length ? prog : null])));
     const host = el('div', { id: 'revHost', class: quiet ? 'calm' : null }); m.querySelector('.revwrap').append(host); if (quiet) m.append(el('p', { class: 'muted revrule' }, rule));   // the card first, the rule behind it after
     let i = 0, right = 0;
-    const save = (k, ok) => { if (ok) right++; rev[k] = SC.grade(rev[k], ok, T); rev._r = T; saveRev(rev); const L = host.querySelector('.revstep'); if (L) L.replaceWith(stepEl(rev[k].b)); prog.children[i - 1] && (prog.children[i - 1].className = ok ? 'ok' : 'no'); return rev[k]; };
+    const save = (k, ok) => { if (ok) right++; rev[k] = SC.grade(rev[k], ok, T); rev._r = T; saveRev({ [k]: rev[k], _r: T }); const L = host.querySelector('.revstep'); if (L) L.replaceWith(stepEl(rev[k].b)); prog.children[i - 1] && (prog.children[i - 1].className = ok ? 'ok' : 'no'); return rev[k]; };
     const stepEl = b => el('span', { class: 'revstep' }, el('small', {}, !b ? 'New card' : b > 5 ? 'Learnt' : `Step ${b} of 5`), ladder(b || 0, !b ? 'New card' : `Step ${Math.min(b, 5)} of 5`));
     const after = c => el('p', { class: 'revnext' }, c.b > 5 ? 'Learnt – this card is finished.' : c.b === 1 && c.d === T + 1 ? 'Back tomorrow.' : `Back in ${SC.GAP[c.b]} days.`);
     const shell = (src, b, ...kids) => el('div', { class: 'revstack' + (keys.length - i > 0 ? ' more' : '') },
@@ -919,7 +919,7 @@
         return;
       }
       let q = null; try { q = qIn(await packOf(a), b); } catch (e) { }
-      if (!q || !markable(q)) { rev[k] = { b: 6, d: 0 }; saveRev(rev); return next(); }   // the question was changed or cannot be marked here: the card retires
+      if (!q || !markable(q)) { rev[k] = { b: 6, d: 0 }; saveRev({ [k]: rev[k] }); return next(); }   // the question was changed or cannot be marked here: the card retires
       const u = unitOf(a) || {}, rec = { tries: 0 }, qhost = el('div', { class: 'qcard revq' });
       const sh = shell(el('span', { class: 'revsrc' }, u.n ? unitIcon(u.n) : null, u.n ? `Unit ${u.n}` : '', ' ', en('small', {}, u.t || '')), box0, qhost); host.append(sh);
       QE.practice(q, qhost, { rec, free: true, seed: st.id + 'rev', onCheck: onCheck(sh.firstChild, q, rec), save: () => { }, onDone: () => { if (rec.graded) return; rec.graded = true; const c = save(k, !!rec.ok && rec.tries === 1);
@@ -3122,7 +3122,7 @@
         btn('Complete all sections → Unit Test', () => { fill(C.sections.map(s => s.id)); }, 'simAll'),
         el('button', { class: 'btn small', type: 'button', id: 'simOthers', onclick: async () => { await Backend.demo.simulateOtherUnits(st.id, 82); await Core.refreshResults(st); msg.textContent = `Done – the other ${Core.unitCount() - 1} units are marked as passed at 82%.`; setTimeout(render, 500); } }, 'Pass the other 13 units (82%)'),
         el('button', { class: 'btn small', type: 'button', id: 'simLessons', onclick: async () => { for (const u of Core.INDEX.units) { const key = Core.unitId(u.n), s0 = key === Core.UNIT ? st : (Core.S.states[key] || {}); s0.video = s0.video || {};
-          for (const s of u.sections || []) s0.video[s.id] = Object.assign({ pos: 0, stops: {} }, s0.video[s.id], { completed: true }); if (key !== Core.UNIT) { Core.S.states[key] = s0; await Backend.saveProgress(st.id, key, s0); } }
+          for (const s of u.sections || []) s0.video[s.id] = Object.assign({ pos: 0, stops: {} }, s0.video[s.id], { completed: true }); if (key !== Core.UNIT) await Core.keep(key, s0); }
           Core.persist(); msg.textContent = 'Done – every lesson of this stage is marked as finished.'; setTimeout(render, 500); } }, 'Finish every lesson'),
         el('button', { class: 'btn small', type: 'button', id: 'simFinal', onclick: async () => { Backend.demo.simulateFinal(st.id, 80); await Core.refreshFinal(); msg.textContent = 'Done – an end-of-year exam is marked as passed at 80%.'; setTimeout(render, 500); } }, 'Pass an end-of-year exam (80%)'),
         el('button', { class: 'btn small', type: 'button', id: 'simXp', onclick: async () => { Backend.demo.simulateXp(st.id, 400); await Core.selectLearner(st.id); msg.textContent = 'Done – +4 800 XP (level 10).'; setTimeout(render, 500); } }, 'Add XP to reach level 10'),
@@ -3575,7 +3575,7 @@
   // exam-room tools: words to learn, questions to come back to (kept with the learner, like the games), and a Periodic Table
   const pcNotesKey = () => 'atomic.pcnotes.' + (st ? st.id : '');
   function pcNotes() { let n = (Core.S.states || {}).pcnotes; if (!n) { try { n = JSON.parse(localStorage.getItem(pcNotesKey()) || 'null'); } catch (e) { } } n = n || {}; n.words = n.words || []; n.qs = n.qs || {}; return n; }
-  function pcNotesSave(n) { try { localStorage.setItem(pcNotesKey(), JSON.stringify(n)); } catch (e) { } if (st && !isGuest()) { Core.S.states = Core.S.states || {}; Core.S.states.pcnotes = n; Backend.saveProgress(st.id, 'pcnotes', n).catch(() => { }); } }
+  function pcNotesSave(n) { try { localStorage.setItem(pcNotesKey(), JSON.stringify(n)); } catch (e) { } if (st && !isGuest()) Core.keep('pcnotes', n); }
   // Periodic Table: all 118 elements (shared/exam-tools.js); tap one for its details; zoom and full screen. Opening it never touches the timer or the answers.
   function periodicTable(drawer) {
     const E = ExamTools.ELEMENTS, F = ExamTools.FAMILY; UI.ptZoom = UI.ptZoom || 1;
@@ -3879,8 +3879,8 @@
     const signed0 = () => !!(st && !isGuest()), lkey = () => 'atomic.games.v1' + (st ? '.' + st.id : '');
     const dflt = () => { const s = st ? Core.STAGE : 3; return { xp: 0, stage: s >= 1 && s <= 5 ? s : (s >= 11 && s <= 15) || (s >= 21 && s <= 25) ? Core.stageNo(s) : s >= 6 ? 5 : 3, subj: 'all', best: {}, words: {}, played: 0 }; };
     return { get signedIn() { return signed0(); }, get name() { return st ? st.alias || st.name : ''; }, go,
-      load: () => { const signed = signed0(), lk = lkey(); let s = null; if (signed) s = (Core.S.states || {}).games; if (!s) { try { s = JSON.parse(localStorage.getItem(lk) || 'null'); } catch (e) { } } return Object.assign(dflt(), s || {}); },
-      save: S => { const signed = signed0(), lk = lkey(); try { localStorage.setItem(lk, JSON.stringify(S)); } catch (e) { } if (signed) { Core.S.states = Core.S.states || {}; Core.S.states.games = S; Backend.saveProgress(st.id, 'games', S).catch(() => { }); } } };
+      load: () => { const signed = signed0(), lk = lkey(); let s = null; if (signed) s = (Core.S.states || {}).games; if (!s) { try { s = JSON.parse(localStorage.getItem(lk) || 'null'); } catch (e) { } } s = s || {}; return Object.assign(s, { ...dflt(), ...s }); },   // the record itself, not a copy: what another tab brings comes in here too
+      save: S => { const signed = signed0(), lk = lkey(); try { localStorage.setItem(lk, JSON.stringify(S)); } catch (e) { } if (signed) Core.keep('games', S); } };
   }
   // a lesson's key words as game words (Stages 1–6: the lesson word bank)
   function secGameWords(s) {
@@ -4831,7 +4831,7 @@
             let paid = !later && !free; if (paid) { try { await Core.buy(courses, amount, TERM()); } catch (x) { paid = false; } }
             if (paid) { try { await Core.ensureOwnStage(); } catch (x) { } C = Core.C; st = Core.cur(); }
             if (!paid) { try { await Core.ensureOwnStage(true); if (free) await Core.switchStage(first); } catch (x) { } C = Core.C; st = Core.cur(); }
-            const pl = quizFor(lv); if (pl && st && st.id) { if (st.learner && st.learner.consent_status === 'pending') Family.quizWaits(st.id, pl); else { (Core.S.states = Core.S.states || {}).placement = pl; Backend.saveProgress(st.id, 'placement', pl).catch(() => { }); } }   // placement quiz results, shown to staff in Admin › Users
+            const pl = quizFor(lv); if (pl && st && st.id) { if (st.learner && st.learner.consent_status === 'pending') Family.quizWaits(st.id, pl); else Core.keep('placement', pl); }   // placement quiz results, shown to staff in Admin › Users
             toast(paid ? `Welcome to Camday! You are enrolled in ${all ? 'the whole of Stage ' + lv : courses.map(SUBJ_NAME).join(' and ') + ' Stage ' + lv}.` : (hadGuest ? 'Account created – your guest progress is saved! ' : 'Account created! ') + `Units ${FREE_TWO} are open, with everything in them.`);
             const tell = () => { if (login) modal(`The login name of ${kid()}`, el('div', {}, el('p', { class: 'loginname', id: 'suLogin', 'data-notr': '1' }, el('b', {}, login)), el('p', {}, 'Log in with this name and the password you have just chosen.'), el('p', { class: 'muted' }, `Write it down. It is also in the letter to ${F.email}.`)), [{ t: 'I have written it down', cls: 'primary' }]); };
             if (later && !free) { UI.vqrKeys = courses; go('plans'); setTimeout(tell, 400); return; }
@@ -5082,6 +5082,13 @@
     if (m[1] === 'ex') { const n = Core.reqLeft(st, s).length; if (n && Core.videoDone(st, s)) toast(`Remember to finish ${s.id}: ${n} ${REQW()} question${n > 1 ? 's' : ''} left`); }
     else if (s.lab && !(((st.labs || {})[s.id] || {}).v || {}).done) toast(`Remember to finish the ${s.id} experiment`);
   }
+  // a page that stood open while a new version of the site came takes it at the next change of page; the name of the script file says which version it is. Asked at most every ten minutes (NEW-VERSION-01)
+  const SCRIPT = (document.querySelector('script[src^="b/app."]') || { getAttribute() { } }).getAttribute('src'); let asked = Date.now(), newer = false;
+  async function askVersion() {
+    if (!SCRIPT || newer || Date.now() - asked < 600000) return; asked = Date.now();
+    try { const t = await (await fetch('./', { cache: 'no-store' })).text(); newer = t.includes('src="b/app.') && !t.includes(SCRIPT); } catch (e) { }
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) askVersion(); });
   async function render() {
     if (labStop) { try { labStop(); } catch (e) { } labStop = null; }
     if (activeVideo) { try { activeVideo.pause(); activeVideo._off(); } catch (e) { } activeVideo = null; }
@@ -5094,6 +5101,7 @@
       if (Core.cur() && Focus.left() > 0 && r !== 'signup') { history.replaceState(null, '', '#' + Focus.route); confirmLeave(r); return; }   // a visitor who wants an account goes straight there: the answers come along
       focusOff();
     }
+    if (newer && !UI.su) { location.reload(); return; } askVersion();   // not while somebody fills in the sign-up: what is typed there is only on this page
     remindUnfinished(r);
     if (r === 'unit3') { location.replace('#u-3'); return; }
     if (/^cp[xr]-/.test(r)) { location.replace('#checkpoint'); return; }   // links into the Checkpoint exam room of before 28 Dec 2026
@@ -5228,7 +5236,7 @@
         S.states[k] = S.states[k] || {}; S.states[k].words = S.states[k].words || {}; return S.states[k].words; },
       save: () => { const s0 = Core.cur(); if (!s0) return; const k = wk(), state = { words: (Core.S.states[k] || {}).words || {} };
         if (Core.S.guest) { try { localStorage.setItem('atomic.words.v1.' + k, JSON.stringify(state)); } catch (e) { } return; }
-        Backend.saveProgress(s0.id, k, state).catch(() => { }); } });
+        Core.keep(k, state); } });
     window.addEventListener('pagehide', () => Words.flush());
     window.toastWord = t => toast(t);
   }

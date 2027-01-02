@@ -230,7 +230,7 @@
       async updateLearner(id, patch) { const l = mine(id); for (const k of ['nickname', 'certificate_name', 'school_id', 'school_other', 'grade', 'avatar', 'cover']) if (k in patch) l[k] = patch[k];   // the rest is a choice of the family: setChoice
         save(); return l; },
       async removeLearner(id) { const a = need(); mine(id); a.learners = a.learners.filter(l => l.id !== id); delete D.progress[id]; delete D.attempts[id]; delete D.results[id]; delete D.certs[id]; D.events = D.events.filter(e => e.learner_id !== id); save(); },
-      async loadProgress(lid, unit) { mine(lid); return ((D.progress[lid] || {})[unit]) || null; },
+      async loadProgress(lid, unit) { mine(lid); return JSON.parse(JSON.stringify((D.progress[lid] || {})[unit] || null)); },
       async allDays(lid) { mine(lid); return [].concat(...Object.values(D.progress[lid] || {}).map(p => (p && p.days) || [])); },
       async allStates(lid) { mine(lid); return JSON.parse(JSON.stringify(D.progress[lid] || {})); },
       async isTester(lid) { return !!((((D.admin || {}).testers) || {})[lid]); },
@@ -308,7 +308,9 @@
         if (action === 'result') { const a = A.filter(x => x.sum.paper === P.id && (!b.n || x.sum.n === b.n)).pop(); if (!a) throw err('no_attempt'); return { attempt: a.sum, answers: a.answers, result: PaperCore.mark(P, a.answers), paper: PaperCore.publicPaper(P) }; }
         throw err('action'); },
       async saveProgress(lid, unit, state) { const l = mine(lid); await this.checkAccess(lid); (D.active = D.active || {})[lid] = new Date().toISOString();
-        const had = (D.progress[lid] || {})[unit]; if (had && had.ts > (state || {}).ts) return;   // a late save never goes over a newer one: public.progress_newer
+        const had = (D.progress[lid] || {})[unit], o = ((had || {})._v || []).slice(-1)[0], n = ((state || {})._v || []).slice(-1)[0], knows = (v, e) => v.some(x => x[0] === e[0] && x[1] >= e[1]);   // as public.progress_newer
+        if (o && n && !knows(state._v, o)) { if (knows(had._v, n)) return; throw err('progress_conflict'); }
+        if (!(o && n) && had && had.ts > (state || {}).ts) return;
         const first = !had; (D.progress[lid] = D.progress[lid] || {})[unit] = JSON.parse(JSON.stringify(state));
         if (unit === 'placement' && first && state && state.results && Object.keys(state.results).length)   // same as the queue_placement_email trigger
           (D.outbox = D.outbox || []).push({ to_email: l.parent_email || (acct() || {}).email, kind: 'placement_result', data: Object.assign({}, state, { name: l.nickname, lang: 'en' }) });

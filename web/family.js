@@ -114,7 +114,7 @@
     const waits = () => { try { const w = JSON.parse(localStorage.getItem('camday.placement')) || {}; return w.lid ? { [w.lid]: w.pl } : w; } catch (x) { return {}; } };
     function quizWaits(id, pl) { const w = waits(); if (pl) w[id] = pl; else delete w[id]; try { if (Object.keys(w).length) localStorage.setItem('camday.placement', JSON.stringify(w)); else localStorage.removeItem('camday.placement'); } catch (x) { } }
     // the dashboard is open, so the yes is there, also when it was given on another device
-    function quizKept() { const id = learner().id, pl = waits()[id]; if (!pl) return; const S0 = Core.S.states = Core.S.states || {}; S0.placement = S0.placement || pl; Backend.saveProgress(id, 'placement', S0.placement).then(() => quizWaits(id), () => { }); }
+    function quizKept() { const id = learner().id, pl = waits()[id]; if (!pl) return; Core.keep('placement', Core.S.states.placement || pl).then(ok => ok && quizWaits(id)); }
 
     /* ---------- the child's own screen (7 to 15, first visit), and the learner's own at 16 ---------- */
     // what a child says yes to: here, and in the sign-up of a child who fills it in alone
